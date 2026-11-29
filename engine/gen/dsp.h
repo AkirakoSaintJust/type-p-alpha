@@ -494,6 +494,8 @@ typedef struct type_p_alpha_state {
     int32_t part_delay[2];
     int32_t op1_ph_inc_ratio[2];
     int32_t op1_ph_detune[2];
+    int32_t op1_ph_fixed[2];
+    int32_t op1_ph_fixed_hz[2];
     int32_t op1_osc_waveform[2];
     int32_t op1_osc_spec_range_a[2];
     int32_t op1_osc_spec_range_b[2];
@@ -635,6 +637,8 @@ typedef struct type_p_alpha_state {
     int32_t op1_eg_rel[2];
     int32_t op1_eg_mode[2];
     int32_t op1_lfo_rate[2];
+    int32_t op1_lfo_sync[2];
+    int32_t op1_lfo_division[2];
     int32_t op1_lfo_depth[2];
     int32_t op1_lfo_wave[2];
     int32_t op1_lfo_mode[2];
@@ -651,12 +655,16 @@ typedef struct type_p_alpha_state {
     int32_t op1_fbenv_rell[2];
     int32_t op1_fbenv_mode[2];
     int32_t op1_fblfo_rate[2];
+    int32_t op1_fblfo_sync[2];
+    int32_t op1_fblfo_division[2];
     int32_t op1_fblfo_depth[2];
     int32_t op1_fblfo_wave[2];
     int32_t op1_fblfo_mode[2];
     int32_t op1_fblfo_rate_fade[2];
     int32_t op1_fblfo_depth_fade[2];
     int32_t op1_dlfo_rate[2];
+    int32_t op1_dlfo_sync[2];
+    int32_t op1_dlfo_division[2];
     int32_t op1_dlfo_depth[2];
     int32_t op1_dlfo_wave[2];
     int32_t op1_dlfo_mode[2];
@@ -688,6 +696,8 @@ typedef struct type_p_alpha_state {
     int32_t op1_specenv_rell[2];
     int32_t op1_specenv_mode[2];
     int32_t op1_speclfo_rate[2];
+    int32_t op1_speclfo_sync[2];
+    int32_t op1_speclfo_division[2];
     int32_t op1_speclfo_depth[2];
     int32_t op1_speclfo_wave[2];
     int32_t op1_speclfo_mode[2];
@@ -698,15 +708,23 @@ typedef struct type_p_alpha_state {
     int32_t op1_phase_segments[2];
     int32_t op1_phase_flip[2];
     int32_t op1_phase_flip_rate[2];
+    int32_t op1_phase_flip_sync[2];
+    int32_t op1_phase_flip_division[2];
     int32_t op1_phase_reorder[2];
     int32_t op1_phase_reorder_rate[2];
+    int32_t op1_phase_reorder_sync[2];
+    int32_t op1_phase_reorder_division[2];
     int32_t op1_phase_jump[2];
     int32_t op1_phase_drift[2];
     int32_t op1_phase_drift_rate[2];
+    int32_t op1_phase_drift_sync[2];
+    int32_t op1_phase_drift_division[2];
     int32_t op1_phase_ks_lo[2];
     int32_t op1_phase_ks_hi[2];
     int32_t op1_phase_vs[2];
     int32_t op1_phase_lfo_rate[2];
+    int32_t op1_phase_lfo_sync[2];
+    int32_t op1_phase_lfo_division[2];
     int32_t op1_phase_lfo_depth[2];
     int32_t op1_phase_lfo_wave[2];
     int32_t op1_phase_lfo_mode[2];
@@ -724,6 +742,8 @@ typedef struct type_p_alpha_state {
     int32_t op1_phase_env_mode[2];
     int32_t op2_ph_inc_ratio[2];
     int32_t op2_ph_detune[2];
+    int32_t op2_ph_fixed[2];
+    int32_t op2_ph_fixed_hz[2];
     int32_t op2_osc_waveform[2];
     int32_t op2_osc_spec_range_a[2];
     int32_t op2_osc_spec_range_b[2];
@@ -865,6 +885,8 @@ typedef struct type_p_alpha_state {
     int32_t op2_eg_rel[2];
     int32_t op2_eg_mode[2];
     int32_t op2_lfo_rate[2];
+    int32_t op2_lfo_sync[2];
+    int32_t op2_lfo_division[2];
     int32_t op2_lfo_depth[2];
     int32_t op2_lfo_wave[2];
     int32_t op2_lfo_mode[2];
@@ -881,12 +903,16 @@ typedef struct type_p_alpha_state {
     int32_t op2_fbenv_rell[2];
     int32_t op2_fbenv_mode[2];
     int32_t op2_fblfo_rate[2];
+    int32_t op2_fblfo_sync[2];
+    int32_t op2_fblfo_division[2];
     int32_t op2_fblfo_depth[2];
     int32_t op2_fblfo_wave[2];
     int32_t op2_fblfo_mode[2];
     int32_t op2_fblfo_rate_fade[2];
     int32_t op2_fblfo_depth_fade[2];
     int32_t op2_dlfo_rate[2];
+    int32_t op2_dlfo_sync[2];
+    int32_t op2_dlfo_division[2];
     int32_t op2_dlfo_depth[2];
     int32_t op2_dlfo_wave[2];
     int32_t op2_dlfo_mode[2];
@@ -918,6 +944,8 @@ typedef struct type_p_alpha_state {
     int32_t op2_specenv_rell[2];
     int32_t op2_specenv_mode[2];
     int32_t op2_speclfo_rate[2];
+    int32_t op2_speclfo_sync[2];
+    int32_t op2_speclfo_division[2];
     int32_t op2_speclfo_depth[2];
     int32_t op2_speclfo_wave[2];
     int32_t op2_speclfo_mode[2];
@@ -928,15 +956,23 @@ typedef struct type_p_alpha_state {
     int32_t op2_phase_segments[2];
     int32_t op2_phase_flip[2];
     int32_t op2_phase_flip_rate[2];
+    int32_t op2_phase_flip_sync[2];
+    int32_t op2_phase_flip_division[2];
     int32_t op2_phase_reorder[2];
     int32_t op2_phase_reorder_rate[2];
+    int32_t op2_phase_reorder_sync[2];
+    int32_t op2_phase_reorder_division[2];
     int32_t op2_phase_jump[2];
     int32_t op2_phase_drift[2];
     int32_t op2_phase_drift_rate[2];
+    int32_t op2_phase_drift_sync[2];
+    int32_t op2_phase_drift_division[2];
     int32_t op2_phase_ks_lo[2];
     int32_t op2_phase_ks_hi[2];
     int32_t op2_phase_vs[2];
     int32_t op2_phase_lfo_rate[2];
+    int32_t op2_phase_lfo_sync[2];
+    int32_t op2_phase_lfo_division[2];
     int32_t op2_phase_lfo_depth[2];
     int32_t op2_phase_lfo_wave[2];
     int32_t op2_phase_lfo_mode[2];
@@ -954,6 +990,8 @@ typedef struct type_p_alpha_state {
     int32_t op2_phase_env_mode[2];
     int32_t op3_ph_inc_ratio[2];
     int32_t op3_ph_detune[2];
+    int32_t op3_ph_fixed[2];
+    int32_t op3_ph_fixed_hz[2];
     int32_t op3_osc_waveform[2];
     int32_t op3_osc_spec_range_a[2];
     int32_t op3_osc_spec_range_b[2];
@@ -1095,6 +1133,8 @@ typedef struct type_p_alpha_state {
     int32_t op3_eg_rel[2];
     int32_t op3_eg_mode[2];
     int32_t op3_lfo_rate[2];
+    int32_t op3_lfo_sync[2];
+    int32_t op3_lfo_division[2];
     int32_t op3_lfo_depth[2];
     int32_t op3_lfo_wave[2];
     int32_t op3_lfo_mode[2];
@@ -1111,12 +1151,16 @@ typedef struct type_p_alpha_state {
     int32_t op3_fbenv_rell[2];
     int32_t op3_fbenv_mode[2];
     int32_t op3_fblfo_rate[2];
+    int32_t op3_fblfo_sync[2];
+    int32_t op3_fblfo_division[2];
     int32_t op3_fblfo_depth[2];
     int32_t op3_fblfo_wave[2];
     int32_t op3_fblfo_mode[2];
     int32_t op3_fblfo_rate_fade[2];
     int32_t op3_fblfo_depth_fade[2];
     int32_t op3_dlfo_rate[2];
+    int32_t op3_dlfo_sync[2];
+    int32_t op3_dlfo_division[2];
     int32_t op3_dlfo_depth[2];
     int32_t op3_dlfo_wave[2];
     int32_t op3_dlfo_mode[2];
@@ -1148,6 +1192,8 @@ typedef struct type_p_alpha_state {
     int32_t op3_specenv_rell[2];
     int32_t op3_specenv_mode[2];
     int32_t op3_speclfo_rate[2];
+    int32_t op3_speclfo_sync[2];
+    int32_t op3_speclfo_division[2];
     int32_t op3_speclfo_depth[2];
     int32_t op3_speclfo_wave[2];
     int32_t op3_speclfo_mode[2];
@@ -1158,15 +1204,23 @@ typedef struct type_p_alpha_state {
     int32_t op3_phase_segments[2];
     int32_t op3_phase_flip[2];
     int32_t op3_phase_flip_rate[2];
+    int32_t op3_phase_flip_sync[2];
+    int32_t op3_phase_flip_division[2];
     int32_t op3_phase_reorder[2];
     int32_t op3_phase_reorder_rate[2];
+    int32_t op3_phase_reorder_sync[2];
+    int32_t op3_phase_reorder_division[2];
     int32_t op3_phase_jump[2];
     int32_t op3_phase_drift[2];
     int32_t op3_phase_drift_rate[2];
+    int32_t op3_phase_drift_sync[2];
+    int32_t op3_phase_drift_division[2];
     int32_t op3_phase_ks_lo[2];
     int32_t op3_phase_ks_hi[2];
     int32_t op3_phase_vs[2];
     int32_t op3_phase_lfo_rate[2];
+    int32_t op3_phase_lfo_sync[2];
+    int32_t op3_phase_lfo_division[2];
     int32_t op3_phase_lfo_depth[2];
     int32_t op3_phase_lfo_wave[2];
     int32_t op3_phase_lfo_mode[2];
@@ -1184,6 +1238,8 @@ typedef struct type_p_alpha_state {
     int32_t op3_phase_env_mode[2];
     int32_t op4_ph_inc_ratio[2];
     int32_t op4_ph_detune[2];
+    int32_t op4_ph_fixed[2];
+    int32_t op4_ph_fixed_hz[2];
     int32_t op4_osc_waveform[2];
     int32_t op4_osc_spec_range_a[2];
     int32_t op4_osc_spec_range_b[2];
@@ -1325,6 +1381,8 @@ typedef struct type_p_alpha_state {
     int32_t op4_eg_rel[2];
     int32_t op4_eg_mode[2];
     int32_t op4_lfo_rate[2];
+    int32_t op4_lfo_sync[2];
+    int32_t op4_lfo_division[2];
     int32_t op4_lfo_depth[2];
     int32_t op4_lfo_wave[2];
     int32_t op4_lfo_mode[2];
@@ -1341,12 +1399,16 @@ typedef struct type_p_alpha_state {
     int32_t op4_fbenv_rell[2];
     int32_t op4_fbenv_mode[2];
     int32_t op4_fblfo_rate[2];
+    int32_t op4_fblfo_sync[2];
+    int32_t op4_fblfo_division[2];
     int32_t op4_fblfo_depth[2];
     int32_t op4_fblfo_wave[2];
     int32_t op4_fblfo_mode[2];
     int32_t op4_fblfo_rate_fade[2];
     int32_t op4_fblfo_depth_fade[2];
     int32_t op4_dlfo_rate[2];
+    int32_t op4_dlfo_sync[2];
+    int32_t op4_dlfo_division[2];
     int32_t op4_dlfo_depth[2];
     int32_t op4_dlfo_wave[2];
     int32_t op4_dlfo_mode[2];
@@ -1378,6 +1440,8 @@ typedef struct type_p_alpha_state {
     int32_t op4_specenv_rell[2];
     int32_t op4_specenv_mode[2];
     int32_t op4_speclfo_rate[2];
+    int32_t op4_speclfo_sync[2];
+    int32_t op4_speclfo_division[2];
     int32_t op4_speclfo_depth[2];
     int32_t op4_speclfo_wave[2];
     int32_t op4_speclfo_mode[2];
@@ -1388,15 +1452,23 @@ typedef struct type_p_alpha_state {
     int32_t op4_phase_segments[2];
     int32_t op4_phase_flip[2];
     int32_t op4_phase_flip_rate[2];
+    int32_t op4_phase_flip_sync[2];
+    int32_t op4_phase_flip_division[2];
     int32_t op4_phase_reorder[2];
     int32_t op4_phase_reorder_rate[2];
+    int32_t op4_phase_reorder_sync[2];
+    int32_t op4_phase_reorder_division[2];
     int32_t op4_phase_jump[2];
     int32_t op4_phase_drift[2];
     int32_t op4_phase_drift_rate[2];
+    int32_t op4_phase_drift_sync[2];
+    int32_t op4_phase_drift_division[2];
     int32_t op4_phase_ks_lo[2];
     int32_t op4_phase_ks_hi[2];
     int32_t op4_phase_vs[2];
     int32_t op4_phase_lfo_rate[2];
+    int32_t op4_phase_lfo_sync[2];
+    int32_t op4_phase_lfo_division[2];
     int32_t op4_phase_lfo_depth[2];
     int32_t op4_phase_lfo_wave[2];
     int32_t op4_phase_lfo_mode[2];
@@ -1437,6 +1509,8 @@ typedef struct type_p_alpha_state {
     int32_t penv_ks_hi[2];
     int32_t penv_vs_amount[2];
     int32_t plfo_rate[2];
+    int32_t plfo_sync[2];
+    int32_t plfo_division[2];
     int32_t plfo_depth[2];
     int32_t plfo_wave[2];
     int32_t plfo_mode[2];
@@ -1691,466 +1765,614 @@ uint32_t type_p_alpha_dsp_param_count(void);
 const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch);
 typedef struct { uint16_t id; int32_t value; } type_p_alpha_init_entry;
 static const type_p_alpha_init_entry type_p_alpha_init[] = {
-    { 804u, 7 },
-    { 1798u, 7 },
-    { 840u, 36958 },
-    { 1834u, 36958 },
-    { 841u, 16000 },
-    { 1835u, 16000 },
-    { 843u, 0 },
-    { 1837u, 0 },
-    { 844u, 0 },
-    { 1838u, 0 },
-    { 845u, 0 },
-    { 1839u, 0 },
-    { 846u, 80 },
-    { 1840u, 80 },
-    { 847u, 60 },
-    { 1841u, 60 },
-    { 848u, 50 },
-    { 1842u, 50 },
-    { 849u, 99 },
-    { 1843u, 99 },
-    { 850u, 93 },
-    { 1844u, 93 },
-    { 851u, 87 },
-    { 1845u, 87 },
-    { 852u, 80 },
-    { 1846u, 80 },
-    { 853u, 0 },
-    { 1847u, 0 },
-    { 854u, 1 },
-    { 1848u, 1 },
-    { 828u, 0 },
-    { 1822u, 0 },
-    { 829u, 0 },
-    { 1823u, 0 },
-    { 830u, 0 },
-    { 1824u, 0 },
-    { 831u, 1 },
-    { 1825u, 1 },
-    { 815u, 0 },
-    { 1809u, 0 },
-    { 816u, 80 },
-    { 1810u, 80 },
-    { 817u, 60 },
-    { 1811u, 60 },
-    { 818u, 50 },
-    { 1812u, 50 },
-    { 819u, 5461 },
-    { 1813u, 5461 },
-    { 820u, 2731 },
-    { 1814u, 2731 },
-    { 821u, 0 },
-    { 1815u, 0 },
-    { 822u, 80 },
-    { 1816u, 80 },
-    { 823u, 0 },
-    { 1817u, 0 },
-    { 824u, 1 },
-    { 1818u, 1 },
-    { 858u, 0 },
-    { 1852u, 0 },
-    { 859u, 1 },
-    { 1853u, 1 },
-    { 860u, 0 },
-    { 1854u, 0 },
+    { 844u, 7 },
+    { 1912u, 7 },
+    { 882u, 36958 },
+    { 1950u, 36958 },
+    { 883u, 16000 },
+    { 1951u, 16000 },
+    { 885u, 0 },
+    { 1953u, 0 },
+    { 886u, 0 },
+    { 1954u, 0 },
+    { 887u, 0 },
+    { 1955u, 0 },
+    { 888u, 80 },
+    { 1956u, 80 },
+    { 889u, 60 },
+    { 1957u, 60 },
+    { 890u, 50 },
+    { 1958u, 50 },
+    { 891u, 99 },
+    { 1959u, 99 },
+    { 892u, 93 },
+    { 1960u, 93 },
+    { 893u, 87 },
+    { 1961u, 87 },
+    { 894u, 80 },
+    { 1962u, 80 },
+    { 895u, 0 },
+    { 1963u, 0 },
+    { 896u, 1 },
+    { 1964u, 1 },
+    { 868u, 0 },
+    { 1936u, 0 },
+    { 871u, 0 },
+    { 1939u, 0 },
+    { 872u, 0 },
+    { 1940u, 0 },
+    { 873u, 1 },
+    { 1941u, 1 },
+    { 855u, 0 },
+    { 1923u, 0 },
+    { 856u, 80 },
+    { 1924u, 80 },
+    { 857u, 60 },
+    { 1925u, 60 },
+    { 858u, 50 },
+    { 1926u, 50 },
+    { 859u, 5461 },
+    { 1927u, 5461 },
+    { 860u, 2731 },
+    { 1928u, 2731 },
+    { 861u, 0 },
+    { 1929u, 0 },
+    { 862u, 80 },
+    { 1930u, 80 },
     { 863u, 0 },
-    { 1857u, 0 },
-    { 864u, 0 },
-    { 1858u, 0 },
-    { 865u, 0 },
-    { 1859u, 0 },
+    { 1931u, 0 },
+    { 864u, 1 },
+    { 1932u, 1 },
+    { 900u, 0 },
+    { 1968u, 0 },
+    { 901u, 1 },
+    { 1969u, 1 },
+    { 902u, 0 },
+    { 1970u, 0 },
+    { 905u, 0 },
+    { 1973u, 0 },
+    { 906u, 0 },
+    { 1974u, 0 },
+    { 907u, 0 },
+    { 1975u, 0 },
     { 0u, 65536 },
-    { 994u, 65536 },
-    { 2u, 0 },
-    { 996u, 0 },
-    { 173u, 75 },
-    { 1167u, 75 },
-    { 174u, 0 },
-    { 1168u, 0 },
-    { 148u, 1 },
-    { 1142u, 1 },
-    { 149u, 80 },
-    { 1143u, 80 },
-    { 150u, 60 },
-    { 1144u, 60 },
-    { 151u, 50 },
-    { 1145u, 50 },
-    { 155u, 80 },
-    { 1149u, 80 },
-    { 152u, 0 },
-    { 1146u, 0 },
-    { 153u, 0 },
-    { 1147u, 0 },
-    { 154u, 0 },
-    { 1148u, 0 },
-    { 156u, 0 },
-    { 1150u, 0 },
-    { 157u, 1 },
-    { 1151u, 1 },
-    { 158u, 357914 },
-    { 1152u, 357914 },
-    { 159u, 0 },
-    { 1153u, 0 },
-    { 160u, 0 },
-    { 1154u, 0 },
-    { 161u, 1 },
-    { 1155u, 1 },
-    { 164u, 357914 },
-    { 1158u, 357914 },
-    { 165u, 0 },
-    { 1159u, 0 },
-    { 166u, 0 },
-    { 1160u, 0 },
-    { 167u, 1 },
-    { 1161u, 1 },
-    { 1u, 0 },
-    { 995u, 0 },
-    { 184u, 0 },
-    { 1178u, 0 },
-    { 142u, 0 },
-    { 1136u, 0 },
-    { 143u, 0 },
-    { 1137u, 0 },
-    { 144u, 0 },
-    { 1138u, 0 },
-    { 145u, 1 },
-    { 1139u, 1 },
-    { 134u, 0 },
-    { 1128u, 0 },
-    { 135u, 80 },
-    { 1129u, 80 },
-    { 136u, 60 },
-    { 1130u, 60 },
-    { 137u, 93 },
-    { 1131u, 93 },
-    { 138u, 50 },
-    { 1132u, 50 },
-    { 139u, 87 },
-    { 1133u, 87 },
-    { 140u, 80 },
-    { 1134u, 80 },
-    { 141u, 1 },
-    { 1135u, 1 },
-    { 201u, 65536 },
-    { 1195u, 65536 },
-    { 203u, 0 },
-    { 1197u, 0 },
-    { 374u, 85 },
-    { 1368u, 85 },
-    { 375u, 0 },
-    { 1369u, 0 },
-    { 349u, 1 },
-    { 1343u, 1 },
-    { 350u, 80 },
-    { 1344u, 80 },
-    { 351u, 60 },
-    { 1345u, 60 },
-    { 352u, 50 },
-    { 1346u, 50 },
-    { 356u, 80 },
-    { 1350u, 80 },
-    { 353u, 0 },
-    { 1347u, 0 },
-    { 354u, 0 },
-    { 1348u, 0 },
-    { 355u, 0 },
-    { 1349u, 0 },
-    { 357u, 0 },
-    { 1351u, 0 },
-    { 358u, 1 },
-    { 1352u, 1 },
-    { 359u, 357914 },
-    { 1353u, 357914 },
-    { 360u, 0 },
-    { 1354u, 0 },
-    { 361u, 0 },
-    { 1355u, 0 },
-    { 362u, 1 },
-    { 1356u, 1 },
-    { 365u, 357914 },
-    { 1359u, 357914 },
-    { 366u, 0 },
-    { 1360u, 0 },
-    { 367u, 0 },
-    { 1361u, 0 },
-    { 368u, 1 },
-    { 1362u, 1 },
-    { 202u, 0 },
-    { 1196u, 0 },
-    { 385u, 0 },
-    { 1379u, 0 },
-    { 343u, 0 },
-    { 1337u, 0 },
-    { 344u, 0 },
-    { 1338u, 0 },
-    { 345u, 0 },
-    { 1339u, 0 },
-    { 346u, 1 },
-    { 1340u, 1 },
-    { 335u, 0 },
-    { 1329u, 0 },
-    { 336u, 80 },
-    { 1330u, 80 },
-    { 337u, 60 },
-    { 1331u, 60 },
-    { 338u, 93 },
-    { 1332u, 93 },
-    { 339u, 50 },
-    { 1333u, 50 },
-    { 340u, 87 },
-    { 1334u, 87 },
-    { 341u, 80 },
-    { 1335u, 80 },
-    { 342u, 1 },
-    { 1336u, 1 },
-    { 402u, 65536 },
-    { 1396u, 65536 },
-    { 404u, 0 },
-    { 1398u, 0 },
-    { 575u, 70 },
-    { 1569u, 70 },
-    { 576u, 0 },
-    { 1570u, 0 },
-    { 550u, 1 },
-    { 1544u, 1 },
-    { 551u, 80 },
-    { 1545u, 80 },
-    { 552u, 60 },
-    { 1546u, 60 },
-    { 553u, 50 },
-    { 1547u, 50 },
-    { 557u, 80 },
-    { 1551u, 80 },
-    { 554u, 0 },
-    { 1548u, 0 },
-    { 555u, 0 },
-    { 1549u, 0 },
-    { 556u, 0 },
-    { 1550u, 0 },
-    { 558u, 0 },
-    { 1552u, 0 },
-    { 559u, 1 },
-    { 1553u, 1 },
-    { 560u, 357914 },
-    { 1554u, 357914 },
-    { 561u, 0 },
-    { 1555u, 0 },
-    { 562u, 0 },
-    { 1556u, 0 },
-    { 563u, 1 },
-    { 1557u, 1 },
-    { 566u, 357914 },
-    { 1560u, 357914 },
-    { 567u, 0 },
-    { 1561u, 0 },
-    { 568u, 0 },
-    { 1562u, 0 },
-    { 569u, 1 },
-    { 1563u, 1 },
-    { 403u, 0 },
-    { 1397u, 0 },
-    { 586u, 0 },
-    { 1580u, 0 },
-    { 544u, 0 },
-    { 1538u, 0 },
-    { 545u, 0 },
-    { 1539u, 0 },
-    { 546u, 0 },
-    { 1540u, 0 },
-    { 547u, 1 },
-    { 1541u, 1 },
-    { 536u, 0 },
-    { 1530u, 0 },
-    { 537u, 80 },
-    { 1531u, 80 },
-    { 538u, 60 },
-    { 1532u, 60 },
-    { 539u, 93 },
-    { 1533u, 93 },
-    { 540u, 50 },
-    { 1534u, 50 },
-    { 541u, 87 },
-    { 1535u, 87 },
-    { 542u, 80 },
-    { 1536u, 80 },
-    { 543u, 1 },
-    { 1537u, 1 },
-    { 603u, 65536 },
-    { 1597u, 65536 },
-    { 605u, 0 },
-    { 1599u, 0 },
-    { 776u, 85 },
-    { 1770u, 85 },
-    { 777u, 0 },
-    { 1771u, 0 },
-    { 751u, 1 },
-    { 1745u, 1 },
-    { 752u, 80 },
-    { 1746u, 80 },
-    { 753u, 60 },
-    { 1747u, 60 },
-    { 754u, 50 },
-    { 1748u, 50 },
-    { 758u, 80 },
-    { 1752u, 80 },
-    { 755u, 0 },
-    { 1749u, 0 },
-    { 756u, 0 },
-    { 1750u, 0 },
-    { 757u, 0 },
-    { 1751u, 0 },
-    { 759u, 0 },
-    { 1753u, 0 },
-    { 760u, 1 },
-    { 1754u, 1 },
-    { 761u, 357914 },
-    { 1755u, 357914 },
-    { 762u, 0 },
-    { 1756u, 0 },
-    { 763u, 0 },
-    { 1757u, 0 },
-    { 764u, 1 },
-    { 1758u, 1 },
-    { 767u, 357914 },
-    { 1761u, 357914 },
-    { 768u, 0 },
-    { 1762u, 0 },
-    { 769u, 0 },
-    { 1763u, 0 },
-    { 770u, 1 },
-    { 1764u, 1 },
-    { 604u, 0 },
-    { 1598u, 0 },
-    { 787u, 0 },
-    { 1781u, 0 },
-    { 745u, 0 },
-    { 1739u, 0 },
-    { 746u, 0 },
-    { 1740u, 0 },
-    { 747u, 0 },
-    { 1741u, 0 },
-    { 748u, 1 },
-    { 1742u, 1 },
-    { 737u, 0 },
-    { 1731u, 0 },
-    { 738u, 80 },
-    { 1732u, 80 },
-    { 739u, 60 },
-    { 1733u, 60 },
-    { 740u, 93 },
-    { 1734u, 93 },
-    { 741u, 50 },
-    { 1735u, 50 },
-    { 742u, 87 },
-    { 1736u, 87 },
-    { 743u, 80 },
-    { 1737u, 80 },
-    { 744u, 1 },
-    { 1738u, 1 },
-    { 175u, -50 },
-    { 1169u, -50 },
-    { 176u, -50 },
-    { 1170u, -50 },
-    { 177u, 0 },
-    { 1171u, 0 },
-    { 178u, 0 },
-    { 1172u, 0 },
-    { 376u, 0 },
-    { 1370u, 0 },
-    { 377u, 0 },
-    { 1371u, 0 },
-    { 378u, 0 },
-    { 1372u, 0 },
-    { 379u, 0 },
-    { 1373u, 0 },
-    { 577u, -50 },
-    { 1571u, -50 },
-    { 578u, 0 },
-    { 1572u, 0 },
-    { 579u, 0 },
-    { 1573u, 0 },
-    { 580u, 0 },
-    { 1574u, 0 },
-    { 778u, 0 },
-    { 1772u, 0 },
-    { 779u, 0 },
-    { 1773u, 0 },
-    { 780u, 0 },
-    { 1774u, 0 },
-    { 781u, 0 },
-    { 1775u, 0 },
-    { 179u, 0 },
-    { 1173u, 0 },
-    { 180u, 0 },
-    { 1174u, 0 },
-    { 380u, 0 },
-    { 1374u, 0 },
-    { 381u, 0 },
-    { 1375u, 0 },
-    { 581u, 0 },
-    { 1575u, 0 },
-    { 582u, 0 },
-    { 1576u, 0 },
-    { 782u, 0 },
-    { 1776u, 0 },
-    { 783u, 0 },
-    { 1777u, 0 },
-    { 825u, 0 },
-    { 1819u, 0 },
-    { 826u, 0 },
-    { 1820u, 0 },
-    { 834u, 0 },
-    { 1828u, 0 },
-    { 835u, 0 },
-    { 1829u, 0 },
-    { 836u, 0 },
-    { 1830u, 0 },
-    { 837u, 0 },
-    { 1831u, 0 },
-    { 181u, 0 },
-    { 1175u, 0 },
+    { 1068u, 65536 },
+    { 4u, 0 },
+    { 1072u, 0 },
+    { 181u, 75 },
+    { 1249u, 75 },
     { 182u, 0 },
-    { 1176u, 0 },
-    { 183u, 0 },
-    { 1177u, 0 },
-    { 382u, 0 },
-    { 1376u, 0 },
-    { 383u, 0 },
-    { 1377u, 0 },
+    { 1250u, 0 },
+    { 152u, 1 },
+    { 1220u, 1 },
+    { 153u, 80 },
+    { 1221u, 80 },
+    { 154u, 60 },
+    { 1222u, 60 },
+    { 155u, 50 },
+    { 1223u, 50 },
+    { 159u, 80 },
+    { 1227u, 80 },
+    { 156u, 0 },
+    { 1224u, 0 },
+    { 157u, 0 },
+    { 1225u, 0 },
+    { 158u, 0 },
+    { 1226u, 0 },
+    { 160u, 0 },
+    { 1228u, 0 },
+    { 161u, 1 },
+    { 1229u, 1 },
+    { 162u, 357914 },
+    { 1230u, 357914 },
+    { 165u, 0 },
+    { 1233u, 0 },
+    { 166u, 0 },
+    { 1234u, 0 },
+    { 167u, 1 },
+    { 1235u, 1 },
+    { 170u, 357914 },
+    { 1238u, 357914 },
+    { 173u, 0 },
+    { 1241u, 0 },
+    { 174u, 0 },
+    { 1242u, 0 },
+    { 175u, 1 },
+    { 1243u, 1 },
+    { 1u, 0 },
+    { 1069u, 0 },
+    { 192u, 0 },
+    { 1260u, 0 },
+    { 144u, 0 },
+    { 1212u, 0 },
+    { 147u, 0 },
+    { 1215u, 0 },
+    { 148u, 0 },
+    { 1216u, 0 },
+    { 149u, 1 },
+    { 1217u, 1 },
+    { 136u, 0 },
+    { 1204u, 0 },
+    { 137u, 80 },
+    { 1205u, 80 },
+    { 138u, 60 },
+    { 1206u, 60 },
+    { 139u, 93 },
+    { 1207u, 93 },
+    { 140u, 50 },
+    { 1208u, 50 },
+    { 141u, 87 },
+    { 1209u, 87 },
+    { 142u, 80 },
+    { 1210u, 80 },
+    { 143u, 1 },
+    { 1211u, 1 },
+    { 211u, 65536 },
+    { 1279u, 65536 },
+    { 215u, 0 },
+    { 1283u, 0 },
+    { 392u, 85 },
+    { 1460u, 85 },
+    { 393u, 0 },
+    { 1461u, 0 },
+    { 363u, 1 },
+    { 1431u, 1 },
+    { 364u, 80 },
+    { 1432u, 80 },
+    { 365u, 60 },
+    { 1433u, 60 },
+    { 366u, 50 },
+    { 1434u, 50 },
+    { 370u, 80 },
+    { 1438u, 80 },
+    { 367u, 0 },
+    { 1435u, 0 },
+    { 368u, 0 },
+    { 1436u, 0 },
+    { 369u, 0 },
+    { 1437u, 0 },
+    { 371u, 0 },
+    { 1439u, 0 },
+    { 372u, 1 },
+    { 1440u, 1 },
+    { 373u, 357914 },
+    { 1441u, 357914 },
+    { 376u, 0 },
+    { 1444u, 0 },
+    { 377u, 0 },
+    { 1445u, 0 },
+    { 378u, 1 },
+    { 1446u, 1 },
+    { 381u, 357914 },
+    { 1449u, 357914 },
     { 384u, 0 },
-    { 1378u, 0 },
-    { 583u, 0 },
-    { 1577u, 0 },
-    { 584u, 0 },
-    { 1578u, 0 },
+    { 1452u, 0 },
+    { 385u, 0 },
+    { 1453u, 0 },
+    { 386u, 1 },
+    { 1454u, 1 },
+    { 212u, 0 },
+    { 1280u, 0 },
+    { 403u, 0 },
+    { 1471u, 0 },
+    { 355u, 0 },
+    { 1423u, 0 },
+    { 358u, 0 },
+    { 1426u, 0 },
+    { 359u, 0 },
+    { 1427u, 0 },
+    { 360u, 1 },
+    { 1428u, 1 },
+    { 347u, 0 },
+    { 1415u, 0 },
+    { 348u, 80 },
+    { 1416u, 80 },
+    { 349u, 60 },
+    { 1417u, 60 },
+    { 350u, 93 },
+    { 1418u, 93 },
+    { 351u, 50 },
+    { 1419u, 50 },
+    { 352u, 87 },
+    { 1420u, 87 },
+    { 353u, 80 },
+    { 1421u, 80 },
+    { 354u, 1 },
+    { 1422u, 1 },
+    { 422u, 65536 },
+    { 1490u, 65536 },
+    { 426u, 0 },
+    { 1494u, 0 },
+    { 603u, 70 },
+    { 1671u, 70 },
+    { 604u, 0 },
+    { 1672u, 0 },
+    { 574u, 1 },
+    { 1642u, 1 },
+    { 575u, 80 },
+    { 1643u, 80 },
+    { 576u, 60 },
+    { 1644u, 60 },
+    { 577u, 50 },
+    { 1645u, 50 },
+    { 581u, 80 },
+    { 1649u, 80 },
+    { 578u, 0 },
+    { 1646u, 0 },
+    { 579u, 0 },
+    { 1647u, 0 },
+    { 580u, 0 },
+    { 1648u, 0 },
+    { 582u, 0 },
+    { 1650u, 0 },
+    { 583u, 1 },
+    { 1651u, 1 },
+    { 584u, 357914 },
+    { 1652u, 357914 },
+    { 587u, 0 },
+    { 1655u, 0 },
+    { 588u, 0 },
+    { 1656u, 0 },
+    { 589u, 1 },
+    { 1657u, 1 },
+    { 592u, 357914 },
+    { 1660u, 357914 },
+    { 595u, 0 },
+    { 1663u, 0 },
+    { 596u, 0 },
+    { 1664u, 0 },
+    { 597u, 1 },
+    { 1665u, 1 },
+    { 423u, 0 },
+    { 1491u, 0 },
+    { 614u, 0 },
+    { 1682u, 0 },
+    { 566u, 0 },
+    { 1634u, 0 },
+    { 569u, 0 },
+    { 1637u, 0 },
+    { 570u, 0 },
+    { 1638u, 0 },
+    { 571u, 1 },
+    { 1639u, 1 },
+    { 558u, 0 },
+    { 1626u, 0 },
+    { 559u, 80 },
+    { 1627u, 80 },
+    { 560u, 60 },
+    { 1628u, 60 },
+    { 561u, 93 },
+    { 1629u, 93 },
+    { 562u, 50 },
+    { 1630u, 50 },
+    { 563u, 87 },
+    { 1631u, 87 },
+    { 564u, 80 },
+    { 1632u, 80 },
+    { 565u, 1 },
+    { 1633u, 1 },
+    { 633u, 65536 },
+    { 1701u, 65536 },
+    { 637u, 0 },
+    { 1705u, 0 },
+    { 814u, 85 },
+    { 1882u, 85 },
+    { 815u, 0 },
+    { 1883u, 0 },
+    { 785u, 1 },
+    { 1853u, 1 },
+    { 786u, 80 },
+    { 1854u, 80 },
+    { 787u, 60 },
+    { 1855u, 60 },
+    { 788u, 50 },
+    { 1856u, 50 },
+    { 792u, 80 },
+    { 1860u, 80 },
+    { 789u, 0 },
+    { 1857u, 0 },
+    { 790u, 0 },
+    { 1858u, 0 },
+    { 791u, 0 },
+    { 1859u, 0 },
+    { 793u, 0 },
+    { 1861u, 0 },
+    { 794u, 1 },
+    { 1862u, 1 },
+    { 795u, 357914 },
+    { 1863u, 357914 },
+    { 798u, 0 },
+    { 1866u, 0 },
+    { 799u, 0 },
+    { 1867u, 0 },
+    { 800u, 1 },
+    { 1868u, 1 },
+    { 803u, 357914 },
+    { 1871u, 357914 },
+    { 806u, 0 },
+    { 1874u, 0 },
+    { 807u, 0 },
+    { 1875u, 0 },
+    { 808u, 1 },
+    { 1876u, 1 },
+    { 634u, 0 },
+    { 1702u, 0 },
+    { 825u, 0 },
+    { 1893u, 0 },
+    { 777u, 0 },
+    { 1845u, 0 },
+    { 780u, 0 },
+    { 1848u, 0 },
+    { 781u, 0 },
+    { 1849u, 0 },
+    { 782u, 1 },
+    { 1850u, 1 },
+    { 769u, 0 },
+    { 1837u, 0 },
+    { 770u, 80 },
+    { 1838u, 80 },
+    { 771u, 60 },
+    { 1839u, 60 },
+    { 772u, 93 },
+    { 1840u, 93 },
+    { 773u, 50 },
+    { 1841u, 50 },
+    { 774u, 87 },
+    { 1842u, 87 },
+    { 775u, 80 },
+    { 1843u, 80 },
+    { 776u, 1 },
+    { 1844u, 1 },
+    { 183u, -50 },
+    { 1251u, -50 },
+    { 184u, -50 },
+    { 1252u, -50 },
+    { 185u, 0 },
+    { 1253u, 0 },
+    { 186u, 0 },
+    { 1254u, 0 },
+    { 394u, 0 },
+    { 1462u, 0 },
+    { 395u, 0 },
+    { 1463u, 0 },
+    { 396u, 0 },
+    { 1464u, 0 },
+    { 397u, 0 },
+    { 1465u, 0 },
+    { 605u, -50 },
+    { 1673u, -50 },
+    { 606u, 0 },
+    { 1674u, 0 },
+    { 607u, 0 },
+    { 1675u, 0 },
+    { 608u, 0 },
+    { 1676u, 0 },
+    { 816u, 0 },
+    { 1884u, 0 },
+    { 817u, 0 },
+    { 1885u, 0 },
+    { 818u, 0 },
+    { 1886u, 0 },
+    { 819u, 0 },
+    { 1887u, 0 },
+    { 187u, 0 },
+    { 1255u, 0 },
+    { 188u, 0 },
+    { 1256u, 0 },
+    { 398u, 0 },
+    { 1466u, 0 },
+    { 399u, 0 },
+    { 1467u, 0 },
+    { 609u, 0 },
+    { 1677u, 0 },
+    { 610u, 0 },
+    { 1678u, 0 },
+    { 820u, 0 },
+    { 1888u, 0 },
+    { 821u, 0 },
+    { 1889u, 0 },
+    { 865u, 0 },
+    { 1933u, 0 },
+    { 866u, 0 },
+    { 1934u, 0 },
+    { 876u, 0 },
+    { 1944u, 0 },
+    { 877u, 0 },
+    { 1945u, 0 },
+    { 878u, 0 },
+    { 1946u, 0 },
+    { 879u, 0 },
+    { 1947u, 0 },
+    { 189u, 0 },
+    { 1257u, 0 },
+    { 190u, 0 },
+    { 1258u, 0 },
+    { 191u, 0 },
+    { 1259u, 0 },
+    { 400u, 0 },
+    { 1468u, 0 },
+    { 401u, 0 },
+    { 1469u, 0 },
+    { 402u, 0 },
+    { 1470u, 0 },
+    { 611u, 0 },
+    { 1679u, 0 },
+    { 612u, 0 },
+    { 1680u, 0 },
+    { 613u, 0 },
+    { 1681u, 0 },
+    { 822u, 0 },
+    { 1890u, 0 },
+    { 823u, 0 },
+    { 1891u, 0 },
+    { 824u, 0 },
+    { 1892u, 0 },
+    { 867u, 0 },
+    { 1935u, 0 },
+    { 880u, 0 },
+    { 1948u, 0 },
+    { 881u, 0 },
+    { 1949u, 0 },
+    { 897u, 60 },
+    { 1965u, 60 },
+    { 897u, 60 },
+    { 1965u, 60 },
+    { 898u, 1 },
+    { 1966u, 1 },
+    { 898u, 1 },
+    { 1966u, 1 },
+    { 899u, 1 },
+    { 1967u, 1 },
+    { 899u, 1 },
+    { 1967u, 1 },
+    { 2u, 0 },
+    { 1070u, 0 },
+    { 3u, 440 },
+    { 1071u, 440 },
+    { 213u, 0 },
+    { 1281u, 0 },
+    { 214u, 440 },
+    { 1282u, 440 },
+    { 424u, 0 },
+    { 1492u, 0 },
+    { 425u, 440 },
+    { 1493u, 440 },
+    { 635u, 0 },
+    { 1703u, 0 },
+    { 636u, 440 },
+    { 1704u, 440 },
+    { 145u, 0 },
+    { 1213u, 0 },
+    { 146u, 9 },
+    { 1214u, 9 },
+    { 163u, 0 },
+    { 1231u, 0 },
+    { 164u, 9 },
+    { 1232u, 9 },
+    { 171u, 0 },
+    { 1239u, 0 },
+    { 172u, 9 },
+    { 1240u, 9 },
+    { 204u, 0 },
+    { 1272u, 0 },
+    { 205u, 9 },
+    { 1273u, 9 },
+    { 940u, 0 },
+    { 2008u, 0 },
+    { 941u, 9 },
+    { 2009u, 9 },
+    { 356u, 0 },
+    { 1424u, 0 },
+    { 357u, 9 },
+    { 1425u, 9 },
+    { 374u, 0 },
+    { 1442u, 0 },
+    { 375u, 9 },
+    { 1443u, 9 },
+    { 382u, 0 },
+    { 1450u, 0 },
+    { 383u, 9 },
+    { 1451u, 9 },
+    { 415u, 0 },
+    { 1483u, 0 },
+    { 416u, 9 },
+    { 1484u, 9 },
+    { 977u, 0 },
+    { 2045u, 0 },
+    { 978u, 9 },
+    { 2046u, 9 },
+    { 567u, 0 },
+    { 1635u, 0 },
+    { 568u, 9 },
+    { 1636u, 9 },
     { 585u, 0 },
-    { 1579u, 0 },
-    { 784u, 0 },
-    { 1778u, 0 },
-    { 785u, 0 },
-    { 1779u, 0 },
-    { 786u, 0 },
-    { 1780u, 0 },
-    { 827u, 0 },
-    { 1821u, 0 },
-    { 838u, 0 },
-    { 1832u, 0 },
-    { 839u, 0 },
-    { 1833u, 0 },
-    { 855u, 60 },
-    { 1849u, 60 },
-    { 855u, 60 },
-    { 1849u, 60 },
-    { 856u, 1 },
-    { 1850u, 1 },
-    { 856u, 1 },
-    { 1850u, 1 },
-    { 857u, 1 },
-    { 1851u, 1 },
-    { 857u, 1 },
-    { 1851u, 1 },
+    { 1653u, 0 },
+    { 586u, 9 },
+    { 1654u, 9 },
+    { 593u, 0 },
+    { 1661u, 0 },
+    { 594u, 9 },
+    { 1662u, 9 },
+    { 626u, 0 },
+    { 1694u, 0 },
+    { 627u, 9 },
+    { 1695u, 9 },
+    { 1014u, 0 },
+    { 2082u, 0 },
+    { 1015u, 9 },
+    { 2083u, 9 },
+    { 778u, 0 },
+    { 1846u, 0 },
+    { 779u, 9 },
+    { 1847u, 9 },
+    { 796u, 0 },
+    { 1864u, 0 },
+    { 797u, 9 },
+    { 1865u, 9 },
+    { 804u, 0 },
+    { 1872u, 0 },
+    { 805u, 9 },
+    { 1873u, 9 },
+    { 837u, 0 },
+    { 1905u, 0 },
+    { 838u, 9 },
+    { 1906u, 9 },
+    { 1051u, 0 },
+    { 2119u, 0 },
+    { 1052u, 9 },
+    { 2120u, 9 },
+    { 869u, 0 },
+    { 1937u, 0 },
+    { 870u, 9 },
+    { 1938u, 9 },
+    { 925u, 0 },
+    { 1993u, 0 },
+    { 926u, 9 },
+    { 1994u, 9 },
+    { 929u, 0 },
+    { 1997u, 0 },
+    { 930u, 9 },
+    { 1998u, 9 },
+    { 934u, 0 },
+    { 2002u, 0 },
+    { 935u, 9 },
+    { 2003u, 9 },
+    { 962u, 0 },
+    { 2030u, 0 },
+    { 963u, 9 },
+    { 2031u, 9 },
+    { 966u, 0 },
+    { 2034u, 0 },
+    { 967u, 9 },
+    { 2035u, 9 },
+    { 971u, 0 },
+    { 2039u, 0 },
+    { 972u, 9 },
+    { 2040u, 9 },
+    { 999u, 0 },
+    { 2067u, 0 },
+    { 1000u, 9 },
+    { 2068u, 9 },
+    { 1003u, 0 },
+    { 2071u, 0 },
+    { 1004u, 9 },
+    { 2072u, 9 },
+    { 1008u, 0 },
+    { 2076u, 0 },
+    { 1009u, 9 },
+    { 2077u, 9 },
+    { 1036u, 0 },
+    { 2104u, 0 },
+    { 1037u, 9 },
+    { 2105u, 9 },
+    { 1040u, 0 },
+    { 2108u, 0 },
+    { 1041u, 9 },
+    { 2109u, 9 },
+    { 1045u, 0 },
+    { 2113u, 0 },
+    { 1046u, 9 },
+    { 2114u, 9 },
 };
 #define type_p_alpha_INIT_N (sizeof type_p_alpha_init / sizeof type_p_alpha_init[0])
 #ifdef __cplusplus

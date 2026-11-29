@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 from typing import Any, cast
 
+from preset_order import reorder_v20
+
 def op_env_rates(op: int) -> list[str]:
     """The amp, feedback, morph and phase rate names for one operator.
 
@@ -179,7 +181,7 @@ def main() -> int:
         dict[str, Any], json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
     )
     carriers = load_carriers(Path(sys.argv[3]))
-    params = reorder_ring(cast(list[dict[str, Any]], manifest["params"]))
+    params = reorder_v20(reorder_ring(cast(list[dict[str, Any]], manifest["params"])))
     known = {str(param["name"]): i for i, param in enumerate(params)}
     curves = {str(param["name"]): str(param["curve"]) for param in params}
     target_max = next(

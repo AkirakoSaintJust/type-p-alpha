@@ -8,33 +8,33 @@ paths in depth.
 
 | Function | Scope | File:Line | Signature | Description |
 | --- | --- | --- | --- | --- |
-| `note_to_inc` |  | `engine/gen/type_p_alpha_dsp.c:1680` | `static inline __attribute__((always_inline)) uint32_t note_to_inc(uint32_t note)` | Converts a MIDI note to a Q32 phase increment. |
-| `type_p_alpha_param_slot` |  | `engine/gen/type_p_alpha_dsp.c:5860` | `static inline __attribute__((always_inline)) int32_t * type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id)` | Maps a manifest id to its state slot. |
-| `type_p_alpha_dsp_state_init` |  | `engine/gen/type_p_alpha_dsp.c:5867` | `P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s)` | Initialises the state and applies the factory init table. |
-| `voice_mono_active` |  | `engine/gen/type_p_alpha_dsp.c:7548` | `static inline __attribute__((always_inline)) uint32_t voice_mono_active( uint32_t p, int32_t priority)` | Selects the active note under the mono priority rule. |
-| `voice_highest_note` |  | `engine/gen/type_p_alpha_dsp.c:7561` | `static inline __attribute__((always_inline)) uint32_t voice_highest_note(void)` | Returns the highest held note across the voice pool. |
-| `voice_highest_velocity` |  | `engine/gen/type_p_alpha_dsp.c:7568` | `static inline __attribute__((always_inline)) uint32_t voice_highest_velocity(void)` | Returns the highest held velocity across the voice pool. |
-| `type_p_alpha_note_derived` |  | `engine/gen/type_p_alpha_dsp.c:7575` | `static inline __attribute__((always_inline)) void type_p_alpha_note_derived(uint32_t v)` | Derives the four operator increments from the voice pitch and bend. |
-| `type_p_alpha_taps_clear` |  | `engine/gen/type_p_alpha_dsp.c:7583` | `static inline __attribute__((always_inline)) void type_p_alpha_taps_clear( int32_t (*taps)[DSP_TAP_FRAMES])` | Clears the ten tap buffers before a render block. |
-| `type_p_alpha_render_pre_block` |  | `engine/gen/type_p_alpha_dsp.c:7591` | `P1_DSP_API void type_p_alpha_render_pre_block(void)` | Runs the control-rate gate, pan, delay and portamento work. |
-| `type_p_alpha_render_voices_block` |  | `engine/gen/type_p_alpha_dsp.c:7700` | `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)` | Runs the per-voice node graph and the audio render. |
-| `type_p_alpha_render_post_block` |  | `engine/gen/type_p_alpha_dsp.c:14594` | `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)` | Applies the DC blocker and writes interleaved output. |
-| `type_p_alpha_dsp_render_s` |  | `engine/gen/type_p_alpha_dsp.c:14612` | `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)` | Drives 32-sample blocks through pre, voices and post. |
-| `type_p_alpha_dsp_reset_s` |  | `engine/gen/type_p_alpha_dsp.c:14622` | `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)` | Clears the voice, delay and mono state. |
-| `type_p_alpha_dsp_note_on_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:14633` | `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)` | Routes a note to the matching parts and allocates poly or mono voices. |
-| `type_p_alpha_dsp_note_on_s` |  | `engine/gen/type_p_alpha_dsp.c:14745` | `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)` | Omni wrapper for the note-on path. |
-| `type_p_alpha_dsp_note_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:14750` | `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)` | Releases matching voices and applies the mono fallback. |
-| `type_p_alpha_dsp_note_off_s` |  | `engine/gen/type_p_alpha_dsp.c:14789` | `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)` | Omni wrapper for the note-off path. |
-| `type_p_alpha_dsp_all_notes_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:14793` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)` | Releases or kills the voices on one channel. |
-| `type_p_alpha_dsp_all_notes_off_s` |  | `engine/gen/type_p_alpha_dsp.c:14808` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)` | Global panic wrapper. |
-| `type_p_alpha_dsp_set_bend_ch_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:14812` | `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)` | Converts a 14-bit bend to the part ratio and retunes held voices. |
-| `type_p_alpha_dsp_set_bend_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:14828` | `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)` | Omni wrapper for the bend path. |
-| `type_p_alpha_dsp_lit_s` |  | `engine/gen/type_p_alpha_dsp.c:14832` | `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)` | Returns the 27-note activity mask for the keyboard display. |
-| `type_p_alpha_dsp_quiet_s` |  | `engine/gen/type_p_alpha_dsp.c:14841` | `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)` | Reports whether any voice gate is open. |
-| `type_p_alpha_dsp_set_param_s` |  | `engine/gen/type_p_alpha_dsp.c:14847` | `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)` | Clamps and writes one parameter through the slot table. |
-| `type_p_alpha_dsp_get_param_s` |  | `engine/gen/type_p_alpha_dsp.c:14855` | `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)` | Reads one parameter through the slot table. |
-| `type_p_alpha_dsp_param_count` |  | `engine/gen/type_p_alpha_dsp.c:14859` | `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)` | Returns the manifest parameter count. |
-| `type_p_alpha_dsp_tap_s` |  | `engine/gen/type_p_alpha_dsp.c:14861` | `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)` | Returns one tap buffer by channel. |
+| `note_to_inc` |  | `engine/gen/type_p_alpha_dsp.c:1754` | `static inline __attribute__((always_inline)) uint32_t note_to_inc(uint32_t note)` | Converts a MIDI note to a Q32 phase increment. |
+| `type_p_alpha_param_slot` |  | `engine/gen/type_p_alpha_dsp.c:6230` | `static inline __attribute__((always_inline)) int32_t * type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id)` | Maps a manifest id to its state slot. |
+| `type_p_alpha_dsp_state_init` |  | `engine/gen/type_p_alpha_dsp.c:6237` | `P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s)` | Initialises the state and applies the factory init table. |
+| `voice_mono_active` |  | `engine/gen/type_p_alpha_dsp.c:7992` | `static inline __attribute__((always_inline)) uint32_t voice_mono_active( uint32_t p, int32_t priority)` | Selects the active note under the mono priority rule. |
+| `voice_highest_note` |  | `engine/gen/type_p_alpha_dsp.c:8005` | `static inline __attribute__((always_inline)) uint32_t voice_highest_note(void)` | Returns the highest held note across the voice pool. |
+| `voice_highest_velocity` |  | `engine/gen/type_p_alpha_dsp.c:8012` | `static inline __attribute__((always_inline)) uint32_t voice_highest_velocity(void)` | Returns the highest held velocity across the voice pool. |
+| `type_p_alpha_note_derived` |  | `engine/gen/type_p_alpha_dsp.c:8019` | `static inline __attribute__((always_inline)) void type_p_alpha_note_derived(uint32_t v)` | Derives the four operator increments from the voice pitch and bend. |
+| `type_p_alpha_taps_clear` |  | `engine/gen/type_p_alpha_dsp.c:8027` | `static inline __attribute__((always_inline)) void type_p_alpha_taps_clear( int32_t (*taps)[DSP_TAP_FRAMES])` | Clears the ten tap buffers before a render block. |
+| `type_p_alpha_render_pre_block` |  | `engine/gen/type_p_alpha_dsp.c:8035` | `P1_DSP_API void type_p_alpha_render_pre_block(void)` | Runs the control-rate gate, pan, delay and portamento work. |
+| `type_p_alpha_render_voices_block` |  | `engine/gen/type_p_alpha_dsp.c:8144` | `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)` | Runs the per-voice node graph and the audio render. |
+| `type_p_alpha_render_post_block` |  | `engine/gen/type_p_alpha_dsp.c:15038` | `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)` | Applies the DC blocker and writes interleaved output. |
+| `type_p_alpha_dsp_render_s` |  | `engine/gen/type_p_alpha_dsp.c:15056` | `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)` | Drives 32-sample blocks through pre, voices and post. |
+| `type_p_alpha_dsp_reset_s` |  | `engine/gen/type_p_alpha_dsp.c:15066` | `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)` | Clears the voice, delay and mono state. |
+| `type_p_alpha_dsp_note_on_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:15077` | `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)` | Routes a note to the matching parts and allocates poly or mono voices. |
+| `type_p_alpha_dsp_note_on_s` |  | `engine/gen/type_p_alpha_dsp.c:15189` | `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)` | Omni wrapper for the note-on path. |
+| `type_p_alpha_dsp_note_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:15194` | `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)` | Releases matching voices and applies the mono fallback. |
+| `type_p_alpha_dsp_note_off_s` |  | `engine/gen/type_p_alpha_dsp.c:15233` | `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)` | Omni wrapper for the note-off path. |
+| `type_p_alpha_dsp_all_notes_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:15237` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)` | Releases or kills the voices on one channel. |
+| `type_p_alpha_dsp_all_notes_off_s` |  | `engine/gen/type_p_alpha_dsp.c:15252` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)` | Global panic wrapper. |
+| `type_p_alpha_dsp_set_bend_ch_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:15256` | `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)` | Converts a 14-bit bend to the part ratio and retunes held voices. |
+| `type_p_alpha_dsp_set_bend_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:15272` | `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)` | Omni wrapper for the bend path. |
+| `type_p_alpha_dsp_lit_s` |  | `engine/gen/type_p_alpha_dsp.c:15276` | `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)` | Returns the 27-note activity mask for the keyboard display. |
+| `type_p_alpha_dsp_quiet_s` |  | `engine/gen/type_p_alpha_dsp.c:15285` | `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)` | Reports whether any voice gate is open. |
+| `type_p_alpha_dsp_set_param_s` |  | `engine/gen/type_p_alpha_dsp.c:15291` | `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)` | Clamps and writes one parameter through the slot table. |
+| `type_p_alpha_dsp_get_param_s` |  | `engine/gen/type_p_alpha_dsp.c:15299` | `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)` | Reads one parameter through the slot table. |
+| `type_p_alpha_dsp_param_count` |  | `engine/gen/type_p_alpha_dsp.c:15303` | `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)` | Returns the manifest parameter count. |
+| `type_p_alpha_dsp_tap_s` |  | `engine/gen/type_p_alpha_dsp.c:15305` | `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)` | Returns one tap buffer by channel. |
 | `p1_q15_mul` |  | `engine/hal/p1_math.h:22` | `P1_MATH_INLINE int32_t p1_q15_mul(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded. The per-sample multiply for Q15 signals/levels. |
 | `p1_q15_mul32` |  | `engine/hal/p1_math.h:31` | `P1_MATH_INLINE int32_t p1_q15_mul32(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded, for operands already known to fit the Q15 range (-32768..32768, including the 32768 unity gain). The product is below 2^30, so a 32-bit multiply is exact and avoids the 64-bit pair MAC. The caller owns the range proof. |
 | `p1_q16_mul` |  | `engine/hal/p1_math.h:37` | `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)` | Q16 x Q16 -> Q16, rounded (gains, coefficients). |
@@ -643,46 +643,46 @@ paths in depth.
 | `cutoffHzFromPosition` |  | `plugin/preset/CutoffLaw.h:20` | `inline double cutoffHzFromPosition(int32_t position)` | Returns the cutoff Hz from position value. |
 | `cutoffPositionFromHz` |  | `plugin/preset/CutoffLaw.h:27` | `inline int32_t cutoffPositionFromHz(double hz)` | Returns the cutoff position from Hz value. |
 | `cutoffOldToNew` |  | `plugin/preset/CutoffLaw.h:40` | `inline int32_t cutoffOldToNew(int32_t oldValue)` | The old cutoff was a coefficient in 0..55296, scaled by 60211/65536 to keep the 44.1 kHz cutoff in hertz. Map the old coefficient to the frequency it produced and then to the new log position, so a saved patch keeps its cutoff. |
-| `remapPanBlock` |  | `plugin/preset/PresetStore.cpp:49` | `void remapPanBlock(std::vector<int32_t>& params, int base)` | The version 11 pan envelope block: on, r1, r2, r3, r4, l1, l2, l3, l4, depth. The version 12 block: on, r1, r2, r3, l1, l2, l3, rel rate, rel level, mode. The release rate and level come from the old r4 and l4, and the depth becomes the mode: a non-zero depth was a live envelope, which maps to sustain on. |
-| `remapOffsetBlock` |  | `plugin/preset/PresetStore.cpp:74` | `void remapOffsetBlock(const std::vector<int32_t>& in, int oldBase, std::vector<int32_t>& out, int newBase)` | The version 12 offset envelope block: on, r1, r2, r3, r4, l1, l2, l3, l4. The version 13 block: on, r1, r2, r3, l1, l2, l3, rel rate, rel level, mode. The old r4 and l4 are the release rate and level. The old envelope always sustained at l3, so the mode is sustain on. |
-| `remapAbsSpecBlock` |  | `plugin/preset/PresetStore.cpp:99` | `void remapAbsSpecBlock(const std::vector<int32_t>& in, int oldBase, int depthIndex, std::vector<int32_t>& out, int newBase)` | The version 13 spectral envelope block: r1, r2, r3, r4, l1, l2, l3 at the block, and `depth` far before it. The version 14 block: on, r1, r2, r3, l1, l2, l3, rel rate, rel level, mode. A non-zero depth meant a live envelope, so the mode is sustain on, r4 becomes the release rate and r4 is dropped. |
-| `remapAbsFilterBlock` |  | `plugin/preset/PresetStore.cpp:122` | `void remapAbsFilterBlock(const std::vector<int32_t>& in, int oldBase, std::vector<int32_t>& out, int newBase)` | The version 13 filter envelope block: depth, r1, r2, r3, r4, l1, l2, l3. The depth sits before the block, so the new block starts where it was. |
-| `remapWaveform19` |  | `plugin/preset/PresetStore.cpp:145` | `int32_t remapWaveform19(int32_t value)` | Version 19 inserts the half square at waveform 11, so the old square, saw and spectrum move up one. Values below 11 keep their meaning. |
-| `remapAlgorithm19` |  | `plugin/preset/PresetStore.cpp:152` | `int32_t remapAlgorithm19(int32_t value)` | Version 19 inserts one algorithm after 4 and another after 6, so the old algorithms 5, 6 and 7 become 6, 7 and 9. |
-| `remapInsertionValues` |  | `plugin/preset/PresetStore.cpp:166` | `void remapInsertionValues(std::vector<int32_t>& params, uint8_t version, int algorithmIndex, const std::array<int, 4>& waveIndices)` | Shift the algorithm and waveform values of a version 18 (or earlier) record. The record length is unchanged, so this runs on both the grow path and the same-size load path. |
-| `PresetStore` |  | `plugin/preset/PresetStore.cpp:185` | `PresetStore::PresetStore(int partParamCount, int partCount, std::vector<int32_t> defaults, int cutoffIndex) : cutoffIndex_(cutoffIndex >= 0 && cutoffIndex < partParamCount ? cut...` | Returns the preset store value. |
-| `partRecordSize` |  | `plugin/preset/PresetStore.cpp:202` | `std::size_t PresetStore::partRecordSize() const` | Returns the part record size value. |
-| `multiRecordSize` |  | `plugin/preset/PresetStore.cpp:207` | `std::size_t PresetStore::multiRecordSize() const` | Returns the multi record size value. |
-| `savePart` |  | `plugin/preset/PresetStore.cpp:212` | `bool PresetStore::savePart(int slot, const std::string& name, const std::vector<int32_t>& params)` | Stores one part record in the in-memory bank. |
-| `loadPart` |  | `plugin/preset/PresetStore.cpp:229` | `bool PresetStore::loadPart(int slot, std::string& name, std::vector<int32_t>& params) const` | Reads one part record from the in-memory bank. |
-| `partUsed` |  | `plugin/preset/PresetStore.cpp:240` | `bool PresetStore::partUsed(int slot) const` | Tests the part used condition. |
-| `partName` |  | `plugin/preset/PresetStore.cpp:246` | `std::string PresetStore::partName(int slot) const` | Returns the part name value. |
-| `partParams` |  | `plugin/preset/PresetStore.cpp:253` | `const std::vector<int32_t>& PresetStore::partParams(int slot) const` | Returns the part params value. |
-| `saveMulti` |  | `plugin/preset/PresetStore.cpp:261` | `bool PresetStore::saveMulti(int slot, const std::string& name, const std::vector<uint8_t>& partSlot, const std::vector<int32_t>& level, const std::vector<int32_t>& delay, const ...` | Saves the multi. |
-| `loadMulti` |  | `plugin/preset/PresetStore.cpp:295` | `bool PresetStore::loadMulti(int slot, Multi& out) const` | Loads the multi. |
-| `multiUsed` |  | `plugin/preset/PresetStore.cpp:303` | `bool PresetStore::multiUsed(int slot) const` | Tests the multi used condition. |
-| `multiName` |  | `plugin/preset/PresetStore.cpp:309` | `std::string PresetStore::multiName(int slot) const` | Returns the multi name value. |
-| `packPartBank` |  | `plugin/preset/PresetStore.cpp:316` | `std::vector<uint8_t> PresetStore::packPartBank() const` | Packs all 128 part records. |
-| `loadPartBank` |  | `plugin/preset/PresetStore.cpp:331` | `bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)` | Loads and migrates a part bank. |
-| `packMultiBank` |  | `plugin/preset/PresetStore.cpp:385` | `std::vector<uint8_t> PresetStore::packMultiBank() const` | Packs all 64 multi records. |
-| `loadMultiBank` |  | `plugin/preset/PresetStore.cpp:410` | `bool PresetStore::loadMultiBank(const uint8_t* data, std::size_t size)` | Loads a multi bank, including the old macro-less size. |
-| `packLibrary` |  | `plugin/preset/PresetStore.cpp:470` | `std::vector<uint8_t> PresetStore::packLibrary() const` | Packs the library header, part bank and multi bank. |
-| `loadLibrary` |  | `plugin/preset/PresetStore.cpp:492` | `bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)` | Loads a library file and migrates its part records. |
-| `toVersion14Index` |  | `plugin/preset/PresetStore.cpp:590` | `int PresetStore::toVersion14Index(int targetIndex) const` | The part-block index in the version 14 layout, before the 34 LFO fade slots were inserted. |
-| `toVersion13Index` |  | `plugin/preset/PresetStore.cpp:599` | `int PresetStore::toVersion13Index(int targetIndex) const` | Version 13 to 14 removed each spectral depth (134, 325, 516, 707), grew * each spectral block by three slots at `on`, and then grew the filter * block by two at its own base. |
-| `toVersion13aIndex` |  | `plugin/preset/PresetStore.cpp:624` | `int PresetStore::toVersion13aIndex(int targetIndex) const` | The version 14 layout before the filter block became absolute. |
-| `toVersion12Index` |  | `plugin/preset/PresetStore.cpp:643` | `int PresetStore::toVersion12Index(int targetIndex) const` | The part-block index in the version 12 layout, before the five offset slots and the five absolute blocks were inserted. |
-| `migratePartBank` |  | `plugin/preset/PresetStore.cpp:663` | `bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const` | Expands a part bank through the version 10 to 19 chain. |
-| `hasChanges` |  | `plugin/preset/PresetStore.cpp:1025` | `bool PresetStore::hasChanges() const` | Reports whether any local slot is dirty. |
-| `mergeInto` |  | `plugin/preset/PresetStore.cpp:1033` | `std::vector<PresetStore::Conflict> PresetStore::mergeInto(PresetStore& disk)` | Merges the local change set into a disk store and reports conflicts. |
-| `adoptLibrary` |  | `plugin/preset/PresetStore.cpp:1080` | `void PresetStore::adoptLibrary(const PresetStore& other)` | Takes the merged banks and keeps the routing state. |
-| `markSaved` |  | `plugin/preset/PresetStore.cpp:1091` | `void PresetStore::markSaved()` | Clears the local change set. |
-| `findFreePartSlot` |  | `plugin/preset/PresetStore.cpp:1097` | `int PresetStore::findFreePartSlot() const` | Finds an unused part slot. |
-| `findFreeMultiSlot` |  | `plugin/preset/PresetStore.cpp:1105` | `int PresetStore::findFreeMultiSlot() const` | Finds an unused multi slot. |
-| `setCurrentMulti` |  | `plugin/preset/PresetStore.cpp:1113` | `void PresetStore::setCurrentMulti(int slot)` | Sets the current multi-patch slot. |
-| `partSource` |  | `plugin/preset/PresetStore.cpp:1118` | `int PresetStore::partSource(int part) const` | Returns the part source value. |
-| `setPartSource` |  | `plugin/preset/PresetStore.cpp:1125` | `void PresetStore::setPartSource(int part, int slot)` | Sets the library part source for a part. |
-| `shortName` |  | `plugin/preset/PresetStore.cpp:1133` | `std::string PresetStore::shortName(const std::string& name)` | Returns the short name value. |
+| `remapPanBlock` |  | `plugin/preset/PresetStore.cpp:55` | `void remapPanBlock(std::vector<int32_t>& params, int base)` | The version 11 pan envelope block: on, r1, r2, r3, r4, l1, l2, l3, l4, depth. The version 12 block: on, r1, r2, r3, l1, l2, l3, rel rate, rel level, mode. The release rate and level come from the old r4 and l4, and the depth becomes the mode: a non-zero depth was a live envelope, which maps to sustain on. |
+| `remapOffsetBlock` |  | `plugin/preset/PresetStore.cpp:80` | `void remapOffsetBlock(const std::vector<int32_t>& in, int oldBase, std::vector<int32_t>& out, int newBase)` | The version 12 offset envelope block: on, r1, r2, r3, r4, l1, l2, l3, l4. The version 13 block: on, r1, r2, r3, l1, l2, l3, rel rate, rel level, mode. The old r4 and l4 are the release rate and level. The old envelope always sustained at l3, so the mode is sustain on. |
+| `remapAbsSpecBlock` |  | `plugin/preset/PresetStore.cpp:105` | `void remapAbsSpecBlock(const std::vector<int32_t>& in, int oldBase, int depthIndex, std::vector<int32_t>& out, int newBase)` | The version 13 spectral envelope block: r1, r2, r3, r4, l1, l2, l3 at the block, and `depth` far before it. The version 14 block: on, r1, r2, r3, l1, l2, l3, rel rate, rel level, mode. A non-zero depth meant a live envelope, so the mode is sustain on, r4 becomes the release rate and r4 is dropped. |
+| `remapAbsFilterBlock` |  | `plugin/preset/PresetStore.cpp:128` | `void remapAbsFilterBlock(const std::vector<int32_t>& in, int oldBase, std::vector<int32_t>& out, int newBase)` | The version 13 filter envelope block: depth, r1, r2, r3, r4, l1, l2, l3. The depth sits before the block, so the new block starts where it was. |
+| `remapWaveform19` |  | `plugin/preset/PresetStore.cpp:151` | `int32_t remapWaveform19(int32_t value)` | Version 19 inserts the half square at waveform 11, so the old square, saw and spectrum move up one. Values below 11 keep their meaning. |
+| `remapAlgorithm19` |  | `plugin/preset/PresetStore.cpp:158` | `int32_t remapAlgorithm19(int32_t value)` | Version 19 inserts one algorithm after 4 and another after 6, so the old algorithms 5, 6 and 7 become 6, 7 and 9. |
+| `remapInsertionValues` |  | `plugin/preset/PresetStore.cpp:172` | `void remapInsertionValues(std::vector<int32_t>& params, uint8_t version, int algorithmIndex, const std::array<int, 4>& waveIndices)` | Shift the algorithm and waveform values of a version 18 (or earlier) record. The record length is unchanged, so this runs on both the grow path and the same-size load path. |
+| `PresetStore` |  | `plugin/preset/PresetStore.cpp:191` | `PresetStore::PresetStore(int partParamCount, int partCount, std::vector<int32_t> defaults, int cutoffIndex) : cutoffIndex_(cutoffIndex >= 0 && cutoffIndex < partParamCount ? cut...` | Returns the preset store value. |
+| `partRecordSize` |  | `plugin/preset/PresetStore.cpp:208` | `std::size_t PresetStore::partRecordSize() const` | Returns the part record size value. |
+| `multiRecordSize` |  | `plugin/preset/PresetStore.cpp:213` | `std::size_t PresetStore::multiRecordSize() const` | Returns the multi record size value. |
+| `savePart` |  | `plugin/preset/PresetStore.cpp:218` | `bool PresetStore::savePart(int slot, const std::string& name, const std::vector<int32_t>& params)` | Stores one part record in the in-memory bank. |
+| `loadPart` |  | `plugin/preset/PresetStore.cpp:235` | `bool PresetStore::loadPart(int slot, std::string& name, std::vector<int32_t>& params) const` | Reads one part record from the in-memory bank. |
+| `partUsed` |  | `plugin/preset/PresetStore.cpp:246` | `bool PresetStore::partUsed(int slot) const` | Tests the part used condition. |
+| `partName` |  | `plugin/preset/PresetStore.cpp:252` | `std::string PresetStore::partName(int slot) const` | Returns the part name value. |
+| `partParams` |  | `plugin/preset/PresetStore.cpp:259` | `const std::vector<int32_t>& PresetStore::partParams(int slot) const` | Returns the part params value. |
+| `saveMulti` |  | `plugin/preset/PresetStore.cpp:267` | `bool PresetStore::saveMulti(int slot, const std::string& name, const std::vector<uint8_t>& partSlot, const std::vector<int32_t>& level, const std::vector<int32_t>& delay, const ...` | Saves the multi. |
+| `loadMulti` |  | `plugin/preset/PresetStore.cpp:301` | `bool PresetStore::loadMulti(int slot, Multi& out) const` | Loads the multi. |
+| `multiUsed` |  | `plugin/preset/PresetStore.cpp:309` | `bool PresetStore::multiUsed(int slot) const` | Tests the multi used condition. |
+| `multiName` |  | `plugin/preset/PresetStore.cpp:315` | `std::string PresetStore::multiName(int slot) const` | Returns the multi name value. |
+| `packPartBank` |  | `plugin/preset/PresetStore.cpp:322` | `std::vector<uint8_t> PresetStore::packPartBank() const` | Packs all 128 part records. |
+| `loadPartBank` |  | `plugin/preset/PresetStore.cpp:337` | `bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)` | Loads and migrates a part bank. |
+| `packMultiBank` |  | `plugin/preset/PresetStore.cpp:391` | `std::vector<uint8_t> PresetStore::packMultiBank() const` | Packs all 64 multi records. |
+| `loadMultiBank` |  | `plugin/preset/PresetStore.cpp:416` | `bool PresetStore::loadMultiBank(const uint8_t* data, std::size_t size)` | Loads a multi bank, including the old macro-less size. |
+| `packLibrary` |  | `plugin/preset/PresetStore.cpp:476` | `std::vector<uint8_t> PresetStore::packLibrary() const` | Packs the library header, part bank and multi bank. |
+| `loadLibrary` |  | `plugin/preset/PresetStore.cpp:498` | `bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)` | Loads a library file and migrates its part records. |
+| `toVersion14Index` |  | `plugin/preset/PresetStore.cpp:596` | `int PresetStore::toVersion14Index(int targetIndex) const` | The part-block index in the version 14 layout, before the 34 LFO fade slots were inserted. |
+| `toVersion13Index` |  | `plugin/preset/PresetStore.cpp:605` | `int PresetStore::toVersion13Index(int targetIndex) const` | Version 13 to 14 removed each spectral depth (134, 325, 516, 707), grew * each spectral block by three slots at `on`, and then grew the filter * block by two at its own base. |
+| `toVersion13aIndex` |  | `plugin/preset/PresetStore.cpp:630` | `int PresetStore::toVersion13aIndex(int targetIndex) const` | The version 14 layout before the filter block became absolute. |
+| `toVersion12Index` |  | `plugin/preset/PresetStore.cpp:649` | `int PresetStore::toVersion12Index(int targetIndex) const` | The part-block index in the version 12 layout, before the five offset slots and the five absolute blocks were inserted. |
+| `migratePartBank` |  | `plugin/preset/PresetStore.cpp:669` | `bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const` | Expands a part bank through the version 10 to 19 chain. |
+| `hasChanges` |  | `plugin/preset/PresetStore.cpp:1044` | `bool PresetStore::hasChanges() const` | Reports whether any local slot is dirty. |
+| `mergeInto` |  | `plugin/preset/PresetStore.cpp:1052` | `std::vector<PresetStore::Conflict> PresetStore::mergeInto(PresetStore& disk)` | Merges the local change set into a disk store and reports conflicts. |
+| `adoptLibrary` |  | `plugin/preset/PresetStore.cpp:1099` | `void PresetStore::adoptLibrary(const PresetStore& other)` | Takes the merged banks and keeps the routing state. |
+| `markSaved` |  | `plugin/preset/PresetStore.cpp:1110` | `void PresetStore::markSaved()` | Clears the local change set. |
+| `findFreePartSlot` |  | `plugin/preset/PresetStore.cpp:1116` | `int PresetStore::findFreePartSlot() const` | Finds an unused part slot. |
+| `findFreeMultiSlot` |  | `plugin/preset/PresetStore.cpp:1124` | `int PresetStore::findFreeMultiSlot() const` | Finds an unused multi slot. |
+| `setCurrentMulti` |  | `plugin/preset/PresetStore.cpp:1132` | `void PresetStore::setCurrentMulti(int slot)` | Sets the current multi-patch slot. |
+| `partSource` |  | `plugin/preset/PresetStore.cpp:1137` | `int PresetStore::partSource(int part) const` | Returns the part source value. |
+| `setPartSource` |  | `plugin/preset/PresetStore.cpp:1144` | `void PresetStore::setPartSource(int part, int slot)` | Sets the library part source for a part. |
+| `shortName` |  | `plugin/preset/PresetStore.cpp:1152` | `std::string PresetStore::shortName(const std::string& name)` | Returns the short name value. |
 | `partParamCount` | PresetStore | `plugin/preset/PresetStore.hpp:47` | `int partParamCount() const` | Returns the part param count value. |
 | `partCount` | PresetStore | `plugin/preset/PresetStore.hpp:48` | `int partCount() const` | Returns the part count value. |
 | `partRecordSize` | PresetStore | `plugin/preset/PresetStore.hpp:49` | `std::size_t partRecordSize() const` | Returns the part record size value. |
@@ -957,25 +957,29 @@ paths in depth.
 | `_pixel` |  | `plugin/tools/feedback_figures.py:71` | `def _pixel(row: bytearray, x: int, y: int, colour: tuple[int, int, int])` | Implements the pixel helper. |
 | `_panel` |  | `plugin/tools/feedback_figures.py:79` | `def _panel(samples: list[int])` | Implements the panel helper. |
 | `main` |  | `plugin/tools/feedback_figures.py:105` | `def main()` | Runs the test or tool entry point. |
-| `op_env_rates` |  | `plugin/tools/gen_macro_targets.py:20` | `def op_env_rates(op: int)` | The amp, feedback, morph and phase rate names for one operator. |
-| `c_string` |  | `plugin/tools/gen_macro_targets.py:92` | `def c_string(value: str)` | Implements the c string helper. |
-| `is_ring_param` |  | `plugin/tools/gen_macro_targets.py:96` | `def is_ring_param(name: str)` | Tests whether the the ring param. |
-| `reorder_ring` |  | `plugin/tools/gen_macro_targets.py:102` | `def reorder_ring(params: list[dict[str, Any]])` | Move the ringmod part rows to the end of each part group. |
-| `move` |  | `plugin/tools/gen_macro_targets.py:123` | `def move(group: list[dict[str, Any]])` | Implements the move helper. |
-| `load_carriers` |  | `plugin/tools/gen_macro_targets.py:134` | `def load_carriers(tables_path: Path)` | Read the carrier masks from the generated routing table. |
-| `union_members` |  | `plugin/tools/gen_macro_targets.py:150` | `def union_members(entry: dict[str, Any], part_suffix: str)` | Every member any algorithm can select, with its operator index. |
-| `main` |  | `plugin/tools/gen_macro_targets.py:169` | `def main()` | Runs the test or tool entry point. |
-| `display_name` |  | `plugin/tools/gen_params.py:43` | `def display_name(name: str)` | Implements the display name helper. |
-| `is_ring_param` |  | `plugin/tools/gen_params.py:52` | `def is_ring_param(name: str)` | Tests whether the the ring param. |
-| `reorder_ring` |  | `plugin/tools/gen_params.py:58` | `def reorder_ring(params: list[ParamDoc])` | Move the ringmod part rows to the end of each part group. |
-| `move` |  | `plugin/tools/gen_params.py:81` | `def move(group: list[ParamDoc])` | Implements the move helper. |
-| `reorder_key` |  | `plugin/tools/gen_params.py:92` | `def reorder_key(params: list[ParamDoc])` | Move the key-follow part rows to the end of each part group. |
-| `is_key` |  | `plugin/tools/gen_params.py:101` | `def is_key(name: str)` | Tests whether the the key. |
-| `move` |  | `plugin/tools/gen_params.py:119` | `def move(group: list[ParamDoc])` | Implements the move helper. |
-| `c_string` |  | `plugin/tools/gen_params.py:130` | `def c_string(value: str)` | Implements the c string helper. |
-| `main` |  | `plugin/tools/gen_params.py:134` | `def main()` | Runs the test or tool entry point. |
+| `op_env_rates` |  | `plugin/tools/gen_macro_targets.py:22` | `def op_env_rates(op: int)` | The amp, feedback, morph and phase rate names for one operator. |
+| `c_string` |  | `plugin/tools/gen_macro_targets.py:94` | `def c_string(value: str)` | Implements the c string helper. |
+| `is_ring_param` |  | `plugin/tools/gen_macro_targets.py:98` | `def is_ring_param(name: str)` | Tests whether the the ring param. |
+| `reorder_ring` |  | `plugin/tools/gen_macro_targets.py:104` | `def reorder_ring(params: list[dict[str, Any]])` | Move the ringmod part rows to the end of each part group. |
+| `move` |  | `plugin/tools/gen_macro_targets.py:125` | `def move(group: list[dict[str, Any]])` | Implements the move helper. |
+| `load_carriers` |  | `plugin/tools/gen_macro_targets.py:136` | `def load_carriers(tables_path: Path)` | Read the carrier masks from the generated routing table. |
+| `union_members` |  | `plugin/tools/gen_macro_targets.py:152` | `def union_members(entry: dict[str, Any], part_suffix: str)` | Every member any algorithm can select, with its operator index. |
+| `main` |  | `plugin/tools/gen_macro_targets.py:171` | `def main()` | Runs the test or tool entry point. |
+| `display_name` |  | `plugin/tools/gen_params.py:45` | `def display_name(name: str)` | Implements the display name helper. |
+| `is_ring_param` |  | `plugin/tools/gen_params.py:54` | `def is_ring_param(name: str)` | Tests whether the the ring param. |
+| `reorder_ring` |  | `plugin/tools/gen_params.py:60` | `def reorder_ring(params: list[ParamDoc])` | Move the ringmod part rows to the end of each part group. |
+| `move` |  | `plugin/tools/gen_params.py:83` | `def move(group: list[ParamDoc])` | Implements the move helper. |
+| `reorder_key` |  | `plugin/tools/gen_params.py:94` | `def reorder_key(params: list[ParamDoc])` | Move the key-follow part rows to the end of each part group. |
+| `is_key` |  | `plugin/tools/gen_params.py:103` | `def is_key(name: str)` | Tests whether the the key. |
+| `move` |  | `plugin/tools/gen_params.py:121` | `def move(group: list[ParamDoc])` | Implements the move helper. |
+| `c_string` |  | `plugin/tools/gen_params.py:132` | `def c_string(value: str)` | Implements the c string helper. |
+| `main` |  | `plugin/tools/gen_params.py:136` | `def main()` | Runs the test or tool entry point. |
 | `_argb` |  | `plugin/tools/gen_tokens.py:24` | `def _argb(hex_colour: str)` | Implements the argb helper. |
 | `main` |  | `plugin/tools/gen_tokens.py:31` | `def main()` | Runs the test or tool entry point. |
+| `is_v20_append` |  | `plugin/tools/preset_order.py:31` | `def is_v20_append(name: str)` | Tests whether the the v 20 append. |
+| `_name` |  | `plugin/tools/preset_order.py:36` | `def _name(entry: object)` | Implements the name helper. |
+| `reorder_v20` |  | `plugin/tools/preset_order.py:42` | `def reorder_v20(params: list[T])` | Move the version 20 parameters to the end of each part group. |
+| `move` |  | `plugin/tools/preset_order.py:63` | `def move(group: list[T])` | Implements the move helper. |
 | `_display` |  | `plugin/tools/ratio.py:26` | `def _display(value: int)` | The 2-decimal readout and the ideal it was rounded from. |
 | `ratio_detents` |  | `plugin/tools/ratio.py:33` | `def ratio_detents(lo: int, hi: int)` | The sorted Q16 ratio detents in [lo, hi]. Two series that meet inside the. |
 | `_sha256` |  | `plugin/tools/snapshot_check.py:29` | `def _sha256(path: Path)` | Implements the sha 256 helper. |
@@ -1364,10 +1368,10 @@ paths in depth.
 | `state_fields` |  | `tools/gen_code_docs.py:1324` | `def state_fields()` | Implements the state fields helper. |
 | `write_state` |  | `tools/gen_code_docs.py:1339` | `def write_state(fields: list[tuple[str, str]], out: Path)` | Writes the state. |
 | `write_parameters` |  | `tools/gen_code_docs.py:1354` | `def write_parameters(out: Path)` | Writes the parameters. |
-| `render_walk` |  | `tools/gen_code_docs.py:1382` | `def render_walk()` | Renders the walk. |
-| `write_nodes` |  | `tools/gen_code_docs.py:1465` | `def write_nodes(out: Path)` | Writes the nodes. |
-| `write_tests` |  | `tools/gen_code_docs.py:1498` | `def write_tests(out: Path)` | Writes the tests. |
-| `main` |  | `tools/gen_code_docs.py:1541` | `def main()` | Runs the test or tool entry point. |
+| `render_walk` |  | `tools/gen_code_docs.py:1392` | `def render_walk()` | Renders the walk. |
+| `write_nodes` |  | `tools/gen_code_docs.py:1475` | `def write_nodes(out: Path)` | Writes the nodes. |
+| `write_tests` |  | `tools/gen_code_docs.py:1508` | `def write_tests(out: Path)` | Writes the tests. |
+| `main` |  | `tools/gen_code_docs.py:1551` | `def main()` | Runs the test or tool entry point. |
 | `q15` |  | `tools/gen_math_tables.py:40` | `def q15(x: float)` | Implements the q 15 helper. |
 | `q16` |  | `tools/gen_math_tables.py:45` | `def q16(x: float)` | Implements the q 16 helper. |
 | `c_array` |  | `tools/gen_math_tables.py:50` | `def c_array(ctype: str, name: str, values: list[int], width: int)` | Implements the c array helper. |
@@ -1396,59 +1400,59 @@ paths in depth.
 
 ### `engine/gen/type_p_alpha_dsp.c`
 
-- `note_to_inc` at line 1680 through 1682: `static inline __attribute__((always_inline)) uint32_t note_to_inc(uint32_t note)`
+- `note_to_inc` at line 1754 through 1756: `static inline __attribute__((always_inline)) uint32_t note_to_inc(uint32_t note)`
   Converts a MIDI note to a Q32 phase increment.
-- `type_p_alpha_param_slot` at line 5860 through 5865: `static inline __attribute__((always_inline)) int32_t * type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id)`
+- `type_p_alpha_param_slot` at line 6230 through 6235: `static inline __attribute__((always_inline)) int32_t * type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id)`
   Maps a manifest id to its state slot.
-- `type_p_alpha_dsp_state_init` at line 5867 through 5880: `P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s)`
+- `type_p_alpha_dsp_state_init` at line 6237 through 6250: `P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s)`
   Initialises the state and applies the factory init table.
-- `voice_mono_active` at line 7548 through 7559: `static inline __attribute__((always_inline)) uint32_t voice_mono_active( uint32_t p, int32_t priority)`
+- `voice_mono_active` at line 7992 through 8003: `static inline __attribute__((always_inline)) uint32_t voice_mono_active( uint32_t p, int32_t priority)`
   Selects the active note under the mono priority rule.
-- `voice_highest_note` at line 7561 through 7566: `static inline __attribute__((always_inline)) uint32_t voice_highest_note(void)`
+- `voice_highest_note` at line 8005 through 8010: `static inline __attribute__((always_inline)) uint32_t voice_highest_note(void)`
   Returns the highest held note across the voice pool.
-- `voice_highest_velocity` at line 7568 through 7573: `static inline __attribute__((always_inline)) uint32_t voice_highest_velocity(void)`
+- `voice_highest_velocity` at line 8012 through 8017: `static inline __attribute__((always_inline)) uint32_t voice_highest_velocity(void)`
   Returns the highest held velocity across the voice pool.
-- `type_p_alpha_note_derived` at line 7575 through 7581: `static inline __attribute__((always_inline)) void type_p_alpha_note_derived(uint32_t v)`
+- `type_p_alpha_note_derived` at line 8019 through 8025: `static inline __attribute__((always_inline)) void type_p_alpha_note_derived(uint32_t v)`
   Derives the four operator increments from the voice pitch and bend.
-- `type_p_alpha_taps_clear` at line 7583 through 7588: `static inline __attribute__((always_inline)) void type_p_alpha_taps_clear( int32_t (*taps)[DSP_TAP_FRAMES])`
+- `type_p_alpha_taps_clear` at line 8027 through 8032: `static inline __attribute__((always_inline)) void type_p_alpha_taps_clear( int32_t (*taps)[DSP_TAP_FRAMES])`
   Clears the ten tap buffers before a render block.
-- `type_p_alpha_render_pre_block` at line 7591 through 7698: `P1_DSP_API void type_p_alpha_render_pre_block(void)`
+- `type_p_alpha_render_pre_block` at line 8035 through 8142: `P1_DSP_API void type_p_alpha_render_pre_block(void)`
   Runs the control-rate gate, pan, delay and portamento work.
-- `type_p_alpha_render_voices_block` at line 7700 through 14592: `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)`
+- `type_p_alpha_render_voices_block` at line 8144 through 15036: `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)`
   Runs the per-voice node graph and the audio render.
-- `type_p_alpha_render_post_block` at line 14594 through 14610: `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)`
+- `type_p_alpha_render_post_block` at line 15038 through 15054: `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)`
   Applies the DC blocker and writes interleaved output.
-- `type_p_alpha_dsp_render_s` at line 14612 through 14620: `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)`
+- `type_p_alpha_dsp_render_s` at line 15056 through 15064: `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)`
   Drives 32-sample blocks through pre, voices and post.
-- `type_p_alpha_dsp_reset_s` at line 14622 through 14631: `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_reset_s` at line 15066 through 15075: `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)`
   Clears the voice, delay and mono state.
-- `type_p_alpha_dsp_note_on_ch_s` at line 14633 through 14743: `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)`
+- `type_p_alpha_dsp_note_on_ch_s` at line 15077 through 15187: `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)`
   Routes a note to the matching parts and allocates poly or mono voices.
-- `type_p_alpha_dsp_note_on_s` at line 14745 through 14748: `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)`
+- `type_p_alpha_dsp_note_on_s` at line 15189 through 15192: `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)`
   Omni wrapper for the note-on path.
-- `type_p_alpha_dsp_note_off_ch_s` at line 14750 through 14787: `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)`
+- `type_p_alpha_dsp_note_off_ch_s` at line 15194 through 15231: `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)`
   Releases matching voices and applies the mono fallback.
-- `type_p_alpha_dsp_note_off_s` at line 14789 through 14791: `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)`
+- `type_p_alpha_dsp_note_off_s` at line 15233 through 15235: `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)`
   Omni wrapper for the note-off path.
-- `type_p_alpha_dsp_all_notes_off_ch_s` at line 14793 through 14806: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)`
+- `type_p_alpha_dsp_all_notes_off_ch_s` at line 15237 through 15250: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)`
   Releases or kills the voices on one channel.
-- `type_p_alpha_dsp_all_notes_off_s` at line 14808 through 14810: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_all_notes_off_s` at line 15252 through 15254: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)`
   Global panic wrapper.
-- `type_p_alpha_dsp_set_bend_ch_q16_s` at line 14812 through 14826: `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)`
+- `type_p_alpha_dsp_set_bend_ch_q16_s` at line 15256 through 15270: `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)`
   Converts a 14-bit bend to the part ratio and retunes held voices.
-- `type_p_alpha_dsp_set_bend_q16_s` at line 14828 through 14830: `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)`
+- `type_p_alpha_dsp_set_bend_q16_s` at line 15272 through 15274: `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)`
   Omni wrapper for the bend path.
-- `type_p_alpha_dsp_lit_s` at line 14832 through 14839: `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)`
+- `type_p_alpha_dsp_lit_s` at line 15276 through 15283: `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)`
   Returns the 27-note activity mask for the keyboard display.
-- `type_p_alpha_dsp_quiet_s` at line 14841 through 14845: `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_quiet_s` at line 15285 through 15289: `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)`
   Reports whether any voice gate is open.
-- `type_p_alpha_dsp_set_param_s` at line 14847 through 14853: `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)`
+- `type_p_alpha_dsp_set_param_s` at line 15291 through 15297: `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)`
   Clamps and writes one parameter through the slot table.
-- `type_p_alpha_dsp_get_param_s` at line 14855 through 14857: `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)`
+- `type_p_alpha_dsp_get_param_s` at line 15299 through 15301: `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)`
   Reads one parameter through the slot table.
-- `type_p_alpha_dsp_param_count` at line 14859 through 14859: `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)`
+- `type_p_alpha_dsp_param_count` at line 15303 through 15303: `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)`
   Returns the manifest parameter count.
-- `type_p_alpha_dsp_tap_s` at line 14861 through 14864: `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)`
+- `type_p_alpha_dsp_tap_s` at line 15305 through 15308: `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)`
   Returns one tap buffer by channel.
 
 ### `engine/hal/p1_math.h`
@@ -2759,85 +2763,85 @@ paths in depth.
 
 ### `plugin/preset/PresetStore.cpp`
 
-- `remapPanBlock` at line 49 through 68: `void remapPanBlock(std::vector<int32_t>& params, int base)`
+- `remapPanBlock` at line 55 through 74: `void remapPanBlock(std::vector<int32_t>& params, int base)`
   The version 11 pan envelope block: on, r1, r2, r3, r4, l1, l2, l3, l4, depth. The version 12 block: on, r1, r2, r3, l1, l2, l3, rel rate, rel level, mode. The release rate and level come from the old r4 and l4, and the depth becomes the mode: a non-zero depth was a live envelope, which maps to sustain on.
-- `remapOffsetBlock` at line 74 through 93: `void remapOffsetBlock(const std::vector<int32_t>& in, int oldBase, std::vector<int32_t>& out, int newBase)`
+- `remapOffsetBlock` at line 80 through 99: `void remapOffsetBlock(const std::vector<int32_t>& in, int oldBase, std::vector<int32_t>& out, int newBase)`
   The version 12 offset envelope block: on, r1, r2, r3, r4, l1, l2, l3, l4. The version 13 block: on, r1, r2, r3, l1, l2, l3, rel rate, rel level, mode. The old r4 and l4 are the release rate and level. The old envelope always sustained at l3, so the mode is sustain on.
-- `remapAbsSpecBlock` at line 99 through 118: `void remapAbsSpecBlock(const std::vector<int32_t>& in, int oldBase, int depthIndex, std::vector<int32_t>& out, int newBase)`
+- `remapAbsSpecBlock` at line 105 through 124: `void remapAbsSpecBlock(const std::vector<int32_t>& in, int oldBase, int depthIndex, std::vector<int32_t>& out, int newBase)`
   The version 13 spectral envelope block: r1, r2, r3, r4, l1, l2, l3 at the block, and `depth` far before it. The version 14 block: on, r1, r2, r3, l1, l2, l3, rel rate, rel level, mode. A non-zero depth meant a live envelope, so the mode is sustain on, r4 becomes the release rate and r4 is dropped.
-- `remapAbsFilterBlock` at line 122 through 141: `void remapAbsFilterBlock(const std::vector<int32_t>& in, int oldBase, std::vector<int32_t>& out, int newBase)`
+- `remapAbsFilterBlock` at line 128 through 147: `void remapAbsFilterBlock(const std::vector<int32_t>& in, int oldBase, std::vector<int32_t>& out, int newBase)`
   The version 13 filter envelope block: depth, r1, r2, r3, r4, l1, l2, l3. The depth sits before the block, so the new block starts where it was.
-- `remapWaveform19` at line 145 through 148: `int32_t remapWaveform19(int32_t value)`
+- `remapWaveform19` at line 151 through 154: `int32_t remapWaveform19(int32_t value)`
   Version 19 inserts the half square at waveform 11, so the old square, saw and spectrum move up one. Values below 11 keep their meaning.
-- `remapAlgorithm19` at line 152 through 161: `int32_t remapAlgorithm19(int32_t value)`
+- `remapAlgorithm19` at line 158 through 167: `int32_t remapAlgorithm19(int32_t value)`
   Version 19 inserts one algorithm after 4 and another after 6, so the old algorithms 5, 6 and 7 become 6, 7 and 9.
-- `remapInsertionValues` at line 166 through 181: `void remapInsertionValues(std::vector<int32_t>& params, uint8_t version, int algorithmIndex, const std::array<int, 4>& waveIndices)`
+- `remapInsertionValues` at line 172 through 187: `void remapInsertionValues(std::vector<int32_t>& params, uint8_t version, int algorithmIndex, const std::array<int, 4>& waveIndices)`
   Shift the algorithm and waveform values of a version 18 (or earlier) record. The record length is unchanged, so this runs on both the grow path and the same-size load path.
-- `PresetStore` at line 185 through 200: `PresetStore::PresetStore(int partParamCount, int partCount, std::vector<int32_t> defaults, int cutoffIndex) : cutoffIndex_(cutoffIndex >= 0 && cutoffIndex < partParamCount ? cutoffIndex : -1), partParamCount_(std::max(0, partParamCount)), partCount_(std::max(0, partCount)), defaults_(std::move(defaults)), parts_(static_cast<std::size_t>(kPartSlots)), multis_(static_cast<std::size_t>(kMultiSlots)), partSource_(static_cast<std::size_t>(partCount_), -1)`
+- `PresetStore` at line 191 through 206: `PresetStore::PresetStore(int partParamCount, int partCount, std::vector<int32_t> defaults, int cutoffIndex) : cutoffIndex_(cutoffIndex >= 0 && cutoffIndex < partParamCount ? cutoffIndex : -1), partParamCount_(std::max(0, partParamCount)), partCount_(std::max(0, partCount)), defaults_(std::move(defaults)), parts_(static_cast<std::size_t>(kPartSlots)), multis_(static_cast<std::size_t>(kMultiSlots)), partSource_(static_cast<std::size_t>(partCount_), -1)`
   Returns the preset store value.
-- `partRecordSize` at line 202 through 205: `std::size_t PresetStore::partRecordSize() const`
+- `partRecordSize` at line 208 through 211: `std::size_t PresetStore::partRecordSize() const`
   Returns the part record size value.
-- `multiRecordSize` at line 207 through 210: `std::size_t PresetStore::multiRecordSize() const`
+- `multiRecordSize` at line 213 through 216: `std::size_t PresetStore::multiRecordSize() const`
   Returns the multi record size value.
-- `savePart` at line 212 through 227: `bool PresetStore::savePart(int slot, const std::string& name, const std::vector<int32_t>& params)`
+- `savePart` at line 218 through 233: `bool PresetStore::savePart(int slot, const std::string& name, const std::vector<int32_t>& params)`
   Stores one part record in the in-memory bank.
-- `loadPart` at line 229 through 238: `bool PresetStore::loadPart(int slot, std::string& name, std::vector<int32_t>& params) const`
+- `loadPart` at line 235 through 244: `bool PresetStore::loadPart(int slot, std::string& name, std::vector<int32_t>& params) const`
   Reads one part record from the in-memory bank.
-- `partUsed` at line 240 through 244: `bool PresetStore::partUsed(int slot) const`
+- `partUsed` at line 246 through 250: `bool PresetStore::partUsed(int slot) const`
   Tests the part used condition.
-- `partName` at line 246 through 251: `std::string PresetStore::partName(int slot) const`
+- `partName` at line 252 through 257: `std::string PresetStore::partName(int slot) const`
   Returns the part name value.
-- `partParams` at line 253 through 259: `const std::vector<int32_t>& PresetStore::partParams(int slot) const`
+- `partParams` at line 259 through 265: `const std::vector<int32_t>& PresetStore::partParams(int slot) const`
   Returns the part params value.
-- `saveMulti` at line 261 through 293: `bool PresetStore::saveMulti(int slot, const std::string& name, const std::vector<uint8_t>& partSlot, const std::vector<int32_t>& level, const std::vector<int32_t>& delay, const std::vector<int32_t>& channel, const std::vector<int32_t>& low, const std::vector<int32_t>& high, const std::vector<int32_t>& macro, const std::array<std::string, kMacroCount>& macroNames)`
+- `saveMulti` at line 267 through 299: `bool PresetStore::saveMulti(int slot, const std::string& name, const std::vector<uint8_t>& partSlot, const std::vector<int32_t>& level, const std::vector<int32_t>& delay, const std::vector<int32_t>& channel, const std::vector<int32_t>& low, const std::vector<int32_t>& high, const std::vector<int32_t>& macro, const std::array<std::string, kMacroCount>& macroNames)`
   Saves the multi.
-- `loadMulti` at line 295 through 301: `bool PresetStore::loadMulti(int slot, Multi& out) const`
+- `loadMulti` at line 301 through 307: `bool PresetStore::loadMulti(int slot, Multi& out) const`
   Loads the multi.
-- `multiUsed` at line 303 through 307: `bool PresetStore::multiUsed(int slot) const`
+- `multiUsed` at line 309 through 313: `bool PresetStore::multiUsed(int slot) const`
   Tests the multi used condition.
-- `multiName` at line 309 through 314: `std::string PresetStore::multiName(int slot) const`
+- `multiName` at line 315 through 320: `std::string PresetStore::multiName(int slot) const`
   Returns the multi name value.
-- `packPartBank` at line 316 through 329: `std::vector<uint8_t> PresetStore::packPartBank() const`
+- `packPartBank` at line 322 through 335: `std::vector<uint8_t> PresetStore::packPartBank() const`
   Packs all 128 part records.
-- `loadPartBank` at line 331 through 383: `bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)`
+- `loadPartBank` at line 337 through 389: `bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)`
   Loads and migrates a part bank.
-- `packMultiBank` at line 385 through 408: `std::vector<uint8_t> PresetStore::packMultiBank() const`
+- `packMultiBank` at line 391 through 414: `std::vector<uint8_t> PresetStore::packMultiBank() const`
   Packs all 64 multi records.
-- `loadMultiBank` at line 410 through 468: `bool PresetStore::loadMultiBank(const uint8_t* data, std::size_t size)`
+- `loadMultiBank` at line 416 through 474: `bool PresetStore::loadMultiBank(const uint8_t* data, std::size_t size)`
   Loads a multi bank, including the old macro-less size.
-- `packLibrary` at line 470 through 490: `std::vector<uint8_t> PresetStore::packLibrary() const`
+- `packLibrary` at line 476 through 496: `std::vector<uint8_t> PresetStore::packLibrary() const`
   Packs the library header, part bank and multi bank.
-- `loadLibrary` at line 492 through 588: `bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)`
+- `loadLibrary` at line 498 through 594: `bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)`
   Loads a library file and migrates its part records.
-- `toVersion14Index` at line 590 through 597: `int PresetStore::toVersion14Index(int targetIndex) const`
+- `toVersion14Index` at line 596 through 603: `int PresetStore::toVersion14Index(int targetIndex) const`
   The part-block index in the version 14 layout, before the 34 LFO fade slots were inserted.
-- `toVersion13Index` at line 599 through 622: `int PresetStore::toVersion13Index(int targetIndex) const`
+- `toVersion13Index` at line 605 through 628: `int PresetStore::toVersion13Index(int targetIndex) const`
   Version 13 to 14 removed each spectral depth (134, 325, 516, 707), grew * each spectral block by three slots at `on`, and then grew the filter * block by two at its own base.
-- `toVersion13aIndex` at line 624 through 641: `int PresetStore::toVersion13aIndex(int targetIndex) const`
+- `toVersion13aIndex` at line 630 through 647: `int PresetStore::toVersion13aIndex(int targetIndex) const`
   The version 14 layout before the filter block became absolute.
-- `toVersion12Index` at line 643 through 661: `int PresetStore::toVersion12Index(int targetIndex) const`
+- `toVersion12Index` at line 649 through 667: `int PresetStore::toVersion12Index(int targetIndex) const`
   The part-block index in the version 12 layout, before the five offset slots and the five absolute blocks were inserted.
-- `migratePartBank` at line 663 through 1023: `bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const`
+- `migratePartBank` at line 669 through 1042: `bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const`
   Expands a part bank through the version 10 to 19 chain.
-- `hasChanges` at line 1025 through 1031: `bool PresetStore::hasChanges() const`
+- `hasChanges` at line 1044 through 1050: `bool PresetStore::hasChanges() const`
   Reports whether any local slot is dirty.
-- `mergeInto` at line 1033 through 1078: `std::vector<PresetStore::Conflict> PresetStore::mergeInto(PresetStore& disk)`
+- `mergeInto` at line 1052 through 1097: `std::vector<PresetStore::Conflict> PresetStore::mergeInto(PresetStore& disk)`
   Merges the local change set into a disk store and reports conflicts.
-- `adoptLibrary` at line 1080 through 1089: `void PresetStore::adoptLibrary(const PresetStore& other)`
+- `adoptLibrary` at line 1099 through 1108: `void PresetStore::adoptLibrary(const PresetStore& other)`
   Takes the merged banks and keeps the routing state.
-- `markSaved` at line 1091 through 1095: `void PresetStore::markSaved()`
+- `markSaved` at line 1110 through 1114: `void PresetStore::markSaved()`
   Clears the local change set.
-- `findFreePartSlot` at line 1097 through 1103: `int PresetStore::findFreePartSlot() const`
+- `findFreePartSlot` at line 1116 through 1122: `int PresetStore::findFreePartSlot() const`
   Finds an unused part slot.
-- `findFreeMultiSlot` at line 1105 through 1111: `int PresetStore::findFreeMultiSlot() const`
+- `findFreeMultiSlot` at line 1124 through 1130: `int PresetStore::findFreeMultiSlot() const`
   Finds an unused multi slot.
-- `setCurrentMulti` at line 1113 through 1116: `void PresetStore::setCurrentMulti(int slot)`
+- `setCurrentMulti` at line 1132 through 1135: `void PresetStore::setCurrentMulti(int slot)`
   Sets the current multi-patch slot.
-- `partSource` at line 1118 through 1123: `int PresetStore::partSource(int part) const`
+- `partSource` at line 1137 through 1142: `int PresetStore::partSource(int part) const`
   Returns the part source value.
-- `setPartSource` at line 1125 through 1131: `void PresetStore::setPartSource(int part, int slot)`
+- `setPartSource` at line 1144 through 1150: `void PresetStore::setPartSource(int part, int slot)`
   Sets the library part source for a part.
-- `shortName` at line 1133 through 1136: `std::string PresetStore::shortName(const std::string& name)`
+- `shortName` at line 1152 through 1155: `std::string PresetStore::shortName(const std::string& name)`
   Returns the short name value.
 
 ### `plugin/preset/PresetStore.hpp`
@@ -3331,7 +3335,7 @@ paths in depth.
   `preset_part_pack` seals a current-version record. An older record needs the version byte and then a fresh CRC.
 - `lfoFadeIndices` at line 52 through 66: `std::array<int, 34> lfoFadeIndices()`
   Returns the LFO fade indices value.
-- `main` at line 70 through 1008: `int main()`
+- `main` at line 70 through 1040: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/rate_bridge_test.cpp`
@@ -3474,42 +3478,42 @@ paths in depth.
 
 ### `plugin/tools/gen_macro_targets.py`
 
-- `op_env_rates` at line 20 through 56: `def op_env_rates(op: int)`
+- `op_env_rates` at line 22 through 58: `def op_env_rates(op: int)`
   The amp, feedback, morph and phase rate names for one operator.
-- `c_string` at line 92 through 93: `def c_string(value: str)`
+- `c_string` at line 94 through 95: `def c_string(value: str)`
   Implements the c string helper.
-- `is_ring_param` at line 96 through 99: `def is_ring_param(name: str)`
+- `is_ring_param` at line 98 through 101: `def is_ring_param(name: str)`
   Tests whether the the ring param.
-- `reorder_ring` at line 102 through 131: `def reorder_ring(params: list[dict[str, Any]])`
+- `reorder_ring` at line 104 through 133: `def reorder_ring(params: list[dict[str, Any]])`
   Move the ringmod part rows to the end of each part group.
-- `move` at line 123 through 125: `def move(group: list[dict[str, Any]])`
+- `move` at line 125 through 127: `def move(group: list[dict[str, Any]])`
   Implements the move helper.
-- `load_carriers` at line 134 through 147: `def load_carriers(tables_path: Path)`
+- `load_carriers` at line 136 through 149: `def load_carriers(tables_path: Path)`
   Read the carrier masks from the generated routing table.
-- `union_members` at line 150 through 166: `def union_members(entry: dict[str, Any], part_suffix: str)`
+- `union_members` at line 152 through 168: `def union_members(entry: dict[str, Any], part_suffix: str)`
   Every member any algorithm can select, with its operator index.
-- `main` at line 169 through 427: `def main()`
+- `main` at line 171 through 429: `def main()`
   Runs the test or tool entry point.
 
 ### `plugin/tools/gen_params.py`
 
-- `display_name` at line 43 through 49: `def display_name(name: str)`
+- `display_name` at line 45 through 51: `def display_name(name: str)`
   Implements the display name helper.
-- `is_ring_param` at line 52 through 55: `def is_ring_param(name: str)`
+- `is_ring_param` at line 54 through 57: `def is_ring_param(name: str)`
   Tests whether the the ring param.
-- `reorder_ring` at line 58 through 89: `def reorder_ring(params: list[ParamDoc])`
+- `reorder_ring` at line 60 through 91: `def reorder_ring(params: list[ParamDoc])`
   Move the ringmod part rows to the end of each part group.
-- `move` at line 81 through 83: `def move(group: list[ParamDoc])`
+- `move` at line 83 through 85: `def move(group: list[ParamDoc])`
   Implements the move helper.
-- `reorder_key` at line 92 through 127: `def reorder_key(params: list[ParamDoc])`
+- `reorder_key` at line 94 through 129: `def reorder_key(params: list[ParamDoc])`
   Move the key-follow part rows to the end of each part group.
-- `is_key` at line 101 through 102: `def is_key(name: str)`
+- `is_key` at line 103 through 104: `def is_key(name: str)`
   Tests whether the the key.
-- `move` at line 119 through 121: `def move(group: list[ParamDoc])`
+- `move` at line 121 through 123: `def move(group: list[ParamDoc])`
   Implements the move helper.
-- `c_string` at line 130 through 131: `def c_string(value: str)`
+- `c_string` at line 132 through 133: `def c_string(value: str)`
   Implements the c string helper.
-- `main` at line 134 through 246: `def main()`
+- `main` at line 136 through 260: `def main()`
   Runs the test or tool entry point.
 
 ### `plugin/tools/gen_tokens.py`
@@ -3518,6 +3522,17 @@ paths in depth.
   Implements the argb helper.
 - `main` at line 31 through 90: `def main()`
   Runs the test or tool entry point.
+
+### `plugin/tools/preset_order.py`
+
+- `is_v20_append` at line 31 through 33: `def is_v20_append(name: str)`
+  Tests whether the the v 20 append.
+- `_name` at line 36 through 39: `def _name(entry: object)`
+  Implements the name helper.
+- `reorder_v20` at line 42 through 72: `def reorder_v20(params: list[T])`
+  Move the version 20 parameters to the end of each part group.
+- `move` at line 63 through 66: `def move(group: list[T])`
+  Implements the move helper.
 
 ### `plugin/tools/ratio.py`
 
@@ -4325,15 +4340,15 @@ paths in depth.
   Implements the state fields helper.
 - `write_state` at line 1339 through 1351: `def write_state(fields: list[tuple[str, str]], out: Path)`
   Writes the state.
-- `write_parameters` at line 1354 through 1379: `def write_parameters(out: Path)`
+- `write_parameters` at line 1354 through 1389: `def write_parameters(out: Path)`
   Writes the parameters.
-- `render_walk` at line 1382 through 1462: `def render_walk()`
+- `render_walk` at line 1392 through 1472: `def render_walk()`
   Renders the walk.
-- `write_nodes` at line 1465 through 1495: `def write_nodes(out: Path)`
+- `write_nodes` at line 1475 through 1505: `def write_nodes(out: Path)`
   Writes the nodes.
-- `write_tests` at line 1498 through 1538: `def write_tests(out: Path)`
+- `write_tests` at line 1508 through 1548: `def write_tests(out: Path)`
   Writes the tests.
-- `main` at line 1541 through 1574: `def main()`
+- `main` at line 1551 through 1584: `def main()`
   Runs the test or tool entry point.
 
 ### `tools/gen_math_tables.py`

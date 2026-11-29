@@ -27,6 +27,12 @@ constexpr int kRingmodParamsPerPart = 10;
  * parameter, so old records only gain three default slots at the end. */
 constexpr int kKeyFollowParamsPerPart = 3;
 
+/* The version 20 block: four fixed/fixed_hz pairs, five LFO sync/division pairs
+ * per operator plus the pitch LFO pair, and three phase-clock sync/division
+ * pairs per operator. The block is appended after every earlier part parameter,
+ * so a version 19 record only gains default slots at the end. */
+constexpr std::size_t kV20AppendParamsPerPart = 74;
+
 /* The five envelope blocks that gained a slot in version 13: one pitch and one
  * feedback envelope for each operator. */
 constexpr int kOffsetEnvelopeBlocks = 5;
@@ -667,10 +673,13 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
     const auto newRecord = partRecordSize();
     out.assign(newRecord * kPartSlots, 0xFF);
     const auto target = static_cast<std::size_t>(partParamCount_);
+    const auto v19Count =
+        target >= kV20AppendParamsPerPart ? target - kV20AppendParamsPerPart
+                                          : target;
     const auto v17Count =
-        target >= static_cast<std::size_t>(kKeyFollowParamsPerPart)
-            ? target - static_cast<std::size_t>(kKeyFollowParamsPerPart)
-            : target;
+        v19Count >= static_cast<std::size_t>(kKeyFollowParamsPerPart)
+            ? v19Count - static_cast<std::size_t>(kKeyFollowParamsPerPart)
+            : v19Count;
     const auto v16Count =
         v17Count >= static_cast<std::size_t>(kRingmodParamsPerPart)
             ? v17Count - static_cast<std::size_t>(kRingmodParamsPerPart)
@@ -798,6 +807,10 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
                 grown[i] = oldIndex < params.size() ? params[oldIndex]
                                                     : defaults_[i];
             }
+        } else if (oldCount == static_cast<uint32_t>(v19Count)) {
+            grown.assign(v19Count, 0);
+            for (std::size_t i = 0; i < v19Count; ++i)
+                grown[i] = params[i];
         } else if (oldCount == static_cast<uint32_t>(target)) {
             grown.assign(target, 0);
             for (std::size_t i = 0; i < target; ++i)
@@ -1005,8 +1018,14 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
             grown.swap(expanded);
         }
 
-        if (grown.size() < target)
+        if (grown.size() < target) {
+            const auto oldSize = grown.size();
             grown.resize(target, 0);
+            /* The version 20 rows are appended, so their defaults come straight
+             * from the part default table rather than from a zero fill. */
+            for (std::size_t i = oldSize; i < target; ++i)
+                grown[i] = i < defaults_.size() ? defaults_[i] : 0;
+        }
         /* Version 19 inserts the half square and two algorithms, so the stored
          * values shift even though the record length does not. */
         remapInsertionValues(grown, raw[0], algorithmIndex_, waveIndices_);

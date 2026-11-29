@@ -7,10 +7,10 @@ field index in `state-fields.md`.
 | Type | Kind | File:Line | Fields | Description |
 | --- | --- | --- | ---: | --- |
 | `type_p_alpha_state` | typedef | `engine/gen/dsp.h:13` | 1 | The generated engine state. One instance per plugin instance. |
-| `type_p_alpha_init_entry` | typedef | `engine/gen/dsp.h:1692` | 1 |  |
+| `type_p_alpha_init_entry` | typedef | `engine/gen/dsp.h:1766` | 1 |  |
 | `type_p_alpha_state` | typedef | `engine/gen/type_p_alpha_dsp.c:13` | 1 | The generated engine state. One instance per plugin instance. |
-| `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:1744` | 1 |  |
-| `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:3801` | 1 |  |
+| `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:1818` | 1 |  |
+| `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4023` | 1 |  |
 | `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:359` | 1 |  |
 | `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:360` | 1 |  |
 | `synth_midi_ctx` | typedef | `engine/runtime/synth_midi.h:20` | 1 |  |
@@ -86,7 +86,7 @@ field index in `state-fields.md`.
 | `TypePAlphaAudioProcessor` | class | `plugin/juce/PluginProcessor.h:49` | 80 | The JUCE audio processor and the host-facing plugin object. |
 | `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:108` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
 | `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:135` | 2 |  |
-| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:723` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
+| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:732` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
 | `PresetStore` | class | `plugin/preset/PresetStore.hpp:15` | 62 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
 | `Part` | struct | `plugin/preset/PresetStore.hpp:23` | 3 | One part record in the preset store. |
 | `Multi` | struct | `plugin/preset/PresetStore.hpp:29` | 10 | One multi-patch record in the preset store. |
@@ -109,8 +109,8 @@ field index in `state-fields.md`.
 | `Measurement` | struct | `plugin/tests/rate_bridge_test.cpp:18` | 3 |  |
 | `TickResult` | struct | `plugin/tests/spectral_bench.cpp:30` | 3 |  |
 | `BlockResult` | struct | `plugin/tests/spectral_bench.cpp:112` | 3 |  |
-| `ParamDoc` | class | `plugin/tools/gen_params.py:18` | 0 | One generated manifest row. |
-| `ParamsDoc` | class | `plugin/tools/gen_params.py:35` | 0 | The generated params.json document. |
+| `ParamDoc` | class | `plugin/tools/gen_params.py:20` | 0 | One generated manifest row. |
+| `ParamsDoc` | class | `plugin/tools/gen_params.py:37` | 0 | The generated params.json document. |
 | `_TokenFile` | class | `plugin/tools/gen_tokens.py:15` | 0 |  |
 | `FollowTarget` | struct | `plugin/ui/ParamIDs.h:344` | 4 |  |
 | `P1LookAndFeel` | class | `plugin/ui/Theme.h:31` | 5 |  |
@@ -149,7 +149,7 @@ field index in `state-fields.md`.
 
 ### `type_p_alpha_state`
 
-`typedef` at `engine/gen/dsp.h:13` through line 1673.
+`typedef` at `engine/gen/dsp.h:13` through line 1747.
 
 The generated engine state. One instance per plugin instance.
 
@@ -159,7 +159,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_init_entry`
 
-`typedef` at `engine/gen/dsp.h:1692` through line 1692.
+`typedef` at `engine/gen/dsp.h:1766` through line 1766.
 
 Fields and enumerators:
 
@@ -167,7 +167,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_state`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:13` through line 1673.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:13` through line 1747.
 
 The generated engine state. One instance per plugin instance.
 
@@ -177,7 +177,7 @@ Fields and enumerators:
 
 ### `dsp_param`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:1744` through line 1745.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:1818` through line 1819.
 
 Fields and enumerators:
 
@@ -185,7 +185,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_slot_t`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:3801` through line 3801.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:4023` through line 4023.
 
 Fields and enumerators:
 
@@ -1625,7 +1625,7 @@ Fields and enumerators:
 
 ### `SpecBlock`
 
-`struct` at `plugin/preset/PresetStore.cpp:723` through line 727.
+`struct` at `plugin/preset/PresetStore.cpp:732` through line 736.
 
 The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth.
 
@@ -1985,13 +1985,13 @@ Fields and enumerators:
 
 ### `ParamDoc`
 
-`class` at `plugin/tools/gen_params.py:18` through line 32.
+`class` at `plugin/tools/gen_params.py:20` through line 34.
 
 One generated manifest row.
 
 ### `ParamsDoc`
 
-`class` at `plugin/tools/gen_params.py:35` through line 40.
+`class` at `plugin/tools/gen_params.py:37` through line 42.
 
 The generated params.json document.
 

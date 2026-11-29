@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 from typing import TypedDict, cast
 
+from preset_order import V20_APPEND_COUNT, is_v20_append, reorder_v20
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
@@ -139,7 +141,7 @@ def main() -> int:
     target = Path(sys.argv[2])
     raw = cast(object, json.loads(source.read_text(encoding="utf-8")))
     data = cast(ParamsDoc, raw)
-    params = reorder_key(reorder_ring(data["params"]))
+    params = reorder_v20(reorder_key(reorder_ring(data["params"])))
     from ratio import ratio_detents
 
     ratio_params = [p for p in params if p["display"] == "ratio"]
@@ -154,6 +156,18 @@ def main() -> int:
     part_param_count = sum(
         name.endswith(".p0") and not name.startswith(routing_prefixes) for name in names
     )
+    if part_param_count < V20_APPEND_COUNT:
+        raise SystemExit("the part block is shorter than the version 20 append")
+    tail = params[part_param_count - V20_APPEND_COUNT : part_param_count]
+    if not all(is_v20_append(str(entry["name"])) for entry in tail):
+        raise SystemExit("the version 20 parameters are not at the end of the part block")
+    appended = sum(
+        1 for entry in params[:part_param_count] if is_v20_append(str(entry["name"]))
+    )
+    if appended != V20_APPEND_COUNT:
+        raise SystemExit(
+            f"expected {V20_APPEND_COUNT} version 20 rows, found {appended}"
+        )
     part_count = len({name[-2:] for name in names if name.endswith((".p0", ".p1"))})
     routing_count = sum(name.startswith(routing_prefixes) for name in names)
     routing_base = int(data.get("routing_base", len(params) - routing_count))

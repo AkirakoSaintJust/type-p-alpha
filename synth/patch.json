@@ -296,7 +296,81 @@
     "key_sens_on.p0": 1,
     "key_sens_on.p1": 1,
     "vel_sens_on.p0": 1,
-    "vel_sens_on.p1": 1
+    "vel_sens_on.p1": 1,
+    "op1_fixed": 0,
+    "op1_fixed_hz": 440,
+    "op2_fixed": 0,
+    "op2_fixed_hz": 440,
+    "op3_fixed": 0,
+    "op3_fixed_hz": 440,
+    "op4_fixed": 0,
+    "op4_fixed_hz": 440,
+    "op1_trem_sync": 0,
+    "op1_trem_division": 9,
+    "op1_fblfo_sync": 0,
+    "op1_fblfo_division": 9,
+    "op1_dlfo_sync": 0,
+    "op1_dlfo_division": 9,
+    "op1_spec_lfo_sync": 0,
+    "op1_spec_lfo_division": 9,
+    "op1_phase_lfo_sync": 0,
+    "op1_phase_lfo_division": 9,
+    "op2_trem_sync": 0,
+    "op2_trem_division": 9,
+    "op2_fblfo_sync": 0,
+    "op2_fblfo_division": 9,
+    "op2_dlfo_sync": 0,
+    "op2_dlfo_division": 9,
+    "op2_spec_lfo_sync": 0,
+    "op2_spec_lfo_division": 9,
+    "op2_phase_lfo_sync": 0,
+    "op2_phase_lfo_division": 9,
+    "op3_trem_sync": 0,
+    "op3_trem_division": 9,
+    "op3_fblfo_sync": 0,
+    "op3_fblfo_division": 9,
+    "op3_dlfo_sync": 0,
+    "op3_dlfo_division": 9,
+    "op3_spec_lfo_sync": 0,
+    "op3_spec_lfo_division": 9,
+    "op3_phase_lfo_sync": 0,
+    "op3_phase_lfo_division": 9,
+    "op4_trem_sync": 0,
+    "op4_trem_division": 9,
+    "op4_fblfo_sync": 0,
+    "op4_fblfo_division": 9,
+    "op4_dlfo_sync": 0,
+    "op4_dlfo_division": 9,
+    "op4_spec_lfo_sync": 0,
+    "op4_spec_lfo_division": 9,
+    "op4_phase_lfo_sync": 0,
+    "op4_phase_lfo_division": 9,
+    "pitch_sync": 0,
+    "pitch_division": 9,
+    "op1_phase_flip_sync": 0,
+    "op1_phase_flip_division": 9,
+    "op1_phase_reorder_sync": 0,
+    "op1_phase_reorder_division": 9,
+    "op1_phase_drift_sync": 0,
+    "op1_phase_drift_division": 9,
+    "op2_phase_flip_sync": 0,
+    "op2_phase_flip_division": 9,
+    "op2_phase_reorder_sync": 0,
+    "op2_phase_reorder_division": 9,
+    "op2_phase_drift_sync": 0,
+    "op2_phase_drift_division": 9,
+    "op3_phase_flip_sync": 0,
+    "op3_phase_flip_division": 9,
+    "op3_phase_reorder_sync": 0,
+    "op3_phase_reorder_division": 9,
+    "op3_phase_drift_sync": 0,
+    "op3_phase_drift_division": 9,
+    "op4_phase_flip_sync": 0,
+    "op4_phase_flip_division": 9,
+    "op4_phase_reorder_sync": 0,
+    "op4_phase_reorder_division": 9,
+    "op4_phase_drift_sync": 0,
+    "op4_phase_drift_division": 9
   },
   "tables": {
     "routing": {
@@ -510,6 +584,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op1_fblfo_sync": {
+      "target": "op1.fblfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_fblfo_division": {
+      "target": "op1.fblfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op1_fblfo_depth": {
       "target": "op1.fblfo.depth",
       "min": -32767,
@@ -551,6 +639,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op1_dlfo_sync": {
+      "target": "op1.dlfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_dlfo_division": {
+      "target": "op1.dlfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op1_dlfo_depth": {
       "target": "op1.dlfo.depth",
@@ -659,6 +761,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op2_fblfo_sync": {
+      "target": "op2.fblfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_fblfo_division": {
+      "target": "op2.fblfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op2_fblfo_depth": {
       "target": "op2.fblfo.depth",
       "min": -32767,
@@ -700,6 +816,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op2_dlfo_sync": {
+      "target": "op2.dlfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_dlfo_division": {
+      "target": "op2.dlfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op2_dlfo_depth": {
       "target": "op2.dlfo.depth",
@@ -808,6 +938,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op3_fblfo_sync": {
+      "target": "op3.fblfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_fblfo_division": {
+      "target": "op3.fblfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op3_fblfo_depth": {
       "target": "op3.fblfo.depth",
       "min": -32767,
@@ -849,6 +993,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op3_dlfo_sync": {
+      "target": "op3.dlfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_dlfo_division": {
+      "target": "op3.dlfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op3_dlfo_depth": {
       "target": "op3.dlfo.depth",
@@ -957,6 +1115,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op4_fblfo_sync": {
+      "target": "op4.fblfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_fblfo_division": {
+      "target": "op4.fblfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op4_fblfo_depth": {
       "target": "op4.fblfo.depth",
       "min": -32767,
@@ -998,6 +1170,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op4_dlfo_sync": {
+      "target": "op4.dlfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_dlfo_division": {
+      "target": "op4.dlfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op4_dlfo_depth": {
       "target": "op4.dlfo.depth",
@@ -1105,12 +1291,40 @@
       "curve": "linear",
       "display": "ratio"
     },
+    "op1_fixed": {
+      "target": "op1.ph.fixed",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_fixed_hz": {
+      "target": "op1.ph.fixed_hz",
+      "min": 0,
+      "max": 20000,
+      "curve": "hz0log",
+      "display": "fixed_hz"
+    },
     "op2_ratio": {
       "target": "op2.ph.inc_ratio",
       "min": 32768,
       "max": 1048576,
       "curve": "linear",
       "display": "ratio"
+    },
+    "op2_fixed": {
+      "target": "op2.ph.fixed",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_fixed_hz": {
+      "target": "op2.ph.fixed_hz",
+      "min": 0,
+      "max": 20000,
+      "curve": "hz0log",
+      "display": "fixed_hz"
     },
     "op3_ratio": {
       "target": "op3.ph.inc_ratio",
@@ -1119,12 +1333,40 @@
       "curve": "linear",
       "display": "ratio"
     },
+    "op3_fixed": {
+      "target": "op3.ph.fixed",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_fixed_hz": {
+      "target": "op3.ph.fixed_hz",
+      "min": 0,
+      "max": 20000,
+      "curve": "hz0log",
+      "display": "fixed_hz"
+    },
     "op4_ratio": {
       "target": "op4.ph.inc_ratio",
       "min": 32768,
       "max": 1048576,
       "curve": "linear",
       "display": "ratio"
+    },
+    "op4_fixed": {
+      "target": "op4.ph.fixed",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_fixed_hz": {
+      "target": "op4.ph.fixed_hz",
+      "min": 0,
+      "max": 20000,
+      "curve": "hz0log",
+      "display": "fixed_hz"
     },
     "op1_detune": {
       "target": "op1.ph.detune",
@@ -1216,6 +1458,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "pitch_sync": {
+      "target": "plfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "pitch_division": {
+      "target": "plfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "pitch_depth": {
       "target": "plfo.depth",
@@ -1324,6 +1580,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op1_trem_sync": {
+      "target": "op1.lfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_trem_division": {
+      "target": "op1.lfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op1_trem_depth": {
       "target": "op1.lfo.depth",
       "min": -99,
@@ -1365,6 +1635,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op2_trem_sync": {
+      "target": "op2.lfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_trem_division": {
+      "target": "op2.lfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op2_trem_depth": {
       "target": "op2.lfo.depth",
@@ -1408,6 +1692,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op3_trem_sync": {
+      "target": "op3.lfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_trem_division": {
+      "target": "op3.lfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op3_trem_depth": {
       "target": "op3.lfo.depth",
       "min": -99,
@@ -1449,6 +1747,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op4_trem_sync": {
+      "target": "op4.lfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_trem_division": {
+      "target": "op4.lfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op4_trem_depth": {
       "target": "op4.lfo.depth",
@@ -3162,6 +3474,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op1_spec_lfo_sync": {
+      "target": "op1.speclfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_spec_lfo_division": {
+      "target": "op1.speclfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op1_spec_lfo_depth": {
       "target": "op1.speclfo.depth",
       "min": -99,
@@ -4051,6 +4377,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op2_spec_lfo_sync": {
+      "target": "op2.speclfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_spec_lfo_division": {
+      "target": "op2.speclfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op2_spec_lfo_depth": {
       "target": "op2.speclfo.depth",
@@ -4942,6 +5282,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op3_spec_lfo_sync": {
+      "target": "op3.speclfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_spec_lfo_division": {
+      "target": "op3.speclfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op3_spec_lfo_depth": {
       "target": "op3.speclfo.depth",
       "min": -99,
@@ -5832,6 +6186,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op4_spec_lfo_sync": {
+      "target": "op4.speclfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_spec_lfo_division": {
+      "target": "op4.speclfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op4_spec_lfo_depth": {
       "target": "op4.speclfo.depth",
       "min": -99,
@@ -5915,6 +6283,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op1_phase_flip_sync": {
+      "target": "op1.phase.flip_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_phase_flip_division": {
+      "target": "op1.phase.flip_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op1_phase_reorder": {
       "target": "op1.phase.reorder",
       "min": 0,
@@ -5928,6 +6310,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op1_phase_reorder_sync": {
+      "target": "op1.phase.reorder_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_phase_reorder_division": {
+      "target": "op1.phase.reorder_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op1_phase_jump": {
       "target": "op1.phase.jump",
@@ -5950,12 +6346,40 @@
       "curve": "log",
       "display": "hz"
     },
+    "op1_phase_drift_sync": {
+      "target": "op1.phase.drift_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_phase_drift_division": {
+      "target": "op1.phase.drift_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op1_phase_lfo_rate": {
       "target": "op1.phase_lfo.rate",
       "min": 0,
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op1_phase_lfo_sync": {
+      "target": "op1.phase_lfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_phase_lfo_division": {
+      "target": "op1.phase_lfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op1_phase_lfo_depth": {
       "target": "op1.phase_lfo.depth",
@@ -6118,6 +6542,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op2_phase_flip_sync": {
+      "target": "op2.phase.flip_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_phase_flip_division": {
+      "target": "op2.phase.flip_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op2_phase_reorder": {
       "target": "op2.phase.reorder",
       "min": 0,
@@ -6131,6 +6569,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op2_phase_reorder_sync": {
+      "target": "op2.phase.reorder_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_phase_reorder_division": {
+      "target": "op2.phase.reorder_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op2_phase_jump": {
       "target": "op2.phase.jump",
@@ -6153,12 +6605,40 @@
       "curve": "log",
       "display": "hz"
     },
+    "op2_phase_drift_sync": {
+      "target": "op2.phase.drift_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_phase_drift_division": {
+      "target": "op2.phase.drift_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op2_phase_lfo_rate": {
       "target": "op2.phase_lfo.rate",
       "min": 0,
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op2_phase_lfo_sync": {
+      "target": "op2.phase_lfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_phase_lfo_division": {
+      "target": "op2.phase_lfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op2_phase_lfo_depth": {
       "target": "op2.phase_lfo.depth",
@@ -6321,6 +6801,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op3_phase_flip_sync": {
+      "target": "op3.phase.flip_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_phase_flip_division": {
+      "target": "op3.phase.flip_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op3_phase_reorder": {
       "target": "op3.phase.reorder",
       "min": 0,
@@ -6334,6 +6828,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op3_phase_reorder_sync": {
+      "target": "op3.phase.reorder_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_phase_reorder_division": {
+      "target": "op3.phase.reorder_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op3_phase_jump": {
       "target": "op3.phase.jump",
@@ -6356,12 +6864,40 @@
       "curve": "log",
       "display": "hz"
     },
+    "op3_phase_drift_sync": {
+      "target": "op3.phase.drift_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_phase_drift_division": {
+      "target": "op3.phase.drift_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op3_phase_lfo_rate": {
       "target": "op3.phase_lfo.rate",
       "min": 0,
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op3_phase_lfo_sync": {
+      "target": "op3.phase_lfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_phase_lfo_division": {
+      "target": "op3.phase_lfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op3_phase_lfo_depth": {
       "target": "op3.phase_lfo.depth",
@@ -6524,6 +7060,20 @@
       "curve": "log",
       "display": "hz"
     },
+    "op4_phase_flip_sync": {
+      "target": "op4.phase.flip_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_phase_flip_division": {
+      "target": "op4.phase.flip_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op4_phase_reorder": {
       "target": "op4.phase.reorder",
       "min": 0,
@@ -6537,6 +7087,20 @@
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op4_phase_reorder_sync": {
+      "target": "op4.phase.reorder_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_phase_reorder_division": {
+      "target": "op4.phase.reorder_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op4_phase_jump": {
       "target": "op4.phase.jump",
@@ -6559,12 +7123,40 @@
       "curve": "log",
       "display": "hz"
     },
+    "op4_phase_drift_sync": {
+      "target": "op4.phase.drift_sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_phase_drift_division": {
+      "target": "op4.phase.drift_division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
+    },
     "op4_phase_lfo_rate": {
       "target": "op4.phase_lfo.rate",
       "min": 0,
       "max": 20000000,
       "curve": "log",
       "display": "hz"
+    },
+    "op4_phase_lfo_sync": {
+      "target": "op4.phase_lfo.sync",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_phase_lfo_division": {
+      "target": "op4.phase_lfo.division",
+      "min": 0,
+      "max": 26,
+      "curve": "linear",
+      "display": "division"
     },
     "op4_phase_lfo_depth": {
       "target": "op4.phase_lfo.depth",

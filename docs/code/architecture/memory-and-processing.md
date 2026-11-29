@@ -39,8 +39,8 @@ It never shares memory with the audio callback.
 
 ## The generated state
 
-`engine/gen/dsp.h` declares one struct. Its size is **492,900 bytes** on the
-built Linux target (481.35 KiB). The field order is fixed by the generator and is
+`engine/gen/dsp.h` declares one struct. Its size is **493,492 bytes** on the
+built Linux target (481.93 KiB). The field order is fixed by the generator and is
 part of the ABI between the generated code and the engine API. The state starts
 with per-voice parameter and node fields, then adds the part-level routing and
 macro fields, the per-voice voice allocator fields, and finally the large
@@ -131,7 +131,7 @@ The note-on, note-off and render paths are in
 
 ## Parameter storage
 
-The manifest has 2,053 parameters. The generated `type_p_alpha_dsp_params`
+The manifest has 2,201 parameters. The generated `type_p_alpha_dsp_params`
 table stores `id`, `name`, `min`, `max`, `def`, `curve`, `rate`, `display` and
 the automatable and modulatable flags. The generated `type_p_alpha_slots` table
 stores each parameter's byte offset in the state and an optional part index:
@@ -159,7 +159,7 @@ static inline int32_t *type_p_alpha_param_slot(
 this slot. `type_p_alpha_dsp_get_param_s` reads the same slot. No parameter
 write walks a switch or copies a struct.
 
-The factory init table `type_p_alpha_init` is 3,680 bytes, 460 entries of
+The factory init table `type_p_alpha_init` is 4,864 bytes, 608 entries of
 `{uint16_t id, int32_t value}`. `type_p_alpha_dsp_state_init` first zeroes the
 whole state, then writes every parameter default from
 `type_p_alpha_dsp_params[i].def`, then applies the init entries. The init table is
@@ -310,7 +310,7 @@ window before the next chunk overwrites the tap state.
 
 `paramValues_` is an array of atomic pointers into the APVTS, one per manifest
 parameter. `lastParams_` holds the last value sent to the engine. `syncParams`
-walks all 2,053 entries, rounds the atomic float to an integer, clamps to the
+walks all 2,201 entries, rounds the atomic float to an integer, clamps to the
 manifest range, and calls `engine_.setParam` only when the value changed:
 
 ```cpp
@@ -345,7 +345,7 @@ writes the base value exactly, which is why the at-rest tests are bit-exact.
 The audio thread does no allocation in the steady state. The allocations happen
 in the constructor and in `prepareToPlay`:
 
-- `Engine` allocates the 492,900-byte state once.
+- `Engine` allocates the 493,492-byte state once.
 - `RateBridge::prepare` resizes the ring and the 128 by 1,024 kernel.
 - `directBuffer_` is 32 stereo frames.
 - `scheduled_` reserves twice the host block size plus 16.

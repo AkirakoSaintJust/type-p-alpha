@@ -1354,13 +1354,23 @@ def write_state(fields: list[tuple[str, str]], out: Path) -> None:
 def write_parameters(out: Path) -> None:
     data = json.loads((ROOT / "engine" / "gen" / "params.json").read_text(encoding="utf-8"))
     params = data["params"]
+    routing = ("channel.", "low.", "high.", "level.", "delay.")
+    part_block = sum(
+        1
+        for p in params
+        if str(p["name"]).endswith(".p0") and not str(p["name"]).startswith(routing)
+    )
+    global_count = sum(
+        1 for p in params if not str(p["name"]).endswith((".p0", ".p1"))
+    )
     lines = [
         "# Parameter index",
         "",
-        "Every manifest parameter. The part block has 994 values, mirrored for",
-        "`.p0` and `.p1`, plus five per-part routing parameters outside the block and",
-        "55 global parameters. The table lists the `.p0` and global entries, and the",
-        "`.p1` entry mirrors the `.p0` layout with the engine id offset by 994.",
+        f"Every manifest parameter. The part block has {part_block:,} values, mirrored",
+        "for `.p0` and `.p1`, plus five per-part routing parameters outside the block",
+        f"and {global_count} global parameters. The table lists the `.p0` and global",
+        "entries, and the `.p1` entry mirrors the `.p0` layout with the engine id",
+        f"offset by {part_block:,}.",
         "",
         "| ID | Name | Target | Range | Default | Curve | Rate | Display | Auto | Mod |",
         "| ---: | --- | --- | --- | ---: | --- | --- | --- | --- | --- |",

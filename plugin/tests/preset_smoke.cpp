@@ -74,9 +74,10 @@ int main()
      * migration step shifts every later index and misreads an old record as an
      * even older one, so the count is pinned here. Version 18 appends the three
      * key-follow rows and has its own append step. Version 19 keeps the record
-     * length and only remaps the algorithm and waveform values. */
-    check(kP1PartParamCount == 994,
-          "the part record has the ringmod block");
+     * length and only remaps the algorithm and waveform values. Version 20
+     * appends the fixed, LFO-sync and phase-clock rows with their defaults. */
+    check(kP1PartParamCount == 1068,
+          "the part record has the ringmod block and the v20 append");
     const auto fades = lfoFadeIndices();
     check(fades[33] >= 0, "find the 34 LFO fade parameters");
     std::setvbuf(stdout, nullptr, _IONBF, 0);
@@ -295,7 +296,7 @@ int main()
         /* The version 10 record is 179 params shorter: 116 phase values, the 34
          * fades, the four operator slots, the five offset and ten absolute
          * envelope slots, and the ten ringmod values. */
-        const uint32_t oldCount = kP1PartParamCount - 3u - 10u - 116u - 19u - 34u;
+        const uint32_t oldCount = kP1PartParamCount - 74u - 3u - 10u - 116u - 19u - 34u;
         const auto oldRecord = PP_RECORD(oldCount);
         std::vector<uint8_t> oldBank(static_cast<std::size_t>(oldRecord) * 128u,
                                      0xFF);
@@ -389,7 +390,7 @@ int main()
      * library also carries a pre-macro multi bank, which is the shape the shipped
      * library used: version 16 parts with an 80-byte multi record. */
     {
-        const uint32_t oldCount = kP1PartParamCount - 3u - 10u;
+        const uint32_t oldCount = kP1PartParamCount - 74u - 3u - 10u;
         const auto oldRecord = PP_RECORD(oldCount);
         std::vector<uint8_t> bank(static_cast<std::size_t>(oldRecord) * 128u,
                                   0xFF);
@@ -497,7 +498,7 @@ int main()
         check(bases[0] > 0 && bases[4] > bases[0] && panBase > bases[4],
               "find the offset and pan envelope blocks");
 
-        const uint32_t oldCount = kP1PartParamCount - 3u - 10u - 116u - 15u - 34u;
+        const uint32_t oldCount = kP1PartParamCount - 74u - 3u - 10u - 116u - 15u - 34u;
         const auto oldRecord = PP_RECORD(oldCount);
         std::vector<uint8_t> oldBank(static_cast<std::size_t>(oldRecord) * 128u,
                                      0xFF);
@@ -595,7 +596,7 @@ int main()
                   absBases[0] > absBases[4],
               "find the absolute envelope blocks");
 
-        const uint32_t oldCount = kP1PartParamCount - 3u - 10u - 116u - 10u - 34u;
+        const uint32_t oldCount = kP1PartParamCount - 74u - 3u - 10u - 116u - 10u - 34u;
         const auto oldRecord = PP_RECORD(oldCount);
         std::vector<uint8_t> oldBank(static_cast<std::size_t>(oldRecord) * 128u,
                                      0xFF);
@@ -678,7 +679,7 @@ int main()
         };
         const int filterBase = indexOf("fenv_on.p0");
         const int modeBase = indexOf("mode.p0");
-        const auto oldCount = static_cast<uint32_t>(kP1PartParamCount - 3u - 10u - 116u - 34u - 2u);
+        const auto oldCount = static_cast<uint32_t>(kP1PartParamCount - 74u - 3u - 10u - 116u - 34u - 2u);
         const auto oldRecord = PP_RECORD(oldCount);
         std::vector<uint8_t> oldBank(static_cast<std::size_t>(oldRecord) * 128u,
                                      0xFF);
@@ -919,7 +920,7 @@ int main()
      * must keep every old value and gain the three defaults at the end. */
     {
         const uint32_t oldCount =
-            static_cast<uint32_t>(kP1PartParamCount - 3);
+            static_cast<uint32_t>(kP1PartParamCount - 74u - 3);
         const auto oldRecord = PP_RECORD(oldCount);
         std::vector<int32_t> oldParams(oldCount, 0);
         oldParams[0] = 11;
@@ -971,22 +972,21 @@ int main()
         check(algorithm > 0 && waves[0] > 0 && waves[3] > waves[0],
               "find the algorithm and waveform slots");
 
-        std::vector<int32_t> oldParams(
-            static_cast<std::size_t>(kP1PartParamCount), 0);
+        const uint32_t oldCount = static_cast<uint32_t>(kP1PartParamCount - 74u);
+        std::vector<int32_t> oldParams(static_cast<std::size_t>(oldCount), 0);
         oldParams[static_cast<std::size_t>(algorithm)] = 6;
         oldParams[static_cast<std::size_t>(waves[0])] = 10;
         oldParams[static_cast<std::size_t>(waves[1])] = 11;
         oldParams[static_cast<std::size_t>(waves[2])] = 12;
         oldParams[static_cast<std::size_t>(waves[3])] = 13;
 
-        const auto record = PP_RECORD(static_cast<uint32_t>(kP1PartParamCount));
+        const auto record = PP_RECORD(oldCount);
         std::vector<uint8_t> oldBank(
             static_cast<std::size_t>(record) * p1::PresetStore::kPartSlots,
             0xFF);
         preset_part_pack(oldBank.data(), "v18", oldParams.data(),
-                         static_cast<uint32_t>(kP1PartParamCount));
-        setRecordVersion(oldBank.data(), static_cast<uint32_t>(kP1PartParamCount),
-                         18u);
+                         oldCount);
+        setRecordVersion(oldBank.data(), oldCount, 18u);
 
         p1::PresetStore v18{kP1PartParamCount, kP1PartCount,
                             p1::partParamDefaults(), kP1PartCutoffIndex};
@@ -1001,6 +1001,38 @@ int main()
                   params[static_cast<std::size_t>(waves[2])] == 13 &&
                   params[static_cast<std::size_t>(waves[3])] == 14,
               "the version 18 wave numbers move after the half square");
+    }
+
+    /* A version 19 record keeps every index and gains the version 20 rows with
+     * their defaults, so a fixed operator starts free and a sync division
+     * starts at 1/4 rather than at zero. */
+    {
+        const uint32_t oldCount = static_cast<uint32_t>(kP1PartParamCount - 74u);
+        const auto record = PP_RECORD(oldCount);
+        std::vector<uint8_t> bank(
+            static_cast<std::size_t>(record) * p1::PresetStore::kPartSlots,
+            0xFF);
+        std::vector<int32_t> params(static_cast<std::size_t>(oldCount));
+        for (uint32_t i = 0; i < oldCount; ++i)
+            params[i] = static_cast<int32_t>(i + 1);
+        preset_part_pack(bank.data() + static_cast<std::size_t>(record) * 5u,
+                         "v19 part", params.data(), oldCount);
+        setRecordVersion(bank.data() + static_cast<std::size_t>(record) * 5u,
+                         oldCount, 19u);
+
+        p1::PresetStore v19{kP1PartParamCount, kP1PartCount,
+                            p1::partParamDefaults(), kP1PartCutoffIndex};
+        check(v19.loadPartBank(bank.data(), bank.size()),
+              "load a version 19 part bank");
+        const auto& grown = v19.partParams(5);
+        check(grown.size() == static_cast<std::size_t>(kP1PartParamCount) &&
+                  grown[0] == params[0] &&
+                  grown[static_cast<std::size_t>(oldCount) - 1u] ==
+                      params[static_cast<std::size_t>(oldCount) - 1u],
+              "a version 19 record keeps its indices");
+        check(grown[oldCount] == 0 && grown[oldCount + 1u] == 440 &&
+                  grown[oldCount + 2u] == 0 && grown[oldCount + 3u] == 9,
+              "the version 20 rows take their defaults");
     }
 
     std::printf("preset: %s\n", failures ? "FAILED" : "passed");

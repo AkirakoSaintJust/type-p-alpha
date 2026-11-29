@@ -29,7 +29,7 @@ The part bank is 128 records of
 PP_RECORD(N) = 1 + 33 + N * 4 + 4
 ```
 
-bytes. `N` is 994 for the current part block, so a record is 4,014 bytes. The
+bytes. `N` is 1,068 for the current part block, so a record is 4,310 bytes. The
 record is one version byte, a 33-byte name field, the parameters as little-endian
 `int32_t`, and a CRC-32. `0xFF` in the version byte means an empty slot.
 
@@ -50,21 +50,24 @@ return 0 on an empty slot or a CRC mismatch and leave the outputs untouched.
 
 ## The part block
 
-The part block is 994 values. It contains the four operators, the envelopes,
+The part block is 1,068 values. It contains the four operators, the envelopes,
 the LFOs, the filter, the spectral levels, the phase-map controls, the ringmod
-block and the key-follow block. The block is mirrored for `.p0` and `.p1`. Five
-per-part routing parameters (channel, low, high, level and delay) live outside
-the block and are stored in the multi record. The manifest has 2,053 parameters:
-999 `.p0` values, the same 999 `.p1` values and 55 global values. The part block
-is 994 because the five routing values are not part of it.
+block, the key-follow block and the version 20 fixed/LFO-sync/phase-clock block.
+The block is mirrored for `.p0` and `.p1`. Five per-part routing parameters
+(channel, low, high, level and delay) live outside the block and are stored in
+the multi record. The manifest has 2,201 parameters: 1,073 `.p0` values, the same
+1,073 `.p1` values and 55 global values. The part block is 1,068 because the five
+routing values are not part of it.
 
-The block is stored in manifest order. The parameter index is the part-block
-index for a `.p0` value, and the migration code uses manifest indices to find
-the blocks it must remap.
+The block is stored in spec order, not manifest order. The parameter index is the
+part-block index for a `.p0` value. The version 20 rows are listed next to their
+controls in the manifest, but `gen_params.py` and `gen_macro_targets.py` append
+them to the end of each part group, so every earlier index keeps its position and
+an old record reads without a remap.
 
 ## The version chain
 
-`PRESET_VERSION` is 19. The record version byte is the first byte of every part
+`PRESET_VERSION` is 20. The record version byte is the first byte of every part
 record. The migration chain in `PresetStore::migratePartBank` reads the version
 and the record size and applies the steps in order.
 
@@ -82,12 +85,16 @@ and the record size and applies the steps in order.
 | 17 | the 10 ringmod parameters |
 | 18 | the three key-follow parameters |
 | 19 | the half-square waveform and the two inserted algorithms |
+| 20 | the fixed-operator, LFO-sync and phase-clock blocks |
 
-The current part record is 994 values. The earlier counts are derived by
-subtracting the appended block sizes from the target, so a record without the
-key-follow block is 991, without ringmod 981, without phase 865, without fades
-831, and so on. The code pins the current count in `preset_smoke` so a future
-parameter insertion cannot silently shift the chain.
+The current part record is 1,068 values. The version 20 step appends 74 defaults:
+four fixed/Hz pairs, 21 LFO sync/division pairs (the amplitude, feedback, freq,
+spectral, phase and pitch LFOs) and 12 phase-clock sync/division pairs. The
+earlier counts are derived by subtracting the appended block sizes from the
+994-value version 19 layout, so a record without the key-follow block is 991,
+without ringmod 981, without phase 865, without fades 831, and so on. The code
+pins the current count in `preset_smoke` so a future parameter insertion cannot
+silently shift the chain.
 
 ### The value remaps
 
@@ -220,11 +227,12 @@ constants are in `PluginProcessor.cpp`.
 
 `preset_smoke` covers:
 
-- the current 994-value part record,
+- the current 1,068-value part record,
 - the 32-character name,
 - the `P1LIB3` library and the v2 file without a revision,
 - the version 6, 10, 12, 13, 14, 16 and 17 records,
 - the version 18 to 19 value remap,
+- the version 19 to 20 default append,
 - the pre-macro multi record,
 - the merge conflicts and the revision,
 - the truncated and unreadable files.
