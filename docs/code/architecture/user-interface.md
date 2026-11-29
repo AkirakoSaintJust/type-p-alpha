@@ -257,14 +257,14 @@ the right edge on every LFO card.
 ### Phase map
 
 `PhaseMapPage` has four operator columns. A column has the compact oscillator
-strip, a 90px `PhaseMapView` preview, the `shape` card, the `bp x lfo` card and
+strip, an 80px `PhaseMapView` preview, the `shape` card, the `bp x lfo` card and
 the `bp x env` card. The shape card merges the old shape and events cards: its
 first row is the on switch, the breakpoint x, the segment count, the drift and
 the drift rate, and its second row is flip, flip rate, reorder, reorder rate and
-reorder jump, with the drift, flip and reorder clock switches below. The jump
-sits with the reorder group. The map and the bp x env graph are taller because
-the controls are two rows shorter.
-`PhaseMapView` draws the composed transfer curve from the per-part snapshot. The
+reorder jump, with the `d sync`, `f sync` and `r sync` clock switches below. The
+jump sits with the reorder group. The knobs are 22px dials with 10px labels, so
+the card reads at a glance. `PhaseMapView` draws the composed transfer curve from
+the per-part snapshot. The
 green curve is the forward map and the purple segments are flipped. Locked
 segments are drawn at 35% opacity, order jumps are pink dashed verticals, the
 fixed y boundaries are faint rules, `F` is a faint polyline, and the breakpoint
@@ -272,9 +272,9 @@ is a pink vertical with the phase dot at the newest voice's phase. The view
 repaints only when the snapshot signature changes.
 
 The single shape card carries the three clock switches, and each switch swaps its
-own rate knob for a division knob, so the twelve phase clocks follow the same
-tempo and division model as the LFOs. The `bp x lfo` card below it has the normal
-LFO sync row.
+own rate knob for a `d division`, `f division` or `r division` knob, so the twelve
+phase clocks follow the same tempo and division model as the LFOs. The `bp x lfo`
+card below it has the normal LFO sync row.
 
 ### Spectra a and b
 

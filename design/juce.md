@@ -139,8 +139,8 @@ Every page fills the same height:
   absolute ratio at the depth extreme including the operator detune or the fixed
   Hz in fixed mode.
 - op phasemap: four 294 px operator columns, each with the header, a 60 px
-  oscillator strip, a 90 px live map preview, a 160 px `shape` card, a 112 px
-  `bp x lfo` card and a 207 px `bp x env` card. The cards
+  oscillator strip, an 80 px live map preview, a 172 px `shape` card, a 112 px
+  `bp x lfo` card and a 205 px `bp x env` card. The cards
   use 3 px above the map and 5 px between the rest. The column total is 673 px.
   The oscillator strip carries `ratio`, `detune`, `level` and `feedback` as
   22 px dials with the wave select beside them, and uses the operator copy, paste
@@ -150,8 +150,10 @@ Every page fills the same height:
   is off, the map draws the neutral parameter geometry and the live dot
   disappears. The shape card carries the on switch, `breakpoint x`, `segments`,
   `drift` and `drift rate` in its first row, and `flip`, `flip rate`, `reorder`,
-  `reorder rate` and `reorder jump` in its second row, with the drift, flip and
-  reorder clock switches below. The LFO card puts rate,
+  `reorder rate` and `reorder jump` in its second row, with the `d sync`, `f sync`
+  and `r sync` clock switches below. The knobs are 22 px dials with 10 px labels,
+  and each rate knob swaps for a `d division`, `f division` or `r division` knob.
+  The LFO card puts rate,
   depth, `rate fade` and `depth fade` in one row, and the envelope card is the
   signed purple graph with its rates, levels and mode dropdown.
 - op spectra a: four operator and oscillator cards across the top, a 6 px empty

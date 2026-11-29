@@ -223,18 +223,18 @@ public:
                  }),
           on_(editor.state(), params::opPhase(op, "on", part), "on"),
           bp_(editor.state(), params::opPhase(op, "bp", part),
-              "breakpoint x", 18.0f, 8.0f),
+              "breakpoint x", 22.0f, 10.0f),
           segments_(editor.state(), params::opPhase(op, "segments", part),
-                    "segments", 18.0f, 8.0f),
+                    "segments", 22.0f, 10.0f),
           drift_(editor.state(), params::opPhase(op, "drift", part), "drift",
-                 18.0f, 8.0f),
+                 22.0f, 10.0f),
           driftRate_(editor.state(), params::opPhase(op, "drift_rate", part),
-                     "drift rate", 18.0f, 8.0f),
+                     "drift rate", 22.0f, 10.0f),
           driftDivision_(editor.state(),
                          params::opPhaseClock(op, "drift", "division", part),
-                         "division", 18.0f, 8.0f),
+                         "d division", 22.0f, 10.0f),
           driftSync_(editor.state(),
-                     params::opPhaseClock(op, "drift", "sync", part), "drift")
+                     params::opPhaseClock(op, "drift", "sync", part), "d sync")
     {
         addAndMakeVisible(on_);
         addAndMakeVisible(bp_);
@@ -251,7 +251,7 @@ public:
         for (std::size_t i = 0; i < knobs_.size(); ++i) {
             knobs_[i] = std::make_unique<ParamKnob>(
                 editor.state(), params::opPhase(op, fields[i], part), labels[i],
-                18.0f, 8.0f);
+                22.0f, 10.0f);
             addAndMakeVisible(*knobs_[i]);
         }
         static constexpr const char* clocks[2] = {"flip", "reorder"};
@@ -260,11 +260,13 @@ public:
                 std::make_unique<ParamKnob>(
                     editor.state(),
                     params::opPhaseClock(op, clocks[i], "division", part),
-                    "division", 18.0f, 8.0f);
+                    clocks[i][0] == 'f' ? "f division" : "r division",
+                    22.0f, 10.0f);
             addAndMakeVisible(*divisions_[static_cast<std::size_t>(i)]);
             syncs_[static_cast<std::size_t>(i)] = std::make_unique<P1Toggle>(
                 editor.state(),
-                params::opPhaseClock(op, clocks[i], "sync", part), clocks[i]);
+                params::opPhaseClock(op, clocks[i], "sync", part),
+                clocks[i][0] == 'f' ? "f sync" : "r sync");
             addAndMakeVisible(*syncs_[static_cast<std::size_t>(i)]);
         }
         setHeaderTrailingWidth(48);
@@ -276,7 +278,7 @@ public:
         P1Card::resized();
         auto area = contentArea();
         area.removeFromTop(2);
-        auto shapeRow = area.removeFromTop(54);
+        auto shapeRow = area.removeFromTop(60);
         const int shapeCell = shapeRow.getWidth() / 4;
         bp_.setBounds(shapeRow.removeFromLeft(shapeCell));
         segments_.setBounds(shapeRow.removeFromLeft(shapeCell));
@@ -284,7 +286,7 @@ public:
         driftRate_.setBounds(shapeRow);
         driftDivision_.setBounds(driftRate_.getBounds());
         area.removeFromTop(3);
-        auto eventRow = area.removeFromTop(54);
+        auto eventRow = area.removeFromTop(60);
         const int eventCell = eventRow.getWidth() / 5;
         for (int i = 0; i < 5; ++i)
             knobs_[static_cast<std::size_t>(i)]->setBounds(
@@ -296,7 +298,7 @@ public:
         area.removeFromTop(3);
         auto syncRow = area.removeFromTop(18);
         driftSync_.setBounds(syncRow.removeFromLeft(86));
-        syncs_[0]->setBounds(syncRow.removeFromLeft(82));
+        syncs_[0]->setBounds(syncRow.removeFromLeft(88));
         syncs_[1]->setBounds(syncRow);
         on_.setBounds(headerTrailingBounds());
     }
@@ -466,9 +468,9 @@ public:
         header_.setBounds(area.removeFromTop(26));
         osc_.setBounds(area.removeFromTop(60));
         area.removeFromTop(3);
-        map_.setBounds(area.removeFromTop(90));
+        map_.setBounds(area.removeFromTop(80));
         area.removeFromTop(5);
-        shape_.setBounds(area.removeFromTop(160));
+        shape_.setBounds(area.removeFromTop(172));
         area.removeFromTop(5);
         lfo_.setBounds(area.removeFromTop(112));
         area.removeFromTop(5);

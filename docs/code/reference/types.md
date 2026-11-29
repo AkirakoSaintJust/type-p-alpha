@@ -52,9 +52,9 @@ field index in `state-fields.md`.
 | `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:269` | 2 |  |
 | `PhaseMapView` | class | `plugin/juce/PagesPhase.cpp:31` | 6 | The static parameter preview is the fallback until the part's map has been seeded. Once the engine publishes one, the same plot uses the real composed geometry and the newest voice's mapped phase. |
 | `PhaseShapeCard` | class | `plugin/juce/PagesPhase.cpp:212` | 10 |  |
-| `PhaseEnvelopeCard` | class | `plugin/juce/PagesPhase.cpp:331` | 5 |  |
-| `PhaseColumn` | class | `plugin/juce/PagesPhase.cpp:421` | 9 |  |
-| `PhaseMapPage` | class | `plugin/juce/PagesPhase.cpp:512` | 2 |  |
+| `PhaseEnvelopeCard` | class | `plugin/juce/PagesPhase.cpp:333` | 5 |  |
+| `PhaseColumn` | class | `plugin/juce/PagesPhase.cpp:423` | 9 |  |
+| `PhaseMapPage` | class | `plugin/juce/PagesPhase.cpp:514` | 2 |  |
 | `SpringSlider` | class | `plugin/juce/PagesSpectral.cpp:83` | 7 |  |
 | `MaskRow` | class | `plugin/juce/PagesSpectral.cpp:179` | 2 |  |
 | `MorphEnvelopeCard` | class | `plugin/juce/PagesSpectral.cpp:231` | 5 |  |
@@ -968,7 +968,7 @@ Methods:
 
 ### `PhaseShapeCard`
 
-`class` at `plugin/juce/PagesPhase.cpp:212` through line 329.
+`class` at `plugin/juce/PagesPhase.cpp:212` through line 331.
 
 Fields and enumerators:
 
@@ -991,7 +991,7 @@ Methods:
 
 ### `PhaseEnvelopeCard`
 
-`class` at `plugin/juce/PagesPhase.cpp:331` through line 419.
+`class` at `plugin/juce/PagesPhase.cpp:333` through line 421.
 
 Fields and enumerators:
 
@@ -1009,7 +1009,7 @@ Methods:
 
 ### `PhaseColumn`
 
-`class` at `plugin/juce/PagesPhase.cpp:421` through line 510.
+`class` at `plugin/juce/PagesPhase.cpp:423` through line 512.
 
 Fields and enumerators:
 
@@ -1032,7 +1032,7 @@ Methods:
 
 ### `PhaseMapPage`
 
-`class` at `plugin/juce/PagesPhase.cpp:512` through line 547.
+`class` at `plugin/juce/PagesPhase.cpp:514` through line 549.
 
 Fields and enumerators:
 

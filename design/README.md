@@ -437,8 +437,8 @@ select and `bipolar` switch below.
 ### Op phasemap
 
 Four borderless columns, each with the operator name, copy and paste, and the mute
-switch, then a 60 px oscillator strip, a 90 px composed map preview, a 160 px
-`shape` card, a 112 px `bp x lfo` card and a 207 px `bp x env` card. The cards use
+switch, then a 60 px oscillator strip, an 80 px composed map preview, a 172 px
+`shape` card, a 112 px `bp x lfo` card and a 205 px `bp x env` card. The cards use
 3 px above the map and 5 px between the rest. The
 oscillator strip carries `ratio`, `detune`, `level` and `feedback` as 22 px dials
 with the wave select beside them, and uses the operator copy and paste. The map
@@ -447,14 +447,16 @@ locked segments at 35% opacity, a pink dashed vertical at each order jump, a fai
 `F` polyline, the pink breakpoint vertical and a white dot at the newest voice's
 phase. It has no caption row. The map does not take a drag.
 
-The `shape` card holds `on` in its header. Its first row puts `breakpoint x`,
+The `shape` card holds `on` in its header. Its knobs are 22 px dials with 10 px
+labels, so the card reads at a glance. Its first row puts `breakpoint x`,
 `segments`, `drift` and `drift rate` across four cells. Its second row puts
 `flip`, `flip rate`, `reorder`, `reorder rate` and `reorder jump` across five
 cells, so the reorder group stays together. A row of three clock switches closes
-the card: `drift`, `flip` and `reorder`. The `bp x lfo` card puts rate, depth,
-`rate fade` and `depth fade` in one compact row of 22 px dials, with the wave
-select and `bipolar` below. The `bp x env` card is the signed envelope with a
-46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`, `rl`, the mode dropdown and
+the card: `d sync`, `f sync` and `r sync`, and each rate knob swaps for a
+`d division`, `f division` or `r division` knob. The `bp x lfo` card puts rate,
+depth, `rate fade` and `depth fade` in one compact row of 22 px dials, with the
+wave select and `bipolar` below. The `bp x env` card is the signed envelope with
+a 46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`, `rl`, the mode dropdown and
 `on`, with 2 px between the rows. All three cards carry `copy` and `paste` in
 their headers, and the operator header copies and pastes the whole operator.
 
