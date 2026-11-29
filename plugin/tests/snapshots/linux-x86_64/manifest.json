@@ -12,7 +12,7 @@
     },
     "editor-envelope-loops.png": {
       "height": 985,
-      "sha256": "7ab603d1e697d6085c198c7fd2e2b4464b3dc79089f9f91450d6a1233f89171c",
+      "sha256": "0d296e082dd84ede71b6c59dea05a1d6a6c327931aa115353a66617a6acd8aad",
       "width": 1240
     },
     "editor-half.png": {
@@ -52,22 +52,22 @@
     },
     "editor-op-spectra-mod-levels.png": {
       "height": 985,
-      "sha256": "8d906ea950371124faac1550c2e8f50f742d45b87637be6135484d5d8370c607",
+      "sha256": "2080d9d43a1952ceffcdac52e3274bb7bdd75e22760859827c2d6aab65c90844",
       "width": 1240
     },
     "editor-op-spectra-mod-ranges.png": {
       "height": 985,
-      "sha256": "a11e13ab30f55738ab24ae99fb376d7bb6592ca04de74fa8d8074ffda570a52c",
+      "sha256": "d8b4a55bb56c890aa00169a14943039807f29c39d968d7f1cab95970c7061d49",
       "width": 1240
     },
     "editor-op-spectra-mod.png": {
       "height": 985,
-      "sha256": "7c80e15bf67cf4d503d53de42377b90c97cf2e70c39c7efe3505fbaa0830bfd6",
+      "sha256": "c1aa7a07afd0ae7f2998d1f7bd2bb58a50a07e0091edf941ef4b1c39c05e934a",
       "width": 1240
     },
     "editor-operator-envs.png": {
       "height": 985,
-      "sha256": "097f762e4e885910c9f0aa67452aaf901673f0ea888ef369c0084e3a22224f96",
+      "sha256": "ef97e2f5cd0f31ec96e001993aa572aa85695c9811a0b1d68acb5043722adb31",
       "width": 1240
     },
     "editor-operator-lfos-fades.png": {
@@ -82,17 +82,17 @@
     },
     "editor-operator-spectra-b.png": {
       "height": 985,
-      "sha256": "01432b523fa11f47ef5c443291e880eb235a210df91aaeb11ae9f4c6cc115831",
+      "sha256": "4b7f0b5bf33c1bbf7b1a21d37788ae2e5ca950e4f49e63b6a501e858c76b70ae",
       "width": 1240
     },
     "editor-operator-spectra-levels.png": {
       "height": 985,
-      "sha256": "5f641865dee44cf1c26110d9cece2e4d7a9701113054f16a18e4b9efd8a7c2ce",
+      "sha256": "7c44942306045a276645a95c6e39e379a63165c62cc96876f4b5fd70c5fbbeeb",
       "width": 1240
     },
     "editor-operator-spectra.png": {
       "height": 985,
-      "sha256": "a7ae401a16f23ff40951701df7d5833e81533ca90f12dc14debeb6ce29bd90c1",
+      "sha256": "e08fb2505245dd56af7b81325631b5ec016374bbe35b8811897591824e1fb615",
       "width": 1240
     },
     "editor-part-params-loops.png": {

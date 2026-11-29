@@ -1280,6 +1280,8 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
     switch (section) {
     case PluginEditor::OperatorSection::oscillator:
         add(p1::params::opRatio(op, part));
+        add(p1::params::opFixed(op, part));
+        add(p1::params::opFixedHz(op, part));
         add(p1::params::opDetune(op, part));
         add(p1::params::opWaveform(op, part));
         add(p1::params::opLevel(op, part));

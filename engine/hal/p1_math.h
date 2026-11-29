@@ -194,6 +194,16 @@ P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)
     return mip;
 }
 
+/* Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the
+ * 48 kHz core. 0 Hz (and anything negative) is exactly 0, which is the fixed
+ * operator's phase-offset mode. The result stays below 2^32 up to 20 kHz. */
+P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)
+{
+    if (hz <= 0)
+        return 0u;
+    return (uint32_t)(((uint64_t)(uint32_t)hz << 32) / 48000u);
+}
+
 /* ------------------------------------------------------ key scaling (key-follow) */
 /* The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to
  * `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave).

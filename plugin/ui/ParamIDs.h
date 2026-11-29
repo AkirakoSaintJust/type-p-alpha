@@ -61,6 +61,14 @@ inline juce::String opRatio(int op, int part)
 {
     return withPart(opBase(op, "_ratio"), part);
 }
+inline juce::String opFixed(int op, int part)
+{
+    return withPart(opBase(op, "_fixed"), part);
+}
+inline juce::String opFixedHz(int op, int part)
+{
+    return withPart(opBase(op, "_fixed_hz"), part);
+}
 inline juce::String opDetune(int op, int part)
 {
     return withPart(opBase(op, "_detune"), part);

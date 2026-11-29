@@ -205,6 +205,10 @@ juce::String formatParamValue(const P1ParamSpec& spec, double value)
         const double st = value * 12.0 / 32768.0;
         return (st > 0.0 ? "+" : "") + juce::String(st, 2) + "st";
     }
+    if (display == "fixed_hz") {
+        const int hz = juce::jlimit(0, 20000, v);
+        return juce::String(hz) + "Hz";
+    }
     if (display == "hz") {
         const double hz = value * 48000.0 / 4294967296.0;
         return juce::String(hz, hz < 1.0 ? 2 : 1) + "Hz";

@@ -381,6 +381,38 @@ TypePAlphaAudioProcessor::createLayout()
         const int high = spec.max > spec.min ? spec.max : spec.min + 1;
         const int def = juce::jlimit(low, high, spec.def);
         const auto display = juce::String(spec.display);
+        /* A fixed frequency is 0 at the bottom, then logarithmic from 1 Hz to
+         * 20 kHz, so the low end stays easy to set and 0 is an exact stop. */
+        if (display == "fixed_hz") {
+            auto range = juce::NormalisableRange<float>(
+                0.0f, 20000.0f,
+                [](float, float, float value) {
+                    return value <= 0.0f
+                               ? 0.0f
+                               : std::pow(20000.0f, value);
+                },
+                [](float, float, float value) {
+                    return value <= 0.0f
+                               ? 0.0f
+                               : std::log(value) / std::log(20000.0f);
+                },
+                [](float, float, float value) {
+                    return std::round(value);
+                });
+            auto attributes = juce::AudioParameterFloatAttributes()
+                                  .withAutomatable(spec.automatable)
+                                  .withStringFromValueFunction([spec](float value, int) {
+                                      return p1::ui::formatParamValue(spec, value);
+                                  })
+                                  .withValueFromStringFunction([spec](const juce::String& text) {
+                                      return static_cast<float>(
+                                          p1::ui::parseParamValue(spec, text));
+                                  });
+            layout.add(std::make_unique<juce::AudioParameterFloat>(
+                juce::ParameterID{spec.id, 1}, spec.name, range,
+                static_cast<float>(def), attributes));
+            continue;
+        }
         /* The LFO rates are log parameters. The raw value is a Q32 phase
          * increment, so a linear range puts 4 Hz in the bottom two percent of the
          * knob. The custom range keeps 0 as the off stop and maps 0.01 Hz to

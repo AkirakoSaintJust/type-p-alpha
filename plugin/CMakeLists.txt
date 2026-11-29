@@ -185,6 +185,12 @@ target_include_directories(pitch_envelope PRIVATE "${P1_GENERATED_DIR}")
 add_dependencies(pitch_envelope p1_params)
 add_test(NAME pitch_envelope COMMAND pitch_envelope)
 
+add_executable(fixed_operator tests/fixed_operator.cpp)
+target_link_libraries(fixed_operator PRIVATE p1_engine)
+target_include_directories(fixed_operator PRIVATE "${P1_GENERATED_DIR}")
+add_dependencies(fixed_operator p1_params)
+add_test(NAME fixed_operator COMMAND fixed_operator)
+
 add_executable(operator_lfos tests/operator_lfos.cpp)
 target_link_libraries(operator_lfos PRIVATE p1_engine)
 target_include_directories(operator_lfos PRIVATE "${P1_GENERATED_DIR}")

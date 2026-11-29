@@ -219,9 +219,12 @@ The ringmod card is described below.
 
 `OperatorsPage` has four `OpColumn`s. Each column has the oscillator card, the
 amplitude envelope card, the feedback envelope card, the amplitude LFO card and
-the feedback LFO card. The oscillator card has ratio, detune, level, feedback and
-the wave select. The envelope cards draw the `P1Envelope` graph. The LFO cards
-draw a wave preview and the rate, depth, fade, wave and mode controls.
+the feedback LFO card. The oscillator card has a fixed toggle, ratio or frequency,
+detune, level, feedback and the wave select. In fixed mode the ratio knob becomes
+the frequency knob (0 Hz, then logarithmic to 20 kHz) and detune dims. The phase
+page's compact oscillator strip follows the same mode. The envelope cards draw
+the `P1Envelope` graph. The LFO cards draw a wave preview and the rate, depth,
+fade, wave and mode controls.
 
 ### Operator LFOs
 

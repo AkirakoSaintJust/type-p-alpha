@@ -81,6 +81,7 @@ public:
         spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
         amp_.tick();
         fb_.tick();
+        osc_.tick();
         header_.tick();
         repaint();
     }

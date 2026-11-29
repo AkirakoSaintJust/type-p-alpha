@@ -8,15 +8,15 @@ Every tracked source and build file, with its line count and role.
 | `docker/build.ps1` | 36 | PowerShell | Linux container build |
 | `docker/build.sh` | 37 | shell | Linux container build |
 | `engine/gen/cc_map.h` | 771 | C/C++ header | The fixed cc -> param map (roadmap §6.11.4): one CC per exposed param, ascending from CC_BASE, skipping the reserved CCs |
-| `engine/gen/dsp.h` | 2380 | C/C++ header | generated state struct, parameter table, slot table and engine API |
+| `engine/gen/dsp.h` | 2376 | C/C++ header | generated state struct, parameter table, slot table and engine API |
 | `engine/gen/math_tables.h` | 217 | C/C++ header | generated fixed-point tables for the 48 kHz core |
 | `engine/gen/naive_wave.h` | 915 | C/C++ header | The classic oscillator shapes, Q15 |
 | `engine/gen/tables.c` | 4 | C | generated algorithm routing weights |
 | `engine/gen/tables.h` | 6 | C/C++ header | generated routing table declaration |
-| `engine/gen/type_p_alpha_dsp.c` | 15324 | C | generated parameter table, init table, note allocation and render code |
+| `engine/gen/type_p_alpha_dsp.c` | 15344 | C | generated parameter table, init table, note allocation and render code |
 | `engine/gen/wave_harmonics.h` | 25 | C/C++ header | generated harmonic magnitude table for the 14 waves |
 | `engine/gen/wavetable.h` | 2964 | C/C++ header | generated 14-waveform oscillator union, additive bank included |
-| `engine/hal/p1_math.h` | 365 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
+| `engine/hal/p1_math.h` | 375 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
 | `engine/hal/spectral.h` | 293 | C/C++ header | additive spectral bank generator, morph reader and crossfade |
 | `engine/runtime/macro_apply.h` | 187 | C/C++ header | per-voice macro offsets for the velocity source |
 | `engine/runtime/presets.c` | 261 | C | preset record layout, CRC and bank pack functions |
@@ -25,7 +25,7 @@ Every tracked source and build file, with its line count and role.
 | `engine/runtime/synth_midi.h` | 39 | C/C++ header | MIDI handler interface, context and callback table |
 | `manual/build.py` | 145 | Python | manual pipeline |
 | `manual/figures.py` | 45 | Python | manual pipeline |
-| `plugin/CMakeLists.txt` | 296 | CMake | project source |
+| `plugin/CMakeLists.txt` | 302 | CMake | project source |
 | `plugin/engine/Engine.cpp` | 251 | C++ | engine interface implementation, parameter writes and phase-map snapshot copy |
 | `plugin/engine/Engine.hpp` | 67 | C++ header | C++ interface over the generated state, phase-map snapshot and render call |
 | `plugin/engine/MidiBridge.cpp` | 77 | C++ | MIDI bridge implementation and the engine callback table |
@@ -37,15 +37,15 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/CMakeLists.txt` | 212 | CMake | JUCE host, editor, pages and processor |
 | `plugin/juce/MacroLaw.h` | 61 | C/C++ header | macro source and destination laws and the target table view |
 | `plugin/juce/Pages.cpp` | 275 | C++ | patch settings page, part cards and voice mode |
-| `plugin/juce/Pages.h` | 428 | C/C++ header | shared page base, card frame and page factory declarations |
+| `plugin/juce/Pages.h` | 463 | C/C++ header | shared page base, card frame and page factory declarations |
 | `plugin/juce/PagesFxMod.cpp` | 848 | C++ | part filter, envelopes, follow and ring-modulation cards |
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
-| `plugin/juce/PagesOperators.cpp` | 277 | C++ | operator oscillator, envelope and LFO columns |
-| `plugin/juce/PagesPhase.cpp` | 554 | C++ | phase-map page, transfer-curve view and phase controls |
+| `plugin/juce/PagesOperators.cpp` | 278 | C++ | operator oscillator, envelope and LFO columns |
+| `plugin/juce/PagesPhase.cpp` | 584 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 992 | C++ | spectral a/b editors, spectral modulation page and displays |
-| `plugin/juce/PluginEditor.cpp` | 1810 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
+| `plugin/juce/PluginEditor.cpp` | 1812 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
 | `plugin/juce/PluginEditor.h` | 147 | C/C++ header | JUCE editor declaration and page state |
-| `plugin/juce/PluginProcessor.cpp` | 1191 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
+| `plugin/juce/PluginProcessor.cpp` | 1223 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
 | `plugin/juce/PluginProcessor.h` | 192 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
 | `plugin/juce/VolumeLaw.h` | 60 | C/C++ header | master volume fader law and dB text |
 | `plugin/preset/CutoffLaw.h` | 55 | C/C++ header | cutoff position law and the old-to-new conversion |
@@ -86,12 +86,12 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tools/preset_order.py` | 72 | Python | parameter, macro, token and snapshot tools |
 | `plugin/tools/ratio.py` | 50 | Python | parameter, macro, token and snapshot tools |
 | `plugin/tools/snapshot_check.py` | 207 | Python | parameter, macro, token and snapshot tools |
-| `plugin/ui/ParamIDs.h` | 432 | C/C++ header | generated parameter id helpers |
+| `plugin/ui/ParamIDs.h` | 440 | C/C++ header | generated parameter id helpers |
 | `plugin/ui/SpectrumAnalysis.cpp` | 44 | C++ | wavetable harmonic analysis for the spectral editor |
 | `plugin/ui/SpectrumAnalysis.h` | 13 | C/C++ header | wavetable harmonic analysis interface |
 | `plugin/ui/Theme.cpp` | 248 | C++ | font loading, palette and the panel look and feel |
 | `plugin/ui/Theme.h` | 60 | C/C++ header | font, colour and look-and-feel declarations |
-| `plugin/ui/Widgets.cpp` | 2352 | C++ | panel widget painting, parameter binding and edit gestures |
+| `plugin/ui/Widgets.cpp` | 2356 | C++ | panel widget painting, parameter binding and edit gestures |
 | `plugin/ui/Widgets.h` | 451 | C/C++ header | panel widget declarations: cards, knobs, toggles, bars and scopes |
 | `tools/audit_modules.py` | 135 | Python | wavetable and maths table generators |
 | `tools/gen_code_docs.py` | 1588 | Python | wavetable and maths table generators |

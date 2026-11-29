@@ -87,6 +87,26 @@ per-sample body is one add. The selected mip is also block-derived and copied to
 the oscillator. The phasor's own `ph_phase_x` (the unmapped sum) is left unused
 in the shipped graph, and the generated line is cast to `(void)`.
 
+## Fixed operators
+
+Each operator has a fixed toggle and a frequency from 0 to 20 kHz. In fixed mode
+`step` comes from `p1_hz_to_inc(fixed_hz)` instead of the note increment, and the
+part pitch input, detune, transpose, bend and unison detune are ignored. The
+per-operator freq LFO still scales the fixed frequency because it is wired to the
+phasor's separate `dlfo` input. The part pitch envelope is skipped with the part
+pitch LFO.
+
+At exactly 0 Hz the step is 0 and the oscillator is replaced by a constant
+full-scale sample (`dcsrc`). The amplitude envelope and total level then become
+the phase signal: a static envelope is a constant phase offset, and a moving
+envelope is a frequency/ratio envelope. The offset wraps modulo one cycle at the
+target, as any phase offset does.
+
+The feedback tap adds to that emitted DC at 0 Hz (`dcbias`) instead of the phase
+accumulator, so feedback biases the operator's own static phase offset. The
+result wraps modulo one cycle, so the feedback level sweeps the offset through
+the cycle; the negative feedback family walks it the other way.
+
 The phase-map node sits after the accumulator and before the FM offset. It reads
 the pre-FM `acc` phase and returns a warped phase in the same Q32 domain. The
 `phase_add` node then forms `padd_phase = mapped + (sum << 20)`, and the
@@ -401,3 +421,6 @@ reference on the 140-scenario battery.
   the output gate follows the carriers, so it does not sound on its own.
 - Ring product: not oversampled. The 6× half-square/saw texture is an
   audio-rate sideband source, not a slow gate, and high notes can fold.
+- Fixed 0 Hz as a carrier: the output is DC. The post-block DC blocker removes
+  most of it, but the quantised pole settles at a small offset rather than
+  exactly zero. Use a fixed 0 Hz operator as a modulator.

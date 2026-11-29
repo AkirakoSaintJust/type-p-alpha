@@ -375,7 +375,11 @@ private:
 class CompactOscillator : public juce::Component {
 public:
     CompactOscillator(PluginEditor& editor, int op, int part)
-        : ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f),
+        : editor_(editor),
+          op_(op),
+          part_(part),
+          ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f),
+          fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 22.0f),
           detune_(editor.state(), params::opDetune(op, part), "detune", 22.0f),
           level_(editor.state(), params::opLevel(op, part), "level", 22.0f),
           feedback_(editor.state(), params::opFeedback(op, part), "feedback",
@@ -384,10 +388,19 @@ public:
                 params::waveNames())
     {
         addAndMakeVisible(ratio_);
+        addAndMakeVisible(fixedHz_);
         addAndMakeVisible(detune_);
         addAndMakeVisible(level_);
         addAndMakeVisible(feedback_);
         addAndMakeVisible(wave_);
+        updateFixedMode();
+    }
+
+    void tick()
+    {
+        if ((getParam(editor_, params::opFixed(op_, part_)) > 0.5) !=
+            fixedMode_)
+            updateFixedMode();
     }
 
     void resized() override
@@ -397,7 +410,9 @@ public:
         auto waveArea = area.removeFromRight(70);
         area.removeFromRight(6);
         const int cell = area.getWidth() / 4;
-        ratio_.setBounds(area.removeFromLeft(cell));
+        auto first = area.removeFromLeft(cell);
+        ratio_.setBounds(first);
+        fixedHz_.setBounds(first);
         detune_.setBounds(area.removeFromLeft(cell));
         level_.setBounds(area.removeFromLeft(cell));
         feedback_.setBounds(area.removeFromLeft(cell));
@@ -415,11 +430,25 @@ public:
     }
 
 private:
+    void updateFixedMode()
+    {
+        fixedMode_ = getParam(editor_, params::opFixed(op_, part_)) > 0.5;
+        ratio_.setVisible(!fixedMode_);
+        fixedHz_.setVisible(fixedMode_);
+        detune_.setEnabled(!fixedMode_);
+        detune_.setAlpha(fixedMode_ ? 0.35f : 1.0f);
+    }
+
+    PluginEditor& editor_;
+    int op_ = 0;
+    int part_ = 0;
     ParamKnob ratio_;
+    ParamKnob fixedHz_;
     ParamKnob detune_;
     ParamKnob level_;
     ParamKnob feedback_;
     ParamChoice wave_;
+    bool fixedMode_ = false;
 };
 
 class PhaseColumn : public juce::Component {
@@ -491,6 +520,7 @@ public:
     void tick()
     {
         header_.tick();
+        osc_.tick();
         map_.tick();
         env_.tick();
     }

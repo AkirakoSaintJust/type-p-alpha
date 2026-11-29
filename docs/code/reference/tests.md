@@ -10,6 +10,7 @@ explains what each layer proves and how to run it.
 | `feedback_envelope` | `feedback_envelope` | `plugin/tests/feedback_envelope.cpp` |
 | `filter_envelope` | `filter_envelope` | `plugin/tests/filter_envelope.cpp` |
 | `filter_law` | `filter_law` | `plugin/tests/filter_law.cpp` |
+| `fixed_operator` | `fixed_operator` | `plugin/tests/fixed_operator.cpp` |
 | `lfo_fades` | `lfo_fades` | `plugin/tests/lfo_fades.cpp` |
 | `linux_daws` | `sh` | `plugin/tests/linux_daws.sh` |
 | `operator_lfos` | `operator_lfos` | `plugin/tests/operator_lfos.cpp` |

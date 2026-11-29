@@ -1652,7 +1652,6 @@ typedef struct type_p_alpha_state {
     int32_t op4_velamp_cv_x[NVOICE];
     int32_t op4_ampvel_cv_x[NVOICE];
     int32_t op4_dlfo_cv_x[NVOICE];
-    int32_t op4_dsum_cv_x[NVOICE];
     int32_t op4_fblfo_cv_x[NVOICE];
     int32_t op4_fbenv_cv_x[NVOICE];
     int32_t op4_fbenv_active_x[NVOICE];
@@ -1670,7 +1669,6 @@ typedef struct type_p_alpha_state {
     int32_t op3_velamp_cv_x[NVOICE];
     int32_t op3_ampvel_cv_x[NVOICE];
     int32_t op3_dlfo_cv_x[NVOICE];
-    int32_t op3_dsum_cv_x[NVOICE];
     int32_t op3_fblfo_cv_x[NVOICE];
     int32_t op3_fbenv_cv_x[NVOICE];
     int32_t op3_fbenv_active_x[NVOICE];
@@ -1688,7 +1686,6 @@ typedef struct type_p_alpha_state {
     int32_t op2_velamp_cv_x[NVOICE];
     int32_t op2_ampvel_cv_x[NVOICE];
     int32_t op2_dlfo_cv_x[NVOICE];
-    int32_t op2_dsum_cv_x[NVOICE];
     int32_t op2_fblfo_cv_x[NVOICE];
     int32_t op2_fbenv_cv_x[NVOICE];
     int32_t op2_fbenv_active_x[NVOICE];
@@ -1706,7 +1703,6 @@ typedef struct type_p_alpha_state {
     int32_t op1_velamp_cv_x[NVOICE];
     int32_t op1_ampvel_cv_x[NVOICE];
     int32_t op1_dlfo_cv_x[NVOICE];
-    int32_t op1_dsum_cv_x[NVOICE];
     int32_t op1_fblfo_cv_x[NVOICE];
     int32_t op1_fbenv_cv_x[NVOICE];
     int32_t op1_fbenv_active_x[NVOICE];
@@ -7890,7 +7886,6 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_velamp_cv_x (S->op4_velamp_cv_x)
 #define op4_ampvel_cv_x (S->op4_ampvel_cv_x)
 #define op4_dlfo_cv_x (S->op4_dlfo_cv_x)
-#define op4_dsum_cv_x (S->op4_dsum_cv_x)
 #define op4_fblfo_cv_x (S->op4_fblfo_cv_x)
 #define op4_fbenv_cv_x (S->op4_fbenv_cv_x)
 #define op4_fbenv_active_x (S->op4_fbenv_active_x)
@@ -7908,7 +7903,6 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_velamp_cv_x (S->op3_velamp_cv_x)
 #define op3_ampvel_cv_x (S->op3_ampvel_cv_x)
 #define op3_dlfo_cv_x (S->op3_dlfo_cv_x)
-#define op3_dsum_cv_x (S->op3_dsum_cv_x)
 #define op3_fblfo_cv_x (S->op3_fblfo_cv_x)
 #define op3_fbenv_cv_x (S->op3_fbenv_cv_x)
 #define op3_fbenv_active_x (S->op3_fbenv_active_x)
@@ -7926,7 +7920,6 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_velamp_cv_x (S->op2_velamp_cv_x)
 #define op2_ampvel_cv_x (S->op2_ampvel_cv_x)
 #define op2_dlfo_cv_x (S->op2_dlfo_cv_x)
-#define op2_dsum_cv_x (S->op2_dsum_cv_x)
 #define op2_fblfo_cv_x (S->op2_fblfo_cv_x)
 #define op2_fbenv_cv_x (S->op2_fbenv_cv_x)
 #define op2_fbenv_active_x (S->op2_fbenv_active_x)
@@ -7944,7 +7937,6 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_velamp_cv_x (S->op1_velamp_cv_x)
 #define op1_ampvel_cv_x (S->op1_ampvel_cv_x)
 #define op1_dlfo_cv_x (S->op1_dlfo_cv_x)
-#define op1_dsum_cv_x (S->op1_dsum_cv_x)
 #define op1_fblfo_cv_x (S->op1_fblfo_cv_x)
 #define op1_fbenv_cv_x (S->op1_fbenv_cv_x)
 #define op1_fbenv_active_x (S->op1_fbenv_active_x)
@@ -8919,8 +8911,6 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     (int32_t)(((int64_t)depth_eff *
                         (int32_t)(op4_dlfo_depth_level[v] >> 15)) >> 16));
         }
-        /* control-rate summer: add the two control inputs. */
-        op4_dsum_cv_x[v] = psum_cv_x[v] + op4_dlfo_cv_x[v];
         /* Low-frequency oscillator (control rate): phase advances by `rate` per sample
            (`rate * CONTROL_BLOCK` per control tick, where CONTROL_BLOCK is the emitted
            macro), and the output is a `p1_wave` waveform scaled by `depth` in the target
@@ -9616,8 +9606,6 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     (int32_t)(((int64_t)depth_eff *
                         (int32_t)(op3_dlfo_depth_level[v] >> 15)) >> 16));
         }
-        /* control-rate summer: add the two control inputs. */
-        op3_dsum_cv_x[v] = psum_cv_x[v] + op3_dlfo_cv_x[v];
         /* Low-frequency oscillator (control rate): phase advances by `rate` per sample
            (`rate * CONTROL_BLOCK` per control tick, where CONTROL_BLOCK is the emitted
            macro), and the output is a `p1_wave` waveform scaled by `depth` in the target
@@ -10313,8 +10301,6 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     (int32_t)(((int64_t)depth_eff *
                         (int32_t)(op2_dlfo_depth_level[v] >> 15)) >> 16));
         }
-        /* control-rate summer: add the two control inputs. */
-        op2_dsum_cv_x[v] = psum_cv_x[v] + op2_dlfo_cv_x[v];
         /* Low-frequency oscillator (control rate): phase advances by `rate` per sample
            (`rate * CONTROL_BLOCK` per control tick, where CONTROL_BLOCK is the emitted
            macro), and the output is a `p1_wave` waveform scaled by `depth` in the target
@@ -11010,8 +10996,6 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     (int32_t)(((int64_t)depth_eff *
                         (int32_t)(op1_dlfo_depth_level[v] >> 15)) >> 16));
         }
-        /* control-rate summer: add the two control inputs. */
-        op1_dsum_cv_x[v] = psum_cv_x[v] + op1_dlfo_cv_x[v];
         /* Low-frequency oscillator (control rate): phase advances by `rate` per sample
            (`rate * CONTROL_BLOCK` per control tick, where CONTROL_BLOCK is the emitted
            macro), and the output is a `p1_wave` waveform scaled by `depth` in the target
@@ -11352,7 +11336,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op4_dlfo_depth_step[v] = p1_fade_step(op4_dlfo_depth_fade[voice_part[v]]);
         op4_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 4) : 65536u);
         op4_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 4, 65536) : 0);
-        op4_ph_step[v] = (uint32_t)(((int64_t)op4_ph_inc[v] * (32768 + op4_dsum_cv_x[v] + p1_detune_pitch[op4_ph_detune[voice_part[v]] + 50])) >> 15);
+        op4_ph_step[v] = (uint32_t)(((int64_t)(op4_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op4_ph_fixed_hz[voice_part[v]]) : op4_ph_inc[v]) * (32768 + (op4_ph_fixed[voice_part[v]] ? op4_dlfo_cv_x[v] : psum_cv_x[v] + op4_dlfo_cv_x[v]) + (op4_ph_fixed[voice_part[v]] ? 0 : p1_detune_pitch[op4_ph_detune[voice_part[v]] + 50]))) >> 15);
         op4_ph_mip[v] = p1_wave_mip(op4_ph_step[v]);
         op4_fblfo_base[v] = ((uint32_t)p1_wave_base[((op4_fblfo_wave[voice_part[v]] > 11u) ? 0u : op4_fblfo_wave[voice_part[v]])] << 10);
         op4_fblfo_rate_step[v] = p1_fade_step(op4_fblfo_rate_fade[voice_part[v]]);
@@ -11414,7 +11398,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op3_dlfo_depth_step[v] = p1_fade_step(op3_dlfo_depth_fade[voice_part[v]]);
         op3_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 3) : 65536u);
         op3_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 3, 65536) : 0);
-        op3_ph_step[v] = (uint32_t)(((int64_t)op3_ph_inc[v] * (32768 + op3_dsum_cv_x[v] + p1_detune_pitch[op3_ph_detune[voice_part[v]] + 50])) >> 15);
+        op3_ph_step[v] = (uint32_t)(((int64_t)(op3_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op3_ph_fixed_hz[voice_part[v]]) : op3_ph_inc[v]) * (32768 + (op3_ph_fixed[voice_part[v]] ? op3_dlfo_cv_x[v] : psum_cv_x[v] + op3_dlfo_cv_x[v]) + (op3_ph_fixed[voice_part[v]] ? 0 : p1_detune_pitch[op3_ph_detune[voice_part[v]] + 50]))) >> 15);
         op3_ph_mip[v] = p1_wave_mip(op3_ph_step[v]);
         op3_fblfo_base[v] = ((uint32_t)p1_wave_base[((op3_fblfo_wave[voice_part[v]] > 11u) ? 0u : op3_fblfo_wave[voice_part[v]])] << 10);
         op3_fblfo_rate_step[v] = p1_fade_step(op3_fblfo_rate_fade[voice_part[v]]);
@@ -11476,7 +11460,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op2_dlfo_depth_step[v] = p1_fade_step(op2_dlfo_depth_fade[voice_part[v]]);
         op2_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 2) : 65536u);
         op2_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 2, 65536) : 0);
-        op2_ph_step[v] = (uint32_t)(((int64_t)op2_ph_inc[v] * (32768 + op2_dsum_cv_x[v] + p1_detune_pitch[op2_ph_detune[voice_part[v]] + 50])) >> 15);
+        op2_ph_step[v] = (uint32_t)(((int64_t)(op2_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op2_ph_fixed_hz[voice_part[v]]) : op2_ph_inc[v]) * (32768 + (op2_ph_fixed[voice_part[v]] ? op2_dlfo_cv_x[v] : psum_cv_x[v] + op2_dlfo_cv_x[v]) + (op2_ph_fixed[voice_part[v]] ? 0 : p1_detune_pitch[op2_ph_detune[voice_part[v]] + 50]))) >> 15);
         op2_ph_mip[v] = p1_wave_mip(op2_ph_step[v]);
         op2_fblfo_base[v] = ((uint32_t)p1_wave_base[((op2_fblfo_wave[voice_part[v]] > 11u) ? 0u : op2_fblfo_wave[voice_part[v]])] << 10);
         op2_fblfo_rate_step[v] = p1_fade_step(op2_fblfo_rate_fade[voice_part[v]]);
@@ -11538,7 +11522,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_dlfo_depth_step[v] = p1_fade_step(op1_dlfo_depth_fade[voice_part[v]]);
         op1_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 1) : 65536u);
         op1_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 1, 65536) : 0);
-        op1_ph_step[v] = (uint32_t)(((int64_t)op1_ph_inc[v] * (32768 + op1_dsum_cv_x[v] + p1_detune_pitch[op1_ph_detune[voice_part[v]] + 50])) >> 15);
+        op1_ph_step[v] = (uint32_t)(((int64_t)(op1_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op1_ph_fixed_hz[voice_part[v]]) : op1_ph_inc[v]) * (32768 + (op1_ph_fixed[voice_part[v]] ? op1_dlfo_cv_x[v] : psum_cv_x[v] + op1_dlfo_cv_x[v]) + (op1_ph_fixed[voice_part[v]] ? 0 : p1_detune_pitch[op1_ph_detune[voice_part[v]] + 50]))) >> 15);
         op1_ph_mip[v] = p1_wave_mip(op1_ph_step[v]);
         op1_fblfo_base[v] = ((uint32_t)p1_wave_base[((op1_fblfo_wave[voice_part[v]] > 11u) ? 0u : op1_fblfo_wave[voice_part[v]])] << 10);
         op1_fblfo_rate_step[v] = p1_fade_step(op1_fblfo_rate_fade[voice_part[v]]);
@@ -11873,6 +11857,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t op4_ph_phase_x = op4_ph_acc_x + ((uint32_t)op4_sum_audio_x << 20);
             op4_ph_phase[v] += op4_ph_step[v];
             uint32_t op4_ph_mip_x = op4_ph_mip[v];
+            int32_t op4_ph_fixed_x = (int32_t)op4_ph_fixed[voice_part[v]];
+            int32_t op4_ph_hz_x = op4_ph_fixed_hz[voice_part[v]];
             (void)op4_ph_phase_x;
             /* Per-part stochastic phase map (1x). The map state is one pool per operator,
                indexed by `voice_part[v]`, so the four voices on a part share the geometry,
@@ -12601,6 +12587,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op4_osc_audio_x = p1_wave[op4_osc_base[v]
                     + ((op4_osc_bl[v] ? op4_ph_mip_x : 0u) << 10) + (op4_padd_phase_x >> 22)];
             }
+            /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
+            int32_t op4_dcsrc_audio_x = (op4_ph_fixed_x && op4_ph_hz_x == 0) ? 32768 : op4_osc_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
                block-rate `lfo` input adds a signed level offset in the same units, and the
                sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
@@ -12611,10 +12599,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                the 32-bit product below 2^30, so the 32-bit helper is exact and avoids the
                64-bit pair MAC. */
             int32_t op4_tl_audio_x = op4_tl_level_eff[v]
-                ? p1_q15_mul32(p1_q15_mul32(op4_osc_audio_x, op4_ampvel_cv_x[v]), p1_level_gain[op4_tl_level_eff[v]] >> 2)
+                ? p1_q15_mul32(p1_q15_mul32(op4_dcsrc_audio_x, op4_ampvel_cv_x[v]), p1_level_gain[op4_tl_level_eff[v]] >> 2)
                 : 0;
-            /* Output gate: 0 when `mute` is set, else the input passes through. */
-            int32_t op4_mute_audio_x = op4_mute_mute[voice_part[v]] ? 0 : op4_tl_audio_x;
             /* Self-feedback tap. The level is signed and block-derived from the base level
                plus the envelope and LFO offsets. A non-negative sum is the current path; a
                negative sum takes the absolute value, negates it and uses the same average,
@@ -12639,6 +12625,13 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_fb_prev[v] = op4_tl_audio_x;
                 }
             }
+            /* 0 Hz fixed operators add the feedback tap to the emitted DC, so feedback
+               biases their own phase offset. The router wraps the result modulo one cycle. */
+            int32_t op4_dcbias_audio_x = (op4_ph_fixed_x && op4_ph_hz_x == 0)
+                ? p1_sat_add32(op4_tl_audio_x, op4_fb_audio_x)
+                : op4_tl_audio_x;
+            /* Output gate: 0 when `mute` is set, else the input passes through. */
+            int32_t op4_mute_audio_x = op4_mute_mute[voice_part[v]] ? 0 : op4_dcbias_audio_x;
             /* pure gain cell: Q15 multiply (audio * cv). */
             int32_t op3_fmvel_audio_x = p1_q15_mul(route_mod3_x, op3_velfm_cv_x[v]);
             /* summer: add the two inputs. */
@@ -12669,6 +12662,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t op3_ph_phase_x = op3_ph_acc_x + ((uint32_t)op3_sum_audio_x << 20);
             op3_ph_phase[v] += op3_ph_step[v];
             uint32_t op3_ph_mip_x = op3_ph_mip[v];
+            int32_t op3_ph_fixed_x = (int32_t)op3_ph_fixed[voice_part[v]];
+            int32_t op3_ph_hz_x = op3_ph_fixed_hz[voice_part[v]];
             (void)op3_ph_phase_x;
             /* Per-part stochastic phase map (1x). The map state is one pool per operator,
                indexed by `voice_part[v]`, so the four voices on a part share the geometry,
@@ -13397,6 +13392,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op3_osc_audio_x = p1_wave[op3_osc_base[v]
                     + ((op3_osc_bl[v] ? op3_ph_mip_x : 0u) << 10) + (op3_padd_phase_x >> 22)];
             }
+            /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
+            int32_t op3_dcsrc_audio_x = (op3_ph_fixed_x && op3_ph_hz_x == 0) ? 32768 : op3_osc_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
                block-rate `lfo` input adds a signed level offset in the same units, and the
                sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
@@ -13407,10 +13404,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                the 32-bit product below 2^30, so the 32-bit helper is exact and avoids the
                64-bit pair MAC. */
             int32_t op3_tl_audio_x = op3_tl_level_eff[v]
-                ? p1_q15_mul32(p1_q15_mul32(op3_osc_audio_x, op3_ampvel_cv_x[v]), p1_level_gain[op3_tl_level_eff[v]] >> 2)
+                ? p1_q15_mul32(p1_q15_mul32(op3_dcsrc_audio_x, op3_ampvel_cv_x[v]), p1_level_gain[op3_tl_level_eff[v]] >> 2)
                 : 0;
-            /* Output gate: 0 when `mute` is set, else the input passes through. */
-            int32_t op3_mute_audio_x = op3_mute_mute[voice_part[v]] ? 0 : op3_tl_audio_x;
             /* Self-feedback tap. The level is signed and block-derived from the base level
                plus the envelope and LFO offsets. A non-negative sum is the current path; a
                negative sum takes the absolute value, negates it and uses the same average,
@@ -13435,6 +13430,13 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_fb_prev[v] = op3_tl_audio_x;
                 }
             }
+            /* 0 Hz fixed operators add the feedback tap to the emitted DC, so feedback
+               biases their own phase offset. The router wraps the result modulo one cycle. */
+            int32_t op3_dcbias_audio_x = (op3_ph_fixed_x && op3_ph_hz_x == 0)
+                ? p1_sat_add32(op3_tl_audio_x, op3_fb_audio_x)
+                : op3_tl_audio_x;
+            /* Output gate: 0 when `mute` is set, else the input passes through. */
+            int32_t op3_mute_audio_x = op3_mute_mute[voice_part[v]] ? 0 : op3_dcbias_audio_x;
             /* pure gain cell: Q15 multiply (audio * cv). */
             int32_t op2_fmvel_audio_x = p1_q15_mul(route_mod2_x, op2_velfm_cv_x[v]);
             /* summer: add the two inputs. */
@@ -13465,6 +13467,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t op2_ph_phase_x = op2_ph_acc_x + ((uint32_t)op2_sum_audio_x << 20);
             op2_ph_phase[v] += op2_ph_step[v];
             uint32_t op2_ph_mip_x = op2_ph_mip[v];
+            int32_t op2_ph_fixed_x = (int32_t)op2_ph_fixed[voice_part[v]];
+            int32_t op2_ph_hz_x = op2_ph_fixed_hz[voice_part[v]];
             (void)op2_ph_phase_x;
             /* Per-part stochastic phase map (1x). The map state is one pool per operator,
                indexed by `voice_part[v]`, so the four voices on a part share the geometry,
@@ -14193,6 +14197,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op2_osc_audio_x = p1_wave[op2_osc_base[v]
                     + ((op2_osc_bl[v] ? op2_ph_mip_x : 0u) << 10) + (op2_padd_phase_x >> 22)];
             }
+            /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
+            int32_t op2_dcsrc_audio_x = (op2_ph_fixed_x && op2_ph_hz_x == 0) ? 32768 : op2_osc_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
                block-rate `lfo` input adds a signed level offset in the same units, and the
                sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
@@ -14203,10 +14209,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                the 32-bit product below 2^30, so the 32-bit helper is exact and avoids the
                64-bit pair MAC. */
             int32_t op2_tl_audio_x = op2_tl_level_eff[v]
-                ? p1_q15_mul32(p1_q15_mul32(op2_osc_audio_x, op2_ampvel_cv_x[v]), p1_level_gain[op2_tl_level_eff[v]] >> 2)
+                ? p1_q15_mul32(p1_q15_mul32(op2_dcsrc_audio_x, op2_ampvel_cv_x[v]), p1_level_gain[op2_tl_level_eff[v]] >> 2)
                 : 0;
-            /* Output gate: 0 when `mute` is set, else the input passes through. */
-            int32_t op2_mute_audio_x = op2_mute_mute[voice_part[v]] ? 0 : op2_tl_audio_x;
             /* Self-feedback tap. The level is signed and block-derived from the base level
                plus the envelope and LFO offsets. A non-negative sum is the current path; a
                negative sum takes the absolute value, negates it and uses the same average,
@@ -14231,6 +14235,13 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_fb_prev[v] = op2_tl_audio_x;
                 }
             }
+            /* 0 Hz fixed operators add the feedback tap to the emitted DC, so feedback
+               biases their own phase offset. The router wraps the result modulo one cycle. */
+            int32_t op2_dcbias_audio_x = (op2_ph_fixed_x && op2_ph_hz_x == 0)
+                ? p1_sat_add32(op2_tl_audio_x, op2_fb_audio_x)
+                : op2_tl_audio_x;
+            /* Output gate: 0 when `mute` is set, else the input passes through. */
+            int32_t op2_mute_audio_x = op2_mute_mute[voice_part[v]] ? 0 : op2_dcbias_audio_x;
             /* pure gain cell: Q15 multiply (audio * cv). */
             int32_t op1_fmvel_audio_x = p1_q15_mul(0, op1_velfm_cv_x[v]);
             /* summer: add the two inputs. */
@@ -14261,6 +14272,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t op1_ph_phase_x = op1_ph_acc_x + ((uint32_t)op1_sum_audio_x << 20);
             op1_ph_phase[v] += op1_ph_step[v];
             uint32_t op1_ph_mip_x = op1_ph_mip[v];
+            int32_t op1_ph_fixed_x = (int32_t)op1_ph_fixed[voice_part[v]];
+            int32_t op1_ph_hz_x = op1_ph_fixed_hz[voice_part[v]];
             (void)op1_ph_phase_x;
             /* Per-part stochastic phase map (1x). The map state is one pool per operator,
                indexed by `voice_part[v]`, so the four voices on a part share the geometry,
@@ -14989,6 +15002,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op1_osc_audio_x = p1_wave[op1_osc_base[v]
                     + ((op1_osc_bl[v] ? op1_ph_mip_x : 0u) << 10) + (op1_padd_phase_x >> 22)];
             }
+            /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
+            int32_t op1_dcsrc_audio_x = (op1_ph_fixed_x && op1_ph_hz_x == 0) ? 32768 : op1_osc_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
                block-rate `lfo` input adds a signed level offset in the same units, and the
                sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
@@ -14999,10 +15014,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                the 32-bit product below 2^30, so the 32-bit helper is exact and avoids the
                64-bit pair MAC. */
             int32_t op1_tl_audio_x = op1_tl_level_eff[v]
-                ? p1_q15_mul32(p1_q15_mul32(op1_osc_audio_x, op1_ampvel_cv_x[v]), p1_level_gain[op1_tl_level_eff[v]] >> 2)
+                ? p1_q15_mul32(p1_q15_mul32(op1_dcsrc_audio_x, op1_ampvel_cv_x[v]), p1_level_gain[op1_tl_level_eff[v]] >> 2)
                 : 0;
-            /* Output gate: 0 when `mute` is set, else the input passes through. */
-            int32_t op1_mute_audio_x = op1_mute_mute[voice_part[v]] ? 0 : op1_tl_audio_x;
             /* Self-feedback tap. The level is signed and block-derived from the base level
                plus the envelope and LFO offsets. A non-negative sum is the current path; a
                negative sum takes the absolute value, negates it and uses the same average,
@@ -15027,6 +15040,13 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_fb_prev[v] = op1_tl_audio_x;
                 }
             }
+            /* 0 Hz fixed operators add the feedback tap to the emitted DC, so feedback
+               biases their own phase offset. The router wraps the result modulo one cycle. */
+            int32_t op1_dcbias_audio_x = (op1_ph_fixed_x && op1_ph_hz_x == 0)
+                ? p1_sat_add32(op1_tl_audio_x, op1_fb_audio_x)
+                : op1_tl_audio_x;
+            /* Output gate: 0 when `mute` is set, else the input passes through. */
+            int32_t op1_mute_audio_x = op1_mute_mute[voice_part[v]] ? 0 : op1_dcbias_audio_x;
             int32_t _mix = p1_q15_mul(lp_out_x, p1_level_gain[part_level[voice_part[v]]]);
             bus[f - b] = p1_sat_add32(bus[f - b], (int32_t)(((int64_t)_mix * pan_l_q16[voice_part[v]]) >> 16));
             bus_r[f - b] = p1_sat_add32(bus_r[f - b], (int32_t)(((int64_t)_mix * pan_r_q16[voice_part[v]]) >> 16));

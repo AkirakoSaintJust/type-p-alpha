@@ -147,7 +147,12 @@ public:
                      ed.pasteOperatorSection(
                          op, part, PluginEditor::OperatorSection::oscillator);
                  }),
+          editor_(editor),
+          op_(op),
+          part_(part),
+          fixed_(editor.state(), params::opFixed(op, part), "fixed"),
           ratio_(editor.state(), params::opRatio(op, part), "ratio", 28.0f),
+          fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 28.0f),
           detune_(editor.state(), params::opDetune(op, part), "detune", 28.0f),
           level_(editor.state(), params::opLevel(op, part), "level", 28.0f),
           feedback_(editor.state(), params::opFeedback(op, part), "feedback",
@@ -155,28 +160,43 @@ public:
           wave_(editor.state(), params::opWaveform(op, part),
                 params::waveNames())
     {
+        addAndMakeVisible(fixed_);
         addAndMakeVisible(ratio_);
+        addAndMakeVisible(fixedHz_);
         addAndMakeVisible(detune_);
         addAndMakeVisible(level_);
         addAndMakeVisible(feedback_);
         addAndMakeVisible(wave_);
+        fixed_.onClick = [this] { updateFixedMode(); };
         if (withMorph) {
             morph_ = std::make_unique<ParamKnob>(editor.state(),
                                                  params::opSpecMorph(op, part),
                                                  "morph", 28.0f);
             addAndMakeVisible(*morph_);
         }
+        updateFixedMode();
+    }
+
+    void tick()
+    {
+        if ((getParam(editor_, params::opFixed(op_, part_)) > 0.5) !=
+            fixedMode_)
+            updateFixedMode();
     }
 
     void resized() override
     {
         P1Card::resized();
         auto area = contentArea();
-        area.removeFromTop(morph_ != nullptr ? 4 : 8);
-        auto row = area.removeFromTop(morph_ != nullptr ? 68 : 70);
+        auto flag = area.removeFromTop(16);
+        fixed_.setBounds(flag.removeFromRight(92));
+        area.removeFromTop(2);
+        auto row = area.removeFromTop(morph_ != nullptr ? 66 : 68);
         const int cells = morph_ != nullptr ? 5 : 4;
         const int cell = row.getWidth() / cells;
-        ratio_.setBounds(row.removeFromLeft(cell));
+        auto first = row.removeFromLeft(cell);
+        ratio_.setBounds(first);
+        fixedHz_.setBounds(first);
         detune_.setBounds(row.removeFromLeft(cell));
         level_.setBounds(row.removeFromLeft(cell));
         feedback_.setBounds(row.removeFromLeft(cell));
@@ -187,12 +207,27 @@ public:
     }
 
 private:
+    void updateFixedMode()
+    {
+        fixedMode_ = getParam(editor_, params::opFixed(op_, part_)) > 0.5;
+        ratio_.setVisible(!fixedMode_);
+        fixedHz_.setVisible(fixedMode_);
+        detune_.setEnabled(!fixedMode_);
+        detune_.setAlpha(fixedMode_ ? 0.35f : 1.0f);
+    }
+
+    PluginEditor& editor_;
+    int op_ = 0;
+    int part_ = 0;
+    P1Toggle fixed_;
     ParamKnob ratio_;
+    ParamKnob fixedHz_;
     ParamKnob detune_;
     ParamKnob level_;
     ParamKnob feedback_;
     ParamChoice wave_;
     std::unique_ptr<ParamKnob> morph_;
+    bool fixedMode_ = false;
 };
 
 class AmplitudeEnvelopeCard : public P1Card {

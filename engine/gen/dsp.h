@@ -1652,7 +1652,6 @@ typedef struct type_p_alpha_state {
     int32_t op4_velamp_cv_x[NVOICE];
     int32_t op4_ampvel_cv_x[NVOICE];
     int32_t op4_dlfo_cv_x[NVOICE];
-    int32_t op4_dsum_cv_x[NVOICE];
     int32_t op4_fblfo_cv_x[NVOICE];
     int32_t op4_fbenv_cv_x[NVOICE];
     int32_t op4_fbenv_active_x[NVOICE];
@@ -1670,7 +1669,6 @@ typedef struct type_p_alpha_state {
     int32_t op3_velamp_cv_x[NVOICE];
     int32_t op3_ampvel_cv_x[NVOICE];
     int32_t op3_dlfo_cv_x[NVOICE];
-    int32_t op3_dsum_cv_x[NVOICE];
     int32_t op3_fblfo_cv_x[NVOICE];
     int32_t op3_fbenv_cv_x[NVOICE];
     int32_t op3_fbenv_active_x[NVOICE];
@@ -1688,7 +1686,6 @@ typedef struct type_p_alpha_state {
     int32_t op2_velamp_cv_x[NVOICE];
     int32_t op2_ampvel_cv_x[NVOICE];
     int32_t op2_dlfo_cv_x[NVOICE];
-    int32_t op2_dsum_cv_x[NVOICE];
     int32_t op2_fblfo_cv_x[NVOICE];
     int32_t op2_fbenv_cv_x[NVOICE];
     int32_t op2_fbenv_active_x[NVOICE];
@@ -1706,7 +1703,6 @@ typedef struct type_p_alpha_state {
     int32_t op1_velamp_cv_x[NVOICE];
     int32_t op1_ampvel_cv_x[NVOICE];
     int32_t op1_dlfo_cv_x[NVOICE];
-    int32_t op1_dsum_cv_x[NVOICE];
     int32_t op1_fblfo_cv_x[NVOICE];
     int32_t op1_fbenv_cv_x[NVOICE];
     int32_t op1_fbenv_active_x[NVOICE];
