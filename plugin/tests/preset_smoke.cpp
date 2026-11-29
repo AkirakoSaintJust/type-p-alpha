@@ -49,8 +49,16 @@ void setRecordVersion(uint8_t* record, uint32_t count, uint8_t version)
             static_cast<uint8_t>((crc >> (8 * k)) & 0xFFu);
 }
 
-std::array<int, 34> lfoFadeIndices()
+int specIndex(const char* name)
 {
+    for (int i = 0; i < kP1PartParamCount; ++i) {
+        if (std::strcmp(kP1ParamSpecs[static_cast<std::size_t>(i)].id, name) == 0)
+            return i;
+    }
+    return -1;
+}
+
+std::array<int, 34> lfoFadeIndices(){
     std::array<int, 34> out{};
     out.fill(-1);
     int count = 0;
@@ -994,8 +1002,8 @@ int main()
         check(v18.loadPartBank(oldBank.data(), oldBank.size()),
               "load a version 18 part bank");
         const auto& params = v18.partParams(0);
-        check(params[static_cast<std::size_t>(algorithm)] == 7,
-              "the version 18 algorithm moves to the inserted slot");
+        check(params[static_cast<std::size_t>(algorithm)] == 9,
+              "the version 18 algorithm moves through both insertions");
         check(params[static_cast<std::size_t>(waves[0])] == 10 &&
                   params[static_cast<std::size_t>(waves[1])] == 12 &&
                   params[static_cast<std::size_t>(waves[2])] == 13 &&
@@ -1015,6 +1023,8 @@ int main()
         std::vector<int32_t> params(static_cast<std::size_t>(oldCount));
         for (uint32_t i = 0; i < oldCount; ++i)
             params[i] = static_cast<int32_t>(i + 1);
+        const int algorithm = specIndex("algorithm.p0");
+        params[static_cast<std::size_t>(algorithm)] = 9;
         preset_part_pack(bank.data() + static_cast<std::size_t>(record) * 5u,
                          "v19 part", params.data(), oldCount);
         setRecordVersion(bank.data() + static_cast<std::size_t>(record) * 5u,
@@ -1022,6 +1032,11 @@ int main()
 
         p1::PresetStore v19{kP1PartParamCount, kP1PartCount,
                             p1::partParamDefaults(), kP1PartCutoffIndex};
+        v19.setInsertionIndices(
+            algorithm, {specIndex("op1_waveform.p0"),
+                        specIndex("op2_waveform.p0"),
+                        specIndex("op3_waveform.p0"),
+                        specIndex("op4_waveform.p0")});
         check(v19.loadPartBank(bank.data(), bank.size()),
               "load a version 19 part bank");
         const auto& grown = v19.partParams(5);
@@ -1030,6 +1045,8 @@ int main()
                   grown[static_cast<std::size_t>(oldCount) - 1u] ==
                       params[static_cast<std::size_t>(oldCount) - 1u],
               "a version 19 record keeps its indices");
+        check(grown[static_cast<std::size_t>(algorithm)] == 11,
+              "a version 19 algorithm moves to the v21 slot");
         check(grown[oldCount] == 0 && grown[oldCount + 1u] == 440 &&
                   grown[oldCount + 2u] == 0 && grown[oldCount + 3u] == 9,
               "the version 20 rows take their defaults");

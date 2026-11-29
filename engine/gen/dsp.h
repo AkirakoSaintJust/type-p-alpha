@@ -1765,8 +1765,8 @@ uint32_t type_p_alpha_dsp_param_count(void);
 const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch);
 typedef struct { uint16_t id; int32_t value; } type_p_alpha_init_entry;
 static const type_p_alpha_init_entry type_p_alpha_init[] = {
-    { 844u, 7 },
-    { 1912u, 7 },
+    { 844u, 9 },
+    { 1912u, 9 },
     { 882u, 36958 },
     { 1950u, 36958 },
     { 883u, 16000 },

@@ -12,7 +12,7 @@
 #include <stdint.h>
 
 #define PRESET_NAME_LEN 33u
-#define PRESET_VERSION 20u
+#define PRESET_VERSION 21u
 /* The version that introduced the current cutoff law. A record older than this
  * needs `cutoffOldToNew`. Version 7 and later already carry the new position. */
 #define PRESET_CUTOFF_LAW_VERSION 7u

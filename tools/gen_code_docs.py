@@ -776,7 +776,7 @@ CORE_FUNCTIONS = {
     "fitToHostWindow": "Measures the host chrome and sizes the editor to the display work area.",
     "updateVisualizers": "Refreshes the header, toolbar and page once per timer tick.",
     "refreshMacroFeedback": "Walks the component tree and updates every macro feedback target.",
-    "showAlgorithmPicker": "Opens the ten-tile algorithm picker.",
+    "showAlgorithmPicker": "Opens the twelve-tile algorithm picker.",
     "applyAlgorithm": "Writes the selected algorithm to the active part.",
     "showRenameDialog": "Opens the rename dialog for a part or the patch.",
     "showRenameMacro": "Opens the rename dialog for a macro.",

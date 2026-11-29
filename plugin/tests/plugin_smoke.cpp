@@ -381,7 +381,7 @@ int main()
     processor.processBlock(block, midi);
 
     int32_t reference[kFrames * 2] = {};
-    renderReference(reference, kFrames, 0, 4);
+    renderReference(reference, kFrames, 0, 5);
     check(matches(block, reference, kFrames), "48 kHz output is bit-exact with the engine");
 
     {
@@ -585,22 +585,22 @@ int main()
         std::array<int32_t, kFrames * 2> reference0{};
         std::array<int32_t, kFrames * 2> reference7{};
         renderReference(reference0.data(), kFrames, 0, 0);
-        renderReference(reference7.data(), kFrames, 0, 9);
-        check(matches(renderRing(4, 0, 99, 1), reference, kFrames),
+        renderReference(reference7.data(), kFrames, 0, 11);
+        check(matches(renderRing(5, 0, 99, 1), reference, kFrames),
               "the ring off leaves the render bit-exact");
-        check(!matches(renderRing(4, 1, 99, 1), reference, kFrames),
+        check(!matches(renderRing(5, 1, 99, 1), reference, kFrames),
               "a ring pair changes the render");
-        check(matches(renderRing(4, 1, 0, 1), reference, kFrames),
+        check(matches(renderRing(5, 1, 0, 1), reference, kFrames),
               "a ring level of 0 adds nothing");
-        check(matches(renderRing(4, 0, 99, 0), reference, kFrames),
+        check(matches(renderRing(5, 0, 99, 0), reference, kFrames),
               "the direct gates are ignored while the ring is off");
-        check(!matches(renderRing(4, 1, 99, 0), reference, kFrames),
+        check(!matches(renderRing(5, 1, 99, 0), reference, kFrames),
               "a direct gate applies while the ring is on");
         check(matches(renderRing(0, 1, 99, 1), reference0.data(), kFrames),
               "one carrier has no ring modulation");
-        check(matches(renderRing(9, 0, 99, 1), reference7.data(), kFrames),
+        check(matches(renderRing(11, 0, 99, 1), reference7.data(), kFrames),
               "four carriers with the ring off match");
-        check(!matches(renderRing(9, 1, 99, 1), reference7.data(), kFrames),
+        check(!matches(renderRing(11, 1, 99, 1), reference7.data(), kFrames),
               "four carriers ring the first pair");
         {
             const auto rms = [](const juce::AudioBuffer<float>& buffer) {
@@ -610,8 +610,8 @@ int main()
                            buffer.getSample(0, i);
                 return std::sqrt(sum / buffer.getNumSamples());
             };
-            const auto ringOnly = renderRing(4, 1, 99, 0, 0, 8);
-            const auto directPair = renderRing(4, 0, 99, 1, 1, 8);
+            const auto ringOnly = renderRing(5, 1, 99, 0, 0, 8);
+            const auto directPair = renderRing(5, 0, 99, 1, 1, 8);
             const double ringLevel = rms(ringOnly);
             const double directLevel = rms(directPair);
             check(directLevel > 1.0e-6 && ringLevel > directLevel * 0.6 &&
@@ -626,7 +626,7 @@ int main()
 
     auto* algorithm =
         processor.parameters().getRawParameterValue("algorithm.p0");
-    check(algorithm != nullptr && std::lround(algorithm->load()) == 4,
+    check(algorithm != nullptr && std::lround(algorithm->load()) == 5,
           "algorithm.p0 starts at the manifest default");
 
     auto* parameter = processor.parameters().getParameter("algorithm.p0");
@@ -638,7 +638,7 @@ int main()
           "an automation write reaches the parameter state");
 
     processor.setStateInformation(state.getData(), static_cast<int>(state.getSize()));
-    check(algorithm != nullptr && std::lround(algorithm->load()) == 4,
+    check(algorithm != nullptr && std::lround(algorithm->load()) == 5,
           "the state restores every parameter");
 
     {
@@ -737,7 +737,7 @@ int main()
                 processor.parameters().getRawParameterValue("algorithm.p0");
             auto* waveform =
                 processor.parameters().getRawParameterValue("op1_waveform.p0");
-            check(algorithm != nullptr && std::lround(algorithm->load()) == 9 &&
+            check(algorithm != nullptr && std::lround(algorithm->load()) == 11 &&
                       waveform != nullptr &&
                       std::lround(waveform->load()) == 14,
                   "an old state moves the algorithm and wave values");
@@ -858,7 +858,7 @@ int main()
     offsetMidi.addEvent(
         juce::MidiMessage::noteOn(1, 60, static_cast<juce::uint8>(100)), 100);
     offset.processBlock(offsetBlock, offsetMidi);
-    renderReference(reference, kFrames, 96, 4);
+    renderReference(reference, kFrames, 96, 5);
     check(matches(offsetBlock, reference, kFrames),
           "a MIDI offset applies at its 32-sample control block");
 

@@ -114,7 +114,7 @@ public:
         alg_.onWheel = [this](int direction) {
             const int current = static_cast<int>(std::lround(p1::ui::getParam(
                 editor_, p1::params::algorithm(editor_.activePart()))));
-            editor_.applyAlgorithm((current + direction + 10) % 10);
+            editor_.applyAlgorithm((current + direction + 12) % 12);
         };
         addAndMakeVisible(alg_);
 
@@ -564,9 +564,9 @@ private:
 class AlgPickerBody : public juce::Component {
 public:
     explicit AlgPickerBody(int selected)
-        : selected_(juce::jlimit(0, 9, selected))
+        : selected_(juce::jlimit(0, 11, selected))
     {
-        for (int i = 0; i < 10; ++i) {
+        for (int i = 0; i < 12; ++i) {
             tiles_[static_cast<size_t>(i)] = std::make_unique<AlgTile>(
                 i, [this](int index) { select(index); });
             tiles_[static_cast<size_t>(i)]->setSelected(i == selected_);
@@ -587,7 +587,7 @@ public:
         auto area = getLocalBounds();
         auto grid = area.removeFromTop(3 * 140 + 16);
         const int width = (grid.getWidth() - 24) / 4;
-        for (int i = 0; i < 10; ++i) {
+        for (int i = 0; i < 12; ++i) {
             const int column = i % 4;
             const int row = i / 4;
             tiles_[static_cast<size_t>(i)]->setBounds(
@@ -599,13 +599,13 @@ public:
 private:
     void select(int index)
     {
-        selected_ = juce::jlimit(0, 9, index);
-        for (int i = 0; i < 10; ++i)
+        selected_ = juce::jlimit(0, 11, index);
+        for (int i = 0; i < 12; ++i)
             tiles_[static_cast<size_t>(i)]->setSelected(i == selected_);
     }
 
     int selected_ = 4;
-    std::array<std::unique_ptr<AlgTile>, 10> tiles_{};
+    std::array<std::unique_ptr<AlgTile>, 12> tiles_{};
     juce::Label note_;
 };
 
@@ -926,7 +926,7 @@ void PluginEditor::showAlgorithmPicker()
 void PluginEditor::applyAlgorithm(int algorithm)
 {
     p1::ui::setParam(*this, p1::params::algorithm(activePart_),
-                     juce::jlimit(0, 9, algorithm));
+                     juce::jlimit(0, 11, algorithm));
     if (header_ != nullptr)
         header_->tick();
 }

@@ -2662,7 +2662,7 @@ const dsp_param type_p_alpha_dsp_params[2201] = {
     { 841u, "op4_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 842u, "op4_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 843u, "op4_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 844u, "algorithm.p0", 0, 9, 4, 0u, 0u, "" },
+    { 844u, "algorithm.p0", 0, 11, 5, 0u, 0u, "" },
     { 845u, "ring1_on.p0", 0, 1, 0, 0u, 0u, "" },
     { 846u, "ring1_level.p0", 0, 99, 99, 0u, 0u, "" },
     { 847u, "ring2_on.p0", 0, 1, 0, 0u, 0u, "" },
@@ -3730,7 +3730,7 @@ const dsp_param type_p_alpha_dsp_params[2201] = {
     { 1909u, "op4_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 1910u, "op4_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1911u, "op4_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1912u, "algorithm.p1", 0, 9, 4, 0u, 0u, "" },
+    { 1912u, "algorithm.p1", 0, 11, 5, 0u, 0u, "" },
     { 1913u, "ring1_on.p1", 0, 1, 0, 0u, 0u, "" },
     { 1914u, "ring1_level.p1", 0, 99, 99, 0u, 0u, "" },
     { 1915u, "ring2_on.p1", 0, 1, 0, 0u, 0u, "" },
@@ -8481,8 +8481,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* control-rate summer: add the two control inputs. */
         psum_cv_x[v] = plfo_cv_x[v] + penv_cv_x[v];
         /* the FM algorithm selector (control rate): echo the algorithm for the router.
-           The 10 shipped routings clamp at 9. */
-        uint32_t alg = algo_algorithm[voice_part[v]] > 9u ? 9u : algo_algorithm[voice_part[v]];
+           The 12 shipped routings clamp at 11. */
+        uint32_t alg = algo_algorithm[voice_part[v]] > 11u ? 11u : algo_algorithm[voice_part[v]];
         algo_alg_x[v] = (int32_t)alg;
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
@@ -11604,9 +11604,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             /* 4-op FM algorithm router (audio rate). The patch consumes four routing rows:
                rows 1/2/3 modulate op2/op3/op4, and row 4 is the carrier mask. Each row is a
                weighted sum of the four delayed operator outputs, indexed by the `alg` control
-               input, which is the selected algorithm clamped to the 10 shipped routings. Row 0,
+               input, which is the selected algorithm clamped to the 12 shipped routings. Row 0,
                the modulation into op1, is all-zero and omitted.
-               The router is specialised, because the 10 algorithms' weights are 0/1. In Q15,
+               The router is specialised, because the 12 algorithms' weights are 0/1. In Q15,
                `32768`, the true "1.0", does not fit an int16 and would overflow the top value,
                so a 1-weight is `32767`. Each output is then a selective sum:
                `p1_q15_mul(x, 32767)` for a 1-weight and nothing for a 0-weight, instead of
@@ -11630,7 +11630,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                at least one active pair is on, so the feature off is exactly the pre-feature
                carrier sum. A one-carrier routing keeps its single direct term and has no ring
                modulation. */
-            uint32_t alg = algo_alg_x[v] > 9u ? 9u : algo_alg_x[v];
+            uint32_t alg = algo_alg_x[v] > 11u ? 11u : algo_alg_x[v];
             const int32_t ra = p1_q15_mul(d1_out_x, 32767);
             const int32_t rb = p1_q15_mul(d2_out_x, 32767);
             const int32_t rc = p1_q15_mul(d3_out_x, 32767);
@@ -11665,7 +11665,13 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 route_mod4_x = (rb + rc) * 2;
                 route_car_x = rd;
                 break;
-            case 4u: /* (O1 -> O2) + (O3 -> O4) -> out (O2 + O4) */
+            case 4u: /* O1, O2 and O3 -> O4 in parallel -> out (O4) */
+                route_mod2_x = 0;
+                route_mod3_x = 0;
+                route_mod4_x = (ra + rb + rc) * 2;
+                route_car_x = rd;
+                break;
+            case 5u: /* (O1 -> O2) + (O3 -> O4) -> out (O2 + O4) */
                 route_mod2_x = ra * 2;
                 route_mod3_x = 0;
                 route_mod4_x = rc * 2;
@@ -11674,7 +11680,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 route_car_x = ((!route_ring1_on[voice_part[v]] || route_car2_out[voice_part[v]]) ? rb : 0) +
                              ((!route_ring1_on[voice_part[v]] || route_car4_out[voice_part[v]]) ? rd : 0) + rm1;
                 break;
-            case 5u: /* O1 -> O3, O3 -> O2 and O3 -> O4 -> out (O2 + O4) */
+            case 6u: /* O1 -> O3, O3 -> O2 and O3 -> O4 -> out (O2 + O4) */
                 route_mod2_x = rc * 2;
                 route_mod3_x = ra * 2;
                 route_mod4_x = rc * 2;
@@ -11683,7 +11689,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 route_car_x = ((!route_ring1_on[voice_part[v]] || route_car2_out[voice_part[v]]) ? rb : 0) +
                              ((!route_ring1_on[voice_part[v]] || route_car4_out[voice_part[v]]) ? rd : 0) + rm1;
                 break;
-            case 6u: /* (O1 -> O2) + (O1 -> O3) + (O1 -> O4) -> out (O2 + O3 + O4) */
+            case 7u: /* O1 and O3 -> O2 in parallel, O4 free -> out (O2 + O4) */
+                route_mod2_x = (ra + rc) * 2;
+                route_mod3_x = 0;
+                route_mod4_x = 0;
+                if (route_ring1_on[voice_part[v]])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_out_x, d4_out_x), lv1) * 64;
+                route_car_x = ((!route_ring1_on[voice_part[v]] || route_car2_out[voice_part[v]]) ? rb : 0) +
+                             ((!route_ring1_on[voice_part[v]] || route_car4_out[voice_part[v]]) ? rd : 0) + rm1;
+                break;
+            case 8u: /* (O1 -> O2) + (O1 -> O3) + (O1 -> O4) -> out (O2 + O3 + O4) */
                 route_mod2_x = ra * 2;
                 route_mod3_x = ra * 2;
                 route_mod4_x = ra * 2;
@@ -11698,7 +11713,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                              ((!route_ring1_on[voice_part[v]] && !route_ring2_on[voice_part[v]] ||
                                route_car4_out[voice_part[v]]) ? rd : 0) + rm1 + rm2;
                 break;
-            case 7u: /* (O1 -> O2) + O3 + O4 -> out (O2 + O3 + O4) */
+            case 9u: /* (O1 -> O2) + O3 + O4 -> out (O2 + O3 + O4) */
                 route_mod2_x = ra * 2;
                 route_mod3_x = 0;
                 route_mod4_x = 0;
@@ -11713,7 +11728,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                              ((!route_ring1_on[voice_part[v]] && !route_ring2_on[voice_part[v]] ||
                                route_car4_out[voice_part[v]]) ? rd : 0) + rm1 + rm2;
                 break;
-            case 8u: /* (O1 -> O2) + (O1 -> O3) + O4 -> out (O2 + O3 + O4) */
+            case 10u: /* (O1 -> O2) + (O1 -> O3) + O4 -> out (O2 + O3 + O4) */
                 route_mod2_x = ra * 2;
                 route_mod3_x = ra * 2;
                 route_mod4_x = 0;
@@ -11728,7 +11743,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                              ((!route_ring1_on[voice_part[v]] && !route_ring2_on[voice_part[v]] ||
                                route_car4_out[voice_part[v]]) ? rd : 0) + rm1 + rm2;
                 break;
-            default: /* 9 (alg is clamped 0..9): O1 + O2 + O3 + O4 -> out */
+            default: /* 11 (alg is clamped 0..11): O1 + O2 + O3 + O4 -> out */
                 route_mod2_x = 0;
                 route_mod3_x = 0;
                 route_mod4_x = 0;

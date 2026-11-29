@@ -44,24 +44,24 @@ field index in `state-fields.md`.
 | `MacroTargetChoice` | class | `plugin/juce/PagesMacros.cpp:111` | 5 | The target menu with its eight section headings. The item id is the target enum plus one, so `none` is 1 and the parameter value is the id minus one. |
 | `MacroCard` | class | `plugin/juce/PagesMacros.cpp:162` | 13 |  |
 | `MacrosPage` | class | `plugin/juce/PagesMacros.cpp:295` | 2 |  |
-| `OpColumn` | class | `plugin/juce/PagesOperators.cpp:25` | 10 |  |
-| `OpLfoColumn` | class | `plugin/juce/PagesOperators.cpp:107` | 10 |  |
-| `OperatorsPage` | class | `plugin/juce/PagesOperators.cpp:205` | 2 |  |
-| `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:238` | 2 |  |
-| `PhaseMapView` | class | `plugin/juce/PagesPhase.cpp:36` | 6 | The static parameter preview is the fallback until the part's map has been seeded. Once the engine publishes one, the same plot uses the real composed geometry and the newest voice's mapped phase. |
-| `PhaseCard` | class | `plugin/juce/PagesPhase.cpp:235` | 2 |  |
-| `PhaseEnvelopeCard` | class | `plugin/juce/PagesPhase.cpp:290` | 5 |  |
-| `CompactOscillator` | class | `plugin/juce/PagesPhase.cpp:380` | 5 |  |
-| `PhaseColumn` | class | `plugin/juce/PagesPhase.cpp:430` | 9 |  |
-| `PhaseMapPage` | class | `plugin/juce/PagesPhase.cpp:515` | 2 |  |
-| `SpringSlider` | class | `plugin/juce/PagesSpectral.cpp:89` | 7 |  |
-| `MaskRow` | class | `plugin/juce/PagesSpectral.cpp:185` | 2 |  |
-| `MorphEnvelopeCard` | class | `plugin/juce/PagesSpectral.cpp:237` | 5 |  |
-| `SpectrumRow` | class | `plugin/juce/PagesSpectral.cpp:325` | 23 |  |
-| `SpectraOperatorCard` | class | `plugin/juce/PagesSpectral.cpp:732` | 8 |  |
-| `SpectraModColumn` | class | `plugin/juce/PagesSpectral.cpp:806` | 8 |  |
-| `OperatorSpectraPage` | class | `plugin/juce/PagesSpectral.cpp:898` | 4 |  |
-| `OperatorSpectraModPage` | class | `plugin/juce/PagesSpectral.cpp:952` | 2 |  |
+| `OpColumn` | class | `plugin/juce/PagesOperators.cpp:19` | 10 |  |
+| `OpLfoColumn` | class | `plugin/juce/PagesOperators.cpp:101` | 10 |  |
+| `OperatorsPage` | class | `plugin/juce/PagesOperators.cpp:199` | 2 |  |
+| `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:232` | 2 |  |
+| `PhaseMapView` | class | `plugin/juce/PagesPhase.cpp:31` | 6 | The static parameter preview is the fallback until the part's map has been seeded. Once the engine publishes one, the same plot uses the real composed geometry and the newest voice's mapped phase. |
+| `PhaseCard` | class | `plugin/juce/PagesPhase.cpp:230` | 2 |  |
+| `PhaseEnvelopeCard` | class | `plugin/juce/PagesPhase.cpp:285` | 5 |  |
+| `CompactOscillator` | class | `plugin/juce/PagesPhase.cpp:375` | 5 |  |
+| `PhaseColumn` | class | `plugin/juce/PagesPhase.cpp:425` | 9 |  |
+| `PhaseMapPage` | class | `plugin/juce/PagesPhase.cpp:510` | 2 |  |
+| `SpringSlider` | class | `plugin/juce/PagesSpectral.cpp:83` | 7 |  |
+| `MaskRow` | class | `plugin/juce/PagesSpectral.cpp:179` | 2 |  |
+| `MorphEnvelopeCard` | class | `plugin/juce/PagesSpectral.cpp:231` | 5 |  |
+| `SpectrumRow` | class | `plugin/juce/PagesSpectral.cpp:319` | 23 |  |
+| `SpectraOperatorCard` | class | `plugin/juce/PagesSpectral.cpp:726` | 8 |  |
+| `SpectraModColumn` | class | `plugin/juce/PagesSpectral.cpp:800` | 8 |  |
+| `OperatorSpectraPage` | class | `plugin/juce/PagesSpectral.cpp:892` | 4 |  |
+| `OperatorSpectraModPage` | class | `plugin/juce/PagesSpectral.cpp:946` | 2 |  |
 | `PatchButton` | class | `plugin/juce/PluginEditor.cpp:17` | 0 |  |
 | `SegmentButton` | class | `plugin/juce/PluginEditor.cpp:38` | 1 |  |
 | `PartChoiceButton` | class | `plugin/juce/PluginEditor.cpp:72` | 1 |  |
@@ -80,13 +80,13 @@ field index in `state-fields.md`.
 | `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 72 | The JUCE editor for the whole panel. |
 | `PartFxSection` | enum | `plugin/juce/PluginEditor.h:36` | 7 |  |
 | `OperatorSection` | enum | `plugin/juce/PluginEditor.h:46` | 13 |  |
-| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:967` | 1 |  |
+| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:970` | 1 |  |
 | `ScopeRing` | class | `plugin/juce/PluginProcessor.h:22` | 6 | The single-producer/single-consumer scope ring. |
 | `LibrarySaveResult` | struct | `plugin/juce/PluginProcessor.h:39` | 7 | The outcome of a library save. A conflict means another instance wrote the slot first, so the disk version stayed and the local edit is still only in memory. `unreadable` means the file exists but could not be parsed, so nothing was written over it. |
 | `TypePAlphaAudioProcessor` | class | `plugin/juce/PluginProcessor.h:49` | 80 | The JUCE audio processor and the host-facing plugin object. |
 | `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:108` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
 | `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:135` | 2 |  |
-| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:732` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
+| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:760` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
 | `PresetStore` | class | `plugin/preset/PresetStore.hpp:15` | 62 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
 | `Part` | struct | `plugin/preset/PresetStore.hpp:23` | 3 | One part record in the preset store. |
 | `Multi` | struct | `plugin/preset/PresetStore.hpp:29` | 10 | One multi-patch record in the preset store. |
@@ -117,7 +117,7 @@ field index in `state-fields.md`.
 | `KnobLookAndFeel` | class | `plugin/ui/Theme.h:53` | 1 |  |
 | `Item` | struct | `plugin/ui/Widgets.cpp:2133` | 2 |  |
 | `Layout` | struct | `plugin/ui/Widgets.cpp:2185` | 6 |  |
-| `RingBox` | struct | `plugin/ui/Widgets.cpp:2208` | 4 |  |
+| `RingBox` | struct | `plugin/ui/Widgets.cpp:2210` | 4 |  |
 | `MacroFeedbackTarget` | class | `plugin/ui/Widgets.h:35` | 2 | A control whose parameter can be a macro destination. The editor asks the processor once per refresh and the control draws the stored value with the effective value beside it while a macro deviates. |
 | `ParamValueLabel` | class | `plugin/ui/Widgets.h:46` | 6 | The value line of a knob. A plain value draws in its stored colour. When a targeted parameter has an effective value, the stored value keeps its unit and the effective value follows in smaller green type without a unit. |
 | `ParamKnob` | class | `plugin/ui/Widgets.h:59` | 29 | A parameter-bound rotary knob with a value line and macro feedback. |
@@ -806,7 +806,7 @@ Methods:
 
 ### `OpColumn`
 
-`class` at `plugin/juce/PagesOperators.cpp:25` through line 105.
+`class` at `plugin/juce/PagesOperators.cpp:19` through line 99.
 
 Fields and enumerators:
 
@@ -830,7 +830,7 @@ Methods:
 
 ### `OpLfoColumn`
 
-`class` at `plugin/juce/PagesOperators.cpp:107` through line 203.
+`class` at `plugin/juce/PagesOperators.cpp:101` through line 197.
 
 Fields and enumerators:
 
@@ -854,7 +854,7 @@ Methods:
 
 ### `OperatorsPage`
 
-`class` at `plugin/juce/PagesOperators.cpp:205` through line 236.
+`class` at `plugin/juce/PagesOperators.cpp:199` through line 230.
 
 Fields and enumerators:
 
@@ -869,7 +869,7 @@ Methods:
 
 ### `OperatorLfosPage`
 
-`class` at `plugin/juce/PagesOperators.cpp:238` through line 269.
+`class` at `plugin/juce/PagesOperators.cpp:232` through line 263.
 
 Fields and enumerators:
 
@@ -884,7 +884,7 @@ Methods:
 
 ### `PhaseMapView`
 
-`class` at `plugin/juce/PagesPhase.cpp:36` through line 233.
+`class` at `plugin/juce/PagesPhase.cpp:31` through line 228.
 
 The static parameter preview is the fallback until the part's map has been seeded. Once the engine publishes one, the same plot uses the real composed geometry and the newest voice's mapped phase.
 
@@ -905,7 +905,7 @@ Methods:
 
 ### `PhaseCard`
 
-`class` at `plugin/juce/PagesPhase.cpp:235` through line 288.
+`class` at `plugin/juce/PagesPhase.cpp:230` through line 283.
 
 Fields and enumerators:
 
@@ -919,7 +919,7 @@ Methods:
 
 ### `PhaseEnvelopeCard`
 
-`class` at `plugin/juce/PagesPhase.cpp:290` through line 378.
+`class` at `plugin/juce/PagesPhase.cpp:285` through line 373.
 
 Fields and enumerators:
 
@@ -937,7 +937,7 @@ Methods:
 
 ### `CompactOscillator`
 
-`class` at `plugin/juce/PagesPhase.cpp:380` through line 428.
+`class` at `plugin/juce/PagesPhase.cpp:375` through line 423.
 
 Fields and enumerators:
 
@@ -955,7 +955,7 @@ Methods:
 
 ### `PhaseColumn`
 
-`class` at `plugin/juce/PagesPhase.cpp:430` through line 513.
+`class` at `plugin/juce/PagesPhase.cpp:425` through line 508.
 
 Fields and enumerators:
 
@@ -978,7 +978,7 @@ Methods:
 
 ### `PhaseMapPage`
 
-`class` at `plugin/juce/PagesPhase.cpp:515` through line 550.
+`class` at `plugin/juce/PagesPhase.cpp:510` through line 545.
 
 Fields and enumerators:
 
@@ -993,7 +993,7 @@ Methods:
 
 ### `SpringSlider`
 
-`class` at `plugin/juce/PagesSpectral.cpp:89` through line 183.
+`class` at `plugin/juce/PagesSpectral.cpp:83` through line 177.
 
 Fields and enumerators:
 
@@ -1017,7 +1017,7 @@ Methods:
 
 ### `MaskRow`
 
-`class` at `plugin/juce/PagesSpectral.cpp:185` through line 235.
+`class` at `plugin/juce/PagesSpectral.cpp:179` through line 229.
 
 Fields and enumerators:
 
@@ -1033,7 +1033,7 @@ Methods:
 
 ### `MorphEnvelopeCard`
 
-`class` at `plugin/juce/PagesSpectral.cpp:237` through line 323.
+`class` at `plugin/juce/PagesSpectral.cpp:231` through line 317.
 
 Fields and enumerators:
 
@@ -1051,7 +1051,7 @@ Methods:
 
 ### `SpectrumRow`
 
-`class` at `plugin/juce/PagesSpectral.cpp:325` through line 730.
+`class` at `plugin/juce/PagesSpectral.cpp:319` through line 724.
 
 Fields and enumerators:
 
@@ -1104,7 +1104,7 @@ Methods:
 
 ### `SpectraOperatorCard`
 
-`class` at `plugin/juce/PagesSpectral.cpp:732` through line 804.
+`class` at `plugin/juce/PagesSpectral.cpp:726` through line 798.
 
 Fields and enumerators:
 
@@ -1126,7 +1126,7 @@ Methods:
 
 ### `SpectraModColumn`
 
-`class` at `plugin/juce/PagesSpectral.cpp:806` through line 896.
+`class` at `plugin/juce/PagesSpectral.cpp:800` through line 890.
 
 Fields and enumerators:
 
@@ -1148,7 +1148,7 @@ Methods:
 
 ### `OperatorSpectraPage`
 
-`class` at `plugin/juce/PagesSpectral.cpp:898` through line 950.
+`class` at `plugin/juce/PagesSpectral.cpp:892` through line 944.
 
 Fields and enumerators:
 
@@ -1165,7 +1165,7 @@ Methods:
 
 ### `OperatorSpectraModPage`
 
-`class` at `plugin/juce/PagesSpectral.cpp:952` through line 984.
+`class` at `plugin/juce/PagesSpectral.cpp:946` through line 978.
 
 Fields and enumerators:
 
@@ -1339,12 +1339,12 @@ Methods:
 Fields and enumerators:
 
 - `int selected_ = 4;`
-- `std::array<std::unique_ptr<AlgTile>, 10> tiles_{};`
+- `std::array<std::unique_ptr<AlgTile>, 12> tiles_{};`
 - `juce::Label note_;`
 
 Methods:
 
-- `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 9, selected))`
+- `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 11, selected))`
 - `int selected() const`
 - `void resized() override`
 - `void select(int index)`
@@ -1486,7 +1486,7 @@ Fields and enumerators:
 
 ### `LockRelease`
 
-`struct` at `plugin/juce/PluginProcessor.cpp:967` through line 970.
+`struct` at `plugin/juce/PluginProcessor.cpp:970` through line 973.
 
 Fields and enumerators:
 
@@ -1625,7 +1625,7 @@ Fields and enumerators:
 
 ### `SpecBlock`
 
-`struct` at `plugin/preset/PresetStore.cpp:732` through line 736.
+`struct` at `plugin/preset/PresetStore.cpp:760` through line 764.
 
 The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth.
 
@@ -2054,7 +2054,7 @@ Fields and enumerators:
 
 ### `RingBox`
 
-`struct` at `plugin/ui/Widgets.cpp:2208` through line 2213.
+`struct` at `plugin/ui/Widgets.cpp:2210` through line 2215.
 
 Fields and enumerators:
 

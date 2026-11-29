@@ -5,6 +5,7 @@
 #include <bit>
 #include <cmath>
 
+#include "MacroTargets.h"
 #include "ParamIDs.h"
 
 namespace p1::ui {
@@ -19,15 +20,9 @@ float rawValue(APVTS& state, const juce::String& id)
 
 bool isCarrier(int algorithm, int op)
 {
-    static const int cars[8][4] = {
-        {3, -1, -1, -1}, {3, -1, -1, -1}, {3, -1, -1, -1}, {3, -1, -1, -1},
-        {1, 3, -1, -1},  {1, 2, 3, -1},   {1, 2, 3, -1},   {0, 1, 2, 3},
-    };
-    algorithm = juce::jlimit(0, 9, algorithm);
-    for (int value : cars[algorithm])
-        if (value == op)
-            return true;
-    return false;
+    const auto& mask = p1::macros::kCarrierMasks[static_cast<std::size_t>(
+        juce::jlimit(0, 11, algorithm))];
+    return mask[static_cast<std::size_t>(juce::jlimit(0, 3, op))] != 0;
 }
 
 /* The static parameter preview is the fallback until the part's map has been

@@ -166,24 +166,52 @@ int32_t remapAlgorithm19(int32_t value)
     return value;
 }
 
-/* Shift the algorithm and waveform values of a version 18 (or earlier) record.
- * The record length is unchanged, so this runs on both the grow path and the
- * same-size load path. */
+/* Version 21 inserts one algorithm after 3 and one after 5, so the post-v19
+ * algorithms 4 to 9 move to 5, 6, 8, 9, 10 and 11. */
+int32_t remapAlgorithm21(int32_t value)
+{
+    switch (value) {
+    case 4:
+        return 5;
+    case 5:
+        return 6;
+    case 6:
+        return 8;
+    case 7:
+        return 9;
+    case 8:
+        return 10;
+    case 9:
+        return 11;
+    default:
+        return value;
+    }
+}
+
+/* Shift the algorithm and waveform values of an older record. The record length
+ * is unchanged, so this runs on both the grow path and the same-size load path.
+ * A version 18 record gets the version 19 insertion remap first, then the
+ * version 21 algorithm remap. */
 void remapInsertionValues(std::vector<int32_t>& params, uint8_t version,
                           int algorithmIndex,
                           const std::array<int, 4>& waveIndices)
 {
-    if (version >= 19u)
+    if (version >= 21u)
         return;
     const auto size = static_cast<int>(params.size());
+    if (version < 19u) {
+        if (algorithmIndex >= 0 && algorithmIndex < size)
+            params[static_cast<std::size_t>(algorithmIndex)] =
+                remapAlgorithm19(params[static_cast<std::size_t>(algorithmIndex)]);
+        for (const int index : waveIndices) {
+            if (index >= 0 && index < size)
+                params[static_cast<std::size_t>(index)] =
+                    remapWaveform19(params[static_cast<std::size_t>(index)]);
+        }
+    }
     if (algorithmIndex >= 0 && algorithmIndex < size)
         params[static_cast<std::size_t>(algorithmIndex)] =
-            remapAlgorithm19(params[static_cast<std::size_t>(algorithmIndex)]);
-    for (const int index : waveIndices) {
-        if (index >= 0 && index < size)
-            params[static_cast<std::size_t>(index)] =
-                remapWaveform19(params[static_cast<std::size_t>(index)]);
-    }
+            remapAlgorithm21(params[static_cast<std::size_t>(algorithmIndex)]);
 }
 
 } // namespace

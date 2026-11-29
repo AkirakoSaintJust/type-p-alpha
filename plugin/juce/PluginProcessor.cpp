@@ -19,7 +19,7 @@ namespace {
 
 constexpr double kCoreRate = 48000.0;
 constexpr int kControlBlock = 32;
-constexpr int kStateVersion = 15;
+constexpr int kStateVersion = 16;
 /* The state version whose cutoff values already use the current law. A later
  * version bump must not run the cutoff conversion again. */
 constexpr int kCutoffLawStateVersion = 5;
@@ -32,6 +32,9 @@ constexpr float kIntToFloat = 1.0f / 32768.0f;
 /* The state version that inserted the half square and the two algorithms. A
  * later version bump must not shift the stored values again. */
 constexpr int kInsertionStateVersion = 15;
+/* The state version whose algorithm values are in the 12-algorithm order. A
+ * later version bump must not shift them again. */
+constexpr int kAlgorithmStateVersion = 16;
 
 bool isEngineMessage(const juce::MidiMessage& message)
 {
@@ -556,7 +559,7 @@ void TypePAlphaAudioProcessor::syncMacros()
                                   ->load()))
                         : 0;
                 const auto& mask = p1::macros::kCarrierMasks[static_cast<std::size_t>(
-                    juce::jlimit(0, 9, algorithm))];
+                    juce::jlimit(0, 11, algorithm))];
                 const int role = p1::macros::kTargetRole[row];
                 const int start = p1::macros::kTargetMemberOffsets[row];
                 const int end = p1::macros::kTargetMemberOffsets[row + 1];
@@ -1071,7 +1074,8 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
     const int loadedVersion = static_cast<int>(state.getProperty("stateVersion", 0));
     const bool insertionMigration =
         loadedVersion < kInsertionStateVersion;
-    if (loadedVersion < kCutoffLawStateVersion || insertionMigration) {
+    if (loadedVersion < kCutoffLawStateVersion || insertionMigration ||
+        loadedVersion < kAlgorithmStateVersion) {
         for (int i = 0; i < state.getNumChildren(); ++i) {
             auto child = state.getChild(i);
             if (!child.hasType("PARAM"))
@@ -1082,20 +1086,47 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
                 const int old = static_cast<int>(child.getProperty("value"));
                 child.setProperty("value", p1::cutoffOldToNew(old), nullptr);
             }
-            if (!insertionMigration)
-                continue;
-            const int old = static_cast<int>(child.getProperty("value"));
-            if (id == "algorithm.p0" || id == "algorithm.p1") {
-                int value = old;
-                if (value == 5)
+            if (insertionMigration) {
+                const int old = static_cast<int>(child.getProperty("value"));
+                if (id == "algorithm.p0" || id == "algorithm.p1") {
+                    int value = old;
+                    if (value == 5)
+                        value = 6;
+                    else if (value == 6)
+                        value = 7;
+                    else if (value == 7)
+                        value = 9;
+                    child.setProperty("value", value, nullptr);
+                } else if (id.startsWith("op") && id.contains("_waveform.")) {
+                    const int value = old >= 11 && old <= 13 ? old + 1 : old;
+                    child.setProperty("value", value, nullptr);
+                }
+            }
+            if (loadedVersion < kAlgorithmStateVersion &&
+                (id == "algorithm.p0" || id == "algorithm.p1")) {
+                int value = static_cast<int>(child.getProperty("value"));
+                switch (value) {
+                case 4:
+                    value = 5;
+                    break;
+                case 5:
                     value = 6;
-                else if (value == 6)
-                    value = 7;
-                else if (value == 7)
+                    break;
+                case 6:
+                    value = 8;
+                    break;
+                case 7:
                     value = 9;
-                child.setProperty("value", value, nullptr);
-            } else if (id.startsWith("op") && id.contains("_waveform.")) {
-                const int value = old >= 11 && old <= 13 ? old + 1 : old;
+                    break;
+                case 8:
+                    value = 10;
+                    break;
+                case 9:
+                    value = 11;
+                    break;
+                default:
+                    break;
+                }
                 child.setProperty("value", value, nullptr);
             }
         }

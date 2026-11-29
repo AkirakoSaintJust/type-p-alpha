@@ -10,7 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern const int16_t table_routing[200];
+extern const int16_t table_routing[];
 #ifdef __cplusplus
 }
 #endif

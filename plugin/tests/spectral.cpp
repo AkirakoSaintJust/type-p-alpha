@@ -66,7 +66,7 @@ double magnitude(const std::vector<int32_t>& samples, int start, int count,
 bool setupCarrier(p1::Engine& engine)
 {
     return setAll(engine, {
-        {"algorithm.p0", 9},
+        {"algorithm.p0", 11},
         {"level.p1", 0},
         {"filter_on.p0", 0},
         {"op1_mute.p0", 0},

@@ -67,7 +67,7 @@ an old record reads without a remap.
 
 ## The version chain
 
-`PRESET_VERSION` is 20. The record version byte is the first byte of every part
+`PRESET_VERSION` is 21. The record version byte is the first byte of every part
 record. The migration chain in `PresetStore::migratePartBank` reads the version
 and the record size and applies the steps in order.
 
@@ -86,6 +86,7 @@ and the record size and applies the steps in order.
 | 18 | the three key-follow parameters |
 | 19 | the half-square waveform and the two inserted algorithms |
 | 20 | the fixed-operator, LFO-sync and phase-clock blocks |
+| 21 | the two inserted algorithms |
 
 The current part record is 1,068 values. The version 20 step appends 74 defaults:
 four fixed/Hz pairs, 21 LFO sync/division pairs (the amplitude, feedback, freq,
@@ -96,6 +97,10 @@ without ringmod 981, without phase 865, without fades 831, and so on. The code
 pins the current count in `preset_smoke` so a future parameter insertion cannot
 silently shift the chain.
 
+The version 21 step does not change the record length. It inserts one algorithm
+after 3 and one after 5, so the post-version-19 algorithms 4 to 9 move to 5, 6,
+8, 9, 10 and 11. The version 19 insertion runs first for an older record.
+
 ### The value remaps
 
 The version 19 step does not change the record length. It changes the meaning of
@@ -103,6 +108,10 @@ two stored values:
 
 - algorithm `5→6`, `6→7`, `7→9` because two algorithms were inserted,
 - waveform `11→12`, `12→13`, `13→14` because `half square` was inserted at 11.
+
+Version 21 remaps the algorithm again, after the version 19 step for an older
+record: `4→5`, `5→6`, `6→8`, `7→9`, `8→10` and `9→11`. The waveform values do not
+move again.
 
 `PresetStore::setInsertionIndices` receives the part-block index of `algorithm`
 and the four `opN_waveform` values from the plugin. The remap runs on the
@@ -218,10 +227,11 @@ APVTS:
 
 - version 5 converts the cutoff law,
 - version 15 remaps the algorithm and waveform values,
+- version 16 remaps the algorithm values to the 12-algorithm order,
 - the `uiPageLayout` property remaps the page index for layouts 2, 3, 4 and 5.
 
-The state version is 15. The `kStateVersion` and `kInsertionStateVersion`
-constants are in `PluginProcessor.cpp`.
+The state version is 16. The `kStateVersion`, `kInsertionStateVersion` and
+`kAlgorithmStateVersion` constants are in `PluginProcessor.cpp`.
 
 ## The tests
 
@@ -233,6 +243,7 @@ constants are in `PluginProcessor.cpp`.
 - the version 6, 10, 12, 13, 14, 16 and 17 records,
 - the version 18 to 19 value remap,
 - the version 19 to 20 default append,
+- the version 19 to 21 algorithm remap,
 - the pre-macro multi record,
 - the merge conflicts and the revision,
 - the truncated and unreadable files.

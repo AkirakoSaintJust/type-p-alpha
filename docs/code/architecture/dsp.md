@@ -285,12 +285,12 @@ offset of the four-pole `(1 - L)^4` tap.
 
 ## The algorithm router and carrier sum
 
-The router is a switch over the 10 routings. The operators are O1 to O4, and the
+The router is a switch over the 12 routings. The operators are O1 to O4, and the
 carriers are the operators the algorithm sums to the output. The weights are 0
 or 1, so a 1-weight is the exact `p1_q15_mul(x, 32767)` scale and a 0-weight is
 nothing. The switch is block-constant, so the branch predictor sees one case.
 
-The 10 routings are:
+The 12 routings are:
 
 | Alg | Routing | Carriers |
 | ---: | --- | --- |
@@ -298,12 +298,14 @@ The 10 routings are:
 | 1 | `(O1+O2)→O3→O4` | O4 |
 | 2 | `(O1+(O2→O3))→O4` | O4 |
 | 3 | `O1→O2`, `O1→O3`, `O2+O3→O4` | O4 |
-| 4 | `(O1→O2)+(O3→O4)` | O2, O4 |
-| 5 | `O1→O3`, `O3→O2`, `O3→O4` | O2, O4 |
-| 6 | `O1→O2`, `O1→O3`, `O1→O4` | O2, O3, O4 |
-| 7 | `O1→O2`, O3, O4 | O2, O3, O4 |
-| 8 | `O1→O2`, `O1→O3`, O4 | O2, O3, O4 |
-| 9 | O1, O2, O3, O4 | all four |
+| 4 | `O1→O4`, `O2→O4`, `O3→O4` | O4 |
+| 5 | `(O1→O2)+(O3→O4)` | O2, O4 |
+| 6 | `O1→O3`, `O3→O2`, `O3→O4` | O2, O4 |
+| 7 | `O1→O2`, `O3→O2`, O4 | O2, O4 |
+| 8 | `O1→O2`, `O1→O3`, `O1→O4` | O2, O3, O4 |
+| 9 | `O1→O2`, O3, O4 | O2, O3, O4 |
+| 10 | `O1→O2`, `O1→O3`, O4 | O2, O3, O4 |
+| 11 | O1, O2, O3, O4 | all four |
 
 The modulator outputs are multiplied by two. The operators run at -12 dB
 headroom (`tl >> 2`), and the phasor scales the FM input by `2^20`. The ×2 brings

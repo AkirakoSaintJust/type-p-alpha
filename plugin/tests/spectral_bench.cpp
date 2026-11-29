@@ -95,7 +95,7 @@ void setupSpectrumEngine(p1::Engine& engine)
 {
     engine.reset();
     setAll(engine, {
-        {"algorithm.p0", 9}, {"algorithm.p1", 9},
+        {"algorithm.p0", 11}, {"algorithm.p1", 11},
         {"filter_on.p0", 0}, {"filter_on.p1", 0},
         {"op1_level.p0", 99}, {"op1_level.p1", 99},
         {"op1_feedback.p0", 0}, {"op1_feedback.p1", 0},

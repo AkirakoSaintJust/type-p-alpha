@@ -284,7 +284,7 @@ canvas.
 
 The editor uses dialogs for:
 
-- the algorithm picker (`AlgPickerBody`, ten tiles in a 4 by 3 grid),
+- the algorithm picker (`AlgPickerBody`, twelve tiles in a 4 by 3 grid),
 - the patch browser and patch save mode (`SlotListBody`),
 - the single-part library (`SlotListBody`),
 - the multi-patch library (`SlotListBody` and `ModeListBody`),

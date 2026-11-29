@@ -852,7 +852,7 @@ offset by 1,068.
 | 841 | `op4_spec_lfo_mode.p0` | `op4.speclfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 842 | `op4_spec_lfo_rate_fade.p0` | `op4.speclfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 843 | `op4_spec_lfo_depth_fade.p0` | `op4.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 844 | `algorithm.p0` | `algo.algorithm.p0` | 0..9 | 4 | linear | block | raw | yes | no |
+| 844 | `algorithm.p0` | `algo.algorithm.p0` | 0..11 | 5 | linear | block | raw | yes | no |
 | 845 | `ring1_on.p0` | `route.ring1_on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 846 | `ring1_level.p0` | `route.ring1_level.p0` | 0..99 | 99 | linear | block | raw | yes | no |
 | 847 | `ring2_on.p0` | `route.ring2_on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |

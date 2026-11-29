@@ -164,7 +164,7 @@ The factory init table `type_p_alpha_init` is 4,864 bytes, 608 entries of
 whole state, then writes every parameter default from
 `type_p_alpha_dsp_params[i].def`, then applies the init entries. The init table is
 the factory patch, not the manifest defaults. For example the manifest default
-for `algorithm` is 4, whilst the factory init patch selects algorithm 7.
+for `algorithm` is 5, whilst the factory init table selects algorithm 9.
 
 ## The fixed tables
 
