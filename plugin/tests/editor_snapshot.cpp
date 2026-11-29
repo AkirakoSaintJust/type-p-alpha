@@ -741,26 +741,31 @@ int main(int argc, char** argv)
             ids.push_back(p1::params::opSpecEnvMode(op, 0));
             return ids;
         };
-        auto phase = [](int op) {
+        auto phaseShape = [](int op) {
             std::vector<juce::String> ids;
             ids.push_back(p1::params::opPhase(op, "on", 0));
-            for (const char* field :
-                 {"bp", "segments", "flip", "flip_rate", "reorder",
-                  "reorder_rate", "jump", "drift", "drift_rate"})
+            for (const char* field : {"bp", "segments"})
                 ids.push_back(p1::params::opPhase(op, field, 0));
+            return ids;
+        };
+        auto phaseEvents = [](int op) {
+            std::vector<juce::String> ids;
             for (const char* field :
-                 {"rate", "depth", "wave", "mode", "rate_fade",
-                  "depth_fade"})
-                ids.push_back(p1::params::opPhaseLfo(op, field, 0));
-            for (const char* field : {"on", "r1", "r2", "r3", "l1", "l2",
-                                      "l3", "relr", "rell", "mode"})
-                ids.push_back(p1::params::opPhaseEnv(op, field, 0));
+                 {"flip", "flip_rate", "reorder", "reorder_rate", "jump",
+                  "drift", "drift_rate"})
+                ids.push_back(p1::params::opPhase(op, field, 0));
+            for (const char* clock : {"flip", "reorder", "drift"}) {
+                ids.push_back(p1::params::opPhaseClock(op, clock, "sync", 0));
+                ids.push_back(
+                    p1::params::opPhaseClock(op, clock, "division", 0));
+            }
             return ids;
         };
         auto phaseLfo = [](int op) {
             std::vector<juce::String> ids;
             for (const char* field :
-                 {"rate", "depth", "wave", "mode", "rate_fade", "depth_fade"})
+                 {"rate", "sync", "division", "depth", "wave", "mode",
+                  "rate_fade", "depth_fade"})
                 ids.push_back(p1::params::opPhaseLfo(op, field, 0));
             return ids;
         };
@@ -775,6 +780,9 @@ int main(int argc, char** argv)
             std::vector<juce::String> ids;
             if (kind == 0) {
                 ids.push_back(p1::params::opTremRate(op, 0));
+                ids.push_back(p1::params::opLfoField(op, "trem", "sync", 0));
+                ids.push_back(
+                    p1::params::opLfoField(op, "trem", "division", 0));
                 ids.push_back(p1::params::opTremDepth(op, 0));
                 ids.push_back(p1::params::opTremWave(op, 0));
                 ids.push_back(p1::params::opTremMode(op, 0));
@@ -782,6 +790,9 @@ int main(int argc, char** argv)
                 ids.push_back(p1::params::opTremDepthFade(op, 0));
             } else if (kind == 1) {
                 ids.push_back(p1::params::opFeedbackLfoRate(op, 0));
+                ids.push_back(p1::params::opLfoField(op, "fblfo", "sync", 0));
+                ids.push_back(
+                    p1::params::opLfoField(op, "fblfo", "division", 0));
                 ids.push_back(p1::params::opFeedbackLfoDepth(op, 0));
                 ids.push_back(p1::params::opFeedbackLfoWave(op, 0));
                 ids.push_back(p1::params::opFeedbackLfoMode(op, 0));
@@ -789,6 +800,9 @@ int main(int argc, char** argv)
                 ids.push_back(p1::params::opFeedbackLfoDepthFade(op, 0));
             } else if (kind == 2) {
                 ids.push_back(p1::params::opDetuneLfoRate(op, 0));
+                ids.push_back(p1::params::opLfoField(op, "dlfo", "sync", 0));
+                ids.push_back(
+                    p1::params::opLfoField(op, "dlfo", "division", 0));
                 ids.push_back(p1::params::opDetuneLfoDepth(op, 0));
                 ids.push_back(p1::params::opDetuneLfoWave(op, 0));
                 ids.push_back(p1::params::opDetuneLfoMode(op, 0));
@@ -796,6 +810,10 @@ int main(int argc, char** argv)
                 ids.push_back(p1::params::opDetuneLfoDepthFade(op, 0));
             } else {
                 ids.push_back(p1::params::opSpecLfoRate(op, 0));
+                ids.push_back(
+                    p1::params::opLfoField(op, "spec_lfo", "sync", 0));
+                ids.push_back(
+                    p1::params::opLfoField(op, "spec_lfo", "division", 0));
                 ids.push_back(p1::params::opSpecLfoDepth(op, 0));
                 ids.push_back(p1::params::opSpecLfoWave(op, 0));
                 ids.push_back(p1::params::opSpecLfoMode(op, 0));
@@ -841,7 +859,10 @@ int main(int argc, char** argv)
               lfo(0, 2), lfo(1, 2));
         check("spectrum lfo", Section::spectrumLfo, 0, 1,
               lfo(0, 3), lfo(1, 3));
-        check("phase map", Section::phase, 0, 1, phase(0), phase(1));
+        check("phase shape", Section::phaseShape, 0, 1, phaseShape(0),
+              phaseShape(1));
+        check("phase events", Section::phaseEvents, 0, 1, phaseEvents(0),
+              phaseEvents(1));
         check("phase lfo", Section::phaseLfo, 0, 1, phaseLfo(0), phaseLfo(1));
         check("phase envelope", Section::phaseEnvelope, 0, 1, phaseEnvelope(0),
               phaseEnvelope(1));

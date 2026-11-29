@@ -1358,23 +1358,20 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         add(p1::params::opDetuneLfoRateFade(op, part));
         add(p1::params::opDetuneLfoDepthFade(op, part));
         break;
-    case PluginEditor::OperatorSection::phase:
+    case PluginEditor::OperatorSection::phaseShape:
         add(p1::params::opPhase(op, "on", part));
+        add(p1::params::opPhase(op, "bp", part));
+        add(p1::params::opPhase(op, "segments", part));
+        break;
+    case PluginEditor::OperatorSection::phaseEvents:
         for (const char* field :
-             {"bp", "segments", "flip", "flip_rate", "reorder",
-              "reorder_rate", "jump", "drift", "drift_rate"})
+             {"flip", "flip_rate", "reorder", "reorder_rate", "jump", "drift",
+              "drift_rate"})
             add(p1::params::opPhase(op, field, part));
         for (const char* clock : {"flip", "reorder", "drift"}) {
             add(p1::params::opPhaseClock(op, clock, "sync", part));
             add(p1::params::opPhaseClock(op, clock, "division", part));
         }
-        for (const char* field :
-             {"rate", "sync", "division", "depth", "wave", "mode", "rate_fade",
-              "depth_fade"})
-            add(p1::params::opPhaseLfo(op, field, part));
-        for (const char* field : {"on", "r1", "r2", "r3", "l1", "l2", "l3",
-                                  "relr", "rell", "mode"})
-            add(p1::params::opPhaseEnv(op, field, part));
         break;
     case PluginEditor::OperatorSection::phaseLfo:
         for (const char* field :

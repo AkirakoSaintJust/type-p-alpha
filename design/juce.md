@@ -134,20 +134,22 @@ Every page fills the same height:
   in its header, puts rate, depth, `rate fade` and `depth fade` in one row, and
   keeps the wave select and `bipolar` switch below.
 - op phasemap: four 294 px operator columns, each with the header, a 60 px
-  oscillator strip, an 88 px live map, a 155 px `phase` card, a 106 px `phase lfo`
-  card and a 206 px `phase env` card, separated by 8 px gaps. The page total is
-  669 px. The oscillator strip carries `ratio`, `detune`, `level` and `feedback`
+  oscillator strip, a 48 px live map preview, an 82 px `shape` card, a 154 px
+  `events` card, a 106 px `breakpoint lfo` card and a 180 px `bp x env` card.
+  The cards use 2 px above the map and 3 px between the rest. The page total is
+  670 px. The oscillator strip carries `ratio`, `detune`, `level` and `feedback`
   as 22 px dials with the wave select beside them, and uses the operator copy,
-  paste and mute in the header. The phase LFO uses the compact 22 px row. The
-  phase card puts 4 px between its two knob rows and the phase envelope puts
-  2 px between its rows. The map is a read-only
-  `P1PhaseMap` fed by the 30 Hz `PhaseMapSnapshot`. It draws the composed segments,
-  the locks, the order jumps, the faint `F`, the breakpoint and the phase dot.
+  paste and mute in the header. The map is a read-only `P1PhaseMap` fed by the
+  30 Hz `PhaseMapSnapshot`. It draws the composed segments, the locks, the order
+  jumps, the faint `F`, the breakpoint and the phase dot, with no caption row.
   When `on` is off, the map draws the neutral parameter geometry and the live
-  dot disappears.
-  `phase` card has nine knobs in two rows: `breakpoint x`, `segments`, `flip` and `flip rate`, then `reorder`, `reorder rate`, `reorder jump`, `drift` and `drift rate`. The second row uses the compact 10 px label. The LFO card puts rate, depth, `rate
-  fade` and `depth fade` in one row, and the envelope card is the signed purple
-  graph with its rates, levels and mode dropdown.
+  dot disappears. The shape card carries the on switch, `breakpoint x` and
+  `segments` as 22 px dials. The events card puts `flip chance`, `flip rate`,
+  `reorder chance` and `reorder rate` in the first row, then `drift`,
+  `drift rate` and `reorder jump` in the second, with the three clock switches
+  below. The jump sits under the reorder rate. The LFO card puts rate, depth,
+  `rate fade` and `depth fade` in one row, and the envelope card is the signed
+  purple graph with its rates, levels and mode dropdown.
 - op spectra a: four operator and oscillator cards across the top, a 6 px empty
   band, then four spectrum cards of 124 px. Each card header carries `range`,
   `mask`, `selection`, `group`, `load spectrum template...`, `norm`, `to b`, copy

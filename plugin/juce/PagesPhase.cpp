@@ -98,8 +98,7 @@ public:
 
     void paint(juce::Graphics& g) override
     {
-        auto area = getLocalBounds().toFloat().reduced(2.0f);
-        auto captionArea = area.toNearestInt().removeFromBottom(13);
+        const auto area = getLocalBounds().toFloat().reduced(2.0f);
         g.fillAll(colour(tokens::bg));
 
         p1::PhaseMapSnapshot live;
@@ -199,23 +198,6 @@ public:
         g.setColour(colour(tokens::pink).withAlpha(alpha));
         g.drawVerticalLine(juce::roundToInt(area.getX() + xb * area.getWidth()),
                            area.getY(), area.getBottom());
-
-        int locked = 0;
-        if (liveMap)
-            for (std::size_t k = 0;
-                 k < static_cast<std::size_t>(live.active); ++k)
-                locked += live.locked[k] ? 1 : 0;
-        g.setFont(uiFont(tokens::textLegend));
-        g.setColour(colour(tokens::dim));
-        const auto caption = "bp " + juce::String(bp, 3) + " · π";
-        g.drawText(caption, captionArea,
-                   juce::Justification::centredLeft, false);
-        auto count = juce::String(liveMap ? live.active : segments) + "/" +
-                     juce::String(segments) + " seg";
-        if (locked > 0)
-            count += " " + juce::String(locked) + " locked";
-        g.drawText(count, captionArea, juce::Justification::centredRight,
-                   false);
     }
 
 private:
@@ -227,30 +209,71 @@ private:
     bool haveSignature_ = false;
 };
 
-class PhaseCard : public P1Card {
+class PhaseShapeCard : public P1Card {
 public:
-    PhaseCard(PluginEditor& editor, int op, int part)
-        : P1Card("phase",
+    PhaseShapeCard(PluginEditor& editor, int op, int part)
+        : P1Card("shape",
                  [&ed = editor, op, part] {
                      ed.copyOperatorSection(
-                         op, part, PluginEditor::OperatorSection::phase);
+                         op, part, PluginEditor::OperatorSection::phaseShape);
                  },
                  [&ed = editor, op, part] {
                      ed.pasteOperatorSection(
-                         op, part, PluginEditor::OperatorSection::phase);
+                         op, part, PluginEditor::OperatorSection::phaseShape);
                  }),
-          on_(editor.state(), params::opPhase(op, "on", part), "on")
+          on_(editor.state(), params::opPhase(op, "on", part), "on"),
+          bp_(editor.state(), params::opPhase(op, "bp", part),
+              "breakpoint x", 22.0f),
+          segments_(editor.state(), params::opPhase(op, "segments", part),
+                    "segments", 22.0f)
     {
-        static constexpr const char* fields[9] = {
-            "bp", "segments", "flip", "flip_rate", "reorder",
-            "reorder_rate", "jump", "drift", "drift_rate"};
-        static constexpr const char* labels[9] = {
-            "breakpoint x", "segments", "flip", "flip rate", "reorder",
-            "reorder rate", "reorder jump", "drift", "drift rate"};
+        addAndMakeVisible(on_);
+        addAndMakeVisible(bp_);
+        addAndMakeVisible(segments_);
+        setHeaderTrailingWidth(48);
+    }
+
+    void resized() override
+    {
+        P1Card::resized();
+        auto area = contentArea();
+        area.removeFromTop(2);
+        auto row = area.removeFromTop(58);
+        const int half = row.getWidth() / 2;
+        bp_.setBounds(row.removeFromLeft(half));
+        segments_.setBounds(row);
+        on_.setBounds(headerTrailingBounds());
+    }
+
+private:
+    P1Toggle on_;
+    ParamKnob bp_;
+    ParamKnob segments_;
+};
+
+class PhaseEventsCard : public P1Card {
+public:
+    PhaseEventsCard(PluginEditor& editor, int op, int part)
+        : P1Card("events",
+                 [&ed = editor, op, part] {
+                     ed.copyOperatorSection(
+                         op, part, PluginEditor::OperatorSection::phaseEvents);
+                 },
+                 [&ed = editor, op, part] {
+                     ed.pasteOperatorSection(
+                         op, part, PluginEditor::OperatorSection::phaseEvents);
+                 })
+    {
+        static constexpr const char* fields[7] = {
+            "flip", "flip_rate", "reorder", "reorder_rate", "jump", "drift",
+            "drift_rate"};
+        static constexpr const char* labels[7] = {
+            "flip chance", "flip rate", "reorder chance", "reorder rate",
+            "reorder jump", "drift", "drift rate"};
         for (std::size_t i = 0; i < knobs_.size(); ++i) {
             knobs_[i] = std::make_unique<ParamKnob>(
                 editor.state(), params::opPhase(op, fields[i], part), labels[i],
-                28.0f, 10.0f);
+                18.0f, 9.0f);
             addAndMakeVisible(*knobs_[i]);
         }
         static constexpr const char* clocks[3] = {"flip", "reorder", "drift"};
@@ -259,7 +282,7 @@ public:
                 std::make_unique<ParamKnob>(
                     editor.state(),
                     params::opPhaseClock(op, clocks[i], "division", part),
-                    "division", 28.0f, 10.0f);
+                    "division", 18.0f, 9.0f);
             addAndMakeVisible(*divisions_[static_cast<std::size_t>(i)]);
             syncs_[static_cast<std::size_t>(i)] =
                 std::make_unique<P1Toggle>(
@@ -268,8 +291,6 @@ public:
                     clocks[i]);
             addAndMakeVisible(*syncs_[static_cast<std::size_t>(i)]);
         }
-        addAndMakeVisible(on_);
-        setHeaderTrailingWidth(48);
         tick();
     }
 
@@ -277,39 +298,38 @@ public:
     {
         P1Card::resized();
         auto area = contentArea();
-        area.removeFromTop(3);
-        for (int row = 0; row < 2; ++row) {
-            if (row == 1)
-                area.removeFromTop(4);
-            auto line = area.removeFromTop(63);
-            const int count = row == 0 ? 4 : 5;
-            const int cell = line.getWidth() / count;
-            for (int col = 0; col < count; ++col) {
-                const int index = row == 0 ? col : 4 + col;
-                knobs_[static_cast<std::size_t>(index)]->setBounds(
-                    line.removeFromLeft(cell));
-            }
-        }
-        static const int kRateIndex[3] = {3, 5, 8};
+        area.removeFromTop(2);
+        auto first = area.removeFromTop(54);
+        const int cell = first.getWidth() / 4;
+        for (int i = 0; i < 4; ++i)
+            knobs_[static_cast<std::size_t>(i)]->setBounds(
+                first.removeFromLeft(cell));
+        area.removeFromTop(2);
+        auto second = area.removeFromTop(54);
+        const int wide = second.getWidth() / 3;
+        /* The jump sits under the reorder rate, so the reorder group keeps its
+         * three controls together. */
+        static const int kSecondOrder[3] = {5, 6, 4};
+        for (int index : kSecondOrder)
+            knobs_[static_cast<std::size_t>(index)]->setBounds(
+                second.removeFromLeft(wide));
+        static const int kRateIndex[3] = {1, 3, 6};
         for (int i = 0; i < 3; ++i)
             divisions_[static_cast<std::size_t>(i)]->setBounds(
                 knobs_[static_cast<std::size_t>(kRateIndex[i])]->getBounds());
         area.removeFromTop(2);
         auto syncRow = area.removeFromTop(18);
-        /* Reorder needs the widest caption; the two short clocks share the
-         * rest. */
         const int width = syncRow.getWidth();
-        const int flipWidth = width * 29 / 100;
-        const int reorderWidth = width * 38 / 100;
+        const int flipWidth = width * 30 / 100;
+        const int reorderWidth = width * 40 / 100;
         syncs_[0]->setBounds(syncRow.removeFromLeft(flipWidth));
         syncs_[1]->setBounds(syncRow.removeFromLeft(reorderWidth));
         syncs_[2]->setBounds(syncRow);
-        on_.setBounds(headerTrailingBounds());
     }
 
     void tick()
     {
-        static const int kRateIndex[3] = {3, 5, 8};
+        static const int kRateIndex[3] = {1, 3, 6};
         for (int i = 0; i < 3; ++i) {
             const bool synced =
                 syncs_[static_cast<std::size_t>(i)]->getToggleState();
@@ -319,8 +339,7 @@ public:
     }
 
 private:
-    P1Toggle on_;
-    std::array<std::unique_ptr<ParamKnob>, 9> knobs_{};
+    std::array<std::unique_ptr<ParamKnob>, 7> knobs_{};
     std::array<std::unique_ptr<ParamKnob>, 3> divisions_{};
     std::array<std::unique_ptr<P1Toggle>, 3> syncs_{};
 };
@@ -328,7 +347,7 @@ private:
 class PhaseEnvelopeCard : public P1Card {
 public:
     PhaseEnvelopeCard(PluginEditor& editor, int op, int part)
-        : P1Card("phase env",
+        : P1Card("bp x env",
                  [&ed = editor, op, part] {
                      ed.copyOperatorSection(
                          op, part,
@@ -388,7 +407,7 @@ public:
     {
         P1Card::resized();
         auto area = contentArea();
-        envView_.setBounds(area.removeFromTop(48));
+        envView_.setBounds(area.removeFromTop(26));
         area.removeFromTop(2);
         auto rates = area.removeFromTop(54);
         const int rateCell = rates.getWidth() / 4;
@@ -434,8 +453,9 @@ public:
                   }),
           osc_(editor, op, part_),
           map_(editor, op, part_),
-          phase_(editor, op, part_),
-          lfo_(editor, "phase lfo",
+          shape_(editor, op, part_),
+          events_(editor, op, part_),
+          lfo_(editor, "breakpoint lfo",
                params::opPhaseLfo(op, "rate", part_),
                params::opPhaseLfo(op, "sync", part_),
                params::opPhaseLfo(op, "division", part_),
@@ -450,7 +470,8 @@ public:
         addAndMakeVisible(header_);
         addAndMakeVisible(osc_);
         addAndMakeVisible(map_);
-        addAndMakeVisible(phase_);
+        addAndMakeVisible(shape_);
+        addAndMakeVisible(events_);
         addAndMakeVisible(lfo_);
         addAndMakeVisible(env_);
     }
@@ -461,14 +482,16 @@ public:
         area.setBottom(area.getBottom() + 4);
         header_.setBounds(area.removeFromTop(26));
         osc_.setBounds(area.removeFromTop(60));
-        area.removeFromTop(8);
-        map_.setBounds(area.removeFromTop(88));
-        area.removeFromTop(8);
-        phase_.setBounds(area.removeFromTop(179));
-        area.removeFromTop(8);
+        area.removeFromTop(2);
+        map_.setBounds(area.removeFromTop(48));
+        area.removeFromTop(3);
+        shape_.setBounds(area.removeFromTop(82));
+        area.removeFromTop(3);
+        events_.setBounds(area.removeFromTop(154));
+        area.removeFromTop(3);
         lfo_.setBounds(area.removeFromTop(106));
-        area.removeFromTop(8);
-        env_.setBounds(area.removeFromTop(206));
+        area.removeFromTop(3);
+        env_.setBounds(area.removeFromTop(180));
     }
 
     void paint(juce::Graphics& g) override
@@ -488,7 +511,7 @@ public:
         header_.tick();
         osc_.tick();
         map_.tick();
-        phase_.tick();
+        events_.tick();
         lfo_.tick();
         env_.tick();
     }
@@ -500,7 +523,8 @@ private:
     CardHeader header_;
     OscillatorStrip osc_;
     PhaseMapView map_;
-    PhaseCard phase_;
+    PhaseShapeCard shape_;
+    PhaseEventsCard events_;
     LfoCard lfo_;
     PhaseEnvelopeCard env_;
 };

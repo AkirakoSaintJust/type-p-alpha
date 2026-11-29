@@ -43,10 +43,10 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/PagesFxMod.cpp` | 864 | C++ | part filter, envelopes, follow and ring-modulation cards |
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
 | `plugin/juce/PagesOperators.cpp` | 293 | C++ | operator oscillator, envelope and LFO columns |
-| `plugin/juce/PagesPhase.cpp` | 552 | C++ | phase-map page, transfer-curve view and phase controls |
+| `plugin/juce/PagesPhase.cpp` | 576 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 995 | C++ | spectral a/b editors, spectral modulation page and displays |
-| `plugin/juce/PluginEditor.cpp` | 1851 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
-| `plugin/juce/PluginEditor.h` | 147 | C/C++ header | JUCE editor declaration and page state |
+| `plugin/juce/PluginEditor.cpp` | 1848 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
+| `plugin/juce/PluginEditor.h` | 148 | C/C++ header | JUCE editor declaration and page state |
 | `plugin/juce/PluginProcessor.cpp` | 1296 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
 | `plugin/juce/PluginProcessor.h` | 205 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
 | `plugin/juce/TempoTracker.h` | 106 | C/C++ header | JUCE host, editor, pages and processor |
@@ -58,7 +58,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/preset/PresetStore.hpp` | 225 | C++ header | in-memory part and multi library with migrations and merge |
 | `plugin/tests/additive_bench.cpp` | 667 | C++ | Headless additive table experiment |
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
-| `plugin/tests/editor_snapshot.cpp` | 933 | C++ | Milestone 3: render the designed editor to PNG for visual review |
+| `plugin/tests/editor_snapshot.cpp` | 954 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_parity.cpp` | 491 | C++ | Milestone 1: the engine render reference and the state, filter and MIDI isolation checks |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 48 kHz: note on at 60, velocity 100, then the release |
 | `plugin/tests/feedback_bipolar.cpp` | 230 | C++ | Bipolar feedback: the positive half is the current path, the negative half is the square family with the same average, and the envelope level moves the signed feedback level toward or across zero |

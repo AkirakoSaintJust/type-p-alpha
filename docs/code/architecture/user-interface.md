@@ -246,7 +246,11 @@ clocks.
 ### Phase map
 
 `PhaseMapPage` has four operator columns. A column has the compact oscillator
-strip, the phase card, the phase LFO card and the phase envelope card.
+strip, a 48px `PhaseMapView` preview, the `shape` card, the `events` card, the
+`breakpoint lfo` card and the `bp x env` card. The shape card has the on switch,
+the breakpoint x and the segment count. The events card has the flip chance and
+rate, the reorder chance, rate and jump, and the drift and rate, with the
+flip/reorder/drift sync switches below. The jump sits with the reorder group.
 `PhaseMapView` draws the composed transfer curve from the per-part snapshot. The
 green curve is the forward map and the purple segments are flipped. Locked
 segments are drawn at 35% opacity, order jumps are pink dashed verticals, the
@@ -254,10 +258,10 @@ fixed y boundaries are faint rules, `F` is a faint polyline, and the breakpoint
 is a pink vertical with the phase dot at the newest voice's phase. The view
 repaints only when the snapshot signature changes.
 
-The phase card has a bottom row of three clock switches: flip, reorder and
+The events card has a bottom row of three clock switches: flip, reorder and
 drift. Each switch swaps its own rate knob for a division knob, so the twelve
-phase clocks follow the same tempo and division model as the LFOs. The phase
-LFO card below it has the normal LFO sync row.
+phase clocks follow the same tempo and division model as the LFOs. The
+`breakpoint lfo` card below it has the normal LFO sync row.
 
 ### Spectra a and b
 

@@ -420,32 +420,31 @@ select and `bipolar` switch below.
 ### Op phasemap
 
 Four borderless columns, each with the operator name, copy and paste, and the mute
-switch, then a 60 px oscillator strip, an 88 px composed map and three cards with
-8 px gaps: `phase`, `phase lfo` and `phase env`. The phase LFO card is 106 px and
-the phase envelope is 206 px. The oscillator strip carries `ratio`, `detune`,
-`level` and `feedback` as 22 px dials with the wave select beside them, and uses
-the operator copy and paste. The map draws the composed transfer curve: green
-forward segments,
+switch, then a 60 px oscillator strip, a 48 px composed map preview, an 82 px
+`shape` card, a 154 px `events` card, a 106 px `breakpoint lfo` card and a
+180 px `bp x env` card. The cards use 2 px above the map and 3 px between the
+rest. The oscillator strip carries `ratio`, `detune`, `level` and `feedback` as
+22 px dials with the wave select beside them, and uses the operator copy and
+paste. The map draws the composed transfer curve: green forward segments,
 purple flipped ones, locked segments at 35% opacity, a pink dashed vertical at
 each order jump, a faint `F` polyline, the pink breakpoint vertical and a white
-dot at the newest voice's phase. The caption reads `bp 0.500 · π`, the active and
-requested segment counts, and the locked count when it is above zero. The map
-does not take a drag.
+dot at the newest voice's phase. It has no caption row, so the graph uses the
+full 44 px. The map does not take a drag.
 
-The `phase` card holds `on` in its header and nine knobs in two rows:
-`breakpoint x`, `segments`, `flip` and `flip rate` on the first, then `reorder`,
-`reorder rate`, `reorder jump`, `drift` and `drift rate` on the second, with 4 px
-between the rows. The second row uses the compact 10 px label. The `phase lfo`
-card puts rate, depth, `rate fade` and `depth fade` in one compact row of 22 px
-dials, with the wave select and `bipolar` below. The `phase env` card is the signed envelope with a 48 px
-purple graph, `r1..r3`, `l1..l3`, `rel rate`, `rl`, the mode dropdown and `on`, with
-2 px between the rows. All three cards carry `copy` and `paste` in their
-headers, and the operator header copies and pastes the whole operator.
+The `shape` card holds `on` in its header and the `breakpoint x` and `segments`
+knobs. The `events` card puts `flip chance`, `flip rate`, `reorder chance` and
+`reorder rate` on the first row, then `drift`, `drift rate` and `reorder jump`
+on the second, with the flip/reorder/drift clock switches below. The jump sits
+under the reorder rate. The `breakpoint lfo` card puts rate, depth, `rate fade`
+and `depth fade` in one compact row of 22 px dials, with the wave select and
+`bipolar` below. The `bp x env` card is the signed envelope with a 26 px purple
+graph, `r1..r3`, `l1..l3`, `rel rate`, `rl`, the mode dropdown and `on`, with
+2 px between the rows. All four cards carry `copy` and `paste` in their headers,
+and the operator header copies and pastes the whole operator.
 
 When `on` is off, the plot shows the neutral parameter geometry rather than the
 last live map, so the switch and a patch load both reset the display.
-The map is per part and shared by the voices, so a new note can reshape a held one.
-The caption shows the actual active count when a lock lowers it. The read is 1×,
+The map is per part and shared by the voices, so a new note can reshape a held one. The read is 1×,
 with the exact 1024-entry post-F table. The joins' aliasing stays a recorded limit
 rather than a drawn quality.
 
