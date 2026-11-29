@@ -2,7 +2,7 @@
   "images": {
     "editor-algorithm.png": {
       "height": 985,
-      "sha256": "ccdd9685179ad204206f5a5204307d72b34f877d29c11e59b31d59f47549048c",
+      "sha256": "4c31aef66294bc7a783e5eae842b516bc6c9193a35ffe3d70a2369842692e34e",
       "width": 1240
     },
     "editor-confirm.png": {
@@ -17,12 +17,12 @@
     },
     "editor-half.png": {
       "height": 493,
-      "sha256": "2ee017bbccc1cfaebc891fd20c654bb5395386e98ca427f2e247016ff01ca58f",
+      "sha256": "5729404542fedcdf21a7b2277a45bfd3e19fd68dc4b41c6be7157a88dc805fa6",
       "width": 620
     },
     "editor-long-name.png": {
       "height": 985,
-      "sha256": "27e692f9f4cd71d367b4c25aa428bcbf15e38f714a20a1eed202f03f6ca37ec0",
+      "sha256": "ba621c0e076c62874119086e08115d0e1bc982d2789039a0d6095c02733dfa29",
       "width": 1240
     },
     "editor-macros-live.png": {

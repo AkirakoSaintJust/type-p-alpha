@@ -1116,10 +1116,10 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
                     value = 8;
                     break;
                 case 7:
-                    value = 9;
+                    value = 10;
                     break;
                 case 8:
-                    value = 10;
+                    value = 9;
                     break;
                 case 9:
                     value = 11;

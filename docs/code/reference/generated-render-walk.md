@@ -65,8 +65,8 @@ description of each generated node block.
 | 11683 | 1 | O1 -> O3, O3 -> O2 and O3 -> O4 -> out (O2 + O4) |
 | 11692 | 1 | O1 and O3 -> O2 in parallel, O4 free -> out (O2 + O4) |
 | 11701 | 1 | (O1 -> O2) + (O1 -> O3) + (O1 -> O4) -> out (O2 + O3 + O4) |
-| 11716 | 1 | (O1 -> O2) + O3 + O4 -> out (O2 + O3 + O4) |
-| 11731 | 1 | (O1 -> O2) + (O1 -> O3) + O4 -> out (O2 + O3 + O4) |
+| 11716 | 1 | (O1 -> O2) + (O1 -> O3) + O4 -> out (O2 + O3 + O4) |
+| 11731 | 1 | (O1 -> O2) + O3 + O4 -> out (O2 + O3 + O4) |
 | 11746 | 1 | 11 (alg is clamped 0..11): O1 + O2 + O3 + O4 -> out |
 | 11767 | 1 | A 4-pole resonant lowpass ladder in the spirit of the Ripples / Liquid Filter and the SH-101's IR3109. Four one-pole OTA stages run in series, with the 4th fed back negatively. `f` is a log cutoff position over 12 octaves, and `fc` is the 48 kHz per-stage coefficient from the table. `res` is linear and `res_k` scales it to a feedback coefficient of 6.25 at the top, so the four-pole loop reaches unity at about 79 percent and self-oscillates through the last fifth. The resonance soft clip sits on the feedback path (the Ripples OTA, and the SH-101's feedback diodes). The input has its own soft knee before the feedback subtraction, so a hot mixer compresses like the OTA pair and the self-oscillation amplitude does not follow the input level. The feedback drops the passband by `1/(1+res_k)`, so `comp` is 0 to 100 percent of a `1+res_k` makeup applied to the LP4 output, with negative values clamped to 0. At 22 percent the output matches the SH-101's partial `1 + a` sum. The output gate follows the carrier input, so the loop's self-oscillation cannot sound on its own. `mode` selects the output: 0 = LP4, 1 = the band tap, 2 = the 2-pole highpass, the (1 - L)^2 tap whose corner lines up with the LP pole. Locals are scoped so several instances can coexist. |
 | 11789 | 1 | The output gate follows the carrier input, so the feedback loop cannot sound on its own. The follower has a 1.3 ms attack and a 42 ms release, and the gate fades over 0.3 ms in and 10.7 ms out. The threshold is -60 dBFS. |

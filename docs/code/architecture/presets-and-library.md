@@ -99,7 +99,7 @@ silently shift the chain.
 
 The version 21 step does not change the record length. It inserts one algorithm
 after 3 and one after 5, so the post-version-19 algorithms 4 to 9 move to 5, 6,
-8, 9, 10 and 11. The version 19 insertion runs first for an older record.
+8, 10, 9 and 11. The version 19 insertion runs first for an older record.
 
 ### The value remaps
 
@@ -110,7 +110,7 @@ two stored values:
 - waveform `11→12`, `12→13`, `13→14` because `half square` was inserted at 11.
 
 Version 21 remaps the algorithm again, after the version 19 step for an older
-record: `4→5`, `5→6`, `6→8`, `7→9`, `8→10` and `9→11`. The waveform values do not
+record: `4→5`, `5→6`, `6→8`, `7→10`, `8→9` and `9→11`. The waveform values do not
 move again.
 
 `PresetStore::setInsertionIndices` receives the part-block index of `algorithm`

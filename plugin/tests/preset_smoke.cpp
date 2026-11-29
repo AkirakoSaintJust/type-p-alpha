@@ -1002,7 +1002,7 @@ int main()
         check(v18.loadPartBank(oldBank.data(), oldBank.size()),
               "load a version 18 part bank");
         const auto& params = v18.partParams(0);
-        check(params[static_cast<std::size_t>(algorithm)] == 9,
+        check(params[static_cast<std::size_t>(algorithm)] == 10,
               "the version 18 algorithm moves through both insertions");
         check(params[static_cast<std::size_t>(waves[0])] == 10 &&
                   params[static_cast<std::size_t>(waves[1])] == 12 &&

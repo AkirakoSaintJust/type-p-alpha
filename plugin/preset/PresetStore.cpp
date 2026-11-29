@@ -178,9 +178,9 @@ int32_t remapAlgorithm21(int32_t value)
     case 6:
         return 8;
     case 7:
-        return 9;
-    case 8:
         return 10;
+    case 8:
+        return 9;
     case 9:
         return 11;
     default:

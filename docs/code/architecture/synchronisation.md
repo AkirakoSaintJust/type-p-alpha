@@ -181,8 +181,8 @@ The state migration chain is:
 - version 5: the cutoff law conversion.
 - version 15: the half-square waveform and the two inserted algorithms remap
   `5→6`, `6→7`, `7→9` and `11→12`, `12→13`, `13→14`.
-- version 16: the two newer algorithms remap `4→5`, `5→6`, `6→8`, `7→9`,
-  `8→10` and `9→11`.
+- version 16: the two newer algorithms remap `4→5`, `5→6`, `6→8`, `7→10`,
+  `8→9` and `9→11`.
 - the UI page layout migrations 2, 3, 4 and 5.
 
 The `uiPageLayout` property is stored with every project so the editor can map a

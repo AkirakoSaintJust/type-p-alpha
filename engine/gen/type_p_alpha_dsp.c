@@ -11713,9 +11713,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                              ((!route_ring1_on[voice_part[v]] && !route_ring2_on[voice_part[v]] ||
                                route_car4_out[voice_part[v]]) ? rd : 0) + rm1 + rm2;
                 break;
-            case 9u: /* (O1 -> O2) + O3 + O4 -> out (O2 + O3 + O4) */
+            case 9u: /* (O1 -> O2) + (O1 -> O3) + O4 -> out (O2 + O3 + O4) */
                 route_mod2_x = ra * 2;
-                route_mod3_x = 0;
+                route_mod3_x = ra * 2;
                 route_mod4_x = 0;
                 if (route_ring1_on[voice_part[v]])
                     rm1 = p1_q15_mul(p1_q15_mul(d2_out_x, d3_out_x), lv1) * 64;
@@ -11728,9 +11728,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                              ((!route_ring1_on[voice_part[v]] && !route_ring2_on[voice_part[v]] ||
                                route_car4_out[voice_part[v]]) ? rd : 0) + rm1 + rm2;
                 break;
-            case 10u: /* (O1 -> O2) + (O1 -> O3) + O4 -> out (O2 + O3 + O4) */
+            case 10u: /* (O1 -> O2) + O3 + O4 -> out (O2 + O3 + O4) */
                 route_mod2_x = ra * 2;
-                route_mod3_x = ra * 2;
+                route_mod3_x = 0;
                 route_mod4_x = 0;
                 if (route_ring1_on[voice_part[v]])
                     rm1 = p1_q15_mul(p1_q15_mul(d2_out_x, d3_out_x), lv1) * 64;

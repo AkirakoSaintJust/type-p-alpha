@@ -303,8 +303,8 @@ The 12 routings are:
 | 6 | `O1→O3`, `O3→O2`, `O3→O4` | O2, O4 |
 | 7 | `O1→O2`, `O3→O2`, O4 | O2, O4 |
 | 8 | `O1→O2`, `O1→O3`, `O1→O4` | O2, O3, O4 |
-| 9 | `O1→O2`, O3, O4 | O2, O3, O4 |
-| 10 | `O1→O2`, `O1→O3`, O4 | O2, O3, O4 |
+| 9 | `O1→O2`, `O1→O3`, O4 | O2, O3, O4 |
+| 10 | `O1→O2`, O3, O4 | O2, O3, O4 |
 | 11 | O1, O2, O3, O4 | all four |
 
 The modulator outputs are multiplied by two. The operators run at -12 dB
