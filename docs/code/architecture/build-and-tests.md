@@ -94,7 +94,7 @@ The test targets are:
 | `fixed_operator` | `plugin/tests/fixed_operator.cpp` | the fixed frequency, the ignored pitch controls, the frequency LFO, the 0 Hz phase signal and the feedback bias |
 | `tempo_sync` | `plugin/tests/tempo_sync.cpp` | the tempo field, the 27 divisions and the LFO rate at 60 and 120 BPM |
 | `tempo_tracker` | `plugin/tests/tempo_tracker.cpp` | the host, MIDI-clock and manual tempo resolution |
-| `operator_lfos` | `plugin/tests/operator_lfos.cpp` | the amplitude, feedback and detune LFOs and their signs |
+| `operator_lfos` | `plugin/tests/operator_lfos.cpp` | the amplitude, feedback and frequency LFOs and their signs |
 | `lfo_fades` | `plugin/tests/lfo_fades.cpp` | the rate and depth fades, the shared time scale and the phase reset |
 | `filter_envelope` | `plugin/tests/filter_envelope.cpp` | the filter envelope rates, the absolute levels and the slowest rate |
 | `phase_map` | `plugin/tests/phase_map.cpp` | the phase-map geometry, locks, flips, reorder, drift, key and velocity follow, the protected mask and the CPU ratio |
@@ -107,7 +107,7 @@ The test targets are:
 | `plugin_smoke` | `plugin/tests/plugin_smoke.cpp` | the APVTS, the host state, the MIDI routing, the chunk notes, the macros, the ringmod and the library |
 | `plugin_stability` | `plugin/tests/plugin_stability.cpp` | the processor survives repeated prepare, process, state save and state load |
 | `plugin_editor_snapshot` | `plugin/tests/editor_snapshot.cpp` | renders every page and dialog |
-| `plugin_editor_snapshot_diff` | the same renderer | compares the 31 images with the Linux goldens |
+| `plugin_editor_snapshot_diff` | the same renderer | compares the 32 images with the Linux goldens |
 
 The manual and bench tools are built but not registered as gates:
 
@@ -137,7 +137,7 @@ Linux DAW matrix needs Ardour, Carla, JACK and Xvfb, so it is a separate job.
 
 ## Snapshots
 
-`plugin/tests/editor_snapshot.cpp` writes 31 PNGs to
+`plugin/tests/editor_snapshot.cpp` writes 32 PNGs to
 `build/.../plugin/juce/snapshots`. The Linux golden set is
 `plugin/tests/snapshots/linux-x86_64`. The diff gate is exact and is registered
 only on Linux because font rasterisation differs on other hosts.

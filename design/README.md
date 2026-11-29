@@ -367,14 +367,18 @@ the card. The envelope rates and levels each get their own row.
 ### Operator LFOs
 
 Four borderless columns, each with the operator name, copy and paste, the mute
-switch, a 240 px scope and spectro pair, then three 113 px cards with 12 px gaps:
-`amp lfo`, `fb lfo` and `detune lfo`. The oscillator stays on the operators page.
-Each LFO card holds rate, depth, `rate fade` and `depth fade` in one row, with the
-wave select and the `bipolar` switch below, and carries `copy` and `paste` in its
-header.
+switch, a 150 px scope and spectro pair, an 84 px oscillator card, then three LFO
+cards with 8 px gaps: `amp lfo`, `fb lfo` and `freq lfo`. The oscillator card
+repeats ratio, detune, level, feedback and the wave select. Each LFO card holds
+rate, depth, `rate fade` and `depth fade` in one row, with the wave select and the
+`bipolar` switch below, its sync switch in the bottom row, and `copy` and `paste`
+in its header.
 The amplitude LFO depth is in level steps, the feedback LFO depth is a percentage
-of the feedback range, and the detune LFO depth is in semitones. A negative depth
-in bipolar mode inverts the LFO phase.
+of the feedback range, and the frequency LFO depth is ±48 st. The frequency LFO
+card is 124 px because a green readout under the depth knob shows the absolute
+ratio at the depth extreme including the operator detune, or the fixed Hz in
+fixed mode. A negative depth in
+bipolar mode inverts the LFO phase.
 
 ### Operator spectra a and b
 

@@ -39,10 +39,10 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/CMakeLists.txt` | 212 | CMake | JUCE host, editor, pages and processor |
 | `plugin/juce/MacroLaw.h` | 61 | C/C++ header | macro source and destination laws and the target table view |
 | `plugin/juce/Pages.cpp` | 275 | C++ | patch settings page, part cards and voice mode |
-| `plugin/juce/Pages.h` | 594 | C/C++ header | shared page base, card frame and page factory declarations |
+| `plugin/juce/Pages.h` | 617 | C/C++ header | shared page base, card frame and page factory declarations |
 | `plugin/juce/PagesFxMod.cpp` | 864 | C++ | part filter, envelopes, follow and ring-modulation cards |
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
-| `plugin/juce/PagesOperators.cpp` | 293 | C++ | operator oscillator, envelope and LFO columns |
+| `plugin/juce/PagesOperators.cpp` | 325 | C++ | operator oscillator, envelope and LFO columns |
 | `plugin/juce/PagesPhase.cpp` | 576 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 995 | C++ | spectral a/b editors, spectral modulation page and displays |
 | `plugin/juce/PluginEditor.cpp` | 1848 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
@@ -58,7 +58,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/preset/PresetStore.hpp` | 225 | C++ header | in-memory part and multi library with migrations and merge |
 | `plugin/tests/additive_bench.cpp` | 667 | C++ | Headless additive table experiment |
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
-| `plugin/tests/editor_snapshot.cpp` | 954 | C++ | Milestone 3: render the designed editor to PNG for visual review |
+| `plugin/tests/editor_snapshot.cpp` | 975 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_parity.cpp` | 491 | C++ | Milestone 1: the engine render reference and the state, filter and MIDI isolation checks |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 48 kHz: note on at 60, velocity 100, then the release |
 | `plugin/tests/feedback_bipolar.cpp` | 230 | C++ | Bipolar feedback: the positive half is the current path, the negative half is the square family with the same average, and the envelope level moves the signed feedback level toward or across zero |
@@ -73,7 +73,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/phase_map_perceptual.cpp` | 853 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/phase_map_perceptual_compare.cpp` | 910 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/pitch_envelope.cpp` | 178 | C++ | Pitch envelope: the offset stages, the sustain and release, the four modes, and the zero start that keeps the pitch at the note before the first stage |
-| `plugin/tests/plugin_smoke.cpp` | 1105 | C++ | Milestone 2 to 6: the JUCE processor smoke, state and parameter test, which needs no DAW |
+| `plugin/tests/plugin_smoke.cpp` | 1113 | C++ | Milestone 2 to 6: the JUCE processor smoke, state and parameter test, which needs no DAW |
 | `plugin/tests/plugin_stability.cpp` | 273 | C++ | Stability and edge-case sweep for the JUCE processor, which needs no DAW |
 | `plugin/tests/preset_smoke.cpp` | 1057 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/rate_bridge_test.cpp` | 221 | C++ | Milestone 5: measure the 128-tap polyphase rate bridge |

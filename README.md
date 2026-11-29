@@ -71,6 +71,7 @@ Results so far seem to be fit for intent. I've been able to easily make rudiment
 11. Ring modulation between consecutive carriers, with three pairs, a per-pair level and one original-output gate per carrier (see [the ringmod contract](plugin/feature-contract-ringmod.md)).
 12. Fixed-frequency operators with a 0 to 20 kHz knob, where 0 Hz turns the amplitude envelope into the emitted phase signal and feedback biases that offset.
 13. Tempo sync for all 21 LFOs and the 12 stochastic phase clocks, with a per-item switch and 27 straight, dotted and triplet divisions. The tempo comes from the host, a MIDI clock or the manual BPM in the header.
+14. A ±48 st frequency LFO per operator, with a green absolute ratio or fixed-Hz readout under the depth knob.
 
 ## Empyrical stuff I'd like to try
 

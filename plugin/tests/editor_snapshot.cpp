@@ -947,6 +947,27 @@ int main(int argc, char** argv)
         fill();
     }
 
+    /* The frequency LFO readout: op1 is fixed at 440 Hz and pushed +48 st,
+     * op2 stays on the ratio and is pushed -24 st. */
+    {
+        auto setValue = [&](const char* id, float value) {
+            if (auto* parameter = p1editor->state().getParameter(id))
+                parameter->setValueNotifyingHost(
+                    parameter->convertTo0to1(value));
+        };
+        p1editor->initMultiPatch();
+        p1editor->setActivePart(0);
+        p1editor->showTab(4);
+        setValue("op1_dlfo_depth.p0", 131072.0f);
+        setValue("op2_dlfo_depth.p0", -65536.0f);
+        setValue("op1_fixed.p0", 1.0f);
+        fill();
+        ok = saveSnapshot(
+                 *editor,
+                 directory.getChildFile("editor-operator-lfos-freq.png")) &&
+             ok;
+    }
+
     library.deleteFile();
     std::printf("editor snapshot: %s -> %s\n", ok ? "ok" : "FAIL",
                 directory.getFullPathName().toRawUTF8());

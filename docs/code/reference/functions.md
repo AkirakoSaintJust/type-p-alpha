@@ -246,16 +246,17 @@ paths in depth.
 | `resized` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:471` | `void resized() override` | Lays out the child components. |
 | `tick` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:493` | `void tick()` | Refreshes the live display state. |
 | `LfoCard` | LfoCard | `plugin/juce/Pages.h:505` | `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID, juce::String mode...` | Constructs the object. |
-| `tick` | LfoCard | `plugin/juce/Pages.h:543` | `void tick()` | Refreshes the live display state. |
-| `resized` | LfoCard | `plugin/juce/Pages.h:550` | `void resized() override` | Lays out the child components. |
-| `makePatchPage` |  | `plugin/juce/Pages.h:585` | `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)` | Creates the patch page. |
-| `makeMacrosPage` |  | `plugin/juce/Pages.h:586` | `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)` | Creates the macros page. |
-| `makeOperatorsPage` |  | `plugin/juce/Pages.h:587` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
-| `makeFxModPage` |  | `plugin/juce/Pages.h:588` | `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)` | Creates the FX mod page. |
-| `makeOperatorLfosPage` |  | `plugin/juce/Pages.h:589` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
-| `makePhaseMapPage` |  | `plugin/juce/Pages.h:590` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
-| `makeOperatorSpectraPage` |  | `plugin/juce/Pages.h:591` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
-| `makeOperatorSpectraModPage` |  | `plugin/juce/Pages.h:592` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
+| `setAbsoluteReadout` | LfoCard | `plugin/juce/Pages.h:551` | `void setAbsoluteReadout(std::function<juce::String()> readout)` | The frequency LFO exposes the absolute ratio or fixed Hz at the depth extreme. The label sits under the depth knob, so that card is taller than the other LFO cards. |
+| `tick` | LfoCard | `plugin/juce/Pages.h:559` | `void tick()` | Refreshes the live display state. |
+| `resized` | LfoCard | `plugin/juce/Pages.h:568` | `void resized() override` | Lays out the child components. |
+| `makePatchPage` |  | `plugin/juce/Pages.h:608` | `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)` | Creates the patch page. |
+| `makeMacrosPage` |  | `plugin/juce/Pages.h:609` | `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)` | Creates the macros page. |
+| `makeOperatorsPage` |  | `plugin/juce/Pages.h:610` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
+| `makeFxModPage` |  | `plugin/juce/Pages.h:611` | `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)` | Creates the FX mod page. |
+| `makeOperatorLfosPage` |  | `plugin/juce/Pages.h:612` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
+| `makePhaseMapPage` |  | `plugin/juce/Pages.h:613` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
+| `makeOperatorSpectraPage` |  | `plugin/juce/Pages.h:614` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
+| `makeOperatorSpectraModPage` |  | `plugin/juce/Pages.h:615` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
 | `FilterCard` | FilterCard | `plugin/juce/PagesFxMod.cpp:14` | `FilterCard(PluginEditor& editor, juce::String title, juce::String cutoffID, juce::String resID, juce::String typeID, juce::String onID, std::function<void()> onToPart = {}, juce...` | Constructs the object. |
 | `resized` | FilterCard | `plugin/juce/PagesFxMod.cpp:34` | `void resized() override` | Lays out the child components. |
 | `paint` | FilterCard | `plugin/juce/PagesFxMod.cpp:47` | `void paint(juce::Graphics& g) override` | Draws the component. |
@@ -311,23 +312,25 @@ paths in depth.
 | `paint` | MacrosPage | `plugin/juce/PagesMacros.cpp:321` | `void paint(juce::Graphics& g) override` | Draws the component. |
 | `tick` | MacrosPage | `plugin/juce/PagesMacros.cpp:323` | `void tick() override` | Refreshes the live display state. |
 | `makeMacrosPage` |  | `plugin/juce/PagesMacros.cpp:336` | `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)` | Creates the macros page. |
-| `isCarrier` |  | `plugin/juce/PagesOperators.cpp:12` | `bool isCarrier(int algorithm, int op)` | Tests whether the the carrier. |
-| `OpColumn` | OpColumn | `plugin/juce/PagesOperators.cpp:21` | `OpColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, ...` | Constructs the object. |
-| `resized` | OpColumn | `plugin/juce/PagesOperators.cpp:48` | `void resized() override` | Lays out the child components. |
-| `paint` | OpColumn | `plugin/juce/PagesOperators.cpp:65` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `tick` | OpColumn | `plugin/juce/PagesOperators.cpp:76` | `void tick()` | Refreshes the live display state. |
-| `OpLfoColumn` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:104` | `OpLfoColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(fals...` | Constructs the object. |
-| `resized` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:157` | `void resized() override` | Lays out the child components. |
-| `paint` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:176` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `tick` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:187` | `void tick()` | Refreshes the live display state. |
-| `OperatorsPage` | OperatorsPage | `plugin/juce/PagesOperators.cpp:217` | `explicit OperatorsPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | OperatorsPage | `plugin/juce/PagesOperators.cpp:227` | `void resized() override` | Lays out the child components. |
-| `tick` | OperatorsPage | `plugin/juce/PagesOperators.cpp:237` | `void tick() override` | Refreshes the live display state. |
-| `OperatorLfosPage` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:250` | `explicit OperatorLfosPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:260` | `void resized() override` | Lays out the child components. |
-| `tick` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:270` | `void tick() override` | Refreshes the live display state. |
-| `makeOperatorsPage` |  | `plugin/juce/PagesOperators.cpp:283` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
-| `makeOperatorLfosPage` |  | `plugin/juce/PagesOperators.cpp:288` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
+| `isCarrier` |  | `plugin/juce/PagesOperators.cpp:13` | `bool isCarrier(int algorithm, int op)` | Tests whether the the carrier. |
+| `frequencyText` |  | `plugin/juce/PagesOperators.cpp:20` | `juce::String frequencyText(double hz)` | Returns the frequency text value. |
+| `frequencyLfoAbsolute` |  | `plugin/juce/PagesOperators.cpp:33` | `juce::String frequencyLfoAbsolute(PluginEditor& editor, int op, int part)` | The absolute ratio or fixed frequency at the frequency LFO's depth extreme. The depth is Q15 semitones, so 32768 is one octave and 131072 is four. |
+| `OpColumn` | OpColumn | `plugin/juce/PagesOperators.cpp:50` | `OpColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, ...` | Constructs the object. |
+| `resized` | OpColumn | `plugin/juce/PagesOperators.cpp:77` | `void resized() override` | Lays out the child components. |
+| `paint` | OpColumn | `plugin/juce/PagesOperators.cpp:94` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `tick` | OpColumn | `plugin/juce/PagesOperators.cpp:105` | `void tick()` | Refreshes the live display state. |
+| `OpLfoColumn` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:133` | `OpLfoColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(fals...` | Constructs the object. |
+| `resized` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:189` | `void resized() override` | Lays out the child components. |
+| `paint` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:208` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `tick` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:219` | `void tick()` | Refreshes the live display state. |
+| `OperatorsPage` | OperatorsPage | `plugin/juce/PagesOperators.cpp:249` | `explicit OperatorsPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
+| `resized` | OperatorsPage | `plugin/juce/PagesOperators.cpp:259` | `void resized() override` | Lays out the child components. |
+| `tick` | OperatorsPage | `plugin/juce/PagesOperators.cpp:269` | `void tick() override` | Refreshes the live display state. |
+| `OperatorLfosPage` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:282` | `explicit OperatorLfosPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
+| `resized` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:292` | `void resized() override` | Lays out the child components. |
+| `tick` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:302` | `void tick() override` | Refreshes the live display state. |
+| `makeOperatorsPage` |  | `plugin/juce/PagesOperators.cpp:315` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
+| `makeOperatorLfosPage` |  | `plugin/juce/PagesOperators.cpp:320` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
 | `rawValue` |  | `plugin/juce/PagesPhase.cpp:14` | `float rawValue(APVTS& state, const juce::String& id)` | Returns the raw value value. |
 | `isCarrier` |  | `plugin/juce/PagesPhase.cpp:21` | `bool isCarrier(int algorithm, int op)` | Tests whether the the carrier. |
 | `PhaseMapView` | PhaseMapView | `plugin/juce/PagesPhase.cpp:33` | `PhaseMapView(PluginEditor& editor, int op, int part) : state_(editor.state()), processor_(editor.processor()), op_(op), part_(part)` | Constructs the object. |
@@ -1990,27 +1993,29 @@ paths in depth.
   Lays out the child components.
 - `tick` at line 493 through 493: `void tick()`
   Refreshes the live display state.
-- `LfoCard` at line 505 through 541: `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID, juce::String modeID, juce::String rateFadeID, juce::String depthFadeID, int op, int part, PluginEditor::OperatorSection section, std::function<void()> onDepthEdit = {}, bool compact = false, juce::String modeLabel = "bipolar") : P1Card(std::move(title), [&ed = editor, op, part, section] { ed.copyOperatorSection(op, part, section); }, [&ed = editor, op, part, section] { ed.pasteOperatorSection(op, part, section); }), rate_(editor.state(), rateID, "rate", 28.0f), division_(editor.state(), std::move(divisionID), "division", 28.0f), depth_(editor.state(), depthID, "depth", 28.0f), rateFade_(editor.state(), rateFadeID, "rate fade", compact ? 22.0f : 28.0f), depthFade_(editor.state(), depthFadeID, "depth fade", compact ? 22.0f : 28.0f), wave_(editor.state(), std::move(waveID), params::lfoWaveNames()), mode_(editor.state(), std::move(modeID), std::move(modeLabel)), sync_(editor.state(), std::move(syncID), "sync")`
+- `LfoCard` at line 505 through 546: `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID, juce::String modeID, juce::String rateFadeID, juce::String depthFadeID, int op, int part, PluginEditor::OperatorSection section, std::function<void()> onDepthEdit = {}, bool compact = false, juce::String modeLabel = "bipolar") : P1Card(std::move(title), [&ed = editor, op, part, section] { ed.copyOperatorSection(op, part, section); }, [&ed = editor, op, part, section] { ed.pasteOperatorSection(op, part, section); }), rate_(editor.state(), rateID, "rate", 28.0f), division_(editor.state(), std::move(divisionID), "division", 28.0f), depth_(editor.state(), depthID, "depth", 28.0f), rateFade_(editor.state(), rateFadeID, "rate fade", compact ? 22.0f : 28.0f), depthFade_(editor.state(), depthFadeID, "depth fade", compact ? 22.0f : 28.0f), wave_(editor.state(), std::move(waveID), params::lfoWaveNames()), mode_(editor.state(), std::move(modeID), std::move(modeLabel)), sync_(editor.state(), std::move(syncID), "sync")`
   Constructs the object.
-- `tick` at line 543 through 548: `void tick()`
+- `setAbsoluteReadout` at line 551 through 557: `void setAbsoluteReadout(std::function<juce::String()> readout)`
+  The frequency LFO exposes the absolute ratio or fixed Hz at the depth extreme. The label sits under the depth knob, so that card is taller than the other LFO cards.
+- `tick` at line 559 through 566: `void tick()`
   Refreshes the live display state.
-- `resized` at line 550 through 571: `void resized() override`
+- `resized` at line 568 through 592: `void resized() override`
   Lays out the child components.
-- `makePatchPage` at line 585 through 585: `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)`
+- `makePatchPage` at line 608 through 608: `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)`
   Creates the patch page.
-- `makeMacrosPage` at line 586 through 586: `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)`
+- `makeMacrosPage` at line 609 through 609: `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)`
   Creates the macros page.
-- `makeOperatorsPage` at line 587 through 587: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
+- `makeOperatorsPage` at line 610 through 610: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
   Creates the operators page.
-- `makeFxModPage` at line 588 through 588: `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)`
+- `makeFxModPage` at line 611 through 611: `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)`
   Creates the FX mod page.
-- `makeOperatorLfosPage` at line 589 through 589: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
+- `makeOperatorLfosPage` at line 612 through 612: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
   Creates the operator LFOs page.
-- `makePhaseMapPage` at line 590 through 590: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
+- `makePhaseMapPage` at line 613 through 613: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
   Creates the phase map page.
-- `makeOperatorSpectraPage` at line 591 through 591: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
+- `makeOperatorSpectraPage` at line 614 through 614: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
   Creates the operator spectra page.
-- `makeOperatorSpectraModPage` at line 592 through 592: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
+- `makeOperatorSpectraModPage` at line 615 through 615: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
   Creates the operator spectra mod page.
 
 ### `plugin/juce/PagesFxMod.cpp`
@@ -2131,39 +2136,43 @@ paths in depth.
 
 ### `plugin/juce/PagesOperators.cpp`
 
-- `isCarrier` at line 12 through 17: `bool isCarrier(int algorithm, int op)`
+- `isCarrier` at line 13 through 18: `bool isCarrier(int algorithm, int op)`
   Tests whether the the carrier.
-- `OpColumn` at line 21 through 46: `OpColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_), amp_(editor, op, part_), fb_(editor, op, part_)`
+- `frequencyText` at line 20 through 29: `juce::String frequencyText(double hz)`
+  Returns the frequency text value.
+- `frequencyLfoAbsolute` at line 33 through 46: `juce::String frequencyLfoAbsolute(PluginEditor& editor, int op, int part)`
+  The absolute ratio or fixed frequency at the frequency LFO's depth extreme. The depth is Q15 semitones, so 32768 is one octave and 131072 is four.
+- `OpColumn` at line 50 through 75: `OpColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_), amp_(editor, op, part_), fb_(editor, op, part_)`
   Constructs the object.
-- `resized` at line 48 through 63: `void resized() override`
+- `resized` at line 77 through 92: `void resized() override`
   Lays out the child components.
-- `paint` at line 65 through 74: `void paint(juce::Graphics& g) override`
+- `paint` at line 94 through 103: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `tick` at line 76 through 87: `void tick()`
+- `tick` at line 105 through 116: `void tick()`
   Refreshes the live display state.
-- `OpLfoColumn` at line 104 through 155: `OpLfoColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_), ampLfo_(editor, "amp lfo", params::opTremRate(op, part_), params::opLfoField(op, "trem", "sync", part_), params::opLfoField(op, "trem", "division", part_), params::opTremDepth(op, part_), params::opTremWave(op, part_), params::opTremMode(op, part_), params::opTremRateFade(op, part_), params::opTremDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::amplitudeLfo), feedbackLfo_(editor, "fb lfo", params::opFeedbackLfoRate(op, part_), params::opLfoField(op, "fblfo", "sync", part_), params::opLfoField(op, "fblfo", "division", part_), params::opFeedbackLfoDepth(op, part_), params::opFeedbackLfoWave(op, part_), params::opFeedbackLfoMode(op, part_), params::opFeedbackLfoRateFade(op, part_), params::opFeedbackLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::feedbackLfo), detuneLfo_(editor, "detune lfo", params::opDetuneLfoRate(op, part_), params::opLfoField(op, "dlfo", "sync", part_), params::opLfoField(op, "dlfo", "division", part_), params::opDetuneLfoDepth(op, part_), params::opDetuneLfoWave(op, part_), params::opDetuneLfoMode(op, part_), params::opDetuneLfoRateFade(op, part_), params::opDetuneLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::detuneLfo)`
+- `OpLfoColumn` at line 133 through 187: `OpLfoColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_), ampLfo_(editor, "amp lfo", params::opTremRate(op, part_), params::opLfoField(op, "trem", "sync", part_), params::opLfoField(op, "trem", "division", part_), params::opTremDepth(op, part_), params::opTremWave(op, part_), params::opTremMode(op, part_), params::opTremRateFade(op, part_), params::opTremDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::amplitudeLfo), feedbackLfo_(editor, "fb lfo", params::opFeedbackLfoRate(op, part_), params::opLfoField(op, "fblfo", "sync", part_), params::opLfoField(op, "fblfo", "division", part_), params::opFeedbackLfoDepth(op, part_), params::opFeedbackLfoWave(op, part_), params::opFeedbackLfoMode(op, part_), params::opFeedbackLfoRateFade(op, part_), params::opFeedbackLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::feedbackLfo), detuneLfo_(editor, "freq lfo", params::opDetuneLfoRate(op, part_), params::opLfoField(op, "dlfo", "sync", part_), params::opLfoField(op, "dlfo", "division", part_), params::opDetuneLfoDepth(op, part_), params::opDetuneLfoWave(op, part_), params::opDetuneLfoMode(op, part_), params::opDetuneLfoRateFade(op, part_), params::opDetuneLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::detuneLfo)`
   Constructs the object.
-- `resized` at line 157 through 174: `void resized() override`
+- `resized` at line 189 through 206: `void resized() override`
   Lays out the child components.
-- `paint` at line 176 through 185: `void paint(juce::Graphics& g) override`
+- `paint` at line 208 through 217: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `tick` at line 187 through 199: `void tick()`
+- `tick` at line 219 through 231: `void tick()`
   Refreshes the live display state.
-- `OperatorsPage` at line 217 through 225: `explicit OperatorsPage(PluginEditor& editor) : editor_(editor)`
+- `OperatorsPage` at line 249 through 257: `explicit OperatorsPage(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 227 through 235: `void resized() override`
+- `resized` at line 259 through 267: `void resized() override`
   Lays out the child components.
-- `tick` at line 237 through 241: `void tick() override`
+- `tick` at line 269 through 273: `void tick() override`
   Refreshes the live display state.
-- `OperatorLfosPage` at line 250 through 258: `explicit OperatorLfosPage(PluginEditor& editor) : editor_(editor)`
+- `OperatorLfosPage` at line 282 through 290: `explicit OperatorLfosPage(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 260 through 268: `void resized() override`
+- `resized` at line 292 through 300: `void resized() override`
   Lays out the child components.
-- `tick` at line 270 through 274: `void tick() override`
+- `tick` at line 302 through 306: `void tick() override`
   Refreshes the live display state.
-- `makeOperatorsPage` at line 283 through 286: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
+- `makeOperatorsPage` at line 315 through 318: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
   Creates the operators page.
-- `makeOperatorLfosPage` at line 288 through 291: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
+- `makeOperatorLfosPage` at line 320 through 323: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
   Creates the operator LFOs page.
 
 ### `plugin/juce/PagesPhase.cpp`
@@ -3133,7 +3142,7 @@ paths in depth.
 
 - `saveSnapshot` at line 16 through 28: `bool saveSnapshot(juce::AudioProcessorEditor& editor, const juce::File& file)`
   Saves the snapshot.
-- `main` at line 32 through 954: `int main(int argc, char** argv)`
+- `main` at line 32 through 975: `int main(int argc, char** argv)`
   Runs the test or tool entry point.
 
 ### `plugin/tests/engine_parity.cpp`
@@ -3456,7 +3465,7 @@ paths in depth.
   Renders the reference.
 - `matches` at line 58 through 71: `bool matches(const juce::AudioBuffer<float>& buffer, const int32_t* reference, int frames)`
   Compares a rendered result with its reference.
-- `main` at line 75 through 1105: `int main()`
+- `main` at line 75 through 1113: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/plugin_stability.cpp`

@@ -536,8 +536,24 @@ public:
         addAndMakeVisible(wave_);
         addAndMakeVisible(mode_);
         addAndMakeVisible(sync_);
+        absolute_.setFont(uiFont(tokens::textLegend));
+        absolute_.setColour(juce::Label::textColourId, colour(tokens::green));
+        absolute_.setJustificationType(juce::Justification::centred);
+        absolute_.setInterceptsMouseClicks(false, false);
+        addChildComponent(absolute_);
         depth_.onUserEditEnd = std::move(onDepthEdit);
         tick();
+    }
+
+    /* The frequency LFO exposes the absolute ratio or fixed Hz at the depth
+     * extreme. The label sits under the depth knob, so that card is taller than
+     * the other LFO cards. */
+    void setAbsoluteReadout(std::function<juce::String()> readout)
+    {
+        absoluteReadout_ = std::move(readout);
+        absolute_.setVisible(static_cast<bool>(absoluteReadout_));
+        tick();
+        resized();
     }
 
     void tick()
@@ -545,6 +561,8 @@ public:
         const bool synced = sync_.getToggleState();
         rate_.setVisible(!synced);
         division_.setVisible(synced);
+        if (absoluteReadout_)
+            absolute_.setText(absoluteReadout_(), juce::dontSendNotification);
     }
 
     void resized() override
@@ -556,9 +574,12 @@ public:
         const int cell = row.getWidth() / 4;
         rate_.setBounds(row.removeFromLeft(cell));
         division_.setBounds(rate_.getBounds());
-        depth_.setBounds(row.removeFromLeft(cell));
+        auto depthCell = row.removeFromLeft(cell);
+        depth_.setBounds(depthCell);
         rateFade_.setBounds(row.removeFromLeft(cell));
         depthFade_.setBounds(row);
+        if (absoluteReadout_)
+            absolute_.setBounds(depthCell.getX(), row.getBottom() + 1, cell, 12);
         auto bottom = area.removeFromBottom(tokens::choiceHeight);
         const int syncWidth = 84;
         const int modeWidth = juce::jlimit(70, 92, bottom.getWidth() / 3);
@@ -579,6 +600,8 @@ private:
     ParamChoice wave_;
     P1Toggle mode_;
     P1Toggle sync_;
+    juce::Label absolute_;
+    std::function<juce::String()> absoluteReadout_;
     bool compact_ = false;
 };
 

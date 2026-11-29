@@ -84,6 +84,14 @@ int main()
         check(comp->def == 7209, "the internal makeup defaults to 22 percent");
     else
         check(false, "the internal makeup spec is present");
+    if (const auto* depth = p1::ui::findSpec("op1_dlfo_depth.p0")) {
+        check(depth->min == -131072 && depth->max == 131072,
+              "the frequency LFO depth reaches four octaves");
+        check(p1::ui::formatParamValue(*depth, 131072) == "+48.00st",
+              "the frequency LFO depth reads in semitones");
+    } else {
+        check(false, "the frequency LFO depth spec is present");
+    }
     auto processorOwner = std::make_unique<TypePAlphaAudioProcessor>();
     auto& processor = *processorOwner;
 

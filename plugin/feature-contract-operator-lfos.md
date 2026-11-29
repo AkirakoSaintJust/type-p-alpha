@@ -7,7 +7,7 @@ the per-operator split, the three LFO families and their evidence.
 ## Identity
 
 - **Feature:** Per-operator amplitude and signed feedback envelopes, plus the
-  amplitude, feedback and detune LFOs on the new `op lfos` tab.
+  amplitude, feedback and frequency LFOs on the new `op lfos` tab.
 - **Brief section:** `README.md` line of research 1 and 9, and
   [`../design/README.md`](../design/README.md) Operators and Operator LFOs.
 - **Owner / date:** P1Onken, 2026-11-12.
@@ -26,12 +26,12 @@ the per-operator split, the three LFO families and their evidence.
   knob, the envelope and the LFO are summed as a signed feedback level, so the sign
   chooses the family: a non-negative sum uses the current path, and a negative sum
   uses the negative feedback family. A negative envelope or LFO level can therefore
-  cross zero and is audible from a zero feedback knob, the detune LFO adds a signed
+  cross zero and is audible from a zero feedback knob, the frequency LFO adds a signed
   pitch offset to that operator, and a negative LFO depth in bipolar mode inverts the
   LFO phase. A flat envelope, the envelope off switch and both LFOs at depth 0 keep
   the render bit-exact, and that is the case the bit-exact checks cover.
 - **Failure mode:** the operator envelope leaks between operators, the flat or off
-  path changes the render, the detune LFO shifts another operator, or a full-level
+  path changes the render, the frequency LFO shifts another operator, or a full-level
   envelope or LFO runs away.
 
 ## Dependencies and interactions
@@ -51,7 +51,7 @@ the per-operator split, the three LFO families and their evidence.
 
 ## Parameter and event semantics
 
-The envelope, feedback LFO and detune LFO are per operator and per part.
+The envelope, feedback LFO and frequency LFO are per operator and per part.
 
 | Parameter | Target | Range | Default | Display |
 | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ The envelope, feedback LFO and detune LFO are per operator and per part.
 | `opN_fblfo_wave` | `opN.fblfo.wave` | 0..11 | 0 | `wave` |
 | `opN_fblfo_mode` | `opN.fblfo.mode` | 0..1 | 1 | `onoff` |
 | `opN_dlfo_rate` | `opN.dlfo.rate` | 0..20000000 | 357914 | `hz` |
-| `opN_dlfo_depth` | `opN.dlfo.depth` | -32768..32768 | 0 | `semi_lfo` |
+| `opN_dlfo_depth` | `opN.dlfo.depth` | -131072..131072 | 0 | `semi_lfo` |
 | `opN_dlfo_wave` | `opN.dlfo.wave` | 0..11 | 0 | `wave` |
 | `opN_dlfo_mode` | `opN.dlfo.mode` | 0..1 | 1 | `onoff` |
 
@@ -91,7 +91,7 @@ level_eff = p1_clamp(abs(signed), 0, 32767);
 ```
 
 The `fb_tap` node uses `negative` for the family, so a negative envelope or LFO can
-cross zero even when the feedback knob is at zero, and the detune LFO is added to the
+cross zero even when the feedback knob is at zero, and the frequency LFO is added to the
 operator pitch input:
 
 ```c
@@ -118,8 +118,10 @@ outputs 0 whilst a flat envelope outputs 0, so the existing render stays exact.
   fields, 4,032 bytes at 24 voices. The fade levels and steps add four `uint32_t`
   per LFO instance. The fade contract records that state.
 - **Overflow/overload policy:** the feedback LFO is Q15 and the feedback level is
-  clamped to 0..32767, the detune LFO is Q15 and the pitch sum is clamped, and the
-  existing peak-bound tests cover the extremes.
+  clamped to 0..32767. The frequency LFO is Q15 and reaches ±48 st, so the phasor
+  step uses a 5x multiplier at the peak. The multiply is int64 and the resulting
+  phase step keeps the 32-bit wrap the accumulator expects. High notes and ratios
+  can alias at the top of the band.
 - **Division, shift, and range analysis:** no new division or shift, because the LFO
   and csum helpers are existing code.
 
@@ -149,11 +151,11 @@ outputs 0 whilst a flat envelope outputs 0, so the existing render stays exact.
   both part channels and recycled voices. `plugin_smoke` checks a three-note chord
   through the host block and restores every manifest parameter, `plugin_stability`
   drives every parameter to its bounds, and `editor_snapshot` checks that the
-  oscillator, amp envelope and detune LFO sections paste to another operator,
+  oscillator, amp envelope and frequency LFO sections paste to another operator,
   including both fades on the LFO sections.
 - **Target package check:** the Linux and Windows builds link the editor, the engine
   and the tests.
-- **Host timing and platform check:** the Linux suite passes 16 of 16, including
+- **Host timing and platform check:** the Linux suite passes 21 of 21, including
   the snapshot diff, and the Windows and macOS jobs pass the same suite.
 - **Tolerance/metric:** the flat and off envelope renders and the depth-0 LFO renders
   are bit-exact, the nonzero LFO and envelope renders differ, and the family selection
@@ -161,13 +163,15 @@ outputs 0 whilst a flat envelope outputs 0, so the existing render stays exact.
 - **Evidence artefact:** `plugin/tests/operator_lfos.cpp`,
   `plugin/tests/feedback_envelope.cpp`, `plugin/tests/voice_alloc.cpp`,
   `plugin/tests/lfo_fades.cpp`, and the Linux snapshots
-  `editor-operator-envs.png`, `editor-operator-lfos.png` and
-  `editor-operator-lfos-fades.png`.
+  `editor-operator-envs.png`, `editor-operator-lfos.png`,
+  `editor-operator-lfos-fades.png` and `editor-operator-lfos-freq.png`.
 
 ## Risks and fallback
 
-- **Assumptions/open research:** the detune LFO uses the shared pitch scale, so full
-  depth is one octave, and the feedback LFO is a percentage of the Q15 feedback range.
+- **Assumptions/open research:** the frequency LFO uses the shared pitch scale, so
+  full depth is four octaves (±48 st), and the feedback LFO is a percentage of the
+  Q15 feedback range. The absolute ratio or fixed Hz at the depth extreme is shown
+  in green under the depth knob.
   The feedback envelope uses the `mod_env` signed levels, on switch, release level
   and modes, and the per-operator envelope is the design I chose.
 - **Safe experiment and stop criterion:** if a flat envelope or the off switch changes

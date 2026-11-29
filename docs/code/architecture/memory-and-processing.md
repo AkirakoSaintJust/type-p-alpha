@@ -78,7 +78,7 @@ Each operator repeats the same field pattern. The pattern is easiest to read on
 | amplitude LFO | `lfo_phase`, `lfo_base`, `lfo_w`, `lfo_rate_level`, `lfo_depth_level`, `lfo_rate_step`, `lfo_depth_step`, `lfo_rate_ratio`, `lfo_depth_macro` | the free-running phase, wave sample, fade levels and per-voice rate and depth |
 | feedback envelope | `fbenv_stage`, `fbenv_level`, `fbenv_r*_eff`, `fbenv_rate_macro`, `fbenv_*_base` | the signed feedback envelope |
 | feedback LFO | `fblfo_*` | the feedback LFO |
-| detune LFO | `dlfo_*` | the pitch LFO |
+| frequency LFO | `dlfo_*` | the per-operator frequency LFO |
 | level and feedback | `tl_level_eff`, `fb_signed`, `fb_level_eff`, `fb_negative`, `fb_prev`, `fb_shaped`, `fb_macro`, `fb_level_macro` | the level gain, the signed feedback sum and the two-sample feedback state |
 | key and velocity | `level_ks_k`, `fb_ks_k`, `eg_ks_k`, `level_vs_k`, `fb_vs_k`, `eg_vs_k` | the Q15 key and velocity factors |
 | one-pole history | `d1_prev` | the previous decay sample |

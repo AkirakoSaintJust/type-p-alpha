@@ -181,7 +181,7 @@ offset by 1,068.
 | 170 | `op1_dlfo_rate.p0` | `op1.dlfo.rate.p0` | 0..20000000 | 357914 | log | block | hz | yes | no |
 | 171 | `op1_dlfo_sync.p0` | `op1.dlfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 172 | `op1_dlfo_division.p0` | `op1.dlfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
-| 173 | `op1_dlfo_depth.p0` | `op1.dlfo.depth.p0` | -32768..32768 | 0 | linear | block | semi_lfo | yes | no |
+| 173 | `op1_dlfo_depth.p0` | `op1.dlfo.depth.p0` | -131072..131072 | 0 | linear | block | semi_lfo | yes | no |
 | 174 | `op1_dlfo_wave.p0` | `op1.dlfo.wave.p0` | 0..11 | 0 | linear | block | wave | yes | no |
 | 175 | `op1_dlfo_mode.p0` | `op1.dlfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 176 | `op1_dlfo_rate_fade.p0` | `op1.dlfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
@@ -392,7 +392,7 @@ offset by 1,068.
 | 381 | `op2_dlfo_rate.p0` | `op2.dlfo.rate.p0` | 0..20000000 | 357914 | log | block | hz | yes | no |
 | 382 | `op2_dlfo_sync.p0` | `op2.dlfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 383 | `op2_dlfo_division.p0` | `op2.dlfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
-| 384 | `op2_dlfo_depth.p0` | `op2.dlfo.depth.p0` | -32768..32768 | 0 | linear | block | semi_lfo | yes | no |
+| 384 | `op2_dlfo_depth.p0` | `op2.dlfo.depth.p0` | -131072..131072 | 0 | linear | block | semi_lfo | yes | no |
 | 385 | `op2_dlfo_wave.p0` | `op2.dlfo.wave.p0` | 0..11 | 0 | linear | block | wave | yes | no |
 | 386 | `op2_dlfo_mode.p0` | `op2.dlfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 387 | `op2_dlfo_rate_fade.p0` | `op2.dlfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
@@ -603,7 +603,7 @@ offset by 1,068.
 | 592 | `op3_dlfo_rate.p0` | `op3.dlfo.rate.p0` | 0..20000000 | 357914 | log | block | hz | yes | no |
 | 593 | `op3_dlfo_sync.p0` | `op3.dlfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 594 | `op3_dlfo_division.p0` | `op3.dlfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
-| 595 | `op3_dlfo_depth.p0` | `op3.dlfo.depth.p0` | -32768..32768 | 0 | linear | block | semi_lfo | yes | no |
+| 595 | `op3_dlfo_depth.p0` | `op3.dlfo.depth.p0` | -131072..131072 | 0 | linear | block | semi_lfo | yes | no |
 | 596 | `op3_dlfo_wave.p0` | `op3.dlfo.wave.p0` | 0..11 | 0 | linear | block | wave | yes | no |
 | 597 | `op3_dlfo_mode.p0` | `op3.dlfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 598 | `op3_dlfo_rate_fade.p0` | `op3.dlfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
@@ -814,7 +814,7 @@ offset by 1,068.
 | 803 | `op4_dlfo_rate.p0` | `op4.dlfo.rate.p0` | 0..20000000 | 357914 | log | block | hz | yes | no |
 | 804 | `op4_dlfo_sync.p0` | `op4.dlfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 805 | `op4_dlfo_division.p0` | `op4.dlfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
-| 806 | `op4_dlfo_depth.p0` | `op4.dlfo.depth.p0` | -32768..32768 | 0 | linear | block | semi_lfo | yes | no |
+| 806 | `op4_dlfo_depth.p0` | `op4.dlfo.depth.p0` | -131072..131072 | 0 | linear | block | semi_lfo | yes | no |
 | 807 | `op4_dlfo_wave.p0` | `op4.dlfo.wave.p0` | 0..11 | 0 | linear | block | wave | yes | no |
 | 808 | `op4_dlfo_mode.p0` | `op4.dlfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 809 | `op4_dlfo_rate_fade.p0` | `op4.dlfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |

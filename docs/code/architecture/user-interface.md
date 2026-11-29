@@ -233,9 +233,11 @@ same mode. The envelope cards draw the `P1Envelope` graph.
 ### Operator LFOs
 
 `OperatorLfosPage` has four `OpLfoColumn`s. Each column has a small
-`OscillatorMiniCard` and the three LFO cards: amplitude, feedback and detune.
-The detune LFO has a `semi_lfo` display because it moves in semitones. The page
-is separate from the operator page so the LFO cards can be 113px tall.
+`OscillatorMiniCard` and the three LFO cards: amplitude, feedback and frequency.
+The frequency LFO has a `semi_lfo` display and reaches ±48 st. A green line under
+its depth knob shows the absolute ratio at the depth extreme including the
+operator detune, or the fixed Hz in fixed mode. That card is 124px tall and the two others are 113px. The page is
+separate from the operator page so the LFO cards can hold their sync row.
 
 Each `LfoCard` has a sync toggle in its bottom row. When it is on, the rate knob
 is replaced by a division knob at the same position, so the card keeps its
@@ -371,7 +373,7 @@ wordmark.
 
 ## Snapshot tests
 
-`plugin/tests/editor_snapshot.cpp` renders 31 images: every page, the dialogs,
+`plugin/tests/editor_snapshot.cpp` renders 32 images: every page, the dialogs,
 the long name, the half-size frame, the ringmod states and the section paste.
 The goldens are `plugin/tests/snapshots/linux-x86_64`. The diff gate is pinned to
 the Linux container because font rasterisation differs on other hosts.

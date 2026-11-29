@@ -128,11 +128,14 @@ Every page fills the same height:
   boundaries with a dotted pink vertical line, a 2 px dash and a 2 px gap. The amp
   env and fb env mode selects are 150 px wide and 18 px tall, the same width as the
   wave select and the same height as the spectrum header selects.
-- op lfos: four operator columns, a 240 px scope and spectro pair, then the
-  113 px `amp lfo`, `fb lfo` and `detune lfo` cards with 12 px gaps. The
-  oscillator stays on the op envs page. Each LFO card carries copy and paste
-  in its header, puts rate, depth, `rate fade` and `depth fade` in one row, and
-  keeps the wave select and `bipolar` switch below.
+- op lfos: four operator columns, a 150 px scope and spectro pair, an 84 px
+  oscillator card, then the 113 px `amp lfo` and `fb lfo` cards and the 124 px
+  `freq lfo` card with 8 px gaps. Each LFO card carries copy and paste in its
+  header, puts rate, depth, `rate fade` and `depth fade` in one row, and keeps
+  the wave select, `bipolar` switch and `sync` switch below. The frequency LFO
+  depth is ±48 st, and a green line under the depth knob shows the absolute
+  ratio at the depth extreme including the operator detune or the fixed Hz in
+  fixed mode.
 - op phasemap: four 294 px operator columns, each with the header, a 60 px
   oscillator strip, a 48 px live map preview, an 82 px `shape` card, a 154 px
   `events` card, a 106 px `breakpoint lfo` card and a 180 px `bp x env` card.

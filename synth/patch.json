@@ -656,8 +656,8 @@
     },
     "op1_dlfo_depth": {
       "target": "op1.dlfo.depth",
-      "min": -32768,
-      "max": 32768,
+      "min": -131072,
+      "max": 131072,
       "curve": "linear",
       "display": "semi_lfo"
     },
@@ -833,8 +833,8 @@
     },
     "op2_dlfo_depth": {
       "target": "op2.dlfo.depth",
-      "min": -32768,
-      "max": 32768,
+      "min": -131072,
+      "max": 131072,
       "curve": "linear",
       "display": "semi_lfo"
     },
@@ -1010,8 +1010,8 @@
     },
     "op3_dlfo_depth": {
       "target": "op3.dlfo.depth",
-      "min": -32768,
-      "max": 32768,
+      "min": -131072,
+      "max": 131072,
       "curve": "linear",
       "display": "semi_lfo"
     },
@@ -1187,8 +1187,8 @@
     },
     "op4_dlfo_depth": {
       "target": "op4.dlfo.depth",
-      "min": -32768,
-      "max": 32768,
+      "min": -131072,
+      "max": 131072,
       "curve": "linear",
       "display": "semi_lfo"
     },

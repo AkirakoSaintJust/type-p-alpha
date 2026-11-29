@@ -32,7 +32,7 @@ field index in `state-fields.md`.
 | `OscillatorMiniCard` | class | `plugin/juce/Pages.h:314` | 1 | The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab. |
 | `AmplitudeEnvelopeCard` | class | `plugin/juce/Pages.h:343` | 3 |  |
 | `FeedbackEnvelopeCard` | class | `plugin/juce/Pages.h:416` | 5 |  |
-| `LfoCard` | class | `plugin/juce/Pages.h:503` | 9 |  |
+| `LfoCard` | class | `plugin/juce/Pages.h:503` | 11 |  |
 | `FilterCard` | class | `plugin/juce/PagesFxMod.cpp:12` | 5 |  |
 | `FilterEnvelopeCard` | class | `plugin/juce/PagesFxMod.cpp:63` | 7 |  |
 | `PitchLfoCard` | class | `plugin/juce/PagesFxMod.cpp:144` | 11 |  |
@@ -46,10 +46,10 @@ field index in `state-fields.md`.
 | `MacroTargetChoice` | class | `plugin/juce/PagesMacros.cpp:111` | 5 | The target menu with its eight section headings. The item id is the target enum plus one, so `none` is 1 and the parameter value is the id minus one. |
 | `MacroCard` | class | `plugin/juce/PagesMacros.cpp:162` | 13 |  |
 | `MacrosPage` | class | `plugin/juce/PagesMacros.cpp:295` | 2 |  |
-| `OpColumn` | class | `plugin/juce/PagesOperators.cpp:19` | 10 |  |
-| `OpLfoColumn` | class | `plugin/juce/PagesOperators.cpp:102` | 11 |  |
-| `OperatorsPage` | class | `plugin/juce/PagesOperators.cpp:215` | 2 |  |
-| `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:248` | 2 |  |
+| `OpColumn` | class | `plugin/juce/PagesOperators.cpp:48` | 10 |  |
+| `OpLfoColumn` | class | `plugin/juce/PagesOperators.cpp:131` | 11 |  |
+| `OperatorsPage` | class | `plugin/juce/PagesOperators.cpp:247` | 2 |  |
+| `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:280` | 2 |  |
 | `PhaseMapView` | class | `plugin/juce/PagesPhase.cpp:31` | 6 | The static parameter preview is the fallback until the part's map has been seeded. Once the engine publishes one, the same plot uses the real composed geometry and the newest voice's mapped phase. |
 | `PhaseShapeCard` | class | `plugin/juce/PagesPhase.cpp:212` | 3 |  |
 | `PhaseEventsCard` | class | `plugin/juce/PagesPhase.cpp:254` | 3 |  |
@@ -556,7 +556,7 @@ Methods:
 
 ### `LfoCard`
 
-`class` at `plugin/juce/Pages.h:503` through line 583.
+`class` at `plugin/juce/Pages.h:503` through line 606.
 
 Fields and enumerators:
 
@@ -568,11 +568,14 @@ Fields and enumerators:
 - `ParamChoice wave_;`
 - `P1Toggle mode_;`
 - `P1Toggle sync_;`
+- `juce::Label absolute_;`
+- `std::function<juce::String()> absoluteReadout_;`
 - `bool compact_ = false;`
 
 Methods:
 
 - `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID, juce::String modeID, juce::String rat...`
+- `void setAbsoluteReadout(std::function<juce::String()> readout)`
 - `void tick()`
 - `void resized() override`
 
@@ -864,7 +867,7 @@ Methods:
 
 ### `OpColumn`
 
-`class` at `plugin/juce/PagesOperators.cpp:19` through line 100.
+`class` at `plugin/juce/PagesOperators.cpp:48` through line 129.
 
 Fields and enumerators:
 
@@ -888,7 +891,7 @@ Methods:
 
 ### `OpLfoColumn`
 
-`class` at `plugin/juce/PagesOperators.cpp:102` through line 213.
+`class` at `plugin/juce/PagesOperators.cpp:131` through line 245.
 
 Fields and enumerators:
 
@@ -913,7 +916,7 @@ Methods:
 
 ### `OperatorsPage`
 
-`class` at `plugin/juce/PagesOperators.cpp:215` through line 246.
+`class` at `plugin/juce/PagesOperators.cpp:247` through line 278.
 
 Fields and enumerators:
 
@@ -928,7 +931,7 @@ Methods:
 
 ### `OperatorLfosPage`
 
-`class` at `plugin/juce/PagesOperators.cpp:248` through line 279.
+`class` at `plugin/juce/PagesOperators.cpp:280` through line 311.
 
 Fields and enumerators:
 

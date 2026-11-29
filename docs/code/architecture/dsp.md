@@ -300,7 +300,9 @@ process. The three clocks are independent, so a map can flip on 1/8, reorder on
 1/2 and drift on a straight rate at the same time.
 
 The per-operator frequency LFO is one of the 21 and remains on the phasor's
-`dlfo` input, so it syncs without touching the note-derived pitch path.
+`dlfo` input, so it syncs without touching the note-derived pitch path. Its depth
+is ±48 st, so the peak is a 16x ratio above or a 1/16 ratio below the operator's
+base ratio or fixed frequency.
 
 ## The filter
 
