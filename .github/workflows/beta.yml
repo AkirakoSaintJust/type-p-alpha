@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example 0.1.0-beta.1"
+        description: "Release version, for example 0.1.0-beta.2"
         required: true
-        default: "0.1.0-beta.1"
+        default: "0.1.0-beta.2"
       prerelease:
         description: "Mark the release as a pre-release"
         type: boolean
@@ -445,12 +445,42 @@ jobs:
             artifacts/*
             SHA256SUMS.txt
           body: |
-            **Beta 1.** This is an early build, shared for testing. Presets, the
+            **Beta 2.** This is an early build, shared for testing. Presets, the
             parameter layout and the preset file format can still change before
             1.0.
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
             synthesizer with 24 voices at a fixed 48 kHz core.
+
+            ## What's new
+
+            - notes now retrigger properly in mono mode and when stealing voices
+            - a lot of GUI adjustments and small renames. it's not perfect, but
+              things should feel a bit less cramped on the busiest tabs.
+            - fixed frequency operators. at 0 Hz their output is their amplitude
+              envelope shape. for modulators that makes them into phaseshapers,
+              for carriers they become a DC offset which you can use for ringmod.
+              fixed operators aren't affected by the part-level pitch envelope and
+              pitch LFO, but they are affected by their own freq LFO.
+            - the init patch is now more of a blank slate
+            - LFOs and stochastic reroll rates can be synced to the host's BPM, to
+              a manually selected BPM, or to incoming MIDI clock.
+            - all LFOs now have an on/off switch
+            - there are now 12 algorithms. there are still 3 more algorithms I
+              could add without including modulation loops, operators that
+              modulate, or operators that are both carriers and modulators at the
+              same time, but a) I'm hesitant about overcomplicating an already
+              complex synth and b) I'll probably eventually try an alternative
+              experiment with a matrix instead of a set of algorithms, which would
+              be better suited for loops and audible modulators.
+            - filter cutoff now goes up to 20 kHz
+            - saved patches should still load correctly
+            - detune LFO (now "freq LFO") semantics have changed a bit. I mean,
+              not really, but the range is now wider (±48.00 st) and there's now a
+              little green label showing what that means in terms of operator
+              ratios. for fixed operators, it's in Hz.
+            - grey colours have been made brighter because I got reports that
+              they were unreadable on older screens.
 
             ## Downloads
 
