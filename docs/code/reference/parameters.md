@@ -160,8 +160,8 @@ offset by 1,089.
 | 149 | `op1_trem_mode.p0` | `op1.lfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 150 | `op1_trem_rate_fade.p0` | `op1.lfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 151 | `op1_trem_depth_fade.p0` | `op1.lfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 152 | `op1_trem_on.p0` | `op1.lfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
-| 153 | `op1_fbenv_on.p0` | `op1.fbenv.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 152 | `op1_trem_on.p0` | `op1.lfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
+| 153 | `op1_fbenv_on.p0` | `op1.fbenv.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 154 | `op1_fbenv_r1.p0` | `op1.fbenv.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 155 | `op1_fbenv_r2.p0` | `op1.fbenv.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
 | 156 | `op1_fbenv_r3.p0` | `op1.fbenv.r3.p0` | 0..99 | 50 | linear | block | raw | yes | no |
@@ -179,7 +179,7 @@ offset by 1,089.
 | 168 | `op1_fblfo_mode.p0` | `op1.fblfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 169 | `op1_fblfo_rate_fade.p0` | `op1.fblfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 170 | `op1_fblfo_depth_fade.p0` | `op1.fblfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 171 | `op1_fblfo_on.p0` | `op1.fblfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 171 | `op1_fblfo_on.p0` | `op1.fblfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 172 | `op1_dlfo_rate.p0` | `op1.dlfo.rate.p0` | 0..20000000 | 357914 | log | block | hz | yes | no |
 | 173 | `op1_dlfo_sync.p0` | `op1.dlfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 174 | `op1_dlfo_division.p0` | `op1.dlfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
@@ -188,7 +188,7 @@ offset by 1,089.
 | 177 | `op1_dlfo_mode.p0` | `op1.dlfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 178 | `op1_dlfo_rate_fade.p0` | `op1.dlfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 179 | `op1_dlfo_depth_fade.p0` | `op1.dlfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 180 | `op1_dlfo_on.p0` | `op1.dlfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 180 | `op1_dlfo_on.p0` | `op1.dlfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 181 | `op1.velamp.depth.p0` | `op1.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 182 | `op1.velfm.depth.p0` | `op1.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 183 | `op1.velrate.depth.p0` | `op1.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
@@ -222,7 +222,7 @@ offset by 1,089.
 | 211 | `op1_spec_lfo_mode.p0` | `op1.speclfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 212 | `op1_spec_lfo_rate_fade.p0` | `op1.speclfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 213 | `op1_spec_lfo_depth_fade.p0` | `op1.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 214 | `op1_spec_lfo_on.p0` | `op1.speclfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 214 | `op1_spec_lfo_on.p0` | `op1.speclfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 215 | `op2_ratio.p0` | `op2.ph.inc_ratio.p0` | 32768..1048576 | 65536 | linear | block | ratio | yes | no |
 | 216 | `op2_detune.p0` | `op2.ph.detune.p0` | -50..50 | 0 | linear | block | cent | yes | no |
 | 217 | `op2_fixed.p0` | `op2.ph.fixed.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
@@ -375,8 +375,8 @@ offset by 1,089.
 | 364 | `op2_trem_mode.p0` | `op2.lfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 365 | `op2_trem_rate_fade.p0` | `op2.lfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 366 | `op2_trem_depth_fade.p0` | `op2.lfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 367 | `op2_trem_on.p0` | `op2.lfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
-| 368 | `op2_fbenv_on.p0` | `op2.fbenv.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 367 | `op2_trem_on.p0` | `op2.lfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
+| 368 | `op2_fbenv_on.p0` | `op2.fbenv.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 369 | `op2_fbenv_r1.p0` | `op2.fbenv.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 370 | `op2_fbenv_r2.p0` | `op2.fbenv.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
 | 371 | `op2_fbenv_r3.p0` | `op2.fbenv.r3.p0` | 0..99 | 50 | linear | block | raw | yes | no |
@@ -394,7 +394,7 @@ offset by 1,089.
 | 383 | `op2_fblfo_mode.p0` | `op2.fblfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 384 | `op2_fblfo_rate_fade.p0` | `op2.fblfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 385 | `op2_fblfo_depth_fade.p0` | `op2.fblfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 386 | `op2_fblfo_on.p0` | `op2.fblfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 386 | `op2_fblfo_on.p0` | `op2.fblfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 387 | `op2_dlfo_rate.p0` | `op2.dlfo.rate.p0` | 0..20000000 | 357914 | log | block | hz | yes | no |
 | 388 | `op2_dlfo_sync.p0` | `op2.dlfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 389 | `op2_dlfo_division.p0` | `op2.dlfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
@@ -403,7 +403,7 @@ offset by 1,089.
 | 392 | `op2_dlfo_mode.p0` | `op2.dlfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 393 | `op2_dlfo_rate_fade.p0` | `op2.dlfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 394 | `op2_dlfo_depth_fade.p0` | `op2.dlfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 395 | `op2_dlfo_on.p0` | `op2.dlfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 395 | `op2_dlfo_on.p0` | `op2.dlfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 396 | `op2.velamp.depth.p0` | `op2.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 397 | `op2.velfm.depth.p0` | `op2.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 398 | `op2.velrate.depth.p0` | `op2.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
@@ -437,7 +437,7 @@ offset by 1,089.
 | 426 | `op2_spec_lfo_mode.p0` | `op2.speclfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 427 | `op2_spec_lfo_rate_fade.p0` | `op2.speclfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 428 | `op2_spec_lfo_depth_fade.p0` | `op2.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 429 | `op2_spec_lfo_on.p0` | `op2.speclfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 429 | `op2_spec_lfo_on.p0` | `op2.speclfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 430 | `op3_ratio.p0` | `op3.ph.inc_ratio.p0` | 32768..1048576 | 65536 | linear | block | ratio | yes | no |
 | 431 | `op3_detune.p0` | `op3.ph.detune.p0` | -50..50 | 0 | linear | block | cent | yes | no |
 | 432 | `op3_fixed.p0` | `op3.ph.fixed.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
@@ -590,8 +590,8 @@ offset by 1,089.
 | 579 | `op3_trem_mode.p0` | `op3.lfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 580 | `op3_trem_rate_fade.p0` | `op3.lfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 581 | `op3_trem_depth_fade.p0` | `op3.lfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 582 | `op3_trem_on.p0` | `op3.lfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
-| 583 | `op3_fbenv_on.p0` | `op3.fbenv.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 582 | `op3_trem_on.p0` | `op3.lfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
+| 583 | `op3_fbenv_on.p0` | `op3.fbenv.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 584 | `op3_fbenv_r1.p0` | `op3.fbenv.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 585 | `op3_fbenv_r2.p0` | `op3.fbenv.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
 | 586 | `op3_fbenv_r3.p0` | `op3.fbenv.r3.p0` | 0..99 | 50 | linear | block | raw | yes | no |
@@ -609,7 +609,7 @@ offset by 1,089.
 | 598 | `op3_fblfo_mode.p0` | `op3.fblfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 599 | `op3_fblfo_rate_fade.p0` | `op3.fblfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 600 | `op3_fblfo_depth_fade.p0` | `op3.fblfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 601 | `op3_fblfo_on.p0` | `op3.fblfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 601 | `op3_fblfo_on.p0` | `op3.fblfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 602 | `op3_dlfo_rate.p0` | `op3.dlfo.rate.p0` | 0..20000000 | 357914 | log | block | hz | yes | no |
 | 603 | `op3_dlfo_sync.p0` | `op3.dlfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 604 | `op3_dlfo_division.p0` | `op3.dlfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
@@ -618,7 +618,7 @@ offset by 1,089.
 | 607 | `op3_dlfo_mode.p0` | `op3.dlfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 608 | `op3_dlfo_rate_fade.p0` | `op3.dlfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 609 | `op3_dlfo_depth_fade.p0` | `op3.dlfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 610 | `op3_dlfo_on.p0` | `op3.dlfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 610 | `op3_dlfo_on.p0` | `op3.dlfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 611 | `op3.velamp.depth.p0` | `op3.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 612 | `op3.velfm.depth.p0` | `op3.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 613 | `op3.velrate.depth.p0` | `op3.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
@@ -652,7 +652,7 @@ offset by 1,089.
 | 641 | `op3_spec_lfo_mode.p0` | `op3.speclfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 642 | `op3_spec_lfo_rate_fade.p0` | `op3.speclfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 643 | `op3_spec_lfo_depth_fade.p0` | `op3.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 644 | `op3_spec_lfo_on.p0` | `op3.speclfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 644 | `op3_spec_lfo_on.p0` | `op3.speclfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 645 | `op4_ratio.p0` | `op4.ph.inc_ratio.p0` | 32768..1048576 | 65536 | linear | block | ratio | yes | no |
 | 646 | `op4_detune.p0` | `op4.ph.detune.p0` | -50..50 | 0 | linear | block | cent | yes | no |
 | 647 | `op4_fixed.p0` | `op4.ph.fixed.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
@@ -805,8 +805,8 @@ offset by 1,089.
 | 794 | `op4_trem_mode.p0` | `op4.lfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 795 | `op4_trem_rate_fade.p0` | `op4.lfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 796 | `op4_trem_depth_fade.p0` | `op4.lfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 797 | `op4_trem_on.p0` | `op4.lfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
-| 798 | `op4_fbenv_on.p0` | `op4.fbenv.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 797 | `op4_trem_on.p0` | `op4.lfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
+| 798 | `op4_fbenv_on.p0` | `op4.fbenv.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 799 | `op4_fbenv_r1.p0` | `op4.fbenv.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 800 | `op4_fbenv_r2.p0` | `op4.fbenv.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
 | 801 | `op4_fbenv_r3.p0` | `op4.fbenv.r3.p0` | 0..99 | 50 | linear | block | raw | yes | no |
@@ -824,7 +824,7 @@ offset by 1,089.
 | 813 | `op4_fblfo_mode.p0` | `op4.fblfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 814 | `op4_fblfo_rate_fade.p0` | `op4.fblfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 815 | `op4_fblfo_depth_fade.p0` | `op4.fblfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 816 | `op4_fblfo_on.p0` | `op4.fblfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 816 | `op4_fblfo_on.p0` | `op4.fblfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 817 | `op4_dlfo_rate.p0` | `op4.dlfo.rate.p0` | 0..20000000 | 357914 | log | block | hz | yes | no |
 | 818 | `op4_dlfo_sync.p0` | `op4.dlfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 819 | `op4_dlfo_division.p0` | `op4.dlfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
@@ -833,7 +833,7 @@ offset by 1,089.
 | 822 | `op4_dlfo_mode.p0` | `op4.dlfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 823 | `op4_dlfo_rate_fade.p0` | `op4.dlfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 824 | `op4_dlfo_depth_fade.p0` | `op4.dlfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 825 | `op4_dlfo_on.p0` | `op4.dlfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 825 | `op4_dlfo_on.p0` | `op4.dlfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 826 | `op4.velamp.depth.p0` | `op4.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 827 | `op4.velfm.depth.p0` | `op4.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 828 | `op4.velrate.depth.p0` | `op4.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
@@ -867,7 +867,7 @@ offset by 1,089.
 | 856 | `op4_spec_lfo_mode.p0` | `op4.speclfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 857 | `op4_spec_lfo_rate_fade.p0` | `op4.speclfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 858 | `op4_spec_lfo_depth_fade.p0` | `op4.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 859 | `op4_spec_lfo_on.p0` | `op4.speclfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 859 | `op4_spec_lfo_on.p0` | `op4.speclfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 860 | `algorithm.p0` | `algo.algorithm.p0` | 0..11 | 11 | linear | block | raw | yes | no |
 | 861 | `ring1_on.p0` | `route.ring1_on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 862 | `ring1_level.p0` | `route.ring1_level.p0` | 0..99 | 99 | linear | block | raw | yes | no |
@@ -900,7 +900,7 @@ offset by 1,089.
 | 889 | `pitch_mode.p0` | `plfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 890 | `pitch_rate_fade.p0` | `plfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 891 | `pitch_depth_fade.p0` | `plfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 892 | `pitch_on.p0` | `plfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 892 | `pitch_on.p0` | `plfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 893 | `f1_cutoff_ks_lo.p0` | `f1_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 894 | `f1_cutoff_ks_hi.p0` | `f1_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 895 | `fenv_ks_lo.p0` | `fenv_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
@@ -935,7 +935,7 @@ offset by 1,089.
 | 924 | `note_priority.p0` | `vm_note_priority` | 0..2 | 0 | linear | block | priority | yes | no |
 | 925 | `bend_range.p0` | `vm_bend_range` | 0..24 | 2 | linear | block | raw | yes | no |
 | 926 | `pan.p0` | `vm_pan` | -100..100 | 0 | linear | block | raw | yes | no |
-| 927 | `pan_env_on.p0` | `vm_pan_env_on` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 927 | `pan_env_on.p0` | `vm_pan_env_on` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 928 | `pan_env_r1.p0` | `vm_pan_env_r1` | 0..99 | 80 | linear | block | raw | yes | no |
 | 929 | `pan_env_r2.p0` | `vm_pan_env_r2` | 0..99 | 60 | linear | block | raw | yes | no |
 | 930 | `pan_env_r3.p0` | `vm_pan_env_r3` | 0..99 | 50 | linear | block | raw | yes | no |
@@ -972,8 +972,8 @@ offset by 1,089.
 | 961 | `op1_phase_lfo_mode.p0` | `op1.phase_lfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 962 | `op1_phase_lfo_rate_fade.p0` | `op1.phase_lfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 963 | `op1_phase_lfo_depth_fade.p0` | `op1.phase_lfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 964 | `op1_phase_lfo_on.p0` | `op1.phase_lfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
-| 965 | `op1_phase_env_on.p0` | `op1.phase_env.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 964 | `op1_phase_lfo_on.p0` | `op1.phase_lfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
+| 965 | `op1_phase_env_on.p0` | `op1.phase_env.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 966 | `op1_phase_env_r1.p0` | `op1.phase_env.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 967 | `op1_phase_env_r2.p0` | `op1.phase_env.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
 | 968 | `op1_phase_env_r3.p0` | `op1.phase_env.r3.p0` | 0..99 | 50 | linear | block | raw | yes | no |
@@ -1010,8 +1010,8 @@ offset by 1,089.
 | 999 | `op2_phase_lfo_mode.p0` | `op2.phase_lfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 1000 | `op2_phase_lfo_rate_fade.p0` | `op2.phase_lfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 1001 | `op2_phase_lfo_depth_fade.p0` | `op2.phase_lfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 1002 | `op2_phase_lfo_on.p0` | `op2.phase_lfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
-| 1003 | `op2_phase_env_on.p0` | `op2.phase_env.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 1002 | `op2_phase_lfo_on.p0` | `op2.phase_lfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
+| 1003 | `op2_phase_env_on.p0` | `op2.phase_env.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 1004 | `op2_phase_env_r1.p0` | `op2.phase_env.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 1005 | `op2_phase_env_r2.p0` | `op2.phase_env.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
 | 1006 | `op2_phase_env_r3.p0` | `op2.phase_env.r3.p0` | 0..99 | 50 | linear | block | raw | yes | no |
@@ -1048,8 +1048,8 @@ offset by 1,089.
 | 1037 | `op3_phase_lfo_mode.p0` | `op3.phase_lfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 1038 | `op3_phase_lfo_rate_fade.p0` | `op3.phase_lfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 1039 | `op3_phase_lfo_depth_fade.p0` | `op3.phase_lfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 1040 | `op3_phase_lfo_on.p0` | `op3.phase_lfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
-| 1041 | `op3_phase_env_on.p0` | `op3.phase_env.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 1040 | `op3_phase_lfo_on.p0` | `op3.phase_lfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
+| 1041 | `op3_phase_env_on.p0` | `op3.phase_env.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 1042 | `op3_phase_env_r1.p0` | `op3.phase_env.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 1043 | `op3_phase_env_r2.p0` | `op3.phase_env.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
 | 1044 | `op3_phase_env_r3.p0` | `op3.phase_env.r3.p0` | 0..99 | 50 | linear | block | raw | yes | no |
@@ -1086,8 +1086,8 @@ offset by 1,089.
 | 1075 | `op4_phase_lfo_mode.p0` | `op4.phase_lfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 1076 | `op4_phase_lfo_rate_fade.p0` | `op4.phase_lfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 1077 | `op4_phase_lfo_depth_fade.p0` | `op4.phase_lfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 1078 | `op4_phase_lfo_on.p0` | `op4.phase_lfo.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
-| 1079 | `op4_phase_env_on.p0` | `op4.phase_env.on.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
+| 1078 | `op4_phase_lfo_on.p0` | `op4.phase_lfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
+| 1079 | `op4_phase_env_on.p0` | `op4.phase_env.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 1080 | `op4_phase_env_r1.p0` | `op4.phase_env.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 1081 | `op4_phase_env_r2.p0` | `op4.phase_env.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
 | 1082 | `op4_phase_env_r3.p0` | `op4.phase_env.r3.p0` | 0..99 | 50 | linear | block | raw | yes | no |

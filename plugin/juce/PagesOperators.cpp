@@ -178,8 +178,6 @@ public:
                      PluginEditor::OperatorSection::detuneLfo)
     {
         addAndMakeVisible(header_);
-        addAndMakeVisible(scope_);
-        addAndMakeVisible(spectro_);
         addAndMakeVisible(osc_);
         addAndMakeVisible(ampLfo_);
         addAndMakeVisible(feedbackLfo_);
@@ -193,19 +191,14 @@ public:
     {
         auto area = getLocalBounds().reduced(8);
         header_.setBounds(area.removeFromTop(24));
-        auto visual = area.removeFromTop(150);
-        const int half = (visual.getWidth() - 6) / 2;
-        scope_.setBounds(visual.removeFromLeft(half));
-        visual.removeFromLeft(6);
-        spectro_.setBounds(visual);
-        area.removeFromTop(8);
+        area.removeFromTop(10);
         osc_.setBounds(area.removeFromTop(84));
-        area.removeFromTop(8);
-        ampLfo_.setBounds(area.removeFromTop(113));
-        area.removeFromTop(8);
-        feedbackLfo_.setBounds(area.removeFromTop(113));
-        area.removeFromTop(8);
-        detuneLfo_.setBounds(area.removeFromTop(124));
+        area.removeFromTop(18);
+        ampLfo_.setBounds(area.removeFromTop(165));
+        area.removeFromTop(16);
+        feedbackLfo_.setBounds(area.removeFromTop(165));
+        area.removeFromTop(16);
+        detuneLfo_.setBounds(area.removeFromTop(165));
     }
 
     void paint(juce::Graphics& g) override
@@ -221,10 +214,6 @@ public:
 
     void tick()
     {
-        editor_.processor().readTapScope(
-            op_ * 2 + part_, scratch_.data(), static_cast<int>(scratch_.size()));
-        scope_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
-        spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
         osc_.tick();
         header_.tick();
         ampLfo_.tick();
@@ -238,13 +227,10 @@ private:
     int op_ = 0;
     int part_ = 0;
     CardHeader header_;
-    P1Scope scope_;
-    P1Spectro spectro_;
     OscillatorMiniCard osc_;
     LfoCard ampLfo_;
     LfoCard feedbackLfo_;
     LfoCard detuneLfo_;
-    std::array<float, 512> scratch_{};
 };
 
 class OperatorsPage : public PageBase {

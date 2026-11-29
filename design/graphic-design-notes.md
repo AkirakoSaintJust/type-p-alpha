@@ -125,6 +125,11 @@ The visual rules are short:
 - Lowercase labels, with a `//` prefix in `faint` on section titles.
 - The active tab is a cut polygon, not a rectangle. Paint it unclipped or the tail
   is cut at the component edge.
+- Vertical breathing is part of the layout, not the spare pixels. A row keeps at
+  least 2 px between a value and the control under it, and a label never clips
+  its cell; when a card is short, grow the card or shorten the label rather than
+  shrinking the type. The extra height in a taller card is split above and below
+  its knob row, not dumped at the bottom.
 
 ## References
 

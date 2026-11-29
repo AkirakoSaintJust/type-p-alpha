@@ -51,7 +51,6 @@ public:
         feedbackLfo,
         detuneLfo,
         phaseShape,
-        phaseEvents,
         phaseLfo,
         phaseEnvelope,
         spectrumA,

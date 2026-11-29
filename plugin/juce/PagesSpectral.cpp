@@ -782,7 +782,7 @@ public:
         g.setFont(displayFont(tokens::textOperatorName));
         g.setColour(colour(isCarrier(algorithm, op_) ? tokens::pink
                                                       : tokens::white));
-        g.drawText("op" + juce::String(op_ + 1), 8, 8, 64, 20,
+        g.drawText("op" + juce::String(op_ + 1), 8, 3, 64, 20,
                    juce::Justification::centredLeft, false);
     }
 

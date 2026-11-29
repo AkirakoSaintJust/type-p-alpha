@@ -235,11 +235,13 @@ sits directly underneath it. The envelope cards draw the `P1Envelope` graph.
 ### Operator LFOs
 
 `OperatorLfosPage` has four `OpLfoColumn`s. Each column has a small
-`OscillatorMiniCard` and the three LFO cards: amplitude, feedback and frequency.
-The frequency LFO has a `semi_lfo` display and reaches ±48 st. A green line under
-its depth knob shows the absolute ratio at the depth extreme including the
-operator detune, or the fixed Hz in fixed mode. That card is 124px tall and the two others are 113px. The page is
-separate from the operator page so the LFO cards can hold their sync row.
+`OscillatorMiniCard` and the three 165px LFO cards: amplitude, feedback and
+frequency, with 16px gaps. The scope and spectro pair is gone, and the cards use
+the height for 44px dials. The frequency LFO has a `semi_lfo` display and
+reaches ±48 st. A green line under its depth knob shows the absolute ratio at
+the depth extreme including the operator detune, or the fixed Hz in fixed mode.
+The page is separate from the operator page so the LFO cards can hold their sync
+row.
 
 Each LFO card has an on/off toggle in its header to the right of copy and paste.
 The LFO nodes gate their output when it is off, so the saved rate and depth stay
@@ -255,13 +257,13 @@ the right edge on every LFO card.
 ### Phase map
 
 `PhaseMapPage` has four operator columns. A column has the compact oscillator
-strip, a 68px `PhaseMapView` preview, the `shape` card, the `events` card, the
-`bp lfo` card and the `bp x env` card. The shape card has the on switch, the
-breakpoint x, the segment count, the drift and the drift rate, with the drift
-clock switch below. The events card has five knobs in one row: flip chance, flip
-rate, reorder chance, reorder rate and reorder jump, with the flip and reorder
-clock switches below. The jump sits with the reorder group. The map and the bp x
-env graph are taller because the controls are two rows shorter.
+strip, a 90px `PhaseMapView` preview, the `shape` card, the `bp x lfo` card and
+the `bp x env` card. The shape card merges the old shape and events cards: its
+first row is the on switch, the breakpoint x, the segment count, the drift and
+the drift rate, and its second row is flip, flip rate, reorder, reorder rate and
+reorder jump, with the drift, flip and reorder clock switches below. The jump
+sits with the reorder group. The map and the bp x env graph are taller because
+the controls are two rows shorter.
 `PhaseMapView` draws the composed transfer curve from the per-part snapshot. The
 green curve is the forward map and the purple segments are flipped. Locked
 segments are drawn at 35% opacity, order jumps are pink dashed verticals, the
@@ -269,15 +271,17 @@ fixed y boundaries are faint rules, `F` is a faint polyline, and the breakpoint
 is a pink vertical with the phase dot at the newest voice's phase. The view
 repaints only when the snapshot signature changes.
 
-The shape and events cards carry the three clock switches: drift in the shape
-card, flip and reorder in the events card. Each switch swaps its own rate knob for
-a division knob, so the twelve phase clocks follow the same tempo and division
-model as the LFOs. The `bp lfo` card below them has the normal LFO sync row.
+The single shape card carries the three clock switches, and each switch swaps its
+own rate knob for a division knob, so the twelve phase clocks follow the same
+tempo and division model as the LFOs. The `bp x lfo` card below it has the normal
+LFO sync row.
 
 ### Spectra a and b
 
 `OperatorSpectraPage` has four operator columns. Each column has the
-`SpectraOperatorCard` with the oscillator strip and the `SpectrumRow`. A
+`SpectraOperatorCard` with the oscillator strip and the `SpectrumRow`. The
+operator name sits at the top edge of the column, clear of the 30px scope and
+spectro pair that follows it. A
 `SpectrumRow` has 64 `P1SpectralBars`, the range select, the group select, the
 mask switch, the selection window, the `norm`, `to b` or `to a` buttons, copy and
 paste, and the `load spectrum template...` button. The bars support a freehand

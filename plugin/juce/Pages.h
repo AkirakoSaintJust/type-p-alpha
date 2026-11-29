@@ -522,14 +522,14 @@ public:
                  [&ed = editor, op, part, section] {
                      ed.pasteOperatorSection(op, part, section);
                  }),
-          rate_(editor.state(), rateID, "rate", 28.0f),
+          rate_(editor.state(), rateID, "rate", compact ? 22.0f : 44.0f),
           division_(editor.state(), std::move(divisionID), "division",
-                    28.0f),
-          depth_(editor.state(), depthID, "depth", 28.0f),
+                    compact ? 22.0f : 44.0f),
+          depth_(editor.state(), depthID, "depth", compact ? 22.0f : 44.0f),
           rateFade_(editor.state(), rateFadeID, "rate fade",
-                    compact ? 22.0f : 28.0f),
+                    compact ? 22.0f : 44.0f),
           depthFade_(editor.state(), depthFadeID, "depth fade",
-                     compact ? 22.0f : 28.0f),
+                     compact ? 22.0f : 44.0f),
           wave_(editor.state(), std::move(waveID), params::lfoWaveNames()),
           mode_(editor.state(), std::move(modeID), std::move(modeLabel)),
           sync_(editor.state(), std::move(syncID), "sync"),
@@ -578,8 +578,10 @@ public:
     {
         P1Card::resized();
         auto area = contentArea();
-        area.removeFromTop(4);
-        auto row = area.removeFromTop(compact_ ? 60 : 63);
+        auto bottom = area.removeFromBottom(tokens::choiceHeight);
+        const int rowHeight = compact_ ? 60 : 84;
+        auto row = area.withSizeKeepingCentre(
+            area.getWidth(), juce::jmin(rowHeight, area.getHeight()));
         const int cell = row.getWidth() / 4;
         rate_.setBounds(row.removeFromLeft(cell));
         division_.setBounds(rate_.getBounds());
@@ -588,8 +590,8 @@ public:
         rateFade_.setBounds(row.removeFromLeft(cell));
         depthFade_.setBounds(row);
         if (absoluteReadout_)
-            absolute_.setBounds(depthCell.getX(), row.getBottom() + 1, cell, 12);
-        auto bottom = area.removeFromBottom(tokens::choiceHeight);
+            absolute_.setBounds(depthCell.getX(), depthCell.getBottom() + 1,
+                                cell, 12);
         const int syncWidth = 84;
         const int modeWidth = juce::jlimit(70, 92, bottom.getWidth() / 3);
         const int waveWidth = bottom.getWidth() - syncWidth - modeWidth - 12;

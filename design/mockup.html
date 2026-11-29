@@ -2298,9 +2298,9 @@
       b(o, "phaseDrift", "DRIFT", 0, 100, function (v) { return v + "%"; }, 1),
       b(o, "phaseDriftRate", "DRIFT RATE", 0, 30, function (v) { return v.toFixed(1) + "Hz"; }, 0.1)
     ];
-    return makeSection("PHASE", "phase", bindings, {
+    return makeSection("SHAPE", "phase", bindings, {
       headExtra: on,
-      rows: [bindings.slice(0, 3), bindings.slice(3, 6), bindings.slice(6, 9)]
+      rows: [bindings.slice(0, 4), bindings.slice(4, 9)]
     });
   }
 

@@ -47,15 +47,14 @@ field index in `state-fields.md`.
 | `MacroCard` | class | `plugin/juce/PagesMacros.cpp:162` | 13 |  |
 | `MacrosPage` | class | `plugin/juce/PagesMacros.cpp:295` | 2 |  |
 | `OpColumn` | class | `plugin/juce/PagesOperators.cpp:48` | 10 |  |
-| `OpLfoColumn` | class | `plugin/juce/PagesOperators.cpp:131` | 11 |  |
-| `OperatorsPage` | class | `plugin/juce/PagesOperators.cpp:250` | 2 |  |
-| `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:283` | 2 |  |
+| `OpLfoColumn` | class | `plugin/juce/PagesOperators.cpp:131` | 8 |  |
+| `OperatorsPage` | class | `plugin/juce/PagesOperators.cpp:236` | 2 |  |
+| `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:269` | 2 |  |
 | `PhaseMapView` | class | `plugin/juce/PagesPhase.cpp:31` | 6 | The static parameter preview is the fallback until the part's map has been seeded. Once the engine publishes one, the same plot uses the real composed geometry and the newest voice's mapped phase. |
-| `PhaseShapeCard` | class | `plugin/juce/PagesPhase.cpp:212` | 7 |  |
-| `PhaseEventsCard` | class | `plugin/juce/PagesPhase.cpp:285` | 3 |  |
-| `PhaseEnvelopeCard` | class | `plugin/juce/PagesPhase.cpp:364` | 5 |  |
-| `PhaseColumn` | class | `plugin/juce/PagesPhase.cpp:454` | 10 |  |
-| `PhaseMapPage` | class | `plugin/juce/PagesPhase.cpp:550` | 2 |  |
+| `PhaseShapeCard` | class | `plugin/juce/PagesPhase.cpp:212` | 10 |  |
+| `PhaseEnvelopeCard` | class | `plugin/juce/PagesPhase.cpp:331` | 5 |  |
+| `PhaseColumn` | class | `plugin/juce/PagesPhase.cpp:421` | 9 |  |
+| `PhaseMapPage` | class | `plugin/juce/PagesPhase.cpp:512` | 2 |  |
 | `SpringSlider` | class | `plugin/juce/PagesSpectral.cpp:83` | 7 |  |
 | `MaskRow` | class | `plugin/juce/PagesSpectral.cpp:179` | 2 |  |
 | `MorphEnvelopeCard` | class | `plugin/juce/PagesSpectral.cpp:231` | 5 |  |
@@ -83,7 +82,7 @@ field index in `state-fields.md`.
 | `PageBase` | class | `plugin/juce/PluginEditor.h:26` | 1 |  |
 | `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 72 | The JUCE editor for the whole panel. |
 | `PartFxSection` | enum | `plugin/juce/PluginEditor.h:36` | 7 |  |
-| `OperatorSection` | enum | `plugin/juce/PluginEditor.h:46` | 14 |  |
+| `OperatorSection` | enum | `plugin/juce/PluginEditor.h:46` | 13 |  |
 | `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1075` | 1 |  |
 | `ScopeRing` | class | `plugin/juce/PluginProcessor.h:23` | 6 | The single-producer/single-consumer scope ring. |
 | `LibrarySaveResult` | struct | `plugin/juce/PluginProcessor.h:40` | 7 | The outcome of a library save. A conflict means another instance wrote the slot first, so the disk version stayed and the local edit is still only in memory. `unreadable` means the file exists but could not be parsed, so nothing was written over it. |
@@ -91,7 +90,7 @@ field index in `state-fields.md`.
 | `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:114` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
 | `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:143` | 2 |  |
 | `TempoTracker` | class | `plugin/juce/TempoTracker.h:16` | 6 | Resolves the effective tempo once per block. The host playhead is first, an incoming MIDI clock is the fallback when the host gives no tempo, and the manual BPM is the last resort. The manual switch forces the manual value, so a DAW that reports a tempo cannot overwrite a deliberate setting. |
-| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:756` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
+| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:765` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
 | `PresetStore` | class | `plugin/preset/PresetStore.hpp:15` | 61 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
 | `Part` | struct | `plugin/preset/PresetStore.hpp:23` | 3 | One part record in the preset store. |
 | `Multi` | struct | `plugin/preset/PresetStore.hpp:29` | 10 | One multi-patch record in the preset store. |
@@ -559,7 +558,7 @@ Methods:
 
 ### `LfoCard`
 
-`class` at `plugin/juce/Pages.h:509` through line 617.
+`class` at `plugin/juce/Pages.h:509` through line 619.
 
 Fields and enumerators:
 
@@ -896,7 +895,7 @@ Methods:
 
 ### `OpLfoColumn`
 
-`class` at `plugin/juce/PagesOperators.cpp:131` through line 248.
+`class` at `plugin/juce/PagesOperators.cpp:131` through line 234.
 
 Fields and enumerators:
 
@@ -904,13 +903,10 @@ Fields and enumerators:
 - `int op_ = 0;`
 - `int part_ = 0;`
 - `CardHeader header_;`
-- `P1Scope scope_;`
-- `P1Spectro spectro_;`
 - `OscillatorMiniCard osc_;`
 - `LfoCard ampLfo_;`
 - `LfoCard feedbackLfo_;`
 - `LfoCard detuneLfo_;`
-- `std::array<float, 512> scratch_{};`
 
 Methods:
 
@@ -921,7 +917,7 @@ Methods:
 
 ### `OperatorsPage`
 
-`class` at `plugin/juce/PagesOperators.cpp:250` through line 281.
+`class` at `plugin/juce/PagesOperators.cpp:236` through line 267.
 
 Fields and enumerators:
 
@@ -936,7 +932,7 @@ Methods:
 
 ### `OperatorLfosPage`
 
-`class` at `plugin/juce/PagesOperators.cpp:283` through line 314.
+`class` at `plugin/juce/PagesOperators.cpp:269` through line 300.
 
 Fields and enumerators:
 
@@ -972,7 +968,7 @@ Methods:
 
 ### `PhaseShapeCard`
 
-`class` at `plugin/juce/PagesPhase.cpp:212` through line 283.
+`class` at `plugin/juce/PagesPhase.cpp:212` through line 329.
 
 Fields and enumerators:
 
@@ -983,6 +979,9 @@ Fields and enumerators:
 - `ParamKnob driftRate_;`
 - `ParamKnob driftDivision_;`
 - `P1Toggle driftSync_;`
+- `std::array<std::unique_ptr<ParamKnob>, 5> knobs_{};`
+- `std::array<std::unique_ptr<ParamKnob>, 2> divisions_{};`
+- `std::array<std::unique_ptr<P1Toggle>, 2> syncs_{};`
 
 Methods:
 
@@ -990,25 +989,9 @@ Methods:
 - `void resized() override`
 - `void tick()`
 
-### `PhaseEventsCard`
-
-`class` at `plugin/juce/PagesPhase.cpp:285` through line 362.
-
-Fields and enumerators:
-
-- `std::array<std::unique_ptr<ParamKnob>, 5> knobs_{};`
-- `std::array<std::unique_ptr<ParamKnob>, 2> divisions_{};`
-- `std::array<std::unique_ptr<P1Toggle>, 2> syncs_{};`
-
-Methods:
-
-- `PhaseEventsCard(PluginEditor& editor, int op, int part) : P1Card("events", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::phaseEvents); }, [&ed = editor...`
-- `void resized() override`
-- `void tick()`
-
 ### `PhaseEnvelopeCard`
 
-`class` at `plugin/juce/PagesPhase.cpp:364` through line 452.
+`class` at `plugin/juce/PagesPhase.cpp:331` through line 419.
 
 Fields and enumerators:
 
@@ -1026,7 +1009,7 @@ Methods:
 
 ### `PhaseColumn`
 
-`class` at `plugin/juce/PagesPhase.cpp:454` through line 548.
+`class` at `plugin/juce/PagesPhase.cpp:421` through line 510.
 
 Fields and enumerators:
 
@@ -1037,7 +1020,6 @@ Fields and enumerators:
 - `OscillatorStrip osc_;`
 - `PhaseMapView map_;`
 - `PhaseShapeCard shape_;`
-- `PhaseEventsCard events_;`
 - `LfoCard lfo_;`
 - `PhaseEnvelopeCard env_;`
 
@@ -1050,7 +1032,7 @@ Methods:
 
 ### `PhaseMapPage`
 
-`class` at `plugin/juce/PagesPhase.cpp:550` through line 585.
+`class` at `plugin/juce/PagesPhase.cpp:512` through line 547.
 
 Fields and enumerators:
 
@@ -1498,14 +1480,14 @@ Methods:
 
 ### `PluginEditor`
 
-`class` at `plugin/juce/PluginEditor.h:34` through line 148.
+`class` at `plugin/juce/PluginEditor.h:34` through line 147.
 
 The JUCE editor for the whole panel.
 
 Fields and enumerators:
 
 - `enum class PartFxSection { filter, filterEnvelope, pitchLfo, pitchEnvelope, panEnvelope, keyFollow, velocityFollow, };`
-- `enum class OperatorSection { oscillator, amplitudeEnvelope, feedbackEnvelope, amplitudeLfo, feedbackLfo, detuneLfo, phaseShape, phaseEvents, phaseLfo, phaseEnvelope, spectrumA, spectrumB, spectrumE...`
+- `enum class OperatorSection { oscillator, amplitudeEnvelope, feedbackEnvelope, amplitudeLfo, feedbackLfo, detuneLfo, phaseShape, phaseLfo, phaseEnvelope, spectrumA, spectrumB, spectrumEnvelope, spec...`
 - `void paint(juce::Graphics& g) override;`
 - `void resized() override;`
 - `void timerCallback() override;`
@@ -1569,7 +1551,7 @@ Fields and enumerators:
 
 ### `OperatorSection`
 
-`enum` at `plugin/juce/PluginEditor.h:46` through line 61.
+`enum` at `plugin/juce/PluginEditor.h:46` through line 60.
 
 Fields and enumerators:
 
@@ -1580,7 +1562,6 @@ Fields and enumerators:
 - `feedbackLfo`
 - `detuneLfo`
 - `phaseShape`
-- `phaseEvents`
 - `phaseLfo`
 - `phaseEnvelope`
 - `spectrumA`
@@ -1757,7 +1738,7 @@ Methods:
 
 ### `SpecBlock`
 
-`struct` at `plugin/preset/PresetStore.cpp:756` through line 760.
+`struct` at `plugin/preset/PresetStore.cpp:765` through line 769.
 
 The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth.
 

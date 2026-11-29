@@ -13,9 +13,12 @@ the per-operator split, the three LFO families and their evidence.
 - **Owner / date:** P1Onken, 2026-11-12.
 - **Disposition:** complete, with the engine, the two pages, the tests and the Linux
   goldens in. The oscillator is on the op envs page, and the op lfos page carries
-  a compact oscillator card above the three LFO cards. Each LFO card has an
-  on/off switch in its header and the tempo sync switch in its bottom row, and it
-  swaps its rate knob for a division knob.
+  a compact oscillator card above the three tall LFO cards, with no scope or
+  spectro pair. Each LFO card has an on/off switch in its header and the tempo
+  sync switch in its bottom row, and it swaps its rate knob for a division knob.
+  The factory patch starts every LFO off, so a new instance is silent until a
+  card is switched on; records saved before the switches existed load with them
+  on, because their LFOs were running.
 
 ## Player outcome
 

@@ -480,6 +480,15 @@ int main()
             set(*instance, "macro1_range1", 50);
             set(*instance, "macro1_midi", source);
             set(*instance, "macro1_midi_range", 50);
+            /* The factory patch starts its LFOs off, and the depth target
+             * only reaches the render through a running LFO. */
+            for (const char* id : {"op1_trem_on.p0", "op1_fblfo_on.p0",
+                                   "op1_dlfo_on.p0", "op2_trem_on.p0",
+                                   "op2_fblfo_on.p0", "op2_dlfo_on.p0",
+                                   "op3_trem_on.p0", "op3_fblfo_on.p0",
+                                   "op3_dlfo_on.p0", "op4_trem_on.p0",
+                                   "op4_fblfo_on.p0", "op4_dlfo_on.p0"})
+                set(*instance, id, 1);
             juce::AudioBuffer<float> out(2, kFrames);
             juce::MidiBuffer events;
             events.addEvent(
@@ -528,6 +537,7 @@ int main()
             instance->setRateAndBufferSizeDetails(48000.0, kFrames);
             instance->prepareToPlay(48000.0, kFrames);
             set(*instance, "op1_trem_depth.p0", 50);
+            set(*instance, "op1_trem_on.p0", 1);
             if (targeted) {
                 set(*instance, "macro1", 0);
                 set(*instance, "macro1_target1",

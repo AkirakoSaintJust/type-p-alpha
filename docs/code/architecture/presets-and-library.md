@@ -106,7 +106,10 @@ after 3 and one after 5, so the post-version-19 algorithms 4 to 9 move to 5, 6,
 The version 22 step appends one on/off default for each LFO: the amplitude,
 feedback, frequency, spectral and phase LFO of each operator and the part pitch
 LFO, 21 values per part. They come after the version 20 rows and keep their 1
-defaults for old records. No existing index moves.
+defaults for old records, whose LFOs ran before the switch existed. A new part
+starts with them off, together with the filter, pitch, pan, feedback, spectral
+and phase envelopes; the operator amplitude envelope stays active. No existing
+index moves.
 
 ### The value remaps
 

@@ -1439,14 +1439,10 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         for (const char* field : {"on", "bp", "segments", "drift",
                                   "drift_rate"})
             add(p1::params::opPhase(op, field, part));
-        add(p1::params::opPhaseClock(op, "drift", "sync", part));
-        add(p1::params::opPhaseClock(op, "drift", "division", part));
-        break;
-    case PluginEditor::OperatorSection::phaseEvents:
         for (const char* field :
              {"flip", "flip_rate", "reorder", "reorder_rate", "jump"})
             add(p1::params::opPhase(op, field, part));
-        for (const char* clock : {"flip", "reorder"}) {
+        for (const char* clock : {"drift", "flip", "reorder"}) {
             add(p1::params::opPhaseClock(op, clock, "sync", part));
             add(p1::params::opPhaseClock(op, clock, "division", part));
         }

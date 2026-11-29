@@ -35,6 +35,11 @@ one that counts when they disagree.
    operator counts, or a `what this is` section. The page shows the product, and the
    words go on the next action, the controls, or a real limit.
 7. One algorithm per node, one meaning per colour, one home for every token.
+8. Vertical breathing is part of the layout. A row keeps at least 2 px between a
+   value and the control under it, a label never clips its cell, and a taller card
+   splits its extra height above and below the knob row rather than dumping it at
+   the bottom. When a card cannot hold its controls, grow the card or shorten the
+   label instead of shrinking the type.
 
 ## References
 
@@ -369,8 +374,9 @@ the card. The envelope rates and levels each get their own row.
 ### Operator LFOs
 
 Four borderless columns, each with the operator name, copy and paste, the mute
-switch, a 150 px scope and spectro pair, an 84 px oscillator card, then three LFO
-cards with 8 px gaps: `amp lfo`, `fb lfo` and `freq lfo`. The oscillator card
+switch, an 84 px oscillator card, then three 165 px LFO cards with 16 px gaps:
+`amp lfo`, `fb lfo` and `freq lfo`. The scope and spectro pair is gone, so the
+cards take the height and their knobs grow to 44 px dials. The oscillator card
 repeats ratio, detune, level, feedback, the fixed toggle and the wave select; the
 fixed toggle sits at the bottom left and the wave select to its right. Each LFO
 card holds rate, depth, `rate fade` and `depth fade` in one row, with the wave
@@ -379,7 +385,7 @@ select and the `bipolar` switch below, its sync switch in the bottom row, and
 puts the fixed toggle under the wave select.
 The amplitude LFO depth is in level steps, the feedback LFO depth is a percentage
 of the feedback range, and the frequency LFO depth is ±48 st. The frequency LFO
-card is 124 px because a green readout under the depth knob shows the absolute
+card reserves 12 px under the depth knob for a green readout of the absolute
 ratio at the depth extreme including the operator detune, or the fixed Hz in
 fixed mode. A negative depth in
 bipolar mode inverts the LFO phase.
@@ -429,9 +435,9 @@ select and `bipolar` switch below.
 ### Op phasemap
 
 Four borderless columns, each with the operator name, copy and paste, and the mute
-switch, then a 60 px oscillator strip, a 68 px composed map preview, a 98 px
-`shape` card, a 98 px `events` card, a 106 px `bp lfo` card and a 200 px
-`bp x env` card. The cards use 2 px above the map and 3 px between the rest. The
+switch, then a 60 px oscillator strip, a 90 px composed map preview, a 160 px
+`shape` card, a 112 px `bp x lfo` card and a 207 px `bp x env` card. The cards use
+3 px above the map and 5 px between the rest. The
 oscillator strip carries `ratio`, `detune`, `level` and `feedback` as 22 px dials
 with the wave select beside them, and uses the operator copy and paste. The map
 draws the composed transfer curve: green forward segments, purple flipped ones,
@@ -439,15 +445,15 @@ locked segments at 35% opacity, a pink dashed vertical at each order jump, a fai
 `F` polyline, the pink breakpoint vertical and a white dot at the newest voice's
 phase. It has no caption row. The map does not take a drag.
 
-The `shape` card holds `on` in its header and the `breakpoint x`, `segments`,
-`drift` and `drift rate` knobs, with the drift clock switch below. The `events`
-card puts the five knobs `flip chance`, `flip rate`, `reorder chance`,
-`reorder rate` and `reorder jump` in one row, with the flip and reorder clock
-switches below. The jump sits with the reorder group. The `bp lfo` card puts
-rate, depth, `rate fade` and `depth fade` in one compact row of 22 px dials, with
-the wave select and `bipolar` below. The `bp x env` card is the signed envelope
-with a 46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`, `rl`, the mode dropdown
-and `on`, with 2 px between the rows. All four cards carry `copy` and `paste` in
+The `shape` card holds `on` in its header. Its first row puts `breakpoint x`,
+`segments`, `drift` and `drift rate` across four cells. Its second row puts
+`flip`, `flip rate`, `reorder`, `reorder rate` and `reorder jump` across five
+cells, so the reorder group stays together. A row of three clock switches closes
+the card: `drift`, `flip` and `reorder`. The `bp x lfo` card puts rate, depth,
+`rate fade` and `depth fade` in one compact row of 22 px dials, with the wave
+select and `bipolar` below. The `bp x env` card is the signed envelope with a
+46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`, `rl`, the mode dropdown and
+`on`, with 2 px between the rows. All three cards carry `copy` and `paste` in
 their headers, and the operator header copies and pastes the whole operator.
 
 When `on` is off, the plot shows the neutral parameter geometry rather than the

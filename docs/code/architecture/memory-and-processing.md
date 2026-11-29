@@ -159,12 +159,12 @@ static inline int32_t *type_p_alpha_param_slot(
 this slot. `type_p_alpha_dsp_get_param_s` reads the same slot. No parameter
 write walks a switch or copies a struct.
 
-The factory init table `type_p_alpha_init` is 5,200 bytes, 650 entries of
+The factory init table `type_p_alpha_init` is 5,344 bytes, 668 entries of
 `{uint16_t id, int32_t value}`. `type_p_alpha_dsp_state_init` first zeroes the
 whole state, then writes every parameter default from
 `type_p_alpha_dsp_params[i].def`, then applies the init entries. The init table is
 the factory patch, not the manifest defaults. For example the manifest default
-for `algorithm` is 5, whilst the factory init table selects algorithm 9.
+for `algorithm` is 5, whilst the factory init table selects algorithm 11.
 
 ## The fixed tables
 

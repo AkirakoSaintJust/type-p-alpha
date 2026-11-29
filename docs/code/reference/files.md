@@ -8,7 +8,7 @@ Every tracked source and build file, with its line count and role.
 | `docker/build.ps1` | 36 | PowerShell | Linux container build |
 | `docker/build.sh` | 37 | shell | Linux container build |
 | `engine/gen/cc_map.h` | 784 | C/C++ header | The fixed cc -> param map (roadmap §6.11.4): one CC per exposed param, ascending from CC_BASE, skipping the reserved CCs |
-| `engine/gen/dsp.h` | 2440 | C/C++ header | generated state struct, parameter table, slot table and engine API |
+| `engine/gen/dsp.h` | 2458 | C/C++ header | generated state struct, parameter table, slot table and engine API |
 | `engine/gen/math_tables.h` | 217 | C/C++ header | generated fixed-point tables for the 48 kHz core |
 | `engine/gen/naive_wave.h` | 915 | C/C++ header | The classic oscillator shapes, Q15 |
 | `engine/gen/tables.c` | 4 | C | generated algorithm routing weights |
@@ -39,14 +39,14 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/CMakeLists.txt` | 212 | CMake | JUCE host, editor, pages and processor |
 | `plugin/juce/MacroLaw.h` | 61 | C/C++ header | macro source and destination laws and the target table view |
 | `plugin/juce/Pages.cpp` | 275 | C++ | patch settings page, part cards and voice mode |
-| `plugin/juce/Pages.h` | 628 | C/C++ header | shared page base, card frame and page factory declarations |
+| `plugin/juce/Pages.h` | 630 | C/C++ header | shared page base, card frame and page factory declarations |
 | `plugin/juce/PagesFxMod.cpp` | 871 | C++ | part filter, envelopes, follow and ring-modulation cards |
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
-| `plugin/juce/PagesOperators.cpp` | 328 | C++ | operator oscillator, envelope and LFO columns |
-| `plugin/juce/PagesPhase.cpp` | 594 | C++ | phase-map page, transfer-curve view and phase controls |
+| `plugin/juce/PagesOperators.cpp` | 314 | C++ | operator oscillator, envelope and LFO columns |
+| `plugin/juce/PagesPhase.cpp` | 556 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 996 | C++ | spectral a/b editors, spectral modulation page and displays |
-| `plugin/juce/PluginEditor.cpp` | 1942 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
-| `plugin/juce/PluginEditor.h` | 148 | C/C++ header | JUCE editor declaration and page state |
+| `plugin/juce/PluginEditor.cpp` | 1938 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
+| `plugin/juce/PluginEditor.h` | 147 | C/C++ header | JUCE editor declaration and page state |
 | `plugin/juce/PluginProcessor.cpp` | 1290 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
 | `plugin/juce/PluginProcessor.h` | 205 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
 | `plugin/juce/TempoTracker.h` | 106 | C/C++ header | JUCE host, editor, pages and processor |
@@ -54,11 +54,11 @@ Every tracked source and build file, with its line count and role.
 | `plugin/preset/CutoffLaw.h` | 36 | C/C++ header | cutoff position law from 3.5 Hz to 20 kHz |
 | `plugin/preset/part_defaults.h` | 21 | C/C++ header | factory defaults for one part |
 | `plugin/preset/presets_host.c` | 38 | C | host stubs for the preset record layer |
-| `plugin/preset/PresetStore.cpp` | 1176 | C++ | library store, record migrations, merge and file I/O |
+| `plugin/preset/PresetStore.cpp` | 1185 | C++ | library store, record migrations, merge and file I/O |
 | `plugin/preset/PresetStore.hpp` | 223 | C++ header | in-memory part and multi library with migrations and merge |
 | `plugin/tests/additive_bench.cpp` | 667 | C++ | Headless additive table experiment |
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
-| `plugin/tests/editor_snapshot.cpp` | 977 | C++ | Milestone 3: render the designed editor to PNG for visual review |
+| `plugin/tests/editor_snapshot.cpp` | 966 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_parity.cpp` | 491 | C++ | Milestone 1: the engine render reference and the state, filter and MIDI isolation checks |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 48 kHz: note on at 60, velocity 100, then the release |
 | `plugin/tests/feedback_bipolar.cpp` | 230 | C++ | Bipolar feedback: the positive half is the current path, the negative half is the square family with the same average, and the envelope level moves the signed feedback level toward or across zero |
@@ -73,7 +73,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/phase_map_perceptual.cpp` | 853 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/phase_map_perceptual_compare.cpp` | 910 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/pitch_envelope.cpp` | 178 | C++ | Pitch envelope: the offset stages, the sustain and release, the four modes, and the zero start that keeps the pitch at the note before the first stage |
-| `plugin/tests/plugin_smoke.cpp` | 1141 | C++ | engine, host, preset, UI and audio tests |
+| `plugin/tests/plugin_smoke.cpp` | 1151 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/plugin_stability.cpp` | 273 | C++ | Stability and edge-case sweep for the JUCE processor, which needs no DAW |
 | `plugin/tests/preset_smoke.cpp` | 1053 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/rate_bridge_test.cpp` | 221 | C++ | Milestone 5: measure the 128-tap polyphase rate bridge |
@@ -97,7 +97,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/ui/SpectrumAnalysis.h` | 13 | C/C++ header | wavetable harmonic analysis interface |
 | `plugin/ui/Theme.cpp` | 248 | C++ | font loading, palette and the panel look and feel |
 | `plugin/ui/Theme.h` | 60 | C/C++ header | font, colour and look-and-feel declarations |
-| `plugin/ui/Widgets.cpp` | 2422 | C++ | panel widget painting, parameter binding and edit gestures |
+| `plugin/ui/Widgets.cpp` | 2431 | C++ | panel widget painting, parameter binding and edit gestures |
 | `plugin/ui/Widgets.h` | 458 | C/C++ header | panel widget declarations: cards, knobs, toggles, bars and scopes |
 | `tools/audit_modules.py` | 135 | Python | wavetable and maths table generators |
 | `tools/gen_code_docs.py` | 1588 | Python | wavetable and maths table generators |

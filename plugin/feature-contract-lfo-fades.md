@@ -139,10 +139,11 @@ The operator cards keep the four knobs in one row with the wave select and
 
 - `LfoCard` and `PitchLfoCard` gain a row with the two knobs, labelled `rate
   fade` and `depth fade`.
-- Operator LFO cards: 113 px, with rate, depth, `rate fade` and
-  `depth fade` as four knobs in one row, and the wave select and `bipolar`
-  below. The 12 px gaps and the 240 px scope and spectro carry the breathing
-  space. The pitch LFO card keeps its own 36 px layout and its wave view.
+- Operator LFO cards: 165 px, with rate, depth, `rate fade` and
+  `depth fade` as four 44 px knobs in one centred row, and the wave select and
+  `bipolar` below. The page has no scope or spectro pair, and the 16 px gaps
+  carry the breathing space. The pitch LFO card keeps its own 36 px layout and
+  its wave view.
 - Spectral morph LFO card: the compact 106 px row described above.
 - Knobs: `off` at 0 and the rate at 1 to 99. 99 is instant.
 - Section copy and paste: lists include both fade parameters for the

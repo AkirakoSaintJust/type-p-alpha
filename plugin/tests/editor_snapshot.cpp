@@ -180,13 +180,13 @@ int main(int argc, char** argv)
     /* Bipolar loop1 on the pitch and pan cards draws the turn boundaries and
      * the left arrow against a non-zero level. */
     {
-        const std::array<std::pair<const char*, float>, 10> loop{{
+        const std::array<std::pair<const char*, float>, 11> loop{{
             {"penv_l1.p0", 8192.0f}, {"penv_l2.p0", 4096.0f},
             {"penv_l3.p0", 8192.0f}, {"penv_rell.p0", 4096.0f},
             {"penv_mode.p0", 2.0f},
             {"pan_env_l1.p0", 60.0f}, {"pan_env_l2.p0", -60.0f},
             {"pan_env_l3.p0", 60.0f}, {"pan_env_rell.p0", 0.0f},
-            {"pan_env_mode.p0", 2.0f}}};
+            {"pan_env_mode.p0", 2.0f}, {"pan_env_on.p0", 1.0f}}};
         for (const auto& [id, value] : loop)
             if (auto* parameter = p1editor->state().getParameter(id))
                 parameter->setValueNotifyingHost(
@@ -195,13 +195,13 @@ int main(int argc, char** argv)
         ok = saveSnapshot(*editor,
                           directory.getChildFile("editor-part-params-loops.png")) &&
              ok;
-        const std::array<std::pair<const char*, float>, 10> restore{{
+        const std::array<std::pair<const char*, float>, 11> restore{{
             {"penv_l1.p0", 5461.0f}, {"penv_l2.p0", 2731.0f},
             {"penv_l3.p0", 0.0f}, {"penv_rell.p0", 0.0f},
             {"penv_mode.p0", 1.0f},
             {"pan_env_l1.p0", 0.0f}, {"pan_env_l2.p0", 0.0f},
             {"pan_env_l3.p0", 0.0f}, {"pan_env_rell.p0", 0.0f},
-            {"pan_env_mode.p0", 0.0f}}};
+            {"pan_env_mode.p0", 0.0f}, {"pan_env_on.p0", 0.0f}}};
         for (const auto& [id, value] : restore)
             if (auto* parameter = p1editor->state().getParameter(id))
                 parameter->setValueNotifyingHost(
@@ -214,10 +214,11 @@ int main(int argc, char** argv)
                       directory.getChildFile("editor-operator-envs.png")) && ok;
     /* A loop mode draws the repeat boundaries and the left arrow. */
     {
-        const std::array<std::pair<const char*, float>, 6> loop{{
+        const std::array<std::pair<const char*, float>, 7> loop{{
             {"op1.eg.mode.p0", 2.0f}, {"op2.eg.mode.p0", 3.0f},
             {"op1_fbenv_mode.p0", 2.0f}, {"op1_fbenv_l1.p0", 8000.0f},
-            {"op1_fbenv_l2.p0", 4000.0f}, {"op1_fbenv_l3.p0", 8000.0f}}};
+            {"op1_fbenv_l2.p0", 4000.0f}, {"op1_fbenv_l3.p0", 8000.0f},
+            {"op1_fbenv_on.p0", 1.0f}}};
         for (const auto& [id, value] : loop)
             if (auto* parameter = p1editor->state().getParameter(id))
                 parameter->setValueNotifyingHost(
@@ -226,10 +227,11 @@ int main(int argc, char** argv)
         ok = saveSnapshot(*editor,
                           directory.getChildFile("editor-envelope-loops.png")) &&
              ok;
-        const std::array<std::pair<const char*, float>, 6> restore{{
+        const std::array<std::pair<const char*, float>, 7> restore{{
             {"op1.eg.mode.p0", 1.0f}, {"op2.eg.mode.p0", 1.0f},
             {"op1_fbenv_mode.p0", 1.0f}, {"op1_fbenv_l1.p0", 0.0f},
-            {"op1_fbenv_l2.p0", 0.0f}, {"op1_fbenv_l3.p0", 0.0f}}};
+            {"op1_fbenv_l2.p0", 0.0f}, {"op1_fbenv_l3.p0", 0.0f},
+            {"op1_fbenv_on.p0", 0.0f}}};
         for (const auto& [id, value] : restore)
             if (auto* parameter = p1editor->state().getParameter(id))
                 parameter->setValueNotifyingHost(
@@ -743,20 +745,11 @@ int main(int argc, char** argv)
         };
         auto phaseShape = [](int op) {
             std::vector<juce::String> ids;
-            for (const char* field :
-                 {"on", "bp", "segments", "drift", "drift_rate"})
+            for (const char* field : {"on", "bp", "segments", "drift",
+                                      "drift_rate", "flip", "flip_rate",
+                                      "reorder", "reorder_rate", "jump"})
                 ids.push_back(p1::params::opPhase(op, field, 0));
-            ids.push_back(p1::params::opPhaseClock(op, "drift", "sync", 0));
-            ids.push_back(
-                p1::params::opPhaseClock(op, "drift", "division", 0));
-            return ids;
-        };
-        auto phaseEvents = [](int op) {
-            std::vector<juce::String> ids;
-            for (const char* field :
-                 {"flip", "flip_rate", "reorder", "reorder_rate", "jump"})
-                ids.push_back(p1::params::opPhase(op, field, 0));
-            for (const char* clock : {"flip", "reorder"}) {
+            for (const char* clock : {"drift", "flip", "reorder"}) {
                 ids.push_back(p1::params::opPhaseClock(op, clock, "sync", 0));
                 ids.push_back(
                     p1::params::opPhaseClock(op, clock, "division", 0));
@@ -863,8 +856,6 @@ int main(int argc, char** argv)
               lfo(0, 3), lfo(1, 3));
         check("phase shape", Section::phaseShape, 0, 1, phaseShape(0),
               phaseShape(1));
-        check("phase events", Section::phaseEvents, 0, 1, phaseEvents(0),
-              phaseEvents(1));
         check("phase lfo", Section::phaseLfo, 0, 1, phaseLfo(0), phaseLfo(1));
         check("phase envelope", Section::phaseEnvelope, 0, 1, phaseEnvelope(0),
               phaseEnvelope(1));

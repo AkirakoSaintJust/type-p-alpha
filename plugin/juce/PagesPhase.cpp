@@ -223,16 +223,16 @@ public:
                  }),
           on_(editor.state(), params::opPhase(op, "on", part), "on"),
           bp_(editor.state(), params::opPhase(op, "bp", part),
-              "breakpoint x", 18.0f, 9.0f),
+              "breakpoint x", 18.0f, 8.0f),
           segments_(editor.state(), params::opPhase(op, "segments", part),
-                    "segments", 18.0f, 9.0f),
+                    "segments", 18.0f, 8.0f),
           drift_(editor.state(), params::opPhase(op, "drift", part), "drift",
-                 18.0f, 9.0f),
+                 18.0f, 8.0f),
           driftRate_(editor.state(), params::opPhase(op, "drift_rate", part),
-                     "drift rate", 18.0f, 9.0f),
+                     "drift rate", 18.0f, 8.0f),
           driftDivision_(editor.state(),
                          params::opPhaseClock(op, "drift", "division", part),
-                         "division", 18.0f, 9.0f),
+                         "division", 18.0f, 8.0f),
           driftSync_(editor.state(),
                      params::opPhaseClock(op, "drift", "sync", part), "drift")
     {
@@ -243,63 +243,11 @@ public:
         addAndMakeVisible(driftRate_);
         addAndMakeVisible(driftDivision_);
         addAndMakeVisible(driftSync_);
-        setHeaderTrailingWidth(48);
-        tick();
-    }
 
-    void resized() override
-    {
-        P1Card::resized();
-        auto area = contentArea();
-        area.removeFromTop(2);
-        auto row = area.removeFromTop(54);
-        const int cell = row.getWidth() / 4;
-        bp_.setBounds(row.removeFromLeft(cell));
-        segments_.setBounds(row.removeFromLeft(cell));
-        drift_.setBounds(row.removeFromLeft(cell));
-        driftRate_.setBounds(row);
-        driftDivision_.setBounds(driftRate_.getBounds());
-        area.removeFromTop(2);
-        auto syncRow = area.removeFromTop(18);
-        driftSync_.setBounds(syncRow.removeFromRight(cell * 2));
-        on_.setBounds(headerTrailingBounds());
-    }
-
-    void tick()
-    {
-        const bool synced = driftSync_.getToggleState();
-        driftRate_.setVisible(!synced);
-        driftDivision_.setVisible(synced);
-    }
-
-private:
-    P1Toggle on_;
-    ParamKnob bp_;
-    ParamKnob segments_;
-    ParamKnob drift_;
-    ParamKnob driftRate_;
-    ParamKnob driftDivision_;
-    P1Toggle driftSync_;
-};
-
-class PhaseEventsCard : public P1Card {
-public:
-    PhaseEventsCard(PluginEditor& editor, int op, int part)
-        : P1Card("events",
-                 [&ed = editor, op, part] {
-                     ed.copyOperatorSection(
-                         op, part, PluginEditor::OperatorSection::phaseEvents);
-                 },
-                 [&ed = editor, op, part] {
-                     ed.pasteOperatorSection(
-                         op, part, PluginEditor::OperatorSection::phaseEvents);
-                 })
-    {
         static constexpr const char* fields[5] = {
             "flip", "flip_rate", "reorder", "reorder_rate", "jump"};
         static constexpr const char* labels[5] = {
-            "flip chance", "flip rate", "reorder chance", "reorder rate",
-            "reorder jump"};
+            "flip", "flip rate", "reorder", "reorder rate", "jump"};
         for (std::size_t i = 0; i < knobs_.size(); ++i) {
             knobs_[i] = std::make_unique<ParamKnob>(
                 editor.state(), params::opPhase(op, fields[i], part), labels[i],
@@ -314,13 +262,12 @@ public:
                     params::opPhaseClock(op, clocks[i], "division", part),
                     "division", 18.0f, 8.0f);
             addAndMakeVisible(*divisions_[static_cast<std::size_t>(i)]);
-            syncs_[static_cast<std::size_t>(i)] =
-                std::make_unique<P1Toggle>(
-                    editor.state(),
-                    params::opPhaseClock(op, clocks[i], "sync", part),
-                    clocks[i]);
+            syncs_[static_cast<std::size_t>(i)] = std::make_unique<P1Toggle>(
+                editor.state(),
+                params::opPhaseClock(op, clocks[i], "sync", part), clocks[i]);
             addAndMakeVisible(*syncs_[static_cast<std::size_t>(i)]);
         }
+        setHeaderTrailingWidth(48);
         tick();
     }
 
@@ -329,23 +276,36 @@ public:
         P1Card::resized();
         auto area = contentArea();
         area.removeFromTop(2);
-        auto row = area.removeFromTop(54);
-        const int cell = row.getWidth() / 5;
+        auto shapeRow = area.removeFromTop(54);
+        const int shapeCell = shapeRow.getWidth() / 4;
+        bp_.setBounds(shapeRow.removeFromLeft(shapeCell));
+        segments_.setBounds(shapeRow.removeFromLeft(shapeCell));
+        drift_.setBounds(shapeRow.removeFromLeft(shapeCell));
+        driftRate_.setBounds(shapeRow);
+        driftDivision_.setBounds(driftRate_.getBounds());
+        area.removeFromTop(3);
+        auto eventRow = area.removeFromTop(54);
+        const int eventCell = eventRow.getWidth() / 5;
         for (int i = 0; i < 5; ++i)
             knobs_[static_cast<std::size_t>(i)]->setBounds(
-                row.removeFromLeft(cell));
+                eventRow.removeFromLeft(eventCell));
         static const int kRateIndex[2] = {1, 3};
         for (int i = 0; i < 2; ++i)
             divisions_[static_cast<std::size_t>(i)]->setBounds(
                 knobs_[static_cast<std::size_t>(kRateIndex[i])]->getBounds());
-        area.removeFromTop(2);
+        area.removeFromTop(3);
         auto syncRow = area.removeFromTop(18);
-        syncs_[0]->setBounds(syncRow.removeFromLeft(cell * 2));
-        syncs_[1]->setBounds(syncRow.removeFromLeft(cell * 2));
+        driftSync_.setBounds(syncRow.removeFromLeft(86));
+        syncs_[0]->setBounds(syncRow.removeFromLeft(82));
+        syncs_[1]->setBounds(syncRow);
+        on_.setBounds(headerTrailingBounds());
     }
 
     void tick()
     {
+        const bool driftSynced = driftSync_.getToggleState();
+        driftRate_.setVisible(!driftSynced);
+        driftDivision_.setVisible(driftSynced);
         static const int kRateIndex[2] = {1, 3};
         for (int i = 0; i < 2; ++i) {
             const bool synced =
@@ -356,6 +316,13 @@ public:
     }
 
 private:
+    P1Toggle on_;
+    ParamKnob bp_;
+    ParamKnob segments_;
+    ParamKnob drift_;
+    ParamKnob driftRate_;
+    ParamKnob driftDivision_;
+    P1Toggle driftSync_;
     std::array<std::unique_ptr<ParamKnob>, 5> knobs_{};
     std::array<std::unique_ptr<ParamKnob>, 2> divisions_{};
     std::array<std::unique_ptr<P1Toggle>, 2> syncs_{};
@@ -471,8 +438,7 @@ public:
           osc_(editor, op, part_),
           map_(editor, op, part_),
           shape_(editor, op, part_),
-          events_(editor, op, part_),
-          lfo_(editor, "bp lfo",
+          lfo_(editor, "bp x lfo",
                params::opPhaseLfo(op, "rate", part_),
                params::opPhaseLfo(op, "on", part_),
                params::opPhaseLfo(op, "sync", part_),
@@ -489,7 +455,6 @@ public:
         addAndMakeVisible(osc_);
         addAndMakeVisible(map_);
         addAndMakeVisible(shape_);
-        addAndMakeVisible(events_);
         addAndMakeVisible(lfo_);
         addAndMakeVisible(env_);
     }
@@ -500,16 +465,14 @@ public:
         area.setBottom(area.getBottom() + 4);
         header_.setBounds(area.removeFromTop(26));
         osc_.setBounds(area.removeFromTop(60));
-        area.removeFromTop(2);
-        map_.setBounds(area.removeFromTop(68));
         area.removeFromTop(3);
-        shape_.setBounds(area.removeFromTop(98));
-        area.removeFromTop(3);
-        events_.setBounds(area.removeFromTop(98));
-        area.removeFromTop(3);
-        lfo_.setBounds(area.removeFromTop(106));
-        area.removeFromTop(3);
-        env_.setBounds(area.removeFromTop(200));
+        map_.setBounds(area.removeFromTop(90));
+        area.removeFromTop(5);
+        shape_.setBounds(area.removeFromTop(160));
+        area.removeFromTop(5);
+        lfo_.setBounds(area.removeFromTop(112));
+        area.removeFromTop(5);
+        env_.setBounds(area);
     }
 
     void paint(juce::Graphics& g) override
@@ -529,7 +492,7 @@ public:
         header_.tick();
         osc_.tick();
         map_.tick();
-        events_.tick();
+        shape_.tick();
         lfo_.tick();
         env_.tick();
     }
@@ -542,7 +505,6 @@ private:
     OscillatorStrip osc_;
     PhaseMapView map_;
     PhaseShapeCard shape_;
-    PhaseEventsCard events_;
     LfoCard lfo_;
     PhaseEnvelopeCard env_;
 };

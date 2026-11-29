@@ -72,7 +72,7 @@ Results so far seem to be fit for intent. I've been able to easily make rudiment
 12. Fixed-frequency operators with a 0 to 20 kHz knob, where 0 Hz turns the amplitude envelope into the emitted phase signal and feedback biases that offset.
 13. Tempo sync for all 21 LFOs and the 12 stochastic phase clocks, with a per-item switch and 27 straight, dotted and triplet divisions. The tempo comes from the host, a MIDI clock or the manual BPM in the header.
 14. A ±48 st frequency LFO per operator, with a green absolute ratio or fixed-Hz readout under the depth knob.
-15. An on/off switch on every LFO, a fixed toggle under each compact wave selector, and action-grid footers for the part and multi-patch library popups.
+15. An on/off switch on every LFO, a fixed toggle under each compact wave selector, and action-grid footers for the part and multi-patch library popups. The phase map gathers its shape and event controls in one two-row `shape` card. The factory init patch leaves every envelope and LFO off and starts from operator 1's sine; operator 1's amplitude envelope stays active, and records saved before the LFO switches load with their LFOs on.
 
 ## Empyrical stuff I'd like to try
 

@@ -695,6 +695,15 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
     const auto newRecord = partRecordSize();
     out.assign(newRecord * kPartSlots, 0xFF);
     const auto target = static_cast<std::size_t>(partParamCount_);
+    const auto v22Base = target - kV22AppendParamsPerPart;
+    const auto appendedDefault = [&](std::size_t i) {
+        /* A record that predates the version 22 switches had every LFO
+         * running, so its appended switches start on even though the factory
+         * default is now off. */
+        if (i >= v22Base)
+            return int32_t{1};
+        return i < defaults_.size() ? defaults_[i] : int32_t{0};
+    };
     constexpr auto kAfterV19Append =
         kV20AppendParamsPerPart + kV22AppendParamsPerPart;
     const auto v19Count = target >= kAfterV19Append
@@ -1038,7 +1047,7 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
             for (std::size_t i = 0; i < v17Count; ++i)
                 expanded[i] = grown[i];
             for (std::size_t i = v17Count; i < target; ++i)
-                expanded[i] = i < defaults_.size() ? defaults_[i] : 0;
+                expanded[i] = appendedDefault(i);
             grown.swap(expanded);
         }
 
@@ -1048,7 +1057,7 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
             /* The version 20 rows are appended, so their defaults come straight
              * from the part default table rather than from a zero fill. */
             for (std::size_t i = oldSize; i < target; ++i)
-                grown[i] = i < defaults_.size() ? defaults_[i] : 0;
+                grown[i] = appendedDefault(i);
         }
         /* Version 19 inserts the half square and two algorithms, so the stored
          * values shift even though the record length does not. */

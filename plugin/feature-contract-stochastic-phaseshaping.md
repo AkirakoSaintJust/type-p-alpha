@@ -34,9 +34,9 @@
 
 - **New player action:** open `op phasemap` (after `op lfos`). The active part's
   four operators sit in four columns. Each column has a live composed transfer
-  preview, a `shape` card with the breakpoint, segment count, drift, drift rate
-  and `on` switch, an `events` card with the flip and reorder controls, a `bp lfo`
-  card with the shared rate and depth fades, and a signed `bp x env` card.
+  preview, a `shape` card with the breakpoint, segment count, drift, drift rate,
+  flip and reorder controls and the `on` switch, a `bp x lfo` card with the
+  shared rate and depth fades, and a signed `bp x env` card.
   `copy` and `paste` work per card and for the whole operator.
 - **Sound and behaviour:** the map reshapes the operator's own phase, then the
   FM and feedback offsets are added. A low breakpoint gives a sweepable
@@ -506,33 +506,32 @@ The page is one row of four 294 px columns, the same rhythm as `op lfos`:
 | --- | --- | --- |
 | operator header | 26 | `opN`, copy, paste, mute |
 | oscillator strip | 60 | `ratio`, `detune`, `level`, `feedback` and the wave select |
-| composed map | 68 | the plot, with no caption row |
-| `shape` card | 98 | `on`, `breakpoint x`, `segments`, `drift` and `drift rate`; drift switch |
-| `events` card | 98 | five event knobs in one row, flip and reorder switches |
-| `bp lfo` card | 106 | four compact knobs in one row, with fades |
-| `bp x env` card | 200 | graph, three rate/level rows with 2 px between them, mode, `on` |
+| composed map | 90 | the plot, with no caption row |
+| `shape` card | 160 | two rows: breakpoint/segments/drift/drift rate, then flip/flip rate/reorder/reorder rate/jump; the three clock switches |
+| `bp x lfo` card | 112 | four compact knobs in one row, with fades |
+| `bp x env` card | 207 | graph, three rate/level rows with 2 px between them, mode, `on` |
 
-The rows use 2 px above the map and 3 px between the rest, the column padding is
-8 px, and the measured total is 670 px. The oscillator strip uses the operator
+The rows use 3 px above the map and 5 px between the rest, the column padding is
+8 px, and the measured total is 673 px. The oscillator strip uses the operator
 copy and paste in the header. It has no separate oscillator copy and paste. If
 JUCE finds a clip, the map loses pixels before the value text does.
 
 ### Controls
 
-The `shape` card has `breakpoint x`, `segments`, `drift` and `drift rate`. The
-`events` card has five knobs in one row: `flip chance`, `flip rate`,
-`reorder chance`, `reorder rate` and `reorder jump`. The jump sits with the
-reorder group. The panel labels are shorter than the parameter names. The targets
-keep `bp`, `segments`, `flip`, `flip_rate`, `reorder`, `reorder_rate`, `drift`
-and `drift_rate`, so automation and old presets continue to resolve.
+The `shape` card's first row is `breakpoint x`, `segments`, `drift` and
+`drift rate`. Its second row is `flip`, `flip rate`, `reorder`, `reorder rate`
+and `reorder jump`. The jump sits with the reorder group. The panel labels are
+shorter than the parameter names. The targets keep `bp`, `segments`, `flip`,
+`flip_rate`, `reorder`, `reorder_rate`, `jump`, `drift` and `drift_rate`, so
+automation and old presets continue to resolve.
 
-The `on` switch is in the shape card header. The shape card has the drift clock
-switch below its knobs; the events card has the flip and reorder switches below
-its row. The `bp lfo` card puts rate, depth, `rate fade` and `depth fade` in one
-row of 28 px dials, with the wave select and `bipolar` below. The `bp x env` card
-uses a 46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`/`rl`/`mode` in compact
-rows, and `on` in the header. The mode is a dropdown with `sustain off`,
-`sustain on`, `loop 1` and `loop 2`.
+The `on` switch is in the shape card header. The shape card has the drift, flip
+and reorder clock switches below its second row. The `bp x lfo` card puts rate,
+depth, `rate fade` and `depth fade` in one row of 22 px dials, with the wave
+select and `bipolar` below. The `bp x env` card uses a 46 px purple graph,
+`r1..r3`, `l1..l3`, `rel rate`/`rl`/`mode` in compact rows, and `on` in the
+header. The mode is a dropdown with `sustain off`, `sustain on`, `loop 1` and
+`loop 2`.
 
 ### Map display
 
@@ -565,15 +564,14 @@ resumes it. Parameter edits rebuild the static geometry immediately.
 ### Copy and paste
 
 - `OperatorSection::phaseShape` copies the on switch, the breakpoint, the segment
-  count, the drift and drift rate, and the two drift clock values.
-- `OperatorSection::phaseEvents` copies the five event controls and the four
-  flip/reorder clock values.
+  count, the drift and drift rate, the five event controls, and the six clock
+  values.
 - `OperatorSection::phaseLfo` copies the nine LFO parameters, including the on
   switch.
 - `OperatorSection::phaseEnvelope` copies the ten envelope parameters.
-- `copyOperator`/`pasteOperator` include all four groups, so an operator moves
+- `copyOperator`/`pasteOperator` include all three groups, so an operator moves
   whole.
-- The four cards carry `copy` and `paste` in their headers.
+- The three cards carry `copy` and `paste` in their headers.
 - The snapshot sweep writes a value into each source and checks every
   destination, including `phase_on`, `phase_bp`, `phase_lfo_depth` and
   `phase_env_l1`.
