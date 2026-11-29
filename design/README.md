@@ -369,10 +369,12 @@ the card. The envelope rates and levels each get their own row.
 Four borderless columns, each with the operator name, copy and paste, the mute
 switch, a 150 px scope and spectro pair, an 84 px oscillator card, then three LFO
 cards with 8 px gaps: `amp lfo`, `fb lfo` and `freq lfo`. The oscillator card
-repeats ratio, detune, level, feedback and the wave select. Each LFO card holds
-rate, depth, `rate fade` and `depth fade` in one row, with the wave select and the
-`bipolar` switch below, its sync switch in the bottom row, and `copy` and `paste`
-in its header.
+repeats ratio, detune, level, feedback, the fixed toggle and the wave select; the
+fixed toggle sits at the bottom left and the wave select to its right. Each LFO
+card holds rate, depth, `rate fade` and `depth fade` in one row, with the wave
+select and the `bipolar` switch below, its sync switch in the bottom row, and
+`copy`, `paste` and its on/off toggle in the header. The compact oscillator card
+puts the fixed toggle under the wave select.
 The amplitude LFO depth is in level steps, the feedback LFO depth is a percentage
 of the feedback range, and the frequency LFO depth is ±48 st. The frequency LFO
 card is 124 px because a green readout under the depth knob shows the absolute
@@ -386,8 +388,9 @@ A page per spectrum, `op spectra a` and `op spectra b`. Across the top, four
 borderless operator strips, each with the operator name at the left, copy and paste
 after it, the mute switch at the right, then a scope and spectro pair and an
 `oscillator` card. The oscillator card repeats the operator oscillator controls and
-adds the `morph` slider under the wave select. The wave select carries the mode:
-`spectrum` is the last entry, and selecting it uses the stored spectra.
+adds the `morph` knob. The fixed toggle sits at the bottom left, the wave select to
+its right, and the wave select carries the mode: `spectrum` is the last entry, and
+selecting it uses the stored spectra.
 
 Below a 6 px empty band under the strip, one 124 px card per operator. The card
 header carries `range`, `mask`, `selection`, `group`, the `load spectrum
@@ -424,27 +427,26 @@ select and `bipolar` switch below.
 ### Op phasemap
 
 Four borderless columns, each with the operator name, copy and paste, and the mute
-switch, then a 60 px oscillator strip, a 48 px composed map preview, an 82 px
-`shape` card, a 154 px `events` card, a 106 px `breakpoint lfo` card and a
-180 px `bp x env` card. The cards use 2 px above the map and 3 px between the
-rest. The oscillator strip carries `ratio`, `detune`, `level` and `feedback` as
-22 px dials with the wave select beside them, and uses the operator copy and
-paste. The map draws the composed transfer curve: green forward segments,
-purple flipped ones, locked segments at 35% opacity, a pink dashed vertical at
-each order jump, a faint `F` polyline, the pink breakpoint vertical and a white
-dot at the newest voice's phase. It has no caption row, so the graph uses the
-full 44 px. The map does not take a drag.
+switch, then a 60 px oscillator strip, a 68 px composed map preview, a 98 px
+`shape` card, a 98 px `events` card, a 106 px `bp lfo` card and a 200 px
+`bp x env` card. The cards use 2 px above the map and 3 px between the rest. The
+oscillator strip carries `ratio`, `detune`, `level` and `feedback` as 22 px dials
+with the wave select beside them, and uses the operator copy and paste. The map
+draws the composed transfer curve: green forward segments, purple flipped ones,
+locked segments at 35% opacity, a pink dashed vertical at each order jump, a faint
+`F` polyline, the pink breakpoint vertical and a white dot at the newest voice's
+phase. It has no caption row. The map does not take a drag.
 
-The `shape` card holds `on` in its header and the `breakpoint x` and `segments`
-knobs. The `events` card puts `flip chance`, `flip rate`, `reorder chance` and
-`reorder rate` on the first row, then `drift`, `drift rate` and `reorder jump`
-on the second, with the flip/reorder/drift clock switches below. The jump sits
-under the reorder rate. The `breakpoint lfo` card puts rate, depth, `rate fade`
-and `depth fade` in one compact row of 22 px dials, with the wave select and
-`bipolar` below. The `bp x env` card is the signed envelope with a 26 px purple
-graph, `r1..r3`, `l1..l3`, `rel rate`, `rl`, the mode dropdown and `on`, with
-2 px between the rows. All four cards carry `copy` and `paste` in their headers,
-and the operator header copies and pastes the whole operator.
+The `shape` card holds `on` in its header and the `breakpoint x`, `segments`,
+`drift` and `drift rate` knobs, with the drift clock switch below. The `events`
+card puts the five knobs `flip chance`, `flip rate`, `reorder chance`,
+`reorder rate` and `reorder jump` in one row, with the flip and reorder clock
+switches below. The jump sits with the reorder group. The `bp lfo` card puts
+rate, depth, `rate fade` and `depth fade` in one compact row of 22 px dials, with
+the wave select and `bipolar` below. The `bp x env` card is the signed envelope
+with a 46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`, `rl`, the mode dropdown
+and `on`, with 2 px between the rows. All four cards carry `copy` and `paste` in
+their headers, and the operator header copies and pastes the whole operator.
 
 When `on` is off, the plot shows the neutral parameter geometry rather than the
 last live map, so the switch and a patch load both reset the display.
@@ -457,24 +459,25 @@ rather than a drawn quality.
 Patch browser and part slot lists are vertical scrollers with a thin scrollbar,
 where rows show the slot number, the name, and the state, and selected rows use a
 purple border and text. Confirmations use the same dialog frame. The algorithm
-picker is a wide dialog with ten routing tiles, and each tile centres its graph in
+picker is a wide dialog with twelve routing tiles in a 4 by 3 grid, and each tile centres its graph in
 the figure area and keeps `alg n` on its own line below, with enough tile height
 that the graph cannot clip or touch the caption.
 
-The multi-patch library lists the 64 multi patches and carries `export bank`,
-`import bank`, `init multi-patch`, `save` and `load`. Export and import use the
-operating system file dialogs. Init multi-patch asks `init multi-patch? this wipes
-the current patch.` and offers `init` and `cancel`. The save chooser is titled
-`save multi-patch` and carries `discard edits to parts`, `save as new parts` and
-`mutate parts in place`.
+The multi-patch library lists the 64 multi patches. Its footer has one row of
+`init multi`, `rename multi`, `load multi` and `save multi`; the bottom row puts
+`import library` and `export library` at the left and `cancel` at the right. Export
+and import use the operating system file dialogs. Init multi asks `init
+multi-patch? this wipes the current patch.` and offers `init` and `cancel`. The
+save chooser is titled `save multi-patch` and carries `discard edits to parts`,
+`save as new parts` and `mutate parts in place`.
 
 The single parts library is titled `single parts`. It opens on the 128-slot
-scroller, with the active part's source slot selected, and its buttons choose both
-the part and the action: `export bank`, `import bank`, `init single part 1`, `init
-single part 2`, `save single part 1`, `save single part 2`, `load single part 1`,
-`load single part 2` and `cancel`. A save writes the chosen part into the selected
-slot, and a load applies the selected slot to the chosen part. Dialogs put `cancel`
-at the right edge of the last button row.
+scroller, with the active part's source slot selected. Its footer has four button
+columns: `init part 1`/`init part 2`, `rename part 1`/`rename part 2`, `load part
+1`/`load part 2` and `save part 1`/`save part 2`. The bottom row puts `import
+library` and `export library` at the left and `cancel` at the right. A save writes
+the chosen part into the selected slot, and a load applies the selected slot to
+the chosen part.
 
 ### Status
 

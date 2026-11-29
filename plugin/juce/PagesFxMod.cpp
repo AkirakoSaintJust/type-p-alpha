@@ -160,6 +160,7 @@ public:
           wave_(editor.state(), params::pitchWave(part_), params::lfoWaveNames()),
           mode_(editor.state(), params::pitchMode(part_), "bipolar"),
           sync_(editor.state(), params::pitchSync(part_), "sync"),
+          on_(editor.state(), params::pitchOn(part_), "on"),
           to_(std::move(toLabel), true)
     {
         addAndMakeVisible(waveView_);
@@ -171,6 +172,7 @@ public:
         addAndMakeVisible(wave_);
         addAndMakeVisible(mode_);
         addAndMakeVisible(sync_);
+        addAndMakeVisible(on_);
         to_.onClick = std::move(onToPart);
         addAndMakeVisible(to_);
         tick();
@@ -180,7 +182,7 @@ public:
     {
         auto area = contentArea();
         to_.setBounds(getWidth() - 8 - 32, 1, 32, 18);
-        sync_.setBounds(to_.getX() - 6 - 88, 1, 88, 18);
+        on_.setBounds(to_.getX() - 6 - 48, 1, 48, 18);
         waveView_.setBounds(area.removeFromTop(88));
         area.removeFromTop(10);
         auto row = area.removeFromTop(84);
@@ -192,8 +194,12 @@ public:
         depthFade_.setBounds(fadeRow);
         area.removeFromTop(10);
         auto bottom = area.removeFromTop(tokens::choiceHeight);
-        wave_.setBounds(bottom.removeFromLeft(150));
-        mode_.setBounds(bottom.removeFromLeft(110));
+        const int modeWidth = 110;
+        wave_.setBounds(bottom.removeFromLeft(bottom.getWidth() - modeWidth - 6));
+        bottom.removeFromLeft(6);
+        mode_.setBounds(bottom.removeFromLeft(modeWidth));
+        auto syncRow = area.removeFromTop(18);
+        sync_.setBounds(mode_.getX(), syncRow.getY(), mode_.getWidth(), 18);
     }
 
     void tick()
@@ -215,6 +221,7 @@ private:
     ParamChoice wave_;
     P1Toggle mode_;
     P1Toggle sync_;
+    P1Toggle on_;
     P1Button to_;
 };
 
@@ -626,7 +633,7 @@ public:
         for (int op = 0; op < 4; ++op) {
             out_[static_cast<std::size_t>(op)] = std::make_unique<P1Toggle>(
                 editor.state(), params::carrierOut(op, part_),
-                "op" + juce::String(op + 1));
+                "op" + juce::String(op + 1), false);
             addAndMakeVisible(*out_[static_cast<std::size_t>(op)]);
         }
         noRing_.setText("no ringmod", juce::dontSendNotification);
@@ -746,15 +753,15 @@ private:
             if (!toggle.isVisible())
                 continue;
             toggle.setBounds(x, outRow.getY() + 2, 52, 18);
-            x += 54;
+            x += 58;
         }
         const int pairs = carrierCount_ - 1;
         for (int i = 0; i < pairs; ++i) {
             auto row = area.removeFromTop(82);
             graph_[static_cast<std::size_t>(i)].setBounds(
-                row.getX(), row.getY() + 13, 112, 56);
+                row.getX(), row.getY() + 10, 128, 62);
             on_[static_cast<std::size_t>(i)]->setBounds(
-                row.getX() + 118, row.getY() + 32, 52, 18);
+                row.getX() + 134, row.getY() + 32, 52, 18);
             level_[static_cast<std::size_t>(i)]->setBounds(
                 row.getRight() - 56, row.getY(), 56, 82);
         }

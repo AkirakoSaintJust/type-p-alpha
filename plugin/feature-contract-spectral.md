@@ -66,8 +66,8 @@
   1,536 bytes, and the plugin's `uiPage` needs the `part params` remap and the split
   remap for the mod page, keyed on `uiPageLayout` 3. The later envelope family moved
   the totals to 1,676 manifest parameters and an 831 part block, and the LFO fade
-  family to 1,744 and 865. (The current totals are 2,053 manifest parameters and a
-  994-value part block, preset version 19, after the phase-map, ringmod, macro,
+  family to 1,744 and 865. (The current totals are 2,243 manifest parameters and a
+  1,089-value part block, preset version 22, after the phase-map, ringmod, macro,
   key-follow and half-square slices.) The half-square slice inserts `half square`
   at waveform 11, so square, saw and `spectrum` move to 12, 13 and 14.
 - **MIDI/clock impact:** none, since the new parameters are host-automatable and stay

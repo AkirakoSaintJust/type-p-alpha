@@ -139,12 +139,13 @@ public:
 class P1Toggle : public juce::Button {
 public:
     P1Toggle(APVTS& state, const juce::String& paramID,
-             const juce::String& label = "on");
+             const juce::String& label = "on", bool showState = true);
     void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted,
                      bool shouldDrawButtonAsDown) override;
 
 private:
     juce::String label_;
+    bool showState_ = true;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> attach_;
 };
 
@@ -429,6 +430,10 @@ public:
              int width, int height, juce::StringArray buttons,
              std::function<void(int)> onButton = {},
              std::function<void()> onClose = {});
+    /* A dialog whose footer is laid out by the caller, for the library grids. */
+    P1Dialog(juce::String title, std::unique_ptr<juce::Component> body,
+             int width, int height, std::unique_ptr<juce::Component> footer,
+             int footerHeight, std::function<void()> onClose = {});
     void paint(juce::Graphics& g) override;
     void resized() override;
     void mouseUp(const juce::MouseEvent& event) override;
@@ -436,6 +441,8 @@ public:
 private:
     juce::String title_;
     std::unique_ptr<juce::Component> body_;
+    std::unique_ptr<juce::Component> footer_;
+    int footerHeight_ = 0;
     juce::StringArray buttons_;
     std::vector<std::unique_ptr<P1Button>> buttonComponents_;
     std::function<void(int)> onButton_;

@@ -307,6 +307,7 @@ inline juce::String pitchDepthFade(int part)
 {
     return withPart("pitch_depth_fade", part);
 }
+inline juce::String pitchOn(int part) { return withPart("pitch_on", part); }
 inline juce::String pitchSync(int part) { return withPart("pitch_sync", part); }
 inline juce::String pitchDivision(int part)
 {

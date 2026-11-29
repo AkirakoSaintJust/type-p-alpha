@@ -66,7 +66,7 @@ engine keeps the values at the route node, whilst the plugin spec moves those ro
 to the end of each part group, so the part record appends them without shifting the
 existing indices. The part record grew from 981 to 991 values, ten more for one
 part, so the preset version took a new step and old part records gain the defaults
-at the end. (The current part record is 994 and preset version 19. The 991 and
+at the end. (The current part record is 1,089 and preset version 22. The 991 and
 version 17 values are the ringmod slice, version 18 later appended the three
 key-follow rows, and version 19 remapped the algorithm and waveform values.) A
 version 16 part record ends at the phase block, which means the loader can append
@@ -150,7 +150,7 @@ it is on.
   direct signals.
 - An old version 16 part record expands with the ring defaults. `preset_smoke`
   keeps the version 16 count check at 981 and the ringmod-slice count at 991.
-  (The current part block is 994 and preset version 19.) The direct part bank
+  (The current part block is 1,089 and preset version 22.) The direct part bank
   import and the library path both load the old record and gain the ring
   defaults.
 - The snapshots cover the card at four carriers with a pair on and the header's R

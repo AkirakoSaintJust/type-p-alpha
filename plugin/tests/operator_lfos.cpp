@@ -100,6 +100,22 @@ bool same(const std::vector<int32_t>& a, const std::vector<int32_t>& b)
            std::memcmp(a.data(), b.data(), a.size() * sizeof(int32_t)) == 0;
 }
 
+bool render_off(int32_t feedbackLfoDepth, int32_t detuneLfoDepth,
+                std::vector<int32_t>& samples)
+{
+    p1::Engine engine;
+    engine.reset();
+    if (!setup(engine, feedbackLfoDepth, detuneLfoDepth, 100000, 100000))
+        return false;
+    if (!set_param(engine, "op1_fblfo_on.p0", 0) ||
+        !set_param(engine, "op1_dlfo_on.p0", 0))
+        return false;
+    engine.noteOn(60, 100, 0);
+    samples.assign(2u * static_cast<std::size_t>(kSamples), 0);
+    engine.render(samples.data(), static_cast<uint32_t>(kSamples));
+    return true;
+}
+
 } // namespace
 
 int main()
@@ -113,12 +129,14 @@ int main()
     std::vector<int32_t> feedbackLfoNegative;
     std::vector<int32_t> detuneLfo;
     std::vector<int32_t> detuneLfoNegative;
+    std::vector<int32_t> lfosOff;
     if (!render(0, 0, 100000, 100000, base) ||
         !render(0, 0, 200000, 50000, baseOther) ||
         !render(20000, 0, 100000, 100000, feedbackLfo) ||
         !render(-20000, 0, 100000, 100000, feedbackLfoNegative) ||
         !render(0, 2000, 100000, 100000, detuneLfo) ||
-        !render(0, -2000, 100000, 100000, detuneLfoNegative)) {
+        !render(0, -2000, 100000, 100000, detuneLfoNegative) ||
+        !render_off(20000, 2000, lfosOff)) {
         std::printf("lfos: setup failed\n");
         return 1;
     }
@@ -133,6 +151,8 @@ int main()
           "a negative feedback LFO depth inverts the LFO");
     check(!same(detuneLfo, detuneLfoNegative),
           "a negative detune LFO depth inverts the LFO");
+    check(same(base, lfosOff),
+          "the LFO on switches silence both LFO paths");
 
     std::printf("lfos: %s\n", failures ? "FAILED" : "passed");
     return failures ? 1 : 0;

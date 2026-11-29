@@ -718,8 +718,8 @@ void P1MuteTile::paintButton(juce::Graphics& g, bool highlighted, bool)
 }
 
 P1Toggle::P1Toggle(APVTS& state, const juce::String& paramID,
-                   const juce::String& label)
-    : juce::Button(label), label_(label)
+                   const juce::String& label, bool showState)
+    : juce::Button(label), label_(label), showState_(showState)
 {
     setClickingTogglesState(true);
     setMouseCursor(juce::MouseCursor::PointingHandCursor);
@@ -745,7 +745,9 @@ void P1Toggle::paintButton(juce::Graphics& g, bool highlighted, bool)
     g.setColour(on ? colour(tokens::green) : colour(tokens::dim));
     const juce::String state = on ? "on" : "off";
     const juce::String caption =
-        (label_ == "on" || label_.isEmpty()) ? state : label_ + " " + state;
+        !showState_ ? label_
+                    : (label_ == "on" || label_.isEmpty() ? state
+                                                          : label_ + " " + state);
     g.drawText(caption, juce::Rectangle<int>(32, 0, getWidth() - 32, getHeight()),
                juce::Justification::centredLeft, true);
 }
@@ -2144,6 +2146,26 @@ P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body,
     grabKeyboardFocus();
 }
 
+P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body,
+                   int width, int height,
+                   std::unique_ptr<juce::Component> footer, int footerHeight,
+                   std::function<void()> onClose)
+    : title_(std::move(title)),
+      body_(std::move(body)),
+      footer_(std::move(footer)),
+      footerHeight_(footerHeight),
+      onClose_(std::move(onClose))
+{
+    setInterceptsMouseClicks(true, true);
+    panel_ = juce::Rectangle<int>(width, height);
+    if (body_ != nullptr)
+        addAndMakeVisible(*body_);
+    if (footer_ != nullptr)
+        addAndMakeVisible(*footer_);
+    setWantsKeyboardFocus(true);
+    grabKeyboardFocus();
+}
+
 void P1Dialog::paint(juce::Graphics& g)
 {
     g.fillAll(juce::Colours::black.withAlpha(0.72f));
@@ -2169,6 +2191,14 @@ void P1Dialog::resized()
     closeArea_ = juce::Rectangle<int>(panel_.getRight() - 34, panel_.getY() + 10, 20, 20);
     auto content = panel_.reduced(14);
     content.removeFromTop(34);
+
+    if (footer_ != nullptr) {
+        auto footerArea = content.removeFromBottom(footerHeight_);
+        footer_->setBounds(footerArea);
+        if (body_ != nullptr)
+            body_->setBounds(content);
+        return;
+    }
 
     struct Item {
         int index = 0;

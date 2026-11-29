@@ -638,6 +638,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op1_lfo_mode` | `int32_t op1_lfo_mode[2];` |
 | `op1_lfo_rate_fade` | `int32_t op1_lfo_rate_fade[2];` |
 | `op1_lfo_depth_fade` | `int32_t op1_lfo_depth_fade[2];` |
+| `op1_lfo_on` | `int32_t op1_lfo_on[2];` |
 | `op1_fbenv_on` | `int32_t op1_fbenv_on[2];` |
 | `op1_fbenv_r1` | `int32_t op1_fbenv_r1[2];` |
 | `op1_fbenv_r2` | `int32_t op1_fbenv_r2[2];` |
@@ -656,6 +657,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op1_fblfo_mode` | `int32_t op1_fblfo_mode[2];` |
 | `op1_fblfo_rate_fade` | `int32_t op1_fblfo_rate_fade[2];` |
 | `op1_fblfo_depth_fade` | `int32_t op1_fblfo_depth_fade[2];` |
+| `op1_fblfo_on` | `int32_t op1_fblfo_on[2];` |
 | `op1_dlfo_rate` | `int32_t op1_dlfo_rate[2];` |
 | `op1_dlfo_sync` | `int32_t op1_dlfo_sync[2];` |
 | `op1_dlfo_division` | `int32_t op1_dlfo_division[2];` |
@@ -664,6 +666,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op1_dlfo_mode` | `int32_t op1_dlfo_mode[2];` |
 | `op1_dlfo_rate_fade` | `int32_t op1_dlfo_rate_fade[2];` |
 | `op1_dlfo_depth_fade` | `int32_t op1_dlfo_depth_fade[2];` |
+| `op1_dlfo_on` | `int32_t op1_dlfo_on[2];` |
 | `op1_velamp_depth` | `int32_t op1_velamp_depth[2];` |
 | `op1_velfm_depth` | `int32_t op1_velfm_depth[2];` |
 | `op1_velrate_depth` | `int32_t op1_velrate_depth[2];` |
@@ -697,6 +700,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op1_speclfo_mode` | `int32_t op1_speclfo_mode[2];` |
 | `op1_speclfo_rate_fade` | `int32_t op1_speclfo_rate_fade[2];` |
 | `op1_speclfo_depth_fade` | `int32_t op1_speclfo_depth_fade[2];` |
+| `op1_speclfo_on` | `int32_t op1_speclfo_on[2];` |
 | `op1_phase_on` | `int32_t op1_phase_on[2];` |
 | `op1_phase_bp` | `int32_t op1_phase_bp[2];` |
 | `op1_phase_segments` | `int32_t op1_phase_segments[2];` |
@@ -724,6 +728,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op1_phase_lfo_mode` | `int32_t op1_phase_lfo_mode[2];` |
 | `op1_phase_lfo_rate_fade` | `int32_t op1_phase_lfo_rate_fade[2];` |
 | `op1_phase_lfo_depth_fade` | `int32_t op1_phase_lfo_depth_fade[2];` |
+| `op1_phase_lfo_on` | `int32_t op1_phase_lfo_on[2];` |
 | `op1_phase_env_on` | `int32_t op1_phase_env_on[2];` |
 | `op1_phase_env_r1` | `int32_t op1_phase_env_r1[2];` |
 | `op1_phase_env_r2` | `int32_t op1_phase_env_r2[2];` |
@@ -886,6 +891,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op2_lfo_mode` | `int32_t op2_lfo_mode[2];` |
 | `op2_lfo_rate_fade` | `int32_t op2_lfo_rate_fade[2];` |
 | `op2_lfo_depth_fade` | `int32_t op2_lfo_depth_fade[2];` |
+| `op2_lfo_on` | `int32_t op2_lfo_on[2];` |
 | `op2_fbenv_on` | `int32_t op2_fbenv_on[2];` |
 | `op2_fbenv_r1` | `int32_t op2_fbenv_r1[2];` |
 | `op2_fbenv_r2` | `int32_t op2_fbenv_r2[2];` |
@@ -904,6 +910,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op2_fblfo_mode` | `int32_t op2_fblfo_mode[2];` |
 | `op2_fblfo_rate_fade` | `int32_t op2_fblfo_rate_fade[2];` |
 | `op2_fblfo_depth_fade` | `int32_t op2_fblfo_depth_fade[2];` |
+| `op2_fblfo_on` | `int32_t op2_fblfo_on[2];` |
 | `op2_dlfo_rate` | `int32_t op2_dlfo_rate[2];` |
 | `op2_dlfo_sync` | `int32_t op2_dlfo_sync[2];` |
 | `op2_dlfo_division` | `int32_t op2_dlfo_division[2];` |
@@ -912,6 +919,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op2_dlfo_mode` | `int32_t op2_dlfo_mode[2];` |
 | `op2_dlfo_rate_fade` | `int32_t op2_dlfo_rate_fade[2];` |
 | `op2_dlfo_depth_fade` | `int32_t op2_dlfo_depth_fade[2];` |
+| `op2_dlfo_on` | `int32_t op2_dlfo_on[2];` |
 | `op2_velamp_depth` | `int32_t op2_velamp_depth[2];` |
 | `op2_velfm_depth` | `int32_t op2_velfm_depth[2];` |
 | `op2_velrate_depth` | `int32_t op2_velrate_depth[2];` |
@@ -945,6 +953,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op2_speclfo_mode` | `int32_t op2_speclfo_mode[2];` |
 | `op2_speclfo_rate_fade` | `int32_t op2_speclfo_rate_fade[2];` |
 | `op2_speclfo_depth_fade` | `int32_t op2_speclfo_depth_fade[2];` |
+| `op2_speclfo_on` | `int32_t op2_speclfo_on[2];` |
 | `op2_phase_on` | `int32_t op2_phase_on[2];` |
 | `op2_phase_bp` | `int32_t op2_phase_bp[2];` |
 | `op2_phase_segments` | `int32_t op2_phase_segments[2];` |
@@ -972,6 +981,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op2_phase_lfo_mode` | `int32_t op2_phase_lfo_mode[2];` |
 | `op2_phase_lfo_rate_fade` | `int32_t op2_phase_lfo_rate_fade[2];` |
 | `op2_phase_lfo_depth_fade` | `int32_t op2_phase_lfo_depth_fade[2];` |
+| `op2_phase_lfo_on` | `int32_t op2_phase_lfo_on[2];` |
 | `op2_phase_env_on` | `int32_t op2_phase_env_on[2];` |
 | `op2_phase_env_r1` | `int32_t op2_phase_env_r1[2];` |
 | `op2_phase_env_r2` | `int32_t op2_phase_env_r2[2];` |
@@ -1134,6 +1144,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op3_lfo_mode` | `int32_t op3_lfo_mode[2];` |
 | `op3_lfo_rate_fade` | `int32_t op3_lfo_rate_fade[2];` |
 | `op3_lfo_depth_fade` | `int32_t op3_lfo_depth_fade[2];` |
+| `op3_lfo_on` | `int32_t op3_lfo_on[2];` |
 | `op3_fbenv_on` | `int32_t op3_fbenv_on[2];` |
 | `op3_fbenv_r1` | `int32_t op3_fbenv_r1[2];` |
 | `op3_fbenv_r2` | `int32_t op3_fbenv_r2[2];` |
@@ -1152,6 +1163,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op3_fblfo_mode` | `int32_t op3_fblfo_mode[2];` |
 | `op3_fblfo_rate_fade` | `int32_t op3_fblfo_rate_fade[2];` |
 | `op3_fblfo_depth_fade` | `int32_t op3_fblfo_depth_fade[2];` |
+| `op3_fblfo_on` | `int32_t op3_fblfo_on[2];` |
 | `op3_dlfo_rate` | `int32_t op3_dlfo_rate[2];` |
 | `op3_dlfo_sync` | `int32_t op3_dlfo_sync[2];` |
 | `op3_dlfo_division` | `int32_t op3_dlfo_division[2];` |
@@ -1160,6 +1172,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op3_dlfo_mode` | `int32_t op3_dlfo_mode[2];` |
 | `op3_dlfo_rate_fade` | `int32_t op3_dlfo_rate_fade[2];` |
 | `op3_dlfo_depth_fade` | `int32_t op3_dlfo_depth_fade[2];` |
+| `op3_dlfo_on` | `int32_t op3_dlfo_on[2];` |
 | `op3_velamp_depth` | `int32_t op3_velamp_depth[2];` |
 | `op3_velfm_depth` | `int32_t op3_velfm_depth[2];` |
 | `op3_velrate_depth` | `int32_t op3_velrate_depth[2];` |
@@ -1193,6 +1206,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op3_speclfo_mode` | `int32_t op3_speclfo_mode[2];` |
 | `op3_speclfo_rate_fade` | `int32_t op3_speclfo_rate_fade[2];` |
 | `op3_speclfo_depth_fade` | `int32_t op3_speclfo_depth_fade[2];` |
+| `op3_speclfo_on` | `int32_t op3_speclfo_on[2];` |
 | `op3_phase_on` | `int32_t op3_phase_on[2];` |
 | `op3_phase_bp` | `int32_t op3_phase_bp[2];` |
 | `op3_phase_segments` | `int32_t op3_phase_segments[2];` |
@@ -1220,6 +1234,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op3_phase_lfo_mode` | `int32_t op3_phase_lfo_mode[2];` |
 | `op3_phase_lfo_rate_fade` | `int32_t op3_phase_lfo_rate_fade[2];` |
 | `op3_phase_lfo_depth_fade` | `int32_t op3_phase_lfo_depth_fade[2];` |
+| `op3_phase_lfo_on` | `int32_t op3_phase_lfo_on[2];` |
 | `op3_phase_env_on` | `int32_t op3_phase_env_on[2];` |
 | `op3_phase_env_r1` | `int32_t op3_phase_env_r1[2];` |
 | `op3_phase_env_r2` | `int32_t op3_phase_env_r2[2];` |
@@ -1382,6 +1397,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_lfo_mode` | `int32_t op4_lfo_mode[2];` |
 | `op4_lfo_rate_fade` | `int32_t op4_lfo_rate_fade[2];` |
 | `op4_lfo_depth_fade` | `int32_t op4_lfo_depth_fade[2];` |
+| `op4_lfo_on` | `int32_t op4_lfo_on[2];` |
 | `op4_fbenv_on` | `int32_t op4_fbenv_on[2];` |
 | `op4_fbenv_r1` | `int32_t op4_fbenv_r1[2];` |
 | `op4_fbenv_r2` | `int32_t op4_fbenv_r2[2];` |
@@ -1400,6 +1416,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_fblfo_mode` | `int32_t op4_fblfo_mode[2];` |
 | `op4_fblfo_rate_fade` | `int32_t op4_fblfo_rate_fade[2];` |
 | `op4_fblfo_depth_fade` | `int32_t op4_fblfo_depth_fade[2];` |
+| `op4_fblfo_on` | `int32_t op4_fblfo_on[2];` |
 | `op4_dlfo_rate` | `int32_t op4_dlfo_rate[2];` |
 | `op4_dlfo_sync` | `int32_t op4_dlfo_sync[2];` |
 | `op4_dlfo_division` | `int32_t op4_dlfo_division[2];` |
@@ -1408,6 +1425,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_dlfo_mode` | `int32_t op4_dlfo_mode[2];` |
 | `op4_dlfo_rate_fade` | `int32_t op4_dlfo_rate_fade[2];` |
 | `op4_dlfo_depth_fade` | `int32_t op4_dlfo_depth_fade[2];` |
+| `op4_dlfo_on` | `int32_t op4_dlfo_on[2];` |
 | `op4_velamp_depth` | `int32_t op4_velamp_depth[2];` |
 | `op4_velfm_depth` | `int32_t op4_velfm_depth[2];` |
 | `op4_velrate_depth` | `int32_t op4_velrate_depth[2];` |
@@ -1441,6 +1459,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_speclfo_mode` | `int32_t op4_speclfo_mode[2];` |
 | `op4_speclfo_rate_fade` | `int32_t op4_speclfo_rate_fade[2];` |
 | `op4_speclfo_depth_fade` | `int32_t op4_speclfo_depth_fade[2];` |
+| `op4_speclfo_on` | `int32_t op4_speclfo_on[2];` |
 | `op4_phase_on` | `int32_t op4_phase_on[2];` |
 | `op4_phase_bp` | `int32_t op4_phase_bp[2];` |
 | `op4_phase_segments` | `int32_t op4_phase_segments[2];` |
@@ -1468,6 +1487,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_phase_lfo_mode` | `int32_t op4_phase_lfo_mode[2];` |
 | `op4_phase_lfo_rate_fade` | `int32_t op4_phase_lfo_rate_fade[2];` |
 | `op4_phase_lfo_depth_fade` | `int32_t op4_phase_lfo_depth_fade[2];` |
+| `op4_phase_lfo_on` | `int32_t op4_phase_lfo_on[2];` |
 | `op4_phase_env_on` | `int32_t op4_phase_env_on[2];` |
 | `op4_phase_env_r1` | `int32_t op4_phase_env_r1[2];` |
 | `op4_phase_env_r2` | `int32_t op4_phase_env_r2[2];` |
@@ -1510,6 +1530,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `plfo_mode` | `int32_t plfo_mode[2];` |
 | `plfo_rate_fade` | `int32_t plfo_rate_fade[2];` |
 | `plfo_depth_fade` | `int32_t plfo_depth_fade[2];` |
+| `plfo_on` | `int32_t plfo_on[2];` |
 | `f1_ks_lo` | `int32_t f1_ks_lo[2];` |
 | `f1_ks_hi` | `int32_t f1_ks_hi[2];` |
 | `fenv_ks_lo` | `int32_t fenv_ks_lo[2];` |

@@ -59,7 +59,7 @@ you go digging.
   envelope and attack/release metrics. They are manual/CI comparison tools rather
   than CTest gates.
 - `preset_smoke` checks the preset records, including the version 17 -> 18 append,
-  the version 18 -> 19 value remap and the current version 19 part layout.
+  the version 18 -> 19 value remap and the current version 22 part layout.
 - `plugin_smoke` checks the APVTS, the state and the automation.
 - `plugin_stability` checks repeated load and render.
 - `plugin_editor_snapshot` renders every page, and `plugin_editor_snapshot_diff`
@@ -74,7 +74,7 @@ you go digging.
 
 `plugin/tools/gen_params.py` turns `engine/gen/params.json` into the C++ table, and
 `gen_tokens.py` turns `design/tokens.json` into `UiTokens.h`. The current manifest
-is 2,053 parameters and the part block is 994 values.
+is 2,243 parameters and the part block is 1,089 values.
 
 Every manifest parameter must reach the APVTS, and the generator is the only
 reference, so add a parameter to the manifest rather than typing it twice. The

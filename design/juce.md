@@ -130,29 +130,30 @@ Every page fills the same height:
   wave select and the same height as the spectrum header selects.
 - op lfos: four operator columns, a 150 px scope and spectro pair, an 84 px
   oscillator card, then the 113 px `amp lfo` and `fb lfo` cards and the 124 px
-  `freq lfo` card with 8 px gaps. Each LFO card carries copy and paste in its
-  header, puts rate, depth, `rate fade` and `depth fade` in one row, and keeps
-  the wave select, `bipolar` switch and `sync` switch below. The frequency LFO
-  depth is ±48 st, and a green line under the depth knob shows the absolute
-  ratio at the depth extreme including the operator detune or the fixed Hz in
-  fixed mode.
+  `freq lfo` card with 8 px gaps. Each LFO card carries copy and paste and an
+  on/off toggle in its header, puts rate, depth, `rate fade` and `depth fade` in
+  one row, and keeps the wave select, `bipolar` switch and `sync` switch below.
+  The compact oscillator card puts the fixed toggle under the wave select. The
+  frequency LFO depth is ±48 st, and a green line under the depth knob shows the
+  absolute ratio at the depth extreme including the operator detune or the fixed
+  Hz in fixed mode.
 - op phasemap: four 294 px operator columns, each with the header, a 60 px
-  oscillator strip, a 48 px live map preview, an 82 px `shape` card, a 154 px
-  `events` card, a 106 px `breakpoint lfo` card and a 180 px `bp x env` card.
-  The cards use 2 px above the map and 3 px between the rest. The page total is
-  670 px. The oscillator strip carries `ratio`, `detune`, `level` and `feedback`
-  as 22 px dials with the wave select beside them, and uses the operator copy,
-  paste and mute in the header. The map is a read-only `P1PhaseMap` fed by the
-  30 Hz `PhaseMapSnapshot`. It draws the composed segments, the locks, the order
-  jumps, the faint `F`, the breakpoint and the phase dot, with no caption row.
-  When `on` is off, the map draws the neutral parameter geometry and the live
-  dot disappears. The shape card carries the on switch, `breakpoint x` and
-  `segments` as 22 px dials. The events card puts `flip chance`, `flip rate`,
-  `reorder chance` and `reorder rate` in the first row, then `drift`,
-  `drift rate` and `reorder jump` in the second, with the three clock switches
-  below. The jump sits under the reorder rate. The LFO card puts rate, depth,
-  `rate fade` and `depth fade` in one row, and the envelope card is the signed
-  purple graph with its rates, levels and mode dropdown.
+  oscillator strip, a 68 px live map preview, a 98 px `shape` card, a 98 px
+  `events` card, a 106 px `bp lfo` card and a 200 px `bp x env` card. The cards
+  use 2 px above the map and 3 px between the rest. The page total is 670 px.
+  The oscillator strip carries `ratio`, `detune`, `level` and `feedback` as
+  22 px dials with the wave select beside them, and uses the operator copy, paste
+  and mute in the header. The map is a read-only `P1PhaseMap` fed by the 30 Hz
+  `PhaseMapSnapshot`. It draws the composed segments, the locks, the order jumps,
+  the faint `F`, the breakpoint and the phase dot, with no caption row. When `on`
+  is off, the map draws the neutral parameter geometry and the live dot
+  disappears. The shape card carries the on switch, `breakpoint x`, `segments`,
+  `drift` and `drift rate`, with the drift clock switch below. The events card
+  puts the five controls `flip chance`, `flip rate`, `reorder chance`,
+  `reorder rate` and `reorder jump` in one row, with the flip and reorder clock
+  switches below. The jump sits with the reorder group. The LFO card puts rate,
+  depth, `rate fade` and `depth fade` in one row, and the envelope card is the
+  signed purple graph with its rates, levels and mode dropdown.
 - op spectra a: four operator and oscillator cards across the top, a 6 px empty
   band, then four spectrum cards of 124 px. Each card header carries `range`,
   `mask`, `selection`, `group`, `load spectrum template...`, `norm`, `to b`, copy
@@ -196,8 +197,9 @@ state maps 1 to 2, 2 to 3 and 3 to 1. A six-tab state maps the mod page from 5 t
   remaining figure area so it cannot clip or touch `alg n`.
 - The multi-patch block sits above its buttons: `loaded multi-patch:` in Zen Dots,
   the multi-patch name in DotGothic16 below it, then the
-  `multi-patch library...` control and the `rename` button. The library popup
-  carries export, import and init.
+  `multi-patch library...` control and the `rename` button. The tempo group is
+  centred on that row. The library popup has one row of init, rename, load and save
+  above import/export and cancel.
 - The output section carries a `volume` slider under the scope. The caption
   `volume` sits left and the value sits right in `pinkBright`, and the 330 by 38
   control fills the same column as the plot. The track is purple from the left to
@@ -289,8 +291,9 @@ and `spectrum` is 14. The `wave` display reads the stored value.
 
 List dialogs fill the dialog body with 24px slot rows. Use a thin scrollbar, and
 keep names at the preset record limit of 32 characters. The multi-patch library
-carries `save` and `load` beside the scroller, and the single parts library carries
-a save and a load button for each part, so the slot is chosen before the action.
+has one footer row of init, rename, load and save above the import/export and cancel
+row. The single parts library has four columns for init, rename, load and save, with
+a part button in each row and the same bottom row.
 
 ## Visualisers
 

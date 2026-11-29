@@ -324,7 +324,7 @@ That is 145 parameters per operator, 580 per part, and 1,160 for the spectral gr
 The part block grew from 228 to 800 at this slice, and the manifest from 470 to
 1,614. The later envelope family moved the totals to 1,676 manifest parameters and an
 831 part block, and the LFO fade family to 1,744 and 865. The current totals are
-2,053 manifest parameters and a 994-value part block, preset version 19.
+2,243 manifest parameters and a 1,089-value part block, preset version 22.
 
 The range is the harmonic block the 64 bars address: 0 is 1 to 64 and 1 is
 65 to 128. A and b each carry their own range, so the mod display zooms

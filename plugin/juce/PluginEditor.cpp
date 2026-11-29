@@ -149,8 +149,11 @@ public:
         scopeView_.setBounds(650, 44, 330, 50);
         spectroView_.setBounds(650, 44, 330, 50);
         volume_.setBounds(650, 100, 330, 38);
-        bpm_.setBounds(1000, 92, 72, 66);
-        manual_.setBounds(1082, 104, 84, 18);
+        /* Centre the tempo group on the multi-patch and rename row. */
+        constexpr int tempoCenter = 1110;
+        constexpr int tempoLeft = tempoCenter - 95;
+        bpm_.setBounds(tempoLeft, 92, 72, 66);
+        manual_.setBounds(tempoLeft + 80, 104, 84, 18);
     }
 
     void paint(juce::Graphics& g) override
@@ -175,7 +178,7 @@ public:
                    false);
         g.setFont(p1::ui::uiFont(p1::tokens::textLegend));
         g.setColour(p1::ui::colour(p1::tokens::dim));
-        g.drawText(tempoStatus_, 1082, 124, 156, 14,
+        g.drawText(tempoStatus_, 1095, 124, 110, 14,
                    juce::Justification::centredLeft, false);
     }
 
@@ -667,6 +670,71 @@ private:
     juce::Label note_;
 };
 
+/* The library dialogs use a grid footer: action columns above, import/export
+ * on the left and cancel on the right. */
+class LibraryFooter : public juce::Component {
+public:
+    struct Item {
+        juce::String label;
+        std::function<void()> onClick;
+    };
+
+    LibraryFooter(std::vector<Item> top, int columns, Item exportItem,
+                  Item importItem, Item cancelItem)
+        : columns_(juce::jmax(1, columns))
+    {
+        for (auto& item : top)
+            add(top_, std::move(item));
+        add(bottom_, std::move(exportItem));
+        add(bottom_, std::move(importItem));
+        add(bottom_, std::move(cancelItem));
+    }
+
+    void resized() override
+    {
+        auto area = getLocalBounds();
+        auto bottom = area.removeFromBottom(24);
+        area.removeFromBottom(8);
+        const int rows =
+            (static_cast<int>(top_.size()) + columns_ - 1) / columns_;
+        const int rowHeight = 24;
+        const int gap = 6;
+        auto grid = area.removeFromTop(rows * rowHeight + (rows - 1) * gap);
+        const int cell = grid.getWidth() / columns_;
+        for (std::size_t i = 0; i < top_.size(); ++i) {
+            const int column = static_cast<int>(i) / rows;
+            const int row = static_cast<int>(i) % rows;
+            top_[i]->setBounds(grid.getX() + column * cell,
+                               grid.getY() + row * (rowHeight + gap),
+                               cell - 6, rowHeight);
+        }
+        if (bottom_.size() >= 3) {
+            bottom_[0]->setBounds(bottom.removeFromLeft(110));
+            bottom.removeFromLeft(8);
+            bottom_[1]->setBounds(bottom.removeFromLeft(110));
+            bottom_[2]->setBounds(bottom.removeFromRight(90));
+        }
+    }
+
+private:
+    void add(std::vector<std::unique_ptr<p1::ui::P1Button>>& list,
+             Item item)
+    {
+        auto button = std::make_unique<p1::ui::P1Button>(item.label, false);
+        auto action = std::move(item.onClick);
+        button->onClick = [action] {
+            if (action)
+                juce::MessageManager::callAsync(action);
+        };
+        addAndMakeVisible(*button);
+        list.push_back(std::move(button));
+    }
+
+    int columns_ = 1;
+    std::vector<std::unique_ptr<p1::ui::P1Button>> top_;
+    std::vector<std::unique_ptr<p1::ui::P1Button>> bottom_;
+};
+
 } // namespace
 
 PluginEditor::PluginEditor(TypePAlphaAudioProcessor& audioProcessor)
@@ -1036,46 +1104,51 @@ void PluginEditor::showSinglePartsBrowser()
         if (processor_.presets().partUsed(slot))
             loadPartFromSlot(which, slot);
     };
-    dialog_ = std::make_unique<p1::ui::P1Dialog>(
-        "single parts", std::move(body), 640, 500,
-        juce::StringArray{"export bank",
-                          "import bank",
-                          "init single part 1",
-                          "init single part 2",
-                          "save single part 1",
-                          "save single part 2",
-                          "load single part 1",
-                          "load single part 2",
-                          "cancel"},
-        [this, save, load](int button) {
-            if (button == 0) {
-                closeDialog();
-                exportLibrary();
-            } else if (button == 1) {
-                closeDialog();
-                importLibrary();
-            } else if (button == 2) {
-                closeDialog();
-                showConfirm("init part 1? this wipes the current part.",
-                            [this] { initPart(0); }, "init single part 1",
-                            "init");
-            } else if (button == 3) {
-                closeDialog();
-                showConfirm("init part 2? this wipes the current part.",
-                            [this] { initPart(1); }, "init single part 2",
-                            "init");
-            } else if (button == 4) {
-                save(0);
-            } else if (button == 5) {
-                save(1);
-            } else if (button == 6) {
-                load(0);
-            } else if (button == 7) {
-                load(1);
-            } else {
-                closeDialog();
-            }
+    auto footer = std::make_unique<LibraryFooter>(
+        std::vector<LibraryFooter::Item>{
+            {"init part 1",
+             [this] {
+                 closeDialog();
+                 showConfirm("init part 1? this wipes the current part.",
+                             [this] { initPart(0); }, "init single part 1",
+                             "init");
+             }},
+            {"init part 2",
+             [this] {
+                 closeDialog();
+                 showConfirm("init part 2? this wipes the current part.",
+                             [this] { initPart(1); }, "init single part 2",
+                             "init");
+             }},
+            {"rename part 1",
+             [this] {
+                 closeDialog();
+                 showRenameDialog(true, 0);
+             }},
+            {"rename part 2",
+             [this] {
+                 closeDialog();
+                 showRenameDialog(true, 1);
+             }},
+            {"load part 1", [this, load] { load(0); }},
+            {"load part 2", [this, load] { load(1); }},
+            {"save part 1", [this, save] { save(0); }},
+            {"save part 2", [this, save] { save(1); }},
         },
+        4,
+        LibraryFooter::Item{"import library",
+                            [this] {
+                                closeDialog();
+                                importLibrary();
+                            }},
+        LibraryFooter::Item{"export library",
+                            [this] {
+                                closeDialog();
+                                exportLibrary();
+                            }},
+        LibraryFooter::Item{"cancel", [this] { closeDialog(); }});
+    dialog_ = std::make_unique<p1::ui::P1Dialog>(
+        "single parts", std::move(body), 640, 500, std::move(footer), 88,
         [this] { closeDialog(); });
     canvas_.addAndMakeVisible(*dialog_);
     dialog_->setBounds(0, 0, kWidth, kHeight);
@@ -1158,6 +1231,7 @@ static std::vector<juce::String> fxSectionParamIDs(
     case PluginEditor::PartFxSection::pitchLfo:
         add(p1::params::pitchWave(part));
         add(p1::params::pitchRate(part));
+        add(p1::params::pitchOn(part));
         add(p1::params::pitchSync(part));
         add(p1::params::pitchDivision(part));
         add(p1::params::pitchDepth(part));
@@ -1330,6 +1404,7 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         break;
     case PluginEditor::OperatorSection::amplitudeLfo:
         add(p1::params::opTremRate(op, part));
+        add(p1::params::opLfoField(op, "trem", "on", part));
         add(p1::params::opLfoField(op, "trem", "sync", part));
         add(p1::params::opLfoField(op, "trem", "division", part));
         add(p1::params::opTremDepth(op, part));
@@ -1340,6 +1415,7 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         break;
     case PluginEditor::OperatorSection::feedbackLfo:
         add(p1::params::opFeedbackLfoRate(op, part));
+        add(p1::params::opLfoField(op, "fblfo", "on", part));
         add(p1::params::opLfoField(op, "fblfo", "sync", part));
         add(p1::params::opLfoField(op, "fblfo", "division", part));
         add(p1::params::opFeedbackLfoDepth(op, part));
@@ -1350,6 +1426,7 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         break;
     case PluginEditor::OperatorSection::detuneLfo:
         add(p1::params::opDetuneLfoRate(op, part));
+        add(p1::params::opLfoField(op, "dlfo", "on", part));
         add(p1::params::opLfoField(op, "dlfo", "sync", part));
         add(p1::params::opLfoField(op, "dlfo", "division", part));
         add(p1::params::opDetuneLfoDepth(op, part));
@@ -1359,24 +1436,25 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         add(p1::params::opDetuneLfoDepthFade(op, part));
         break;
     case PluginEditor::OperatorSection::phaseShape:
-        add(p1::params::opPhase(op, "on", part));
-        add(p1::params::opPhase(op, "bp", part));
-        add(p1::params::opPhase(op, "segments", part));
+        for (const char* field : {"on", "bp", "segments", "drift",
+                                  "drift_rate"})
+            add(p1::params::opPhase(op, field, part));
+        add(p1::params::opPhaseClock(op, "drift", "sync", part));
+        add(p1::params::opPhaseClock(op, "drift", "division", part));
         break;
     case PluginEditor::OperatorSection::phaseEvents:
         for (const char* field :
-             {"flip", "flip_rate", "reorder", "reorder_rate", "jump", "drift",
-              "drift_rate"})
+             {"flip", "flip_rate", "reorder", "reorder_rate", "jump"})
             add(p1::params::opPhase(op, field, part));
-        for (const char* clock : {"flip", "reorder", "drift"}) {
+        for (const char* clock : {"flip", "reorder"}) {
             add(p1::params::opPhaseClock(op, clock, "sync", part));
             add(p1::params::opPhaseClock(op, clock, "division", part));
         }
         break;
     case PluginEditor::OperatorSection::phaseLfo:
         for (const char* field :
-             {"rate", "sync", "division", "depth", "wave", "mode", "rate_fade",
-              "depth_fade"})
+             {"rate", "on", "sync", "division", "depth", "wave", "mode",
+              "rate_fade", "depth_fade"})
             add(p1::params::opPhaseLfo(op, field, part));
         break;
     case PluginEditor::OperatorSection::phaseEnvelope:
@@ -1406,6 +1484,7 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         break;
     case PluginEditor::OperatorSection::spectrumLfo:
         add(p1::params::opSpecLfoRate(op, part));
+        add(p1::params::opLfoField(op, "spec_lfo", "on", part));
         add(p1::params::opLfoField(op, "spec_lfo", "sync", part));
         add(p1::params::opLfoField(op, "spec_lfo", "division", part));
         add(p1::params::opSpecLfoDepth(op, part));
@@ -1753,32 +1832,46 @@ void PluginEditor::showPatchBrowser()
         [this](int slot) { return processor_.presets().multiUsed(slot); },
         store.currentMulti());
     auto* bodyPtr = body.get();
-    dialog_ = std::make_unique<p1::ui::P1Dialog>(
-        "multi-patches", std::move(body), 640, 500,
-        juce::StringArray{"export bank", "import bank", "init multi-patch",
-                          "save", "load", "cancel"},
-        [this, bodyPtr](int button) {
-            if (button == 0) {
-                closeDialog();
-                exportLibrary();
-            } else if (button == 1) {
-                closeDialog();
-                importLibrary();
-            } else if (button == 2) {
-                closeDialog();
-                showConfirm("init multi-patch? this wipes the current patch.",
-                            [this] { initMultiPatch(); }, "init multi-patch", "init");
-            } else if (button == 3) {
-                const int slot = bodyPtr->selected();
-                closeDialog();
-                showPatchSaveMode(slot);
-            } else if (button == 4) {
-                loadPatchFromSlot(bodyPtr->selected());
-                closeDialog();
-            } else {
-                closeDialog();
-            }
+    auto footer = std::make_unique<LibraryFooter>(
+        std::vector<LibraryFooter::Item>{
+            {"init multi",
+             [this] {
+                 closeDialog();
+                 showConfirm("init multi-patch? this wipes the current patch.",
+                             [this] { initMultiPatch(); }, "init multi-patch",
+                             "init");
+             }},
+            {"rename multi",
+             [this] {
+                 closeDialog();
+                 showRenameDialog(false, 0);
+             }},
+            {"load multi",
+             [this, bodyPtr] {
+                 loadPatchFromSlot(bodyPtr->selected());
+                 closeDialog();
+             }},
+            {"save multi",
+             [this, bodyPtr] {
+                 const int slot = bodyPtr->selected();
+                 closeDialog();
+                 showPatchSaveMode(slot);
+             }},
         },
+        4,
+        LibraryFooter::Item{"import library",
+                            [this] {
+                                closeDialog();
+                                importLibrary();
+                            }},
+        LibraryFooter::Item{"export library",
+                            [this] {
+                                closeDialog();
+                                exportLibrary();
+                            }},
+        LibraryFooter::Item{"cancel", [this] { closeDialog(); }});
+    dialog_ = std::make_unique<p1::ui::P1Dialog>(
+        "multi-patches", std::move(body), 640, 500, std::move(footer), 58,
         [this] { closeDialog(); });
     canvas_.addAndMakeVisible(*dialog_);
     dialog_->setBounds(0, 0, kWidth, kHeight);

@@ -13,8 +13,9 @@ the per-operator split, the three LFO families and their evidence.
 - **Owner / date:** P1Onken, 2026-11-12.
 - **Disposition:** complete, with the engine, the two pages, the tests and the Linux
   goldens in. The oscillator is on the op envs page, and the op lfos page carries
-  a compact oscillator card above the three LFO cards. Each LFO card has the
-  tempo sync switch and swaps its rate knob for a division knob.
+  a compact oscillator card above the three LFO cards. Each LFO card has an
+  on/off switch in its header and the tempo sync switch in its bottom row, and it
+  swaps its rate knob for a division knob.
 
 ## Player outcome
 
@@ -42,9 +43,10 @@ the per-operator split, the three LFO families and their evidence.
   node is a control-rate body of an existing shape.
 - **Persistence/version impact:** the per-operator split moved the envelope and LFO
   parameters into each operator. At this slice the manifest was 1,744 parameters and
-  the part block was 865. The current totals are 2,053 parameters and a 994-value
-  part block. The preset chain maps older records onto the current block, so a
-  pre-change library loads with defaults for the added tail. The fade pairs add an
+  the part block was 865. The current totals are 2,243 parameters and a 1,089-value
+  part block. Version 20 appended the fixed, sync and phase-clock rows; version 22
+  appended the 21 LFO on/off rows. The preset chain maps older records onto the
+  current block, so a pre-change library loads with defaults for the added tail. The fade pairs add an
   index map inside the block. See the fade contract.
 - **MIDI/clock impact:** none, since the new parameters are host-automatable and stay
   out of the default CC map.

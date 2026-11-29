@@ -152,6 +152,7 @@ public:
           part_(part),
           fixed_(editor.state(), params::opFixed(op, part), "fixed"),
           ratio_(editor.state(), params::opRatio(op, part), "ratio", 28.0f),
+
           fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 28.0f),
           detune_(editor.state(), params::opDetune(op, part), "detune", 28.0f),
           level_(editor.state(), params::opLevel(op, part), "level", 28.0f),
@@ -188,8 +189,6 @@ public:
     {
         P1Card::resized();
         auto area = contentArea();
-        auto flag = area.removeFromTop(16);
-        fixed_.setBounds(flag.removeFromRight(92));
         area.removeFromTop(2);
         auto row = area.removeFromTop(morph_ != nullptr ? 66 : 68);
         const int cells = morph_ != nullptr ? 5 : 4;
@@ -202,8 +201,10 @@ public:
         feedback_.setBounds(row.removeFromLeft(cell));
         if (morph_ != nullptr)
             morph_->setBounds(row);
-        wave_.setBounds(area.removeFromTop(tokens::choiceHeight)
-                            .withWidth(tokens::choiceWidth));
+        auto bottom = area.removeFromTop(tokens::choiceHeight);
+        fixed_.setBounds(bottom.removeFromLeft(92));
+        bottom.removeFromLeft(4);
+        wave_.setBounds(bottom.removeFromLeft(tokens::choiceWidth));
     }
 
 private:
@@ -236,12 +237,17 @@ public:
         : editor_(editor),
           op_(op),
           part_(part),
-          ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f),
-          fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 22.0f),
-          detune_(editor.state(), params::opDetune(op, part), "detune", 22.0f),
-          level_(editor.state(), params::opLevel(op, part), "level", 22.0f),
+          ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f,
+                 9.0f),
+          fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 22.0f,
+                   9.0f),
+          detune_(editor.state(), params::opDetune(op, part), "detune", 22.0f,
+                  9.0f),
+          level_(editor.state(), params::opLevel(op, part), "level", 22.0f,
+                 9.0f),
           feedback_(editor.state(), params::opFeedback(op, part), "feedback",
-                    22.0f),
+                    22.0f, 9.0f),
+          fixed_(editor.state(), params::opFixed(op, part), "fixed", false),
           wave_(editor.state(), params::opWaveform(op, part),
                 params::waveNames())
     {
@@ -251,6 +257,7 @@ public:
         addAndMakeVisible(level_);
         addAndMakeVisible(feedback_);
         addAndMakeVisible(wave_);
+        addAndMakeVisible(fixed_);
         updateFixedMode();
     }
 
@@ -265,7 +272,7 @@ public:
     {
         auto area = getLocalBounds().reduced(8, 0);
         area.removeFromTop(2);
-        auto waveArea = area.removeFromRight(62);
+        auto waveArea = area.removeFromRight(72);
         area.removeFromRight(4);
         const int cell = area.getWidth() / 4;
         auto first = area.removeFromLeft(cell);
@@ -274,17 +281,15 @@ public:
         detune_.setBounds(area.removeFromLeft(cell));
         level_.setBounds(area.removeFromLeft(cell));
         feedback_.setBounds(area.removeFromLeft(cell));
-        waveArea.removeFromTop(26);
+        waveArea.removeFromTop(2);
         wave_.setBounds(waveArea.removeFromTop(18));
+        waveArea.removeFromTop(2);
+        fixed_.setBounds(waveArea.removeFromTop(14));
     }
 
     void paint(juce::Graphics& g) override
     {
         g.fillAll(colour(tokens::panel));
-        g.setColour(colour(tokens::dim));
-        g.setFont(uiFont(tokens::textLegend));
-        g.drawText("wave", getWidth() - 70, 6, 62, 12,
-                   juce::Justification::centred, false);
     }
 
 private:
@@ -305,6 +310,7 @@ private:
     ParamKnob detune_;
     ParamKnob level_;
     ParamKnob feedback_;
+    P1Toggle fixed_;
     ParamChoice wave_;
     bool fixedMode_ = false;
 };
@@ -503,9 +509,9 @@ private:
 class LfoCard : public P1Card {
 public:
     LfoCard(PluginEditor& editor, juce::String title, juce::String rateID,
-            juce::String syncID, juce::String divisionID, juce::String depthID,
-            juce::String waveID, juce::String modeID, juce::String rateFadeID,
-            juce::String depthFadeID, int op, int part,
+            juce::String onID, juce::String syncID, juce::String divisionID,
+            juce::String depthID, juce::String waveID, juce::String modeID,
+            juce::String rateFadeID, juce::String depthFadeID, int op, int part,
             PluginEditor::OperatorSection section,
             std::function<void()> onDepthEdit = {}, bool compact = false,
             juce::String modeLabel = "bipolar")
@@ -526,7 +532,8 @@ public:
                      compact ? 22.0f : 28.0f),
           wave_(editor.state(), std::move(waveID), params::lfoWaveNames()),
           mode_(editor.state(), std::move(modeID), std::move(modeLabel)),
-          sync_(editor.state(), std::move(syncID), "sync")
+          sync_(editor.state(), std::move(syncID), "sync"),
+          on_(editor.state(), std::move(onID), "on")
     {
         addAndMakeVisible(rate_);
         addAndMakeVisible(division_);
@@ -536,6 +543,8 @@ public:
         addAndMakeVisible(wave_);
         addAndMakeVisible(mode_);
         addAndMakeVisible(sync_);
+        addAndMakeVisible(on_);
+        setHeaderTrailingWidth(48);
         absolute_.setFont(uiFont(tokens::textLegend));
         absolute_.setColour(juce::Label::textColourId, colour(tokens::green));
         absolute_.setJustificationType(juce::Justification::centred);
@@ -589,6 +598,7 @@ public:
         sync_.setBounds(bottom.removeFromRight(syncWidth));
         bottom.removeFromRight(6);
         mode_.setBounds(bottom);
+        on_.setBounds(headerTrailingBounds());
     }
 
 private:
@@ -600,6 +610,7 @@ private:
     ParamChoice wave_;
     P1Toggle mode_;
     P1Toggle sync_;
+    P1Toggle on_;
     juce::Label absolute_;
     std::function<juce::String()> absoluteReadout_;
     bool compact_ = false;

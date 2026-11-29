@@ -29,7 +29,7 @@ The part bank is 128 records of
 PP_RECORD(N) = 1 + 33 + N * 4 + 4
 ```
 
-bytes. `N` is 1,068 for the current part block, so a record is 4,310 bytes. The
+bytes. `N` is 1,089 for the current part block, so a record is 4,394 bytes. The
 record is one version byte, a 33-byte name field, the parameters as little-endian
 `int32_t`, and a CRC-32. `0xFF` in the version byte means an empty slot.
 
@@ -50,13 +50,14 @@ return 0 on an empty slot or a CRC mismatch and leave the outputs untouched.
 
 ## The part block
 
-The part block is 1,068 values. It contains the four operators, the envelopes,
+The part block is 1,089 values. It contains the four operators, the envelopes,
 the LFOs, the filter, the spectral levels, the phase-map controls, the ringmod
-block, the key-follow block and the version 20 fixed/LFO-sync/phase-clock block.
+block, the key-follow block, the version 20 fixed/LFO-sync/phase-clock block and
+the version 22 LFO on/off block.
 The block is mirrored for `.p0` and `.p1`. Five per-part routing parameters
 (channel, low, high, level and delay) live outside the block and are stored in
-the multi record. The manifest has 2,201 parameters: 1,073 `.p0` values, the same
-1,073 `.p1` values and 55 global values. The part block is 1,068 because the five
+the multi record. The manifest has 2,243 parameters: 1,094 `.p0` values, the same
+1,094 `.p1` values and 55 global values. The part block is 1,089 because the five
 routing values are not part of it.
 
 The block is stored in spec order, not manifest order. The parameter index is the
@@ -87,8 +88,9 @@ and the record size and applies the steps in order.
 | 19 | the half-square waveform and the two inserted algorithms |
 | 20 | the fixed-operator, LFO-sync and phase-clock blocks |
 | 21 | the two inserted algorithms |
+| 22 | the LFO on/off block |
 
-The current part record is 1,068 values. The version 20 step appends 74 defaults:
+The current part record is 1,089 values. The version 20 step appends 74 defaults:
 four fixed/Hz pairs, 21 LFO sync/division pairs (the amplitude, feedback, freq,
 spectral, phase and pitch LFOs) and 12 phase-clock sync/division pairs. The
 earlier counts are derived by subtracting the appended block sizes from the
@@ -100,6 +102,11 @@ silently shift the chain.
 The version 21 step does not change the record length. It inserts one algorithm
 after 3 and one after 5, so the post-version-19 algorithms 4 to 9 move to 5, 6,
 8, 10, 9 and 11. The version 19 insertion runs first for an older record.
+
+The version 22 step appends one on/off default for each LFO: the amplitude,
+feedback, frequency, spectral and phase LFO of each operator and the part pitch
+LFO, 21 values per part. They come after the version 20 rows and keep their 1
+defaults for old records. No existing index moves.
 
 ### The value remaps
 
@@ -237,7 +244,7 @@ The state version is 16. The `kStateVersion`, `kInsertionStateVersion` and
 
 `preset_smoke` covers:
 
-- the current 1,068-value part record,
+- the current 1,089-value part record,
 - the 32-character name,
 - the `P1LIB3` library and the v2 file without a revision,
 - the version 6, 10, 12, 13, 14, 16 and 17 records,

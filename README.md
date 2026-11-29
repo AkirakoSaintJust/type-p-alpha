@@ -72,6 +72,7 @@ Results so far seem to be fit for intent. I've been able to easily make rudiment
 12. Fixed-frequency operators with a 0 to 20 kHz knob, where 0 Hz turns the amplitude envelope into the emitted phase signal and feedback biases that offset.
 13. Tempo sync for all 21 LFOs and the 12 stochastic phase clocks, with a per-item switch and 27 straight, dotted and triplet divisions. The tempo comes from the host, a MIDI clock or the manual BPM in the header.
 14. A ±48 st frequency LFO per operator, with a green absolute ratio or fixed-Hz readout under the depth knob.
+15. An on/off switch on every LFO, a fixed toggle under each compact wave selector, and action-grid footers for the part and multi-patch library popups.
 
 ## Empyrical stuff I'd like to try
 
@@ -103,8 +104,8 @@ References:
 
 The build fetches JUCE 9.0.5 and the pinned `clap-juce-extensions` commit at
 configure time. It also needs CMake 3.22, Ninja, clang, and the platform JUCE
-dependencies. The current manifest is 2,053 parameters (994 per part) and the
-preset record is version 19.
+dependencies. The current manifest is 2,243 parameters (1,089 per part) and the
+preset record is version 22.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \

@@ -255,7 +255,8 @@ The operator amplitude, feedback, detune and spectral LFOs share one `lfo` node.
 The phase advances by `rate * CONTROL_BLOCK` per control tick. The rate is a Q32
 phase increment, so the panel rate is logarithmic above the 0.01 Hz floor. The
 wave is one of six LFO shapes: sine, triangle, saw, inverse saw, square and
-random.
+random. Each LFO has an on switch: when it is off the output is zero and the
+phase stops, so turning it back on resumes from the held phase.
 
 The LFO has a rate fade and a depth fade. A fade value of 0 is off, 1 is the
 longest and 99 is instant. `p1_fade_step` maps the value through the envelope rate

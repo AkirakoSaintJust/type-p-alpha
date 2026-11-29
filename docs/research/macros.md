@@ -127,8 +127,8 @@ them on, and Vital and Pigments spend the equivalent effort on the route list.
 ## The Type P.alpha parameter set
 
 > **Note (2026-11-25):** at this study the manifest was 1,976 host parameters
-> (981 per part) and preset version 16. The current values are 2,053 parameters,
-> 994 per part and preset version 19.
+> (981 per part) and preset version 16. The current values are 2,243 parameters,
+> 1,089 per part and preset version 22.
 
 At this study the manifest was 1,976 host parameters: 981 per part, 10 routing parameters for
 level, delay, channel, keyzone low and high, and 4 globals. (See the note above for
@@ -172,7 +172,7 @@ the manifest at this study.
 At this study the part record was 981 values, so 25 more is a small change to the record and a
 version 17 migration, whilst the 85-value layered form is a different proposition and
 would be the largest single addition to the part block since the spectra. (The
-current record is 994 and preset version 19, and version 18 later appended the
+current record is 1,089 and preset version 22, and version 18 later appended the
 three key-follow rows.)
 
 ## Recommendation

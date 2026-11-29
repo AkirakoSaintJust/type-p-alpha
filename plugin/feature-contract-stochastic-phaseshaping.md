@@ -21,8 +21,8 @@
   the 16-sample alignment delay are not built. The measured cost and the join
   aliasing are recorded in the Evidence and Limits sections below.
 
-> **Current state (2026-11-25).** The manifest is 2,053 parameters with a
-> 994-value part block and preset version 19. The phase-map read is mode 11, the
+> **Current state (2026-11-25).** The manifest is 2,243 parameters with a
+> 1,089-value part block and preset version 22. The phase-map read is mode 11, the
 > exact 1024-entry post-F table. The earlier phase-map slice below records the
 > original 1× F/segment read and the v16 migration. The **post-F direct table**
 > section near the end is the current read. Current minima on the 24-voice,
@@ -34,8 +34,8 @@
 
 - **New player action:** open `op phasemap` (after `op lfos`). The active part's
   four operators sit in four columns. Each column has a live composed transfer
-  preview, a `shape` card with the breakpoint, segment count and `on` switch, an
-  `events` card with the flip, reorder and drift controls, a `breakpoint lfo`
+  preview, a `shape` card with the breakpoint, segment count, drift, drift rate
+  and `on` switch, an `events` card with the flip and reorder controls, a `bp lfo`
   card with the shared rate and depth fades, and a signed `bp x env` card.
   `copy` and `paste` work per card and for the whole operator.
 - **Sound and behaviour:** the map reshapes the operator's own phase, then the
@@ -129,8 +129,8 @@ oscillator waves. `phase_env_mode` is stored as `raw` 0..3 and drawn as the
 four-value dropdown `sustain off`, `sustain on`, `loop 1` and `loop 2`. Mode 1
 holds, and that is the default.
 
-The 34 phase parameters are the ten shape and event controls, the six clock
-sync/division values, the eight LFO parameters and the ten envelope parameters.
+The 35 phase parameters are the seven shape values, the nine event values, the
+nine LFO parameters and the ten envelope parameters.
 The three follow amounts are added
 to `followTargets()`, which grows from 15 to 19 entries. Each operator's phase
 target follows its level, feedback and amp-env targets, and `wipe all` clears
@@ -506,11 +506,11 @@ The page is one row of four 294 px columns, the same rhythm as `op lfos`:
 | --- | --- | --- |
 | operator header | 26 | `opN`, copy, paste, mute |
 | oscillator strip | 60 | `ratio`, `detune`, `level`, `feedback` and the wave select |
-| composed map | 48 | the plot, with no caption row |
-| `shape` card | 82 | `on`, `breakpoint x` and `segments` as 22 px dials |
-| `events` card | 154 | seven compact event knobs in two rows, three clock switches |
-| `breakpoint lfo` card | 106 | four compact knobs in one row, with fades |
-| `bp x env` card | 180 | graph, three rate/level rows with 2 px between them, mode, `on` |
+| composed map | 68 | the plot, with no caption row |
+| `shape` card | 98 | `on`, `breakpoint x`, `segments`, `drift` and `drift rate`; drift switch |
+| `events` card | 98 | five event knobs in one row, flip and reorder switches |
+| `bp lfo` card | 106 | four compact knobs in one row, with fades |
+| `bp x env` card | 200 | graph, three rate/level rows with 2 px between them, mode, `on` |
 
 The rows use 2 px above the map and 3 px between the rest, the column padding is
 8 px, and the measured total is 670 px. The oscillator strip uses the operator
@@ -519,24 +519,20 @@ JUCE finds a clip, the map loses pixels before the value text does.
 
 ### Controls
 
-The `shape` card has `breakpoint x` and `segments`. The `events` card's seven
-knobs are, row by row:
-
-1. `flip chance`, `flip rate`, `reorder chance`, `reorder rate`
-2. `drift`, `drift rate`, `reorder jump`
-
-The jump sits under the reorder rate so the reorder group keeps its three
-controls together. The panel labels are shorter than the parameter names. The
-targets keep `bp`, `segments`, `flip`, `flip_rate`, `reorder`, `reorder_rate`
+The `shape` card has `breakpoint x`, `segments`, `drift` and `drift rate`. The
+`events` card has five knobs in one row: `flip chance`, `flip rate`,
+`reorder chance`, `reorder rate` and `reorder jump`. The jump sits with the
+reorder group. The panel labels are shorter than the parameter names. The targets
+keep `bp`, `segments`, `flip`, `flip_rate`, `reorder`, `reorder_rate`, `drift`
 and `drift_rate`, so automation and old presets continue to resolve.
 
-The `on` switch is in the shape card header. The `events` card has the
-flip/reorder/drift sync switches below the knobs. The `breakpoint lfo` card puts
-rate, depth, `rate fade` and `depth fade` in one row of 28 px dials, with the
-wave select and `bipolar` below. The `bp x env` card uses a 26 px purple graph,
-`r1..r3`, `l1..l3`, `rel rate`/`rl`/`mode` in compact rows, and `on` in the
-header. The mode is a dropdown with `sustain off`, `sustain on`, `loop 1` and
-`loop 2`.
+The `on` switch is in the shape card header. The shape card has the drift clock
+switch below its knobs; the events card has the flip and reorder switches below
+its row. The `bp lfo` card puts rate, depth, `rate fade` and `depth fade` in one
+row of 28 px dials, with the wave select and `bipolar` below. The `bp x env` card
+uses a 46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`/`rl`/`mode` in compact
+rows, and `on` in the header. The mode is a dropdown with `sustain off`,
+`sustain on`, `loop 1` and `loop 2`.
 
 ### Map display
 
@@ -568,11 +564,12 @@ resumes it. Parameter edits rebuild the static geometry immediately.
 
 ### Copy and paste
 
-- `OperatorSection::phaseShape` copies the on switch, the breakpoint and the
-  segment count.
-- `OperatorSection::phaseEvents` copies the seven event controls and the six
-  clock sync/division values.
-- `OperatorSection::phaseLfo` copies the eight LFO parameters.
+- `OperatorSection::phaseShape` copies the on switch, the breakpoint, the segment
+  count, the drift and drift rate, and the two drift clock values.
+- `OperatorSection::phaseEvents` copies the five event controls and the four
+  flip/reorder clock values.
+- `OperatorSection::phaseLfo` copies the nine LFO parameters, including the on
+  switch.
 - `OperatorSection::phaseEnvelope` copies the ten envelope parameters.
 - `copyOperator`/`pasteOperator` include all four groups, so an operator moves
   whole.
@@ -606,7 +603,7 @@ the audio change and were re-accepted in the same pass.
 ## Persistence
 
 > **This section records the phase-map slice (version 16).** The current preset
-> version is 19 and the current manifest/part counts are 2,053/994. See the
+> version is 22 and the current manifest/part counts are 2,243/1,089. See the
 > current-state box at the top. The counts and version below are the values at
 > this slice, kept as history.
 
@@ -691,9 +688,9 @@ render, and the aliasing limit is recorded below.
 
 | Other evidence | Result |
 | --- | --- |
-| `preset_smoke` | old versions load through the current version 19 remap; the part block is 994 values |
+| `preset_smoke` | old versions load through the current version 22 remap; the part block is 1,089 values |
 | snapshots | 31 PNGs and the manifest; the two phase pages are new |
-| manifest | 2,053 parameters and a 994-value part block |
+| manifest | 2,243 parameters and a 1,089-value part block |
 | suite | 18/18 on Linux and 17/17 on Windows; the feature run also passed macOS, TSan and CodeQL |
 
 ### Existing checks
@@ -701,7 +698,7 @@ render, and the aliasing limit is recorded below.
 - `engine_parity`: the phase-off reference is unchanged and the new parameter
   defaults do not move existing renders.
 - `preset_smoke`: versions 13, 14 and 15 load with the phase block appended. The
-  current part count is 994 and the defaults are in place.
+  current part count is 1,089 and the defaults are in place.
 - `editor_snapshot`: the copy/paste checks, the two new goldens and the follow
   target count changing from 15 to 19.
 - `plugin_smoke`, `rate_bridge`, `lfo_fades`, `spectral_bench`: unchanged, run
@@ -771,7 +768,7 @@ render, and the aliasing limit is recorded below.
   uses the current target count. Set `v15Count` and `v14Count` as above and test
   v15 before v14/v13. Otherwise the fade slots land in the wrong place.
 - **Rollback.** Remove the tab and the 232 phase parameters. A rollback after the
-  current version must keep preset version 19 and add a removal migration. Do not
+  current version must keep preset version 22 and add a removal migration. Do not
   return the version byte to 15.
 
 ## Files

@@ -37,7 +37,7 @@
   later changed the fourth level and depth into a release level and a mode, which is
   the version 12 pan remap. At this slice the manifest was 1,744 parameters with an
   865 part block, `PRESET_VERSION` 15 and state version 13. The current totals are
-  2,053 parameters, a 994-value part block, `PRESET_VERSION` 19 and state version 15.
+  2,243 parameters, a 1,089-value part block, `PRESET_VERSION` 19 and state version 15.
   Old libraries are remapped, not rejected.
 - **MIDI/clock impact:** none. Pan is a parameter and a control-rate envelope.
 

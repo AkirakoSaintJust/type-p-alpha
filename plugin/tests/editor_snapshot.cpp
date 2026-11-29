@@ -743,18 +743,20 @@ int main(int argc, char** argv)
         };
         auto phaseShape = [](int op) {
             std::vector<juce::String> ids;
-            ids.push_back(p1::params::opPhase(op, "on", 0));
-            for (const char* field : {"bp", "segments"})
+            for (const char* field :
+                 {"on", "bp", "segments", "drift", "drift_rate"})
                 ids.push_back(p1::params::opPhase(op, field, 0));
+            ids.push_back(p1::params::opPhaseClock(op, "drift", "sync", 0));
+            ids.push_back(
+                p1::params::opPhaseClock(op, "drift", "division", 0));
             return ids;
         };
         auto phaseEvents = [](int op) {
             std::vector<juce::String> ids;
             for (const char* field :
-                 {"flip", "flip_rate", "reorder", "reorder_rate", "jump",
-                  "drift", "drift_rate"})
+                 {"flip", "flip_rate", "reorder", "reorder_rate", "jump"})
                 ids.push_back(p1::params::opPhase(op, field, 0));
-            for (const char* clock : {"flip", "reorder", "drift"}) {
+            for (const char* clock : {"flip", "reorder"}) {
                 ids.push_back(p1::params::opPhaseClock(op, clock, "sync", 0));
                 ids.push_back(
                     p1::params::opPhaseClock(op, clock, "division", 0));
@@ -764,7 +766,7 @@ int main(int argc, char** argv)
         auto phaseLfo = [](int op) {
             std::vector<juce::String> ids;
             for (const char* field :
-                 {"rate", "sync", "division", "depth", "wave", "mode",
+                 {"rate", "on", "sync", "division", "depth", "wave", "mode",
                   "rate_fade", "depth_fade"})
                 ids.push_back(p1::params::opPhaseLfo(op, field, 0));
             return ids;

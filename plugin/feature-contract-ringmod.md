@@ -47,7 +47,7 @@ the plugin spec and at the route node in the engine.
 
 The part record grows from 981 to 991 values. A version 16 record gains the ten
 defaults at the end, and a record from before the phase block gains the phase and
-ringmod blocks in order. (The current part block is 994 and preset version 19.
+ringmod blocks in order. (The current part block is 1,089 and preset version 22.
 Version 18 later appended the three key-follow rows, and version 19 remapped the
 algorithm and waveform values.) The macro block, the multi
 record and the project state

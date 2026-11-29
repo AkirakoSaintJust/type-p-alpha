@@ -88,9 +88,9 @@ patch name, the scope or spectrogram, the output volume, the global tempo and th
 algorithm block. The tempo knob is `tempo_bpm`, the `manual` toggle is
 `tempo_manual`, and the line under them names the active source and its
 effective BPM: `host`, `midi` or `manual`. In auto mode the resolver takes the
-host BPM first, then a recent
-MIDI clock, then the manual value. Turning `manual` on forces the knob. The
-algorithm block is a `P1AlgorithmBlock`:
+host BPM first, then a recent MIDI clock, then the manual value. Turning `manual`
+on forces the knob. The tempo group is centred on the multi-patch and rename row.
+The algorithm block is a `P1AlgorithmBlock`:
 
 ```cpp
 alg_.onClick = [this] { editor_.showAlgorithmPicker(); };
@@ -225,10 +225,12 @@ The ringmod card is described below.
 
 `OperatorsPage` has four `OpColumn`s. Each column has the oscillator card, the
 amplitude envelope card and the feedback envelope card. The oscillator card has
-a fixed toggle, ratio or frequency, detune, level, feedback and the wave select.
-In fixed mode the ratio knob becomes the frequency knob (0 Hz, then logarithmic
-to 20 kHz) and detune dims. The phase page's compact oscillator strip follows the
-same mode. The envelope cards draw the `P1Envelope` graph.
+ratio or frequency, detune, level, feedback, the fixed toggle and the wave select.
+The fixed toggle sits at the bottom left and the wave select sits to its right. In
+fixed mode the ratio knob becomes the frequency knob (0 Hz, then logarithmic to
+20 kHz) and detune dims. The compact oscillator strip on the phase and op LFO
+pages follows the same mode: the wave select has no caption and the fixed toggle
+sits directly underneath it. The envelope cards draw the `P1Envelope` graph.
 
 ### Operator LFOs
 
@@ -239,20 +241,25 @@ its depth knob shows the absolute ratio at the depth extreme including the
 operator detune, or the fixed Hz in fixed mode. That card is 124px tall and the two others are 113px. The page is
 separate from the operator page so the LFO cards can hold their sync row.
 
-Each `LfoCard` has a sync toggle in its bottom row. When it is on, the rate knob
-is replaced by a division knob at the same position, so the card keeps its
-height. The division list is the 27 tempo divisions. The same swap is used by
-the phase LFO, spectral LFO and part pitch LFO cards, and by the three phase-map
-clocks.
+Each LFO card has an on/off toggle in its header to the right of copy and paste.
+The LFO nodes gate their output when it is off, so the saved rate and depth stay
+in place. Each `LfoCard` also has a sync toggle in its bottom row. When it is on,
+the rate knob is replaced by a division knob at the same position, so the card
+keeps its height. The division list is the 27 tempo divisions. The same swap is
+used by the phase LFO, spectral LFO and part pitch LFO cards, and by the three
+phase-map clocks. The part pitch LFO card puts its sync toggle under the bipolar
+toggle at the right edge, which leaves the wave select a wider cell.
 
 ### Phase map
 
 `PhaseMapPage` has four operator columns. A column has the compact oscillator
-strip, a 48px `PhaseMapView` preview, the `shape` card, the `events` card, the
-`breakpoint lfo` card and the `bp x env` card. The shape card has the on switch,
-the breakpoint x and the segment count. The events card has the flip chance and
-rate, the reorder chance, rate and jump, and the drift and rate, with the
-flip/reorder/drift sync switches below. The jump sits with the reorder group.
+strip, a 68px `PhaseMapView` preview, the `shape` card, the `events` card, the
+`bp lfo` card and the `bp x env` card. The shape card has the on switch, the
+breakpoint x, the segment count, the drift and the drift rate, with the drift
+clock switch below. The events card has five knobs in one row: flip chance, flip
+rate, reorder chance, reorder rate and reorder jump, with the flip and reorder
+clock switches below. The jump sits with the reorder group. The map and the bp x
+env graph are taller because the controls are two rows shorter.
 `PhaseMapView` draws the composed transfer curve from the per-part snapshot. The
 green curve is the forward map and the purple segments are flipped. Locked
 segments are drawn at 35% opacity, order jumps are pink dashed verticals, the
@@ -260,10 +267,10 @@ fixed y boundaries are faint rules, `F` is a faint polyline, and the breakpoint
 is a pink vertical with the phase dot at the newest voice's phase. The view
 repaints only when the snapshot signature changes.
 
-The events card has a bottom row of three clock switches: flip, reorder and
-drift. Each switch swaps its own rate knob for a division knob, so the twelve
-phase clocks follow the same tempo and division model as the LFOs. The
-`breakpoint lfo` card below it has the normal LFO sync row.
+The shape and events cards carry the three clock switches: drift in the shape
+card, flip and reorder in the events card. Each switch swaps its own rate knob for
+a division knob, so the twelve phase clocks follow the same tempo and division
+model as the LFOs. The `bp lfo` card below them has the normal LFO sync row.
 
 ### Spectra a and b
 
@@ -296,15 +303,24 @@ carrier group, one level knob per pair, and one direct output toggle per carrier
 The card reflows when the algorithm changes. A one-carrier algorithm shows the
 title and `no ringmod` and no controls. A hidden pair keeps its parameter values,
 so switching back restores them. The `RingGraph` shows the two carriers, the
-pair input, the ring product and the direct output. A muted or hidden row keeps
-the parameter but does not draw the product.
+pair input, the ring product and the direct output. The graph is 128 by 62 px,
+and the original-output toggles show only the `opN` label with the track carrying
+the state, so four carriers still read cleanly. A muted or hidden row keeps the
+parameter but does not draw the product.
 
 ## Dialogs
 
 `P1Dialog` is a modal overlay with a black 72% background, a raised panel, a
-title, a close cross and a row of buttons. The dialog body is any `juce::Component`. The footer starts at 42px for one row
-of buttons and grows by 32px for each extra row. The dialog is centred in the
-canvas.
+title, a close cross and a row of buttons. The dialog body is any
+`juce::Component`. The footer starts at 42px for one row of buttons and grows by
+32px for each extra row. A second constructor takes a caller-laid-out footer, which
+the library browsers use. The dialog is centred in the canvas.
+
+The single-part library footer has four button columns: init part 1/2, rename
+part 1/2, load part 1/2 and save part 1/2. Import library and export library sit
+at the bottom left and cancel at the bottom right. The multi-patch footer uses one
+row of init multi, rename multi, load multi and save multi above the same bottom
+row.
 
 The editor uses dialogs for:
 

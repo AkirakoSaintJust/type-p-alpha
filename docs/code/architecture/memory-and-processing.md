@@ -39,8 +39,8 @@ It never shares memory with the audio callback.
 
 ## The generated state
 
-`engine/gen/dsp.h` declares one struct. Its size is **493,112 bytes** on the
-built Linux target (481.55 KiB). The field order is fixed by the generator and is
+`engine/gen/dsp.h` declares one struct. Its size is **493,280 bytes** on the
+built Linux target (481.72 KiB). The field order is fixed by the generator and is
 part of the ABI between the generated code and the engine API. The state starts
 with per-voice parameter and node fields, then adds the part-level routing and
 macro fields, the per-voice voice allocator fields, and finally the large
@@ -52,15 +52,15 @@ Representative offsets from `offsetof(type_p_alpha_state, ...)`:
 | --- | ---: | ---: | --- |
 | `op1_ph_inc_ratio` | 44,192 | 8 | the two part values of the op1 ratio parameter |
 | `voice_age` | 42,348 | 96 | the 24 voice ages |
-| `op1_osc_bank` | 84,112 | 21,760 | the spectral bank for op1 |
-| `op1_phase_map` | 105,872 | 36,864 | the phase-map pool for op1 |
-| `op1_phase_lfo_pool` | 142,736 | 21,760 | the phase LFO pool for op1 |
-| `op1_phase_env_pool` | 164,496 | 21,760 | the phase envelope pool for op1 |
-| `op4_osc_bank` | 390,544 | 21,760 | the spectral bank for op4 |
-| `voice_gate` | 492,736 | 24 | the 24 gate bytes |
-| `mono_held` | 492,832 | 256 | the two 128-note mono-held tables |
+| `op1_osc_bank` | 84,280 | 21,760 | the spectral bank for op1 |
+| `op1_phase_map` | 106,040 | 36,864 | the phase-map pool for op1 |
+| `op1_phase_lfo_pool` | 142,904 | 21,760 | the phase LFO pool for op1 |
+| `op1_phase_env_pool` | 164,664 | 21,760 | the phase envelope pool for op1 |
+| `op4_osc_bank` | 390,712 | 21,760 | the spectral bank for op4 |
+| `voice_gate` | 492,904 | 24 | the 24 gate bytes |
+| `mono_held` | 493,000 | 256 | the two 128-note mono-held tables |
 
-The four operator pools account for 408,576 bytes. The first 84,112 bytes hold
+The four operator pools account for 408,576 bytes. The first 84,280 bytes hold
 the per-voice operator state, the per-part parameters and the voice allocator.
 The last 376 bytes hold the voice gate, note, trigger, part, release and mono
 fields.
@@ -131,7 +131,7 @@ The note-on, note-off and render paths are in
 
 ## Parameter storage
 
-The manifest has 2,201 parameters. The generated `type_p_alpha_dsp_params`
+The manifest has 2,243 parameters. The generated `type_p_alpha_dsp_params`
 table stores `id`, `name`, `min`, `max`, `def`, `curve`, `rate`, `display` and
 the automatable and modulatable flags. The generated `type_p_alpha_slots` table
 stores each parameter's byte offset in the state and an optional part index:
@@ -159,7 +159,7 @@ static inline int32_t *type_p_alpha_param_slot(
 this slot. `type_p_alpha_dsp_get_param_s` reads the same slot. No parameter
 write walks a switch or copies a struct.
 
-The factory init table `type_p_alpha_init` is 4,864 bytes, 608 entries of
+The factory init table `type_p_alpha_init` is 5,200 bytes, 650 entries of
 `{uint16_t id, int32_t value}`. `type_p_alpha_dsp_state_init` first zeroes the
 whole state, then writes every parameter default from
 `type_p_alpha_dsp_params[i].def`, then applies the init entries. The init table is
@@ -310,7 +310,7 @@ window before the next chunk overwrites the tap state.
 
 `paramValues_` is an array of atomic pointers into the APVTS, one per manifest
 parameter. `lastParams_` holds the last value sent to the engine. `syncParams`
-walks all 2,201 entries, rounds the atomic float to an integer, clamps to the
+walks all 2,243 entries, rounds the atomic float to an integer, clamps to the
 manifest range, and calls `engine_.setParam` only when the value changed:
 
 ```cpp
@@ -345,7 +345,7 @@ writes the base value exactly, which is why the at-rest tests are bit-exact.
 The audio thread does no allocation in the steady state. The allocations happen
 in the constructor and in `prepareToPlay`:
 
-- `Engine` allocates the 493,112-byte state once.
+- `Engine` allocates the 493,280-byte state once.
 - `RateBridge::prepare` resizes the ring and the 128 by 1,024 kernel.
 - `directBuffer_` is 32 stereo frames.
 - `scheduled_` reserves twice the host block size plus 16.

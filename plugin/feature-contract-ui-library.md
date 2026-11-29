@@ -18,12 +18,12 @@
 - **Sound and behaviour:** the on/off switches and the mute switch read their state in
   DotGothic, so the bipolar switch reads `bipolar on` or `bipolar off` and the mute
   switch reads `active` or `mute` to the right of the track. The single parts library
-  opens on the 128-slot scroller and carries `export bank`, `import bank`,
-  `init single part 1`, `init single part 2`, `save single part 1`,
-  `save single part 2`, `load single part 1`, `load single part 2` and `cancel`, and
-  because the buttons choose the part and the action, the slot is selected first, as
-  in the multi-patch library.
-  `cancel` is the rightmost button in every dialog.
+  opens on the 128-slot scroller. Its footer has four columns: init part 1/2,
+  rename part 1/2, load part 1/2 and save part 1/2. The bottom row puts `import
+  library` and `export library` at the left and `cancel` at the right. The buttons
+  choose the part and the action, so the slot is selected first, as in the
+  multi-patch library, which uses one row of init, rename, load and save above the
+  same bottom row. `cancel` is the rightmost button in every dialog.
 - **Failure mode:** a switch clips its text, a name stops at 15 characters, the context
   menu returns, `cancel` sits on the left, the part library hides the scroller behind a
   part summary, or a saved 32-character name comes back truncated.
@@ -39,7 +39,7 @@
   accepts the `P1LIB2` layout only at this slice, since the 146, 160 and 179 layouts and the
   16-byte `P1LIB1` name field are removed. Each part and multi record grows by 17
   bytes, so a library made before `P1LIB2` needs conversion outside the plugin.
-  (The current record is version 19 and the library magic is `P1LIB3`. This is the
+  (The current record is version 22 and the library magic is `P1LIB3`. This is the
   UI-library slice.)
 - **MIDI/clock impact:** none.
 

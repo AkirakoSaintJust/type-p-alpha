@@ -30,6 +30,9 @@ constexpr int kKeyFollowParamsPerPart = 3;
  * pairs per operator. The block is appended after every earlier part parameter,
  * so a version 19 record only gains default slots at the end. */
 constexpr std::size_t kV20AppendParamsPerPart = 74;
+/* Version 22 appends one on/off switch for each LFO after the version 20
+ * rows. A version 19 record is therefore both blocks shorter. */
+constexpr std::size_t kV22AppendParamsPerPart = 21;
 
 /* The five envelope blocks that gained a slot in version 13: one pitch and one
  * feedback envelope for each operator. */
@@ -692,9 +695,11 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
     const auto newRecord = partRecordSize();
     out.assign(newRecord * kPartSlots, 0xFF);
     const auto target = static_cast<std::size_t>(partParamCount_);
-    const auto v19Count =
-        target >= kV20AppendParamsPerPart ? target - kV20AppendParamsPerPart
-                                          : target;
+    constexpr auto kAfterV19Append =
+        kV20AppendParamsPerPart + kV22AppendParamsPerPart;
+    const auto v19Count = target >= kAfterV19Append
+                              ? target - kAfterV19Append
+                              : target;
     const auto v17Count =
         v19Count >= static_cast<std::size_t>(kKeyFollowParamsPerPart)
             ? v19Count - static_cast<std::size_t>(kKeyFollowParamsPerPart)

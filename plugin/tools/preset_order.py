@@ -3,9 +3,10 @@
 """Shared preset-order rules for the parameter generators.
 
 The spec order is the part record order and the macro member id. A parameter
-added in version 20 is listed next to the control it belongs to in the manifest,
-but it must sit at the end of its part group so every pre-existing index keeps
-its position. Both `gen_params.py` and `gen_macro_targets.py` apply these rules,
+added in version 20 or 22 is listed next to the control it belongs to in the
+manifest, but it must sit at the end of its part group so every pre-existing
+index keeps its position. Version 20 rows come first, then the version 22 LFO
+on/off rows. Both `gen_params.py` and `gen_macro_targets.py` apply these rules,
 in the same order, so the spec array, the part record and the macro member ids
 agree.
 """
@@ -27,10 +28,25 @@ V20_PATTERNS = (
 
 V20_APPEND_COUNT = 74
 
+# The parameters introduced by preset version 22: one on/off per LFO.
+V22_PATTERNS = (
+    re.compile(
+        r"^op[1-4]_(trem|fblfo|dlfo|spec_lfo|phase_lfo)_on$"
+    ),
+    re.compile(r"^pitch_on$"),
+)
+
+V22_APPEND_COUNT = 21
+
 
 def is_v20_append(name: str) -> bool:
     base = name.rsplit(".", 1)[0]
     return any(pattern.match(base) for pattern in V20_PATTERNS)
+
+
+def is_v22_append(name: str) -> bool:
+    base = name.rsplit(".", 1)[0]
+    return any(pattern.match(base) for pattern in V22_PATTERNS)
 
 
 def _name(entry: object) -> str:
@@ -61,9 +77,15 @@ def reorder_v20(params: list[T]) -> list[T]:
     )
 
     def move(group: list[T]) -> list[T]:
-        appended = [entry for entry in group if is_v20_append(_name(entry))]
-        kept = [entry for entry in group if not is_v20_append(_name(entry))]
-        return kept + appended
+        appended20 = [entry for entry in group if is_v20_append(_name(entry))]
+        appended22 = [entry for entry in group if is_v22_append(_name(entry))]
+        kept = [
+            entry
+            for entry in group
+            if not is_v20_append(_name(entry))
+            and not is_v22_append(_name(entry))
+        ]
+        return kept + appended20 + appended22
 
     return (
         move(params[:p1_start])

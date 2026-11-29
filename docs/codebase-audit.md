@@ -60,7 +60,7 @@ a second implementation in a node.
 `engine/runtime/presets.h` and `presets.c` own the record layout, and the format is
 deliberately boring because it has to survive a decade of saves. A record is a
 version byte, a 33-byte name field, the body and a CRC-32, and an empty slot is
-`0xFF`. The current version is 19, the part record holds 994 values, the multi
+`0xFF`. The current version is 22, the part record holds 1,089 values, the multi
 record carries the macro block, and the library magic is `P1LIB3`. A part or patch
 name holds 32 characters. If you change the layout, bump the version and write the
 migration in the same commit, because the CRC will not save you from a mismatched
@@ -237,8 +237,8 @@ semantics, the measured evidence and a short research-progress note for the laye
 it replaced. The research pages in `docs/research/` carry the measurements of the
 discarded experiments. If a contract and this page disagree, the code and the
 current contract win, and the research page keeps the old number as history. The
-current manifest is 2,053 parameters with a 994-value part block and preset
-version 19.
+current manifest is 2,243 parameters with a 1,089-value part block and preset
+version 22.
 
 ## History
 

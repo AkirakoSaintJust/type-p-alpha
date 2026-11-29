@@ -824,6 +824,7 @@ public:
                    colour(tokens::pink)),
           env_(editor, op, part_),
           lfo_(editor, "morph lfo", params::opSpecLfoRate(op, part_),
+               params::opLfoField(op, "spec_lfo", "on", part_),
                params::opLfoField(op, "spec_lfo", "sync", part_),
                params::opLfoField(op, "spec_lfo", "division", part_),
                params::opSpecLfoDepth(op, part_),
