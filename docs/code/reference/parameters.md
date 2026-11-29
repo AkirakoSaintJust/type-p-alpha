@@ -152,7 +152,7 @@ offset by 1,068.
 | 141 | `op1.eg.d2l.p0` | `op1.eg.d2l.p0` | 0..99 | 87 | linear | block | raw | yes | no |
 | 142 | `release.p0` | `op1.eg.rel.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 143 | `op1.eg.mode.p0` | `op1.eg.mode.p0` | 0..3 | 1 | linear | block | raw | yes | no |
-| 144 | `op1_trem_rate.p0` | `op1.lfo.rate.p0` | 0..20000000 | 357914 | log | block | hz | yes | no |
+| 144 | `op1_trem_rate.p0` | `op1.lfo.rate.p0` | 0..20000000 | 0 | log | block | hz | yes | no |
 | 145 | `op1_trem_sync.p0` | `op1.lfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 146 | `op1_trem_division.p0` | `op1.lfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
 | 147 | `op1_trem_depth.p0` | `op1.lfo.depth.p0` | -99..99 | 0 | linear | block | raw | yes | no |
@@ -191,8 +191,8 @@ offset by 1,068.
 | 180 | `op1.velrate.depth.p0` | `op1.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 181 | `op1_level.p0` | `op1.tl.level.p0` | 0..99 | 75 | linear | block | raw | yes | no |
 | 182 | `op1_feedback.p0` | `op1.fb.level.p0` | -32767..32767 | 0 | linear | block | pct_bip | yes | no |
-| 183 | `op1_level_ks_lo.p0` | `op1.level_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
-| 184 | `op1_level_ks_hi.p0` | `op1.level_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
+| 183 | `op1_level_ks_lo.p0` | `op1.level_ks.lo.p0` | -100..100 | -50 | linear | block | pct_bip | yes | no |
+| 184 | `op1_level_ks_hi.p0` | `op1.level_ks.hi.p0` | -100..100 | -50 | linear | block | pct_bip | yes | no |
 | 185 | `op1_fb_ks_lo.p0` | `op1.fb_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 186 | `op1_fb_ks_hi.p0` | `op1.fb_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 187 | `op1_aenv_ks_lo.p0` | `op1.eg_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
@@ -363,7 +363,7 @@ offset by 1,068.
 | 352 | `op2.eg.d2l.p0` | `op2.eg.d2l.p0` | 0..99 | 87 | linear | block | raw | yes | no |
 | 353 | `op2.eg.rel.p0` | `op2.eg.rel.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 354 | `op2.eg.mode.p0` | `op2.eg.mode.p0` | 0..3 | 1 | linear | block | raw | yes | no |
-| 355 | `op2_trem_rate.p0` | `op2.lfo.rate.p0` | 0..20000000 | 447392 | log | block | hz | yes | no |
+| 355 | `op2_trem_rate.p0` | `op2.lfo.rate.p0` | 0..20000000 | 0 | log | block | hz | yes | no |
 | 356 | `op2_trem_sync.p0` | `op2.lfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 357 | `op2_trem_division.p0` | `op2.lfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
 | 358 | `op2_trem_depth.p0` | `op2.lfo.depth.p0` | -99..99 | 0 | linear | block | raw | yes | no |
@@ -400,7 +400,7 @@ offset by 1,068.
 | 389 | `op2.velamp.depth.p0` | `op2.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 390 | `op2.velfm.depth.p0` | `op2.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 391 | `op2.velrate.depth.p0` | `op2.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
-| 392 | `op2_level.p0` | `op2.tl.level.p0` | 0..99 | 85 | linear | block | raw | yes | no |
+| 392 | `op2_level.p0` | `op2.tl.level.p0` | 0..99 | 0 | linear | block | raw | yes | no |
 | 393 | `op2_feedback.p0` | `op2.fb.level.p0` | -32767..32767 | 0 | linear | block | pct_bip | yes | no |
 | 394 | `op2_level_ks_lo.p0` | `op2.level_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 395 | `op2_level_ks_hi.p0` | `op2.level_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
@@ -411,7 +411,7 @@ offset by 1,068.
 | 400 | `op2_level_vs.p0` | `op2.level_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 401 | `op2_fb_vs.p0` | `op2.fb_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 402 | `op2_aenv_vs.p0` | `op2.eg_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
-| 403 | `op2_mute.p0` | `op2.mute.mute.p0` | 0..1 | 0 | linear | block | onoff_inv | yes | no |
+| 403 | `op2_mute.p0` | `op2.mute.mute.p0` | 0..1 | 1 | linear | block | onoff_inv | yes | no |
 | 404 | `op2_spec_env_on.p0` | `op2.specenv.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 405 | `op2_spec_env_r1.p0` | `op2.specenv.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 406 | `op2_spec_env_r2.p0` | `op2.specenv.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
@@ -430,7 +430,7 @@ offset by 1,068.
 | 419 | `op2_spec_lfo_mode.p0` | `op2.speclfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 420 | `op2_spec_lfo_rate_fade.p0` | `op2.speclfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 421 | `op2_spec_lfo_depth_fade.p0` | `op2.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 422 | `op3_ratio.p0` | `op3.ph.inc_ratio.p0` | 32768..1048576 | 196608 | linear | block | ratio | yes | no |
+| 422 | `op3_ratio.p0` | `op3.ph.inc_ratio.p0` | 32768..1048576 | 65536 | linear | block | ratio | yes | no |
 | 423 | `op3_detune.p0` | `op3.ph.detune.p0` | -50..50 | 0 | linear | block | cent | yes | no |
 | 424 | `op3_fixed.p0` | `op3.ph.fixed.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 425 | `op3_fixed_hz.p0` | `op3.ph.fixed_hz.p0` | 0..20000 | 440 | hz0log | block | fixed_hz | yes | no |
@@ -574,7 +574,7 @@ offset by 1,068.
 | 563 | `op3.eg.d2l.p0` | `op3.eg.d2l.p0` | 0..99 | 87 | linear | block | raw | yes | no |
 | 564 | `op3.eg.rel.p0` | `op3.eg.rel.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 565 | `op3.eg.mode.p0` | `op3.eg.mode.p0` | 0..3 | 1 | linear | block | raw | yes | no |
-| 566 | `op3_trem_rate.p0` | `op3.lfo.rate.p0` | 0..20000000 | 292174 | log | block | hz | yes | no |
+| 566 | `op3_trem_rate.p0` | `op3.lfo.rate.p0` | 0..20000000 | 0 | log | block | hz | yes | no |
 | 567 | `op3_trem_sync.p0` | `op3.lfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 568 | `op3_trem_division.p0` | `op3.lfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
 | 569 | `op3_trem_depth.p0` | `op3.lfo.depth.p0` | -99..99 | 0 | linear | block | raw | yes | no |
@@ -611,9 +611,9 @@ offset by 1,068.
 | 600 | `op3.velamp.depth.p0` | `op3.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 601 | `op3.velfm.depth.p0` | `op3.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 602 | `op3.velrate.depth.p0` | `op3.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
-| 603 | `op3_level.p0` | `op3.tl.level.p0` | 0..99 | 70 | linear | block | raw | yes | no |
+| 603 | `op3_level.p0` | `op3.tl.level.p0` | 0..99 | 0 | linear | block | raw | yes | no |
 | 604 | `op3_feedback.p0` | `op3.fb.level.p0` | -32767..32767 | 0 | linear | block | pct_bip | yes | no |
-| 605 | `op3_level_ks_lo.p0` | `op3.level_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
+| 605 | `op3_level_ks_lo.p0` | `op3.level_ks.lo.p0` | -100..100 | -50 | linear | block | pct_bip | yes | no |
 | 606 | `op3_level_ks_hi.p0` | `op3.level_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 607 | `op3_fb_ks_lo.p0` | `op3.fb_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 608 | `op3_fb_ks_hi.p0` | `op3.fb_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
@@ -622,7 +622,7 @@ offset by 1,068.
 | 611 | `op3_level_vs.p0` | `op3.level_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 612 | `op3_fb_vs.p0` | `op3.fb_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 613 | `op3_aenv_vs.p0` | `op3.eg_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
-| 614 | `op3_mute.p0` | `op3.mute.mute.p0` | 0..1 | 0 | linear | block | onoff_inv | yes | no |
+| 614 | `op3_mute.p0` | `op3.mute.mute.p0` | 0..1 | 1 | linear | block | onoff_inv | yes | no |
 | 615 | `op3_spec_env_on.p0` | `op3.specenv.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 616 | `op3_spec_env_r1.p0` | `op3.specenv.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 617 | `op3_spec_env_r2.p0` | `op3.specenv.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
@@ -641,7 +641,7 @@ offset by 1,068.
 | 630 | `op3_spec_lfo_mode.p0` | `op3.speclfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 631 | `op3_spec_lfo_rate_fade.p0` | `op3.speclfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 632 | `op3_spec_lfo_depth_fade.p0` | `op3.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 633 | `op4_ratio.p0` | `op4.ph.inc_ratio.p0` | 32768..1048576 | 131072 | linear | block | ratio | yes | no |
+| 633 | `op4_ratio.p0` | `op4.ph.inc_ratio.p0` | 32768..1048576 | 65536 | linear | block | ratio | yes | no |
 | 634 | `op4_detune.p0` | `op4.ph.detune.p0` | -50..50 | 0 | linear | block | cent | yes | no |
 | 635 | `op4_fixed.p0` | `op4.ph.fixed.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 636 | `op4_fixed_hz.p0` | `op4.ph.fixed_hz.p0` | 0..20000 | 440 | hz0log | block | fixed_hz | yes | no |
@@ -785,7 +785,7 @@ offset by 1,068.
 | 774 | `op4.eg.d2l.p0` | `op4.eg.d2l.p0` | 0..99 | 87 | linear | block | raw | yes | no |
 | 775 | `op4.eg.rel.p0` | `op4.eg.rel.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 776 | `op4.eg.mode.p0` | `op4.eg.mode.p0` | 0..3 | 1 | linear | block | raw | yes | no |
-| 777 | `op4_trem_rate.p0` | `op4.lfo.rate.p0` | 0..20000000 | 340870 | log | block | hz | yes | no |
+| 777 | `op4_trem_rate.p0` | `op4.lfo.rate.p0` | 0..20000000 | 0 | log | block | hz | yes | no |
 | 778 | `op4_trem_sync.p0` | `op4.lfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 779 | `op4_trem_division.p0` | `op4.lfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
 | 780 | `op4_trem_depth.p0` | `op4.lfo.depth.p0` | -99..99 | 0 | linear | block | raw | yes | no |
@@ -822,7 +822,7 @@ offset by 1,068.
 | 811 | `op4.velamp.depth.p0` | `op4.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 812 | `op4.velfm.depth.p0` | `op4.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 813 | `op4.velrate.depth.p0` | `op4.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
-| 814 | `op4_level.p0` | `op4.tl.level.p0` | 0..99 | 85 | linear | block | raw | yes | no |
+| 814 | `op4_level.p0` | `op4.tl.level.p0` | 0..99 | 0 | linear | block | raw | yes | no |
 | 815 | `op4_feedback.p0` | `op4.fb.level.p0` | -32767..32767 | 0 | linear | block | pct_bip | yes | no |
 | 816 | `op4_level_ks_lo.p0` | `op4.level_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 817 | `op4_level_ks_hi.p0` | `op4.level_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
@@ -833,7 +833,7 @@ offset by 1,068.
 | 822 | `op4_level_vs.p0` | `op4.level_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 823 | `op4_fb_vs.p0` | `op4.fb_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 824 | `op4_aenv_vs.p0` | `op4.eg_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
-| 825 | `op4_mute.p0` | `op4.mute.mute.p0` | 0..1 | 0 | linear | block | onoff_inv | yes | no |
+| 825 | `op4_mute.p0` | `op4.mute.mute.p0` | 0..1 | 1 | linear | block | onoff_inv | yes | no |
 | 826 | `op4_spec_env_on.p0` | `op4.specenv.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 827 | `op4_spec_env_r1.p0` | `op4.specenv.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 828 | `op4_spec_env_r2.p0` | `op4.specenv.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
@@ -852,7 +852,7 @@ offset by 1,068.
 | 841 | `op4_spec_lfo_mode.p0` | `op4.speclfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 842 | `op4_spec_lfo_rate_fade.p0` | `op4.speclfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 843 | `op4_spec_lfo_depth_fade.p0` | `op4.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
-| 844 | `algorithm.p0` | `algo.algorithm.p0` | 0..11 | 5 | linear | block | raw | yes | no |
+| 844 | `algorithm.p0` | `algo.algorithm.p0` | 0..11 | 11 | linear | block | raw | yes | no |
 | 845 | `ring1_on.p0` | `route.ring1_on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 846 | `ring1_level.p0` | `route.ring1_level.p0` | 0..99 | 99 | linear | block | raw | yes | no |
 | 847 | `ring2_on.p0` | `route.ring2_on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
@@ -876,10 +876,10 @@ offset by 1,068.
 | 865 | `penv_ks_lo.p0` | `penv_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 866 | `penv_ks_hi.p0` | `penv_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 867 | `penv_vs.p0` | `penv_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
-| 868 | `pitch_rate.p0` | `plfo.rate.p0` | 0..20000000 | 447392 | log | block | hz | yes | no |
+| 868 | `pitch_rate.p0` | `plfo.rate.p0` | 0..20000000 | 0 | log | block | hz | yes | no |
 | 869 | `pitch_sync.p0` | `plfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 870 | `pitch_division.p0` | `plfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
-| 871 | `pitch_depth.p0` | `plfo.depth.p0` | -32768..32768 | 273 | linear | block | semi_lfo | yes | no |
+| 871 | `pitch_depth.p0` | `plfo.depth.p0` | -32768..32768 | 0 | linear | block | semi_lfo | yes | no |
 | 872 | `pitch_wave.p0` | `plfo.wave.p0` | 0..11 | 0 | linear | block | wave | yes | no |
 | 873 | `pitch_mode.p0` | `plfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 874 | `pitch_rate_fade.p0` | `plfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
@@ -890,8 +890,8 @@ offset by 1,068.
 | 879 | `fenv_ks_hi.p0` | `fenv_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 880 | `f1_cutoff_vs.p0` | `f1_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 881 | `fenv_vs.p0` | `fenv_vs.amount.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
-| 882 | `cutoff.p0` | `cutoff_pos.cutoff.p0` | 0..55296 | 36958 | linear | block | cutoff | yes | no |
-| 883 | `res.p0` | `lp.res.p0` | 0..41942 | 16000 | linear | block | pct | yes | no |
+| 882 | `cutoff.p0` | `cutoff_pos.cutoff.p0` | 0..55296 | 55296 | linear | block | cutoff | yes | no |
+| 883 | `res.p0` | `lp.res.p0` | 0..41942 | 0 | linear | block | pct | yes | no |
 | 884 | `lp.comp.p0` | `lp.comp.p0` | -32768..32767 | 7209 | linear | block | raw | yes | no |
 | 885 | `filter_type.p0` | `lp.mode.p0` | 0..2 | 0 | linear | block | filter | yes | no |
 | 886 | `filter_on.p0` | `lp.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |

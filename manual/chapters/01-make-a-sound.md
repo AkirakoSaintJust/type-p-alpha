@@ -1,17 +1,16 @@
 # 01 · Make a sound
 
-<p class="lede">Type P.α starts with four sine operators. Hold middle C and you'll
-hear all four at once. I'll start with one sound and shape it with the controls
-you'll use in every patch.</p>
+<p class="lede">Type P.α starts with one sine operator. Hold middle C and you'll
+hear a single sine. I'll start with that one sound, add a second carrier, and shape
+them with the controls you'll use in every patch.</p>
 
 ## The init patch
 
-Load the init patch (the default patch) and hold middle C. You'll hear four sines together: two at the
-note, one an octave and a fifth above, and one an octave above. The four operators
-are all carriers, so their outputs add rather than modulate each other, which is
-why the init patch sounds like an interval rather than a single timbre, and I've
-left the algorithm there for now because I want you to hear the operators as
-pitches before they become modulators. No filter yet.
+Load the init patch (the default patch) and hold middle C. You'll hear one sine at
+the note. The algorithm is the all-carrier one, so every operator can reach the
+output directly, but operators 2 to 4 are muted and part 2 is silent. That gives
+you a clean starting point and leaves the four carriers ready when you want to add
+a second pitch. No filter yet: the cutoff is open at 20 kHz and the resonance is 0.
 
 Each operator card carries the same controls:
 
@@ -25,43 +24,38 @@ Each operator card carries the same controls:
 
 <figure>
 <img src="figures/editor-operator-envs.png" alt="The operator envs page, with four operator cards.">
-<figcaption>The operator envs page. The four cards carry the oscillator, the level, the feedback and the amplitude envelope. The init patch uses all four as carriers.</figcaption>
+<figcaption>The operator envs page. The four cards carry the oscillator, the level, the feedback and the amplitude envelope. The init patch starts with operator 1 as the only active carrier; the other three are muted.</figcaption>
 </figure>
 
 <div class="patch-card">
-<h3>Init, four sines</h3>
+<h3>Init, one sine</h3>
 <table>
 <thead><tr><th>Operator</th><th>Ratio</th><th>Level</th><th>Waveform</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>1.00</td><td>75</td><td>sine</td></tr>
-<tr><td>2</td><td>1.00</td><td>85</td><td>sine</td></tr>
-<tr><td>3</td><td>3.00</td><td>70</td><td>sine</td></tr>
-<tr><td>4</td><td>2.00</td><td>85</td><td>sine</td></tr>
 </tbody>
 </table>
-<p>The filter is off and the amplitude envelopes are at their defaults.</p>
+<p>Operators 2 to 4 are muted at level 0, part 2 is silent, and the filter is off
+at 20 kHz with 0 percent resonance.</p>
 </div>
 
 ## One operator
 
-Set the level of operators 2, 3 and 4 to 0. The chord is gone, and what's left is
-a single sine at the note. I'd start every new patch this way, because every
-addition after it is audible.
-
-Raise operator 1's level to 99 and listen. The level is the operator's output
-level before the carrier sum, so on a carrier it changes the mix, and on a
-modulator it changes the timbre.
+The single sine at the note is the whole init patch. Raise operator 1's level to
+99 and listen. The level is the operator's output level before the carrier sum, so
+on a carrier it changes the mix, and on a modulator it changes the timbre.
 
 ## Add a fifth
 
-Set operator 4's level back to 85 and its ratio to 1.50. The sine at the fifth
+Unmute operator 4, set its level to 85 and its ratio to 1.50. The sine at the fifth
 joins the note. A ratio of 1.50 is the perfect fifth above the note, and the two
 operators together sound like an interval rather than a chord. A fifth, then. I like this pair
 because it's the smallest change that makes a two-operator patch sound
 intentional.
 
-Change operator 3's ratio to 2.00 and its level to 60. The octave thickens the top
-without adding a new pitch class. On a carrier algorithm the ratio is a pitch
+Unmute operator 3, then set its ratio to 2.00 and its level to 60. The octave
+thickens the top without adding a new pitch class. On a carrier algorithm the
+ratio is a pitch
 control. In the next chapter the same ratio becomes a timbre control when the
 operator modulates another one.
 
@@ -116,8 +110,8 @@ why the graph is a check on your ears rather than a decoration. The shape tells 
 
 ## Let the filter in
 
-Open the **part fx/mod** page and switch the filter on. The cutoff sits at about
-909 Hz, the resonance at 38 percent, and the filter is after the four operators.
+Open the **part fx/mod** page and switch the filter on. The cutoff sits at
+20 kHz, the resonance at 0 percent, and the filter is after the four operators.
 Lower the cutoff and the top of the sound closes. Raise the resonance and the
 corner becomes a peak.
 

@@ -7,7 +7,6 @@
 
 #include <juce_audio_utils/juce_audio_utils.h>
 
-#include "CutoffLaw.h"
 #include "MacroLaw.h"
 #include "MacroTargets.h"
 #include "PluginEditor.h"
@@ -20,9 +19,6 @@ namespace {
 constexpr double kCoreRate = 48000.0;
 constexpr int kControlBlock = 32;
 constexpr int kStateVersion = 16;
-/* The state version whose cutoff values already use the current law. A later
- * version bump must not run the cutoff conversion again. */
-constexpr int kCutoffLawStateVersion = 5;
 /* Layout 5 inserts the macros page at 1, so every later page moves up one. */
 constexpr int kUiPageLayout = 5;
 /* Layout 4 inserted op phasemap at 4, which moved the three spectral pages. */
@@ -381,7 +377,11 @@ TypePAlphaAudioProcessor::createLayout()
     for (const auto& spec : kP1ParamSpecs) {
         const int low = spec.min;
         const int high = spec.max > spec.min ? spec.max : spec.min + 1;
-        const int def = juce::jlimit(low, high, spec.def);
+        /* The factory init patch is one part. Part 2 stays silent until the
+         * player raises its level or loads a multi that uses it. */
+        const int def = juce::jlimit(
+            low, high,
+            juce::String(spec.id) == "level.p1" ? 0 : spec.def);
         const auto display = juce::String(spec.display);
         /* A fixed frequency is 0 at the bottom, then logarithmic from 1 Hz to
          * 20 kHz, so the low end stays easy to set and 0 is an exact stop. */
@@ -1092,8 +1092,8 @@ LibrarySaveResult TypePAlphaAudioProcessor::saveLibrary()
     }
 
     juce::MemoryBlock data;
-    p1::PresetStore disk(kP1PartParamCount, kP1PartCount, p1::partParamDefaults(),
-                         kP1PartCutoffIndex);
+    p1::PresetStore disk(kP1PartParamCount, kP1PartCount,
+                         p1::partParamDefaults());
     configurePresetStore(disk);
     if (!file.loadFileAsData(data) ||
         !disk.loadLibrary(static_cast<const uint8_t*>(data.getData()),
@@ -1179,18 +1179,12 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
     const int loadedVersion = static_cast<int>(state.getProperty("stateVersion", 0));
     const bool insertionMigration =
         loadedVersion < kInsertionStateVersion;
-    if (loadedVersion < kCutoffLawStateVersion || insertionMigration ||
-        loadedVersion < kAlgorithmStateVersion) {
+    if (insertionMigration || loadedVersion < kAlgorithmStateVersion) {
         for (int i = 0; i < state.getNumChildren(); ++i) {
             auto child = state.getChild(i);
             if (!child.hasType("PARAM"))
                 continue;
             const auto id = child.getProperty("id").toString();
-            if (loadedVersion < kCutoffLawStateVersion &&
-                (id == "cutoff.p0" || id == "cutoff.p1")) {
-                const int old = static_cast<int>(child.getProperty("value"));
-                child.setProperty("value", p1::cutoffOldToNew(old), nullptr);
-            }
             if (insertionMigration) {
                 const int old = static_cast<int>(child.getProperty("value"));
                 if (id == "algorithm.p0" || id == "algorithm.p1") {

@@ -66,10 +66,10 @@ first.
 | panel | `#070707` | section and operator fill |
 | popup | `#1b1b1b` | dialogs, popovers |
 | line | `#1c1c1c` | hairlines inside dark surfaces |
-| lineStrong | `#2e2e2e` | structural dividers, control borders |
+| lineStrong | `#4a4a4a` | structural dividers, control borders |
 | text | `#d2d2d2` | body text |
-| dim | `#7d7d7d` | labels, secondary text |
-| faint | `#4a4a4a` | hints, captions, inactive edges |
+| dim | `#adadad` | labels, secondary text |
+| faint | `#7d7d7d` | hints, captions, inactive edges |
 | white | `#ffffff` | dialog text, modulator blocks, high-contrast marks |
 | pink | `#ff2e7e` | brand dot, carriers, primary values, active tab, unmuted tile |
 | pinkBright | `#ff4d94` | knob values, hover on pink |

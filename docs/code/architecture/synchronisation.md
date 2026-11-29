@@ -178,7 +178,7 @@ save. The embedded snapshot is restored only by an explicit action.
 
 The state migration chain is:
 
-- version 5: the cutoff law conversion.
+- cutoff positions are stored raw; version 5 is not converted.
 - version 15: the half-square waveform and the two inserted algorithms remap
   `5→6`, `6→7`, `7→9` and `11→12`, `12→13`, `13→14`.
 - version 16: the two newer algorithms remap `4→5`, `5→6`, `6→8`, `7→10`,

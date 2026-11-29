@@ -26,15 +26,15 @@ BLOCK = 32
 
 # The VCF's log cutoff position. The engine stores a position from 0 to
 # FILTER_POS_MAX over FILTER_OCTAVES octaves, from FILTER_HZ_MIN to
-# FILTER_HZ_MIN * 2 ** FILTER_OCTAVES. The 257-entry table gives the per-stage
-# one-pole coefficient at every 1/256 of the range, and the last entry is clamped
-# at FILTER_COEFF_MAX, the highest coefficient the four-pole feedback loop takes
-# without a parasitic oscillation.
+# FILTER_HZ_MAX. The 257-entry table gives the per-stage one-pole coefficient at
+# every 1/256 of the range. The top coefficient is 60,755 at 20 kHz on the
+# 48 kHz core, so the clamp stays just above it.
 FILTER_POS_MAX = 55296
-FILTER_OCTAVES = 12.0
 FILTER_HZ_MIN = 3.5
+FILTER_HZ_MAX = 20000.0
+FILTER_OCTAVES = math.log2(FILTER_HZ_MAX / FILTER_HZ_MIN)
 FILTER_STEPS = 256
-FILTER_COEFF_MAX = 55296
+FILTER_COEFF_MAX = 60756
 
 
 def q15(x: float) -> int:

@@ -30,7 +30,7 @@ definition. An empty description means the declaration has no leading comment.
 | `p1_rate_coeff` | global | `engine/gen/math_tables.h:134` | `static const int32_t p1_rate_coeff[100] = { 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 13, 13, 14, 15, 16, 17,...` |  |
 | `p1_rate_coeff_r3` | global | `engine/gen/math_tables.h:150` | `static const int32_t p1_rate_coeff_r3[100] = { 2, 3, 4, 4, 5, 5, 6, 6, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18, 20, 22...` |  |
 | `p1_level_gain` | global | `engine/gen/math_tables.h:166` | `static const int32_t p1_level_gain[100] = { 0, 7, 8, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 21, 23, 25, 28, 30, 33...` |  |
-| `p1_filter_g_q16` | global | `engine/gen/math_tables.h:182` | `static const int32_t p1_filter_g_q16[257] = { 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 42, 43, 44, 46, 47, 49, 50, 52,...` |  |
+| `p1_filter_g_q16` | global | `engine/gen/math_tables.h:182` | `static const int32_t p1_filter_g_q16[257] = { 30, 31, 32, 33, 34, 36, 37, 38, 39, 41, 42, 44, 45, 47, 48, 50, 52, 53,...` |  |
 | `p1_naive_wave` | global | `engine/gen/naive_wave.h:14` | `static const int16_t p1_naive_wave[14336] = { -2080, -6148, -10135, -13987, -17656, -21096, -24269, -27140, -29683, -...` |  |
 | `p1_naive_base` | global | `engine/gen/naive_wave.h:913` | `static const uint8_t p1_naive_base[4] = { 0, 6, 7, 8, }` |  |
 | `table_routing` | global | `engine/gen/tables.c:4` | `const int16_t table_routing[240] = { 0, 0, 0, 0, 32767, 0, 0, 0, 0, 32767, 0, 0, 0, 0, 32767, 0, 0, 0, 0, 32767, 0, 0...` |  |
@@ -677,10 +677,10 @@ definition. An empty description means the declaration has no leading comment.
 | `p1_wave_base` | global | `engine/gen/wavetable.h:2962` | `static const uint8_t p1_wave_base[14] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 19, 28, 37, }` |  |
 | `P1_MATH_INLINE` | macro | `engine/hal/p1_math.h:17` | `#define P1_MATH_INLINE static inline __attribute__((always_inline))` | These helpers belong in the hot loop, so they are always inline. The plugin host inlines them at the call site. |
 | `p1_division_q16` | global | `engine/hal/p1_math.h:212` | `static const uint32_t p1_division_q16[27] = { 8192u, 5461u, 12288u, /* 2/1, 2/1., 2/1T */ 16384u, 10923u, 24576u, /* ...` | The 27 tempo divisions in Q16 cycles per quarter-note beat: 2/1, 1/1, 1/2, 1/4, 1/8, 1/16, 1/32, 1/64 and 1/128, each straight, dotted and triplet. Index 9 is 1/4 straight, the default. A synced LFO phase increment is `bpm_q16 * p1_division_q16[division] / 2880000`, because 60 * 48000 * 65536 / 2^32 cancels to 2,880,000. |
-| `p1_fft_alloc` | macro | `engine/hal/p1_math.h:388` | `#define p1_fft_alloc(nfft, inverse, mem, lenmem) kiss_fft_alloc(nfft, inverse, mem, lenmem)` |  |
-| `p1_fft` | macro | `engine/hal/p1_math.h:389` | `#define p1_fft(cfg, in, out) kiss_fft(cfg, in, out)` |  |
-| `p1_fft_free` | macro | `engine/hal/p1_math.h:390` | `#define p1_fft_free kiss_fft_free` |  |
-| `p1_fft_next_fast_size` | macro | `engine/hal/p1_math.h:391` | `#define p1_fft_next_fast_size kiss_fft_next_fast_size` |  |
+| `p1_fft_alloc` | macro | `engine/hal/p1_math.h:387` | `#define p1_fft_alloc(nfft, inverse, mem, lenmem) kiss_fft_alloc(nfft, inverse, mem, lenmem)` |  |
+| `p1_fft` | macro | `engine/hal/p1_math.h:388` | `#define p1_fft(cfg, in, out) kiss_fft(cfg, in, out)` |  |
+| `p1_fft_free` | macro | `engine/hal/p1_math.h:389` | `#define p1_fft_free kiss_fft_free` |  |
+| `p1_fft_next_fast_size` | macro | `engine/hal/p1_math.h:390` | `#define p1_fft_next_fast_size kiss_fft_next_fast_size` |  |
 | `P1_SPEC_PARTS` | macro | `engine/hal/spectral.h:21` | `#define P1_SPEC_PARTS 2` |  |
 | `P1_SPEC_HARMONICS` | macro | `engine/hal/spectral.h:22` | `#define P1_SPEC_HARMONICS 64` |  |
 | `P1_SPEC_SIZE` | macro | `engine/hal/spectral.h:23` | `#define P1_SPEC_SIZE 256` |  |
@@ -700,21 +700,20 @@ definition. An empty description means the declaration has no leading comment.
 | `PART_BANK_SLOT` | macro | `engine/runtime/presets.c:240` | `#define PART_BANK_SLOT 0u /* the part bank starts at flash slot 0, the multi bank follows */` |  |
 | `PRESET_NAME_LEN` | macro | `engine/runtime/presets.h:14` | `#define PRESET_NAME_LEN 33u` |  |
 | `PRESET_VERSION` | macro | `engine/runtime/presets.h:15` | `#define PRESET_VERSION 21u` |  |
-| `PRESET_CUTOFF_LAW_VERSION` | macro | `engine/runtime/presets.h:18` | `#define PRESET_CUTOFF_LAW_VERSION 7u` | The version that introduced the current cutoff law. A record older than this needs `cutoffOldToNew`. Version 7 and later already carry the new position. |
-| `PRESET_EMPTY` | macro | `engine/runtime/presets.h:19` | `#define PRESET_EMPTY 0xFFu` |  |
-| `PRESET_PART_SLOTS` | macro | `engine/runtime/presets.h:25` | `#define PRESET_PART_SLOTS 128u` | The logical slot counts: 128 single-part slots + 64 multi-patch slots. Each bank is a contiguous byte array chunked across storage slots (a record never straddles a slot boundary). `PRESET_SLOT_MAX` is the storage slot byte ceiling, mirrored here so the host build can compile presets.c. The part record is sized from the part parameter count, and the multi record fits all 64 slots in one. |
-| `PRESET_MULTI_SLOTS` | macro | `engine/runtime/presets.h:26` | `#define PRESET_MULTI_SLOTS 64u` |  |
-| `PRESET_SLOT_MAX` | macro | `engine/runtime/presets.h:27` | `#define PRESET_SLOT_MAX 16372u` |  |
-| `SYNTH_PARAM_MAX` | macro | `engine/runtime/presets.h:31` | `#define SYNTH_PARAM_MAX 256u` | The per-part timbre param cap: the preset apply buffers are sized to this, so a synth's `SYNTH_N_PARAMS` must stay under it. |
-| `PP_RECORD` | macro | `engine/runtime/presets.h:33` | `#define PP_RECORD(N) (1u + PRESET_NAME_LEN + (N) * 4u + 4u)` |  |
-| `PRESET_MACRO_COUNT` | macro | `engine/runtime/presets.h:37` | `#define PRESET_MACRO_COUNT 6u` | The six patch macros: 54 int32 values and six name fields, appended to the multi record. The old record size stays available so a library written before the macro block still loads. |
-| `PRESET_MACRO_PARAMS` | macro | `engine/runtime/presets.h:38` | `#define PRESET_MACRO_PARAMS 54u` |  |
-| `PRESET_MACRO_BYTES` | macro | `engine/runtime/presets.h:39` | `#define PRESET_MACRO_BYTES (PRESET_MACRO_PARAMS * 4u + PRESET_MACRO_COUNT * PRESET_NAME_LEN)` |  |
-| `MP_RECORD` | macro | `engine/runtime/presets.h:40` | `#define MP_RECORD(P) (1u + PRESET_NAME_LEN + (P) + (P) * 5u * 4u + PRESET_MACRO_BYTES + 4u)` |  |
-| `MP_RECORD_OLD` | macro | `engine/runtime/presets.h:41` | `#define MP_RECORD_OLD(P) (1u + PRESET_NAME_LEN + (P) + (P) * 5u * 4u + 4u)` |  |
-| `ST_RECORD` | macro | `engine/runtime/presets.h:42` | `#define ST_RECORD (1u + 4u + 4u + 4u)` |  |
-| `PP_BANK` | macro | `engine/runtime/presets.h:43` | `#define PP_BANK(N) (PRESET_PART_SLOTS * PP_RECORD(N))` |  |
-| `MP_BANK` | macro | `engine/runtime/presets.h:44` | `#define MP_BANK(P) (PRESET_MULTI_SLOTS * MP_RECORD(P))` |  |
+| `PRESET_EMPTY` | macro | `engine/runtime/presets.h:16` | `#define PRESET_EMPTY 0xFFu` |  |
+| `PRESET_PART_SLOTS` | macro | `engine/runtime/presets.h:22` | `#define PRESET_PART_SLOTS 128u` | The logical slot counts: 128 single-part slots + 64 multi-patch slots. Each bank is a contiguous byte array chunked across storage slots (a record never straddles a slot boundary). `PRESET_SLOT_MAX` is the storage slot byte ceiling, mirrored here so the host build can compile presets.c. The part record is sized from the part parameter count, and the multi record fits all 64 slots in one. |
+| `PRESET_MULTI_SLOTS` | macro | `engine/runtime/presets.h:23` | `#define PRESET_MULTI_SLOTS 64u` |  |
+| `PRESET_SLOT_MAX` | macro | `engine/runtime/presets.h:24` | `#define PRESET_SLOT_MAX 16372u` |  |
+| `SYNTH_PARAM_MAX` | macro | `engine/runtime/presets.h:28` | `#define SYNTH_PARAM_MAX 256u` | The per-part timbre param cap: the preset apply buffers are sized to this, so a synth's `SYNTH_N_PARAMS` must stay under it. |
+| `PP_RECORD` | macro | `engine/runtime/presets.h:30` | `#define PP_RECORD(N) (1u + PRESET_NAME_LEN + (N) * 4u + 4u)` |  |
+| `PRESET_MACRO_COUNT` | macro | `engine/runtime/presets.h:34` | `#define PRESET_MACRO_COUNT 6u` | The six patch macros: 54 int32 values and six name fields, appended to the multi record. The old record size stays available so a library written before the macro block still loads. |
+| `PRESET_MACRO_PARAMS` | macro | `engine/runtime/presets.h:35` | `#define PRESET_MACRO_PARAMS 54u` |  |
+| `PRESET_MACRO_BYTES` | macro | `engine/runtime/presets.h:36` | `#define PRESET_MACRO_BYTES (PRESET_MACRO_PARAMS * 4u + PRESET_MACRO_COUNT * PRESET_NAME_LEN)` |  |
+| `MP_RECORD` | macro | `engine/runtime/presets.h:37` | `#define MP_RECORD(P) (1u + PRESET_NAME_LEN + (P) + (P) * 5u * 4u + PRESET_MACRO_BYTES + 4u)` |  |
+| `MP_RECORD_OLD` | macro | `engine/runtime/presets.h:38` | `#define MP_RECORD_OLD(P) (1u + PRESET_NAME_LEN + (P) + (P) * 5u * 4u + 4u)` |  |
+| `ST_RECORD` | macro | `engine/runtime/presets.h:39` | `#define ST_RECORD (1u + 4u + 4u + 4u)` |  |
+| `PP_BANK` | macro | `engine/runtime/presets.h:40` | `#define PP_BANK(N) (PRESET_PART_SLOTS * PP_RECORD(N))` |  |
+| `MP_BANK` | macro | `engine/runtime/presets.h:41` | `#define MP_BANK(P) (PRESET_MULTI_SLOTS * MP_RECORD(P))` |  |
 | `SYNTH_CC_NONE` | macro | `engine/runtime/synth_midi.h:18` | `#define SYNTH_CC_NONE 0xFFFFu` |  |
 | `ROOT` | module constant | `manual/build.py:19` | `ROOT = Path(__file__).resolve().parents[1]` |  |
 | `MANUAL` | module constant | `manual/build.py:20` | `MANUAL = ROOT / "manual"` |  |
@@ -794,15 +793,14 @@ definition. An empty description means the declaration has no leading comment.
 | `kHeight` | global | `plugin/juce/PluginEditor.cpp:15` | `constexpr int kHeight = 985` |  |
 | `p1` | alias | `plugin/juce/PluginEditor.cpp:420` | `using namespace p1` |  |
 | `ui` | alias | `plugin/juce/PluginEditor.cpp:421` | `using namespace p1::ui` |  |
-| `kCoreRate` | global | `plugin/juce/PluginProcessor.cpp:20` | `constexpr double kCoreRate = 48000.0` |  |
-| `kControlBlock` | global | `plugin/juce/PluginProcessor.cpp:21` | `constexpr int kControlBlock = 32` |  |
-| `kStateVersion` | global | `plugin/juce/PluginProcessor.cpp:22` | `constexpr int kStateVersion = 16` |  |
-| `kCutoffLawStateVersion` | global | `plugin/juce/PluginProcessor.cpp:25` | `constexpr int kCutoffLawStateVersion = 5` | The state version whose cutoff values already use the current law. A later version bump must not run the cutoff conversion again. |
-| `kUiPageLayout` | global | `plugin/juce/PluginProcessor.cpp:27` | `constexpr int kUiPageLayout = 5` | Layout 5 inserts the macros page at 1, so every later page moves up one. |
-| `kPhaseMapPageLayout` | global | `plugin/juce/PluginProcessor.cpp:29` | `constexpr int kPhaseMapPageLayout = 4` | Layout 4 inserted op phasemap at 4, which moved the three spectral pages. |
-| `kIntToFloat` | global | `plugin/juce/PluginProcessor.cpp:30` | `constexpr float kIntToFloat = 1.0f / 32768.0f` |  |
-| `kInsertionStateVersion` | global | `plugin/juce/PluginProcessor.cpp:34` | `constexpr int kInsertionStateVersion = 15` | The state version that inserted the half square and the two algorithms. A later version bump must not shift the stored values again. |
-| `kAlgorithmStateVersion` | global | `plugin/juce/PluginProcessor.cpp:37` | `constexpr int kAlgorithmStateVersion = 16` | The state version whose algorithm values are in the 12-algorithm order. A later version bump must not shift them again. |
+| `kCoreRate` | global | `plugin/juce/PluginProcessor.cpp:19` | `constexpr double kCoreRate = 48000.0` |  |
+| `kControlBlock` | global | `plugin/juce/PluginProcessor.cpp:20` | `constexpr int kControlBlock = 32` |  |
+| `kStateVersion` | global | `plugin/juce/PluginProcessor.cpp:21` | `constexpr int kStateVersion = 16` |  |
+| `kUiPageLayout` | global | `plugin/juce/PluginProcessor.cpp:23` | `constexpr int kUiPageLayout = 5` | Layout 5 inserts the macros page at 1, so every later page moves up one. |
+| `kPhaseMapPageLayout` | global | `plugin/juce/PluginProcessor.cpp:25` | `constexpr int kPhaseMapPageLayout = 4` | Layout 4 inserted op phasemap at 4, which moved the three spectral pages. |
+| `kIntToFloat` | global | `plugin/juce/PluginProcessor.cpp:26` | `constexpr float kIntToFloat = 1.0f / 32768.0f` |  |
+| `kInsertionStateVersion` | global | `plugin/juce/PluginProcessor.cpp:30` | `constexpr int kInsertionStateVersion = 15` | The state version that inserted the half square and the two algorithms. A later version bump must not shift the stored values again. |
+| `kAlgorithmStateVersion` | global | `plugin/juce/PluginProcessor.cpp:33` | `constexpr int kAlgorithmStateVersion = 16` | The state version whose algorithm values are in the 12-algorithm order. A later version bump must not shift them again. |
 | `processBlock` | alias | `plugin/juce/PluginProcessor.h:58` | `using juce::AudioProcessor::processBlock` |  |
 | `kTempoParamID` | global | `plugin/juce/TempoTracker.h:6` | `inline constexpr const char* kTempoParamID = "tempo_bpm"` |  |
 | `kTempoManualParamID` | global | `plugin/juce/TempoTracker.h:7` | `inline constexpr const char* kTempoManualParamID = "tempo_manual"` |  |
@@ -814,18 +812,19 @@ definition. An empty description means the declaration has no leading comment.
 | `kVolumeFloorDb` | global | `plugin/juce/VolumeLaw.h:16` | `inline constexpr double kVolumeFloorDb = -60.0` |  |
 | `kVolumeCeilingDb` | global | `plugin/juce/VolumeLaw.h:17` | `inline constexpr double kVolumeCeilingDb = 12.0` |  |
 | `kVolumeParamID` | global | `plugin/juce/VolumeLaw.h:21` | `inline constexpr const char* kVolumeParamID = "output_volume"` | The host parameter id. It sits outside the manifest because the volume trims the plugin output rather than a patch or a part. |
-| `kCutoffPositionMax` | global | `plugin/preset/CutoffLaw.h:15` | `inline constexpr int32_t kCutoffPositionMax = 55296` |  |
-| `kCutoffMinHz` | global | `plugin/preset/CutoffLaw.h:16` | `inline constexpr double kCutoffMinHz = 3.5` |  |
-| `kCutoffOctaves` | global | `plugin/preset/CutoffLaw.h:17` | `inline constexpr double kCutoffOctaves = 12.0` |  |
-| `kCutoffPi` | global | `plugin/preset/CutoffLaw.h:18` | `inline constexpr double kCutoffPi = 3.14159265358979323846` |  |
-| `kPhaseParamsPerPart` | global | `plugin/preset/PresetStore.cpp:19` | `constexpr int kPhaseParamsPerPart = 116` | The version 16 phase block: 29 parameters for each of the four operators. |
-| `kRingmodParamsPerPart` | global | `plugin/preset/PresetStore.cpp:23` | `constexpr int kRingmodParamsPerPart = 10` | The version 17 ringmod block: three pair on/off, three pair levels and four direct carrier gates. |
-| `kKeyFollowParamsPerPart` | global | `plugin/preset/PresetStore.cpp:28` | `constexpr int kKeyFollowParamsPerPart = 3` | The version 18 key-follow block: the breakpoint and the key/velocity on/off switches are part parameters now. They are appended after every earlier part parameter, so old records only gain three default slots at the end. |
-| `kV20AppendParamsPerPart` | global | `plugin/preset/PresetStore.cpp:34` | `constexpr std::size_t kV20AppendParamsPerPart = 74` | The version 20 block: four fixed/fixed_hz pairs, five LFO sync/division pairs per operator plus the pitch LFO pair, and three phase-clock sync/division pairs per operator. The block is appended after every earlier part parameter, so a version 19 record only gains default slots at the end. |
-| `kOffsetEnvelopeBlocks` | global | `plugin/preset/PresetStore.cpp:38` | `constexpr int kOffsetEnvelopeBlocks = 5` | The five envelope blocks that gained a slot in version 13: one pitch and one feedback envelope for each operator. |
-| `kFilterEnvelopeGrow` | global | `plugin/preset/PresetStore.cpp:45` | `constexpr int kFilterEnvelopeGrow = 2` | The five absolute envelope blocks that changed for version 14: the filter envelope and one spectral envelope for each operator. The spectral blocks grew from seven rates and levels to ten, netting two slots after the separate depth was removed. The filter block grew from eight to ten in the following step and kept its version byte. |
-| `kSpecEnvelopeGrow` | global | `plugin/preset/PresetStore.cpp:46` | `constexpr int kSpecEnvelopeGrow = 2` |  |
-| `kVersion13SpecDepthToBlock` | global | `plugin/preset/PresetStore.cpp:49` | `constexpr int kVersion13SpecDepthToBlock = 46` | In the version 13 layout the spectral depth sits 46 slots before the r1 of its rate block. Version 14 moved the depth into the block as `on`. |
+| `kCutoffPositionMax` | global | `plugin/preset/CutoffLaw.h:13` | `inline constexpr int32_t kCutoffPositionMax = 55296` |  |
+| `kCutoffMinHz` | global | `plugin/preset/CutoffLaw.h:14` | `inline constexpr double kCutoffMinHz = 3.5` |  |
+| `kCutoffMaxHz` | global | `plugin/preset/CutoffLaw.h:15` | `inline constexpr double kCutoffMaxHz = 20000.0` |  |
+| `kCutoffOctaves` | global | `plugin/preset/CutoffLaw.h:16` | `inline constexpr double kCutoffOctaves = 12.480357457491845` |  |
+| `kCutoffPi` | global | `plugin/preset/CutoffLaw.h:17` | `inline constexpr double kCutoffPi = 3.14159265358979323846` |  |
+| `kPhaseParamsPerPart` | global | `plugin/preset/PresetStore.cpp:17` | `constexpr int kPhaseParamsPerPart = 116` | The version 16 phase block: 29 parameters for each of the four operators. |
+| `kRingmodParamsPerPart` | global | `plugin/preset/PresetStore.cpp:21` | `constexpr int kRingmodParamsPerPart = 10` | The version 17 ringmod block: three pair on/off, three pair levels and four direct carrier gates. |
+| `kKeyFollowParamsPerPart` | global | `plugin/preset/PresetStore.cpp:26` | `constexpr int kKeyFollowParamsPerPart = 3` | The version 18 key-follow block: the breakpoint and the key/velocity on/off switches are part parameters now. They are appended after every earlier part parameter, so old records only gain three default slots at the end. |
+| `kV20AppendParamsPerPart` | global | `plugin/preset/PresetStore.cpp:32` | `constexpr std::size_t kV20AppendParamsPerPart = 74` | The version 20 block: four fixed/fixed_hz pairs, five LFO sync/division pairs per operator plus the pitch LFO pair, and three phase-clock sync/division pairs per operator. The block is appended after every earlier part parameter, so a version 19 record only gains default slots at the end. |
+| `kOffsetEnvelopeBlocks` | global | `plugin/preset/PresetStore.cpp:36` | `constexpr int kOffsetEnvelopeBlocks = 5` | The five envelope blocks that gained a slot in version 13: one pitch and one feedback envelope for each operator. |
+| `kFilterEnvelopeGrow` | global | `plugin/preset/PresetStore.cpp:43` | `constexpr int kFilterEnvelopeGrow = 2` | The five absolute envelope blocks that changed for version 14: the filter envelope and one spectral envelope for each operator. The spectral blocks grew from seven rates and levels to ten, netting two slots after the separate depth was removed. The filter block grew from eight to ten in the following step and kept its version byte. |
+| `kSpecEnvelopeGrow` | global | `plugin/preset/PresetStore.cpp:44` | `constexpr int kSpecEnvelopeGrow = 2` |  |
+| `kVersion13SpecDepthToBlock` | global | `plugin/preset/PresetStore.cpp:47` | `constexpr int kVersion13SpecDepthToBlock = 46` | In the version 13 layout the spectral depth sits 46 slots before the r1 of its rate block. Version 14 moved the depth into the block as `on`. |
 | `kRate` | global | `plugin/tests/additive_bench.cpp:24` | `constexpr int kRate = 48000` |  |
 | `kVoices` | global | `plugin/tests/additive_bench.cpp:25` | `constexpr int kVoices = 24` |  |
 | `kOperators` | global | `plugin/tests/additive_bench.cpp:26` | `constexpr int kOperators = 4` |  |
@@ -941,7 +940,7 @@ definition. An empty description means the declaration has no leading comment.
 | `failures` | global | `plugin/tests/plugin_smoke.cpp:30` | `int failures = 0` |  |
 | `kFrames` | global | `plugin/tests/plugin_stability.cpp:17` | `constexpr int kFrames = 256` |  |
 | `failures` | global | `plugin/tests/plugin_stability.cpp:18` | `int failures = 0` |  |
-| `failures` | global | `plugin/tests/preset_smoke.cpp:23` | `int failures = 0` |  |
+| `failures` | global | `plugin/tests/preset_smoke.cpp:22` | `int failures = 0` |  |
 | `kCoreRate` | global | `plugin/tests/rate_bridge_test.cpp:14` | `constexpr double kCoreRate = 48000.0` |  |
 | `kPi` | global | `plugin/tests/rate_bridge_test.cpp:15` | `constexpr double kPi = 3.14159265358979323846` |  |
 | `kAmplitude` | global | `plugin/tests/rate_bridge_test.cpp:16` | `constexpr double kAmplitude = 16000.0` |  |
@@ -1011,11 +1010,12 @@ definition. An empty description means the declaration has no leading comment.
 | `OLD_RATE` | module constant | `tools/gen_math_tables.py:23` | `OLD_RATE = 44100.0` |  |
 | `NEW_RATE` | module constant | `tools/gen_math_tables.py:24` | `NEW_RATE = 48000.0` |  |
 | `BLOCK` | module constant | `tools/gen_math_tables.py:25` | `BLOCK = 32` |  |
-| `FILTER_POS_MAX` | module constant | `tools/gen_math_tables.py:33` | `FILTER_POS_MAX = 55296` |  |
-| `FILTER_OCTAVES` | module constant | `tools/gen_math_tables.py:34` | `FILTER_OCTAVES = 12.0` |  |
-| `FILTER_HZ_MIN` | module constant | `tools/gen_math_tables.py:35` | `FILTER_HZ_MIN = 3.5` |  |
+| `FILTER_POS_MAX` | module constant | `tools/gen_math_tables.py:32` | `FILTER_POS_MAX = 55296` |  |
+| `FILTER_HZ_MIN` | module constant | `tools/gen_math_tables.py:33` | `FILTER_HZ_MIN = 3.5` |  |
+| `FILTER_HZ_MAX` | module constant | `tools/gen_math_tables.py:34` | `FILTER_HZ_MAX = 20000.0` |  |
+| `FILTER_OCTAVES` | module constant | `tools/gen_math_tables.py:35` | `FILTER_OCTAVES = math.log2(FILTER_HZ_MAX / FILTER_HZ_MIN)` |  |
 | `FILTER_STEPS` | module constant | `tools/gen_math_tables.py:36` | `FILTER_STEPS = 256` |  |
-| `FILTER_COEFF_MAX` | module constant | `tools/gen_math_tables.py:37` | `FILTER_COEFF_MAX = 55296` |  |
+| `FILTER_COEFF_MAX` | module constant | `tools/gen_math_tables.py:37` | `FILTER_COEFF_MAX = 60756` |  |
 | `ROOT` | module constant | `tools/gen_wavetable.py:29` | `ROOT = Path(__file__).resolve().parents[1]` |  |
 | `OUT` | module constant | `tools/gen_wavetable.py:30` | `OUT = ROOT / "engine" / "gen" / "wavetable.h"` |  |
 | `HARMONICS_OUT` | module constant | `tools/gen_wavetable.py:31` | `HARMONICS_OUT = ROOT / "engine" / "gen" / "wave_harmonics.h"` |  |

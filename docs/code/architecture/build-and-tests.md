@@ -100,7 +100,7 @@ The test targets are:
 | `phase_map` | `plugin/tests/phase_map.cpp` | the phase-map geometry, locks, flips, reorder, drift, key and velocity follow, the protected mask and the CPU ratio |
 | `voice_alloc` | `plugin/tests/voice_alloc.cpp` | poly stealing, mono priority, two parts and the release tail |
 | `wavetable` | `plugin/tests/wavetable.cpp` | the 14-wave table, the analysis table, the base offsets and the checksums |
-| `filter_law` | `plugin/tests/filter_law.cpp` | the cutoff position law, the old-to-new conversion and the filter coefficients |
+| `filter_law` | `plugin/tests/filter_law.cpp` | the 20 kHz cutoff position law and the filter coefficients |
 | `spectral` | `plugin/tests/spectral.cpp` | the additive bank, the a/b morph, the envelope, the LFO and the range |
 | `rate_bridge` | `plugin/tests/rate_bridge_test.cpp` | the 48 kHz bypass, the ratios, the latency, the image rejection and the high-rate path |
 | `preset_smoke` | `plugin/tests/preset_smoke.cpp` | the record layout, every migration, the merge, the library and the conflict rules |

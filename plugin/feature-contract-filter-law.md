@@ -2,21 +2,21 @@
 
 ## Identity
 
-- **Feature:** An exponential cutoff law over 12 octaves, a linear resonance slider
+- **Feature:** An exponential cutoff law over 12.48 octaves, 3.5 Hz to 20 kHz, a linear resonance slider
   that self-oscillates near the top, a carrier-following output gate, the ladder's
   natural bass thinning, and a fixed soft knee on the filter input, all inside the
   existing four-pole `liquid_filter` node.
 - **Brief section:** [`../design/filter.md`](../design/filter.md), with the reference
   in the Lemus SH-101 model at tag `ro-mono-101-v0.1.3`.
 - **Owner / date:** P1Onken, 2026-11-18.
-- **Disposition:** complete for the engine, the native editor and the migration, with the cutoff table, the resonance onset, the input knee and the
-  old-patch migration measured, and the Linux editor snapshot goldens carrying the new
-  filter card. I've kept the resonance and `comp` non-migration in Limits, because that
-  is the part a player hears on an old patch.
+- **Disposition:** complete for the engine, the native editor and the 20 kHz cutoff. The cutoff table,
+  the resonance onset and the input knee are measured, and the Linux editor snapshot
+  goldens carry the new filter card. There is no cutoff migration: an old record keeps
+  its raw position.
 
 ## Player outcome
 
-- **New player action:** set `cutoff` by hertz over about 3.5 Hz to 14.3 kHz and set
+- **New player action:** set `cutoff` by hertz over about 3.5 Hz to 20 kHz and set
   `res` as a linear percentage. The filter envelope moves the cutoff through its own 0
   to 99 positions, and the passband makeup is internal, so the player does not manage
   it.
@@ -37,7 +37,7 @@
   gives -8.95 dB at 75 percent and -9.69 dB at 100 percent in the ladder, and the
   input soft knee is transparent below about -6 dBFS and compresses to about -29 dB
   THD at 0 dBFS.
-- **Failure mode:** an old patch loads with a different cutoff, the filter
+- **Failure mode:** a saved cutoff is silently rewritten, the filter
   self-oscillates far from 79 percent, the cutoff law is not exponential, a clean
   patch is dirtied by the input knee, the internal makeup removes too much level, the
   gate lets the loop sound with silent carriers, the gate chatters on a quiet patch, or
@@ -52,19 +52,17 @@
   plugin state and the editor snapshots.
 - **Platform/API/HAL changes:** none, because the engine stays integer C, the core
   stays at 48 kHz, and the output rate bridge is unchanged.
-- **Persistence/version impact:** `PRESET_VERSION` moves from 6 to 7, the plugin state
-  version from 4 to 5, whilst the records
-  keep their byte layout. On load, the old cutoff coefficient is mapped through the
-  old one-pole frequency to the new log position, so a patch saved before the change
-  keeps its cutoff, and the resonance and `comp` raw values are reinterpreted under
-  the new law. Host automation lanes have no migration and their raw values shift.
+- **Persistence/version impact:** the records keep their byte layout and the cutoff
+  position is stored raw. There is no cutoff migration: an old record keeps its
+  position and follows the 20 kHz law, so an old patch can open by about half an
+  octave. Resonance and `comp` raw values are reinterpreted under the same law.
 
 ## Parameter law
 
 | Parameter | Range | Default | Display | Meaning |
 | --- | --- | --- | --- | --- |
-| `cutoff` | 0 to 55296 | 36958 | Hz | Log position, 3.5 Hz to 14.336 kHz over 12 octaves |
-| `res` | 0 to 41942 | 16000 | percent | Linear resonance, self-oscillation at about 79 percent |
+| `cutoff` | 0 to 55296 | 55296 | Hz | Log position, 3.5 Hz to 20 kHz over 12.48 octaves |
+| `res` | 0 to 41942 | 0 | percent | Linear resonance, self-oscillation at about 79 percent |
 | `comp` | -32768 to 32767 | 7209 | raw | Internal, 22 percent of the `1 + res_k` makeup, hidden from the panel |
 
 The filter envelope is the absolute `mod_env` family: `fenv_on`, `fenv_r1` to `r3`,
@@ -77,12 +75,12 @@ The cutoff table at selected positions:
 | Position | Frequency | Coefficient (Q16) |
 | --- | --- | --- |
 | 0 | 3.5 Hz | 30 |
-| 9216 | 14 Hz | 120 |
-| 23040 | 112 Hz | 954 |
-| 36864 | 896 Hz | 7253 |
-| 46080 | 3.584 kHz | 24541 |
-| 50688 | 7.168 kHz | 39892 |
-| 55296 | 14.336 kHz | 55296 (clamped from 55502) |
+| 9216 | 14.8 Hz | 127 |
+| 23040 | 128.7 Hz | 1095 |
+| 36864 | 1.119 kHz | 8927 |
+| 46080 | 4.730 kHz | 30252 |
+| 50688 | 9.726 kHz | 47190 |
+| 55296 | 20 kHz | 60755 |
 
 The table error is within 4 cents above 50 Hz, about 10 cents at 20 Hz, and larger
 only at the sub-audio bottom.
@@ -90,7 +88,7 @@ only at the sub-audio bottom.
 ## Evidence
 
 - **Table and law:** `plugin/tests/filter_law.cpp` checks the endpoints, the monotonic
-  coefficient, the migrated 909 Hz default, the 80 percent loop gain and the soft-knee
+  coefficient, the 20 kHz top and the new default, the 80 percent loop gain and the soft-knee
   symmetry, and it passes on Windows, Linux and the sanitizer build.
 - **Engine output gate:** `plugin/tests/engine_parity.cpp` drives the filter at 90
   percent and at 48 percent. With the carriers sounding it measures 6,422 RMS at 90
@@ -105,10 +103,10 @@ only at the sub-audio bottom.
 - **Input knee:** the same model gives -46 dB THD+N at -12 dBFS and -6 dBFS, -41 dB at
   -3 dBFS and -29 dB at 0 dBFS. The -46 dB figure is the integer floor, so a normal
   level stays clean, which is the part of the knee I care about most.
-- **Migration:** `plugin/tests/preset_smoke.cpp` builds a version 6 record with the old
-  8000 default, loads it through `PresetStore`, and checks that the cutoff lands on
-  position 36958, the 909 Hz point, whilst a version 7 record keeps its raw value.
-- **UI:** the native filter card reads `909Hz` and `38%` and keeps the `comp` trim
+- **No migration:** `plugin/tests/preset_smoke.cpp` builds a version 6 record with
+  the raw 8000 position, loads it through `PresetStore`, and checks that the value
+  stays 8000. A current record does the same.
+- **UI:** the native filter card reads `20.00kHz` and `0%` and keeps the `comp` trim
   off the panel, and the Linux `editor-part-params.png` golden is regenerated. The filter
   envelope card carries its own on switch, rates, levels, release and mode. The host
   text for `cutoff` and `res` round-trips at 21 normalised points per parameter, which
@@ -134,8 +132,8 @@ only at the sub-audio bottom.
   releases over 42 ms, so a very quiet carrier can close the gate early.
 - The filter is not a free-running oscillator. A patch that wants a sine from the loop
   alone needs a different source.
-- The top coefficient is clamped at 55296, so the last 0.2 percent of the cutoff travel
-  is flat at about 14.18 kHz.
+- The top pole is at 20 kHz, close to the Nyquist limit of the 48 kHz core. The
+  resonance soft clip is what keeps the loop bounded there.
 - Input knee fixed, with no drive parameter to push it.
 - Inside the Type P panel the `comp` trim is hidden and fixed at 22 percent, though it
   remains a module parameter and a host automation lane.
@@ -143,8 +141,8 @@ only at the sub-audio bottom.
   keep the host's numeric text, so their automation lanes are unchanged.
 - Key follow still uses the proportional push, so 100 percent does not track at exactly
   one octave per octave.
-- Resonance and `comp` raw values are not migrated, so an old patch keeps its cutoff
-  whilst its resonance and level change.
+- No cutoff, resonance or `comp` migration: an old record keeps its raw positions
+  under the 20 kHz law.
 
 ## Safe experiment and stop criterion
 
@@ -155,5 +153,6 @@ default changes. If the
 compensated passband is more than about 1 dB from the reference at 75 or 100 percent,
 adjust the `comp` default and re-run the DC gain check. If a clean patch at -12 dBFS
 gains audible distortion, reduce the fifth-order term. If the top of the cutoff range
-shows a parasitic oscillation, lower the table clamp and regenerate. If an old preset
-does not land on its frequency, fix the migration before accepting the next golden set.
+shows a parasitic oscillation, revisit the high-cutoff feedback rather than silently
+lowering the panel top. An old preset keeps its raw position by design; do not add a
+cutoff migration to make it land on the old frequency.

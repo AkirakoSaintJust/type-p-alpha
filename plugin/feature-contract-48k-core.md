@@ -49,8 +49,9 @@
   state version from 2 to 3. The later harmonic range feature moves the preset
   version to 5, the 64-harmonic feature takes it to 6 and the state version to 4,
   and the project had not released at the time, so this pass wrote no migration and
-  regenerated the older test banks instead. The later filter-law change added the
-  cutoff migration, with preset version 7 and state version 5. The manifest moves from 830 to 1,614 parameters, the part block from 408 to 800
+  regenerated the older test banks instead. The later filter-law change moved the
+  cutoff to the log position, with preset version 7 and state version 5; the 20 kHz
+  pass removed that migration and stores the position raw. The manifest moves from 830 to 1,614 parameters, the part block from 408 to 800
   and the spectral block from 47 to 143 per operator.
 - **MIDI/clock impact:** none, because the 4 Hz LFO defaults keep their displayed
   value even though the raw number behind them moves.

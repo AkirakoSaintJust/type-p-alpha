@@ -126,8 +126,8 @@ without copying it.
 The store packs and loads the two banks, writes and reads `P1LIB3`, finds free slots
 and truncates names to 32 characters. `plugin/preset/part_defaults.h` builds the
 default vector from `kP1ParamSpecs`, so a new parameter gets a default in the store
-without a second list. The store is also where the cutoff migration runs when an old
-part bank comes in, because that is the layer that knows about old records.
+without a second list. The store reads old records and leaves the cutoff
+position raw, because the 20 kHz law applies to the stored panel value.
 
 ## UI layer
 

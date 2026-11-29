@@ -312,10 +312,9 @@ P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t
  * p1_log2_q16[i] = log2(1 + i/256) in Q16  (log-domain FM). Both indexed directly. */
 
 /* The VCF's per-stage coefficient from the log cutoff position. The 257-entry
- * table is the exact 48 kHz one-pole transform at every 1/256 of the 12-octave
- * range. Linear interpolation between entries keeps the error below a cent. The
- * top entry is clamped at 55296, the highest coefficient the feedback loop takes
- * without a parasitic oscillation. */
+ * table is the exact 48 kHz one-pole transform at every 1/256 of the 12.48-octave
+ * range from 3.5 Hz to 20 kHz. Linear interpolation between entries keeps the
+ * error below a cent. The top entry is 60,755 at 20 kHz. */
 P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)
 {
     if (pos <= 0) return p1_filter_g_q16[0];

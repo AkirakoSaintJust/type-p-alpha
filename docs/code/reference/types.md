@@ -11,8 +11,8 @@ field index in `state-fields.md`.
 | `type_p_alpha_state` | typedef | `engine/gen/type_p_alpha_dsp.c:13` | 1 | The generated engine state. One instance per plugin instance. |
 | `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:1815` | 1 |  |
 | `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4020` | 1 |  |
-| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:386` | 1 |  |
-| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:387` | 1 |  |
+| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:385` | 1 |  |
+| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:386` | 1 |  |
 | `synth_midi_ctx` | typedef | `engine/runtime/synth_midi.h:20` | 1 |  |
 | `PhaseMapSnapshot` | struct | `plugin/engine/Engine.hpp:15` | 13 | The display view of one per-part phase map. It is a copy of the map pool geometry plus the newest voice's mapped phase, so the UI never reads the engine state directly. |
 | `Engine` | class | `plugin/engine/Engine.hpp:34` | 17 | One generated engine state behind a small C++ interface. There is no JUCE and no audio backend here, because the wrappers are the only place the host touches the generated C API. |
@@ -89,8 +89,8 @@ field index in `state-fields.md`.
 | `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:114` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
 | `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:143` | 2 |  |
 | `TempoTracker` | class | `plugin/juce/TempoTracker.h:16` | 6 | Resolves the effective tempo once per block. The host playhead is first, an incoming MIDI clock is the fallback when the host gives no tempo, and the manual BPM is the last resort. The manual switch forces the manual value, so a DAW that reports a tempo cannot overwrite a deliberate setting. |
-| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:760` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
-| `PresetStore` | class | `plugin/preset/PresetStore.hpp:15` | 62 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
+| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:751` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
+| `PresetStore` | class | `plugin/preset/PresetStore.hpp:15` | 61 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
 | `Part` | struct | `plugin/preset/PresetStore.hpp:23` | 3 | One part record in the preset store. |
 | `Multi` | struct | `plugin/preset/PresetStore.hpp:29` | 10 | One multi-patch record in the preset store. |
 | `Conflict` | struct | `plugin/preset/PresetStore.hpp:87` | 3 | A slot that changed on disk since this instance loaded it. `multi` says which bank, and the name is the local name so the message can quote it. |
@@ -196,7 +196,7 @@ Fields and enumerators:
 
 ### `p1_fft_cfg`
 
-`typedef` at `engine/hal/p1_math.h:386` through line 386.
+`typedef` at `engine/hal/p1_math.h:385` through line 385.
 
 Fields and enumerators:
 
@@ -204,7 +204,7 @@ Fields and enumerators:
 
 ### `p1_fft_cpx`
 
-`typedef` at `engine/hal/p1_math.h:387` through line 387.
+`typedef` at `engine/hal/p1_math.h:386` through line 386.
 
 Fields and enumerators:
 
@@ -1719,7 +1719,7 @@ Methods:
 
 ### `SpecBlock`
 
-`struct` at `plugin/preset/PresetStore.cpp:760` through line 764.
+`struct` at `plugin/preset/PresetStore.cpp:751` through line 755.
 
 The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth.
 
@@ -1731,7 +1731,7 @@ Fields and enumerators:
 
 ### `PresetStore`
 
-`class` at `plugin/preset/PresetStore.hpp:15` through line 223.
+`class` at `plugin/preset/PresetStore.hpp:15` through line 221.
 
 The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device.
 
@@ -1777,7 +1777,7 @@ Fields and enumerators:
 - `int toVersion13Index(int targetIndex) const;`
 - `int toVersion13aIndex(int targetIndex) const;`
 - `bool migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const;`
-- ... and 22 more fields.
+- ... and 21 more fields.
 
 Methods:
 

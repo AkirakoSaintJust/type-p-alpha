@@ -41,14 +41,31 @@ bool bitEqual(float a, float b)
     return std::memcmp(&a, &b, sizeof a) == 0;
 }
 
-void renderReference(int32_t* out, int frames, int noteOffset, int32_t algorithm)
+void renderReference(int32_t* out, int frames, int noteOffset,
+                     int32_t algorithm, bool ringOps = false)
 {
     p1::Engine reference;
     reference.reset();
-    for (const auto& spec : kP1ParamSpecs)
-        reference.setParam(
-            static_cast<uint32_t>(spec.engineId),
-            std::strcmp(spec.id, "algorithm.p0") == 0 ? algorithm : spec.def);
+    for (const auto& spec : kP1ParamSpecs) {
+        int32_t value = std::strcmp(spec.id, "algorithm.p0") == 0
+                            ? algorithm
+                            : spec.def;
+        if (ringOps) {
+            /* The ring test needs every operator sounding, so it moves the
+             * four levels and mutes away from the one-carrier init patch. */
+            if (std::strcmp(spec.id, "op1_level.p0") == 0)
+                value = 75;
+            else if (std::strcmp(spec.id, "op2_level.p0") == 0)
+                value = 85;
+            else if (std::strcmp(spec.id, "op3_level.p0") == 0)
+                value = 70;
+            else if (std::strcmp(spec.id, "op4_level.p0") == 0)
+                value = 85;
+            else if (std::strstr(spec.id, "_mute.p0") != nullptr)
+                value = 0;
+        }
+        reference.setParam(static_cast<uint32_t>(spec.engineId), value);
+    }
     if (noteOffset > 0)
         reference.render(out, static_cast<uint32_t>(noteOffset));
     reference.noteOn(60, 100, 0);
@@ -75,7 +92,7 @@ bool matches(const juce::AudioBuffer<float>& buffer, const int32_t* reference, i
 int main()
 {
     if (const auto* spec = p1::ui::findSpec("cutoff.p0")) {
-        check(p1::ui::formatParamValue(*spec, 36958) == "909Hz",
+        check(p1::ui::formatParamValue(*spec, 36958) == "1.14kHz",
               "the cutoff reads in hertz");
     } else {
         check(false, "the cutoff spec is present");
@@ -193,6 +210,7 @@ int main()
         };
         const int cutoff = specIndex("cutoff.p0");
         const int ratio = specIndex("op1_ratio.p0");
+        setParamValue("cutoff.p0", 30000.0f);
         const double stored =
             processor.parameters().getRawParameterValue("cutoff.p0")->load();
         setParamValue("macro1", 20.0f);
@@ -390,7 +408,7 @@ int main()
     processor.processBlock(block, midi);
 
     int32_t reference[kFrames * 2] = {};
-    renderReference(reference, kFrames, 0, 5);
+    renderReference(reference, kFrames, 0, 11);
     check(matches(block, reference, kFrames), "48 kHz output is bit-exact with the engine");
 
     {
@@ -574,6 +592,14 @@ int main()
             instance->setRateAndBufferSizeDetails(48000.0, kFrames);
             instance->prepareToPlay(48000.0, kFrames);
             set(*instance, "algorithm.p0", algorithm);
+            set(*instance, "op1_level.p0", 75);
+            set(*instance, "op2_level.p0", 85);
+            set(*instance, "op3_level.p0", 70);
+            set(*instance, "op4_level.p0", 85);
+            set(*instance, "op1_mute.p0", 0);
+            set(*instance, "op2_mute.p0", 0);
+            set(*instance, "op3_mute.p0", 0);
+            set(*instance, "op4_mute.p0", 0);
             set(*instance, "ring1_on.p0", on);
             set(*instance, "ring1_level.p0", level);
             set(*instance, "car2_out.p0", car2);
@@ -592,18 +618,20 @@ int main()
             return out;
         };
         std::array<int32_t, kFrames * 2> reference0{};
+        std::array<int32_t, kFrames * 2> reference5{};
         std::array<int32_t, kFrames * 2> reference7{};
-        renderReference(reference0.data(), kFrames, 0, 0);
-        renderReference(reference7.data(), kFrames, 0, 11);
-        check(matches(renderRing(5, 0, 99, 1), reference, kFrames),
+        renderReference(reference0.data(), kFrames, 0, 0, true);
+        renderReference(reference5.data(), kFrames, 0, 5, true);
+        renderReference(reference7.data(), kFrames, 0, 11, true);
+        check(matches(renderRing(5, 0, 99, 1), reference5.data(), kFrames),
               "the ring off leaves the render bit-exact");
-        check(!matches(renderRing(5, 1, 99, 1), reference, kFrames),
+        check(!matches(renderRing(5, 1, 99, 1), reference5.data(), kFrames),
               "a ring pair changes the render");
-        check(matches(renderRing(5, 1, 0, 1), reference, kFrames),
+        check(matches(renderRing(5, 1, 0, 1), reference5.data(), kFrames),
               "a ring level of 0 adds nothing");
-        check(matches(renderRing(5, 0, 99, 0), reference, kFrames),
+        check(matches(renderRing(5, 0, 99, 0), reference5.data(), kFrames),
               "the direct gates are ignored while the ring is off");
-        check(!matches(renderRing(5, 1, 99, 0), reference, kFrames),
+        check(!matches(renderRing(5, 1, 99, 0), reference5.data(), kFrames),
               "a direct gate applies while the ring is on");
         check(matches(renderRing(0, 1, 99, 1), reference0.data(), kFrames),
               "one carrier has no ring modulation");
@@ -635,7 +663,7 @@ int main()
 
     auto* algorithm =
         processor.parameters().getRawParameterValue("algorithm.p0");
-    check(algorithm != nullptr && std::lround(algorithm->load()) == 5,
+    check(algorithm != nullptr && std::lround(algorithm->load()) == 11,
           "algorithm.p0 starts at the manifest default");
 
     auto* parameter = processor.parameters().getParameter("algorithm.p0");
@@ -647,7 +675,7 @@ int main()
           "an automation write reaches the parameter state");
 
     processor.setStateInformation(state.getData(), static_cast<int>(state.getSize()));
-    check(algorithm != nullptr && std::lround(algorithm->load()) == 5,
+    check(algorithm != nullptr && std::lround(algorithm->load()) == 11,
           "the state restores every parameter");
 
     {
@@ -715,8 +743,8 @@ int main()
             auto* cutoff =
                 processor.parameters().getRawParameterValue("cutoff.p0");
             check(cutoff != nullptr &&
-                      std::lround(cutoff->load()) == 36958,
-                  "an old state migrates the cutoff to 909 Hz");
+                      std::lround(cutoff->load()) == 8000,
+                  "an old state keeps its raw cutoff");
             processor.setStateInformation(state.getData(),
                                           static_cast<int>(state.getSize()));
         }
@@ -867,7 +895,7 @@ int main()
     offsetMidi.addEvent(
         juce::MidiMessage::noteOn(1, 60, static_cast<juce::uint8>(100)), 100);
     offset.processBlock(offsetBlock, offsetMidi);
-    renderReference(reference, kFrames, 96, 5);
+    renderReference(reference, kFrames, 96, 11);
     check(matches(offsetBlock, reference, kFrames),
           "a MIDI offset applies at its 32-sample control block");
 

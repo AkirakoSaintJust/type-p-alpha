@@ -1,4 +1,4 @@
-/* p1onken interface language, v1.1, 2026-11-03.
+/* p1onken interface language, v1.3, 2026-11-29.
    Extracted from design/mockup.html.
    Keep this file and design/tokens.json in sync. */
 
@@ -8,10 +8,10 @@
   --p1-panel: #070707;
   --p1-popup: #1b1b1b;
   --p1-line: #1c1c1c;
-  --p1-line-strong: #2e2e2e;
+  --p1-line-strong: #4a4a4a;
   --p1-text: #d2d2d2;
-  --p1-dim: #7d7d7d;
-  --p1-faint: #4a4a4a;
+  --p1-dim: #adadad;
+  --p1-faint: #7d7d7d;
   --p1-white: #ffffff;
   --p1-pink: #ff2e7e;
   --p1-pink-bright: #ff4d94;

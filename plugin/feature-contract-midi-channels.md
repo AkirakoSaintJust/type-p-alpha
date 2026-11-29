@@ -34,8 +34,8 @@
 - **Persistence/version impact:** the manifest moves from 1,614 to 1,616 parameters
   and the part block from 800 to 801, because `bend_range` is the last mode
   parameter. `PRESET_VERSION` moves from 7 to 8 and the plugin state version from 5
-  to 6. State version 5 is the cutoff-law version, so the cutoff conversion no
-  longer keys off `kStateVersion` and cannot run twice.
+  to 6. State version 5 was the cutoff-law version; the 20 kHz pass stores the
+  cutoff position raw and no cutoff conversion runs.
 - **MIDI/clock impact:** note-off, pedal and CC 123 are channel-aware. The mapped
   controllers stay global.
 

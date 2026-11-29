@@ -634,7 +634,7 @@ FILE_ROLES = {
     "plugin/preset/PresetStore.hpp": "in-memory part and multi library with migrations and merge",
     "plugin/preset/PresetStore.cpp": "library store, record migrations, merge and file I/O",
     "plugin/preset/presets_host.c": "host stubs for the preset record layer",
-    "plugin/preset/CutoffLaw.h": "cutoff position law and the old-to-new conversion",
+    "plugin/preset/CutoffLaw.h": "cutoff position law from 3.5 Hz to 20 kHz",
     "plugin/preset/part_defaults.h": "factory defaults for one part",
 }
 

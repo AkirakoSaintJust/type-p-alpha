@@ -11821,8 +11821,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             }
             /* A 4-pole resonant lowpass ladder in the spirit of the Ripples / Liquid Filter
                and the SH-101's IR3109. Four one-pole OTA stages run in series, with the 4th
-               fed back negatively. `f` is a log cutoff position over 12 octaves, and `fc` is
-               the 48 kHz per-stage coefficient from the table. `res` is linear and `res_k`
+               fed back negatively. `f` is a log cutoff position over 12.48 octaves from
+               3.5 Hz to 20 kHz, and `fc` is the 48 kHz per-stage coefficient from the table. `res` is linear and `res_k`
                scales it to a feedback coefficient of 6.25 at the top, so the four-pole loop
                reaches unity at about 79 percent and self-oscillates through the last fifth.
                The resonance soft clip sits on the feedback path (the Ripples OTA, and the

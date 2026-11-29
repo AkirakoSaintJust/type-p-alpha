@@ -9,7 +9,6 @@
 #include <string>
 #include <vector>
 
-#include "CutoffLaw.h"
 #include "Params.h"
 #include "PresetStore.hpp"
 #include "part_defaults.h"
@@ -350,7 +349,7 @@ int main()
         oldLibrary.insert(oldLibrary.end(), multiSize, 0xFF);
 
         p1::PresetStore expanded{kP1PartParamCount, kP1PartCount,
-                                 p1::partParamDefaults(), kP1PartCutoffIndex};
+                                 p1::partParamDefaults()};
         expanded.setOperatorEnvelopeIndices({w0, w1, warmIndex(2), warmIndex(3)});
         expanded.setPanEnvelopeIndex(panBase);
         expanded.setOffsetEnvelopeIndices(
@@ -415,7 +414,7 @@ int main()
         setRecordVersion(bank.data() + static_cast<std::size_t>(7u) * oldRecord,
                          oldCount, 16);
         p1::PresetStore imported{kP1PartParamCount, kP1PartCount,
-                                 p1::partParamDefaults(), kP1PartCutoffIndex};
+                                 p1::partParamDefaults()};
         check(imported.loadPartBank(bank.data(), bank.size()),
               "import a version 16 part bank");
         check(imported.partUsed(6) && imported.partName(6) == "v16 part",
@@ -466,8 +465,7 @@ int main()
         put32(static_cast<uint32_t>(multi.size()));
         library.insert(library.end(), multi.begin(), multi.end());
         p1::PresetStore fromLibrary{kP1PartParamCount, kP1PartCount,
-                                    p1::partParamDefaults(),
-                                    kP1PartCutoffIndex};
+                                    p1::partParamDefaults()};
         check(fromLibrary.loadLibrary(library.data(), library.size()),
               "load a version 16 library");
         check(fromLibrary.partUsed(6) &&
@@ -549,7 +547,7 @@ int main()
         oldLibrary.insert(oldLibrary.end(), multiSize, 0xFF);
 
         p1::PresetStore loaded{kP1PartParamCount, kP1PartCount,
-                               p1::partParamDefaults(), kP1PartCutoffIndex};
+                               p1::partParamDefaults()};
         loaded.setOperatorEnvelopeIndices(
             {indexOf("op1.eg.warm.p0"), indexOf("op2.eg.warm.p0"),
              indexOf("op3.eg.warm.p0"), indexOf("op4.eg.warm.p0")});
@@ -642,7 +640,7 @@ int main()
         oldLibrary.insert(oldLibrary.end(), multiSize, 0xFF);
 
         p1::PresetStore loaded{kP1PartParamCount, kP1PartCount,
-                               p1::partParamDefaults(), kP1PartCutoffIndex};
+                               p1::partParamDefaults()};
         loaded.setOperatorEnvelopeIndices(
             {indexOf("op1.eg.warm.p0"), indexOf("op2.eg.warm.p0"),
              indexOf("op3.eg.warm.p0"), indexOf("op4.eg.warm.p0")});
@@ -720,7 +718,7 @@ int main()
         oldLibrary.insert(oldLibrary.end(), multiSize, 0xFF);
 
         p1::PresetStore loaded{kP1PartParamCount, kP1PartCount,
-                               p1::partParamDefaults(), kP1PartCutoffIndex};
+                               p1::partParamDefaults()};
         loaded.setOperatorEnvelopeIndices(
             {indexOf("op1.eg.warm.p0"), indexOf("op2.eg.warm.p0"),
              indexOf("op3.eg.warm.p0"), indexOf("op4.eg.warm.p0")});
@@ -900,24 +898,19 @@ int main()
             static_cast<uint8_t>((crc >> (8 * i)) & 0xFFu);
     std::vector<uint8_t> oldBank(oldRecord.size() * 128u, 0xFF);
     std::memcpy(oldBank.data(), oldRecord.data(), oldRecord.size());
-    p1::PresetStore migrator{kP1PartParamCount, kP1PartCount, {},
-                             kP1PartCutoffIndex};
+    p1::PresetStore migrator{kP1PartParamCount, kP1PartCount, {}};
     check(migrator.loadPartBank(oldBank.data(), oldBank.size()),
           "load a version 6 part bank");
     check(migrator.partUsed(0), "the version 6 record is used");
     check(migrator.partParams(0)[static_cast<std::size_t>(kP1PartCutoffIndex)] ==
-              p1::cutoffOldToNew(8000),
-          "the old cutoff migrates to the new log position");
-    check(p1::cutoffOldToNew(8000) == 36958,
-          "the migrated default is the 909 Hz position");
+              8000,
+          "a version 6 cutoff stays raw");
 
-    p1::PresetStore current{kP1PartParamCount, kP1PartCount, {},
-                            kP1PartCutoffIndex};
+    p1::PresetStore current{kP1PartParamCount, kP1PartCount, {}};
     check(current.savePart(0, "current", old),
           "save a current part with the old raw value");
     const auto currentBank = current.packPartBank();
-    p1::PresetStore currentLoaded{kP1PartParamCount, kP1PartCount, {},
-                                  kP1PartCutoffIndex};
+    p1::PresetStore currentLoaded{kP1PartParamCount, kP1PartCount, {}};
     check(currentLoaded.loadPartBank(currentBank.data(), currentBank.size()),
           "load the current part bank");
     check(currentLoaded.partParams(0)[static_cast<std::size_t>(
@@ -947,7 +940,7 @@ int main()
             oldBank[body + static_cast<std::size_t>(i)] =
                 static_cast<uint8_t>((crc >> (8 * i)) & 0xFFu);
         p1::PresetStore v17{kP1PartParamCount, kP1PartCount,
-                            p1::partParamDefaults(), kP1PartCutoffIndex};
+                            p1::partParamDefaults()};
         check(v17.loadPartBank(oldBank.data(), oldBank.size()),
               "load a version 17 part bank");
         const auto& params = v17.partParams(0);
@@ -997,7 +990,7 @@ int main()
         setRecordVersion(oldBank.data(), oldCount, 18u);
 
         p1::PresetStore v18{kP1PartParamCount, kP1PartCount,
-                            p1::partParamDefaults(), kP1PartCutoffIndex};
+                            p1::partParamDefaults()};
         v18.setInsertionIndices(algorithm, waves);
         check(v18.loadPartBank(oldBank.data(), oldBank.size()),
               "load a version 18 part bank");
@@ -1031,7 +1024,7 @@ int main()
                          oldCount, 19u);
 
         p1::PresetStore v19{kP1PartParamCount, kP1PartCount,
-                            p1::partParamDefaults(), kP1PartCutoffIndex};
+                            p1::partParamDefaults()};
         v19.setInsertionIndices(
             algorithm, {specIndex("op1_waveform.p0"),
                         specIndex("op2_waveform.p0"),

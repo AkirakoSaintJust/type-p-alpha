@@ -74,7 +74,7 @@ and the record size and applies the steps in order.
 | Version | Change |
 | ---: | --- |
 | 6 | the earlier cutoff law and the pre-operator-block layout |
-| 7 | the cutoff law conversion |
+| 7 | the cutoff law conversion (historical; current loads keep the raw position) |
 | 10 | the operator envelope grew from 7 to 8 values |
 | 11 | the pan envelope reorder |
 | 12 | the five offset envelope blocks |
@@ -225,7 +225,7 @@ replacing a newer shared library.
 `setStateInformation` migrates the older state versions before restoring the
 APVTS:
 
-- version 5 converts the cutoff law,
+- cutoff positions are stored raw; version 5 is not converted,
 - version 15 remaps the algorithm and waveform values,
 - version 16 remaps the algorithm values to the 12-algorithm order,
 - the `uiPageLayout` property remaps the page index for layouts 2, 3, 4 and 5.

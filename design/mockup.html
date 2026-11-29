@@ -19,10 +19,10 @@
     --panel: #070707;
     --panel2: #0c0c0c;
     --line: #1c1c1c;
-    --line2: #2e2e2e;
+    --line2: #4a4a4a;
     --text: #d2d2d2;
-    --dim: #7d7d7d;
-    --faint: #4a4a4a;
+    --dim: #adadad;
+    --faint: #7d7d7d;
     --pink: #ff2e7e;
     --pink2: #ff4d94;
     --purple: #c780ff;
@@ -490,11 +490,11 @@
   }
   .dialog { width: 420px; max-width: 92vw; background: var(--popup); border: 1px solid var(--line2); }
   .dialog.wide { width: 640px; }
-  .dialog-head { padding: 12px 14px; border-bottom: 1px solid #2e2e2e; font-family: var(--font-head); font-size: 11px; letter-spacing: .06em; color: var(--white); display:flex; justify-content:space-between; }
+  .dialog-head { padding: 12px 14px; border-bottom: 1px solid #4a4a4a; font-family: var(--font-head); font-size: 11px; letter-spacing: .06em; color: var(--white); display:flex; justify-content:space-between; }
   .dialog-head .x { cursor: pointer; color: #999; font-size: 11px; letter-spacing: 0; }
   .dialog-head .x:hover { color: var(--pink); }
   .dialog-body { padding: 14px; color: var(--white); font-size: 14px; line-height: 1.6; }
-  .dialog-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 14px; border-top: 1px solid #2e2e2e; }
+  .dialog-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 14px; border-top: 1px solid #4a4a4a; }
   .dialog-foot button {
     background: #242424; border: 1px solid #3a3a3a; color: var(--white);
     font-size: 9px; letter-spacing: .12em; padding: 6px 14px; cursor: pointer;
@@ -1365,7 +1365,7 @@
       fit(rx, ry); fit(rx + 20, ry + 14); fit(cx, ry + 26);
       g += wire(a[0] + OPW / 2, a[1] + OPH, rx + 6, ry);
       g += wire(b[0] + OPW / 2, b[1] + OPH, rx + 14, ry);
-      g += '<rect x="' + rx + '" y="' + ry + '" width="20" height="14" fill="none" stroke="#2e2e2e"/>';
+      g += '<rect x="' + rx + '" y="' + ry + '" width="20" height="14" fill="none" stroke="#4a4a4a"/>';
       g += '<text x="' + cx + '" y="' + (ry + 11) + '" fill="#ff2e7e" font-size="10" font-weight="700" ' +
         'text-anchor="middle" font-family="Zen Dots, DotGothic16, monospace">R</text>';
       g += '<line x1="' + cx + '" y1="' + (ry + 14) + '" x2="' + cx + '" y2="' + (ry + 22) +
@@ -2147,7 +2147,7 @@
     for (let i = 0; i <= M; i++) yb.push(i / M);
 
     /* F, the faint pre-map: (0,0) to (bp,0.5) to (1,1). */
-    ctx.strokeStyle = on ? "#2e2e2e" : "#1c1c1c";
+    ctx.strokeStyle = on ? "#4a4a4a" : "#1c1c1c";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, H);
@@ -2207,7 +2207,7 @@
 
     for (let k = 0; k < M; k++) {
       ctx.globalAlpha = locked[k] ? 0.35 : (on ? 1 : 0.55);
-      ctx.strokeStyle = flip[k] ? "#c780ff" : (on ? "#3dff9e" : "#4a4a4a");
+      ctx.strokeStyle = flip[k] ? "#c780ff" : (on ? "#3dff9e" : "#7d7d7d");
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(xb[k] * W, H - segY(k, 0) * H);
@@ -2599,7 +2599,7 @@
     g += wire(ax + bw, aMid, rx, ry + 5);
     g += wire(bx + bw, bMid, rx, ry + rh - 5);
     g += '<rect x="' + rx + '" y="' + ry + '" width="' + rw + '" height="' + rh +
-      '" fill="none" stroke="#2e2e2e" stroke-width="1.2"/>';
+      '" fill="none" stroke="#4a4a4a" stroke-width="1.2"/>';
     g += '<text x="' + (rx + rw / 2) + '" y="' + (ry + 15) +
       '" fill="#ff2e7e" font-size="11" font-weight="700" text-anchor="middle" ' +
       'font-family="Zen Dots, DotGothic16, monospace">R</text>';

@@ -201,5 +201,5 @@ private:
     bool libraryLoaded_ = false;
     juce::File libraryFileOverride_;
     p1::PresetStore presets_{kP1PartParamCount, kP1PartCount,
-                             p1::partParamDefaults(), kP1PartCutoffIndex};
+                             p1::partParamDefaults()};
 };

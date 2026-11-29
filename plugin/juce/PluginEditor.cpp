@@ -1481,6 +1481,7 @@ void PluginEditor::initMultiPatch()
 {
     initPart(0);
     initPart(1);
+    p1::ui::setParam(*this, p1::params::level(1), 0);
     processor_.setPatchName("init multi");
     refreshNames();
 }

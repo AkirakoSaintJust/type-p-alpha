@@ -42,7 +42,7 @@ public:
     };
 
     PresetStore(int partParamCount, int partCount,
-                std::vector<int32_t> defaults = {}, int cutoffIndex = -1);
+                std::vector<int32_t> defaults = {});
 
     int partParamCount() const { return partParamCount_; }
     int partCount() const { return partCount_; }
@@ -192,8 +192,6 @@ private:
      * and spectral insert. */
     bool migratePartBank(const uint8_t* data, uint32_t oldCount,
                          std::vector<uint8_t>& out) const;
-
-    int cutoffIndex_ = -1;
 
     int partParamCount_ = 0;
     int partCount_ = 0;

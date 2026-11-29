@@ -34,27 +34,19 @@ int main()
           "position 0 reads the first table entry");
     check(p1_filter_coeff_q16(55296) == p1_filter_g_q16[256],
           "the top position reads the last table entry");
-    check(p1_filter_coeff_q16(55296) <= 55296,
-          "the top coefficient stays under the feedback ceiling");
-    check(p1_filter_coeff_q16(36864) > 7000 &&
-              p1_filter_coeff_q16(36864) < 7500,
-          "the middle position is about 900 Hz");
+    check(p1_filter_coeff_q16(55296) <= 60756,
+          "the top coefficient stays in the Q16 one-pole range");
+    check(p1_filter_coeff_q16(36864) > 8800 &&
+              p1_filter_coeff_q16(36864) < 9000,
+          "the middle position is about 1.1 kHz");
     check(p1_filter_coeff_q16(1000) < p1_filter_coeff_q16(2000) &&
               p1_filter_coeff_q16(2000) < p1_filter_coeff_q16(3000),
           "the coefficient rises with the position");
 
     check(std::abs(p1::cutoffHzFromPosition(0) - 3.5) < 0.01,
           "position 0 reads 3.5 Hz");
-    check(std::abs(p1::cutoffHzFromPosition(55296) - 14336.0) < 1.0,
-          "the top position reads 14.3 kHz");
-    check(p1::cutoffOldToNew(8000) == 36958,
-          "the old default migrates to 909 Hz");
-    check(std::abs(p1::cutoffHzFromPosition(p1::cutoffOldToNew(8000)) - 908.8) <
-              1.0,
-          "the migrated default keeps its frequency");
-    check(p1::cutoffOldToNew(0) == 0, "a closed old cutoff stays closed");
-    check(p1::cutoffOldToNew(55296) > 53000,
-          "the old top maps near the new top");
+    check(std::abs(p1::cutoffHzFromPosition(55296) - 20000.0) < 1.0,
+          "the top position reads 20 kHz");
 
     check(res_k(33554) >= 5 * 65536,
           "80 percent reaches a loop gain of 5");

@@ -308,8 +308,9 @@ base ratio or fixed frequency.
 
 The filter is a four-pole resonant lowpass ladder in the spirit of the Ripples
 Liquid Filter and the SH-101 IR3109. Four one-pole OTA stages run in series with
-a negative feedback path. The cutoff is a log position over 12 octaves.
-`p1_filter_coeff_q16` converts the position to the 48 kHz per-stage coefficient.
+a negative feedback path. The cutoff is a log position over 12.48 octaves, from
+3.5 Hz to 20 kHz. `p1_filter_coeff_q16` converts the position to the 48 kHz
+per-stage coefficient, whose top is 60,755. Saved positions are not migrated.
 The resonance is linear from 0 to 41,942 and maps to a feedback coefficient of
 6.25 at the top, so the four-pole loop reaches unity at about 79 percent and
 self-oscillates through the last fifth.

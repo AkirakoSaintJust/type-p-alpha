@@ -5,8 +5,6 @@
 #include <cstring>
 #include <utility>
 
-#include "CutoffLaw.h"
-
 extern "C" {
 #include "presets.h"
 }
@@ -217,11 +215,8 @@ void remapInsertionValues(std::vector<int32_t>& params, uint8_t version,
 } // namespace
 
 PresetStore::PresetStore(int partParamCount, int partCount,
-                         std::vector<int32_t> defaults, int cutoffIndex)
-    : cutoffIndex_(cutoffIndex >= 0 && cutoffIndex < partParamCount
-                       ? cutoffIndex
-                       : -1),
-      partParamCount_(std::max(0, partParamCount)),
+                         std::vector<int32_t> defaults)
+    : partParamCount_(std::max(0, partParamCount)),
       partCount_(std::max(0, partCount)),
       defaults_(std::move(defaults)),
       parts_(static_cast<std::size_t>(kPartSlots)),
@@ -403,10 +398,6 @@ bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)
             if (panEnvBase_ >= 0 && raw[0] < 12u)
                 remapPanBlock(params, panEnvBase_);
             remapInsertionValues(params, raw[0], algorithmIndex_, waveIndices_);
-            if (raw[0] < PRESET_CUTOFF_LAW_VERSION && cutoffIndex_ >= 0)
-                params[static_cast<std::size_t>(cutoffIndex_)] =
-                    p1::cutoffOldToNew(
-                        params[static_cast<std::size_t>(cutoffIndex_)]);
             part.used = true;
             part.name = shortName(name);
             part.params = std::move(params);
@@ -1057,11 +1048,6 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
         /* Version 19 inserts the half square and two algorithms, so the stored
          * values shift even though the record length does not. */
         remapInsertionValues(grown, raw[0], algorithmIndex_, waveIndices_);
-        if (raw[0] < PRESET_CUTOFF_LAW_VERSION && cutoffIndex_ >= 0 &&
-            cutoffIndex_ < partParamCount_)
-            grown[static_cast<std::size_t>(cutoffIndex_)] =
-                p1::cutoffOldToNew(
-                    grown[static_cast<std::size_t>(cutoffIndex_)]);
         preset_part_pack(out.data() + static_cast<std::size_t>(slot) * newRecord,
                          name, grown.data(),
                          static_cast<uint32_t>(partParamCount_));

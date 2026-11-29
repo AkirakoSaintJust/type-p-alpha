@@ -16,11 +16,11 @@ Every tracked source and build file, with its line count and role.
 | `engine/gen/type_p_alpha_dsp.c` | 15463 | C | generated parameter table, init table, note allocation and render code |
 | `engine/gen/wave_harmonics.h` | 25 | C/C++ header | generated harmonic magnitude table for the 14 waves |
 | `engine/gen/wavetable.h` | 2964 | C/C++ header | generated 14-waveform oscillator union, additive bank included |
-| `engine/hal/p1_math.h` | 392 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
+| `engine/hal/p1_math.h` | 391 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
 | `engine/hal/spectral.h` | 293 | C/C++ header | additive spectral bank generator, morph reader and crossfade |
 | `engine/runtime/macro_apply.h` | 187 | C/C++ header | per-voice macro offsets for the velocity source |
 | `engine/runtime/presets.c` | 261 | C | preset record layout, CRC and bank pack functions |
-| `engine/runtime/presets.h` | 74 | C/C++ header | preset record declarations and sizes |
+| `engine/runtime/presets.h` | 71 | C/C++ header | preset record declarations and sizes |
 | `engine/runtime/synth_midi.c` | 60 | C | MIDI handler with sustain, channel routing and panic |
 | `engine/runtime/synth_midi.h` | 39 | C/C++ header | MIDI handler interface, context and callback table |
 | `engine/runtime/tempo.c` | 10 | C | preset records and the MIDI handler |
@@ -45,17 +45,17 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/PagesOperators.cpp` | 325 | C++ | operator oscillator, envelope and LFO columns |
 | `plugin/juce/PagesPhase.cpp` | 576 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 995 | C++ | spectral a/b editors, spectral modulation page and displays |
-| `plugin/juce/PluginEditor.cpp` | 1848 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
+| `plugin/juce/PluginEditor.cpp` | 1849 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
 | `plugin/juce/PluginEditor.h` | 148 | C/C++ header | JUCE editor declaration and page state |
-| `plugin/juce/PluginProcessor.cpp` | 1296 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
+| `plugin/juce/PluginProcessor.cpp` | 1290 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
 | `plugin/juce/PluginProcessor.h` | 205 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
 | `plugin/juce/TempoTracker.h` | 106 | C/C++ header | JUCE host, editor, pages and processor |
 | `plugin/juce/VolumeLaw.h` | 60 | C/C++ header | master volume fader law and dB text |
-| `plugin/preset/CutoffLaw.h` | 55 | C/C++ header | cutoff position law and the old-to-new conversion |
+| `plugin/preset/CutoffLaw.h` | 36 | C/C++ header | cutoff position law from 3.5 Hz to 20 kHz |
 | `plugin/preset/part_defaults.h` | 21 | C/C++ header | factory defaults for one part |
 | `plugin/preset/presets_host.c` | 38 | C | host stubs for the preset record layer |
-| `plugin/preset/PresetStore.cpp` | 1185 | C++ | library store, record migrations, merge and file I/O |
-| `plugin/preset/PresetStore.hpp` | 225 | C++ header | in-memory part and multi library with migrations and merge |
+| `plugin/preset/PresetStore.cpp` | 1171 | C++ | library store, record migrations, merge and file I/O |
+| `plugin/preset/PresetStore.hpp` | 223 | C++ header | in-memory part and multi library with migrations and merge |
 | `plugin/tests/additive_bench.cpp` | 667 | C++ | Headless additive table experiment |
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
 | `plugin/tests/editor_snapshot.cpp` | 975 | C++ | Milestone 3: render the designed editor to PNG for visual review |
@@ -64,7 +64,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/feedback_bipolar.cpp` | 230 | C++ | Bipolar feedback: the positive half is the current path, the negative half is the square family with the same average, and the envelope level moves the signed feedback level toward or across zero |
 | `plugin/tests/feedback_envelope.cpp` | 256 | C++ | Feedback envelope: each operator's internal fbenv node adds a signed offset to that operator's signed feedback level |
 | `plugin/tests/filter_envelope.cpp` | 110 | C++ | Filter envelope rate response: the slow settings must stay slow |
-| `plugin/tests/filter_law.cpp` | 86 | C++ | The filter's cutoff law, resonance onset and input soft knee |
+| `plugin/tests/filter_law.cpp` | 78 | C++ | The filter's cutoff law, resonance onset and input soft knee |
 | `plugin/tests/fixed_operator.cpp` | 260 | C++ | Fixed-frequency operators: the Hz knob replaces the ratio, key and pitch modulation do not move the operator, the per-operator freq LFO still does, and a 0 Hz operator emits its envelope as a DC phase signal, with feedback as a self-bias |
 | `plugin/tests/lfo_fades.cpp` | 451 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/linux_daws.sh` | 411 | shell | engine, host, preset, UI and audio tests |
@@ -73,9 +73,9 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/phase_map_perceptual.cpp` | 853 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/phase_map_perceptual_compare.cpp` | 910 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/pitch_envelope.cpp` | 178 | C++ | Pitch envelope: the offset stages, the sustain and release, the four modes, and the zero start that keeps the pitch at the note before the first stage |
-| `plugin/tests/plugin_smoke.cpp` | 1113 | C++ | Milestone 2 to 6: the JUCE processor smoke, state and parameter test, which needs no DAW |
+| `plugin/tests/plugin_smoke.cpp` | 1141 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/plugin_stability.cpp` | 273 | C++ | Stability and edge-case sweep for the JUCE processor, which needs no DAW |
-| `plugin/tests/preset_smoke.cpp` | 1057 | C++ | engine, host, preset, UI and audio tests |
+| `plugin/tests/preset_smoke.cpp` | 1050 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/rate_bridge_test.cpp` | 221 | C++ | Milestone 5: measure the 128-tap polyphase rate bridge |
 | `plugin/tests/spectral.cpp` | 384 | C++ | The additive path: the spectrum waveform, the a/b morph, the morph envelope and the morph LFO |
 | `plugin/tests/spectral_bench.cpp` | 265 | C++ | Measures the additive table regeneration and the control tick |
