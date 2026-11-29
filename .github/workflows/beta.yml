@@ -44,7 +44,7 @@ jobs:
           version="${{ inputs.version }}"
           arte="build/plugin/juce/type_p_alpha_artefacts/Release"
 
-          for format in vst3 clap; do
+          for format in vst3 clap standalone; do
             stage="stage-$format"
             rm -rf "$stage"
             mkdir -p "$stage/licences"
@@ -53,6 +53,7 @@ jobs:
           done
           cp -R "$arte/VST3/Type P.alpha.vst3" stage-vst3/
           cp "$arte/CLAP/Type P.alpha.clap" stage-clap/
+          cp "$arte/Standalone/Type P.alpha" stage-standalone/
 
           cat > stage-vst3/INSTALL.txt <<'EOF'
           Type P.alpha, Linux x86_64, VST3, AVX2 build
@@ -68,8 +69,18 @@ jobs:
           your host. The build needs a CPU with AVX2.
           EOF
 
+          cat > stage-standalone/INSTALL.txt <<'EOF'
+          Type P.alpha, Linux x86_64, standalone, AVX2 build
+
+          Run the "Type P.alpha" binary. If your unzip tool drops the execute
+          bit, run: chmod +x "Type P.alpha"
+
+          The build needs a CPU with AVX2.
+          EOF
+
           (cd stage-vst3 && zip -qr "../Type-P.alpha-${version}-linux-x86_64-avx2-vst3.zip" .)
           (cd stage-clap && zip -qr "../Type-P.alpha-${version}-linux-x86_64-avx2-clap.zip" .)
+          (cd stage-standalone && zip -qr "../Type-P.alpha-${version}-linux-x86_64-avx2-standalone.zip" .)
       - uses: actions/upload-artifact@v7
         with:
           name: linux-x86_64-vst3
@@ -78,6 +89,10 @@ jobs:
         with:
           name: linux-x86_64-clap
           path: "Type-P.alpha-${{ inputs.version }}-linux-x86_64-avx2-clap.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-x86_64-standalone
+          path: "Type-P.alpha-${{ inputs.version }}-linux-x86_64-avx2-standalone.zip"
 
   linux-aarch64:
     runs-on: ubuntu-24.04-arm
@@ -103,7 +118,7 @@ jobs:
           version="${{ inputs.version }}"
           arte="build/plugin/juce/type_p_alpha_artefacts/Release"
 
-          for format in vst3 clap; do
+          for format in vst3 clap standalone; do
             stage="stage-$format"
             rm -rf "$stage"
             mkdir -p "$stage/licences"
@@ -112,6 +127,7 @@ jobs:
           done
           cp -R "$arte/VST3/Type P.alpha.vst3" stage-vst3/
           cp "$arte/CLAP/Type P.alpha.clap" stage-clap/
+          cp "$arte/Standalone/Type P.alpha" stage-standalone/
 
           cat > stage-vst3/INSTALL.txt <<'EOF'
           Type P.alpha, Linux aarch64, VST3
@@ -127,8 +143,16 @@ jobs:
           your host.
           EOF
 
+          cat > stage-standalone/INSTALL.txt <<'EOF'
+          Type P.alpha, Linux aarch64, standalone
+
+          Run the "Type P.alpha" binary. If your unzip tool drops the execute
+          bit, run: chmod +x "Type P.alpha"
+          EOF
+
           (cd stage-vst3 && zip -qr "../Type-P.alpha-${version}-linux-aarch64-vst3.zip" .)
           (cd stage-clap && zip -qr "../Type-P.alpha-${version}-linux-aarch64-clap.zip" .)
+          (cd stage-standalone && zip -qr "../Type-P.alpha-${version}-linux-aarch64-standalone.zip" .)
       - uses: actions/upload-artifact@v7
         with:
           name: linux-aarch64-vst3
@@ -137,6 +161,10 @@ jobs:
         with:
           name: linux-aarch64-clap
           path: "Type-P.alpha-${{ inputs.version }}-linux-aarch64-clap.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-aarch64-standalone
+          path: "Type-P.alpha-${{ inputs.version }}-linux-aarch64-standalone.zip"
 
   windows-x86_64:
     runs-on: windows-2022
@@ -152,7 +180,7 @@ jobs:
           $version = "${{ inputs.version }}"
           $arte = "build/windows-clangcl-lld-modern/plugin/juce/type_p_alpha_artefacts/Release"
 
-          foreach ($format in @("vst3", "clap")) {
+          foreach ($format in @("vst3", "clap", "standalone")) {
               $stage = "stage-$format"
               Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
               New-Item -ItemType Directory -Force "$stage\licences" | Out-Null
@@ -161,6 +189,7 @@ jobs:
           }
           Copy-Item "$arte\VST3\Type P.alpha.vst3" stage-vst3 -Recurse
           Copy-Item "$arte\CLAP\Type P.alpha.clap" stage-clap
+          Copy-Item "$arte\Standalone\Type P.alpha.exe" stage-standalone
 
           @"
           Type P.alpha, Windows x86_64, VST3, AVX2 build
@@ -180,10 +209,20 @@ jobs:
           Rescan the plugins in your host. The build needs a CPU with AVX2.
           "@ | Set-Content -Encoding ascii stage-clap\INSTALL.txt
 
+          @"
+          Type P.alpha, Windows x86_64, standalone, AVX2 build
+
+          Run "Type P.alpha.exe". Nothing needs installing.
+
+          The build needs a CPU with AVX2.
+          "@ | Set-Content -Encoding ascii stage-standalone\INSTALL.txt
+
           Compress-Archive -Path stage-vst3\* `
             -DestinationPath "Type-P.alpha-$version-windows-x86_64-avx2-vst3.zip"
           Compress-Archive -Path stage-clap\* `
             -DestinationPath "Type-P.alpha-$version-windows-x86_64-avx2-clap.zip"
+          Compress-Archive -Path stage-standalone\* `
+            -DestinationPath "Type-P.alpha-$version-windows-x86_64-avx2-standalone.zip"
       - uses: actions/upload-artifact@v7
         with:
           name: windows-x86_64-vst3
@@ -192,6 +231,10 @@ jobs:
         with:
           name: windows-x86_64-clap
           path: "Type-P.alpha-${{ inputs.version }}-windows-x86_64-avx2-clap.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-x86_64-standalone
+          path: "Type-P.alpha-${{ inputs.version }}-windows-x86_64-avx2-standalone.zip"
 
   macos-universal:
     runs-on: macos-15-intel
@@ -218,7 +261,7 @@ jobs:
         run: >
           ctest --test-dir build-x86 --output-on-failure
           -E "linux_daws|plugin_editor_snapshot|plugin_editor_snapshot_diff"
-      - name: Join the universal AU and CLAP
+      - name: Join the universal bundles
         run: |
           set -e
           x=build-x86/plugin/juce/type_p_alpha_artefacts/Release
@@ -228,6 +271,7 @@ jobs:
           mkdir -p "$dist"
           cp -R "$x/AU/Type P.alpha.component" "$dist/"
           cp -R "$x/CLAP/Type P.alpha.clap" "$dist/"
+          cp -R "$x/Standalone/Type P.alpha.app" "$dist/"
           lipo -create \
             "$x/AU/Type P.alpha.component/Contents/MacOS/Type P.alpha" \
             "$a/AU/Type P.alpha.component/Contents/MacOS/Type P.alpha" \
@@ -236,9 +280,14 @@ jobs:
             "$x/CLAP/Type P.alpha.clap/Contents/MacOS/Type P.alpha" \
             "$a/CLAP/Type P.alpha.clap/Contents/MacOS/Type P.alpha" \
             -output "$dist/Type P.alpha.clap/Contents/MacOS/Type P.alpha"
+          lipo -create \
+            "$x/Standalone/Type P.alpha.app/Contents/MacOS/Type P.alpha" \
+            "$a/Standalone/Type P.alpha.app/Contents/MacOS/Type P.alpha" \
+            -output "$dist/Type P.alpha.app/Contents/MacOS/Type P.alpha"
           for f in \
             "$dist/Type P.alpha.component/Contents/MacOS/Type P.alpha" \
-            "$dist/Type P.alpha.clap/Contents/MacOS/Type P.alpha"; do
+            "$dist/Type P.alpha.clap/Contents/MacOS/Type P.alpha" \
+            "$dist/Type P.alpha.app/Contents/MacOS/Type P.alpha"; do
             archs=$(lipo -archs "$f")
             echo "$f: $archs"
             case "$archs" in
@@ -261,7 +310,7 @@ jobs:
           set -eu
           version="${{ inputs.version }}"
 
-          for format in au clap; do
+          for format in au clap standalone; do
             stage="stage-macos-$format"
             rm -rf "$stage"
             mkdir -p "$stage/licences"
@@ -270,6 +319,7 @@ jobs:
           done
           cp -R "dist-macos/Type P.alpha.component" stage-macos-au/
           cp -R "dist-macos/Type P.alpha.clap" stage-macos-clap/
+          cp -R "dist-macos/Type P.alpha.app" stage-macos-standalone/
 
           cat > stage-macos-au/INSTALL.txt <<'EOF'
           Type P.alpha, macOS universal, AU
@@ -280,8 +330,14 @@ jobs:
           Copy "Type P.alpha.component" into:
             ~/Library/Audio/Plug-Ins/Components/
 
-          The build is unsigned and not notarised. If macOS blocks it, run:
-            xattr -dr com.apple.quarantine "~/Library/Audio/Plug-Ins/Components/Type P.alpha.component"
+          The build is unsigned and not notarised. If macOS blocks it, clear
+          the quarantine attribute (the quotes keep the spaces, and $HOME
+          expands where ~ would not):
+            xattr -dr com.apple.quarantine "$HOME/Library/Audio/Plug-Ins/Components/Type P.alpha.component"
+
+          If you type the path yourself, remember to escape it: the /
+          separators stay as they are, and the space in Type P.alpha becomes
+          a backslash-space (Type\ P.alpha).
 
           The binary is universal: arm64 and x86_64 (x86-64-v3, AVX2).
           EOF
@@ -295,8 +351,35 @@ jobs:
           Copy "Type P.alpha.clap" into:
             ~/Library/Audio/Plug-Ins/CLAP/
 
-          The build is unsigned and not notarised. If macOS blocks it, run:
-            xattr -dr com.apple.quarantine "~/Library/Audio/Plug-Ins/CLAP/Type P.alpha.clap"
+          The build is unsigned and not notarised. If macOS blocks it, clear
+          the quarantine attribute (the quotes keep the spaces, and $HOME
+          expands where ~ would not):
+            xattr -dr com.apple.quarantine "$HOME/Library/Audio/Plug-Ins/CLAP/Type P.alpha.clap"
+
+          If you type the path yourself, remember to escape it: the /
+          separators stay as they are, and the space in Type P.alpha becomes
+          a backslash-space (Type\ P.alpha).
+
+          The binary is universal: arm64 and x86_64 (x86-64-v3, AVX2).
+          EOF
+
+          cat > stage-macos-standalone/INSTALL.txt <<'EOF'
+          Type P.alpha, macOS universal, standalone
+
+          Experimental build. P1Onken does not have a Mac, so this package is
+          built and checked by CI but has not been tested.
+
+          Open "Type P.alpha.app". You can keep it in this folder or drag it
+          into Applications.
+
+          The build is unsigned and not notarised. If macOS blocks it, either
+          right-click the app and choose Open, or clear the quarantine
+          attribute:
+            xattr -dr com.apple.quarantine "/Applications/Type P.alpha.app"
+
+          If you type the path yourself, remember to escape it: the /
+          separators stay as they are, and the space in Type P.alpha becomes
+          a backslash-space (Type\ P.alpha).
 
           The binary is universal: arm64 and x86_64 (x86-64-v3, AVX2).
           EOF
@@ -305,6 +388,8 @@ jobs:
             zip -qry "../Type-P.alpha-${version}-macos-universal-au.zip" .)
           (cd stage-macos-clap &&
             zip -qry "../Type-P.alpha-${version}-macos-universal-clap.zip" .)
+          (cd stage-macos-standalone &&
+            zip -qry "../Type-P.alpha-${version}-macos-universal-standalone.zip" .)
       - uses: actions/upload-artifact@v7
         with:
           name: macos-universal-au
@@ -313,6 +398,10 @@ jobs:
         with:
           name: macos-universal-clap
           path: "Type-P.alpha-${{ inputs.version }}-macos-universal-clap.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos-universal-standalone
+          path: "Type-P.alpha-${{ inputs.version }}-macos-universal-standalone.zip"
 
   release:
     needs: [linux-x86_64, linux-aarch64, windows-x86_64, macos-universal]
@@ -367,12 +456,12 @@ jobs:
 
             | Platform | Formats | CPU |
             | --- | --- | --- |
-            | Windows x86_64 | VST3, CLAP | AVX2 |
-            | Linux x86_64 | VST3, CLAP | AVX2 |
-            | Linux aarch64 | VST3, CLAP | ARMv8 |
-            | macOS universal | AU, CLAP | arm64 + Intel AVX2, experimental |
+            | Windows x86_64 | VST3, CLAP, standalone | AVX2 |
+            | Linux x86_64 | VST3, CLAP, standalone | AVX2 |
+            | Linux aarch64 | VST3, CLAP, standalone | ARMv8 |
+            | macOS universal | AU, CLAP, standalone | arm64 + Intel AVX2, experimental |
 
-            Each zip contains the plugin, `INSTALL.txt`, `LICENSE`,
+            Each zip contains the plugin or app, `INSTALL.txt`, `LICENSE`,
             `LICENSING.md` and the third-party licence texts.
 
             ## Install
@@ -381,12 +470,17 @@ jobs:
               `C:\Program Files\Common Files\VST3`.
             - **Windows CLAP:** copy `Type P.alpha.clap` into
               `C:\Program Files\Common Files\CLAP`.
+            - **Windows standalone:** unzip and run `Type P.alpha.exe`.
             - **Linux VST3:** copy `Type P.alpha.vst3` into `~/.vst3/`.
             - **Linux CLAP:** copy `Type P.alpha.clap` into `~/.clap/`.
+            - **Linux standalone:** unzip and run `Type P.alpha` (add the
+              execute bit if your unzip tool drops it).
             - **macOS AU:** copy `Type P.alpha.component` into
               `~/Library/Audio/Plug-Ins/Components/`.
             - **macOS CLAP:** copy `Type P.alpha.clap` into
               `~/Library/Audio/Plug-Ins/CLAP/`.
+            - **macOS standalone:** open `Type P.alpha.app` from the unzipped
+              folder, or drag it to Applications.
 
             Rescan the plugins in your host after copying.
 
@@ -398,10 +492,14 @@ jobs:
             experiment, not as a supported build.
 
             - The builds are unsigned and not notarised. macOS will quarantine
-              them. If your host does not see the plugin, clear the attribute:
-              `xattr -dr com.apple.quarantine <path>`.
-            - The AU is universal: arm64 and x86_64. The x86_64 slice is built
-              with the x86-64-v3 instruction set (AVX2).
+              them. If your host does not see the plugin, clear the attribute,
+              using `$HOME` rather than `~` inside the quotes:
+              `xattr -dr com.apple.quarantine "$HOME/Library/Audio/Plug-Ins/Components/Type P.alpha.component"`
+            - If you type the path yourself, remember to escape it: the `/`
+              separators stay as they are, and the space in `Type P.alpha`
+              becomes a backslash-space (`Type\ P.alpha`).
+            - The AU, CLAP and standalone are universal: arm64 and x86_64. The
+              x86_64 slice is built with the x86-64-v3 instruction set (AVX2).
             - The AU passes `auval` in CI. That proves the component loads, not
               that it behaves in a particular host.
             - Please report what happens, broken or working.
