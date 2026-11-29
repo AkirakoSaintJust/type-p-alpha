@@ -8,33 +8,33 @@ paths in depth.
 
 | Function | Scope | File:Line | Signature | Description |
 | --- | --- | --- | --- | --- |
-| `note_to_inc` |  | `engine/gen/type_p_alpha_dsp.c:1750` | `static inline __attribute__((always_inline)) uint32_t note_to_inc(uint32_t note)` | Converts a MIDI note to a Q32 phase increment. |
-| `type_p_alpha_param_slot` |  | `engine/gen/type_p_alpha_dsp.c:6226` | `static inline __attribute__((always_inline)) int32_t * type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id)` | Maps a manifest id to its state slot. |
-| `type_p_alpha_dsp_state_init` |  | `engine/gen/type_p_alpha_dsp.c:6233` | `P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s)` | Initialises the state and applies the factory init table. |
-| `voice_mono_active` |  | `engine/gen/type_p_alpha_dsp.c:7984` | `static inline __attribute__((always_inline)) uint32_t voice_mono_active( uint32_t p, int32_t priority)` | Selects the active note under the mono priority rule. |
-| `voice_highest_note` |  | `engine/gen/type_p_alpha_dsp.c:7997` | `static inline __attribute__((always_inline)) uint32_t voice_highest_note(void)` | Returns the highest held note across the voice pool. |
-| `voice_highest_velocity` |  | `engine/gen/type_p_alpha_dsp.c:8004` | `static inline __attribute__((always_inline)) uint32_t voice_highest_velocity(void)` | Returns the highest held velocity across the voice pool. |
-| `type_p_alpha_note_derived` |  | `engine/gen/type_p_alpha_dsp.c:8011` | `static inline __attribute__((always_inline)) void type_p_alpha_note_derived(uint32_t v)` | Derives the four operator increments from the voice pitch and bend. |
-| `type_p_alpha_taps_clear` |  | `engine/gen/type_p_alpha_dsp.c:8019` | `static inline __attribute__((always_inline)) void type_p_alpha_taps_clear( int32_t (*taps)[DSP_TAP_FRAMES])` | Clears the ten tap buffers before a render block. |
-| `type_p_alpha_render_pre_block` |  | `engine/gen/type_p_alpha_dsp.c:8027` | `P1_DSP_API void type_p_alpha_render_pre_block(void)` | Runs the control-rate gate, pan, delay and portamento work. |
-| `type_p_alpha_render_voices_block` |  | `engine/gen/type_p_alpha_dsp.c:8136` | `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)` | Runs the per-voice node graph and the audio render. |
-| `type_p_alpha_render_post_block` |  | `engine/gen/type_p_alpha_dsp.c:15073` | `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)` | Applies the DC blocker and writes interleaved output. |
-| `type_p_alpha_dsp_render_s` |  | `engine/gen/type_p_alpha_dsp.c:15091` | `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)` | Drives 32-sample blocks through pre, voices and post. |
-| `type_p_alpha_dsp_reset_s` |  | `engine/gen/type_p_alpha_dsp.c:15101` | `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)` | Clears the voice, delay and mono state. |
-| `type_p_alpha_dsp_note_on_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:15112` | `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)` | Routes a note to the matching parts and allocates poly or mono voices. |
-| `type_p_alpha_dsp_note_on_s` |  | `engine/gen/type_p_alpha_dsp.c:15224` | `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)` | Omni wrapper for the note-on path. |
-| `type_p_alpha_dsp_note_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:15229` | `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)` | Releases matching voices and applies the mono fallback. |
-| `type_p_alpha_dsp_note_off_s` |  | `engine/gen/type_p_alpha_dsp.c:15268` | `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)` | Omni wrapper for the note-off path. |
-| `type_p_alpha_dsp_all_notes_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:15272` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)` | Releases or kills the voices on one channel. |
-| `type_p_alpha_dsp_all_notes_off_s` |  | `engine/gen/type_p_alpha_dsp.c:15287` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)` | Global panic wrapper. |
-| `type_p_alpha_dsp_set_bend_ch_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:15291` | `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)` | Converts a 14-bit bend to the part ratio and retunes held voices. |
-| `type_p_alpha_dsp_set_bend_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:15307` | `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)` | Omni wrapper for the bend path. |
-| `type_p_alpha_dsp_lit_s` |  | `engine/gen/type_p_alpha_dsp.c:15311` | `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)` | Returns the 27-note activity mask for the keyboard display. |
-| `type_p_alpha_dsp_quiet_s` |  | `engine/gen/type_p_alpha_dsp.c:15320` | `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)` | Reports whether any voice gate is open. |
-| `type_p_alpha_dsp_set_param_s` |  | `engine/gen/type_p_alpha_dsp.c:15326` | `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)` | Clamps and writes one parameter through the slot table. |
-| `type_p_alpha_dsp_get_param_s` |  | `engine/gen/type_p_alpha_dsp.c:15334` | `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)` | Reads one parameter through the slot table. |
-| `type_p_alpha_dsp_param_count` |  | `engine/gen/type_p_alpha_dsp.c:15338` | `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)` | Returns the manifest parameter count. |
-| `type_p_alpha_dsp_tap_s` |  | `engine/gen/type_p_alpha_dsp.c:15340` | `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)` | Returns one tap buffer by channel. |
+| `note_to_inc` |  | `engine/gen/type_p_alpha_dsp.c:1751` | `static inline __attribute__((always_inline)) uint32_t note_to_inc(uint32_t note)` | Converts a MIDI note to a Q32 phase increment. |
+| `type_p_alpha_param_slot` |  | `engine/gen/type_p_alpha_dsp.c:6227` | `static inline __attribute__((always_inline)) int32_t * type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id)` | Maps a manifest id to its state slot. |
+| `type_p_alpha_dsp_state_init` |  | `engine/gen/type_p_alpha_dsp.c:6234` | `P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s)` | Initialises the state and applies the factory init table. |
+| `voice_mono_active` |  | `engine/gen/type_p_alpha_dsp.c:7986` | `static inline __attribute__((always_inline)) uint32_t voice_mono_active( uint32_t p, int32_t priority)` | Selects the active note under the mono priority rule. |
+| `voice_highest_note` |  | `engine/gen/type_p_alpha_dsp.c:7999` | `static inline __attribute__((always_inline)) uint32_t voice_highest_note(void)` | Returns the highest held note across the voice pool. |
+| `voice_highest_velocity` |  | `engine/gen/type_p_alpha_dsp.c:8006` | `static inline __attribute__((always_inline)) uint32_t voice_highest_velocity(void)` | Returns the highest held velocity across the voice pool. |
+| `type_p_alpha_note_derived` |  | `engine/gen/type_p_alpha_dsp.c:8013` | `static inline __attribute__((always_inline)) void type_p_alpha_note_derived(uint32_t v)` | Derives the four operator increments from the voice pitch and bend. |
+| `type_p_alpha_taps_clear` |  | `engine/gen/type_p_alpha_dsp.c:8021` | `static inline __attribute__((always_inline)) void type_p_alpha_taps_clear( int32_t (*taps)[DSP_TAP_FRAMES])` | Clears the ten tap buffers before a render block. |
+| `type_p_alpha_render_pre_block` |  | `engine/gen/type_p_alpha_dsp.c:8029` | `P1_DSP_API void type_p_alpha_render_pre_block(void)` | Runs the control-rate gate, pan, delay and portamento work. |
+| `type_p_alpha_render_voices_block` |  | `engine/gen/type_p_alpha_dsp.c:8140` | `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)` | Runs the per-voice node graph and the audio render. |
+| `type_p_alpha_render_post_block` |  | `engine/gen/type_p_alpha_dsp.c:15192` | `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)` | Applies the DC blocker and writes interleaved output. |
+| `type_p_alpha_dsp_render_s` |  | `engine/gen/type_p_alpha_dsp.c:15210` | `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)` | Drives 32-sample blocks through pre, voices and post. |
+| `type_p_alpha_dsp_reset_s` |  | `engine/gen/type_p_alpha_dsp.c:15220` | `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)` | Clears the voice, delay and mono state. |
+| `type_p_alpha_dsp_note_on_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:15231` | `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)` | Routes a note to the matching parts and allocates poly or mono voices. |
+| `type_p_alpha_dsp_note_on_s` |  | `engine/gen/type_p_alpha_dsp.c:15343` | `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)` | Omni wrapper for the note-on path. |
+| `type_p_alpha_dsp_note_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:15348` | `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)` | Releases matching voices and applies the mono fallback. |
+| `type_p_alpha_dsp_note_off_s` |  | `engine/gen/type_p_alpha_dsp.c:15387` | `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)` | Omni wrapper for the note-off path. |
+| `type_p_alpha_dsp_all_notes_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:15391` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)` | Releases or kills the voices on one channel. |
+| `type_p_alpha_dsp_all_notes_off_s` |  | `engine/gen/type_p_alpha_dsp.c:15406` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)` | Global panic wrapper. |
+| `type_p_alpha_dsp_set_bend_ch_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:15410` | `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)` | Converts a 14-bit bend to the part ratio and retunes held voices. |
+| `type_p_alpha_dsp_set_bend_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:15426` | `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)` | Omni wrapper for the bend path. |
+| `type_p_alpha_dsp_lit_s` |  | `engine/gen/type_p_alpha_dsp.c:15430` | `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)` | Returns the 27-note activity mask for the keyboard display. |
+| `type_p_alpha_dsp_quiet_s` |  | `engine/gen/type_p_alpha_dsp.c:15439` | `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)` | Reports whether any voice gate is open. |
+| `type_p_alpha_dsp_set_param_s` |  | `engine/gen/type_p_alpha_dsp.c:15445` | `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)` | Clamps and writes one parameter through the slot table. |
+| `type_p_alpha_dsp_get_param_s` |  | `engine/gen/type_p_alpha_dsp.c:15453` | `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)` | Reads one parameter through the slot table. |
+| `type_p_alpha_dsp_param_count` |  | `engine/gen/type_p_alpha_dsp.c:15457` | `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)` | Returns the manifest parameter count. |
+| `type_p_alpha_dsp_tap_s` |  | `engine/gen/type_p_alpha_dsp.c:15459` | `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)` | Returns one tap buffer by channel. |
 | `p1_q15_mul` |  | `engine/hal/p1_math.h:22` | `P1_MATH_INLINE int32_t p1_q15_mul(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded. The per-sample multiply for Q15 signals/levels. |
 | `p1_q15_mul32` |  | `engine/hal/p1_math.h:31` | `P1_MATH_INLINE int32_t p1_q15_mul32(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded, for operands already known to fit the Q15 range (-32768..32768, including the 32768 unity gain). The product is below 2^30, so a 32-bit multiply is exact and avoids the 64-bit pair MAC. The caller owns the range proof. |
 | `p1_q16_mul` |  | `engine/hal/p1_math.h:37` | `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)` | Q16 x Q16 -> Q16, rounded (gains, coefficients). |
@@ -52,17 +52,17 @@ paths in depth.
 | `p1_sin_wave` |  | `engine/hal/p1_math.h:175` | `P1_MATH_INLINE int32_t p1_sin_wave(uint32_t phase, uint32_t ws)` | The 14-waveform union of the OPZ (YM2414) and OPL2/OPL3 (YM3812) sets, from ymfm's `opz_registers` and `opl_registers_base` constructors (BSD-3-Clause, re-implemented in linear Q15), plus the rectified triangle and the half square. `phase` is Q32 (full cycle), and `ws` is 0..13. 0-7 are the OPZ set (sine, triangle, half sine, half triangle, double sine, double triangle, double half sine, double half triangle), 8 is the rectified sine, 9 is the rectified triangle, and 10-13 are the OPL-only shapes (pulse, half square, square, saw). A bad `ws` degrades to sine. Precomputed into gen/wavetable.h (`p1_wave`, tools/gen_wavetable.py): waves 0-9 are one 1024-sample table each, whilst 10 (pulse) / 11 (half square) / 12 (square) / 13 (saw) are nine band-limited tables each (harmonic counts 256..1) for the top-octave anti-aliasing. `p1_wave_base[ws]` is ws's mip-0 offset, and this helper reads the richest (mip-0) table. The oscillator node adds the `mip` selected from its note's increment. |
 | `p1_wave_mip` |  | `engine/hal/p1_math.h:187` | `P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)` | The band-limited-table mip index for a carrier increment `step` (Q32, samples per cycle): the level whose top harmonic stays at or below Nyquist/2.25. The harmonic count per level is 2^(8-mip) (256..1). The threshold is the brightness setting: Nyquist/4 was the conservative choice, and Nyquist/2.25 recovers more of the top octave with less alias headroom. The shift loop keeps the block-rate code small, because this runs while the flash is busy. |
 | `p1_hz_to_inc` |  | `engine/hal/p1_math.h:200` | `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)` | Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the 48 kHz core. 0 Hz (and anything negative) is exactly 0, which is the fixed operator's phase-offset mode. The result stays below 2^32 up to 20 kHz. |
-| `p1_key_scale` |  | `engine/hal/p1_math.h:212` | `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)` | The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave). `lo`/`hi` are signed percent (-100..+100): +N pushes the target toward its maximum, -N toward its minimum. `note` and `bp` are 0..127 MIDI notes. |
-| `p1_key_apply` |  | `engine/hal/p1_math.h:228` | `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)` | Apply a bipolar key-follow factor `k` (Q15, p1_key_scale) to a target value `v` in [min, max]: +k pushes toward `max`, -k toward `min` (proportional to the remaining range, so the value clamps at the extreme). |
-| `p1_vel_scale` |  | `engine/hal/p1_math.h:244` | `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)` | The velocity follow factor (Q15): 0 at velocity 0, ramping linearly to `amount` percent of full Q15 at maximum velocity. `vel` is `voice_velocity[v]` (velocity × 258, so 127 → about 32766), which is already Q15-normalised, so dividing by 100 turns the signed percent `amount` into the same Q15 scale that `p1_key_scale` returns. The old divisor 3,276,700 made the factor 32767 times too small, so every velocity follow was inert. |
-| `p1_key_add` |  | `engine/hal/p1_math.h:251` | `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)` | Sum two bipolar Q15 push factors (key-follow + velocity-follow), clamped to the Q15 range so `p1_key_apply` never overshoots its target extreme. |
-| `p1_clamp` |  | `engine/hal/p1_math.h:260` | `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)` | Clamp an int32 to [lo, hi]. |
-| `p1_clamp16` |  | `engine/hal/p1_math.h:268` | `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)` | Clamp an int32 to the Q16 range [0, 65535] (the SVF cutoff coefficient). |
-| `p1_clamp16_max` |  | `engine/hal/p1_math.h:277` | `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)` | Clamp an int32 to [0, max]. The ladder filter uses this for the one-pole coefficient, which is unstable in the feedback loop above its own ceiling. |
-| `p1_route4` |  | `engine/hal/p1_math.h:288` | `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)` | 4-input weighted sum against a routing-matrix row (a `const int16_t *` of four 0/1 Q15 weights): out = a*w0 + b*w1 + c*w2 + d*w3. The multiply stays, because the weights are runtime table data, so a select would be a data-dependent branch per term and measured slower than the straight-line MAC. |
-| `p1_filter_coeff_q16` |  | `engine/hal/p1_math.h:302` | `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)` | The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 48 kHz one-pole transform at every 1/256 of the 12-octave range. Linear interpolation between entries keeps the error below a cent. The top entry is clamped at 55296, the highest coefficient the feedback loop takes without a parasitic oscillation. |
-| `p1_tune_q16` |  | `engine/hal/p1_math.h:317` | `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)` | 2^(octave + semi/12 + cent/1200) in Q16: the note-derived tuning ratio (the naive oscillator's octave/semi/cent knobs). `octave` -3..3, `semi` -11..11, `cent` -100..100 (clamped, with the octave part an exact shift and the semitone and cent parts from the p1_semi_q16 / p1_cent_q16 tables). |
-| `p1_poly_blep` |  | `engine/hal/p1_math.h:343` | `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)` | The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to layer on the naive waveform around its discontinuity. `p` is the Q32 phase position (0..2^32), `inc` the Q32 increment, `inv_inc` = 2^32/inc (note-on reciprocal) so u = p/inc is `(uint64)p * inv_inc` with no per-sample divide. saw:     out = 2t - 1 - blep(t) square:  out = (t < 0.5 ? 1 : -1) + blep(t) - blep((t + 0.5) mod 1) pulse:   the second blep moves to the pulse width: blep((t + 1 - pw) mod 1) triangle: the polyBLEP'd square through a leaky integrator (one extra state). |
+| `p1_key_scale` |  | `engine/hal/p1_math.h:229` | `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)` | The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave). `lo`/`hi` are signed percent (-100..+100): +N pushes the target toward its maximum, -N toward its minimum. `note` and `bp` are 0..127 MIDI notes. |
+| `p1_key_apply` |  | `engine/hal/p1_math.h:245` | `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)` | Apply a bipolar key-follow factor `k` (Q15, p1_key_scale) to a target value `v` in [min, max]: +k pushes toward `max`, -k toward `min` (proportional to the remaining range, so the value clamps at the extreme). |
+| `p1_vel_scale` |  | `engine/hal/p1_math.h:261` | `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)` | The velocity follow factor (Q15): 0 at velocity 0, ramping linearly to `amount` percent of full Q15 at maximum velocity. `vel` is `voice_velocity[v]` (velocity × 258, so 127 → about 32766), which is already Q15-normalised, so dividing by 100 turns the signed percent `amount` into the same Q15 scale that `p1_key_scale` returns. The old divisor 3,276,700 made the factor 32767 times too small, so every velocity follow was inert. |
+| `p1_key_add` |  | `engine/hal/p1_math.h:268` | `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)` | Sum two bipolar Q15 push factors (key-follow + velocity-follow), clamped to the Q15 range so `p1_key_apply` never overshoots its target extreme. |
+| `p1_clamp` |  | `engine/hal/p1_math.h:277` | `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)` | Clamp an int32 to [lo, hi]. |
+| `p1_clamp16` |  | `engine/hal/p1_math.h:285` | `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)` | Clamp an int32 to the Q16 range [0, 65535] (the SVF cutoff coefficient). |
+| `p1_clamp16_max` |  | `engine/hal/p1_math.h:294` | `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)` | Clamp an int32 to [0, max]. The ladder filter uses this for the one-pole coefficient, which is unstable in the feedback loop above its own ceiling. |
+| `p1_route4` |  | `engine/hal/p1_math.h:305` | `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)` | 4-input weighted sum against a routing-matrix row (a `const int16_t *` of four 0/1 Q15 weights): out = a*w0 + b*w1 + c*w2 + d*w3. The multiply stays, because the weights are runtime table data, so a select would be a data-dependent branch per term and measured slower than the straight-line MAC. |
+| `p1_filter_coeff_q16` |  | `engine/hal/p1_math.h:319` | `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)` | The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 48 kHz one-pole transform at every 1/256 of the 12-octave range. Linear interpolation between entries keeps the error below a cent. The top entry is clamped at 55296, the highest coefficient the feedback loop takes without a parasitic oscillation. |
+| `p1_tune_q16` |  | `engine/hal/p1_math.h:334` | `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)` | 2^(octave + semi/12 + cent/1200) in Q16: the note-derived tuning ratio (the naive oscillator's octave/semi/cent knobs). `octave` -3..3, `semi` -11..11, `cent` -100..100 (clamped, with the octave part an exact shift and the semitone and cent parts from the p1_semi_q16 / p1_cent_q16 tables). |
+| `p1_poly_blep` |  | `engine/hal/p1_math.h:360` | `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)` | The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to layer on the naive waveform around its discontinuity. `p` is the Q32 phase position (0..2^32), `inc` the Q32 increment, `inv_inc` = 2^32/inc (note-on reciprocal) so u = p/inc is `(uint64)p * inv_inc` with no per-sample divide. saw:     out = 2t - 1 - blep(t) square:  out = (t < 0.5 ? 1 : -1) + blep(t) - blep((t + 0.5) mod 1) pulse:   the second blep moves to the pulse width: blep((t + 1 - pw) mod 1) triangle: the polyBLEP'd square through a leaky integrator (one extra state). |
 | `p1_spectral_clamp16` |  | `engine/hal/spectral.h:42` | `static inline int16_t p1_spectral_clamp16(int32_t v)` | Returns the spectral clamp 16 value. |
 | `p1_spectral_clamp99` |  | `engine/hal/spectral.h:47` | `static inline int32_t p1_spectral_clamp99(int32_t v)` | Returns the spectral clamp 99 value. |
 | `p1_spectral_morph` |  | `engine/hal/spectral.h:55` | `static inline int32_t p1_spectral_morph(int32_t position, int32_t lfo)` | The morph in the 0..99 panel scale. `position` is the absolute morph envelope (or the knob when the envelope is off), and the LFO is already in panel units because the lfo node's depth is the spec_lfo_depth parameter. |
@@ -126,27 +126,29 @@ paths in depth.
 | `all_off_ch` |  | `engine/runtime/synth_midi.h:24` | `void (*all_off_ch)(uint32_t channel)` | Runs the all off ch step for the surrounding code. |
 | `set_param` |  | `engine/runtime/synth_midi.h:25` | `int (*set_param)(uint32_t id, int32_t value)` | Writes the param. |
 | `set_bend` |  | `engine/runtime/synth_midi.h:26` | `void (*set_bend)(uint32_t bend14, uint32_t channel)` | Writes the bend. |
+| `type_p_alpha_dsp_set_tempo_q16_s` |  | `engine/runtime/tempo.c:4` | `void type_p_alpha_dsp_set_tempo_q16_s(type_p_alpha_state *state, uint32_t bpm_q16)` | Runs the DSP set tempo q 16 s step for the surrounding code. |
 | `strip_toc` |  | `manual/build.py:49` | `def strip_toc(toc: str)` | Drop Python-Markdown's outer TOC div, because the template owns the nav. |
 | `find_browser` |  | `manual/build.py:59` | `def find_browser()` | Finds the browser. |
 | `main` |  | `manual/build.py:63` | `def main()` | Runs the test or tool entry point. |
 | `write` |  | `manual/figures.py:37` | `def write(out: Path)` | Write the figures under `out/figures`. |
-| `Engine` |  | `plugin/engine/Engine.cpp:34` | `Engine::Engine() : state_(std::make_unique<P1_STATE>())` | Returns the engine value. |
-| `~Engine` |  | `plugin/engine/Engine.cpp:39` | `Engine::~Engine() = default` | Destroys the object. |
-| `reset` |  | `plugin/engine/Engine.cpp:41` | `void Engine::reset()` | Clears the resampler ring and counters. |
-| `resetPhaseMaps` |  | `plugin/engine/Engine.cpp:46` | `void Engine::resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
-| `setParam` |  | `plugin/engine/Engine.cpp:62` | `int Engine::setParam(uint32_t id, int32_t value)` | Writes the param. |
-| `getParam` |  | `plugin/engine/Engine.cpp:67` | `int32_t Engine::getParam(uint32_t id)` | Reads the param. |
-| `noteOn` |  | `plugin/engine/Engine.cpp:72` | `void Engine::noteOn(uint32_t note, uint32_t velocity, uint32_t channel)` | Returns the note on value. |
-| `noteOff` |  | `plugin/engine/Engine.cpp:77` | `void Engine::noteOff(uint32_t note, uint32_t channel)` | Returns the note off value. |
-| `allNotesOff` |  | `plugin/engine/Engine.cpp:82` | `void Engine::allNotesOff(uint32_t channel)` | Releases the notes on one channel, or every channel for the panic. |
-| `setBend` |  | `plugin/engine/Engine.cpp:87` | `void Engine::setBend(uint32_t bend14, uint32_t channel)` | Writes the bend. |
-| `render` |  | `plugin/engine/Engine.cpp:92` | `void Engine::render(int32_t* out, uint32_t frames)` | Returns the render value. |
-| `lit` |  | `plugin/engine/Engine.cpp:97` | `uint32_t Engine::lit(uint32_t base)` | Returns the lit value. |
-| `quiet` |  | `plugin/engine/Engine.cpp:102` | `bool Engine::quiet()` | Tests the quiet condition. |
-| `tap` |  | `plugin/engine/Engine.cpp:107` | `const int32_t* Engine::tap(uint32_t channel)` | Returns the tap value. |
-| `phaseMapSnapshot` |  | `plugin/engine/Engine.cpp:112` | `bool Engine::phaseMapSnapshot(int op, int part, PhaseMapSnapshot& out) const` | Tests the phase map snapshot condition. |
-| `specMorph` |  | `plugin/engine/Engine.cpp:214` | `int Engine::specMorph(int op, int part) const` | Reads the live spectral morph for the editor. |
-| `state` |  | `plugin/engine/Engine.cpp:246` | `P1_STATE* Engine::state()` | Returns the APVTS. |
+| `Engine` |  | `plugin/engine/Engine.cpp:35` | `Engine::Engine() : state_(std::make_unique<P1_STATE>())` | Returns the engine value. |
+| `~Engine` |  | `plugin/engine/Engine.cpp:40` | `Engine::~Engine() = default` | Destroys the object. |
+| `reset` |  | `plugin/engine/Engine.cpp:42` | `void Engine::reset()` | Clears the resampler ring and counters. |
+| `resetPhaseMaps` |  | `plugin/engine/Engine.cpp:47` | `void Engine::resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
+| `setParam` |  | `plugin/engine/Engine.cpp:63` | `int Engine::setParam(uint32_t id, int32_t value)` | Writes the param. |
+| `getParam` |  | `plugin/engine/Engine.cpp:68` | `int32_t Engine::getParam(uint32_t id)` | Reads the param. |
+| `noteOn` |  | `plugin/engine/Engine.cpp:73` | `void Engine::noteOn(uint32_t note, uint32_t velocity, uint32_t channel)` | Returns the note on value. |
+| `noteOff` |  | `plugin/engine/Engine.cpp:78` | `void Engine::noteOff(uint32_t note, uint32_t channel)` | Returns the note off value. |
+| `allNotesOff` |  | `plugin/engine/Engine.cpp:83` | `void Engine::allNotesOff(uint32_t channel)` | Releases the notes on one channel, or every channel for the panic. |
+| `setTempo` |  | `plugin/engine/Engine.cpp:88` | `void Engine::setTempo(double bpm)` | The effective tempo for every synced LFO and phase clock. The wrapper resolves host, MIDI-clock and manual sources and writes the result here. |
+| `setBend` |  | `plugin/engine/Engine.cpp:97` | `void Engine::setBend(uint32_t bend14, uint32_t channel)` | Writes the bend. |
+| `render` |  | `plugin/engine/Engine.cpp:102` | `void Engine::render(int32_t* out, uint32_t frames)` | Returns the render value. |
+| `lit` |  | `plugin/engine/Engine.cpp:107` | `uint32_t Engine::lit(uint32_t base)` | Returns the lit value. |
+| `quiet` |  | `plugin/engine/Engine.cpp:112` | `bool Engine::quiet()` | Tests the quiet condition. |
+| `tap` |  | `plugin/engine/Engine.cpp:117` | `const int32_t* Engine::tap(uint32_t channel)` | Returns the tap value. |
+| `phaseMapSnapshot` |  | `plugin/engine/Engine.cpp:122` | `bool Engine::phaseMapSnapshot(int op, int part, PhaseMapSnapshot& out) const` | Tests the phase map snapshot condition. |
+| `specMorph` |  | `plugin/engine/Engine.cpp:224` | `int Engine::specMorph(int op, int part) const` | Reads the live spectral morph for the editor. |
+| `state` |  | `plugin/engine/Engine.cpp:256` | `P1_STATE* Engine::state()` | Returns the APVTS. |
 | `Engine` | Engine | `plugin/engine/Engine.hpp:38` | `Engine(const Engine&) = delete` | Constructs the object. |
 | `operator=` | Engine | `plugin/engine/Engine.hpp:39` | `Engine& operator=(const Engine&) = delete` | Returns the operator value. |
 | `reset` | Engine | `plugin/engine/Engine.hpp:41` | `void reset()` | Clears the resampler ring and counters. |
@@ -156,14 +158,15 @@ paths in depth.
 | `noteOff` | Engine | `plugin/engine/Engine.hpp:45` | `void noteOff(uint32_t note, uint32_t channel = 0xFFFFFFFFu)` | Runs the note off step for the surrounding code. |
 | `allNotesOff` | Engine | `plugin/engine/Engine.hpp:47` | `void allNotesOff(uint32_t channel = 0xFFFFFFFFu)` | Releases the notes on one channel, or every channel for the panic. |
 | `setBend` | Engine | `plugin/engine/Engine.hpp:48` | `void setBend(uint32_t bend14, uint32_t channel = 0xFFFFFFFFu)` | Writes the bend. |
-| `render` | Engine | `plugin/engine/Engine.hpp:49` | `void render(int32_t* out, uint32_t frames)` | Runs the render step for the surrounding code. |
-| `lit` | Engine | `plugin/engine/Engine.hpp:50` | `uint32_t lit(uint32_t base)` | Returns the lit value. |
-| `quiet` | Engine | `plugin/engine/Engine.hpp:51` | `bool quiet()` | Tests the quiet condition. |
-| `tap` | Engine | `plugin/engine/Engine.hpp:52` | `const int32_t* tap(uint32_t channel)` | Returns the tap value. |
-| `specMorph` | Engine | `plugin/engine/Engine.hpp:55` | `int specMorph(int op, int part) const` | The last morph the oscillator read for an operator and part, 0 to 99, or -1 when the operator has not read the bank since the state reset. |
-| `phaseMapSnapshot` | Engine | `plugin/engine/Engine.hpp:56` | `bool phaseMapSnapshot(int op, int part, PhaseMapSnapshot& out) const` | Tests the phase map snapshot condition. |
-| `resetPhaseMaps` | Engine | `plugin/engine/Engine.hpp:59` | `void resetPhaseMaps()` | Clear the per-part phase map, LFO and envelope pools so a patch load, or switching the map off, starts from the current controls. |
-| `state` | Engine | `plugin/engine/Engine.hpp:61` | `P1_STATE* state()` | Returns the generated state pointer. |
+| `setTempo` | Engine | `plugin/engine/Engine.hpp:51` | `void setTempo(double bpm)` | The effective tempo for every synced LFO and phase clock. The wrapper resolves host, MIDI-clock and manual sources and writes the result here. |
+| `render` | Engine | `plugin/engine/Engine.hpp:52` | `void render(int32_t* out, uint32_t frames)` | Runs the render step for the surrounding code. |
+| `lit` | Engine | `plugin/engine/Engine.hpp:53` | `uint32_t lit(uint32_t base)` | Returns the lit value. |
+| `quiet` | Engine | `plugin/engine/Engine.hpp:54` | `bool quiet()` | Tests the quiet condition. |
+| `tap` | Engine | `plugin/engine/Engine.hpp:55` | `const int32_t* tap(uint32_t channel)` | Returns the tap value. |
+| `specMorph` | Engine | `plugin/engine/Engine.hpp:58` | `int specMorph(int op, int part) const` | The last morph the oscillator read for an operator and part, 0 to 99, or -1 when the operator has not read the bank since the state reset. |
+| `phaseMapSnapshot` | Engine | `plugin/engine/Engine.hpp:59` | `bool phaseMapSnapshot(int op, int part, PhaseMapSnapshot& out) const` | Tests the phase map snapshot condition. |
+| `resetPhaseMaps` | Engine | `plugin/engine/Engine.hpp:62` | `void resetPhaseMaps()` | Clear the per-part phase map, LFO and envelope pools so a patch load, or switching the map off, starts from the current controls. |
+| `state` | Engine | `plugin/engine/Engine.hpp:64` | `P1_STATE* state()` | Returns the generated state pointer. |
 | `p1_bridge_note_on` |  | `plugin/engine/MidiBridge.cpp:11` | `void p1_bridge_note_on(uint32_t note, uint32_t velocity, uint32_t channel)` | Runs the bridge note on step for the surrounding code. |
 | `p1_bridge_note_off` |  | `plugin/engine/MidiBridge.cpp:17` | `void p1_bridge_note_off(uint32_t note, uint32_t channel)` | Runs the bridge note off step for the surrounding code. |
 | `p1_bridge_all_off` |  | `plugin/engine/MidiBridge.cpp:23` | `void p1_bridge_all_off()` | Runs the bridge all off step for the surrounding code. |
@@ -228,22 +231,31 @@ paths in depth.
 | `tick` | OscillatorCard | `plugin/juce/Pages.h:180` | `void tick()` | Refreshes the live display state. |
 | `resized` | OscillatorCard | `plugin/juce/Pages.h:187` | `void resized() override` | Lays out the child components. |
 | `updateFixedMode` | OscillatorCard | `plugin/juce/Pages.h:210` | `void updateFixedMode()` | Updates the fixed mode. |
-| `AmplitudeEnvelopeCard` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:235` | `AmplitudeEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("amp env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::amp...` | Constructs the object. |
-| `resized` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:276` | `void resized() override` | Lays out the child components. |
-| `tick` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:299` | `void tick()` | Refreshes the live display state. |
-| `FeedbackEnvelopeCard` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:309` | `FeedbackEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("fb env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::feedb...` | Constructs the object. |
-| `resized` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:362` | `void resized() override` | Lays out the child components. |
-| `tick` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:384` | `void tick()` | Refreshes the live display state. |
-| `LfoCard` | LfoCard | `plugin/juce/Pages.h:396` | `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String depthID, juce::String waveID, juce::String modeID, juce::String rateFadeID, juce::String dept...` | Constructs the object. |
-| `resized` | LfoCard | `plugin/juce/Pages.h:427` | `void resized() override` | Lays out the child components. |
-| `makePatchPage` |  | `plugin/juce/Pages.h:454` | `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)` | Creates the patch page. |
-| `makeMacrosPage` |  | `plugin/juce/Pages.h:455` | `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)` | Creates the macros page. |
-| `makeOperatorsPage` |  | `plugin/juce/Pages.h:456` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
-| `makeFxModPage` |  | `plugin/juce/Pages.h:457` | `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)` | Creates the FX mod page. |
-| `makeOperatorLfosPage` |  | `plugin/juce/Pages.h:458` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
-| `makePhaseMapPage` |  | `plugin/juce/Pages.h:459` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
-| `makeOperatorSpectraPage` |  | `plugin/juce/Pages.h:460` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
-| `makeOperatorSpectraModPage` |  | `plugin/juce/Pages.h:461` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
+| `OscillatorStrip` | OscillatorStrip | `plugin/juce/Pages.h:235` | `OscillatorStrip(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f), fixedHz_(edit...` | Constructs the object. |
+| `tick` | OscillatorStrip | `plugin/juce/Pages.h:257` | `void tick()` | Refreshes the live display state. |
+| `resized` | OscillatorStrip | `plugin/juce/Pages.h:264` | `void resized() override` | Lays out the child components. |
+| `paint` | OscillatorStrip | `plugin/juce/Pages.h:281` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `updateFixedMode` | OscillatorStrip | `plugin/juce/Pages.h:291` | `void updateFixedMode()` | Updates the fixed mode. |
+| `OscillatorMiniCard` | OscillatorMiniCard | `plugin/juce/Pages.h:316` | `OscillatorMiniCard(PluginEditor& editor, int op, int part) : P1Card("oscillator", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::osc...` | Constructs the object. |
+| `tick` | OscillatorMiniCard | `plugin/juce/Pages.h:331` | `void tick()` | Refreshes the live display state. |
+| `resized` | OscillatorMiniCard | `plugin/juce/Pages.h:333` | `void resized() override` | Lays out the child components. |
+| `AmplitudeEnvelopeCard` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:344` | `AmplitudeEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("amp env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::amp...` | Constructs the object. |
+| `resized` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:385` | `void resized() override` | Lays out the child components. |
+| `tick` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:408` | `void tick()` | Refreshes the live display state. |
+| `FeedbackEnvelopeCard` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:418` | `FeedbackEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("fb env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::feedb...` | Constructs the object. |
+| `resized` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:471` | `void resized() override` | Lays out the child components. |
+| `tick` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:493` | `void tick()` | Refreshes the live display state. |
+| `LfoCard` | LfoCard | `plugin/juce/Pages.h:505` | `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID, juce::String mode...` | Constructs the object. |
+| `tick` | LfoCard | `plugin/juce/Pages.h:543` | `void tick()` | Refreshes the live display state. |
+| `resized` | LfoCard | `plugin/juce/Pages.h:550` | `void resized() override` | Lays out the child components. |
+| `makePatchPage` |  | `plugin/juce/Pages.h:585` | `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)` | Creates the patch page. |
+| `makeMacrosPage` |  | `plugin/juce/Pages.h:586` | `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)` | Creates the macros page. |
+| `makeOperatorsPage` |  | `plugin/juce/Pages.h:587` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
+| `makeFxModPage` |  | `plugin/juce/Pages.h:588` | `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)` | Creates the FX mod page. |
+| `makeOperatorLfosPage` |  | `plugin/juce/Pages.h:589` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
+| `makePhaseMapPage` |  | `plugin/juce/Pages.h:590` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
+| `makeOperatorSpectraPage` |  | `plugin/juce/Pages.h:591` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
+| `makeOperatorSpectraModPage` |  | `plugin/juce/Pages.h:592` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
 | `FilterCard` | FilterCard | `plugin/juce/PagesFxMod.cpp:14` | `FilterCard(PluginEditor& editor, juce::String title, juce::String cutoffID, juce::String resID, juce::String typeID, juce::String onID, std::function<void()> onToPart = {}, juce...` | Constructs the object. |
 | `resized` | FilterCard | `plugin/juce/PagesFxMod.cpp:34` | `void resized() override` | Lays out the child components. |
 | `paint` | FilterCard | `plugin/juce/PagesFxMod.cpp:47` | `void paint(juce::Graphics& g) override` | Draws the component. |
@@ -251,35 +263,35 @@ paths in depth.
 | `resized` | FilterEnvelopeCard | `plugin/juce/PagesFxMod.cpp:111` | `void resized() override` | Lays out the child components. |
 | `tick` | FilterEnvelopeCard | `plugin/juce/PagesFxMod.cpp:132` | `void tick()` | Refreshes the live display state. |
 | `PitchLfoCard` | PitchLfoCard | `plugin/juce/PagesFxMod.cpp:146` | `explicit PitchLfoCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pitch lfo"), part_(editor.activePart()), waveView_(edit...` | Constructs the object. |
-| `resized` | PitchLfoCard | `plugin/juce/PagesFxMod.cpp:173` | `void resized() override` | Lays out the child components. |
-| `tick` | PitchLfoCard | `plugin/juce/PagesFxMod.cpp:191` | `void tick()` | Refreshes the live display state. |
-| `PitchEnvelopeCard` | PitchEnvelopeCard | `plugin/juce/PagesFxMod.cpp:207` | `explicit PitchEnvelopeCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pitch envelope"), part_(editor.activePart()), envV...` | Constructs the object. |
-| `resized` | PitchEnvelopeCard | `plugin/juce/PagesFxMod.cpp:252` | `void resized() override` | Lays out the child components. |
-| `tick` | PitchEnvelopeCard | `plugin/juce/PagesFxMod.cpp:273` | `void tick()` | Refreshes the live display state. |
-| `PanEnvelopeCard` | PanEnvelopeCard | `plugin/juce/PagesFxMod.cpp:287` | `explicit PanEnvelopeCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pan envelope"), part_(editor.activePart()), envView_...` | Constructs the object. |
-| `resized` | PanEnvelopeCard | `plugin/juce/PagesFxMod.cpp:330` | `void resized() override` | Lays out the child components. |
-| `tick` | PanEnvelopeCard | `plugin/juce/PagesFxMod.cpp:351` | `void tick()` | Refreshes the live display state. |
-| `FollowCard` | FollowCard | `plugin/juce/PagesFxMod.cpp:365` | `FollowCard(PluginEditor& editor, bool key, juce::String title, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card(std::move(title)), editor_(editor), k...` | Constructs the object. |
-| `resized` | FollowCard | `plugin/juce/PagesFxMod.cpp:415` | `void resized() override` | Lays out the child components. |
-| `paint` | FollowCard | `plugin/juce/PagesFxMod.cpp:432` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `refresh` | FollowCard | `plugin/juce/PagesFxMod.cpp:445` | `void refresh()` | Refreshes the display. |
-| `targetItems` | FollowCard | `plugin/juce/PagesFxMod.cpp:461` | `juce::StringArray targetItems() const` | Returns the target items value. |
-| `updateTarget` | FollowCard | `plugin/juce/PagesFxMod.cpp:469` | `void updateTarget()` | Updates the target. |
-| `wipe` | FollowCard | `plugin/juce/PagesFxMod.cpp:478` | `void wipe()` | Runs the wipe step for the surrounding code. |
-| `setPair` | RingGraph | `plugin/juce/PagesFxMod.cpp:507` | `void setPair(int a, int b)` | Writes the pair. |
-| `setDirect` | RingGraph | `plugin/juce/PagesFxMod.cpp:514` | `void setDirect(bool a, bool b)` | Writes the direct. |
-| `paint` | RingGraph | `plugin/juce/PagesFxMod.cpp:523` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `RingmodCard` | RingmodCard | `plugin/juce/PagesFxMod.cpp:598` | `RingmodCard(PluginEditor& editor, int part) : P1Card("ringmod"), editor_(editor), part_(part)` | Constructs the object. |
-| `resized` | RingmodCard | `plugin/juce/PagesFxMod.cpp:629` | `void resized() override` | Lays out the child components. |
-| `tick` | RingmodCard | `plugin/juce/PagesFxMod.cpp:631` | `void tick()` | Refreshes the live display state. |
-| `carrierOutOn` | RingmodCard | `plugin/juce/PagesFxMod.cpp:676` | `bool carrierOutOn(int op) const` | Tests the carrier out on condition. |
-| `isCarrier` | RingmodCard | `plugin/juce/PagesFxMod.cpp:681` | `bool isCarrier(int op) const` | Tests whether the the carrier. |
-| `updateCarriers` | RingmodCard | `plugin/juce/PagesFxMod.cpp:689` | `void updateCarriers()` | Updates the carriers. |
-| `layout` | RingmodCard | `plugin/juce/PagesFxMod.cpp:718` | `void layout()` | Runs the layout step for the surrounding code. |
-| `FxModPage` | FxModPage | `plugin/juce/PagesFxMod.cpp:761` | `explicit FxModPage(PluginEditor& editor)` | Constructs the object. |
-| `resized` | FxModPage | `plugin/juce/PagesFxMod.cpp:799` | `void resized() override` | Lays out the child components. |
-| `tick` | FxModPage | `plugin/juce/PagesFxMod.cpp:819` | `void tick() override` | Refreshes the live display state. |
-| `makeFxModPage` |  | `plugin/juce/PagesFxMod.cpp:843` | `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)` | Creates the FX mod page. |
+| `resized` | PitchLfoCard | `plugin/juce/PagesFxMod.cpp:179` | `void resized() override` | Lays out the child components. |
+| `tick` | PitchLfoCard | `plugin/juce/PagesFxMod.cpp:199` | `void tick()` | Refreshes the live display state. |
+| `PitchEnvelopeCard` | PitchEnvelopeCard | `plugin/juce/PagesFxMod.cpp:223` | `explicit PitchEnvelopeCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pitch envelope"), part_(editor.activePart()), envV...` | Constructs the object. |
+| `resized` | PitchEnvelopeCard | `plugin/juce/PagesFxMod.cpp:268` | `void resized() override` | Lays out the child components. |
+| `tick` | PitchEnvelopeCard | `plugin/juce/PagesFxMod.cpp:289` | `void tick()` | Refreshes the live display state. |
+| `PanEnvelopeCard` | PanEnvelopeCard | `plugin/juce/PagesFxMod.cpp:303` | `explicit PanEnvelopeCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pan envelope"), part_(editor.activePart()), envView_...` | Constructs the object. |
+| `resized` | PanEnvelopeCard | `plugin/juce/PagesFxMod.cpp:346` | `void resized() override` | Lays out the child components. |
+| `tick` | PanEnvelopeCard | `plugin/juce/PagesFxMod.cpp:367` | `void tick()` | Refreshes the live display state. |
+| `FollowCard` | FollowCard | `plugin/juce/PagesFxMod.cpp:381` | `FollowCard(PluginEditor& editor, bool key, juce::String title, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card(std::move(title)), editor_(editor), k...` | Constructs the object. |
+| `resized` | FollowCard | `plugin/juce/PagesFxMod.cpp:431` | `void resized() override` | Lays out the child components. |
+| `paint` | FollowCard | `plugin/juce/PagesFxMod.cpp:448` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `refresh` | FollowCard | `plugin/juce/PagesFxMod.cpp:461` | `void refresh()` | Refreshes the display. |
+| `targetItems` | FollowCard | `plugin/juce/PagesFxMod.cpp:477` | `juce::StringArray targetItems() const` | Returns the target items value. |
+| `updateTarget` | FollowCard | `plugin/juce/PagesFxMod.cpp:485` | `void updateTarget()` | Updates the target. |
+| `wipe` | FollowCard | `plugin/juce/PagesFxMod.cpp:494` | `void wipe()` | Runs the wipe step for the surrounding code. |
+| `setPair` | RingGraph | `plugin/juce/PagesFxMod.cpp:523` | `void setPair(int a, int b)` | Writes the pair. |
+| `setDirect` | RingGraph | `plugin/juce/PagesFxMod.cpp:530` | `void setDirect(bool a, bool b)` | Writes the direct. |
+| `paint` | RingGraph | `plugin/juce/PagesFxMod.cpp:539` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `RingmodCard` | RingmodCard | `plugin/juce/PagesFxMod.cpp:614` | `RingmodCard(PluginEditor& editor, int part) : P1Card("ringmod"), editor_(editor), part_(part)` | Constructs the object. |
+| `resized` | RingmodCard | `plugin/juce/PagesFxMod.cpp:645` | `void resized() override` | Lays out the child components. |
+| `tick` | RingmodCard | `plugin/juce/PagesFxMod.cpp:647` | `void tick()` | Refreshes the live display state. |
+| `carrierOutOn` | RingmodCard | `plugin/juce/PagesFxMod.cpp:692` | `bool carrierOutOn(int op) const` | Tests the carrier out on condition. |
+| `isCarrier` | RingmodCard | `plugin/juce/PagesFxMod.cpp:697` | `bool isCarrier(int op) const` | Tests whether the the carrier. |
+| `updateCarriers` | RingmodCard | `plugin/juce/PagesFxMod.cpp:705` | `void updateCarriers()` | Updates the carriers. |
+| `layout` | RingmodCard | `plugin/juce/PagesFxMod.cpp:734` | `void layout()` | Runs the layout step for the surrounding code. |
+| `FxModPage` | FxModPage | `plugin/juce/PagesFxMod.cpp:777` | `explicit FxModPage(PluginEditor& editor)` | Constructs the object. |
+| `resized` | FxModPage | `plugin/juce/PagesFxMod.cpp:815` | `void resized() override` | Lays out the child components. |
+| `tick` | FxModPage | `plugin/juce/PagesFxMod.cpp:835` | `void tick() override` | Refreshes the live display state. |
+| `makeFxModPage` |  | `plugin/juce/PagesFxMod.cpp:859` | `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)` | Creates the FX mod page. |
 | `MacroRange` | MacroRange | `plugin/juce/PagesMacros.cpp:18` | `MacroRange(APVTS& state, juce::String paramID, juce::Colour fill) : state_(state), paramID_(std::move(paramID)), fill_(fill)` | Constructs the object. |
 | `resized` | MacroRange | `plugin/juce/PagesMacros.cpp:33` | `void resized() override` | Lays out the child components. |
 | `paint` | MacroRange | `plugin/juce/PagesMacros.cpp:38` | `void paint(juce::Graphics& g) override` | Draws the component. |
@@ -305,40 +317,36 @@ paths in depth.
 | `paint` | OpColumn | `plugin/juce/PagesOperators.cpp:65` | `void paint(juce::Graphics& g) override` | Draws the component. |
 | `tick` | OpColumn | `plugin/juce/PagesOperators.cpp:76` | `void tick()` | Refreshes the live display state. |
 | `OpLfoColumn` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:104` | `OpLfoColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(fals...` | Constructs the object. |
-| `resized` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:149` | `void resized() override` | Lays out the child components. |
-| `paint` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:166` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `tick` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:177` | `void tick()` | Refreshes the live display state. |
-| `OperatorsPage` | OperatorsPage | `plugin/juce/PagesOperators.cpp:202` | `explicit OperatorsPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | OperatorsPage | `plugin/juce/PagesOperators.cpp:212` | `void resized() override` | Lays out the child components. |
-| `tick` | OperatorsPage | `plugin/juce/PagesOperators.cpp:222` | `void tick() override` | Refreshes the live display state. |
-| `OperatorLfosPage` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:235` | `explicit OperatorLfosPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:245` | `void resized() override` | Lays out the child components. |
-| `tick` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:255` | `void tick() override` | Refreshes the live display state. |
-| `makeOperatorsPage` |  | `plugin/juce/PagesOperators.cpp:268` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
-| `makeOperatorLfosPage` |  | `plugin/juce/PagesOperators.cpp:273` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
+| `resized` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:157` | `void resized() override` | Lays out the child components. |
+| `paint` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:176` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `tick` | OpLfoColumn | `plugin/juce/PagesOperators.cpp:187` | `void tick()` | Refreshes the live display state. |
+| `OperatorsPage` | OperatorsPage | `plugin/juce/PagesOperators.cpp:217` | `explicit OperatorsPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
+| `resized` | OperatorsPage | `plugin/juce/PagesOperators.cpp:227` | `void resized() override` | Lays out the child components. |
+| `tick` | OperatorsPage | `plugin/juce/PagesOperators.cpp:237` | `void tick() override` | Refreshes the live display state. |
+| `OperatorLfosPage` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:250` | `explicit OperatorLfosPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
+| `resized` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:260` | `void resized() override` | Lays out the child components. |
+| `tick` | OperatorLfosPage | `plugin/juce/PagesOperators.cpp:270` | `void tick() override` | Refreshes the live display state. |
+| `makeOperatorsPage` |  | `plugin/juce/PagesOperators.cpp:283` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
+| `makeOperatorLfosPage` |  | `plugin/juce/PagesOperators.cpp:288` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
 | `rawValue` |  | `plugin/juce/PagesPhase.cpp:14` | `float rawValue(APVTS& state, const juce::String& id)` | Returns the raw value value. |
 | `isCarrier` |  | `plugin/juce/PagesPhase.cpp:21` | `bool isCarrier(int algorithm, int op)` | Tests whether the the carrier. |
 | `PhaseMapView` | PhaseMapView | `plugin/juce/PagesPhase.cpp:33` | `PhaseMapView(PluginEditor& editor, int op, int part) : state_(editor.state()), processor_(editor.processor()), op_(op), part_(part)` | Constructs the object. |
 | `tick` | PhaseMapView | `plugin/juce/PagesPhase.cpp:42` | `void tick()` | Refreshes the live display state. |
 | `paint` | PhaseMapView | `plugin/juce/PagesPhase.cpp:99` | `void paint(juce::Graphics& g) override` | Draws the component. |
 | `PhaseCard` | PhaseCard | `plugin/juce/PagesPhase.cpp:232` | `PhaseCard(PluginEditor& editor, int op, int part) : P1Card("phase", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::phase); }, [&ed =...` | Constructs the object. |
-| `resized` | PhaseCard | `plugin/juce/PagesPhase.cpp:260` | `void resized() override` | Lays out the child components. |
-| `PhaseEnvelopeCard` | PhaseEnvelopeCard | `plugin/juce/PagesPhase.cpp:287` | `PhaseEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("phase env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::phase...` | Constructs the object. |
-| `resized` | PhaseEnvelopeCard | `plugin/juce/PagesPhase.cpp:344` | `void resized() override` | Lays out the child components. |
-| `tick` | PhaseEnvelopeCard | `plugin/juce/PagesPhase.cpp:365` | `void tick()` | Refreshes the live display state. |
-| `CompactOscillator` | CompactOscillator | `plugin/juce/PagesPhase.cpp:377` | `CompactOscillator(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f), fixedHz_(ed...` | Constructs the object. |
-| `tick` | CompactOscillator | `plugin/juce/PagesPhase.cpp:399` | `void tick()` | Refreshes the live display state. |
-| `resized` | CompactOscillator | `plugin/juce/PagesPhase.cpp:406` | `void resized() override` | Lays out the child components. |
-| `paint` | CompactOscillator | `plugin/juce/PagesPhase.cpp:423` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `updateFixedMode` | CompactOscillator | `plugin/juce/PagesPhase.cpp:433` | `void updateFixedMode()` | Updates the fixed mode. |
-| `PhaseColumn` | PhaseColumn | `plugin/juce/PagesPhase.cpp:456` | `PhaseColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(fals...` | Constructs the object. |
-| `resized` | PhaseColumn | `plugin/juce/PagesPhase.cpp:492` | `void resized() override` | Lays out the child components. |
-| `paint` | PhaseColumn | `plugin/juce/PagesPhase.cpp:508` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `tick` | PhaseColumn | `plugin/juce/PagesPhase.cpp:520` | `void tick()` | Refreshes the live display state. |
-| `PhaseMapPage` | PhaseMapPage | `plugin/juce/PagesPhase.cpp:542` | `explicit PhaseMapPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | PhaseMapPage | `plugin/juce/PagesPhase.cpp:553` | `void resized() override` | Lays out the child components. |
-| `tick` | PhaseMapPage | `plugin/juce/PagesPhase.cpp:566` | `void tick() override` | Refreshes the live display state. |
-| `makePhaseMapPage` |  | `plugin/juce/PagesPhase.cpp:579` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
+| `resized` | PhaseCard | `plugin/juce/PagesPhase.cpp:276` | `void resized() override` | Lays out the child components. |
+| `tick` | PhaseCard | `plugin/juce/PagesPhase.cpp:310` | `void tick()` | Refreshes the live display state. |
+| `PhaseEnvelopeCard` | PhaseEnvelopeCard | `plugin/juce/PagesPhase.cpp:330` | `PhaseEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("phase env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::phase...` | Constructs the object. |
+| `resized` | PhaseEnvelopeCard | `plugin/juce/PagesPhase.cpp:387` | `void resized() override` | Lays out the child components. |
+| `tick` | PhaseEnvelopeCard | `plugin/juce/PagesPhase.cpp:408` | `void tick()` | Refreshes the live display state. |
+| `PhaseColumn` | PhaseColumn | `plugin/juce/PagesPhase.cpp:420` | `PhaseColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(fals...` | Constructs the object. |
+| `resized` | PhaseColumn | `plugin/juce/PagesPhase.cpp:458` | `void resized() override` | Lays out the child components. |
+| `paint` | PhaseColumn | `plugin/juce/PagesPhase.cpp:474` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `tick` | PhaseColumn | `plugin/juce/PagesPhase.cpp:486` | `void tick()` | Refreshes the live display state. |
+| `PhaseMapPage` | PhaseMapPage | `plugin/juce/PagesPhase.cpp:510` | `explicit PhaseMapPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
+| `resized` | PhaseMapPage | `plugin/juce/PagesPhase.cpp:521` | `void resized() override` | Lays out the child components. |
+| `tick` | PhaseMapPage | `plugin/juce/PagesPhase.cpp:534` | `void tick() override` | Refreshes the live display state. |
+| `makePhaseMapPage` |  | `plugin/juce/PagesPhase.cpp:547` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
 | `isCarrier` |  | `plugin/juce/PagesSpectral.cpp:16` | `bool isCarrier(int algorithm, int op)` | Tests whether the the carrier. |
 | `spectrumIDs` |  | `plugin/juce/PagesSpectral.cpp:23` | `juce::StringArray spectrumIDs(int op, int part, bool a)` | Returns the spectrum i ds value. |
 | `rangeNames` |  | `plugin/juce/PagesSpectral.cpp:32` | `juce::StringArray rangeNames()` | Returns the range names value. |
@@ -383,17 +391,17 @@ paths in depth.
 | `tick` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:766` | `void tick()` | Refreshes the live display state. |
 | `paint` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:777` | `void paint(juce::Graphics& g) override` | Draws the component. |
 | `SpectraModColumn` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:802` | `SpectraModColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_...` | Constructs the object. |
-| `resized` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:846` | `void resized() override` | Lays out the child components. |
-| `paint` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:860` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `tick` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:872` | `void tick()` | Refreshes the live display state. |
-| `OperatorSpectraPage` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:894` | `OperatorSpectraPage(PluginEditor& editor, bool a)` | Constructs the object. |
-| `resized` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:910` | `void resized() override` | Lays out the child components. |
-| `tick` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:931` | `void tick() override` | Refreshes the live display state. |
-| `OperatorSpectraModPage` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:948` | `explicit OperatorSpectraModPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:959` | `void resized() override` | Lays out the child components. |
-| `tick` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:969` | `void tick() override` | Refreshes the live display state. |
-| `makeOperatorSpectraPage` |  | `plugin/juce/PagesSpectral.cpp:982` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
-| `makeOperatorSpectraModPage` |  | `plugin/juce/PagesSpectral.cpp:987` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
+| `resized` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:848` | `void resized() override` | Lays out the child components. |
+| `paint` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:862` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `tick` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:874` | `void tick()` | Refreshes the live display state. |
+| `OperatorSpectraPage` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:897` | `OperatorSpectraPage(PluginEditor& editor, bool a)` | Constructs the object. |
+| `resized` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:913` | `void resized() override` | Lays out the child components. |
+| `tick` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:934` | `void tick() override` | Refreshes the live display state. |
+| `OperatorSpectraModPage` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:951` | `explicit OperatorSpectraModPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
+| `resized` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:962` | `void resized() override` | Lays out the child components. |
+| `tick` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:972` | `void tick() override` | Refreshes the live display state. |
+| `makeOperatorSpectraPage` |  | `plugin/juce/PagesSpectral.cpp:985` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
+| `makeOperatorSpectraModPage` |  | `plugin/juce/PagesSpectral.cpp:990` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
 | `PatchButton` | PatchButton | `plugin/juce/PluginEditor.cpp:19` | `PatchButton() : juce::Button("multi-patch library...")` | Constructs the object. |
 | `paintButton` | PatchButton | `plugin/juce/PluginEditor.cpp:24` | `void paintButton(juce::Graphics& g, bool highlighted, bool) override` | Draws the button in its normal, highlighted and down states. |
 | `SegmentButton` | SegmentButton | `plugin/juce/PluginEditor.cpp:40` | `explicit SegmentButton(const juce::String& label) : juce::Button(label)` | Constructs the object. |
@@ -402,90 +410,90 @@ paths in depth.
 | `PartChoiceButton` | PartChoiceButton | `plugin/juce/PluginEditor.cpp:74` | `explicit PartChoiceButton(const juce::String& label) : juce::Button(label)` | Constructs the object. |
 | `setActive` | PartChoiceButton | `plugin/juce/PluginEditor.cpp:79` | `void setActive(bool active)` | Sets the active flag. |
 | `paintButton` | PartChoiceButton | `plugin/juce/PluginEditor.cpp:87` | `void paintButton(juce::Graphics& g, bool highlighted, bool) override` | Draws the button in its normal, highlighted and down states. |
-| `Header` | Header | `plugin/juce/PluginEditor.cpp:110` | `explicit Header(PluginEditor& editor) : editor_(editor), volume_(editor.state(), p1::kVolumeParamID)` | Constructs the object. |
-| `resized` | Header | `plugin/juce/PluginEditor.cpp:137` | `void resized() override` | Lays out the child components. |
-| `paint` | Header | `plugin/juce/PluginEditor.cpp:149` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `tick` | Header | `plugin/juce/PluginEditor.cpp:171` | `void tick()` | Refreshes the live display state. |
-| `setPatchName` | Header | `plugin/juce/PluginEditor.cpp:205` | `void setPatchName(const juce::String& name)` | Writes the patch name. |
-| `setSpectroMode` | Header | `plugin/juce/PluginEditor.cpp:213` | `void setSpectroMode(bool spectro)` | Writes the spectro mode. |
-| `drawWordmark` | Header | `plugin/juce/PluginEditor.cpp:223` | `void drawWordmark(juce::Graphics& g)` | Draws the wordmark. |
-| `Toolbar` | Toolbar | `plugin/juce/PluginEditor.cpp:271` | `explicit Toolbar(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | Toolbar | `plugin/juce/PluginEditor.cpp:306` | `void resized() override` | Lays out the child components. |
-| `paint` | Toolbar | `plugin/juce/PluginEditor.cpp:324` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `refreshPartNames` | Toolbar | `plugin/juce/PluginEditor.cpp:337` | `void refreshPartNames()` | Refreshes the part names display. |
-| `tick` | Toolbar | `plugin/juce/PluginEditor.cpp:347` | `void tick()` | Refreshes the live display state. |
-| `drawLegend` | Toolbar | `plugin/juce/PluginEditor.cpp:364` | `void drawLegend(juce::Graphics& g)` | Draws the legend. |
-| `ListBody` | ListBody | `plugin/juce/PluginEditor.cpp:402` | `ListBody(int count, int rowHeight, int selected, const juce::String& name) : count_(juce::jmax(0, count)), selected_(juce::jlimit(0, juce::jmax(0, count_ - 1), selected)), list_...` | Constructs the object. |
-| `selected` | ListBody | `plugin/juce/PluginEditor.cpp:417` | `int selected() const` | Selects the ed. |
-| `resized` | ListBody | `plugin/juce/PluginEditor.cpp:419` | `void resized() override` | Lays out the child components. |
-| `getNumRows` | ListBody | `plugin/juce/PluginEditor.cpp:425` | `int getNumRows() override` | Reads the num rows. |
-| `paintListBoxItem` | ListBody | `plugin/juce/PluginEditor.cpp:427` | `void paintListBoxItem(int row, juce::Graphics& g, int width, int height, bool selected) override` | Draws one list-box row. |
-| `listBoxItemClicked` | ListBody | `plugin/juce/PluginEditor.cpp:445` | `void listBoxItemClicked(int row, const juce::MouseEvent&) override` | Handles a list-box row click. |
-| `paintRow` | ListBody | `plugin/juce/PluginEditor.cpp:453` | `virtual void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) = 0` | Draws one row of the control. |
-| `SlotListBody` | SlotListBody | `plugin/juce/PluginEditor.cpp:464` | `SlotListBody(int count, std::function<juce::String(int)> nameFor, std::function<bool(int)> usedFor, int selected) : ListBody(count, 24, selected, "slots"), nameFor_(std::move(na...` | Constructs the object. |
-| `paintRow` | SlotListBody | `plugin/juce/PluginEditor.cpp:473` | `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override` | Draws one row of the control. |
-| `ModeListBody` | ModeListBody | `plugin/juce/PluginEditor.cpp:498` | `ModeListBody(juce::StringArray modes, int selected) : ListBody(modes.size(), 28, selected, "modes"), modes_(std::move(modes))` | Constructs the object. |
-| `paintRow` | ModeListBody | `plugin/juce/PluginEditor.cpp:505` | `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override` | Draws one row of the control. |
-| `AlgTile` | AlgTile | `plugin/juce/PluginEditor.cpp:520` | `AlgTile(int index, std::function<void(int)> onSelect) : juce::Button("alg"), index_(index), onSelect_(std::move(onSelect))` | Constructs the object. |
-| `setSelected` | AlgTile | `plugin/juce/PluginEditor.cpp:526` | `void setSelected(bool selected)` | Sets the selected flag. |
-| `paintButton` | AlgTile | `plugin/juce/PluginEditor.cpp:534` | `void paintButton(juce::Graphics& g, bool highlighted, bool) override` | Draws the button in its normal, highlighted and down states. |
-| `mouseUp` | AlgTile | `plugin/juce/PluginEditor.cpp:552` | `void mouseUp(const juce::MouseEvent&) override` | Handles a mouse interaction. |
-| `AlgPickerBody` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:566` | `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 11, selected))` | Constructs the object. |
-| `selected` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:583` | `int selected() const` | Selects the ed. |
-| `resized` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:585` | `void resized() override` | Lays out the child components. |
-| `select` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:600` | `void select(int index)` | Runs the select step for the surrounding code. |
-| `RenameBody` | RenameBody | `plugin/juce/PluginEditor.cpp:614` | `explicit RenameBody(const juce::String& initial)` | Constructs the object. |
-| `text` | RenameBody | `plugin/juce/PluginEditor.cpp:631` | `juce::String text() const` | Returns the text value. |
-| `focus` | RenameBody | `plugin/juce/PluginEditor.cpp:632` | `void focus()` | Moves keyboard focus to the control. |
-| `resized` | RenameBody | `plugin/juce/PluginEditor.cpp:634` | `void resized() override` | Lays out the child components. |
-| `PluginEditor` |  | `plugin/juce/PluginEditor.cpp:649` | `PluginEditor::PluginEditor(TypePAlphaAudioProcessor& audioProcessor) : AudioProcessorEditor(&audioProcessor), processor_(audioProcessor)` | Builds the editor, the header, the toolbar, the tabs and the first page, then starts the 30 Hz timer. |
-| `~PluginEditor` |  | `plugin/juce/PluginEditor.cpp:681` | `PluginEditor::~PluginEditor()` | Destroys the object. |
-| `paint` |  | `plugin/juce/PluginEditor.cpp:688` | `void PluginEditor::paint(juce::Graphics& g)` | Draws the component. |
-| `resized` |  | `plugin/juce/PluginEditor.cpp:693` | `void PluginEditor::resized()` | Lays out the child components. |
-| `timerCallback` |  | `plugin/juce/PluginEditor.cpp:709` | `void PluginEditor::timerCallback()` | Runs the startup fit and refreshes the live visualisers. |
-| `fitToHostWindow` |  | `plugin/juce/PluginEditor.cpp:726` | `void PluginEditor::fitToHostWindow()` | Measures the host chrome and sizes the editor to the display work area. |
-| `updateVisualizers` |  | `plugin/juce/PluginEditor.cpp:765` | `void PluginEditor::updateVisualizers()` | Refreshes the header, toolbar and page once per timer tick. |
-| `refreshMacroFeedback` |  | `plugin/juce/PluginEditor.cpp:787` | `void PluginEditor::refreshMacroFeedback(juce::Component& root)` | Walks the component tree and updates every macro feedback target. |
-| `buildUi` |  | `plugin/juce/PluginEditor.cpp:800` | `void PluginEditor::buildUi()` | Creates the header, toolbar and tab bar and rebuilds the current page. |
-| `buildPage` |  | `plugin/juce/PluginEditor.cpp:834` | `void PluginEditor::buildPage()` | Destroys the old page and creates the page for the active tab. |
-| `setActivePart` |  | `plugin/juce/PluginEditor.cpp:876` | `void PluginEditor::setActivePart(int part)` | Writes the active part. |
-| `showTab` |  | `plugin/juce/PluginEditor.cpp:886` | `void PluginEditor::showTab(int tab)` | Opens the tab. |
-| `refreshNames` |  | `plugin/juce/PluginEditor.cpp:899` | `void PluginEditor::refreshNames()` | Refreshes the names display. |
-| `showAlgorithmPicker` |  | `plugin/juce/PluginEditor.cpp:906` | `void PluginEditor::showAlgorithmPicker()` | Opens the twelve-tile algorithm picker. |
-| `applyAlgorithm` |  | `plugin/juce/PluginEditor.cpp:926` | `void PluginEditor::applyAlgorithm(int algorithm)` | Writes the selected algorithm to the active part. |
-| `showRenameDialog` |  | `plugin/juce/PluginEditor.cpp:934` | `void PluginEditor::showRenameDialog(bool part, int index)` | Opens the rename dialog for a part or the patch. |
-| `showRenameMacro` |  | `plugin/juce/PluginEditor.cpp:961` | `void PluginEditor::showRenameMacro(int index)` | Opens the rename dialog for a macro. |
-| `showSinglePartsBrowser` |  | `plugin/juce/PluginEditor.cpp:984` | `void PluginEditor::showSinglePartsBrowser()` | Opens the single-part library browser. |
-| `exportLibrary` |  | `plugin/juce/PluginEditor.cpp:1062` | `void PluginEditor::exportLibrary()` | Exports the library to a chosen file. |
-| `importLibrary` |  | `plugin/juce/PluginEditor.cpp:1082` | `void PluginEditor::importLibrary()` | Imports a library file. |
-| `fxSectionParamIDs` |  | `plugin/juce/PluginEditor.cpp:1113` | `static std::vector<juce::String> fxSectionParamIDs( int part, PluginEditor::PartFxSection section)` | Returns the FX section param i ds value. |
-| `copyPart` |  | `plugin/juce/PluginEditor.cpp:1180` | `void PluginEditor::copyPart(int part)` | Copies the part parameters and routing into the clipboard. |
-| `pastePart` |  | `plugin/juce/PluginEditor.cpp:1193` | `void PluginEditor::pastePart(int part)` | Writes the part clipboard to the current part. |
-| `copyPartFxSection` |  | `plugin/juce/PluginEditor.cpp:1204` | `void PluginEditor::copyPartFxSection(PartFxSection section)` | Copies one part fx/mod card to the other part. |
-| `copyOperator` |  | `plugin/juce/PluginEditor.cpp:1220` | `void PluginEditor::copyOperator(int op)` | Copies one operator's parameters. |
-| `pasteOperator` |  | `plugin/juce/PluginEditor.cpp:1242` | `void PluginEditor::pasteOperator(int op)` | Writes one operator clipboard to the current operator. |
-| `sectionParamIDs` |  | `plugin/juce/PluginEditor.cpp:1275` | `std::vector<juce::String> sectionParamIDs(int op, int part, PluginEditor::OperatorSection section)` | The parameters each operator card owns, in its display order. The list is the card's contract: copy fills the clipboard from it and paste writes back through it, so a card cannot copy some of its controls and miss others. The amplitude envelope's surge and release are the op1-only `attack` and `release` names, and opEnv maps them for the source and destination op. |
-| `copyOperatorSection` |  | `plugin/juce/PluginEditor.cpp:1387` | `void PluginEditor::copyOperatorSection(int op, int part, OperatorSection section)` | Copies one operator section, such as the oscillator or an envelope. |
-| `pasteOperatorSection` |  | `plugin/juce/PluginEditor.cpp:1400` | `void PluginEditor::pasteOperatorSection(int op, int part, OperatorSection section)` | Writes one operator section and, for a spectrum section, selects spectrum mode. |
-| `initPart` |  | `plugin/juce/PluginEditor.cpp:1428` | `void PluginEditor::initPart(int part)` | Resets a part to the factory init values. |
-| `initMultiPatch` |  | `plugin/juce/PluginEditor.cpp:1444` | `void PluginEditor::initMultiPatch()` | Resets the current multi-patch. |
-| `togglePartMute` |  | `plugin/juce/PluginEditor.cpp:1452` | `void PluginEditor::togglePartMute(int part, bool muted)` | Mutes or restores a part through its level parameter. |
-| `currentPartParams` |  | `plugin/juce/PluginEditor.cpp:1468` | `std::vector<int32_t> PluginEditor::currentPartParams(int part)` | Collects the part-block parameters for save or copy. |
-| `applyPartParams` |  | `plugin/juce/PluginEditor.cpp:1482` | `void PluginEditor::applyPartParams(int part, const std::vector<int32_t>& params)` | Writes a part-block parameter vector. |
-| `currentRouting` |  | `plugin/juce/PluginEditor.cpp:1498` | `int PluginEditor::currentRouting(int field, int part)` | Reads one per-part routing value. |
-| `applyRouting` |  | `plugin/juce/PluginEditor.cpp:1509` | `void PluginEditor::applyRouting(int field, int part, int value)` | Writes one per-part routing value. |
-| `currentMacroParams` |  | `plugin/juce/PluginEditor.cpp:1520` | `std::vector<int32_t> PluginEditor::currentMacroParams()` | Collects the 54 macro parameters. |
-| `applyMacroParams` |  | `plugin/juce/PluginEditor.cpp:1532` | `void PluginEditor::applyMacroParams(const std::vector<int32_t>& params)` | Writes the 54 macro parameters. |
-| `savePartToSlot` |  | `plugin/juce/PluginEditor.cpp:1550` | `void PluginEditor::savePartToSlot(int part, int slot)` | Saves the current part to a library slot. |
-| `loadPartFromSlot` |  | `plugin/juce/PluginEditor.cpp:1560` | `void PluginEditor::loadPartFromSlot(int part, int slot)` | Loads a library part into the current part. |
-| `savePatchToSlot` |  | `plugin/juce/PluginEditor.cpp:1573` | `void PluginEditor::savePatchToSlot(int slot, int mode)` | Saves the current patch to a multi slot. |
-| `reportLibrarySave` |  | `plugin/juce/PluginEditor.cpp:1622` | `void PluginEditor::reportLibrarySave(const LibrarySaveResult& result)` | Reports a library save result to the player. |
-| `loadPatchFromSlot` |  | `plugin/juce/PluginEditor.cpp:1649` | `void PluginEditor::loadPatchFromSlot(int slot)` | Loads a multi slot into both parts. |
-| `showConfirm` |  | `plugin/juce/PluginEditor.cpp:1684` | `void PluginEditor::showConfirm(const juce::String& message, std::function<void()> onConfirm, const juce::String& title, const juce::String& confirm)` | Opens a confirmation dialog. |
-| `showPatchBrowser` |  | `plugin/juce/PluginEditor.cpp:1708` | `void PluginEditor::showPatchBrowser()` | Opens the multi-patch browser. |
-| `showPatchSaveMode` |  | `plugin/juce/PluginEditor.cpp:1751` | `void PluginEditor::showPatchSaveMode(int slot)` | Opens the patch save-mode dialog. |
-| `closeDialog` |  | `plugin/juce/PluginEditor.cpp:1783` | `void PluginEditor::closeDialog()` | Closes the current dialog. |
-| `paint` |  | `plugin/juce/PluginEditor.cpp:1791` | `void p1::ui::P1Canvas::paint(juce::Graphics& g)` | Draws the component. |
+| `Header` | Header | `plugin/juce/PluginEditor.cpp:110` | `explicit Header(PluginEditor& editor) : editor_(editor), volume_(editor.state(), p1::kVolumeParamID), bpm_(editor.state(), p1::kTempoParamID, "tempo", 30.0f), manual_(editor.sta...` | Constructs the object. |
+| `resized` | Header | `plugin/juce/PluginEditor.cpp:142` | `void resized() override` | Lays out the child components. |
+| `paint` | Header | `plugin/juce/PluginEditor.cpp:156` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `tick` | Header | `plugin/juce/PluginEditor.cpp:182` | `void tick()` | Refreshes the live display state. |
+| `setPatchName` | Header | `plugin/juce/PluginEditor.cpp:225` | `void setPatchName(const juce::String& name)` | Writes the patch name. |
+| `setSpectroMode` | Header | `plugin/juce/PluginEditor.cpp:233` | `void setSpectroMode(bool spectro)` | Writes the spectro mode. |
+| `drawWordmark` | Header | `plugin/juce/PluginEditor.cpp:243` | `void drawWordmark(juce::Graphics& g)` | Draws the wordmark. |
+| `Toolbar` | Toolbar | `plugin/juce/PluginEditor.cpp:294` | `explicit Toolbar(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
+| `resized` | Toolbar | `plugin/juce/PluginEditor.cpp:329` | `void resized() override` | Lays out the child components. |
+| `paint` | Toolbar | `plugin/juce/PluginEditor.cpp:347` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `refreshPartNames` | Toolbar | `plugin/juce/PluginEditor.cpp:360` | `void refreshPartNames()` | Refreshes the part names display. |
+| `tick` | Toolbar | `plugin/juce/PluginEditor.cpp:370` | `void tick()` | Refreshes the live display state. |
+| `drawLegend` | Toolbar | `plugin/juce/PluginEditor.cpp:387` | `void drawLegend(juce::Graphics& g)` | Draws the legend. |
+| `ListBody` | ListBody | `plugin/juce/PluginEditor.cpp:425` | `ListBody(int count, int rowHeight, int selected, const juce::String& name) : count_(juce::jmax(0, count)), selected_(juce::jlimit(0, juce::jmax(0, count_ - 1), selected)), list_...` | Constructs the object. |
+| `selected` | ListBody | `plugin/juce/PluginEditor.cpp:440` | `int selected() const` | Selects the ed. |
+| `resized` | ListBody | `plugin/juce/PluginEditor.cpp:442` | `void resized() override` | Lays out the child components. |
+| `getNumRows` | ListBody | `plugin/juce/PluginEditor.cpp:448` | `int getNumRows() override` | Reads the num rows. |
+| `paintListBoxItem` | ListBody | `plugin/juce/PluginEditor.cpp:450` | `void paintListBoxItem(int row, juce::Graphics& g, int width, int height, bool selected) override` | Draws one list-box row. |
+| `listBoxItemClicked` | ListBody | `plugin/juce/PluginEditor.cpp:468` | `void listBoxItemClicked(int row, const juce::MouseEvent&) override` | Handles a list-box row click. |
+| `paintRow` | ListBody | `plugin/juce/PluginEditor.cpp:476` | `virtual void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) = 0` | Draws one row of the control. |
+| `SlotListBody` | SlotListBody | `plugin/juce/PluginEditor.cpp:487` | `SlotListBody(int count, std::function<juce::String(int)> nameFor, std::function<bool(int)> usedFor, int selected) : ListBody(count, 24, selected, "slots"), nameFor_(std::move(na...` | Constructs the object. |
+| `paintRow` | SlotListBody | `plugin/juce/PluginEditor.cpp:496` | `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override` | Draws one row of the control. |
+| `ModeListBody` | ModeListBody | `plugin/juce/PluginEditor.cpp:521` | `ModeListBody(juce::StringArray modes, int selected) : ListBody(modes.size(), 28, selected, "modes"), modes_(std::move(modes))` | Constructs the object. |
+| `paintRow` | ModeListBody | `plugin/juce/PluginEditor.cpp:528` | `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override` | Draws one row of the control. |
+| `AlgTile` | AlgTile | `plugin/juce/PluginEditor.cpp:543` | `AlgTile(int index, std::function<void(int)> onSelect) : juce::Button("alg"), index_(index), onSelect_(std::move(onSelect))` | Constructs the object. |
+| `setSelected` | AlgTile | `plugin/juce/PluginEditor.cpp:549` | `void setSelected(bool selected)` | Sets the selected flag. |
+| `paintButton` | AlgTile | `plugin/juce/PluginEditor.cpp:557` | `void paintButton(juce::Graphics& g, bool highlighted, bool) override` | Draws the button in its normal, highlighted and down states. |
+| `mouseUp` | AlgTile | `plugin/juce/PluginEditor.cpp:575` | `void mouseUp(const juce::MouseEvent&) override` | Handles a mouse interaction. |
+| `AlgPickerBody` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:589` | `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 11, selected))` | Constructs the object. |
+| `selected` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:606` | `int selected() const` | Selects the ed. |
+| `resized` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:608` | `void resized() override` | Lays out the child components. |
+| `select` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:623` | `void select(int index)` | Runs the select step for the surrounding code. |
+| `RenameBody` | RenameBody | `plugin/juce/PluginEditor.cpp:637` | `explicit RenameBody(const juce::String& initial)` | Constructs the object. |
+| `text` | RenameBody | `plugin/juce/PluginEditor.cpp:654` | `juce::String text() const` | Returns the text value. |
+| `focus` | RenameBody | `plugin/juce/PluginEditor.cpp:655` | `void focus()` | Moves keyboard focus to the control. |
+| `resized` | RenameBody | `plugin/juce/PluginEditor.cpp:657` | `void resized() override` | Lays out the child components. |
+| `PluginEditor` |  | `plugin/juce/PluginEditor.cpp:672` | `PluginEditor::PluginEditor(TypePAlphaAudioProcessor& audioProcessor) : AudioProcessorEditor(&audioProcessor), processor_(audioProcessor)` | Builds the editor, the header, the toolbar, the tabs and the first page, then starts the 30 Hz timer. |
+| `~PluginEditor` |  | `plugin/juce/PluginEditor.cpp:704` | `PluginEditor::~PluginEditor()` | Destroys the object. |
+| `paint` |  | `plugin/juce/PluginEditor.cpp:711` | `void PluginEditor::paint(juce::Graphics& g)` | Draws the component. |
+| `resized` |  | `plugin/juce/PluginEditor.cpp:716` | `void PluginEditor::resized()` | Lays out the child components. |
+| `timerCallback` |  | `plugin/juce/PluginEditor.cpp:732` | `void PluginEditor::timerCallback()` | Runs the startup fit and refreshes the live visualisers. |
+| `fitToHostWindow` |  | `plugin/juce/PluginEditor.cpp:749` | `void PluginEditor::fitToHostWindow()` | Measures the host chrome and sizes the editor to the display work area. |
+| `updateVisualizers` |  | `plugin/juce/PluginEditor.cpp:788` | `void PluginEditor::updateVisualizers()` | Refreshes the header, toolbar and page once per timer tick. |
+| `refreshMacroFeedback` |  | `plugin/juce/PluginEditor.cpp:810` | `void PluginEditor::refreshMacroFeedback(juce::Component& root)` | Walks the component tree and updates every macro feedback target. |
+| `buildUi` |  | `plugin/juce/PluginEditor.cpp:823` | `void PluginEditor::buildUi()` | Creates the header, toolbar and tab bar and rebuilds the current page. |
+| `buildPage` |  | `plugin/juce/PluginEditor.cpp:857` | `void PluginEditor::buildPage()` | Destroys the old page and creates the page for the active tab. |
+| `setActivePart` |  | `plugin/juce/PluginEditor.cpp:899` | `void PluginEditor::setActivePart(int part)` | Writes the active part. |
+| `showTab` |  | `plugin/juce/PluginEditor.cpp:909` | `void PluginEditor::showTab(int tab)` | Opens the tab. |
+| `refreshNames` |  | `plugin/juce/PluginEditor.cpp:922` | `void PluginEditor::refreshNames()` | Refreshes the names display. |
+| `showAlgorithmPicker` |  | `plugin/juce/PluginEditor.cpp:929` | `void PluginEditor::showAlgorithmPicker()` | Opens the twelve-tile algorithm picker. |
+| `applyAlgorithm` |  | `plugin/juce/PluginEditor.cpp:949` | `void PluginEditor::applyAlgorithm(int algorithm)` | Writes the selected algorithm to the active part. |
+| `showRenameDialog` |  | `plugin/juce/PluginEditor.cpp:957` | `void PluginEditor::showRenameDialog(bool part, int index)` | Opens the rename dialog for a part or the patch. |
+| `showRenameMacro` |  | `plugin/juce/PluginEditor.cpp:984` | `void PluginEditor::showRenameMacro(int index)` | Opens the rename dialog for a macro. |
+| `showSinglePartsBrowser` |  | `plugin/juce/PluginEditor.cpp:1007` | `void PluginEditor::showSinglePartsBrowser()` | Opens the single-part library browser. |
+| `exportLibrary` |  | `plugin/juce/PluginEditor.cpp:1085` | `void PluginEditor::exportLibrary()` | Exports the library to a chosen file. |
+| `importLibrary` |  | `plugin/juce/PluginEditor.cpp:1105` | `void PluginEditor::importLibrary()` | Imports a library file. |
+| `fxSectionParamIDs` |  | `plugin/juce/PluginEditor.cpp:1136` | `static std::vector<juce::String> fxSectionParamIDs( int part, PluginEditor::PartFxSection section)` | Returns the FX section param i ds value. |
+| `copyPart` |  | `plugin/juce/PluginEditor.cpp:1205` | `void PluginEditor::copyPart(int part)` | Copies the part parameters and routing into the clipboard. |
+| `pastePart` |  | `plugin/juce/PluginEditor.cpp:1218` | `void PluginEditor::pastePart(int part)` | Writes the part clipboard to the current part. |
+| `copyPartFxSection` |  | `plugin/juce/PluginEditor.cpp:1229` | `void PluginEditor::copyPartFxSection(PartFxSection section)` | Copies one part fx/mod card to the other part. |
+| `copyOperator` |  | `plugin/juce/PluginEditor.cpp:1245` | `void PluginEditor::copyOperator(int op)` | Copies one operator's parameters. |
+| `pasteOperator` |  | `plugin/juce/PluginEditor.cpp:1267` | `void PluginEditor::pasteOperator(int op)` | Writes one operator clipboard to the current operator. |
+| `sectionParamIDs` |  | `plugin/juce/PluginEditor.cpp:1300` | `std::vector<juce::String> sectionParamIDs(int op, int part, PluginEditor::OperatorSection section)` | The parameters each operator card owns, in its display order. The list is the card's contract: copy fills the clipboard from it and paste writes back through it, so a card cannot copy some of its controls and miss others. The amplitude envelope's surge and release are the op1-only `attack` and `release` names, and opEnv maps them for the source and destination op. |
+| `copyOperatorSection` |  | `plugin/juce/PluginEditor.cpp:1426` | `void PluginEditor::copyOperatorSection(int op, int part, OperatorSection section)` | Copies one operator section, such as the oscillator or an envelope. |
+| `pasteOperatorSection` |  | `plugin/juce/PluginEditor.cpp:1439` | `void PluginEditor::pasteOperatorSection(int op, int part, OperatorSection section)` | Writes one operator section and, for a spectrum section, selects spectrum mode. |
+| `initPart` |  | `plugin/juce/PluginEditor.cpp:1467` | `void PluginEditor::initPart(int part)` | Resets a part to the factory init values. |
+| `initMultiPatch` |  | `plugin/juce/PluginEditor.cpp:1483` | `void PluginEditor::initMultiPatch()` | Resets the current multi-patch. |
+| `togglePartMute` |  | `plugin/juce/PluginEditor.cpp:1491` | `void PluginEditor::togglePartMute(int part, bool muted)` | Mutes or restores a part through its level parameter. |
+| `currentPartParams` |  | `plugin/juce/PluginEditor.cpp:1507` | `std::vector<int32_t> PluginEditor::currentPartParams(int part)` | Collects the part-block parameters for save or copy. |
+| `applyPartParams` |  | `plugin/juce/PluginEditor.cpp:1521` | `void PluginEditor::applyPartParams(int part, const std::vector<int32_t>& params)` | Writes a part-block parameter vector. |
+| `currentRouting` |  | `plugin/juce/PluginEditor.cpp:1537` | `int PluginEditor::currentRouting(int field, int part)` | Reads one per-part routing value. |
+| `applyRouting` |  | `plugin/juce/PluginEditor.cpp:1548` | `void PluginEditor::applyRouting(int field, int part, int value)` | Writes one per-part routing value. |
+| `currentMacroParams` |  | `plugin/juce/PluginEditor.cpp:1559` | `std::vector<int32_t> PluginEditor::currentMacroParams()` | Collects the 54 macro parameters. |
+| `applyMacroParams` |  | `plugin/juce/PluginEditor.cpp:1571` | `void PluginEditor::applyMacroParams(const std::vector<int32_t>& params)` | Writes the 54 macro parameters. |
+| `savePartToSlot` |  | `plugin/juce/PluginEditor.cpp:1589` | `void PluginEditor::savePartToSlot(int part, int slot)` | Saves the current part to a library slot. |
+| `loadPartFromSlot` |  | `plugin/juce/PluginEditor.cpp:1599` | `void PluginEditor::loadPartFromSlot(int part, int slot)` | Loads a library part into the current part. |
+| `savePatchToSlot` |  | `plugin/juce/PluginEditor.cpp:1612` | `void PluginEditor::savePatchToSlot(int slot, int mode)` | Saves the current patch to a multi slot. |
+| `reportLibrarySave` |  | `plugin/juce/PluginEditor.cpp:1661` | `void PluginEditor::reportLibrarySave(const LibrarySaveResult& result)` | Reports a library save result to the player. |
+| `loadPatchFromSlot` |  | `plugin/juce/PluginEditor.cpp:1688` | `void PluginEditor::loadPatchFromSlot(int slot)` | Loads a multi slot into both parts. |
+| `showConfirm` |  | `plugin/juce/PluginEditor.cpp:1723` | `void PluginEditor::showConfirm(const juce::String& message, std::function<void()> onConfirm, const juce::String& title, const juce::String& confirm)` | Opens a confirmation dialog. |
+| `showPatchBrowser` |  | `plugin/juce/PluginEditor.cpp:1747` | `void PluginEditor::showPatchBrowser()` | Opens the multi-patch browser. |
+| `showPatchSaveMode` |  | `plugin/juce/PluginEditor.cpp:1790` | `void PluginEditor::showPatchSaveMode(int slot)` | Opens the patch save-mode dialog. |
+| `closeDialog` |  | `plugin/juce/PluginEditor.cpp:1822` | `void PluginEditor::closeDialog()` | Closes the current dialog. |
+| `paint` |  | `plugin/juce/PluginEditor.cpp:1830` | `void p1::ui::P1Canvas::paint(juce::Graphics& g)` | Draws the component. |
 | `paint` | P1Canvas | `plugin/juce/PluginEditor.h:23` | `void paint(juce::Graphics& g) override` | Draws the component. |
 | `~PageBase` | PageBase | `plugin/juce/PluginEditor.h:28` | `~PageBase() override = default` | Destroys the object. |
 | `tick` | PageBase | `plugin/juce/PluginEditor.h:29` | `virtual void tick() = 0` | Refreshes the live display state. |
@@ -560,88 +568,100 @@ paths in depth.
 | `readOutputScope` |  | `plugin/juce/PluginProcessor.cpp:306` | `void TypePAlphaAudioProcessor::readOutputScope(float* destination, int count)` | Reads the output scope. |
 | `readTapScope` |  | `plugin/juce/PluginProcessor.cpp:311` | `void TypePAlphaAudioProcessor::readTapScope(int channel, float* destination, int count)` | Reads the tap scope. |
 | `TypePAlphaAudioProcessor` |  | `plugin/juce/PluginProcessor.cpp:320` | `TypePAlphaAudioProcessor::TypePAlphaAudioProcessor() : AudioProcessor(BusesProperties().withOutput( "Output", juce::AudioChannelSet::stereo(), true)), midi_(engine_), apvts_(*th...` | Constructs the processor, the engine interface, the MIDI bridge, the APVTS and the library. |
-| `createLayout` |  | `plugin/juce/PluginProcessor.cpp:375` | `juce::AudioProcessorValueTreeState::ParameterLayout TypePAlphaAudioProcessor::createLayout()` | Creates the layout. |
-| `prepareToPlay` |  | `plugin/juce/PluginProcessor.cpp:481` | `void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)` | Resets the engine, sizes the rate bridge and buffers, and syncs the parameters. |
-| `releaseResources` |  | `plugin/juce/PluginProcessor.cpp:513` | `void TypePAlphaAudioProcessor::releaseResources()` | Releases every engine voice. |
-| `isBusesLayoutSupported` |  | `plugin/juce/PluginProcessor.cpp:518` | `bool TypePAlphaAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const` | Accepts a disabled input and a mono or stereo output. |
-| `syncParams` |  | `plugin/juce/PluginProcessor.cpp:527` | `void TypePAlphaAudioProcessor::syncParams()` | Writes the changed APVTS values to the engine. |
-| `syncMacros` |  | `plugin/juce/PluginProcessor.cpp:548` | `void TypePAlphaAudioProcessor::syncMacros()` | Resolves the six macros to destination offsets and writes the effective values. |
-| `feedMessage` |  | `plugin/juce/PluginProcessor.cpp:654` | `void TypePAlphaAudioProcessor::feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)` | Feeds the message. |
-| `renderCore` |  | `plugin/juce/PluginProcessor.cpp:661` | `void TypePAlphaAudioProcessor::renderCore(int32_t* out, int frames)` | Renders one core chunk through the engine interface. |
-| `pushTapScopes` |  | `plugin/juce/PluginProcessor.cpp:666` | `void TypePAlphaAudioProcessor::pushTapScopes(p1::Engine& engine, int frames)` | Copies the ten engine tap buffers into the scope rings. |
-| `publishMorph` |  | `plugin/juce/PluginProcessor.cpp:681` | `void TypePAlphaAudioProcessor::publishMorph(p1::Engine& engine)` | Publishes the eight live spectral morphs. |
-| `publishPhaseMaps` |  | `plugin/juce/PluginProcessor.cpp:689` | `void TypePAlphaAudioProcessor::publishPhaseMaps(p1::Engine& engine)` | Publishes the eight phase-map snapshots through the three-buffer handoff. |
-| `feedScheduled` |  | `plugin/juce/PluginProcessor.cpp:707` | `void TypePAlphaAudioProcessor::feedScheduled(int64_t limit)` | Feeds the scheduled MIDI events whose core frame is before the limit. |
-| `flushDeferred` |  | `plugin/juce/PluginProcessor.cpp:732` | `void TypePAlphaAudioProcessor::flushDeferred()` | Feeds the note-offs that waited for the chunk to render. |
-| `coreChunk` |  | `plugin/juce/PluginProcessor.cpp:739` | `void TypePAlphaAudioProcessor::coreChunk(void* context, p1::Engine& engine, int frames)` | Runs the per-core-chunk MIDI, tap and snapshot work. |
-| `processBlock` |  | `plugin/juce/PluginProcessor.cpp:752` | `void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)` | Runs the host block through the 48 kHz core path or the rate bridge. |
-| `phaseMap` |  | `plugin/juce/PluginProcessor.cpp:919` | `bool TypePAlphaAudioProcessor::phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const` | Reads the current phase-map snapshot for the editor. |
-| `specMorph` |  | `plugin/juce/PluginProcessor.cpp:934` | `double TypePAlphaAudioProcessor::specMorph(int op, int part) const` | Reads the live spectral morph for the editor. |
-| `libraryFile` |  | `plugin/juce/PluginProcessor.cpp:944` | `juce::File TypePAlphaAudioProcessor::libraryFile() const` | Returns the shared library path. |
-| `resetPhaseMaps` |  | `plugin/juce/PluginProcessor.cpp:955` | `void TypePAlphaAudioProcessor::resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
-| `ensureLibraryLoaded` |  | `plugin/juce/PluginProcessor.cpp:960` | `void TypePAlphaAudioProcessor::ensureLibraryLoaded()` | Loads the shared library once. |
-| `saveLibrary` |  | `plugin/juce/PluginProcessor.cpp:982` | `LibrarySaveResult TypePAlphaAudioProcessor::saveLibrary()` | Runs the locked read-merge-write of the shared library. |
-| `~LockRelease` | LockRelease | `plugin/juce/PluginProcessor.cpp:1004` | `~LockRelease()` | Destroys the object. |
-| `createEditor` |  | `plugin/juce/PluginProcessor.cpp:1059` | `juce::AudioProcessorEditor* TypePAlphaAudioProcessor::createEditor()` | Creates the plugin editor. |
-| `getStateInformation` |  | `plugin/juce/PluginProcessor.cpp:1065` | `void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)` | Serialises the APVTS, names, UI state, routing and library snapshot. |
-| `setStateInformation` |  | `plugin/juce/PluginProcessor.cpp:1098` | `void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInBytes)` | Restores the project state and migrates older versions. |
-| `createPluginFilter` |  | `plugin/juce/PluginProcessor.cpp:1220` | `juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()` | Creates the plugin filter. |
-| `push` | ScopeRing | `plugin/juce/PluginProcessor.h:25` | `void push(const float* data, int count)` | Runs the push step for the surrounding code. |
-| `read` | ScopeRing | `plugin/juce/PluginProcessor.h:26` | `void read(float* destination, int count)` | Runs the read step for the surrounding code. |
-| `~TypePAlphaAudioProcessor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:52` | `~TypePAlphaAudioProcessor() override = default` | Destroys the object. |
-| `prepareToPlay` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:54` | `void prepareToPlay(double sampleRate, int samplesPerBlock) override` | Resets the engine, sizes the rate bridge and buffers, and syncs the parameters. |
-| `releaseResources` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:55` | `void releaseResources() override` | Releases every engine voice. |
-| `isBusesLayoutSupported` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:56` | `bool isBusesLayoutSupported(const BusesLayout& layouts) const override` | Accepts a disabled input and a mono or stereo output. |
-| `processBlock` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:58` | `void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) override` | Runs the host block through the 48 kHz core path or the rate bridge. |
-| `createEditor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:60` | `juce::AudioProcessorEditor* createEditor() override` | Creates the plugin editor. |
-| `hasEditor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:61` | `bool hasEditor() const override` | Tests whether the the editor. |
-| `getName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:63` | `const juce::String getName() const override` | Reads the name. |
-| `acceptsMidi` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:64` | `bool acceptsMidi() const override` | Tests the accepts MIDI condition. |
-| `producesMidi` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:65` | `bool producesMidi() const override` | Tests the produces MIDI condition. |
-| `isMidiEffect` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:66` | `bool isMidiEffect() const override` | Tests whether the the MIDI effect. |
-| `getTailLengthSeconds` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:67` | `double getTailLengthSeconds() const override` | Reads the tail length seconds. |
-| `getNumPrograms` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:69` | `int getNumPrograms() override` | Reads the num programs. |
-| `getCurrentProgram` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:70` | `int getCurrentProgram() override` | Reads the current program. |
-| `setCurrentProgram` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:71` | `void setCurrentProgram(int) override` | Writes the current program. |
-| `getProgramName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:72` | `const juce::String getProgramName(int) override` | Reads the program name. |
-| `changeProgramName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:73` | `void changeProgramName(int, const juce::String&) override` | Runs the change program name step for the surrounding code. |
-| `getStateInformation` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:75` | `void getStateInformation(juce::MemoryBlock& destData) override` | Serialises the APVTS, names, UI state, routing and library snapshot. |
-| `setStateInformation` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:76` | `void setStateInformation(const void* data, int sizeInBytes) override` | Restores the project state and migrates older versions. |
-| `ensureLibraryLoaded` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:78` | `void ensureLibraryLoaded()` | Loads the shared library once. |
-| `resetPhaseMaps` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:79` | `void resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
-| `saveLibrary` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:80` | `LibrarySaveResult saveLibrary()` | Runs the locked read-merge-write of the shared library. |
-| `libraryFile` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:81` | `juce::File libraryFile() const` | Returns the shared library path. |
-| `setLibraryFileForTesting` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:82` | `void setLibraryFileForTesting(const juce::File& file)` | Writes the library file for testing. |
-| `parameters` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:87` | `juce::AudioProcessorValueTreeState& parameters()` | Returns the parameters value. |
-| `presets` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:88` | `p1::PresetStore& presets()` | Returns the presets value. |
-| `presets` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:89` | `const p1::PresetStore& presets() const` | Returns the presets value. |
-| `readOutputScope` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:91` | `void readOutputScope(float* destination, int count)` | Reads the output scope. |
-| `readTapScope` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:92` | `void readTapScope(int channel, float* destination, int count)` | Reads the tap scope. |
-| `specMorph` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:95` | `double specMorph(int op, int part) const` | The live morph for an operator and part, 0 to 1, or -1 when the operator has not read the bank since the reset. |
-| `phaseMap` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:96` | `bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const` | Reads the current phase-map snapshot for the editor. |
-| `getPatchName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:98` | `juce::String getPatchName() const` | Reads the patch name. |
-| `setPatchName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:99` | `void setPatchName(const juce::String& name)` | Writes the patch name. |
-| `getPartName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:100` | `juce::String getPartName(int part) const` | Reads the part name. |
-| `setPartName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:101` | `void setPartName(int part, const juce::String& name)` | Writes the part name. |
-| `getMacroName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:102` | `juce::String getMacroName(int index) const` | Reads the macro name. |
-| `setMacroName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:103` | `void setMacroName(int index, const juce::String& name)` | Writes the macro name. |
-| `macroEffectiveValue` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:104` | `double macroEffectiveValue(int index) const` | Returns the macro effective value value. |
-| `macroFeedback` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:113` | `MacroFeedback macroFeedback(int index) const` | Returns the macro feedback value. |
-| `getUiActivePart` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:114` | `int getUiActivePart() const` | Reads the UI active part. |
-| `setUiActivePart` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:115` | `void setUiActivePart(int part)` | Writes the UI active part. |
-| `getUiPage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:116` | `int getUiPage() const` | Reads the UI page. |
-| `setUiPage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:117` | `void setUiPage(int page)` | Writes the UI page. |
-| `createLayout` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:123` | `static juce::AudioProcessorValueTreeState::ParameterLayout createLayout()` | Creates the layout. |
-| `feedMessage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:124` | `static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)` | Feeds the message. |
-| `syncParams` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:125` | `void syncParams()` | Writes the changed APVTS values to the engine. |
-| `syncMacros` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:126` | `void syncMacros()` | Resolves the six macros to destination offsets and writes the effective values. |
-| `renderCore` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:127` | `void renderCore(int32_t* out, int frames)` | Renders one core chunk through the engine interface. |
-| `pushTapScopes` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:128` | `void pushTapScopes(p1::Engine& engine, int frames)` | Copies the ten engine tap buffers into the scope rings. |
-| `publishMorph` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:129` | `void publishMorph(p1::Engine& engine)` | Publishes the eight live spectral morphs. |
-| `publishPhaseMaps` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:130` | `void publishPhaseMaps(p1::Engine& engine)` | Publishes the eight phase-map snapshots through the three-buffer handoff. |
-| `feedScheduled` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:131` | `void feedScheduled(int64_t limit)` | Feeds the scheduled MIDI events whose core frame is before the limit. |
-| `flushDeferred` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:132` | `void flushDeferred()` | Feeds the note-offs that waited for the chunk to render. |
-| `coreChunk` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:133` | `static void coreChunk(void* context, p1::Engine& engine, int frames)` | Runs the per-core-chunk MIDI, tap and snapshot work. |
+| `createLayout` |  | `plugin/juce/PluginProcessor.cpp:377` | `juce::AudioProcessorValueTreeState::ParameterLayout TypePAlphaAudioProcessor::createLayout()` | Creates the layout. |
+| `prepareToPlay` |  | `plugin/juce/PluginProcessor.cpp:508` | `void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)` | Resets the engine, sizes the rate bridge and buffers, and syncs the parameters. |
+| `releaseResources` |  | `plugin/juce/PluginProcessor.cpp:543` | `void TypePAlphaAudioProcessor::releaseResources()` | Releases every engine voice. |
+| `isBusesLayoutSupported` |  | `plugin/juce/PluginProcessor.cpp:548` | `bool TypePAlphaAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const` | Accepts a disabled input and a mono or stereo output. |
+| `syncParams` |  | `plugin/juce/PluginProcessor.cpp:557` | `void TypePAlphaAudioProcessor::syncParams()` | Writes the changed APVTS values to the engine. |
+| `updateTempo` |  | `plugin/juce/PluginProcessor.cpp:578` | `void TypePAlphaAudioProcessor::updateTempo(const juce::MidiBuffer& midi, int frames)` | Resolve the host, clock and manual tempo and write it to the engine. |
+| `syncMacros` |  | `plugin/juce/PluginProcessor.cpp:618` | `void TypePAlphaAudioProcessor::syncMacros()` | Resolves the six macros to destination offsets and writes the effective values. |
+| `feedMessage` |  | `plugin/juce/PluginProcessor.cpp:724` | `void TypePAlphaAudioProcessor::feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)` | Feeds the message. |
+| `renderCore` |  | `plugin/juce/PluginProcessor.cpp:731` | `void TypePAlphaAudioProcessor::renderCore(int32_t* out, int frames)` | Renders one core chunk through the engine interface. |
+| `pushTapScopes` |  | `plugin/juce/PluginProcessor.cpp:736` | `void TypePAlphaAudioProcessor::pushTapScopes(p1::Engine& engine, int frames)` | Copies the ten engine tap buffers into the scope rings. |
+| `publishMorph` |  | `plugin/juce/PluginProcessor.cpp:751` | `void TypePAlphaAudioProcessor::publishMorph(p1::Engine& engine)` | Publishes the eight live spectral morphs. |
+| `publishPhaseMaps` |  | `plugin/juce/PluginProcessor.cpp:759` | `void TypePAlphaAudioProcessor::publishPhaseMaps(p1::Engine& engine)` | Publishes the eight phase-map snapshots through the three-buffer handoff. |
+| `feedScheduled` |  | `plugin/juce/PluginProcessor.cpp:777` | `void TypePAlphaAudioProcessor::feedScheduled(int64_t limit)` | Feeds the scheduled MIDI events whose core frame is before the limit. |
+| `flushDeferred` |  | `plugin/juce/PluginProcessor.cpp:802` | `void TypePAlphaAudioProcessor::flushDeferred()` | Feeds the note-offs that waited for the chunk to render. |
+| `coreChunk` |  | `plugin/juce/PluginProcessor.cpp:809` | `void TypePAlphaAudioProcessor::coreChunk(void* context, p1::Engine& engine, int frames)` | Runs the per-core-chunk MIDI, tap and snapshot work. |
+| `processBlock` |  | `plugin/juce/PluginProcessor.cpp:822` | `void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)` | Runs the host block through the 48 kHz core path or the rate bridge. |
+| `phaseMap` |  | `plugin/juce/PluginProcessor.cpp:992` | `bool TypePAlphaAudioProcessor::phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const` | Reads the current phase-map snapshot for the editor. |
+| `specMorph` |  | `plugin/juce/PluginProcessor.cpp:1007` | `double TypePAlphaAudioProcessor::specMorph(int op, int part) const` | Reads the live spectral morph for the editor. |
+| `libraryFile` |  | `plugin/juce/PluginProcessor.cpp:1017` | `juce::File TypePAlphaAudioProcessor::libraryFile() const` | Returns the shared library path. |
+| `resetPhaseMaps` |  | `plugin/juce/PluginProcessor.cpp:1028` | `void TypePAlphaAudioProcessor::resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
+| `ensureLibraryLoaded` |  | `plugin/juce/PluginProcessor.cpp:1033` | `void TypePAlphaAudioProcessor::ensureLibraryLoaded()` | Loads the shared library once. |
+| `saveLibrary` |  | `plugin/juce/PluginProcessor.cpp:1055` | `LibrarySaveResult TypePAlphaAudioProcessor::saveLibrary()` | Runs the locked read-merge-write of the shared library. |
+| `~LockRelease` | LockRelease | `plugin/juce/PluginProcessor.cpp:1077` | `~LockRelease()` | Destroys the object. |
+| `createEditor` |  | `plugin/juce/PluginProcessor.cpp:1132` | `juce::AudioProcessorEditor* TypePAlphaAudioProcessor::createEditor()` | Creates the plugin editor. |
+| `getStateInformation` |  | `plugin/juce/PluginProcessor.cpp:1138` | `void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)` | Serialises the APVTS, names, UI state, routing and library snapshot. |
+| `setStateInformation` |  | `plugin/juce/PluginProcessor.cpp:1171` | `void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInBytes)` | Restores the project state and migrates older versions. |
+| `createPluginFilter` |  | `plugin/juce/PluginProcessor.cpp:1293` | `juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()` | Creates the plugin filter. |
+| `push` | ScopeRing | `plugin/juce/PluginProcessor.h:26` | `void push(const float* data, int count)` | Runs the push step for the surrounding code. |
+| `read` | ScopeRing | `plugin/juce/PluginProcessor.h:27` | `void read(float* destination, int count)` | Runs the read step for the surrounding code. |
+| `~TypePAlphaAudioProcessor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:53` | `~TypePAlphaAudioProcessor() override = default` | Destroys the object. |
+| `prepareToPlay` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:55` | `void prepareToPlay(double sampleRate, int samplesPerBlock) override` | Resets the engine, sizes the rate bridge and buffers, and syncs the parameters. |
+| `releaseResources` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:56` | `void releaseResources() override` | Releases every engine voice. |
+| `isBusesLayoutSupported` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:57` | `bool isBusesLayoutSupported(const BusesLayout& layouts) const override` | Accepts a disabled input and a mono or stereo output. |
+| `processBlock` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:59` | `void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) override` | Runs the host block through the 48 kHz core path or the rate bridge. |
+| `createEditor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:61` | `juce::AudioProcessorEditor* createEditor() override` | Creates the plugin editor. |
+| `hasEditor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:62` | `bool hasEditor() const override` | Tests whether the the editor. |
+| `getName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:64` | `const juce::String getName() const override` | Reads the name. |
+| `acceptsMidi` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:65` | `bool acceptsMidi() const override` | Tests the accepts MIDI condition. |
+| `producesMidi` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:66` | `bool producesMidi() const override` | Tests the produces MIDI condition. |
+| `isMidiEffect` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:67` | `bool isMidiEffect() const override` | Tests whether the the MIDI effect. |
+| `getTailLengthSeconds` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:68` | `double getTailLengthSeconds() const override` | Reads the tail length seconds. |
+| `getNumPrograms` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:70` | `int getNumPrograms() override` | Reads the num programs. |
+| `getCurrentProgram` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:71` | `int getCurrentProgram() override` | Reads the current program. |
+| `setCurrentProgram` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:72` | `void setCurrentProgram(int) override` | Writes the current program. |
+| `getProgramName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:73` | `const juce::String getProgramName(int) override` | Reads the program name. |
+| `changeProgramName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:74` | `void changeProgramName(int, const juce::String&) override` | Runs the change program name step for the surrounding code. |
+| `getStateInformation` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:76` | `void getStateInformation(juce::MemoryBlock& destData) override` | Serialises the APVTS, names, UI state, routing and library snapshot. |
+| `setStateInformation` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:77` | `void setStateInformation(const void* data, int sizeInBytes) override` | Restores the project state and migrates older versions. |
+| `ensureLibraryLoaded` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:79` | `void ensureLibraryLoaded()` | Loads the shared library once. |
+| `resetPhaseMaps` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:80` | `void resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
+| `saveLibrary` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:81` | `LibrarySaveResult saveLibrary()` | Runs the locked read-merge-write of the shared library. |
+| `libraryFile` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:82` | `juce::File libraryFile() const` | Returns the shared library path. |
+| `setLibraryFileForTesting` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:83` | `void setLibraryFileForTesting(const juce::File& file)` | Writes the library file for testing. |
+| `parameters` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:88` | `juce::AudioProcessorValueTreeState& parameters()` | Returns the parameters value. |
+| `presets` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:89` | `p1::PresetStore& presets()` | Returns the presets value. |
+| `presets` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:90` | `const p1::PresetStore& presets() const` | Returns the presets value. |
+| `readOutputScope` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:92` | `void readOutputScope(float* destination, int count)` | Reads the output scope. |
+| `readTapScope` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:93` | `void readTapScope(int channel, float* destination, int count)` | Reads the tap scope. |
+| `specMorph` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:96` | `double specMorph(int op, int part) const` | The live morph for an operator and part, 0 to 1, or -1 when the operator has not read the bank since the reset. |
+| `phaseMap` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:97` | `bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const` | Reads the current phase-map snapshot for the editor. |
+| `tempoBpm` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:101` | `double tempoBpm() const` | The tempo the engine used on the last block, and its source: 0 none, 1 host, 2 MIDI clock, 3 manual. The header shows both. |
+| `tempoSource` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:102` | `int tempoSource() const` | Returns the tempo source value. |
+| `getPatchName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:104` | `juce::String getPatchName() const` | Reads the patch name. |
+| `setPatchName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:105` | `void setPatchName(const juce::String& name)` | Writes the patch name. |
+| `getPartName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:106` | `juce::String getPartName(int part) const` | Reads the part name. |
+| `setPartName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:107` | `void setPartName(int part, const juce::String& name)` | Writes the part name. |
+| `getMacroName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:108` | `juce::String getMacroName(int index) const` | Reads the macro name. |
+| `setMacroName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:109` | `void setMacroName(int index, const juce::String& name)` | Writes the macro name. |
+| `macroEffectiveValue` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:110` | `double macroEffectiveValue(int index) const` | Returns the macro effective value value. |
+| `macroFeedback` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:119` | `MacroFeedback macroFeedback(int index) const` | Returns the macro feedback value. |
+| `getUiActivePart` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:120` | `int getUiActivePart() const` | Reads the UI active part. |
+| `setUiActivePart` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:121` | `void setUiActivePart(int part)` | Writes the UI active part. |
+| `getUiPage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:122` | `int getUiPage() const` | Reads the UI page. |
+| `setUiPage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:123` | `void setUiPage(int page)` | Writes the UI page. |
+| `createLayout` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:129` | `static juce::AudioProcessorValueTreeState::ParameterLayout createLayout()` | Creates the layout. |
+| `feedMessage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:130` | `static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)` | Feeds the message. |
+| `syncParams` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:131` | `void syncParams()` | Writes the changed APVTS values to the engine. |
+| `syncMacros` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:132` | `void syncMacros()` | Resolves the six macros to destination offsets and writes the effective values. |
+| `updateTempo` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:134` | `void updateTempo(const juce::MidiBuffer& midi, int frames)` | Resolve the host, clock and manual tempo and write it to the engine. |
+| `renderCore` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:135` | `void renderCore(int32_t* out, int frames)` | Renders one core chunk through the engine interface. |
+| `pushTapScopes` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:136` | `void pushTapScopes(p1::Engine& engine, int frames)` | Copies the ten engine tap buffers into the scope rings. |
+| `publishMorph` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:137` | `void publishMorph(p1::Engine& engine)` | Publishes the eight live spectral morphs. |
+| `publishPhaseMaps` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:138` | `void publishPhaseMaps(p1::Engine& engine)` | Publishes the eight phase-map snapshots through the three-buffer handoff. |
+| `feedScheduled` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:139` | `void feedScheduled(int64_t limit)` | Feeds the scheduled MIDI events whose core frame is before the limit. |
+| `flushDeferred` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:140` | `void flushDeferred()` | Feeds the note-offs that waited for the chunk to render. |
+| `coreChunk` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:141` | `static void coreChunk(void* context, p1::Engine& engine, int frames)` | Runs the per-core-chunk MIDI, tap and snapshot work. |
+| `reset` | TempoTracker | `plugin/juce/TempoTracker.h:19` | `void reset(double manual = kTempoDefault)` | Restore the tracker to the manual value with no host or clock source. |
+| `setManual` | TempoTracker | `plugin/juce/TempoTracker.h:30` | `void setManual(double bpm)` | The BPM the header knob holds. |
+| `setManualSource` | TempoTracker | `plugin/juce/TempoTracker.h:37` | `void setManualSource(bool manual)` | The header switch. True forces the manual value over the host. |
+| `setHostBpm` | TempoTracker | `plugin/juce/TempoTracker.h:40` | `void setHostBpm(double bpm)` | The host playhead's tempo, when it reports one. |
+| `resetClock` | TempoTracker | `plugin/juce/TempoTracker.h:48` | `void resetClock(double now)` | A start or continue rewinds the clock window. The first clock after it is only a reference point, not a measured interval. |
+| `observeClock` | TempoTracker | `plugin/juce/TempoTracker.h:57` | `void observeClock(double now)` | `now` is in seconds and is the estimated arrival time of the clock tick. 24 clocks make a quarter note, so the instantaneous tempo is 2.5 / dt. |
+| `bpm` | TempoTracker | `plugin/juce/TempoTracker.h:74` | `double bpm(double now) const` | Returns the bpm value. |
+| `source` | TempoTracker | `plugin/juce/TempoTracker.h:86` | `int source(double now) const` | 0 none, 1 host, 2 MIDI clock, 3 manual. |
 | `volumeDbFromPosition` |  | `plugin/juce/VolumeLaw.h:23` | `inline double volumeDbFromPosition(int position)` | Returns the volume dB from position value. |
 | `volumeGainFromPosition` |  | `plugin/juce/VolumeLaw.h:38` | `inline float volumeGainFromPosition(int position)` | Returns the volume gain from position value. |
 | `volumePositionFromDb` |  | `plugin/juce/VolumeLaw.h:46` | `inline int volumePositionFromDb(double db)` | Returns the volume position from dB value. |
@@ -810,6 +830,18 @@ paths in depth.
 | `check` |  | `plugin/tests/filter_law.cpp:14` | `void check(bool ok, const char* what)` | Records a test assertion. |
 | `res_k` |  | `plugin/tests/filter_law.cpp:21` | `int32_t res_k(int32_t res)` | Returns the res k value. |
 | `main` |  | `plugin/tests/filter_law.cpp:29` | `int main()` | Runs the test or tool entry point. |
+| `check` |  | `plugin/tests/fixed_operator.cpp:22` | `void check(bool ok, const char* what)` | Records a test assertion. |
+| `param_id` |  | `plugin/tests/fixed_operator.cpp:29` | `uint32_t param_id(const char* name)` | Returns the param id value. |
+| `set_param` |  | `plugin/tests/fixed_operator.cpp:38` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
+| `base` |  | `plugin/tests/fixed_operator.cpp:49` | `bool base(p1::Engine& engine)` | Tests the base condition. |
+| `fixed_op` |  | `plugin/tests/fixed_operator.cpp:82` | `bool fixed_op(p1::Engine& engine, int32_t hz)` | Tests the fixed op condition. |
+| `render` |  | `plugin/tests/fixed_operator.cpp:90` | `std::vector<int32_t> render(p1::Engine& engine, uint32_t note)` | Returns the render value. |
+| `positive_crossings` |  | `plugin/tests/fixed_operator.cpp:99` | `double positive_crossings(const std::vector<int32_t>& stereo, int from, int to)` | Returns the positive crossings value. |
+| `rms` |  | `plugin/tests/fixed_operator.cpp:111` | `double rms(const std::vector<int32_t>& stereo, int from, int to)` | Returns the RMS value. |
+| `peak_to_peak` |  | `plugin/tests/fixed_operator.cpp:121` | `double peak_to_peak(const std::vector<int32_t>& stereo, int from, int to)` | Returns the peak to peak value. |
+| `tap_mean` |  | `plugin/tests/fixed_operator.cpp:133` | `double tap_mean(p1::Engine& engine, uint32_t channel)` | Returns the tap mean value. |
+| `difference` |  | `plugin/tests/fixed_operator.cpp:144` | `double difference(const std::vector<int32_t>& a, const std::vector<int32_t>& b)` | Returns the difference value. |
+| `main` |  | `plugin/tests/fixed_operator.cpp:156` | `int main()` | Runs the test or tool entry point. |
 | `check` |  | `plugin/tests/lfo_fades.cpp:31` | `void check(bool ok, const char* what)` | Records a test assertion. |
 | `param_id` |  | `plugin/tests/lfo_fades.cpp:38` | `uint32_t param_id(const char* name)` | Returns the param id value. |
 | `set_param` |  | `plugin/tests/lfo_fades.cpp:47` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
@@ -936,6 +968,15 @@ paths in depth.
 | `runEngineChanges` |  | `plugin/tests/spectral_bench.cpp:119` | `BlockResult runEngineChanges(int blocks, int parts)` | Parts is the number of parts with notes: 0, 1 or 2. |
 | `generateWide` |  | `plugin/tests/spectral_bench.cpp:173` | `void generateWide(int16_t *out, const int32_t *levels, int first, int size, int shift)` | A 64-harmonic spectrum with seven mips (64, 32, 16, 8, 4, 2, 1). This is the production layout. The bench keeps a local copy so the 512-sample comparison does not depend on the engine build. |
 | `main` |  | `plugin/tests/spectral_bench.cpp:201` | `int main()` | Runs the test or tool entry point. |
+| `check` |  | `plugin/tests/tempo_sync.cpp:23` | `void check(bool ok, const char* what)` | Records a test assertion. |
+| `param_id` |  | `plugin/tests/tempo_sync.cpp:30` | `uint32_t param_id(const char* name)` | Returns the param id value. |
+| `set_param` |  | `plugin/tests/tempo_sync.cpp:39` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
+| `base` |  | `plugin/tests/tempo_sync.cpp:50` | `bool base(p1::Engine& engine)` | Tests the base condition. |
+| `render` |  | `plugin/tests/tempo_sync.cpp:85` | `std::vector<int32_t> render(p1::Engine& engine, double bpm, int division)` | Returns the render value. |
+| `envelope_rate` |  | `plugin/tests/tempo_sync.cpp:100` | `double envelope_rate(const std::vector<int32_t>& stereo)` | The amplitude envelope of a unipolar tremolo is a raised sine. Count its upward midpoint crossings over the settled part of the render. |
+| `main` |  | `plugin/tests/tempo_sync.cpp:134` | `int main()` | Runs the test or tool entry point. |
+| `check` |  | `plugin/tests/tempo_tracker.cpp:13` | `void check(bool ok, const char* what)` | Records a test assertion. |
+| `main` |  | `plugin/tests/tempo_tracker.cpp:22` | `int main()` | Runs the test or tool entry point. |
 | `makeSignal` |  | `plugin/tests/ui_frame_bench.cpp:24` | `std::array<float, 512> makeSignal()` | Creates the signal. |
 | `measure` |  | `plugin/tests/ui_frame_bench.cpp:39` | `double measure(Fn&& fn)` | Warm the caches and the FFT plan. |
 | `measureEditor` |  | `plugin/tests/ui_frame_bench.cpp:52` | `double measureEditor(int page)` | Measures the editor path. |
@@ -1051,62 +1092,66 @@ paths in depth.
 | `opPhase` |  | `plugin/ui/ParamIDs.h:169` | `inline juce::String opPhase(int op, const char* field, int part)` | Builds the operator parameter id for `_phase_`. |
 | `opPhaseLfo` |  | `plugin/ui/ParamIDs.h:173` | `inline juce::String opPhaseLfo(int op, const char* field, int part)` | Builds the operator parameter id for `_phase_lfo_`. |
 | `opPhaseEnv` |  | `plugin/ui/ParamIDs.h:177` | `inline juce::String opPhaseEnv(int op, const char* field, int part)` | Builds the operator parameter id for `_phase_env_`. |
-| `opSpecA` |  | `plugin/ui/ParamIDs.h:182` | `inline juce::String opSpecA(int op, int harmonic, int part)` | Builds the operator parameter id for `_spec_a`. |
-| `opSpecB` |  | `plugin/ui/ParamIDs.h:186` | `inline juce::String opSpecB(int op, int harmonic, int part)` | Builds the operator parameter id for `_spec_b`. |
-| `opSpecMorph` |  | `plugin/ui/ParamIDs.h:190` | `inline juce::String opSpecMorph(int op, int part)` | Builds the operator parameter id for `_spec_morph`. |
-| `opSpecRangeA` |  | `plugin/ui/ParamIDs.h:194` | `inline juce::String opSpecRangeA(int op, int part)` | Builds the operator parameter id for `_spec_range_a`. |
-| `opSpecRangeB` |  | `plugin/ui/ParamIDs.h:198` | `inline juce::String opSpecRangeB(int op, int part)` | Builds the operator parameter id for `_spec_range_b`. |
-| `opSpecEnvRate` |  | `plugin/ui/ParamIDs.h:202` | `inline juce::String opSpecEnvRate(int op, int index, int part)` | Builds the operator parameter id for `_spec_env_r`. |
-| `opSpecEnvLevel` |  | `plugin/ui/ParamIDs.h:206` | `inline juce::String opSpecEnvLevel(int op, int index, int part)` | Builds the operator parameter id for `_spec_env_l`. |
-| `opSpecEnvOn` |  | `plugin/ui/ParamIDs.h:210` | `inline juce::String opSpecEnvOn(int op, int part)` | Builds the operator parameter id for `_spec_env_on`. |
-| `opSpecEnvRelRate` |  | `plugin/ui/ParamIDs.h:214` | `inline juce::String opSpecEnvRelRate(int op, int part)` | Builds the operator parameter id for `_spec_env_relr`. |
-| `opSpecEnvRelLevel` |  | `plugin/ui/ParamIDs.h:218` | `inline juce::String opSpecEnvRelLevel(int op, int part)` | Builds the operator parameter id for `_spec_env_rell`. |
-| `opSpecEnvMode` |  | `plugin/ui/ParamIDs.h:222` | `inline juce::String opSpecEnvMode(int op, int part)` | Builds the operator parameter id for `_spec_env_mode`. |
-| `opSpecLfoRate` |  | `plugin/ui/ParamIDs.h:226` | `inline juce::String opSpecLfoRate(int op, int part)` | Builds the operator parameter id for `_spec_lfo_rate`. |
-| `opSpecLfoDepth` |  | `plugin/ui/ParamIDs.h:230` | `inline juce::String opSpecLfoDepth(int op, int part)` | Builds the operator parameter id for `_spec_lfo_depth`. |
-| `opSpecLfoWave` |  | `plugin/ui/ParamIDs.h:234` | `inline juce::String opSpecLfoWave(int op, int part)` | Builds the operator parameter id for `_spec_lfo_wave`. |
-| `opSpecLfoMode` |  | `plugin/ui/ParamIDs.h:238` | `inline juce::String opSpecLfoMode(int op, int part)` | Builds the operator parameter id for `_spec_lfo_mode`. |
-| `opSpecLfoRateFade` |  | `plugin/ui/ParamIDs.h:242` | `inline juce::String opSpecLfoRateFade(int op, int part)` | Builds the operator parameter id for `_spec_lfo_rate_fade`. |
-| `opSpecLfoDepthFade` |  | `plugin/ui/ParamIDs.h:246` | `inline juce::String opSpecLfoDepthFade(int op, int part)` | Builds the operator parameter id for `_spec_lfo_depth_fade`. |
-| `opEnv` |  | `plugin/ui/ParamIDs.h:251` | `inline juce::String opEnv(int op, const char* field, int part)` | Returns the `attack` parameter id with the part suffix. |
-| `opFeedbackRate` |  | `plugin/ui/ParamIDs.h:260` | `inline juce::String opFeedbackRate(int op, int index, int part)` | Returns the op feedback rate value. |
-| `opFeedbackLevel` |  | `plugin/ui/ParamIDs.h:265` | `inline juce::String opFeedbackLevel(int op, int index, int part)` | Returns the op feedback level value. |
-| `opFeedbackRelRate` |  | `plugin/ui/ParamIDs.h:270` | `inline juce::String opFeedbackRelRate(int op, int part)` | Returns the op feedback rel rate value. |
-| `opFeedbackRelLevel` |  | `plugin/ui/ParamIDs.h:274` | `inline juce::String opFeedbackRelLevel(int op, int part)` | Returns the op feedback rel level value. |
-| `opFeedbackMode` |  | `plugin/ui/ParamIDs.h:278` | `inline juce::String opFeedbackMode(int op, int part)` | Returns the op feedback mode value. |
-| `pitchRate` |  | `plugin/ui/ParamIDs.h:283` | `inline juce::String pitchRate(int part)` | Returns the `pitch_rate` parameter id with the part suffix. |
-| `pitchDepth` |  | `plugin/ui/ParamIDs.h:284` | `inline juce::String pitchDepth(int part)` | Returns the `pitch_depth` parameter id with the part suffix. |
-| `pitchWave` |  | `plugin/ui/ParamIDs.h:285` | `inline juce::String pitchWave(int part)` | Returns the `pitch_wave` parameter id with the part suffix. |
-| `pitchMode` |  | `plugin/ui/ParamIDs.h:286` | `inline juce::String pitchMode(int part)` | Returns the `pitch_mode` parameter id with the part suffix. |
-| `pitchRateFade` |  | `plugin/ui/ParamIDs.h:287` | `inline juce::String pitchRateFade(int part)` | Returns the `pitch_rate_fade` parameter id with the part suffix. |
-| `pitchDepthFade` |  | `plugin/ui/ParamIDs.h:291` | `inline juce::String pitchDepthFade(int part)` | Returns the `pitch_depth_fade` parameter id with the part suffix. |
-| `pitchEnvOn` |  | `plugin/ui/ParamIDs.h:295` | `inline juce::String pitchEnvOn(int part)` | Returns the `penv_on` parameter id with the part suffix. |
-| `pitchEnvRate` |  | `plugin/ui/ParamIDs.h:296` | `inline juce::String pitchEnvRate(int index, int part)` | Returns the `penv_r` parameter id with the part suffix. |
-| `pitchEnvLevel` |  | `plugin/ui/ParamIDs.h:300` | `inline juce::String pitchEnvLevel(int index, int part)` | Returns the `penv_l` parameter id with the part suffix. |
-| `pitchEnvRelRate` |  | `plugin/ui/ParamIDs.h:304` | `inline juce::String pitchEnvRelRate(int part)` | Returns the `penv_relr` parameter id with the part suffix. |
-| `pitchEnvRelLevel` |  | `plugin/ui/ParamIDs.h:308` | `inline juce::String pitchEnvRelLevel(int part)` | Returns the `penv_rell` parameter id with the part suffix. |
-| `pitchEnvMode` |  | `plugin/ui/ParamIDs.h:312` | `inline juce::String pitchEnvMode(int part)` | Returns the `penv_mode` parameter id with the part suffix. |
-| `filterCutoff` |  | `plugin/ui/ParamIDs.h:314` | `inline juce::String filterCutoff(int part)` | Returns the `cutoff` parameter id with the part suffix. |
-| `filterRes` |  | `plugin/ui/ParamIDs.h:315` | `inline juce::String filterRes(int part)` | Returns the `res` parameter id with the part suffix. |
-| `filterType` |  | `plugin/ui/ParamIDs.h:316` | `inline juce::String filterType(int part)` | Returns the `filter_type` parameter id with the part suffix. |
-| `filterOn` |  | `plugin/ui/ParamIDs.h:317` | `inline juce::String filterOn(int part)` | Returns the `filter_on` parameter id with the part suffix. |
-| `ringOn` |  | `plugin/ui/ParamIDs.h:319` | `inline juce::String ringOn(int pair, int part)` | Returns the `ring` parameter id with the part suffix. |
-| `ringLevel` |  | `plugin/ui/ParamIDs.h:324` | `inline juce::String ringLevel(int pair, int part)` | Returns the `ring` parameter id with the part suffix. |
-| `carrierOut` |  | `plugin/ui/ParamIDs.h:329` | `inline juce::String carrierOut(int op, int part)` | Returns the `car` parameter id with the part suffix. |
-| `filterEnvOn` |  | `plugin/ui/ParamIDs.h:333` | `inline juce::String filterEnvOn(int part)` | Returns the `fenv_on` parameter id with the part suffix. |
-| `filterEnvRelRate` |  | `plugin/ui/ParamIDs.h:334` | `inline juce::String filterEnvRelRate(int part)` | Returns the `fenv_relr` parameter id with the part suffix. |
-| `filterEnvRelLevel` |  | `plugin/ui/ParamIDs.h:338` | `inline juce::String filterEnvRelLevel(int part)` | Returns the `fenv_rell` parameter id with the part suffix. |
-| `filterEnvMode` |  | `plugin/ui/ParamIDs.h:342` | `inline juce::String filterEnvMode(int part)` | Returns the `fenv_mode` parameter id with the part suffix. |
-| `filterRate` |  | `plugin/ui/ParamIDs.h:343` | `inline juce::String filterRate(int index, int part)` | Returns the `fenv_r` parameter id with the part suffix. |
-| `filterLevel` |  | `plugin/ui/ParamIDs.h:347` | `inline juce::String filterLevel(int index, int part)` | Returns the `fenv_l` parameter id with the part suffix. |
-| `followTargets` |  | `plugin/ui/ParamIDs.h:359` | `inline std::array<FollowTarget, 19> followTargets(int part)` | Returns the `op1_level_ks_lo` parameter id with the part suffix. |
-| `macroValue` |  | `plugin/ui/ParamIDs.h:403` | `inline juce::String macroValue(int index)` | Returns the macro value value. |
-| `macroMidi` |  | `plugin/ui/ParamIDs.h:408` | `inline juce::String macroMidi(int index)` | Returns the macro MIDI value. |
-| `macroMidiRange` |  | `plugin/ui/ParamIDs.h:413` | `inline juce::String macroMidiRange(int index)` | Returns the macro MIDI range value. |
-| `macroTarget` |  | `plugin/ui/ParamIDs.h:418` | `inline juce::String macroTarget(int index, int destination)` | Returns the macro target value. |
-| `macroRange` |  | `plugin/ui/ParamIDs.h:423` | `inline juce::String macroRange(int index, int destination)` | Returns the macro range value. |
-| `waveNames` |  | `plugin/ui/ParamIDs.h:428` | `inline juce::StringArray waveNames()` | Returns the wave names value. |
-| `lfoWaveNames` |  | `plugin/ui/ParamIDs.h:435` | `inline juce::StringArray lfoWaveNames()` | Returns the LFO wave names value. |
+| `opLfoField` |  | `plugin/ui/ParamIDs.h:183` | `inline juce::String opLfoField(int op, const char* group, const char* field, int part)` | The sync switch and division of one operator LFO. `group` is the parameter stem: trem, fblfo, dlfo, spec_lfo or phase_lfo. |
+| `opPhaseClock` |  | `plugin/ui/ParamIDs.h:189` | `inline juce::String opPhaseClock(int op, const char* clock, const char* field, int part)` | Returns the `op` parameter id with the part suffix. |
+| `opSpecA` |  | `plugin/ui/ParamIDs.h:197` | `inline juce::String opSpecA(int op, int harmonic, int part)` | Builds the operator parameter id for `_spec_a`. |
+| `opSpecB` |  | `plugin/ui/ParamIDs.h:201` | `inline juce::String opSpecB(int op, int harmonic, int part)` | Builds the operator parameter id for `_spec_b`. |
+| `opSpecMorph` |  | `plugin/ui/ParamIDs.h:205` | `inline juce::String opSpecMorph(int op, int part)` | Builds the operator parameter id for `_spec_morph`. |
+| `opSpecRangeA` |  | `plugin/ui/ParamIDs.h:209` | `inline juce::String opSpecRangeA(int op, int part)` | Builds the operator parameter id for `_spec_range_a`. |
+| `opSpecRangeB` |  | `plugin/ui/ParamIDs.h:213` | `inline juce::String opSpecRangeB(int op, int part)` | Builds the operator parameter id for `_spec_range_b`. |
+| `opSpecEnvRate` |  | `plugin/ui/ParamIDs.h:217` | `inline juce::String opSpecEnvRate(int op, int index, int part)` | Builds the operator parameter id for `_spec_env_r`. |
+| `opSpecEnvLevel` |  | `plugin/ui/ParamIDs.h:221` | `inline juce::String opSpecEnvLevel(int op, int index, int part)` | Builds the operator parameter id for `_spec_env_l`. |
+| `opSpecEnvOn` |  | `plugin/ui/ParamIDs.h:225` | `inline juce::String opSpecEnvOn(int op, int part)` | Builds the operator parameter id for `_spec_env_on`. |
+| `opSpecEnvRelRate` |  | `plugin/ui/ParamIDs.h:229` | `inline juce::String opSpecEnvRelRate(int op, int part)` | Builds the operator parameter id for `_spec_env_relr`. |
+| `opSpecEnvRelLevel` |  | `plugin/ui/ParamIDs.h:233` | `inline juce::String opSpecEnvRelLevel(int op, int part)` | Builds the operator parameter id for `_spec_env_rell`. |
+| `opSpecEnvMode` |  | `plugin/ui/ParamIDs.h:237` | `inline juce::String opSpecEnvMode(int op, int part)` | Builds the operator parameter id for `_spec_env_mode`. |
+| `opSpecLfoRate` |  | `plugin/ui/ParamIDs.h:241` | `inline juce::String opSpecLfoRate(int op, int part)` | Builds the operator parameter id for `_spec_lfo_rate`. |
+| `opSpecLfoDepth` |  | `plugin/ui/ParamIDs.h:245` | `inline juce::String opSpecLfoDepth(int op, int part)` | Builds the operator parameter id for `_spec_lfo_depth`. |
+| `opSpecLfoWave` |  | `plugin/ui/ParamIDs.h:249` | `inline juce::String opSpecLfoWave(int op, int part)` | Builds the operator parameter id for `_spec_lfo_wave`. |
+| `opSpecLfoMode` |  | `plugin/ui/ParamIDs.h:253` | `inline juce::String opSpecLfoMode(int op, int part)` | Builds the operator parameter id for `_spec_lfo_mode`. |
+| `opSpecLfoRateFade` |  | `plugin/ui/ParamIDs.h:257` | `inline juce::String opSpecLfoRateFade(int op, int part)` | Builds the operator parameter id for `_spec_lfo_rate_fade`. |
+| `opSpecLfoDepthFade` |  | `plugin/ui/ParamIDs.h:261` | `inline juce::String opSpecLfoDepthFade(int op, int part)` | Builds the operator parameter id for `_spec_lfo_depth_fade`. |
+| `opEnv` |  | `plugin/ui/ParamIDs.h:266` | `inline juce::String opEnv(int op, const char* field, int part)` | Returns the `attack` parameter id with the part suffix. |
+| `opFeedbackRate` |  | `plugin/ui/ParamIDs.h:275` | `inline juce::String opFeedbackRate(int op, int index, int part)` | Returns the op feedback rate value. |
+| `opFeedbackLevel` |  | `plugin/ui/ParamIDs.h:280` | `inline juce::String opFeedbackLevel(int op, int index, int part)` | Returns the op feedback level value. |
+| `opFeedbackRelRate` |  | `plugin/ui/ParamIDs.h:285` | `inline juce::String opFeedbackRelRate(int op, int part)` | Returns the op feedback rel rate value. |
+| `opFeedbackRelLevel` |  | `plugin/ui/ParamIDs.h:289` | `inline juce::String opFeedbackRelLevel(int op, int part)` | Returns the op feedback rel level value. |
+| `opFeedbackMode` |  | `plugin/ui/ParamIDs.h:293` | `inline juce::String opFeedbackMode(int op, int part)` | Returns the op feedback mode value. |
+| `pitchRate` |  | `plugin/ui/ParamIDs.h:298` | `inline juce::String pitchRate(int part)` | Returns the `pitch_rate` parameter id with the part suffix. |
+| `pitchDepth` |  | `plugin/ui/ParamIDs.h:299` | `inline juce::String pitchDepth(int part)` | Returns the `pitch_depth` parameter id with the part suffix. |
+| `pitchWave` |  | `plugin/ui/ParamIDs.h:300` | `inline juce::String pitchWave(int part)` | Returns the `pitch_wave` parameter id with the part suffix. |
+| `pitchMode` |  | `plugin/ui/ParamIDs.h:301` | `inline juce::String pitchMode(int part)` | Returns the `pitch_mode` parameter id with the part suffix. |
+| `pitchRateFade` |  | `plugin/ui/ParamIDs.h:302` | `inline juce::String pitchRateFade(int part)` | Returns the `pitch_rate_fade` parameter id with the part suffix. |
+| `pitchDepthFade` |  | `plugin/ui/ParamIDs.h:306` | `inline juce::String pitchDepthFade(int part)` | Returns the `pitch_depth_fade` parameter id with the part suffix. |
+| `pitchSync` |  | `plugin/ui/ParamIDs.h:310` | `inline juce::String pitchSync(int part)` | Returns the `pitch_sync` parameter id with the part suffix. |
+| `pitchDivision` |  | `plugin/ui/ParamIDs.h:311` | `inline juce::String pitchDivision(int part)` | Returns the `pitch_division` parameter id with the part suffix. |
+| `pitchEnvOn` |  | `plugin/ui/ParamIDs.h:315` | `inline juce::String pitchEnvOn(int part)` | Returns the `penv_on` parameter id with the part suffix. |
+| `pitchEnvRate` |  | `plugin/ui/ParamIDs.h:316` | `inline juce::String pitchEnvRate(int index, int part)` | Returns the `penv_r` parameter id with the part suffix. |
+| `pitchEnvLevel` |  | `plugin/ui/ParamIDs.h:320` | `inline juce::String pitchEnvLevel(int index, int part)` | Returns the `penv_l` parameter id with the part suffix. |
+| `pitchEnvRelRate` |  | `plugin/ui/ParamIDs.h:324` | `inline juce::String pitchEnvRelRate(int part)` | Returns the `penv_relr` parameter id with the part suffix. |
+| `pitchEnvRelLevel` |  | `plugin/ui/ParamIDs.h:328` | `inline juce::String pitchEnvRelLevel(int part)` | Returns the `penv_rell` parameter id with the part suffix. |
+| `pitchEnvMode` |  | `plugin/ui/ParamIDs.h:332` | `inline juce::String pitchEnvMode(int part)` | Returns the `penv_mode` parameter id with the part suffix. |
+| `filterCutoff` |  | `plugin/ui/ParamIDs.h:334` | `inline juce::String filterCutoff(int part)` | Returns the `cutoff` parameter id with the part suffix. |
+| `filterRes` |  | `plugin/ui/ParamIDs.h:335` | `inline juce::String filterRes(int part)` | Returns the `res` parameter id with the part suffix. |
+| `filterType` |  | `plugin/ui/ParamIDs.h:336` | `inline juce::String filterType(int part)` | Returns the `filter_type` parameter id with the part suffix. |
+| `filterOn` |  | `plugin/ui/ParamIDs.h:337` | `inline juce::String filterOn(int part)` | Returns the `filter_on` parameter id with the part suffix. |
+| `ringOn` |  | `plugin/ui/ParamIDs.h:339` | `inline juce::String ringOn(int pair, int part)` | Returns the `ring` parameter id with the part suffix. |
+| `ringLevel` |  | `plugin/ui/ParamIDs.h:344` | `inline juce::String ringLevel(int pair, int part)` | Returns the `ring` parameter id with the part suffix. |
+| `carrierOut` |  | `plugin/ui/ParamIDs.h:349` | `inline juce::String carrierOut(int op, int part)` | Returns the `car` parameter id with the part suffix. |
+| `filterEnvOn` |  | `plugin/ui/ParamIDs.h:353` | `inline juce::String filterEnvOn(int part)` | Returns the `fenv_on` parameter id with the part suffix. |
+| `filterEnvRelRate` |  | `plugin/ui/ParamIDs.h:354` | `inline juce::String filterEnvRelRate(int part)` | Returns the `fenv_relr` parameter id with the part suffix. |
+| `filterEnvRelLevel` |  | `plugin/ui/ParamIDs.h:358` | `inline juce::String filterEnvRelLevel(int part)` | Returns the `fenv_rell` parameter id with the part suffix. |
+| `filterEnvMode` |  | `plugin/ui/ParamIDs.h:362` | `inline juce::String filterEnvMode(int part)` | Returns the `fenv_mode` parameter id with the part suffix. |
+| `filterRate` |  | `plugin/ui/ParamIDs.h:363` | `inline juce::String filterRate(int index, int part)` | Returns the `fenv_r` parameter id with the part suffix. |
+| `filterLevel` |  | `plugin/ui/ParamIDs.h:367` | `inline juce::String filterLevel(int index, int part)` | Returns the `fenv_l` parameter id with the part suffix. |
+| `followTargets` |  | `plugin/ui/ParamIDs.h:379` | `inline std::array<FollowTarget, 19> followTargets(int part)` | Returns the `op1_level_ks_lo` parameter id with the part suffix. |
+| `macroValue` |  | `plugin/ui/ParamIDs.h:423` | `inline juce::String macroValue(int index)` | Returns the macro value value. |
+| `macroMidi` |  | `plugin/ui/ParamIDs.h:428` | `inline juce::String macroMidi(int index)` | Returns the macro MIDI value. |
+| `macroMidiRange` |  | `plugin/ui/ParamIDs.h:433` | `inline juce::String macroMidiRange(int index)` | Returns the macro MIDI range value. |
+| `macroTarget` |  | `plugin/ui/ParamIDs.h:438` | `inline juce::String macroTarget(int index, int destination)` | Returns the macro target value. |
+| `macroRange` |  | `plugin/ui/ParamIDs.h:443` | `inline juce::String macroRange(int index, int destination)` | Returns the macro range value. |
+| `waveNames` |  | `plugin/ui/ParamIDs.h:448` | `inline juce::StringArray waveNames()` | Returns the wave names value. |
+| `lfoWaveNames` |  | `plugin/ui/ParamIDs.h:455` | `inline juce::StringArray lfoWaveNames()` | Returns the LFO wave names value. |
 | `analyseWaveTable` |  | `plugin/ui/SpectrumAnalysis.cpp:16` | `std::array<double, 64> analyseWaveTable(int wave, int firstHarmonic)` | Sixty-four harmonic magnitudes of one mip-0 wave table, normalised to 0..99. `firstHarmonic` is the 1-based harmonic of the first bar. Wave 14 has no table and returns zeros. |
 | `analyseWaveTable` |  | `plugin/ui/SpectrumAnalysis.h:11` | `std::array<double, 64> analyseWaveTable(int wave, int firstHarmonic = 1)` | Sixty-four harmonic magnitudes of one mip-0 wave table, normalised to 0..99. `firstHarmonic` is the 1-based harmonic of the first bar. Wave 14 has no table and returns zeros. |
 | `makeTypeface` |  | `plugin/ui/Theme.cpp:11` | `juce::Typeface::Ptr makeTypeface(const void* data, int size)` | Creates the typeface. |
@@ -1144,115 +1189,115 @@ paths in depth.
 | `drawScrollbar` | P1LookAndFeel | `plugin/ui/Theme.h:47` | `void drawScrollbar(juce::Graphics& g, juce::ScrollBar& bar, int x, int y, int width, int height, bool isScrollbarVertical, int thumbStartPosition, int thumbSize, bool isMouseOve...` | Draws the scrollbar. |
 | `drawRotarySlider` | KnobLookAndFeel | `plugin/ui/Theme.h:55` | `void drawRotarySlider(juce::Graphics& g, int x, int y, int width, int height, float sliderPos, float rotaryStartAngle, float rotaryEndAngle, juce::Slider& slider) override` | Draws the rotary slider. |
 | `knobLookAndFeel` |  | `plugin/ui/Widgets.cpp:17` | `KnobLookAndFeel& knobLookAndFeel()` | Returns the knob look and feel value. |
-| `signedNumber` |  | `plugin/ui/Widgets.cpp:28` | `juce::String signedNumber(int value)` | Returns the signed number value. |
-| `snapRatio` |  | `plugin/ui/Widgets.cpp:33` | `int32_t snapRatio(int32_t value)` | Returns the snap ratio value. |
-| `stepRatioDetent` |  | `plugin/ui/Widgets.cpp:51` | `int32_t stepRatioDetent(int32_t value, int dir)` | The detent one step above (dir > 0) or one step below the current value. An off-detent value moves to the neighbour on that side, so a typed 1.37 followed by an up-arrow lands on 1.41 rather than 1.50. |
-| `notePair` |  | `plugin/ui/Widgets.cpp:67` | `juce::String notePair(int note)` | Returns the note pair value. |
-| `percentage` |  | `plugin/ui/Widgets.cpp:74` | `juce::String percentage(const P1ParamSpec& spec, double value, bool inverse)` | Returns the percentage value. |
-| `findSpec` |  | `plugin/ui/Widgets.cpp:88` | `const P1ParamSpec* findSpec(const juce::String& id)` | Finds the spec. |
-| `volumeText` |  | `plugin/ui/Widgets.cpp:97` | `juce::String volumeText(int position)` | The master volume fader position as dB text, and back. The law is in VolumeLaw.h, which the processor and the header slider share. |
-| `volumePositionFromText` |  | `plugin/ui/Widgets.cpp:106` | `int volumePositionFromText(const juce::String& text)` | Returns the volume position from text value. |
-| `formatParamValue` |  | `plugin/ui/Widgets.cpp:121` | `juce::String formatParamValue(const P1ParamSpec& spec, double value)` | Formats the param value. |
-| `formatParamValuePlain` |  | `plugin/ui/Widgets.cpp:226` | `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)` | The same value without its unit, for the effective value beside a stored one. |
-| `parseParamValue` |  | `plugin/ui/Widgets.cpp:241` | `double parseParamValue(const P1ParamSpec& spec, const juce::String& text)` | Parses the param value. |
-| `ParamValueLabel` |  | `plugin/ui/Widgets.cpp:342` | `ParamValueLabel::ParamValueLabel() : storedColour_(juce::Colours::white), effectiveColour_(juce::Colours::white)` | Returns the param value label value. |
-| `setStoredColour` |  | `plugin/ui/Widgets.cpp:347` | `void ParamValueLabel::setStoredColour(juce::Colour colour)` | Writes the stored colour. |
-| `setEffectiveText` |  | `plugin/ui/Widgets.cpp:356` | `void ParamValueLabel::setEffectiveText(const juce::String& text, juce::Colour colour)` | Writes the effective text. |
-| `paint` |  | `plugin/ui/Widgets.cpp:366` | `void ParamValueLabel::paint(juce::Graphics& g)` | Draws the component. |
-| `ParamKnob` |  | `plugin/ui/Widgets.cpp:406` | `ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label, float dialSize, float labelSize) : state_(state), paramID_(std::move(paramID)), dialSize_(dialSize),...` | Returns the param knob value. |
-| `~ParamKnob` |  | `plugin/ui/Widgets.cpp:466` | `ParamKnob::~ParamKnob()` | Destroys the object. |
-| `mouseWheelMove` |  | `plugin/ui/Widgets.cpp:471` | `void ParamKnob::KnobSlider::mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel)` | Handles a mouse interaction. |
-| `setParamID` |  | `plugin/ui/Widgets.cpp:505` | `void ParamKnob::setParamID(const juce::String& paramID)` | Writes the param id. |
-| `setMacroFeedback` |  | `plugin/ui/Widgets.cpp:523` | `void ParamKnob::setMacroFeedback(bool targeted, bool hasEffective, double effective)` | Writes the macro feedback. |
-| `setModArc` |  | `plugin/ui/Widgets.cpp:535` | `void ParamKnob::setModArc(double fraction)` | Writes the mod arc. |
-| `resized` |  | `plugin/ui/Widgets.cpp:546` | `void ParamKnob::resized()` | Lays out the child components. |
-| `paint` |  | `plugin/ui/Widgets.cpp:559` | `void ParamKnob::paint(juce::Graphics&)` | Draws the component. |
-| `updateValueText` |  | `plugin/ui/Widgets.cpp:561` | `void ParamKnob::updateValueText()` | Updates the value text. |
-| `refreshValueDisplay` |  | `plugin/ui/Widgets.cpp:569` | `void ParamKnob::refreshValueDisplay()` | Refreshes the value display display. |
-| `isRatio` |  | `plugin/ui/Widgets.cpp:582` | `bool ParamKnob::isRatio() const` | Tests whether the the ratio. |
-| `snapValue` |  | `plugin/ui/Widgets.cpp:587` | `void ParamKnob::snapValue()` | Returns the snap value value. |
-| `stepRatio` |  | `plugin/ui/Widgets.cpp:599` | `bool ParamKnob::stepRatio(const juce::KeyPress& key)` | Tests the step ratio condition. |
-| `commitValue` |  | `plugin/ui/Widgets.cpp:617` | `void ParamKnob::commitValue()` | Returns the commit value value. |
-| `P1Button` |  | `plugin/ui/Widgets.cpp:629` | `P1Button::P1Button(const juce::String& label, bool mini) : juce::Button(label)` | Returns the p 1 button value. |
-| `paintButton` |  | `plugin/ui/Widgets.cpp:637` | `void P1Button::paintButton(juce::Graphics& g, bool highlighted, bool down)` | Draws the button in its normal, highlighted and down states. |
-| `P1MuteTile` |  | `plugin/ui/Widgets.cpp:653` | `P1MuteTile::P1MuteTile(const juce::String& label, bool muted, std::function<void(bool)> onToggle) : juce::Button(label)` | Returns the p 1 mute tile value. |
-| `paintButton` |  | `plugin/ui/Widgets.cpp:668` | `void P1MuteTile::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
-| `P1Toggle` |  | `plugin/ui/Widgets.cpp:684` | `P1Toggle::P1Toggle(APVTS& state, const juce::String& paramID, const juce::String& label) : juce::Button(label), label_(label)` | Returns the p 1 toggle value. |
-| `paintButton` |  | `plugin/ui/Widgets.cpp:694` | `void P1Toggle::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
-| `ParamChoice` |  | `plugin/ui/Widgets.cpp:717` | `ParamChoice::ParamChoice(APVTS& state, const juce::String& paramID, juce::StringArray items)` | Returns the param choice value. |
-| `resized` |  | `plugin/ui/Widgets.cpp:737` | `void ParamChoice::resized()` | Lays out the child components. |
-| `updateFromNormalized` |  | `plugin/ui/Widgets.cpp:742` | `void ParamChoice::updateFromNormalized(float normalized)` | Updates the from normalized. |
-| `Tab` |  | `plugin/ui/Widgets.cpp:751` | `P1TabBar::Tab::Tab(const juce::String& label, int index, P1TabBar& owner) : juce::Button(label), index_(index), owner_(owner)` | Returns the tab value. |
-| `paintButton` |  | `plugin/ui/Widgets.cpp:760` | `void P1TabBar::Tab::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
-| `P1TabBar` |  | `plugin/ui/Widgets.cpp:788` | `P1TabBar::P1TabBar() = default` | Returns the p 1 tab bar value. |
-| `setLabels` |  | `plugin/ui/Widgets.cpp:790` | `void P1TabBar::setLabels(const juce::StringArray& labels)` | Writes the labels. |
-| `setCompact` |  | `plugin/ui/Widgets.cpp:806` | `void P1TabBar::setCompact(bool compact)` | Sets the compact flag. |
-| `setActive` |  | `plugin/ui/Widgets.cpp:815` | `void P1TabBar::setActive(int index)` | Sets the active flag. |
-| `resized` |  | `plugin/ui/Widgets.cpp:828` | `void P1TabBar::resized()` | Lays out the child components. |
-| `paint` |  | `plugin/ui/Widgets.cpp:874` | `void P1TabBar::paint(juce::Graphics& g)` | Draws the component. |
-| `P1Scope` |  | `plugin/ui/Widgets.cpp:881` | `P1Scope::P1Scope()` | Returns the p 1 scope value. |
-| `setSamples` |  | `plugin/ui/Widgets.cpp:886` | `void P1Scope::setSamples(const float* samples, int count)` | Writes the samples. |
-| `paint` |  | `plugin/ui/Widgets.cpp:896` | `void P1Scope::paint(juce::Graphics& g)` | Draws the component. |
-| `P1Spectro` |  | `plugin/ui/Widgets.cpp:931` | `P1Spectro::P1Spectro()` | Returns the p 1 spectro value. |
-| `setSamples` |  | `plugin/ui/Widgets.cpp:946` | `void P1Spectro::setSamples(const float* samples, int count)` | Writes the samples. |
-| `paint` |  | `plugin/ui/Widgets.cpp:956` | `void P1Spectro::paint(juce::Graphics& g)` | Draws the component. |
-| `P1SpectralBars` |  | `plugin/ui/Widgets.cpp:986` | `P1SpectralBars::P1SpectralBars(APVTS& state, juce::StringArray parameterIDs, juce::Colour barColour) : state_(state), parameterIDs_(std::move(parameterIDs)), colour_(barColour)` | Returns the p 1 spectral bars value. |
-| `levelAt` |  | `plugin/ui/Widgets.cpp:993` | `double P1SpectralBars::levelAt(int index) const` | Returns the level at value. |
-| `levels` |  | `plugin/ui/Widgets.cpp:1002` | `std::vector<double> P1SpectralBars::levels() const` | Returns the levels value. |
-| `setFirstHarmonic` |  | `plugin/ui/Widgets.cpp:1011` | `void P1SpectralBars::setFirstHarmonic(int first)` | Writes the first harmonic. |
-| `setEditWindow` |  | `plugin/ui/Widgets.cpp:1019` | `void P1SpectralBars::setEditWindow(int first, int last)` | The selection window in absolute harmonics, and the live/dead test that composes with it. Freehand editing only writes a bar both allow. |
-| `setEditTest` |  | `plugin/ui/Widgets.cpp:1026` | `void P1SpectralBars::setEditTest(std::function<bool(int, double)> test)` | Writes the edit test. |
-| `inWindow` |  | `plugin/ui/Widgets.cpp:1031` | `bool P1SpectralBars::inWindow(int harmonic) const` | Tests the in window condition. |
-| `setGroupTest` |  | `plugin/ui/Widgets.cpp:1036` | `void P1SpectralBars::setGroupTest(std::function<bool(int)> test)` | Writes the group test. |
-| `setLevel` |  | `plugin/ui/Widgets.cpp:1042` | `void P1SpectralBars::setLevel(int index, double value)` | Writes the level. |
-| `setLevels` |  | `plugin/ui/Widgets.cpp:1051` | `void P1SpectralBars::setLevels(const std::vector<double>& levels)` | Writes the levels. |
-| `setFromMouse` |  | `plugin/ui/Widgets.cpp:1060` | `void P1SpectralBars::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
-| `mouseDown` |  | `plugin/ui/Widgets.cpp:1086` | `void P1SpectralBars::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `mouseDrag` |  | `plugin/ui/Widgets.cpp:1093` | `void P1SpectralBars::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1100` | `void P1SpectralBars::paint(juce::Graphics& g)` | Draws the component. |
-| `P1SpectrumDisplay` |  | `plugin/ui/Widgets.cpp:1170` | `P1SpectrumDisplay::P1SpectrumDisplay(APVTS& state, juce::StringArray aIDs, juce::StringArray bIDs, juce::String morphID, juce::String rangeAID, juce::String rangeBID, juce::Colo...` | Returns the p 1 spectrum display value. |
-| `tick` |  | `plugin/ui/Widgets.cpp:1189` | `void P1SpectrumDisplay::tick()` | Refreshes the live display state. |
-| `levelAt` |  | `plugin/ui/Widgets.cpp:1222` | `double P1SpectrumDisplay::levelAt(const juce::StringArray& ids, int index) const` | Returns the level at value. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1231` | `void P1SpectrumDisplay::paint(juce::Graphics& g)` | Draws the component. |
-| `P1Envelope` |  | `plugin/ui/Widgets.cpp:1404` | `P1Envelope::P1Envelope(APVTS& state, juce::StringArray rateIDs, juce::StringArray levelIDs, juce::Colour curveColour, double levelMin, double levelMax, bool zeroLine, EnvelopeSh...` | Returns the p 1 envelope value. |
-| `tick` |  | `plugin/ui/Widgets.cpp:1424` | `void P1Envelope::tick()` | Refreshes the live display state. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1460` | `void P1Envelope::paint(juce::Graphics& g)` | Draws the component. |
-| `P1Wave` |  | `plugin/ui/Widgets.cpp:1693` | `P1Wave::P1Wave(APVTS& state, juce::String waveID, juce::Colour curveColour) : state_(state), waveID_(std::move(waveID)), colour_(curveColour)` | Returns the p 1 wave value. |
-| `tick` |  | `plugin/ui/Widgets.cpp:1699` | `void P1Wave::tick()` | Refreshes the live display state. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1716` | `void P1Wave::paint(juce::Graphics& g)` | Draws the component. |
-| `P1LevelSlider` |  | `plugin/ui/Widgets.cpp:1753` | `P1LevelSlider::P1LevelSlider(APVTS& state, const juce::String& paramID, juce::String caption, bool bipolar) : state_(state), paramID_(paramID), caption_(std::move(caption)), bip...` | Returns the p 1 level slider value. |
-| `setMacroFeedback` |  | `plugin/ui/Widgets.cpp:1775` | `void P1LevelSlider::setMacroFeedback(bool targeted, bool hasEffective, double effective)` | Writes the macro feedback. |
-| `resized` |  | `plugin/ui/Widgets.cpp:1787` | `void P1LevelSlider::resized()` | Lays out the child components. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1792` | `void P1LevelSlider::paint(juce::Graphics& g)` | Draws the component. |
-| `mouseDown` |  | `plugin/ui/Widgets.cpp:1859` | `void P1LevelSlider::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `mouseDrag` |  | `plugin/ui/Widgets.cpp:1864` | `void P1LevelSlider::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `setFromMouse` |  | `plugin/ui/Widgets.cpp:1869` | `void P1LevelSlider::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
-| `P1VolumeSlider` |  | `plugin/ui/Widgets.cpp:1882` | `P1VolumeSlider::P1VolumeSlider(APVTS& state, const juce::String& paramID) : state_(state), paramID_(paramID)` | Returns the p 1 volume slider value. |
-| `resized` |  | `plugin/ui/Widgets.cpp:1898` | `void P1VolumeSlider::resized()` | Lays out the child components. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1903` | `void P1VolumeSlider::paint(juce::Graphics& g)` | Draws the component. |
-| `mouseDown` |  | `plugin/ui/Widgets.cpp:1934` | `void P1VolumeSlider::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `mouseDrag` |  | `plugin/ui/Widgets.cpp:1939` | `void P1VolumeSlider::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `setFromMouse` |  | `plugin/ui/Widgets.cpp:1944` | `void P1VolumeSlider::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
-| `P1Card` |  | `plugin/ui/Widgets.cpp:1956` | `P1Card::P1Card(juce::String title, std::function<void()> onCopy, std::function<void()> onPaste) : title_(std::move(title))` | Returns the p 1 card value. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1970` | `void P1Card::paint(juce::Graphics& g)` | Draws the component. |
-| `resized` |  | `plugin/ui/Widgets.cpp:1976` | `void P1Card::resized()` | Lays out the child components. |
-| `setHeaderTrailingWidth` |  | `plugin/ui/Widgets.cpp:1988` | `void P1Card::setHeaderTrailingWidth(int width)` | Writes the header trailing width. |
-| `headerTrailingBounds` |  | `plugin/ui/Widgets.cpp:1994` | `juce::Rectangle<int> P1Card::headerTrailingBounds() const` | Returns the header trailing bounds value. |
-| `contentArea` |  | `plugin/ui/Widgets.cpp:2000` | `juce::Rectangle<int> P1Card::contentArea() const` | Returns the content area value. |
-| `P1AlgorithmBlock` |  | `plugin/ui/Widgets.cpp:2005` | `P1AlgorithmBlock::P1AlgorithmBlock()` | Returns the p 1 algorithm block value. |
-| `setAlgorithm` |  | `plugin/ui/Widgets.cpp:2010` | `void P1AlgorithmBlock::setAlgorithm(int algorithm)` | Writes the algorithm. |
-| `setRingMask` |  | `plugin/ui/Widgets.cpp:2016` | `void P1AlgorithmBlock::setRingMask(uint8_t mask)` | Writes the ring mask. |
-| `setDirectMask` |  | `plugin/ui/Widgets.cpp:2024` | `void P1AlgorithmBlock::setDirectMask(uint8_t mask)` | Writes the direct mask. |
-| `paint` |  | `plugin/ui/Widgets.cpp:2032` | `void P1AlgorithmBlock::paint(juce::Graphics& g)` | Draws the component. |
-| `mouseUp` |  | `plugin/ui/Widgets.cpp:2053` | `void P1AlgorithmBlock::mouseUp(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `mouseEnter` |  | `plugin/ui/Widgets.cpp:2059` | `void P1AlgorithmBlock::mouseEnter(const juce::MouseEvent&)` | Handles a mouse interaction. |
-| `mouseExit` |  | `plugin/ui/Widgets.cpp:2065` | `void P1AlgorithmBlock::mouseExit(const juce::MouseEvent&)` | Handles a mouse interaction. |
-| `mouseWheelMove` |  | `plugin/ui/Widgets.cpp:2071` | `void P1AlgorithmBlock::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& wheel)` | Handles a mouse interaction. |
-| `P1Dialog` |  | `plugin/ui/Widgets.cpp:2078` | `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, juce::StringArray buttons, std::function<void(int)> onButton, std::function<...` | Returns the p 1 dialog value. |
-| `paint` |  | `plugin/ui/Widgets.cpp:2111` | `void P1Dialog::paint(juce::Graphics& g)` | Draws the component. |
-| `resized` |  | `plugin/ui/Widgets.cpp:2130` | `void P1Dialog::resized()` | Lays out the child components. |
-| `mouseUp` |  | `plugin/ui/Widgets.cpp:2174` | `void P1Dialog::mouseUp(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `drawAlgorithmGraph` |  | `plugin/ui/Widgets.cpp:2186` | `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)` | Draws the algorithm graph. |
+| `signedNumber` |  | `plugin/ui/Widgets.cpp:36` | `juce::String signedNumber(int value)` | Returns the signed number value. |
+| `snapRatio` |  | `plugin/ui/Widgets.cpp:41` | `int32_t snapRatio(int32_t value)` | Returns the snap ratio value. |
+| `stepRatioDetent` |  | `plugin/ui/Widgets.cpp:59` | `int32_t stepRatioDetent(int32_t value, int dir)` | The detent one step above (dir > 0) or one step below the current value. An off-detent value moves to the neighbour on that side, so a typed 1.37 followed by an up-arrow lands on 1.41 rather than 1.50. |
+| `notePair` |  | `plugin/ui/Widgets.cpp:75` | `juce::String notePair(int note)` | Returns the note pair value. |
+| `percentage` |  | `plugin/ui/Widgets.cpp:82` | `juce::String percentage(const P1ParamSpec& spec, double value, bool inverse)` | Returns the percentage value. |
+| `findSpec` |  | `plugin/ui/Widgets.cpp:96` | `const P1ParamSpec* findSpec(const juce::String& id)` | Finds the spec. |
+| `volumeText` |  | `plugin/ui/Widgets.cpp:105` | `juce::String volumeText(int position)` | The master volume fader position as dB text, and back. The law is in VolumeLaw.h, which the processor and the header slider share. |
+| `volumePositionFromText` |  | `plugin/ui/Widgets.cpp:114` | `int volumePositionFromText(const juce::String& text)` | Returns the volume position from text value. |
+| `formatParamValue` |  | `plugin/ui/Widgets.cpp:129` | `juce::String formatParamValue(const P1ParamSpec& spec, double value)` | Formats the param value. |
+| `formatParamValuePlain` |  | `plugin/ui/Widgets.cpp:237` | `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)` | The same value without its unit, for the effective value beside a stored one. |
+| `parseParamValue` |  | `plugin/ui/Widgets.cpp:252` | `double parseParamValue(const P1ParamSpec& spec, const juce::String& text)` | Parses the param value. |
+| `ParamValueLabel` |  | `plugin/ui/Widgets.cpp:360` | `ParamValueLabel::ParamValueLabel() : storedColour_(juce::Colours::white), effectiveColour_(juce::Colours::white)` | Returns the param value label value. |
+| `setStoredColour` |  | `plugin/ui/Widgets.cpp:365` | `void ParamValueLabel::setStoredColour(juce::Colour colour)` | Writes the stored colour. |
+| `setEffectiveText` |  | `plugin/ui/Widgets.cpp:374` | `void ParamValueLabel::setEffectiveText(const juce::String& text, juce::Colour colour)` | Writes the effective text. |
+| `paint` |  | `plugin/ui/Widgets.cpp:384` | `void ParamValueLabel::paint(juce::Graphics& g)` | Draws the component. |
+| `ParamKnob` |  | `plugin/ui/Widgets.cpp:424` | `ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label, float dialSize, float labelSize) : state_(state), paramID_(std::move(paramID)), dialSize_(dialSize),...` | Returns the param knob value. |
+| `~ParamKnob` |  | `plugin/ui/Widgets.cpp:484` | `ParamKnob::~ParamKnob()` | Destroys the object. |
+| `mouseWheelMove` |  | `plugin/ui/Widgets.cpp:489` | `void ParamKnob::KnobSlider::mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel)` | Handles a mouse interaction. |
+| `setParamID` |  | `plugin/ui/Widgets.cpp:523` | `void ParamKnob::setParamID(const juce::String& paramID)` | Writes the param id. |
+| `setMacroFeedback` |  | `plugin/ui/Widgets.cpp:541` | `void ParamKnob::setMacroFeedback(bool targeted, bool hasEffective, double effective)` | Writes the macro feedback. |
+| `setModArc` |  | `plugin/ui/Widgets.cpp:553` | `void ParamKnob::setModArc(double fraction)` | Writes the mod arc. |
+| `resized` |  | `plugin/ui/Widgets.cpp:564` | `void ParamKnob::resized()` | Lays out the child components. |
+| `paint` |  | `plugin/ui/Widgets.cpp:577` | `void ParamKnob::paint(juce::Graphics&)` | Draws the component. |
+| `updateValueText` |  | `plugin/ui/Widgets.cpp:579` | `void ParamKnob::updateValueText()` | Updates the value text. |
+| `refreshValueDisplay` |  | `plugin/ui/Widgets.cpp:593` | `void ParamKnob::refreshValueDisplay()` | Refreshes the value display display. |
+| `isRatio` |  | `plugin/ui/Widgets.cpp:606` | `bool ParamKnob::isRatio() const` | Tests whether the the ratio. |
+| `snapValue` |  | `plugin/ui/Widgets.cpp:611` | `void ParamKnob::snapValue()` | Returns the snap value value. |
+| `stepRatio` |  | `plugin/ui/Widgets.cpp:623` | `bool ParamKnob::stepRatio(const juce::KeyPress& key)` | Tests the step ratio condition. |
+| `commitValue` |  | `plugin/ui/Widgets.cpp:641` | `void ParamKnob::commitValue()` | Returns the commit value value. |
+| `P1Button` |  | `plugin/ui/Widgets.cpp:665` | `P1Button::P1Button(const juce::String& label, bool mini) : juce::Button(label)` | Returns the p 1 button value. |
+| `paintButton` |  | `plugin/ui/Widgets.cpp:673` | `void P1Button::paintButton(juce::Graphics& g, bool highlighted, bool down)` | Draws the button in its normal, highlighted and down states. |
+| `P1MuteTile` |  | `plugin/ui/Widgets.cpp:689` | `P1MuteTile::P1MuteTile(const juce::String& label, bool muted, std::function<void(bool)> onToggle) : juce::Button(label)` | Returns the p 1 mute tile value. |
+| `paintButton` |  | `plugin/ui/Widgets.cpp:704` | `void P1MuteTile::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
+| `P1Toggle` |  | `plugin/ui/Widgets.cpp:720` | `P1Toggle::P1Toggle(APVTS& state, const juce::String& paramID, const juce::String& label) : juce::Button(label), label_(label)` | Returns the p 1 toggle value. |
+| `paintButton` |  | `plugin/ui/Widgets.cpp:730` | `void P1Toggle::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
+| `ParamChoice` |  | `plugin/ui/Widgets.cpp:753` | `ParamChoice::ParamChoice(APVTS& state, const juce::String& paramID, juce::StringArray items)` | Returns the param choice value. |
+| `resized` |  | `plugin/ui/Widgets.cpp:773` | `void ParamChoice::resized()` | Lays out the child components. |
+| `updateFromNormalized` |  | `plugin/ui/Widgets.cpp:778` | `void ParamChoice::updateFromNormalized(float normalized)` | Updates the from normalized. |
+| `Tab` |  | `plugin/ui/Widgets.cpp:787` | `P1TabBar::Tab::Tab(const juce::String& label, int index, P1TabBar& owner) : juce::Button(label), index_(index), owner_(owner)` | Returns the tab value. |
+| `paintButton` |  | `plugin/ui/Widgets.cpp:796` | `void P1TabBar::Tab::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
+| `P1TabBar` |  | `plugin/ui/Widgets.cpp:824` | `P1TabBar::P1TabBar() = default` | Returns the p 1 tab bar value. |
+| `setLabels` |  | `plugin/ui/Widgets.cpp:826` | `void P1TabBar::setLabels(const juce::StringArray& labels)` | Writes the labels. |
+| `setCompact` |  | `plugin/ui/Widgets.cpp:842` | `void P1TabBar::setCompact(bool compact)` | Sets the compact flag. |
+| `setActive` |  | `plugin/ui/Widgets.cpp:851` | `void P1TabBar::setActive(int index)` | Sets the active flag. |
+| `resized` |  | `plugin/ui/Widgets.cpp:864` | `void P1TabBar::resized()` | Lays out the child components. |
+| `paint` |  | `plugin/ui/Widgets.cpp:910` | `void P1TabBar::paint(juce::Graphics& g)` | Draws the component. |
+| `P1Scope` |  | `plugin/ui/Widgets.cpp:917` | `P1Scope::P1Scope()` | Returns the p 1 scope value. |
+| `setSamples` |  | `plugin/ui/Widgets.cpp:922` | `void P1Scope::setSamples(const float* samples, int count)` | Writes the samples. |
+| `paint` |  | `plugin/ui/Widgets.cpp:932` | `void P1Scope::paint(juce::Graphics& g)` | Draws the component. |
+| `P1Spectro` |  | `plugin/ui/Widgets.cpp:967` | `P1Spectro::P1Spectro()` | Returns the p 1 spectro value. |
+| `setSamples` |  | `plugin/ui/Widgets.cpp:982` | `void P1Spectro::setSamples(const float* samples, int count)` | Writes the samples. |
+| `paint` |  | `plugin/ui/Widgets.cpp:992` | `void P1Spectro::paint(juce::Graphics& g)` | Draws the component. |
+| `P1SpectralBars` |  | `plugin/ui/Widgets.cpp:1022` | `P1SpectralBars::P1SpectralBars(APVTS& state, juce::StringArray parameterIDs, juce::Colour barColour) : state_(state), parameterIDs_(std::move(parameterIDs)), colour_(barColour)` | Returns the p 1 spectral bars value. |
+| `levelAt` |  | `plugin/ui/Widgets.cpp:1029` | `double P1SpectralBars::levelAt(int index) const` | Returns the level at value. |
+| `levels` |  | `plugin/ui/Widgets.cpp:1038` | `std::vector<double> P1SpectralBars::levels() const` | Returns the levels value. |
+| `setFirstHarmonic` |  | `plugin/ui/Widgets.cpp:1047` | `void P1SpectralBars::setFirstHarmonic(int first)` | Writes the first harmonic. |
+| `setEditWindow` |  | `plugin/ui/Widgets.cpp:1055` | `void P1SpectralBars::setEditWindow(int first, int last)` | The selection window in absolute harmonics, and the live/dead test that composes with it. Freehand editing only writes a bar both allow. |
+| `setEditTest` |  | `plugin/ui/Widgets.cpp:1062` | `void P1SpectralBars::setEditTest(std::function<bool(int, double)> test)` | Writes the edit test. |
+| `inWindow` |  | `plugin/ui/Widgets.cpp:1067` | `bool P1SpectralBars::inWindow(int harmonic) const` | Tests the in window condition. |
+| `setGroupTest` |  | `plugin/ui/Widgets.cpp:1072` | `void P1SpectralBars::setGroupTest(std::function<bool(int)> test)` | Writes the group test. |
+| `setLevel` |  | `plugin/ui/Widgets.cpp:1078` | `void P1SpectralBars::setLevel(int index, double value)` | Writes the level. |
+| `setLevels` |  | `plugin/ui/Widgets.cpp:1087` | `void P1SpectralBars::setLevels(const std::vector<double>& levels)` | Writes the levels. |
+| `setFromMouse` |  | `plugin/ui/Widgets.cpp:1096` | `void P1SpectralBars::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
+| `mouseDown` |  | `plugin/ui/Widgets.cpp:1122` | `void P1SpectralBars::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `mouseDrag` |  | `plugin/ui/Widgets.cpp:1129` | `void P1SpectralBars::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1136` | `void P1SpectralBars::paint(juce::Graphics& g)` | Draws the component. |
+| `P1SpectrumDisplay` |  | `plugin/ui/Widgets.cpp:1206` | `P1SpectrumDisplay::P1SpectrumDisplay(APVTS& state, juce::StringArray aIDs, juce::StringArray bIDs, juce::String morphID, juce::String rangeAID, juce::String rangeBID, juce::Colo...` | Returns the p 1 spectrum display value. |
+| `tick` |  | `plugin/ui/Widgets.cpp:1225` | `void P1SpectrumDisplay::tick()` | Refreshes the live display state. |
+| `levelAt` |  | `plugin/ui/Widgets.cpp:1258` | `double P1SpectrumDisplay::levelAt(const juce::StringArray& ids, int index) const` | Returns the level at value. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1267` | `void P1SpectrumDisplay::paint(juce::Graphics& g)` | Draws the component. |
+| `P1Envelope` |  | `plugin/ui/Widgets.cpp:1440` | `P1Envelope::P1Envelope(APVTS& state, juce::StringArray rateIDs, juce::StringArray levelIDs, juce::Colour curveColour, double levelMin, double levelMax, bool zeroLine, EnvelopeSh...` | Returns the p 1 envelope value. |
+| `tick` |  | `plugin/ui/Widgets.cpp:1460` | `void P1Envelope::tick()` | Refreshes the live display state. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1496` | `void P1Envelope::paint(juce::Graphics& g)` | Draws the component. |
+| `P1Wave` |  | `plugin/ui/Widgets.cpp:1729` | `P1Wave::P1Wave(APVTS& state, juce::String waveID, juce::Colour curveColour) : state_(state), waveID_(std::move(waveID)), colour_(curveColour)` | Returns the p 1 wave value. |
+| `tick` |  | `plugin/ui/Widgets.cpp:1735` | `void P1Wave::tick()` | Refreshes the live display state. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1752` | `void P1Wave::paint(juce::Graphics& g)` | Draws the component. |
+| `P1LevelSlider` |  | `plugin/ui/Widgets.cpp:1789` | `P1LevelSlider::P1LevelSlider(APVTS& state, const juce::String& paramID, juce::String caption, bool bipolar) : state_(state), paramID_(paramID), caption_(std::move(caption)), bip...` | Returns the p 1 level slider value. |
+| `setMacroFeedback` |  | `plugin/ui/Widgets.cpp:1811` | `void P1LevelSlider::setMacroFeedback(bool targeted, bool hasEffective, double effective)` | Writes the macro feedback. |
+| `resized` |  | `plugin/ui/Widgets.cpp:1823` | `void P1LevelSlider::resized()` | Lays out the child components. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1828` | `void P1LevelSlider::paint(juce::Graphics& g)` | Draws the component. |
+| `mouseDown` |  | `plugin/ui/Widgets.cpp:1895` | `void P1LevelSlider::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `mouseDrag` |  | `plugin/ui/Widgets.cpp:1900` | `void P1LevelSlider::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `setFromMouse` |  | `plugin/ui/Widgets.cpp:1905` | `void P1LevelSlider::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
+| `P1VolumeSlider` |  | `plugin/ui/Widgets.cpp:1918` | `P1VolumeSlider::P1VolumeSlider(APVTS& state, const juce::String& paramID) : state_(state), paramID_(paramID)` | Returns the p 1 volume slider value. |
+| `resized` |  | `plugin/ui/Widgets.cpp:1934` | `void P1VolumeSlider::resized()` | Lays out the child components. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1939` | `void P1VolumeSlider::paint(juce::Graphics& g)` | Draws the component. |
+| `mouseDown` |  | `plugin/ui/Widgets.cpp:1970` | `void P1VolumeSlider::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `mouseDrag` |  | `plugin/ui/Widgets.cpp:1975` | `void P1VolumeSlider::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `setFromMouse` |  | `plugin/ui/Widgets.cpp:1980` | `void P1VolumeSlider::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
+| `P1Card` |  | `plugin/ui/Widgets.cpp:1992` | `P1Card::P1Card(juce::String title, std::function<void()> onCopy, std::function<void()> onPaste) : title_(std::move(title))` | Returns the p 1 card value. |
+| `paint` |  | `plugin/ui/Widgets.cpp:2006` | `void P1Card::paint(juce::Graphics& g)` | Draws the component. |
+| `resized` |  | `plugin/ui/Widgets.cpp:2012` | `void P1Card::resized()` | Lays out the child components. |
+| `setHeaderTrailingWidth` |  | `plugin/ui/Widgets.cpp:2024` | `void P1Card::setHeaderTrailingWidth(int width)` | Writes the header trailing width. |
+| `headerTrailingBounds` |  | `plugin/ui/Widgets.cpp:2030` | `juce::Rectangle<int> P1Card::headerTrailingBounds() const` | Returns the header trailing bounds value. |
+| `contentArea` |  | `plugin/ui/Widgets.cpp:2036` | `juce::Rectangle<int> P1Card::contentArea() const` | Returns the content area value. |
+| `P1AlgorithmBlock` |  | `plugin/ui/Widgets.cpp:2041` | `P1AlgorithmBlock::P1AlgorithmBlock()` | Returns the p 1 algorithm block value. |
+| `setAlgorithm` |  | `plugin/ui/Widgets.cpp:2046` | `void P1AlgorithmBlock::setAlgorithm(int algorithm)` | Writes the algorithm. |
+| `setRingMask` |  | `plugin/ui/Widgets.cpp:2052` | `void P1AlgorithmBlock::setRingMask(uint8_t mask)` | Writes the ring mask. |
+| `setDirectMask` |  | `plugin/ui/Widgets.cpp:2060` | `void P1AlgorithmBlock::setDirectMask(uint8_t mask)` | Writes the direct mask. |
+| `paint` |  | `plugin/ui/Widgets.cpp:2068` | `void P1AlgorithmBlock::paint(juce::Graphics& g)` | Draws the component. |
+| `mouseUp` |  | `plugin/ui/Widgets.cpp:2089` | `void P1AlgorithmBlock::mouseUp(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `mouseEnter` |  | `plugin/ui/Widgets.cpp:2095` | `void P1AlgorithmBlock::mouseEnter(const juce::MouseEvent&)` | Handles a mouse interaction. |
+| `mouseExit` |  | `plugin/ui/Widgets.cpp:2101` | `void P1AlgorithmBlock::mouseExit(const juce::MouseEvent&)` | Handles a mouse interaction. |
+| `mouseWheelMove` |  | `plugin/ui/Widgets.cpp:2107` | `void P1AlgorithmBlock::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& wheel)` | Handles a mouse interaction. |
+| `P1Dialog` |  | `plugin/ui/Widgets.cpp:2114` | `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, juce::StringArray buttons, std::function<void(int)> onButton, std::function<...` | Returns the p 1 dialog value. |
+| `paint` |  | `plugin/ui/Widgets.cpp:2147` | `void P1Dialog::paint(juce::Graphics& g)` | Draws the component. |
+| `resized` |  | `plugin/ui/Widgets.cpp:2166` | `void P1Dialog::resized()` | Lays out the child components. |
+| `mouseUp` |  | `plugin/ui/Widgets.cpp:2210` | `void P1Dialog::mouseUp(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `drawAlgorithmGraph` |  | `plugin/ui/Widgets.cpp:2222` | `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)` | Draws the algorithm graph. |
 | `findSpec` |  | `plugin/ui/Widgets.h:21` | `const P1ParamSpec* findSpec(const juce::String& id)` | Finds the spec. |
 | `formatParamValue` |  | `plugin/ui/Widgets.h:22` | `juce::String formatParamValue(const P1ParamSpec& spec, double value)` | Formats the param value. |
 | `formatParamValuePlain` |  | `plugin/ui/Widgets.h:24` | `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)` | The same value without its unit, for the effective value beside a stored one. |
@@ -1409,59 +1454,59 @@ paths in depth.
 
 ### `engine/gen/type_p_alpha_dsp.c`
 
-- `note_to_inc` at line 1750 through 1752: `static inline __attribute__((always_inline)) uint32_t note_to_inc(uint32_t note)`
+- `note_to_inc` at line 1751 through 1753: `static inline __attribute__((always_inline)) uint32_t note_to_inc(uint32_t note)`
   Converts a MIDI note to a Q32 phase increment.
-- `type_p_alpha_param_slot` at line 6226 through 6231: `static inline __attribute__((always_inline)) int32_t * type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id)`
+- `type_p_alpha_param_slot` at line 6227 through 6232: `static inline __attribute__((always_inline)) int32_t * type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id)`
   Maps a manifest id to its state slot.
-- `type_p_alpha_dsp_state_init` at line 6233 through 6246: `P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s)`
+- `type_p_alpha_dsp_state_init` at line 6234 through 6247: `P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s)`
   Initialises the state and applies the factory init table.
-- `voice_mono_active` at line 7984 through 7995: `static inline __attribute__((always_inline)) uint32_t voice_mono_active( uint32_t p, int32_t priority)`
+- `voice_mono_active` at line 7986 through 7997: `static inline __attribute__((always_inline)) uint32_t voice_mono_active( uint32_t p, int32_t priority)`
   Selects the active note under the mono priority rule.
-- `voice_highest_note` at line 7997 through 8002: `static inline __attribute__((always_inline)) uint32_t voice_highest_note(void)`
+- `voice_highest_note` at line 7999 through 8004: `static inline __attribute__((always_inline)) uint32_t voice_highest_note(void)`
   Returns the highest held note across the voice pool.
-- `voice_highest_velocity` at line 8004 through 8009: `static inline __attribute__((always_inline)) uint32_t voice_highest_velocity(void)`
+- `voice_highest_velocity` at line 8006 through 8011: `static inline __attribute__((always_inline)) uint32_t voice_highest_velocity(void)`
   Returns the highest held velocity across the voice pool.
-- `type_p_alpha_note_derived` at line 8011 through 8017: `static inline __attribute__((always_inline)) void type_p_alpha_note_derived(uint32_t v)`
+- `type_p_alpha_note_derived` at line 8013 through 8019: `static inline __attribute__((always_inline)) void type_p_alpha_note_derived(uint32_t v)`
   Derives the four operator increments from the voice pitch and bend.
-- `type_p_alpha_taps_clear` at line 8019 through 8024: `static inline __attribute__((always_inline)) void type_p_alpha_taps_clear( int32_t (*taps)[DSP_TAP_FRAMES])`
+- `type_p_alpha_taps_clear` at line 8021 through 8026: `static inline __attribute__((always_inline)) void type_p_alpha_taps_clear( int32_t (*taps)[DSP_TAP_FRAMES])`
   Clears the ten tap buffers before a render block.
-- `type_p_alpha_render_pre_block` at line 8027 through 8134: `P1_DSP_API void type_p_alpha_render_pre_block(void)`
+- `type_p_alpha_render_pre_block` at line 8029 through 8138: `P1_DSP_API void type_p_alpha_render_pre_block(void)`
   Runs the control-rate gate, pan, delay and portamento work.
-- `type_p_alpha_render_voices_block` at line 8136 through 15071: `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)`
+- `type_p_alpha_render_voices_block` at line 8140 through 15190: `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)`
   Runs the per-voice node graph and the audio render.
-- `type_p_alpha_render_post_block` at line 15073 through 15089: `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)`
+- `type_p_alpha_render_post_block` at line 15192 through 15208: `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)`
   Applies the DC blocker and writes interleaved output.
-- `type_p_alpha_dsp_render_s` at line 15091 through 15099: `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)`
+- `type_p_alpha_dsp_render_s` at line 15210 through 15218: `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)`
   Drives 32-sample blocks through pre, voices and post.
-- `type_p_alpha_dsp_reset_s` at line 15101 through 15110: `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_reset_s` at line 15220 through 15229: `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)`
   Clears the voice, delay and mono state.
-- `type_p_alpha_dsp_note_on_ch_s` at line 15112 through 15222: `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)`
+- `type_p_alpha_dsp_note_on_ch_s` at line 15231 through 15341: `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)`
   Routes a note to the matching parts and allocates poly or mono voices.
-- `type_p_alpha_dsp_note_on_s` at line 15224 through 15227: `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)`
+- `type_p_alpha_dsp_note_on_s` at line 15343 through 15346: `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)`
   Omni wrapper for the note-on path.
-- `type_p_alpha_dsp_note_off_ch_s` at line 15229 through 15266: `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)`
+- `type_p_alpha_dsp_note_off_ch_s` at line 15348 through 15385: `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)`
   Releases matching voices and applies the mono fallback.
-- `type_p_alpha_dsp_note_off_s` at line 15268 through 15270: `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)`
+- `type_p_alpha_dsp_note_off_s` at line 15387 through 15389: `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)`
   Omni wrapper for the note-off path.
-- `type_p_alpha_dsp_all_notes_off_ch_s` at line 15272 through 15285: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)`
+- `type_p_alpha_dsp_all_notes_off_ch_s` at line 15391 through 15404: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)`
   Releases or kills the voices on one channel.
-- `type_p_alpha_dsp_all_notes_off_s` at line 15287 through 15289: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_all_notes_off_s` at line 15406 through 15408: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)`
   Global panic wrapper.
-- `type_p_alpha_dsp_set_bend_ch_q16_s` at line 15291 through 15305: `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)`
+- `type_p_alpha_dsp_set_bend_ch_q16_s` at line 15410 through 15424: `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)`
   Converts a 14-bit bend to the part ratio and retunes held voices.
-- `type_p_alpha_dsp_set_bend_q16_s` at line 15307 through 15309: `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)`
+- `type_p_alpha_dsp_set_bend_q16_s` at line 15426 through 15428: `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)`
   Omni wrapper for the bend path.
-- `type_p_alpha_dsp_lit_s` at line 15311 through 15318: `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)`
+- `type_p_alpha_dsp_lit_s` at line 15430 through 15437: `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)`
   Returns the 27-note activity mask for the keyboard display.
-- `type_p_alpha_dsp_quiet_s` at line 15320 through 15324: `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_quiet_s` at line 15439 through 15443: `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)`
   Reports whether any voice gate is open.
-- `type_p_alpha_dsp_set_param_s` at line 15326 through 15332: `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)`
+- `type_p_alpha_dsp_set_param_s` at line 15445 through 15451: `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)`
   Clamps and writes one parameter through the slot table.
-- `type_p_alpha_dsp_get_param_s` at line 15334 through 15336: `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)`
+- `type_p_alpha_dsp_get_param_s` at line 15453 through 15455: `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)`
   Reads one parameter through the slot table.
-- `type_p_alpha_dsp_param_count` at line 15338 through 15338: `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)`
+- `type_p_alpha_dsp_param_count` at line 15457 through 15457: `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)`
   Returns the manifest parameter count.
-- `type_p_alpha_dsp_tap_s` at line 15340 through 15343: `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)`
+- `type_p_alpha_dsp_tap_s` at line 15459 through 15462: `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)`
   Returns one tap buffer by channel.
 
 ### `engine/hal/p1_math.h`
@@ -1500,27 +1545,27 @@ paths in depth.
   The band-limited-table mip index for a carrier increment `step` (Q32, samples per cycle): the level whose top harmonic stays at or below Nyquist/2.25. The harmonic count per level is 2^(8-mip) (256..1). The threshold is the brightness setting: Nyquist/4 was the conservative choice, and Nyquist/2.25 recovers more of the top octave with less alias headroom. The shift loop keeps the block-rate code small, because this runs while the flash is busy.
 - `p1_hz_to_inc` at line 200 through 205: `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)`
   Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the 48 kHz core. 0 Hz (and anything negative) is exactly 0, which is the fixed operator's phase-offset mode. The result stays below 2^32 up to 20 kHz.
-- `p1_key_scale` at line 212 through 223: `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)`
+- `p1_key_scale` at line 229 through 240: `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)`
   The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave). `lo`/`hi` are signed percent (-100..+100): +N pushes the target toward its maximum, -N toward its minimum. `note` and `bp` are 0..127 MIDI notes.
-- `p1_key_apply` at line 228 through 236: `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)`
+- `p1_key_apply` at line 245 through 253: `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)`
   Apply a bipolar key-follow factor `k` (Q15, p1_key_scale) to a target value `v` in [min, max]: +k pushes toward `max`, -k toward `min` (proportional to the remaining range, so the value clamps at the extreme).
-- `p1_vel_scale` at line 244 through 247: `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)`
+- `p1_vel_scale` at line 261 through 264: `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)`
   The velocity follow factor (Q15): 0 at velocity 0, ramping linearly to `amount` percent of full Q15 at maximum velocity. `vel` is `voice_velocity[v]` (velocity × 258, so 127 → about 32766), which is already Q15-normalised, so dividing by 100 turns the signed percent `amount` into the same Q15 scale that `p1_key_scale` returns. The old divisor 3,276,700 made the factor 32767 times too small, so every velocity follow was inert.
-- `p1_key_add` at line 251 through 257: `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)`
+- `p1_key_add` at line 268 through 274: `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)`
   Sum two bipolar Q15 push factors (key-follow + velocity-follow), clamped to the Q15 range so `p1_key_apply` never overshoots its target extreme.
-- `p1_clamp` at line 260 through 265: `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)`
+- `p1_clamp` at line 277 through 282: `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)`
   Clamp an int32 to [lo, hi].
-- `p1_clamp16` at line 268 through 273: `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)`
+- `p1_clamp16` at line 285 through 290: `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)`
   Clamp an int32 to the Q16 range [0, 65535] (the SVF cutoff coefficient).
-- `p1_clamp16_max` at line 277 through 282: `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)`
+- `p1_clamp16_max` at line 294 through 299: `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)`
   Clamp an int32 to [0, max]. The ladder filter uses this for the one-pole coefficient, which is unstable in the feedback loop above its own ceiling.
-- `p1_route4` at line 288 through 292: `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)`
+- `p1_route4` at line 305 through 309: `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)`
   4-input weighted sum against a routing-matrix row (a `const int16_t *` of four 0/1 Q15 weights): out = a*w0 + b*w1 + c*w2 + d*w3. The multiply stays, because the weights are runtime table data, so a select would be a data-dependent branch per term and measured slower than the straight-line MAC.
-- `p1_filter_coeff_q16` at line 302 through 311: `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)`
+- `p1_filter_coeff_q16` at line 319 through 328: `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)`
   The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 48 kHz one-pole transform at every 1/256 of the 12-octave range. Linear interpolation between entries keeps the error below a cent. The top entry is clamped at 55296, the highest coefficient the feedback loop takes without a parasitic oscillation.
-- `p1_tune_q16` at line 317 through 330: `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)`
+- `p1_tune_q16` at line 334 through 347: `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)`
   2^(octave + semi/12 + cent/1200) in Q16: the note-derived tuning ratio (the naive oscillator's octave/semi/cent knobs). `octave` -3..3, `semi` -11..11, `cent` -100..100 (clamped, with the octave part an exact shift and the semitone and cent parts from the p1_semi_q16 / p1_cent_q16 tables).
-- `p1_poly_blep` at line 343 through 359: `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)`
+- `p1_poly_blep` at line 360 through 376: `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)`
   The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to layer on the naive waveform around its discontinuity. `p` is the Q32 phase position (0..2^32), `inc` the Q32 increment, `inv_inc` = 2^32/inc (note-on reciprocal) so u = p/inc is `(uint64)p * inv_inc` with no per-sample divide. saw:     out = 2t - 1 - blep(t) square:  out = (t < 0.5 ? 1 : -1) + blep(t) - blep((t + 0.5) mod 1) pulse:   the second blep moves to the pulse width: blep((t + 1 - pw) mod 1) triangle: the polyBLEP'd square through a leaky integrator (one extra state).
 
 ### `engine/hal/spectral.h`
@@ -1667,6 +1712,11 @@ paths in depth.
 - `set_bend` at line 26 through 26: `void (*set_bend)(uint32_t bend14, uint32_t channel)`
   Writes the bend.
 
+### `engine/runtime/tempo.c`
+
+- `type_p_alpha_dsp_set_tempo_q16_s` at line 4 through 10: `void type_p_alpha_dsp_set_tempo_q16_s(type_p_alpha_state *state, uint32_t bpm_q16)`
+  Runs the DSP set tempo q 16 s step for the surrounding code.
+
 ### `manual/build.py`
 
 - `strip_toc` at line 49 through 56: `def strip_toc(toc: str)`
@@ -1683,39 +1733,41 @@ paths in depth.
 
 ### `plugin/engine/Engine.cpp`
 
-- `Engine` at line 34 through 37: `Engine::Engine() : state_(std::make_unique<P1_STATE>())`
+- `Engine` at line 35 through 38: `Engine::Engine() : state_(std::make_unique<P1_STATE>())`
   Returns the engine value.
-- `~Engine` at line 39 through 39: `Engine::~Engine() = default`
+- `~Engine` at line 40 through 40: `Engine::~Engine() = default`
   Destroys the object.
-- `reset` at line 41 through 44: `void Engine::reset()`
+- `reset` at line 42 through 45: `void Engine::reset()`
   Clears the resampler ring and counters.
-- `resetPhaseMaps` at line 46 through 60: `void Engine::resetPhaseMaps()`
+- `resetPhaseMaps` at line 47 through 61: `void Engine::resetPhaseMaps()`
   Clears the phase-map, LFO and envelope pools.
-- `setParam` at line 62 through 65: `int Engine::setParam(uint32_t id, int32_t value)`
+- `setParam` at line 63 through 66: `int Engine::setParam(uint32_t id, int32_t value)`
   Writes the param.
-- `getParam` at line 67 through 70: `int32_t Engine::getParam(uint32_t id)`
+- `getParam` at line 68 through 71: `int32_t Engine::getParam(uint32_t id)`
   Reads the param.
-- `noteOn` at line 72 through 75: `void Engine::noteOn(uint32_t note, uint32_t velocity, uint32_t channel)`
+- `noteOn` at line 73 through 76: `void Engine::noteOn(uint32_t note, uint32_t velocity, uint32_t channel)`
   Returns the note on value.
-- `noteOff` at line 77 through 80: `void Engine::noteOff(uint32_t note, uint32_t channel)`
+- `noteOff` at line 78 through 81: `void Engine::noteOff(uint32_t note, uint32_t channel)`
   Returns the note off value.
-- `allNotesOff` at line 82 through 85: `void Engine::allNotesOff(uint32_t channel)`
+- `allNotesOff` at line 83 through 86: `void Engine::allNotesOff(uint32_t channel)`
   Releases the notes on one channel, or every channel for the panic.
-- `setBend` at line 87 through 90: `void Engine::setBend(uint32_t bend14, uint32_t channel)`
+- `setTempo` at line 88 through 95: `void Engine::setTempo(double bpm)`
+  The effective tempo for every synced LFO and phase clock. The wrapper resolves host, MIDI-clock and manual sources and writes the result here.
+- `setBend` at line 97 through 100: `void Engine::setBend(uint32_t bend14, uint32_t channel)`
   Writes the bend.
-- `render` at line 92 through 95: `void Engine::render(int32_t* out, uint32_t frames)`
+- `render` at line 102 through 105: `void Engine::render(int32_t* out, uint32_t frames)`
   Returns the render value.
-- `lit` at line 97 through 100: `uint32_t Engine::lit(uint32_t base)`
+- `lit` at line 107 through 110: `uint32_t Engine::lit(uint32_t base)`
   Returns the lit value.
-- `quiet` at line 102 through 105: `bool Engine::quiet()`
+- `quiet` at line 112 through 115: `bool Engine::quiet()`
   Tests the quiet condition.
-- `tap` at line 107 through 110: `const int32_t* Engine::tap(uint32_t channel)`
+- `tap` at line 117 through 120: `const int32_t* Engine::tap(uint32_t channel)`
   Returns the tap value.
-- `phaseMapSnapshot` at line 112 through 212: `bool Engine::phaseMapSnapshot(int op, int part, PhaseMapSnapshot& out) const`
+- `phaseMapSnapshot` at line 122 through 222: `bool Engine::phaseMapSnapshot(int op, int part, PhaseMapSnapshot& out) const`
   Tests the phase map snapshot condition.
-- `specMorph` at line 214 through 244: `int Engine::specMorph(int op, int part) const`
+- `specMorph` at line 224 through 254: `int Engine::specMorph(int op, int part) const`
   Reads the live spectral morph for the editor.
-- `state` at line 246 through 249: `P1_STATE* Engine::state()`
+- `state` at line 256 through 259: `P1_STATE* Engine::state()`
   Returns the APVTS.
 
 ### `plugin/engine/Engine.hpp`
@@ -1738,21 +1790,23 @@ paths in depth.
   Releases the notes on one channel, or every channel for the panic.
 - `setBend` at line 48 through 48: `void setBend(uint32_t bend14, uint32_t channel = 0xFFFFFFFFu)`
   Writes the bend.
-- `render` at line 49 through 49: `void render(int32_t* out, uint32_t frames)`
+- `setTempo` at line 51 through 51: `void setTempo(double bpm)`
+  The effective tempo for every synced LFO and phase clock. The wrapper resolves host, MIDI-clock and manual sources and writes the result here.
+- `render` at line 52 through 52: `void render(int32_t* out, uint32_t frames)`
   Runs the render step for the surrounding code.
-- `lit` at line 50 through 50: `uint32_t lit(uint32_t base)`
+- `lit` at line 53 through 53: `uint32_t lit(uint32_t base)`
   Returns the lit value.
-- `quiet` at line 51 through 51: `bool quiet()`
+- `quiet` at line 54 through 54: `bool quiet()`
   Tests the quiet condition.
-- `tap` at line 52 through 52: `const int32_t* tap(uint32_t channel)`
+- `tap` at line 55 through 55: `const int32_t* tap(uint32_t channel)`
   Returns the tap value.
-- `specMorph` at line 55 through 55: `int specMorph(int op, int part) const`
+- `specMorph` at line 58 through 58: `int specMorph(int op, int part) const`
   The last morph the oscillator read for an operator and part, 0 to 99, or -1 when the operator has not read the bank since the state reset.
-- `phaseMapSnapshot` at line 56 through 56: `bool phaseMapSnapshot(int op, int part, PhaseMapSnapshot& out) const`
+- `phaseMapSnapshot` at line 59 through 59: `bool phaseMapSnapshot(int op, int part, PhaseMapSnapshot& out) const`
   Tests the phase map snapshot condition.
-- `resetPhaseMaps` at line 59 through 59: `void resetPhaseMaps()`
+- `resetPhaseMaps` at line 62 through 62: `void resetPhaseMaps()`
   Clear the per-part phase map, LFO and envelope pools so a patch load, or switching the map off, starts from the current controls.
-- `state` at line 61 through 61: `P1_STATE* state()`
+- `state` at line 64 through 64: `P1_STATE* state()`
   Returns the generated state pointer.
 
 ### `plugin/engine/MidiBridge.cpp`
@@ -1906,37 +1960,55 @@ paths in depth.
   Lays out the child components.
 - `updateFixedMode` at line 210 through 217: `void updateFixedMode()`
   Updates the fixed mode.
-- `AmplitudeEnvelopeCard` at line 235 through 274: `AmplitudeEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("amp env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::amplitudeEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::amplitudeEnvelope); }), envView_(editor.state(), {params::opEnv(op, "warm", part), params::opEnv(op, "surge", part), params::opEnv(op, "d1r", part), params::opEnv(op, "d2r", part), params::opEnv(op, "rel", part)}, {params::opEnv(op, "d1l", part), params::opEnv(op, "d2l", part)}, colour(tokens::purple), 0.0, 99.0, false, EnvelopeShape::operatorAmp, params::opEnv(op, "mode", part)), mode_(editor.state(), params::opEnv(op, "mode", part), {"sustain off", "sustain on", "loop 1", "loop 2"})`
+- `OscillatorStrip` at line 235 through 255: `OscillatorStrip(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f), fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 22.0f), detune_(editor.state(), params::opDetune(op, part), "detune", 22.0f), level_(editor.state(), params::opLevel(op, part), "level", 22.0f), feedback_(editor.state(), params::opFeedback(op, part), "feedback", 22.0f), wave_(editor.state(), params::opWaveform(op, part), params::waveNames())`
   Constructs the object.
-- `resized` at line 276 through 297: `void resized() override`
-  Lays out the child components.
-- `tick` at line 299 through 299: `void tick()`
+- `tick` at line 257 through 262: `void tick()`
   Refreshes the live display state.
-- `FeedbackEnvelopeCard` at line 309 through 360: `FeedbackEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("fb env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::feedbackEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::feedbackEnvelope); }), envView_(editor.state(), {params::opFeedbackRate(op, 0, part), params::opFeedbackRate(op, 1, part), params::opFeedbackRate(op, 2, part), params::opFeedbackRelRate(op, part)}, {params::opFeedbackLevel(op, 0, part), params::opFeedbackLevel(op, 1, part), params::opFeedbackLevel(op, 2, part), params::opFeedbackRelLevel(op, part)}, colour(tokens::purple), -32768.0, 32767.0, true, EnvelopeShape::bipolar, params::opFeedbackMode(op, part)), on_(editor.state(), params::opFeedbackOn(op, part), "on"), mode_(editor.state(), params::opFeedbackMode(op, part), {"sustain off", "sustain on", "loop 1", "loop 2"})`
-  Constructs the object.
-- `resized` at line 362 through 382: `void resized() override`
+- `resized` at line 264 through 279: `void resized() override`
   Lays out the child components.
-- `tick` at line 384 through 384: `void tick()`
+- `paint` at line 281 through 288: `void paint(juce::Graphics& g) override`
+  Draws the component.
+- `updateFixedMode` at line 291 through 298: `void updateFixedMode()`
+  Updates the fixed mode.
+- `OscillatorMiniCard` at line 316 through 329: `OscillatorMiniCard(PluginEditor& editor, int op, int part) : P1Card("oscillator", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::oscillator); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::oscillator); }), strip_(editor, op, part)`
+  Constructs the object.
+- `tick` at line 331 through 331: `void tick()`
   Refreshes the live display state.
-- `LfoCard` at line 396 through 425: `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String depthID, juce::String waveID, juce::String modeID, juce::String rateFadeID, juce::String depthFadeID, int op, int part, PluginEditor::OperatorSection section, std::function<void()> onDepthEdit = {}, bool compact = false, juce::String modeLabel = "bipolar") : P1Card(std::move(title), [&ed = editor, op, part, section] { ed.copyOperatorSection(op, part, section); }, [&ed = editor, op, part, section] { ed.pasteOperatorSection(op, part, section); }), rate_(editor.state(), rateID, "rate", 28.0f), depth_(editor.state(), depthID, "depth", 28.0f), rateFade_(editor.state(), rateFadeID, "rate fade", compact ? 22.0f : 28.0f), depthFade_(editor.state(), depthFadeID, "depth fade", compact ? 22.0f : 28.0f), wave_(editor.state(), std::move(waveID), params::lfoWaveNames()), mode_(editor.state(), std::move(modeID), std::move(modeLabel))`
-  Constructs the object.
-- `resized` at line 427 through 442: `void resized() override`
+- `resized` at line 333 through 337: `void resized() override`
   Lays out the child components.
-- `makePatchPage` at line 454 through 454: `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)`
+- `AmplitudeEnvelopeCard` at line 344 through 383: `AmplitudeEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("amp env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::amplitudeEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::amplitudeEnvelope); }), envView_(editor.state(), {params::opEnv(op, "warm", part), params::opEnv(op, "surge", part), params::opEnv(op, "d1r", part), params::opEnv(op, "d2r", part), params::opEnv(op, "rel", part)}, {params::opEnv(op, "d1l", part), params::opEnv(op, "d2l", part)}, colour(tokens::purple), 0.0, 99.0, false, EnvelopeShape::operatorAmp, params::opEnv(op, "mode", part)), mode_(editor.state(), params::opEnv(op, "mode", part), {"sustain off", "sustain on", "loop 1", "loop 2"})`
+  Constructs the object.
+- `resized` at line 385 through 406: `void resized() override`
+  Lays out the child components.
+- `tick` at line 408 through 408: `void tick()`
+  Refreshes the live display state.
+- `FeedbackEnvelopeCard` at line 418 through 469: `FeedbackEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("fb env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::feedbackEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::feedbackEnvelope); }), envView_(editor.state(), {params::opFeedbackRate(op, 0, part), params::opFeedbackRate(op, 1, part), params::opFeedbackRate(op, 2, part), params::opFeedbackRelRate(op, part)}, {params::opFeedbackLevel(op, 0, part), params::opFeedbackLevel(op, 1, part), params::opFeedbackLevel(op, 2, part), params::opFeedbackRelLevel(op, part)}, colour(tokens::purple), -32768.0, 32767.0, true, EnvelopeShape::bipolar, params::opFeedbackMode(op, part)), on_(editor.state(), params::opFeedbackOn(op, part), "on"), mode_(editor.state(), params::opFeedbackMode(op, part), {"sustain off", "sustain on", "loop 1", "loop 2"})`
+  Constructs the object.
+- `resized` at line 471 through 491: `void resized() override`
+  Lays out the child components.
+- `tick` at line 493 through 493: `void tick()`
+  Refreshes the live display state.
+- `LfoCard` at line 505 through 541: `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID, juce::String modeID, juce::String rateFadeID, juce::String depthFadeID, int op, int part, PluginEditor::OperatorSection section, std::function<void()> onDepthEdit = {}, bool compact = false, juce::String modeLabel = "bipolar") : P1Card(std::move(title), [&ed = editor, op, part, section] { ed.copyOperatorSection(op, part, section); }, [&ed = editor, op, part, section] { ed.pasteOperatorSection(op, part, section); }), rate_(editor.state(), rateID, "rate", 28.0f), division_(editor.state(), std::move(divisionID), "division", 28.0f), depth_(editor.state(), depthID, "depth", 28.0f), rateFade_(editor.state(), rateFadeID, "rate fade", compact ? 22.0f : 28.0f), depthFade_(editor.state(), depthFadeID, "depth fade", compact ? 22.0f : 28.0f), wave_(editor.state(), std::move(waveID), params::lfoWaveNames()), mode_(editor.state(), std::move(modeID), std::move(modeLabel)), sync_(editor.state(), std::move(syncID), "sync")`
+  Constructs the object.
+- `tick` at line 543 through 548: `void tick()`
+  Refreshes the live display state.
+- `resized` at line 550 through 571: `void resized() override`
+  Lays out the child components.
+- `makePatchPage` at line 585 through 585: `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)`
   Creates the patch page.
-- `makeMacrosPage` at line 455 through 455: `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)`
+- `makeMacrosPage` at line 586 through 586: `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)`
   Creates the macros page.
-- `makeOperatorsPage` at line 456 through 456: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
+- `makeOperatorsPage` at line 587 through 587: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
   Creates the operators page.
-- `makeFxModPage` at line 457 through 457: `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)`
+- `makeFxModPage` at line 588 through 588: `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)`
   Creates the FX mod page.
-- `makeOperatorLfosPage` at line 458 through 458: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
+- `makeOperatorLfosPage` at line 589 through 589: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
   Creates the operator LFOs page.
-- `makePhaseMapPage` at line 459 through 459: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
+- `makePhaseMapPage` at line 590 through 590: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
   Creates the phase map page.
-- `makeOperatorSpectraPage` at line 460 through 460: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
+- `makeOperatorSpectraPage` at line 591 through 591: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
   Creates the operator spectra page.
-- `makeOperatorSpectraModPage` at line 461 through 461: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
+- `makeOperatorSpectraModPage` at line 592 through 592: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
   Creates the operator spectra mod page.
 
 ### `plugin/juce/PagesFxMod.cpp`
@@ -1953,65 +2025,65 @@ paths in depth.
   Lays out the child components.
 - `tick` at line 132 through 132: `void tick()`
   Refreshes the live display state.
-- `PitchLfoCard` at line 146 through 171: `explicit PitchLfoCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pitch lfo"), part_(editor.activePart()), waveView_(editor.state(), params::pitchWave(part_), colour(tokens::green)), rate_(editor.state(), params::pitchRate(part_), "rate", 36.0f), depth_(editor.state(), params::pitchDepth(part_), "depth", 36.0f), rateFade_(editor.state(), params::pitchRateFade(part_), "rate fade", 36.0f), depthFade_(editor.state(), params::pitchDepthFade(part_), "depth fade", 36.0f), wave_(editor.state(), params::pitchWave(part_), params::lfoWaveNames()), mode_(editor.state(), params::pitchMode(part_), "bipolar"), to_(std::move(toLabel), true)`
+- `PitchLfoCard` at line 146 through 177: `explicit PitchLfoCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pitch lfo"), part_(editor.activePart()), waveView_(editor.state(), params::pitchWave(part_), colour(tokens::green)), rate_(editor.state(), params::pitchRate(part_), "rate", 36.0f), division_(editor.state(), params::pitchDivision(part_), "division", 36.0f), depth_(editor.state(), params::pitchDepth(part_), "depth", 36.0f), rateFade_(editor.state(), params::pitchRateFade(part_), "rate fade", 36.0f), depthFade_(editor.state(), params::pitchDepthFade(part_), "depth fade", 36.0f), wave_(editor.state(), params::pitchWave(part_), params::lfoWaveNames()), mode_(editor.state(), params::pitchMode(part_), "bipolar"), sync_(editor.state(), params::pitchSync(part_), "sync"), to_(std::move(toLabel), true)`
   Constructs the object.
-- `resized` at line 173 through 189: `void resized() override`
+- `resized` at line 179 through 197: `void resized() override`
   Lays out the child components.
-- `tick` at line 191 through 191: `void tick()`
+- `tick` at line 199 through 205: `void tick()`
   Refreshes the live display state.
-- `PitchEnvelopeCard` at line 207 through 250: `explicit PitchEnvelopeCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pitch envelope"), part_(editor.activePart()), envView_(editor.state(), {params::pitchEnvRate(0, part_), params::pitchEnvRate(1, part_), params::pitchEnvRate(2, part_), params::pitchEnvRelRate(part_)}, {params::pitchEnvLevel(0, part_), params::pitchEnvLevel(1, part_), params::pitchEnvLevel(2, part_), params::pitchEnvRelLevel(part_)}, colour(tokens::purple), -32768.0, 32767.0, true, EnvelopeShape::bipolar, params::pitchEnvMode(part_)), on_(editor.state(), params::pitchEnvOn(part_), "on"), mode_(editor.state(), params::pitchEnvMode(part_), {"sustain off", "sustain on", "loop 1", "loop 2"}), to_(std::move(toLabel), true)`
+- `PitchEnvelopeCard` at line 223 through 266: `explicit PitchEnvelopeCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pitch envelope"), part_(editor.activePart()), envView_(editor.state(), {params::pitchEnvRate(0, part_), params::pitchEnvRate(1, part_), params::pitchEnvRate(2, part_), params::pitchEnvRelRate(part_)}, {params::pitchEnvLevel(0, part_), params::pitchEnvLevel(1, part_), params::pitchEnvLevel(2, part_), params::pitchEnvRelLevel(part_)}, colour(tokens::purple), -32768.0, 32767.0, true, EnvelopeShape::bipolar, params::pitchEnvMode(part_)), on_(editor.state(), params::pitchEnvOn(part_), "on"), mode_(editor.state(), params::pitchEnvMode(part_), {"sustain off", "sustain on", "loop 1", "loop 2"}), to_(std::move(toLabel), true)`
   Constructs the object.
-- `resized` at line 252 through 271: `void resized() override`
+- `resized` at line 268 through 287: `void resized() override`
   Lays out the child components.
-- `tick` at line 273 through 273: `void tick()`
+- `tick` at line 289 through 289: `void tick()`
   Refreshes the live display state.
-- `PanEnvelopeCard` at line 287 through 328: `explicit PanEnvelopeCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pan envelope"), part_(editor.activePart()), envView_(editor.state(), {params::panEnvRate(0, part_), params::panEnvRate(1, part_), params::panEnvRate(2, part_), params::panEnvRelRate(part_)}, {params::panEnvLevel(0, part_), params::panEnvLevel(1, part_), params::panEnvLevel(2, part_), params::panEnvRelLevel(part_)}, colour(tokens::purple), -99.0, 99.0, true, EnvelopeShape::bipolar, params::panEnvMode(part_), params::pan(part_)), on_(editor.state(), params::panEnvOn(part_), "on"), mode_(editor.state(), params::panEnvMode(part_), {"sustain off", "sustain on", "loop 1", "loop 2"}), to_(std::move(toLabel), true)`
+- `PanEnvelopeCard` at line 303 through 344: `explicit PanEnvelopeCard(PluginEditor& editor, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card("pan envelope"), part_(editor.activePart()), envView_(editor.state(), {params::panEnvRate(0, part_), params::panEnvRate(1, part_), params::panEnvRate(2, part_), params::panEnvRelRate(part_)}, {params::panEnvLevel(0, part_), params::panEnvLevel(1, part_), params::panEnvLevel(2, part_), params::panEnvRelLevel(part_)}, colour(tokens::purple), -99.0, 99.0, true, EnvelopeShape::bipolar, params::panEnvMode(part_), params::pan(part_)), on_(editor.state(), params::panEnvOn(part_), "on"), mode_(editor.state(), params::panEnvMode(part_), {"sustain off", "sustain on", "loop 1", "loop 2"}), to_(std::move(toLabel), true)`
   Constructs the object.
-- `resized` at line 330 through 349: `void resized() override`
+- `resized` at line 346 through 365: `void resized() override`
   Lays out the child components.
-- `tick` at line 351 through 351: `void tick()`
+- `tick` at line 367 through 367: `void tick()`
   Refreshes the live display state.
-- `FollowCard` at line 365 through 413: `FollowCard(PluginEditor& editor, bool key, juce::String title, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card(std::move(title)), editor_(editor), key_(key), part_(editor.activePart()), targets_(params::followTargets(part_)), on_(editor.state(), params::withPart(key ? "key_sens_on" : "vel_sens_on", part_), "on"), to_(std::move(toLabel), true)`
+- `FollowCard` at line 381 through 429: `FollowCard(PluginEditor& editor, bool key, juce::String title, std::function<void()> onToPart = {}, juce::String toLabel = "to 2") : P1Card(std::move(title)), editor_(editor), key_(key), part_(editor.activePart()), targets_(params::followTargets(part_)), on_(editor.state(), params::withPart(key ? "key_sens_on" : "vel_sens_on", part_), "on"), to_(std::move(toLabel), true)`
   Constructs the object.
-- `resized` at line 415 through 430: `void resized() override`
+- `resized` at line 431 through 446: `void resized() override`
   Lays out the child components.
-- `paint` at line 432 through 443: `void paint(juce::Graphics& g) override`
+- `paint` at line 448 through 459: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `refresh` at line 445 through 458: `void refresh()`
+- `refresh` at line 461 through 474: `void refresh()`
   Refreshes the display.
-- `targetItems` at line 461 through 467: `juce::StringArray targetItems() const`
+- `targetItems` at line 477 through 483: `juce::StringArray targetItems() const`
   Returns the target items value.
-- `updateTarget` at line 469 through 476: `void updateTarget()`
+- `updateTarget` at line 485 through 492: `void updateTarget()`
   Updates the target.
-- `wipe` at line 478 through 488: `void wipe()`
+- `wipe` at line 494 through 504: `void wipe()`
   Runs the wipe step for the surrounding code.
-- `setPair` at line 507 through 512: `void setPair(int a, int b)`
+- `setPair` at line 523 through 528: `void setPair(int a, int b)`
   Writes the pair.
-- `setDirect` at line 514 through 521: `void setDirect(bool a, bool b)`
+- `setDirect` at line 530 through 537: `void setDirect(bool a, bool b)`
   Writes the direct.
-- `paint` at line 523 through 587: `void paint(juce::Graphics& g) override`
+- `paint` at line 539 through 603: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `RingmodCard` at line 598 through 627: `RingmodCard(PluginEditor& editor, int part) : P1Card("ringmod"), editor_(editor), part_(part)`
+- `RingmodCard` at line 614 through 643: `RingmodCard(PluginEditor& editor, int part) : P1Card("ringmod"), editor_(editor), part_(part)`
   Constructs the object.
-- `resized` at line 629 through 629: `void resized() override`
+- `resized` at line 645 through 645: `void resized() override`
   Lays out the child components.
-- `tick` at line 631 through 673: `void tick()`
+- `tick` at line 647 through 689: `void tick()`
   Refreshes the live display state.
-- `carrierOutOn` at line 676 through 679: `bool carrierOutOn(int op) const`
+- `carrierOutOn` at line 692 through 695: `bool carrierOutOn(int op) const`
   Tests the carrier out on condition.
-- `isCarrier` at line 681 through 687: `bool isCarrier(int op) const`
+- `isCarrier` at line 697 through 703: `bool isCarrier(int op) const`
   Tests whether the the carrier.
-- `updateCarriers` at line 689 through 716: `void updateCarriers()`
+- `updateCarriers` at line 705 through 732: `void updateCarriers()`
   Updates the carriers.
-- `layout` at line 718 through 745: `void layout()`
+- `layout` at line 734 through 761: `void layout()`
   Runs the layout step for the surrounding code.
-- `FxModPage` at line 761 through 797: `explicit FxModPage(PluginEditor& editor)`
+- `FxModPage` at line 777 through 813: `explicit FxModPage(PluginEditor& editor)`
   Constructs the object.
-- `resized` at line 799 through 817: `void resized() override`
+- `resized` at line 815 through 833: `void resized() override`
   Lays out the child components.
-- `tick` at line 819 through 828: `void tick() override`
+- `tick` at line 835 through 844: `void tick() override`
   Refreshes the live display state.
-- `makeFxModPage` at line 843 through 846: `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)`
+- `makeFxModPage` at line 859 through 862: `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)`
   Creates the FX mod page.
 
 ### `plugin/juce/PagesMacros.cpp`
@@ -2067,29 +2139,29 @@ paths in depth.
   Draws the component.
 - `tick` at line 76 through 87: `void tick()`
   Refreshes the live display state.
-- `OpLfoColumn` at line 104 through 147: `OpLfoColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), ampLfo_(editor, "amp lfo", params::opTremRate(op, part_), params::opTremDepth(op, part_), params::opTremWave(op, part_), params::opTremMode(op, part_), params::opTremRateFade(op, part_), params::opTremDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::amplitudeLfo), feedbackLfo_(editor, "fb lfo", params::opFeedbackLfoRate(op, part_), params::opFeedbackLfoDepth(op, part_), params::opFeedbackLfoWave(op, part_), params::opFeedbackLfoMode(op, part_), params::opFeedbackLfoRateFade(op, part_), params::opFeedbackLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::feedbackLfo), detuneLfo_(editor, "detune lfo", params::opDetuneLfoRate(op, part_), params::opDetuneLfoDepth(op, part_), params::opDetuneLfoWave(op, part_), params::opDetuneLfoMode(op, part_), params::opDetuneLfoRateFade(op, part_), params::opDetuneLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::detuneLfo)`
+- `OpLfoColumn` at line 104 through 155: `OpLfoColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_), ampLfo_(editor, "amp lfo", params::opTremRate(op, part_), params::opLfoField(op, "trem", "sync", part_), params::opLfoField(op, "trem", "division", part_), params::opTremDepth(op, part_), params::opTremWave(op, part_), params::opTremMode(op, part_), params::opTremRateFade(op, part_), params::opTremDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::amplitudeLfo), feedbackLfo_(editor, "fb lfo", params::opFeedbackLfoRate(op, part_), params::opLfoField(op, "fblfo", "sync", part_), params::opLfoField(op, "fblfo", "division", part_), params::opFeedbackLfoDepth(op, part_), params::opFeedbackLfoWave(op, part_), params::opFeedbackLfoMode(op, part_), params::opFeedbackLfoRateFade(op, part_), params::opFeedbackLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::feedbackLfo), detuneLfo_(editor, "detune lfo", params::opDetuneLfoRate(op, part_), params::opLfoField(op, "dlfo", "sync", part_), params::opLfoField(op, "dlfo", "division", part_), params::opDetuneLfoDepth(op, part_), params::opDetuneLfoWave(op, part_), params::opDetuneLfoMode(op, part_), params::opDetuneLfoRateFade(op, part_), params::opDetuneLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::detuneLfo)`
   Constructs the object.
-- `resized` at line 149 through 164: `void resized() override`
+- `resized` at line 157 through 174: `void resized() override`
   Lays out the child components.
-- `paint` at line 166 through 175: `void paint(juce::Graphics& g) override`
+- `paint` at line 176 through 185: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `tick` at line 177 through 185: `void tick()`
+- `tick` at line 187 through 199: `void tick()`
   Refreshes the live display state.
-- `OperatorsPage` at line 202 through 210: `explicit OperatorsPage(PluginEditor& editor) : editor_(editor)`
+- `OperatorsPage` at line 217 through 225: `explicit OperatorsPage(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 212 through 220: `void resized() override`
+- `resized` at line 227 through 235: `void resized() override`
   Lays out the child components.
-- `tick` at line 222 through 226: `void tick() override`
+- `tick` at line 237 through 241: `void tick() override`
   Refreshes the live display state.
-- `OperatorLfosPage` at line 235 through 243: `explicit OperatorLfosPage(PluginEditor& editor) : editor_(editor)`
+- `OperatorLfosPage` at line 250 through 258: `explicit OperatorLfosPage(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 245 through 253: `void resized() override`
+- `resized` at line 260 through 268: `void resized() override`
   Lays out the child components.
-- `tick` at line 255 through 259: `void tick() override`
+- `tick` at line 270 through 274: `void tick() override`
   Refreshes the live display state.
-- `makeOperatorsPage` at line 268 through 271: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
+- `makeOperatorsPage` at line 283 through 286: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
   Creates the operators page.
-- `makeOperatorLfosPage` at line 273 through 276: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
+- `makeOperatorLfosPage` at line 288 through 291: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
   Creates the operator LFOs page.
 
 ### `plugin/juce/PagesPhase.cpp`
@@ -2104,41 +2176,33 @@ paths in depth.
   Refreshes the live display state.
 - `paint` at line 99 through 219: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `PhaseCard` at line 232 through 258: `PhaseCard(PluginEditor& editor, int op, int part) : P1Card("phase", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::phase); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::phase); }), on_(editor.state(), params::opPhase(op, "on", part), "on")`
+- `PhaseCard` at line 232 through 274: `PhaseCard(PluginEditor& editor, int op, int part) : P1Card("phase", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::phase); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::phase); }), on_(editor.state(), params::opPhase(op, "on", part), "on")`
   Constructs the object.
-- `resized` at line 260 through 278: `void resized() override`
+- `resized` at line 276 through 308: `void resized() override`
   Lays out the child components.
-- `PhaseEnvelopeCard` at line 287 through 342: `PhaseEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("phase env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::phaseEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::phaseEnvelope); }), envView_(editor.state(), {params::opPhaseEnv(op, "r1", part), params::opPhaseEnv(op, "r2", part), params::opPhaseEnv(op, "r3", part), params::opPhaseEnv(op, "relr", part)}, {params::opPhaseEnv(op, "l1", part), params::opPhaseEnv(op, "l2", part), params::opPhaseEnv(op, "l3", part), params::opPhaseEnv(op, "rell", part)}, colour(tokens::purple), -100.0, 100.0, true, EnvelopeShape::bipolar, params::opPhaseEnv(op, "mode", part)), on_(editor.state(), params::opPhaseEnv(op, "on", part), "on"), mode_(editor.state(), params::opPhaseEnv(op, "mode", part), {"sustain off", "sustain on", "loop 1", "loop 2"})`
-  Constructs the object.
-- `resized` at line 344 through 363: `void resized() override`
-  Lays out the child components.
-- `tick` at line 365 through 365: `void tick()`
+- `tick` at line 310 through 319: `void tick()`
   Refreshes the live display state.
-- `CompactOscillator` at line 377 through 397: `CompactOscillator(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f), fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 22.0f), detune_(editor.state(), params::opDetune(op, part), "detune", 22.0f), level_(editor.state(), params::opLevel(op, part), "level", 22.0f), feedback_(editor.state(), params::opFeedback(op, part), "feedback", 22.0f), wave_(editor.state(), params::opWaveform(op, part), params::waveNames())`
+- `PhaseEnvelopeCard` at line 330 through 385: `PhaseEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("phase env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::phaseEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::phaseEnvelope); }), envView_(editor.state(), {params::opPhaseEnv(op, "r1", part), params::opPhaseEnv(op, "r2", part), params::opPhaseEnv(op, "r3", part), params::opPhaseEnv(op, "relr", part)}, {params::opPhaseEnv(op, "l1", part), params::opPhaseEnv(op, "l2", part), params::opPhaseEnv(op, "l3", part), params::opPhaseEnv(op, "rell", part)}, colour(tokens::purple), -100.0, 100.0, true, EnvelopeShape::bipolar, params::opPhaseEnv(op, "mode", part)), on_(editor.state(), params::opPhaseEnv(op, "on", part), "on"), mode_(editor.state(), params::opPhaseEnv(op, "mode", part), {"sustain off", "sustain on", "loop 1", "loop 2"})`
   Constructs the object.
-- `tick` at line 399 through 404: `void tick()`
-  Refreshes the live display state.
-- `resized` at line 406 through 421: `void resized() override`
+- `resized` at line 387 through 406: `void resized() override`
   Lays out the child components.
-- `paint` at line 423 through 430: `void paint(juce::Graphics& g) override`
+- `tick` at line 408 through 408: `void tick()`
+  Refreshes the live display state.
+- `PhaseColumn` at line 420 through 456: `PhaseColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_), map_(editor, op, part_), phase_(editor, op, part_), lfo_(editor, "phase lfo", params::opPhaseLfo(op, "rate", part_), params::opPhaseLfo(op, "sync", part_), params::opPhaseLfo(op, "division", part_), params::opPhaseLfo(op, "depth", part_), params::opPhaseLfo(op, "wave", part_), params::opPhaseLfo(op, "mode", part_), params::opPhaseLfo(op, "rate_fade", part_), params::opPhaseLfo(op, "depth_fade", part_), op, part_, PluginEditor::OperatorSection::phaseLfo, {}, true, "bipolar"), env_(editor, op, part_)`
+  Constructs the object.
+- `resized` at line 458 through 472: `void resized() override`
+  Lays out the child components.
+- `paint` at line 474 through 484: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `updateFixedMode` at line 433 through 440: `void updateFixedMode()`
-  Updates the fixed mode.
-- `PhaseColumn` at line 456 through 490: `PhaseColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_), map_(editor, op, part_), phase_(editor, op, part_), lfo_(editor, "phase lfo", params::opPhaseLfo(op, "rate", part_), params::opPhaseLfo(op, "depth", part_), params::opPhaseLfo(op, "wave", part_), params::opPhaseLfo(op, "mode", part_), params::opPhaseLfo(op, "rate_fade", part_), params::opPhaseLfo(op, "depth_fade", part_), op, part_, PluginEditor::OperatorSection::phaseLfo, {}, true, "bipolar"), env_(editor, op, part_)`
-  Constructs the object.
-- `resized` at line 492 through 506: `void resized() override`
-  Lays out the child components.
-- `paint` at line 508 through 518: `void paint(juce::Graphics& g) override`
-  Draws the component.
-- `tick` at line 520 through 526: `void tick()`
+- `tick` at line 486 through 494: `void tick()`
   Refreshes the live display state.
-- `PhaseMapPage` at line 542 through 551: `explicit PhaseMapPage(PluginEditor& editor) : editor_(editor)`
+- `PhaseMapPage` at line 510 through 519: `explicit PhaseMapPage(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 553 through 564: `void resized() override`
+- `resized` at line 521 through 532: `void resized() override`
   Lays out the child components.
-- `tick` at line 566 through 570: `void tick() override`
+- `tick` at line 534 through 538: `void tick() override`
   Refreshes the live display state.
-- `makePhaseMapPage` at line 579 through 582: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
+- `makePhaseMapPage` at line 547 through 550: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
   Creates the phase map page.
 
 ### `plugin/juce/PagesSpectral.cpp`
@@ -2229,29 +2293,29 @@ paths in depth.
   Refreshes the live display state.
 - `paint` at line 777 through 787: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `SpectraModColumn` at line 802 through 844: `SpectraModColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_, true), display_(editor.state(), spectrumIDs(op, part_, true), spectrumIDs(op, part_, false), params::opSpecMorph(op, part_), params::opSpecRangeA(op, part_), params::opSpecRangeB(op, part_), colour(tokens::purple), colour(tokens::pink)), env_(editor, op, part_), lfo_(editor, "morph lfo", params::opSpecLfoRate(op, part_), params::opSpecLfoDepth(op, part_), params::opSpecLfoWave(op, part_), params::opSpecLfoMode(op, part_), params::opSpecLfoRateFade(op, part_), params::opSpecLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::spectrumLfo, [&ed = editor, op] { ensureSpectrumMode(ed, op, ed.activePart(), params::opSpecLfoDepth(op, ed.activePart())); }, true)`
+- `SpectraModColumn` at line 802 through 846: `SpectraModColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_, true), display_(editor.state(), spectrumIDs(op, part_, true), spectrumIDs(op, part_, false), params::opSpecMorph(op, part_), params::opSpecRangeA(op, part_), params::opSpecRangeB(op, part_), colour(tokens::purple), colour(tokens::pink)), env_(editor, op, part_), lfo_(editor, "morph lfo", params::opSpecLfoRate(op, part_), params::opLfoField(op, "spec_lfo", "sync", part_), params::opLfoField(op, "spec_lfo", "division", part_), params::opSpecLfoDepth(op, part_), params::opSpecLfoWave(op, part_), params::opSpecLfoMode(op, part_), params::opSpecLfoRateFade(op, part_), params::opSpecLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::spectrumLfo, [&ed = editor, op] { ensureSpectrumMode(ed, op, ed.activePart(), params::opSpecLfoDepth(op, ed.activePart())); }, true)`
   Constructs the object.
-- `resized` at line 846 through 858: `void resized() override`
+- `resized` at line 848 through 860: `void resized() override`
   Lays out the child components.
-- `paint` at line 860 through 870: `void paint(juce::Graphics& g) override`
+- `paint` at line 862 through 872: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `tick` at line 872 through 879: `void tick()`
+- `tick` at line 874 through 882: `void tick()`
   Refreshes the live display state.
-- `OperatorSpectraPage` at line 894 through 908: `OperatorSpectraPage(PluginEditor& editor, bool a)`
+- `OperatorSpectraPage` at line 897 through 911: `OperatorSpectraPage(PluginEditor& editor, bool a)`
   Constructs the object.
-- `resized` at line 910 through 929: `void resized() override`
+- `resized` at line 913 through 932: `void resized() override`
   Lays out the child components.
-- `tick` at line 931 through 937: `void tick() override`
+- `tick` at line 934 through 940: `void tick() override`
   Refreshes the live display state.
-- `OperatorSpectraModPage` at line 948 through 957: `explicit OperatorSpectraModPage(PluginEditor& editor) : editor_(editor)`
+- `OperatorSpectraModPage` at line 951 through 960: `explicit OperatorSpectraModPage(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 959 through 967: `void resized() override`
+- `resized` at line 962 through 970: `void resized() override`
   Lays out the child components.
-- `tick` at line 969 through 973: `void tick() override`
+- `tick` at line 972 through 976: `void tick() override`
   Refreshes the live display state.
-- `makeOperatorSpectraPage` at line 982 through 985: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
+- `makeOperatorSpectraPage` at line 985 through 988: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
   Creates the operator spectra page.
-- `makeOperatorSpectraModPage` at line 987 through 990: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
+- `makeOperatorSpectraModPage` at line 990 through 993: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
   Creates the operator spectra mod page.
 
 ### `plugin/juce/PluginEditor.cpp`
@@ -2272,173 +2336,173 @@ paths in depth.
   Sets the active flag.
 - `paintButton` at line 87 through 100: `void paintButton(juce::Graphics& g, bool highlighted, bool) override`
   Draws the button in its normal, highlighted and down states.
-- `Header` at line 110 through 135: `explicit Header(PluginEditor& editor) : editor_(editor), volume_(editor.state(), p1::kVolumeParamID)`
+- `Header` at line 110 through 140: `explicit Header(PluginEditor& editor) : editor_(editor), volume_(editor.state(), p1::kVolumeParamID), bpm_(editor.state(), p1::kTempoParamID, "tempo", 30.0f), manual_(editor.state(), p1::kTempoManualParamID, "manual")`
   Constructs the object.
-- `resized` at line 137 through 147: `void resized() override`
+- `resized` at line 142 through 154: `void resized() override`
   Lays out the child components.
-- `paint` at line 149 through 169: `void paint(juce::Graphics& g) override`
+- `paint` at line 156 through 180: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `tick` at line 171 through 203: `void tick()`
+- `tick` at line 182 through 223: `void tick()`
   Refreshes the live display state.
-- `setPatchName` at line 205 through 211: `void setPatchName(const juce::String& name)`
+- `setPatchName` at line 225 through 231: `void setPatchName(const juce::String& name)`
   Writes the patch name.
-- `setSpectroMode` at line 213 through 220: `void setSpectroMode(bool spectro)`
+- `setSpectroMode` at line 233 through 240: `void setSpectroMode(bool spectro)`
   Writes the spectro mode.
-- `drawWordmark` at line 223 through 251: `void drawWordmark(juce::Graphics& g)`
+- `drawWordmark` at line 243 through 271: `void drawWordmark(juce::Graphics& g)`
   Draws the wordmark.
-- `Toolbar` at line 271 through 304: `explicit Toolbar(PluginEditor& editor) : editor_(editor)`
+- `Toolbar` at line 294 through 327: `explicit Toolbar(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 306 through 322: `void resized() override`
+- `resized` at line 329 through 345: `void resized() override`
   Lays out the child components.
-- `paint` at line 324 through 335: `void paint(juce::Graphics& g) override`
+- `paint` at line 347 through 358: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `refreshPartNames` at line 337 through 345: `void refreshPartNames()`
+- `refreshPartNames` at line 360 through 368: `void refreshPartNames()`
   Refreshes the part names display.
-- `tick` at line 347 through 361: `void tick()`
+- `tick` at line 370 through 384: `void tick()`
   Refreshes the live display state.
-- `drawLegend` at line 364 through 383: `void drawLegend(juce::Graphics& g)`
+- `drawLegend` at line 387 through 406: `void drawLegend(juce::Graphics& g)`
   Draws the legend.
-- `ListBody` at line 402 through 415: `ListBody(int count, int rowHeight, int selected, const juce::String& name) : count_(juce::jmax(0, count)), selected_(juce::jlimit(0, juce::jmax(0, count_ - 1), selected)), list_(name, this)`
+- `ListBody` at line 425 through 438: `ListBody(int count, int rowHeight, int selected, const juce::String& name) : count_(juce::jmax(0, count)), selected_(juce::jlimit(0, juce::jmax(0, count_ - 1), selected)), list_(name, this)`
   Constructs the object.
-- `selected` at line 417 through 417: `int selected() const`
+- `selected` at line 440 through 440: `int selected() const`
   Selects the ed.
-- `resized` at line 419 through 423: `void resized() override`
+- `resized` at line 442 through 446: `void resized() override`
   Lays out the child components.
-- `getNumRows` at line 425 through 425: `int getNumRows() override`
+- `getNumRows` at line 448 through 448: `int getNumRows() override`
   Reads the num rows.
-- `paintListBoxItem` at line 427 through 443: `void paintListBoxItem(int row, juce::Graphics& g, int width, int height, bool selected) override`
+- `paintListBoxItem` at line 450 through 466: `void paintListBoxItem(int row, juce::Graphics& g, int width, int height, bool selected) override`
   Draws one list-box row.
-- `listBoxItemClicked` at line 445 through 450: `void listBoxItemClicked(int row, const juce::MouseEvent&) override`
+- `listBoxItemClicked` at line 468 through 473: `void listBoxItemClicked(int row, const juce::MouseEvent&) override`
   Handles a list-box row click.
-- `paintRow` at line 453 through 454: `virtual void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) = 0`
+- `paintRow` at line 476 through 477: `virtual void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) = 0`
   Draws one row of the control.
-- `SlotListBody` at line 464 through 470: `SlotListBody(int count, std::function<juce::String(int)> nameFor, std::function<bool(int)> usedFor, int selected) : ListBody(count, 24, selected, "slots"), nameFor_(std::move(nameFor)), usedFor_(std::move(usedFor))`
+- `SlotListBody` at line 487 through 493: `SlotListBody(int count, std::function<juce::String(int)> nameFor, std::function<bool(int)> usedFor, int selected) : ListBody(count, 24, selected, "slots"), nameFor_(std::move(nameFor)), usedFor_(std::move(usedFor))`
   Constructs the object.
-- `paintRow` at line 473 through 489: `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override`
+- `paintRow` at line 496 through 512: `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override`
   Draws one row of the control.
-- `ModeListBody` at line 498 through 502: `ModeListBody(juce::StringArray modes, int selected) : ListBody(modes.size(), 28, selected, "modes"), modes_(std::move(modes))`
+- `ModeListBody` at line 521 through 525: `ModeListBody(juce::StringArray modes, int selected) : ListBody(modes.size(), 28, selected, "modes"), modes_(std::move(modes))`
   Constructs the object.
-- `paintRow` at line 505 through 512: `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override`
+- `paintRow` at line 528 through 535: `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override`
   Draws one row of the control.
-- `AlgTile` at line 520 through 524: `AlgTile(int index, std::function<void(int)> onSelect) : juce::Button("alg"), index_(index), onSelect_(std::move(onSelect))`
+- `AlgTile` at line 543 through 547: `AlgTile(int index, std::function<void(int)> onSelect) : juce::Button("alg"), index_(index), onSelect_(std::move(onSelect))`
   Constructs the object.
-- `setSelected` at line 526 through 532: `void setSelected(bool selected)`
+- `setSelected` at line 549 through 555: `void setSelected(bool selected)`
   Sets the selected flag.
-- `paintButton` at line 534 through 550: `void paintButton(juce::Graphics& g, bool highlighted, bool) override`
+- `paintButton` at line 557 through 573: `void paintButton(juce::Graphics& g, bool highlighted, bool) override`
   Draws the button in its normal, highlighted and down states.
-- `mouseUp` at line 552 through 556: `void mouseUp(const juce::MouseEvent&) override`
+- `mouseUp` at line 575 through 579: `void mouseUp(const juce::MouseEvent&) override`
   Handles a mouse interaction.
-- `AlgPickerBody` at line 566 through 581: `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 11, selected))`
+- `AlgPickerBody` at line 589 through 604: `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 11, selected))`
   Constructs the object.
-- `selected` at line 583 through 583: `int selected() const`
+- `selected` at line 606 through 606: `int selected() const`
   Selects the ed.
-- `resized` at line 585 through 597: `void resized() override`
+- `resized` at line 608 through 620: `void resized() override`
   Lays out the child components.
-- `select` at line 600 through 605: `void select(int index)`
+- `select` at line 623 through 628: `void select(int index)`
   Runs the select step for the surrounding code.
-- `RenameBody` at line 614 through 629: `explicit RenameBody(const juce::String& initial)`
+- `RenameBody` at line 637 through 652: `explicit RenameBody(const juce::String& initial)`
   Constructs the object.
-- `text` at line 631 through 631: `juce::String text() const`
+- `text` at line 654 through 654: `juce::String text() const`
   Returns the text value.
-- `focus` at line 632 through 632: `void focus()`
+- `focus` at line 655 through 655: `void focus()`
   Moves keyboard focus to the control.
-- `resized` at line 634 through 640: `void resized() override`
+- `resized` at line 657 through 663: `void resized() override`
   Lays out the child components.
-- `PluginEditor` at line 649 through 679: `PluginEditor::PluginEditor(TypePAlphaAudioProcessor& audioProcessor) : AudioProcessorEditor(&audioProcessor), processor_(audioProcessor)`
+- `PluginEditor` at line 672 through 702: `PluginEditor::PluginEditor(TypePAlphaAudioProcessor& audioProcessor) : AudioProcessorEditor(&audioProcessor), processor_(audioProcessor)`
   Builds the editor, the header, the toolbar, the tabs and the first page, then starts the 30 Hz timer.
-- `~PluginEditor` at line 681 through 686: `PluginEditor::~PluginEditor()`
+- `~PluginEditor` at line 704 through 709: `PluginEditor::~PluginEditor()`
   Destroys the object.
-- `paint` at line 688 through 691: `void PluginEditor::paint(juce::Graphics& g)`
+- `paint` at line 711 through 714: `void PluginEditor::paint(juce::Graphics& g)`
   Draws the component.
-- `resized` at line 693 through 707: `void PluginEditor::resized()`
+- `resized` at line 716 through 730: `void PluginEditor::resized()`
   Lays out the child components.
-- `timerCallback` at line 709 through 724: `void PluginEditor::timerCallback()`
+- `timerCallback` at line 732 through 747: `void PluginEditor::timerCallback()`
   Runs the startup fit and refreshes the live visualisers.
-- `fitToHostWindow` at line 726 through 763: `void PluginEditor::fitToHostWindow()`
+- `fitToHostWindow` at line 749 through 786: `void PluginEditor::fitToHostWindow()`
   Measures the host chrome and sizes the editor to the display work area.
-- `updateVisualizers` at line 765 through 785: `void PluginEditor::updateVisualizers()`
+- `updateVisualizers` at line 788 through 808: `void PluginEditor::updateVisualizers()`
   Refreshes the header, toolbar and page once per timer tick.
-- `refreshMacroFeedback` at line 787 through 798: `void PluginEditor::refreshMacroFeedback(juce::Component& root)`
+- `refreshMacroFeedback` at line 810 through 821: `void PluginEditor::refreshMacroFeedback(juce::Component& root)`
   Walks the component tree and updates every macro feedback target.
-- `buildUi` at line 800 through 832: `void PluginEditor::buildUi()`
+- `buildUi` at line 823 through 855: `void PluginEditor::buildUi()`
   Creates the header, toolbar and tab bar and rebuilds the current page.
-- `buildPage` at line 834 through 874: `void PluginEditor::buildPage()`
+- `buildPage` at line 857 through 897: `void PluginEditor::buildPage()`
   Destroys the old page and creates the page for the active tab.
-- `setActivePart` at line 876 through 884: `void PluginEditor::setActivePart(int part)`
+- `setActivePart` at line 899 through 907: `void PluginEditor::setActivePart(int part)`
   Writes the active part.
-- `showTab` at line 886 through 897: `void PluginEditor::showTab(int tab)`
+- `showTab` at line 909 through 920: `void PluginEditor::showTab(int tab)`
   Opens the tab.
-- `refreshNames` at line 899 through 904: `void PluginEditor::refreshNames()`
+- `refreshNames` at line 922 through 927: `void PluginEditor::refreshNames()`
   Refreshes the names display.
-- `showAlgorithmPicker` at line 906 through 924: `void PluginEditor::showAlgorithmPicker()`
+- `showAlgorithmPicker` at line 929 through 947: `void PluginEditor::showAlgorithmPicker()`
   Opens the twelve-tile algorithm picker.
-- `applyAlgorithm` at line 926 through 932: `void PluginEditor::applyAlgorithm(int algorithm)`
+- `applyAlgorithm` at line 949 through 955: `void PluginEditor::applyAlgorithm(int algorithm)`
   Writes the selected algorithm to the active part.
-- `showRenameDialog` at line 934 through 959: `void PluginEditor::showRenameDialog(bool part, int index)`
+- `showRenameDialog` at line 957 through 982: `void PluginEditor::showRenameDialog(bool part, int index)`
   Opens the rename dialog for a part or the patch.
-- `showRenameMacro` at line 961 through 982: `void PluginEditor::showRenameMacro(int index)`
+- `showRenameMacro` at line 984 through 1005: `void PluginEditor::showRenameMacro(int index)`
   Opens the rename dialog for a macro.
-- `showSinglePartsBrowser` at line 984 through 1060: `void PluginEditor::showSinglePartsBrowser()`
+- `showSinglePartsBrowser` at line 1007 through 1083: `void PluginEditor::showSinglePartsBrowser()`
   Opens the single-part library browser.
-- `exportLibrary` at line 1062 through 1080: `void PluginEditor::exportLibrary()`
+- `exportLibrary` at line 1085 through 1103: `void PluginEditor::exportLibrary()`
   Exports the library to a chosen file.
-- `importLibrary` at line 1082 through 1111: `void PluginEditor::importLibrary()`
+- `importLibrary` at line 1105 through 1134: `void PluginEditor::importLibrary()`
   Imports a library file.
-- `fxSectionParamIDs` at line 1113 through 1178: `static std::vector<juce::String> fxSectionParamIDs( int part, PluginEditor::PartFxSection section)`
+- `fxSectionParamIDs` at line 1136 through 1203: `static std::vector<juce::String> fxSectionParamIDs( int part, PluginEditor::PartFxSection section)`
   Returns the FX section param i ds value.
-- `copyPart` at line 1180 through 1191: `void PluginEditor::copyPart(int part)`
+- `copyPart` at line 1205 through 1216: `void PluginEditor::copyPart(int part)`
   Copies the part parameters and routing into the clipboard.
-- `pastePart` at line 1193 through 1202: `void PluginEditor::pastePart(int part)`
+- `pastePart` at line 1218 through 1227: `void PluginEditor::pastePart(int part)`
   Writes the part clipboard to the current part.
-- `copyPartFxSection` at line 1204 through 1218: `void PluginEditor::copyPartFxSection(PartFxSection section)`
+- `copyPartFxSection` at line 1229 through 1243: `void PluginEditor::copyPartFxSection(PartFxSection section)`
   Copies one part fx/mod card to the other part.
-- `copyOperator` at line 1220 through 1240: `void PluginEditor::copyOperator(int op)`
+- `copyOperator` at line 1245 through 1265: `void PluginEditor::copyOperator(int op)`
   Copies one operator's parameters.
-- `pasteOperator` at line 1242 through 1266: `void PluginEditor::pasteOperator(int op)`
+- `pasteOperator` at line 1267 through 1291: `void PluginEditor::pasteOperator(int op)`
   Writes one operator clipboard to the current operator.
-- `sectionParamIDs` at line 1275 through 1383: `std::vector<juce::String> sectionParamIDs(int op, int part, PluginEditor::OperatorSection section)`
+- `sectionParamIDs` at line 1300 through 1422: `std::vector<juce::String> sectionParamIDs(int op, int part, PluginEditor::OperatorSection section)`
   The parameters each operator card owns, in its display order. The list is the card's contract: copy fills the clipboard from it and paste writes back through it, so a card cannot copy some of its controls and miss others. The amplitude envelope's surge and release are the op1-only `attack` and `release` names, and opEnv maps them for the source and destination op.
-- `copyOperatorSection` at line 1387 through 1398: `void PluginEditor::copyOperatorSection(int op, int part, OperatorSection section)`
+- `copyOperatorSection` at line 1426 through 1437: `void PluginEditor::copyOperatorSection(int op, int part, OperatorSection section)`
   Copies one operator section, such as the oscillator or an envelope.
-- `pasteOperatorSection` at line 1400 through 1426: `void PluginEditor::pasteOperatorSection(int op, int part, OperatorSection section)`
+- `pasteOperatorSection` at line 1439 through 1465: `void PluginEditor::pasteOperatorSection(int op, int part, OperatorSection section)`
   Writes one operator section and, for a spectrum section, selects spectrum mode.
-- `initPart` at line 1428 through 1442: `void PluginEditor::initPart(int part)`
+- `initPart` at line 1467 through 1481: `void PluginEditor::initPart(int part)`
   Resets a part to the factory init values.
-- `initMultiPatch` at line 1444 through 1450: `void PluginEditor::initMultiPatch()`
+- `initMultiPatch` at line 1483 through 1489: `void PluginEditor::initMultiPatch()`
   Resets the current multi-patch.
-- `togglePartMute` at line 1452 through 1466: `void PluginEditor::togglePartMute(int part, bool muted)`
+- `togglePartMute` at line 1491 through 1505: `void PluginEditor::togglePartMute(int part, bool muted)`
   Mutes or restores a part through its level parameter.
-- `currentPartParams` at line 1468 through 1480: `std::vector<int32_t> PluginEditor::currentPartParams(int part)`
+- `currentPartParams` at line 1507 through 1519: `std::vector<int32_t> PluginEditor::currentPartParams(int part)`
   Collects the part-block parameters for save or copy.
-- `applyPartParams` at line 1482 through 1496: `void PluginEditor::applyPartParams(int part, const std::vector<int32_t>& params)`
+- `applyPartParams` at line 1521 through 1535: `void PluginEditor::applyPartParams(int part, const std::vector<int32_t>& params)`
   Writes a part-block parameter vector.
-- `currentRouting` at line 1498 through 1507: `int PluginEditor::currentRouting(int field, int part)`
+- `currentRouting` at line 1537 through 1546: `int PluginEditor::currentRouting(int field, int part)`
   Reads one per-part routing value.
-- `applyRouting` at line 1509 through 1518: `void PluginEditor::applyRouting(int field, int part, int value)`
+- `applyRouting` at line 1548 through 1557: `void PluginEditor::applyRouting(int field, int part, int value)`
   Writes one per-part routing value.
-- `currentMacroParams` at line 1520 through 1530: `std::vector<int32_t> PluginEditor::currentMacroParams()`
+- `currentMacroParams` at line 1559 through 1569: `std::vector<int32_t> PluginEditor::currentMacroParams()`
   Collects the 54 macro parameters.
-- `applyMacroParams` at line 1532 through 1548: `void PluginEditor::applyMacroParams(const std::vector<int32_t>& params)`
+- `applyMacroParams` at line 1571 through 1587: `void PluginEditor::applyMacroParams(const std::vector<int32_t>& params)`
   Writes the 54 macro parameters.
-- `savePartToSlot` at line 1550 through 1558: `void PluginEditor::savePartToSlot(int part, int slot)`
+- `savePartToSlot` at line 1589 through 1597: `void PluginEditor::savePartToSlot(int part, int slot)`
   Saves the current part to a library slot.
-- `loadPartFromSlot` at line 1560 through 1571: `void PluginEditor::loadPartFromSlot(int part, int slot)`
+- `loadPartFromSlot` at line 1599 through 1610: `void PluginEditor::loadPartFromSlot(int part, int slot)`
   Loads a library part into the current part.
-- `savePatchToSlot` at line 1573 through 1620: `void PluginEditor::savePatchToSlot(int slot, int mode)`
+- `savePatchToSlot` at line 1612 through 1659: `void PluginEditor::savePatchToSlot(int slot, int mode)`
   Saves the current patch to a multi slot.
-- `reportLibrarySave` at line 1622 through 1647: `void PluginEditor::reportLibrarySave(const LibrarySaveResult& result)`
+- `reportLibrarySave` at line 1661 through 1686: `void PluginEditor::reportLibrarySave(const LibrarySaveResult& result)`
   Reports a library save result to the player.
-- `loadPatchFromSlot` at line 1649 through 1682: `void PluginEditor::loadPatchFromSlot(int slot)`
+- `loadPatchFromSlot` at line 1688 through 1721: `void PluginEditor::loadPatchFromSlot(int slot)`
   Loads a multi slot into both parts.
-- `showConfirm` at line 1684 through 1706: `void PluginEditor::showConfirm(const juce::String& message, std::function<void()> onConfirm, const juce::String& title, const juce::String& confirm)`
+- `showConfirm` at line 1723 through 1745: `void PluginEditor::showConfirm(const juce::String& message, std::function<void()> onConfirm, const juce::String& title, const juce::String& confirm)`
   Opens a confirmation dialog.
-- `showPatchBrowser` at line 1708 through 1749: `void PluginEditor::showPatchBrowser()`
+- `showPatchBrowser` at line 1747 through 1788: `void PluginEditor::showPatchBrowser()`
   Opens the multi-patch browser.
-- `showPatchSaveMode` at line 1751 through 1781: `void PluginEditor::showPatchSaveMode(int slot)`
+- `showPatchSaveMode` at line 1790 through 1820: `void PluginEditor::showPatchSaveMode(int slot)`
   Opens the patch save-mode dialog.
-- `closeDialog` at line 1783 through 1789: `void PluginEditor::closeDialog()`
+- `closeDialog` at line 1822 through 1828: `void PluginEditor::closeDialog()`
   Closes the current dialog.
-- `paint` at line 1791 through 1812: `void p1::ui::P1Canvas::paint(juce::Graphics& g)`
+- `paint` at line 1830 through 1851: `void p1::ui::P1Canvas::paint(juce::Graphics& g)`
   Draws the component.
 
 ### `plugin/juce/PluginEditor.h`
@@ -2592,175 +2656,202 @@ paths in depth.
   Reads the output scope.
 - `readTapScope` at line 311 through 318: `void TypePAlphaAudioProcessor::readTapScope(int channel, float* destination, int count)`
   Reads the tap scope.
-- `TypePAlphaAudioProcessor` at line 320 through 373: `TypePAlphaAudioProcessor::TypePAlphaAudioProcessor() : AudioProcessor(BusesProperties().withOutput( "Output", juce::AudioChannelSet::stereo(), true)), midi_(engine_), apvts_(*this, nullptr, P1_STATE_TREE_ID, createLayout())`
+- `TypePAlphaAudioProcessor` at line 320 through 375: `TypePAlphaAudioProcessor::TypePAlphaAudioProcessor() : AudioProcessor(BusesProperties().withOutput( "Output", juce::AudioChannelSet::stereo(), true)), midi_(engine_), apvts_(*this, nullptr, P1_STATE_TREE_ID, createLayout())`
   Constructs the processor, the engine interface, the MIDI bridge, the APVTS and the library.
-- `createLayout` at line 375 through 479: `juce::AudioProcessorValueTreeState::ParameterLayout TypePAlphaAudioProcessor::createLayout()`
+- `createLayout` at line 377 through 506: `juce::AudioProcessorValueTreeState::ParameterLayout TypePAlphaAudioProcessor::createLayout()`
   Creates the layout.
-- `prepareToPlay` at line 481 through 511: `void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)`
+- `prepareToPlay` at line 508 through 541: `void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)`
   Resets the engine, sizes the rate bridge and buffers, and syncs the parameters.
-- `releaseResources` at line 513 through 516: `void TypePAlphaAudioProcessor::releaseResources()`
+- `releaseResources` at line 543 through 546: `void TypePAlphaAudioProcessor::releaseResources()`
   Releases every engine voice.
-- `isBusesLayoutSupported` at line 518 through 525: `bool TypePAlphaAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const`
+- `isBusesLayoutSupported` at line 548 through 555: `bool TypePAlphaAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const`
   Accepts a disabled input and a mono or stereo output.
-- `syncParams` at line 527 through 546: `void TypePAlphaAudioProcessor::syncParams()`
+- `syncParams` at line 557 through 576: `void TypePAlphaAudioProcessor::syncParams()`
   Writes the changed APVTS values to the engine.
-- `syncMacros` at line 548 through 652: `void TypePAlphaAudioProcessor::syncMacros()`
+- `updateTempo` at line 578 through 616: `void TypePAlphaAudioProcessor::updateTempo(const juce::MidiBuffer& midi, int frames)`
+  Resolve the host, clock and manual tempo and write it to the engine.
+- `syncMacros` at line 618 through 722: `void TypePAlphaAudioProcessor::syncMacros()`
   Resolves the six macros to destination offsets and writes the effective values.
-- `feedMessage` at line 654 through 659: `void TypePAlphaAudioProcessor::feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)`
+- `feedMessage` at line 724 through 729: `void TypePAlphaAudioProcessor::feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)`
   Feeds the message.
-- `renderCore` at line 661 through 664: `void TypePAlphaAudioProcessor::renderCore(int32_t* out, int frames)`
+- `renderCore` at line 731 through 734: `void TypePAlphaAudioProcessor::renderCore(int32_t* out, int frames)`
   Renders one core chunk through the engine interface.
-- `pushTapScopes` at line 666 through 679: `void TypePAlphaAudioProcessor::pushTapScopes(p1::Engine& engine, int frames)`
+- `pushTapScopes` at line 736 through 749: `void TypePAlphaAudioProcessor::pushTapScopes(p1::Engine& engine, int frames)`
   Copies the ten engine tap buffers into the scope rings.
-- `publishMorph` at line 681 through 687: `void TypePAlphaAudioProcessor::publishMorph(p1::Engine& engine)`
+- `publishMorph` at line 751 through 757: `void TypePAlphaAudioProcessor::publishMorph(p1::Engine& engine)`
   Publishes the eight live spectral morphs.
-- `publishPhaseMaps` at line 689 through 705: `void TypePAlphaAudioProcessor::publishPhaseMaps(p1::Engine& engine)`
+- `publishPhaseMaps` at line 759 through 775: `void TypePAlphaAudioProcessor::publishPhaseMaps(p1::Engine& engine)`
   Publishes the eight phase-map snapshots through the three-buffer handoff.
-- `feedScheduled` at line 707 through 730: `void TypePAlphaAudioProcessor::feedScheduled(int64_t limit)`
+- `feedScheduled` at line 777 through 800: `void TypePAlphaAudioProcessor::feedScheduled(int64_t limit)`
   Feeds the scheduled MIDI events whose core frame is before the limit.
-- `flushDeferred` at line 732 through 737: `void TypePAlphaAudioProcessor::flushDeferred()`
+- `flushDeferred` at line 802 through 807: `void TypePAlphaAudioProcessor::flushDeferred()`
   Feeds the note-offs that waited for the chunk to render.
-- `coreChunk` at line 739 through 750: `void TypePAlphaAudioProcessor::coreChunk(void* context, p1::Engine& engine, int frames)`
+- `coreChunk` at line 809 through 820: `void TypePAlphaAudioProcessor::coreChunk(void* context, p1::Engine& engine, int frames)`
   Runs the per-core-chunk MIDI, tap and snapshot work.
-- `processBlock` at line 752 through 917: `void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)`
+- `processBlock` at line 822 through 990: `void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)`
   Runs the host block through the 48 kHz core path or the rate bridge.
-- `phaseMap` at line 919 through 932: `bool TypePAlphaAudioProcessor::phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const`
+- `phaseMap` at line 992 through 1005: `bool TypePAlphaAudioProcessor::phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const`
   Reads the current phase-map snapshot for the editor.
-- `specMorph` at line 934 through 942: `double TypePAlphaAudioProcessor::specMorph(int op, int part) const`
+- `specMorph` at line 1007 through 1015: `double TypePAlphaAudioProcessor::specMorph(int op, int part) const`
   Reads the live spectral morph for the editor.
-- `libraryFile` at line 944 through 953: `juce::File TypePAlphaAudioProcessor::libraryFile() const`
+- `libraryFile` at line 1017 through 1026: `juce::File TypePAlphaAudioProcessor::libraryFile() const`
   Returns the shared library path.
-- `resetPhaseMaps` at line 955 through 958: `void TypePAlphaAudioProcessor::resetPhaseMaps()`
+- `resetPhaseMaps` at line 1028 through 1031: `void TypePAlphaAudioProcessor::resetPhaseMaps()`
   Clears the phase-map, LFO and envelope pools.
-- `ensureLibraryLoaded` at line 960 through 980: `void TypePAlphaAudioProcessor::ensureLibraryLoaded()`
+- `ensureLibraryLoaded` at line 1033 through 1053: `void TypePAlphaAudioProcessor::ensureLibraryLoaded()`
   Loads the shared library once.
-- `saveLibrary` at line 982 through 1057: `LibrarySaveResult TypePAlphaAudioProcessor::saveLibrary()`
+- `saveLibrary` at line 1055 through 1130: `LibrarySaveResult TypePAlphaAudioProcessor::saveLibrary()`
   Runs the locked read-merge-write of the shared library.
-- `~LockRelease` at line 1004 through 1004: `~LockRelease()`
+- `~LockRelease` at line 1077 through 1077: `~LockRelease()`
   Destroys the object.
-- `createEditor` at line 1059 through 1063: `juce::AudioProcessorEditor* TypePAlphaAudioProcessor::createEditor()`
+- `createEditor` at line 1132 through 1136: `juce::AudioProcessorEditor* TypePAlphaAudioProcessor::createEditor()`
   Creates the plugin editor.
-- `getStateInformation` at line 1065 through 1096: `void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)`
+- `getStateInformation` at line 1138 through 1169: `void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)`
   Serialises the APVTS, names, UI state, routing and library snapshot.
-- `setStateInformation` at line 1098 through 1218: `void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInBytes)`
+- `setStateInformation` at line 1171 through 1291: `void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInBytes)`
   Restores the project state and migrates older versions.
-- `createPluginFilter` at line 1220 through 1223: `juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()`
+- `createPluginFilter` at line 1293 through 1296: `juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()`
   Creates the plugin filter.
 
 ### `plugin/juce/PluginProcessor.h`
 
-- `push` at line 25 through 25: `void push(const float* data, int count)`
+- `push` at line 26 through 26: `void push(const float* data, int count)`
   Runs the push step for the surrounding code.
-- `read` at line 26 through 26: `void read(float* destination, int count)`
+- `read` at line 27 through 27: `void read(float* destination, int count)`
   Runs the read step for the surrounding code.
-- `~TypePAlphaAudioProcessor` at line 52 through 52: `~TypePAlphaAudioProcessor() override = default`
+- `~TypePAlphaAudioProcessor` at line 53 through 53: `~TypePAlphaAudioProcessor() override = default`
   Destroys the object.
-- `prepareToPlay` at line 54 through 54: `void prepareToPlay(double sampleRate, int samplesPerBlock) override`
+- `prepareToPlay` at line 55 through 55: `void prepareToPlay(double sampleRate, int samplesPerBlock) override`
   Resets the engine, sizes the rate bridge and buffers, and syncs the parameters.
-- `releaseResources` at line 55 through 55: `void releaseResources() override`
+- `releaseResources` at line 56 through 56: `void releaseResources() override`
   Releases every engine voice.
-- `isBusesLayoutSupported` at line 56 through 56: `bool isBusesLayoutSupported(const BusesLayout& layouts) const override`
+- `isBusesLayoutSupported` at line 57 through 57: `bool isBusesLayoutSupported(const BusesLayout& layouts) const override`
   Accepts a disabled input and a mono or stereo output.
-- `processBlock` at line 58 through 58: `void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) override`
+- `processBlock` at line 59 through 59: `void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) override`
   Runs the host block through the 48 kHz core path or the rate bridge.
-- `createEditor` at line 60 through 60: `juce::AudioProcessorEditor* createEditor() override`
+- `createEditor` at line 61 through 61: `juce::AudioProcessorEditor* createEditor() override`
   Creates the plugin editor.
-- `hasEditor` at line 61 through 61: `bool hasEditor() const override`
+- `hasEditor` at line 62 through 62: `bool hasEditor() const override`
   Tests whether the the editor.
-- `getName` at line 63 through 63: `const juce::String getName() const override`
+- `getName` at line 64 through 64: `const juce::String getName() const override`
   Reads the name.
-- `acceptsMidi` at line 64 through 64: `bool acceptsMidi() const override`
+- `acceptsMidi` at line 65 through 65: `bool acceptsMidi() const override`
   Tests the accepts MIDI condition.
-- `producesMidi` at line 65 through 65: `bool producesMidi() const override`
+- `producesMidi` at line 66 through 66: `bool producesMidi() const override`
   Tests the produces MIDI condition.
-- `isMidiEffect` at line 66 through 66: `bool isMidiEffect() const override`
+- `isMidiEffect` at line 67 through 67: `bool isMidiEffect() const override`
   Tests whether the the MIDI effect.
-- `getTailLengthSeconds` at line 67 through 67: `double getTailLengthSeconds() const override`
+- `getTailLengthSeconds` at line 68 through 68: `double getTailLengthSeconds() const override`
   Reads the tail length seconds.
-- `getNumPrograms` at line 69 through 69: `int getNumPrograms() override`
+- `getNumPrograms` at line 70 through 70: `int getNumPrograms() override`
   Reads the num programs.
-- `getCurrentProgram` at line 70 through 70: `int getCurrentProgram() override`
+- `getCurrentProgram` at line 71 through 71: `int getCurrentProgram() override`
   Reads the current program.
-- `setCurrentProgram` at line 71 through 71: `void setCurrentProgram(int) override`
+- `setCurrentProgram` at line 72 through 72: `void setCurrentProgram(int) override`
   Writes the current program.
-- `getProgramName` at line 72 through 72: `const juce::String getProgramName(int) override`
+- `getProgramName` at line 73 through 73: `const juce::String getProgramName(int) override`
   Reads the program name.
-- `changeProgramName` at line 73 through 73: `void changeProgramName(int, const juce::String&) override`
+- `changeProgramName` at line 74 through 74: `void changeProgramName(int, const juce::String&) override`
   Runs the change program name step for the surrounding code.
-- `getStateInformation` at line 75 through 75: `void getStateInformation(juce::MemoryBlock& destData) override`
+- `getStateInformation` at line 76 through 76: `void getStateInformation(juce::MemoryBlock& destData) override`
   Serialises the APVTS, names, UI state, routing and library snapshot.
-- `setStateInformation` at line 76 through 76: `void setStateInformation(const void* data, int sizeInBytes) override`
+- `setStateInformation` at line 77 through 77: `void setStateInformation(const void* data, int sizeInBytes) override`
   Restores the project state and migrates older versions.
-- `ensureLibraryLoaded` at line 78 through 78: `void ensureLibraryLoaded()`
+- `ensureLibraryLoaded` at line 79 through 79: `void ensureLibraryLoaded()`
   Loads the shared library once.
-- `resetPhaseMaps` at line 79 through 79: `void resetPhaseMaps()`
+- `resetPhaseMaps` at line 80 through 80: `void resetPhaseMaps()`
   Clears the phase-map, LFO and envelope pools.
-- `saveLibrary` at line 80 through 80: `LibrarySaveResult saveLibrary()`
+- `saveLibrary` at line 81 through 81: `LibrarySaveResult saveLibrary()`
   Runs the locked read-merge-write of the shared library.
-- `libraryFile` at line 81 through 81: `juce::File libraryFile() const`
+- `libraryFile` at line 82 through 82: `juce::File libraryFile() const`
   Returns the shared library path.
-- `setLibraryFileForTesting` at line 82 through 85: `void setLibraryFileForTesting(const juce::File& file)`
+- `setLibraryFileForTesting` at line 83 through 86: `void setLibraryFileForTesting(const juce::File& file)`
   Writes the library file for testing.
-- `parameters` at line 87 through 87: `juce::AudioProcessorValueTreeState& parameters()`
+- `parameters` at line 88 through 88: `juce::AudioProcessorValueTreeState& parameters()`
   Returns the parameters value.
-- `presets` at line 88 through 88: `p1::PresetStore& presets()`
+- `presets` at line 89 through 89: `p1::PresetStore& presets()`
   Returns the presets value.
-- `presets` at line 89 through 89: `const p1::PresetStore& presets() const`
+- `presets` at line 90 through 90: `const p1::PresetStore& presets() const`
   Returns the presets value.
-- `readOutputScope` at line 91 through 91: `void readOutputScope(float* destination, int count)`
+- `readOutputScope` at line 92 through 92: `void readOutputScope(float* destination, int count)`
   Reads the output scope.
-- `readTapScope` at line 92 through 92: `void readTapScope(int channel, float* destination, int count)`
+- `readTapScope` at line 93 through 93: `void readTapScope(int channel, float* destination, int count)`
   Reads the tap scope.
-- `specMorph` at line 95 through 95: `double specMorph(int op, int part) const`
+- `specMorph` at line 96 through 96: `double specMorph(int op, int part) const`
   The live morph for an operator and part, 0 to 1, or -1 when the operator has not read the bank since the reset.
-- `phaseMap` at line 96 through 96: `bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const`
+- `phaseMap` at line 97 through 97: `bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const`
   Reads the current phase-map snapshot for the editor.
-- `getPatchName` at line 98 through 98: `juce::String getPatchName() const`
+- `tempoBpm` at line 101 through 101: `double tempoBpm() const`
+  The tempo the engine used on the last block, and its source: 0 none, 1 host, 2 MIDI clock, 3 manual. The header shows both.
+- `tempoSource` at line 102 through 102: `int tempoSource() const`
+  Returns the tempo source value.
+- `getPatchName` at line 104 through 104: `juce::String getPatchName() const`
   Reads the patch name.
-- `setPatchName` at line 99 through 99: `void setPatchName(const juce::String& name)`
+- `setPatchName` at line 105 through 105: `void setPatchName(const juce::String& name)`
   Writes the patch name.
-- `getPartName` at line 100 through 100: `juce::String getPartName(int part) const`
+- `getPartName` at line 106 through 106: `juce::String getPartName(int part) const`
   Reads the part name.
-- `setPartName` at line 101 through 101: `void setPartName(int part, const juce::String& name)`
+- `setPartName` at line 107 through 107: `void setPartName(int part, const juce::String& name)`
   Writes the part name.
-- `getMacroName` at line 102 through 102: `juce::String getMacroName(int index) const`
+- `getMacroName` at line 108 through 108: `juce::String getMacroName(int index) const`
   Reads the macro name.
-- `setMacroName` at line 103 through 103: `void setMacroName(int index, const juce::String& name)`
+- `setMacroName` at line 109 through 109: `void setMacroName(int index, const juce::String& name)`
   Writes the macro name.
-- `macroEffectiveValue` at line 104 through 104: `double macroEffectiveValue(int index) const`
+- `macroEffectiveValue` at line 110 through 110: `double macroEffectiveValue(int index) const`
   Returns the macro effective value value.
-- `macroFeedback` at line 113 through 113: `MacroFeedback macroFeedback(int index) const`
+- `macroFeedback` at line 119 through 119: `MacroFeedback macroFeedback(int index) const`
   Returns the macro feedback value.
-- `getUiActivePart` at line 114 through 114: `int getUiActivePart() const`
+- `getUiActivePart` at line 120 through 120: `int getUiActivePart() const`
   Reads the UI active part.
-- `setUiActivePart` at line 115 through 115: `void setUiActivePart(int part)`
+- `setUiActivePart` at line 121 through 121: `void setUiActivePart(int part)`
   Writes the UI active part.
-- `getUiPage` at line 116 through 116: `int getUiPage() const`
+- `getUiPage` at line 122 through 122: `int getUiPage() const`
   Reads the UI page.
-- `setUiPage` at line 117 through 120: `void setUiPage(int page)`
+- `setUiPage` at line 123 through 126: `void setUiPage(int page)`
   Writes the UI page.
-- `createLayout` at line 123 through 123: `static juce::AudioProcessorValueTreeState::ParameterLayout createLayout()`
+- `createLayout` at line 129 through 129: `static juce::AudioProcessorValueTreeState::ParameterLayout createLayout()`
   Creates the layout.
-- `feedMessage` at line 124 through 124: `static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)`
+- `feedMessage` at line 130 through 130: `static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)`
   Feeds the message.
-- `syncParams` at line 125 through 125: `void syncParams()`
+- `syncParams` at line 131 through 131: `void syncParams()`
   Writes the changed APVTS values to the engine.
-- `syncMacros` at line 126 through 126: `void syncMacros()`
+- `syncMacros` at line 132 through 132: `void syncMacros()`
   Resolves the six macros to destination offsets and writes the effective values.
-- `renderCore` at line 127 through 127: `void renderCore(int32_t* out, int frames)`
+- `updateTempo` at line 134 through 134: `void updateTempo(const juce::MidiBuffer& midi, int frames)`
+  Resolve the host, clock and manual tempo and write it to the engine.
+- `renderCore` at line 135 through 135: `void renderCore(int32_t* out, int frames)`
   Renders one core chunk through the engine interface.
-- `pushTapScopes` at line 128 through 128: `void pushTapScopes(p1::Engine& engine, int frames)`
+- `pushTapScopes` at line 136 through 136: `void pushTapScopes(p1::Engine& engine, int frames)`
   Copies the ten engine tap buffers into the scope rings.
-- `publishMorph` at line 129 through 129: `void publishMorph(p1::Engine& engine)`
+- `publishMorph` at line 137 through 137: `void publishMorph(p1::Engine& engine)`
   Publishes the eight live spectral morphs.
-- `publishPhaseMaps` at line 130 through 130: `void publishPhaseMaps(p1::Engine& engine)`
+- `publishPhaseMaps` at line 138 through 138: `void publishPhaseMaps(p1::Engine& engine)`
   Publishes the eight phase-map snapshots through the three-buffer handoff.
-- `feedScheduled` at line 131 through 131: `void feedScheduled(int64_t limit)`
+- `feedScheduled` at line 139 through 139: `void feedScheduled(int64_t limit)`
   Feeds the scheduled MIDI events whose core frame is before the limit.
-- `flushDeferred` at line 132 through 132: `void flushDeferred()`
+- `flushDeferred` at line 140 through 140: `void flushDeferred()`
   Feeds the note-offs that waited for the chunk to render.
-- `coreChunk` at line 133 through 133: `static void coreChunk(void* context, p1::Engine& engine, int frames)`
+- `coreChunk` at line 141 through 141: `static void coreChunk(void* context, p1::Engine& engine, int frames)`
   Runs the per-core-chunk MIDI, tap and snapshot work.
+
+### `plugin/juce/TempoTracker.h`
+
+- `reset` at line 19 through 27: `void reset(double manual = kTempoDefault)`
+  Restore the tracker to the manual value with no host or clock source.
+- `setManual` at line 30 through 34: `void setManual(double bpm)`
+  The BPM the header knob holds.
+- `setManualSource` at line 37 through 37: `void setManualSource(bool manual)`
+  The header switch. True forces the manual value over the host.
+- `setHostBpm` at line 40 through 44: `void setHostBpm(double bpm)`
+  The host playhead's tempo, when it reports one.
+- `resetClock` at line 48 through 53: `void resetClock(double now)`
+  A start or continue rewinds the clock window. The first clock after it is only a reference point, not a measured interval.
+- `observeClock` at line 57 through 72: `void observeClock(double now)`
+  `now` is in seconds and is the estimated arrival time of the clock tick. 24 clocks make a quarter note, so the instantaneous tempo is 2.5 / dt.
+- `bpm` at line 74 through 83: `double bpm(double now) const`
+  Returns the bpm value.
+- `source` at line 86 through 95: `int source(double now) const`
+  0 none, 1 host, 2 MIDI clock, 3 manual.
 
 ### `plugin/juce/VolumeLaw.h`
 
@@ -3140,6 +3231,33 @@ paths in depth.
 - `main` at line 29 through 86: `int main()`
   Runs the test or tool entry point.
 
+### `plugin/tests/fixed_operator.cpp`
+
+- `check` at line 22 through 27: `void check(bool ok, const char* what)`
+  Records a test assertion.
+- `param_id` at line 29 through 36: `uint32_t param_id(const char* name)`
+  Returns the param id value.
+- `set_param` at line 38 through 47: `bool set_param(p1::Engine& engine, const char* name, int32_t value)`
+  Writes the param.
+- `base` at line 49 through 80: `bool base(p1::Engine& engine)`
+  Tests the base condition.
+- `fixed_op` at line 82 through 88: `bool fixed_op(p1::Engine& engine, int32_t hz)`
+  Tests the fixed op condition.
+- `render` at line 90 through 97: `std::vector<int32_t> render(p1::Engine& engine, uint32_t note)`
+  Returns the render value.
+- `positive_crossings` at line 99 through 109: `double positive_crossings(const std::vector<int32_t>& stereo, int from, int to)`
+  Returns the positive crossings value.
+- `rms` at line 111 through 119: `double rms(const std::vector<int32_t>& stereo, int from, int to)`
+  Returns the RMS value.
+- `peak_to_peak` at line 121 through 131: `double peak_to_peak(const std::vector<int32_t>& stereo, int from, int to)`
+  Returns the peak to peak value.
+- `tap_mean` at line 133 through 142: `double tap_mean(p1::Engine& engine, uint32_t channel)`
+  Returns the tap mean value.
+- `difference` at line 144 through 152: `double difference(const std::vector<int32_t>& a, const std::vector<int32_t>& b)`
+  Returns the difference value.
+- `main` at line 156 through 260: `int main()`
+  Runs the test or tool entry point.
+
 ### `plugin/tests/lfo_fades.cpp`
 
 - `check` at line 31 through 36: `void check(bool ok, const char* what)`
@@ -3332,7 +3450,7 @@ paths in depth.
   Renders the reference.
 - `matches` at line 58 through 71: `bool matches(const juce::AudioBuffer<float>& buffer, const int32_t* reference, int frames)`
   Compares a rendered result with its reference.
-- `main` at line 75 through 1104: `int main()`
+- `main` at line 75 through 1105: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/plugin_stability.cpp`
@@ -3343,7 +3461,7 @@ paths in depth.
   Returns the render value.
 - `setAll` at line 51 through 61: `void setAll(TypePAlphaAudioProcessor& processor, bool maximum)`
   Writes the all.
-- `main` at line 65 through 256: `int main()`
+- `main` at line 65 through 273: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/preset_smoke.cpp`
@@ -3426,6 +3544,30 @@ paths in depth.
 - `generateWide` at line 173 through 197: `void generateWide(int16_t *out, const int32_t *levels, int first, int size, int shift)`
   A 64-harmonic spectrum with seven mips (64, 32, 16, 8, 4, 2, 1). This is the production layout. The bench keeps a local copy so the 512-sample comparison does not depend on the engine build.
 - `main` at line 201 through 265: `int main()`
+  Runs the test or tool entry point.
+
+### `plugin/tests/tempo_sync.cpp`
+
+- `check` at line 23 through 28: `void check(bool ok, const char* what)`
+  Records a test assertion.
+- `param_id` at line 30 through 37: `uint32_t param_id(const char* name)`
+  Returns the param id value.
+- `set_param` at line 39 through 48: `bool set_param(p1::Engine& engine, const char* name, int32_t value)`
+  Writes the param.
+- `base` at line 50 through 83: `bool base(p1::Engine& engine)`
+  Tests the base condition.
+- `render` at line 85 through 96: `std::vector<int32_t> render(p1::Engine& engine, double bpm, int division)`
+  Returns the render value.
+- `envelope_rate` at line 100 through 130: `double envelope_rate(const std::vector<int32_t>& stereo)`
+  The amplitude envelope of a unipolar tremolo is a raised sine. Count its upward midpoint crossings over the settled part of the render.
+- `main` at line 134 through 192: `int main()`
+  Runs the test or tool entry point.
+
+### `plugin/tests/tempo_tracker.cpp`
+
+- `check` at line 13 through 18: `void check(bool ok, const char* what)`
+  Records a test assertion.
+- `main` at line 22 through 73: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/ui_frame_bench.cpp`
@@ -3693,117 +3835,125 @@ paths in depth.
   Builds the operator parameter id for `_phase_lfo_`.
 - `opPhaseEnv` at line 177 through 180: `inline juce::String opPhaseEnv(int op, const char* field, int part)`
   Builds the operator parameter id for `_phase_env_`.
-- `opSpecA` at line 182 through 185: `inline juce::String opSpecA(int op, int harmonic, int part)`
+- `opLfoField` at line 183 through 188: `inline juce::String opLfoField(int op, const char* group, const char* field, int part)`
+  The sync switch and division of one operator LFO. `group` is the parameter stem: trem, fblfo, dlfo, spec_lfo or phase_lfo.
+- `opPhaseClock` at line 189 through 195: `inline juce::String opPhaseClock(int op, const char* clock, const char* field, int part)`
+  Returns the `op` parameter id with the part suffix.
+- `opSpecA` at line 197 through 200: `inline juce::String opSpecA(int op, int harmonic, int part)`
   Builds the operator parameter id for `_spec_a`.
-- `opSpecB` at line 186 through 189: `inline juce::String opSpecB(int op, int harmonic, int part)`
+- `opSpecB` at line 201 through 204: `inline juce::String opSpecB(int op, int harmonic, int part)`
   Builds the operator parameter id for `_spec_b`.
-- `opSpecMorph` at line 190 through 193: `inline juce::String opSpecMorph(int op, int part)`
+- `opSpecMorph` at line 205 through 208: `inline juce::String opSpecMorph(int op, int part)`
   Builds the operator parameter id for `_spec_morph`.
-- `opSpecRangeA` at line 194 through 197: `inline juce::String opSpecRangeA(int op, int part)`
+- `opSpecRangeA` at line 209 through 212: `inline juce::String opSpecRangeA(int op, int part)`
   Builds the operator parameter id for `_spec_range_a`.
-- `opSpecRangeB` at line 198 through 201: `inline juce::String opSpecRangeB(int op, int part)`
+- `opSpecRangeB` at line 213 through 216: `inline juce::String opSpecRangeB(int op, int part)`
   Builds the operator parameter id for `_spec_range_b`.
-- `opSpecEnvRate` at line 202 through 205: `inline juce::String opSpecEnvRate(int op, int index, int part)`
+- `opSpecEnvRate` at line 217 through 220: `inline juce::String opSpecEnvRate(int op, int index, int part)`
   Builds the operator parameter id for `_spec_env_r`.
-- `opSpecEnvLevel` at line 206 through 209: `inline juce::String opSpecEnvLevel(int op, int index, int part)`
+- `opSpecEnvLevel` at line 221 through 224: `inline juce::String opSpecEnvLevel(int op, int index, int part)`
   Builds the operator parameter id for `_spec_env_l`.
-- `opSpecEnvOn` at line 210 through 213: `inline juce::String opSpecEnvOn(int op, int part)`
+- `opSpecEnvOn` at line 225 through 228: `inline juce::String opSpecEnvOn(int op, int part)`
   Builds the operator parameter id for `_spec_env_on`.
-- `opSpecEnvRelRate` at line 214 through 217: `inline juce::String opSpecEnvRelRate(int op, int part)`
+- `opSpecEnvRelRate` at line 229 through 232: `inline juce::String opSpecEnvRelRate(int op, int part)`
   Builds the operator parameter id for `_spec_env_relr`.
-- `opSpecEnvRelLevel` at line 218 through 221: `inline juce::String opSpecEnvRelLevel(int op, int part)`
+- `opSpecEnvRelLevel` at line 233 through 236: `inline juce::String opSpecEnvRelLevel(int op, int part)`
   Builds the operator parameter id for `_spec_env_rell`.
-- `opSpecEnvMode` at line 222 through 225: `inline juce::String opSpecEnvMode(int op, int part)`
+- `opSpecEnvMode` at line 237 through 240: `inline juce::String opSpecEnvMode(int op, int part)`
   Builds the operator parameter id for `_spec_env_mode`.
-- `opSpecLfoRate` at line 226 through 229: `inline juce::String opSpecLfoRate(int op, int part)`
+- `opSpecLfoRate` at line 241 through 244: `inline juce::String opSpecLfoRate(int op, int part)`
   Builds the operator parameter id for `_spec_lfo_rate`.
-- `opSpecLfoDepth` at line 230 through 233: `inline juce::String opSpecLfoDepth(int op, int part)`
+- `opSpecLfoDepth` at line 245 through 248: `inline juce::String opSpecLfoDepth(int op, int part)`
   Builds the operator parameter id for `_spec_lfo_depth`.
-- `opSpecLfoWave` at line 234 through 237: `inline juce::String opSpecLfoWave(int op, int part)`
+- `opSpecLfoWave` at line 249 through 252: `inline juce::String opSpecLfoWave(int op, int part)`
   Builds the operator parameter id for `_spec_lfo_wave`.
-- `opSpecLfoMode` at line 238 through 241: `inline juce::String opSpecLfoMode(int op, int part)`
+- `opSpecLfoMode` at line 253 through 256: `inline juce::String opSpecLfoMode(int op, int part)`
   Builds the operator parameter id for `_spec_lfo_mode`.
-- `opSpecLfoRateFade` at line 242 through 245: `inline juce::String opSpecLfoRateFade(int op, int part)`
+- `opSpecLfoRateFade` at line 257 through 260: `inline juce::String opSpecLfoRateFade(int op, int part)`
   Builds the operator parameter id for `_spec_lfo_rate_fade`.
-- `opSpecLfoDepthFade` at line 246 through 249: `inline juce::String opSpecLfoDepthFade(int op, int part)`
+- `opSpecLfoDepthFade` at line 261 through 264: `inline juce::String opSpecLfoDepthFade(int op, int part)`
   Builds the operator parameter id for `_spec_lfo_depth_fade`.
-- `opEnv` at line 251 through 258: `inline juce::String opEnv(int op, const char* field, int part)`
+- `opEnv` at line 266 through 273: `inline juce::String opEnv(int op, const char* field, int part)`
   Returns the `attack` parameter id with the part suffix.
-- `opFeedbackRate` at line 260 through 264: `inline juce::String opFeedbackRate(int op, int index, int part)`
+- `opFeedbackRate` at line 275 through 279: `inline juce::String opFeedbackRate(int op, int index, int part)`
   Returns the op feedback rate value.
-- `opFeedbackLevel` at line 265 through 269: `inline juce::String opFeedbackLevel(int op, int index, int part)`
+- `opFeedbackLevel` at line 280 through 284: `inline juce::String opFeedbackLevel(int op, int index, int part)`
   Returns the op feedback level value.
-- `opFeedbackRelRate` at line 270 through 273: `inline juce::String opFeedbackRelRate(int op, int part)`
+- `opFeedbackRelRate` at line 285 through 288: `inline juce::String opFeedbackRelRate(int op, int part)`
   Returns the op feedback rel rate value.
-- `opFeedbackRelLevel` at line 274 through 277: `inline juce::String opFeedbackRelLevel(int op, int part)`
+- `opFeedbackRelLevel` at line 289 through 292: `inline juce::String opFeedbackRelLevel(int op, int part)`
   Returns the op feedback rel level value.
-- `opFeedbackMode` at line 278 through 281: `inline juce::String opFeedbackMode(int op, int part)`
+- `opFeedbackMode` at line 293 through 296: `inline juce::String opFeedbackMode(int op, int part)`
   Returns the op feedback mode value.
-- `pitchRate` at line 283 through 283: `inline juce::String pitchRate(int part)`
+- `pitchRate` at line 298 through 298: `inline juce::String pitchRate(int part)`
   Returns the `pitch_rate` parameter id with the part suffix.
-- `pitchDepth` at line 284 through 284: `inline juce::String pitchDepth(int part)`
+- `pitchDepth` at line 299 through 299: `inline juce::String pitchDepth(int part)`
   Returns the `pitch_depth` parameter id with the part suffix.
-- `pitchWave` at line 285 through 285: `inline juce::String pitchWave(int part)`
+- `pitchWave` at line 300 through 300: `inline juce::String pitchWave(int part)`
   Returns the `pitch_wave` parameter id with the part suffix.
-- `pitchMode` at line 286 through 286: `inline juce::String pitchMode(int part)`
+- `pitchMode` at line 301 through 301: `inline juce::String pitchMode(int part)`
   Returns the `pitch_mode` parameter id with the part suffix.
-- `pitchRateFade` at line 287 through 290: `inline juce::String pitchRateFade(int part)`
+- `pitchRateFade` at line 302 through 305: `inline juce::String pitchRateFade(int part)`
   Returns the `pitch_rate_fade` parameter id with the part suffix.
-- `pitchDepthFade` at line 291 through 294: `inline juce::String pitchDepthFade(int part)`
+- `pitchDepthFade` at line 306 through 309: `inline juce::String pitchDepthFade(int part)`
   Returns the `pitch_depth_fade` parameter id with the part suffix.
-- `pitchEnvOn` at line 295 through 295: `inline juce::String pitchEnvOn(int part)`
+- `pitchSync` at line 310 through 310: `inline juce::String pitchSync(int part)`
+  Returns the `pitch_sync` parameter id with the part suffix.
+- `pitchDivision` at line 311 through 314: `inline juce::String pitchDivision(int part)`
+  Returns the `pitch_division` parameter id with the part suffix.
+- `pitchEnvOn` at line 315 through 315: `inline juce::String pitchEnvOn(int part)`
   Returns the `penv_on` parameter id with the part suffix.
-- `pitchEnvRate` at line 296 through 299: `inline juce::String pitchEnvRate(int index, int part)`
+- `pitchEnvRate` at line 316 through 319: `inline juce::String pitchEnvRate(int index, int part)`
   Returns the `penv_r` parameter id with the part suffix.
-- `pitchEnvLevel` at line 300 through 303: `inline juce::String pitchEnvLevel(int index, int part)`
+- `pitchEnvLevel` at line 320 through 323: `inline juce::String pitchEnvLevel(int index, int part)`
   Returns the `penv_l` parameter id with the part suffix.
-- `pitchEnvRelRate` at line 304 through 307: `inline juce::String pitchEnvRelRate(int part)`
+- `pitchEnvRelRate` at line 324 through 327: `inline juce::String pitchEnvRelRate(int part)`
   Returns the `penv_relr` parameter id with the part suffix.
-- `pitchEnvRelLevel` at line 308 through 311: `inline juce::String pitchEnvRelLevel(int part)`
+- `pitchEnvRelLevel` at line 328 through 331: `inline juce::String pitchEnvRelLevel(int part)`
   Returns the `penv_rell` parameter id with the part suffix.
-- `pitchEnvMode` at line 312 through 312: `inline juce::String pitchEnvMode(int part)`
+- `pitchEnvMode` at line 332 through 332: `inline juce::String pitchEnvMode(int part)`
   Returns the `penv_mode` parameter id with the part suffix.
-- `filterCutoff` at line 314 through 314: `inline juce::String filterCutoff(int part)`
+- `filterCutoff` at line 334 through 334: `inline juce::String filterCutoff(int part)`
   Returns the `cutoff` parameter id with the part suffix.
-- `filterRes` at line 315 through 315: `inline juce::String filterRes(int part)`
+- `filterRes` at line 335 through 335: `inline juce::String filterRes(int part)`
   Returns the `res` parameter id with the part suffix.
-- `filterType` at line 316 through 316: `inline juce::String filterType(int part)`
+- `filterType` at line 336 through 336: `inline juce::String filterType(int part)`
   Returns the `filter_type` parameter id with the part suffix.
-- `filterOn` at line 317 through 317: `inline juce::String filterOn(int part)`
+- `filterOn` at line 337 through 337: `inline juce::String filterOn(int part)`
   Returns the `filter_on` parameter id with the part suffix.
-- `ringOn` at line 319 through 322: `inline juce::String ringOn(int pair, int part)`
+- `ringOn` at line 339 through 342: `inline juce::String ringOn(int pair, int part)`
   Returns the `ring` parameter id with the part suffix.
-- `ringLevel` at line 324 through 327: `inline juce::String ringLevel(int pair, int part)`
+- `ringLevel` at line 344 through 347: `inline juce::String ringLevel(int pair, int part)`
   Returns the `ring` parameter id with the part suffix.
-- `carrierOut` at line 329 through 332: `inline juce::String carrierOut(int op, int part)`
+- `carrierOut` at line 349 through 352: `inline juce::String carrierOut(int op, int part)`
   Returns the `car` parameter id with the part suffix.
-- `filterEnvOn` at line 333 through 333: `inline juce::String filterEnvOn(int part)`
+- `filterEnvOn` at line 353 through 353: `inline juce::String filterEnvOn(int part)`
   Returns the `fenv_on` parameter id with the part suffix.
-- `filterEnvRelRate` at line 334 through 337: `inline juce::String filterEnvRelRate(int part)`
+- `filterEnvRelRate` at line 354 through 357: `inline juce::String filterEnvRelRate(int part)`
   Returns the `fenv_relr` parameter id with the part suffix.
-- `filterEnvRelLevel` at line 338 through 341: `inline juce::String filterEnvRelLevel(int part)`
+- `filterEnvRelLevel` at line 358 through 361: `inline juce::String filterEnvRelLevel(int part)`
   Returns the `fenv_rell` parameter id with the part suffix.
-- `filterEnvMode` at line 342 through 342: `inline juce::String filterEnvMode(int part)`
+- `filterEnvMode` at line 362 through 362: `inline juce::String filterEnvMode(int part)`
   Returns the `fenv_mode` parameter id with the part suffix.
-- `filterRate` at line 343 through 346: `inline juce::String filterRate(int index, int part)`
+- `filterRate` at line 363 through 366: `inline juce::String filterRate(int index, int part)`
   Returns the `fenv_r` parameter id with the part suffix.
-- `filterLevel` at line 347 through 350: `inline juce::String filterLevel(int index, int part)`
+- `filterLevel` at line 367 through 370: `inline juce::String filterLevel(int index, int part)`
   Returns the `fenv_l` parameter id with the part suffix.
-- `followTargets` at line 359 through 401: `inline std::array<FollowTarget, 19> followTargets(int part)`
+- `followTargets` at line 379 through 421: `inline std::array<FollowTarget, 19> followTargets(int part)`
   Returns the `op1_level_ks_lo` parameter id with the part suffix.
-- `macroValue` at line 403 through 406: `inline juce::String macroValue(int index)`
+- `macroValue` at line 423 through 426: `inline juce::String macroValue(int index)`
   Returns the macro value value.
-- `macroMidi` at line 408 through 411: `inline juce::String macroMidi(int index)`
+- `macroMidi` at line 428 through 431: `inline juce::String macroMidi(int index)`
   Returns the macro MIDI value.
-- `macroMidiRange` at line 413 through 416: `inline juce::String macroMidiRange(int index)`
+- `macroMidiRange` at line 433 through 436: `inline juce::String macroMidiRange(int index)`
   Returns the macro MIDI range value.
-- `macroTarget` at line 418 through 421: `inline juce::String macroTarget(int index, int destination)`
+- `macroTarget` at line 438 through 441: `inline juce::String macroTarget(int index, int destination)`
   Returns the macro target value.
-- `macroRange` at line 423 through 426: `inline juce::String macroRange(int index, int destination)`
+- `macroRange` at line 443 through 446: `inline juce::String macroRange(int index, int destination)`
   Returns the macro range value.
-- `waveNames` at line 428 through 433: `inline juce::StringArray waveNames()`
+- `waveNames` at line 448 through 453: `inline juce::StringArray waveNames()`
   Returns the wave names value.
-- `lfoWaveNames` at line 435 through 438: `inline juce::StringArray lfoWaveNames()`
+- `lfoWaveNames` at line 455 through 458: `inline juce::StringArray lfoWaveNames()`
   Returns the LFO wave names value.
 
 ### `plugin/ui/SpectrumAnalysis.cpp`
@@ -3894,223 +4044,223 @@ paths in depth.
 
 - `knobLookAndFeel` at line 17 through 21: `KnobLookAndFeel& knobLookAndFeel()`
   Returns the knob look and feel value.
-- `signedNumber` at line 28 through 31: `juce::String signedNumber(int value)`
+- `signedNumber` at line 36 through 39: `juce::String signedNumber(int value)`
   Returns the signed number value.
-- `snapRatio` at line 33 through 46: `int32_t snapRatio(int32_t value)`
+- `snapRatio` at line 41 through 54: `int32_t snapRatio(int32_t value)`
   Returns the snap ratio value.
-- `stepRatioDetent` at line 51 through 65: `int32_t stepRatioDetent(int32_t value, int dir)`
+- `stepRatioDetent` at line 59 through 73: `int32_t stepRatioDetent(int32_t value, int dir)`
   The detent one step above (dir > 0) or one step below the current value. An off-detent value moves to the neighbour on that side, so a typed 1.37 followed by an up-arrow lands on 1.41 rather than 1.50.
-- `notePair` at line 67 through 72: `juce::String notePair(int note)`
+- `notePair` at line 75 through 80: `juce::String notePair(int note)`
   Returns the note pair value.
-- `percentage` at line 74 through 84: `juce::String percentage(const P1ParamSpec& spec, double value, bool inverse)`
+- `percentage` at line 82 through 92: `juce::String percentage(const P1ParamSpec& spec, double value, bool inverse)`
   Returns the percentage value.
-- `findSpec` at line 88 through 95: `const P1ParamSpec* findSpec(const juce::String& id)`
+- `findSpec` at line 96 through 103: `const P1ParamSpec* findSpec(const juce::String& id)`
   Finds the spec.
-- `volumeText` at line 97 through 104: `juce::String volumeText(int position)`
+- `volumeText` at line 105 through 112: `juce::String volumeText(int position)`
   The master volume fader position as dB text, and back. The law is in VolumeLaw.h, which the processor and the header slider share.
-- `volumePositionFromText` at line 106 through 119: `int volumePositionFromText(const juce::String& text)`
+- `volumePositionFromText` at line 114 through 127: `int volumePositionFromText(const juce::String& text)`
   Returns the volume position from text value.
-- `formatParamValue` at line 121 through 224: `juce::String formatParamValue(const P1ParamSpec& spec, double value)`
+- `formatParamValue` at line 129 through 235: `juce::String formatParamValue(const P1ParamSpec& spec, double value)`
   Formats the param value.
-- `formatParamValuePlain` at line 226 through 239: `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)`
+- `formatParamValuePlain` at line 237 through 250: `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)`
   The same value without its unit, for the effective value beside a stored one.
-- `parseParamValue` at line 241 through 340: `double parseParamValue(const P1ParamSpec& spec, const juce::String& text)`
+- `parseParamValue` at line 252 through 358: `double parseParamValue(const P1ParamSpec& spec, const juce::String& text)`
   Parses the param value.
-- `ParamValueLabel` at line 342 through 345: `ParamValueLabel::ParamValueLabel() : storedColour_(juce::Colours::white), effectiveColour_(juce::Colours::white)`
+- `ParamValueLabel` at line 360 through 363: `ParamValueLabel::ParamValueLabel() : storedColour_(juce::Colours::white), effectiveColour_(juce::Colours::white)`
   Returns the param value label value.
-- `setStoredColour` at line 347 through 354: `void ParamValueLabel::setStoredColour(juce::Colour colour)`
+- `setStoredColour` at line 365 through 372: `void ParamValueLabel::setStoredColour(juce::Colour colour)`
   Writes the stored colour.
-- `setEffectiveText` at line 356 through 364: `void ParamValueLabel::setEffectiveText(const juce::String& text, juce::Colour colour)`
+- `setEffectiveText` at line 374 through 382: `void ParamValueLabel::setEffectiveText(const juce::String& text, juce::Colour colour)`
   Writes the effective text.
-- `paint` at line 366 through 404: `void ParamValueLabel::paint(juce::Graphics& g)`
+- `paint` at line 384 through 422: `void ParamValueLabel::paint(juce::Graphics& g)`
   Draws the component.
-- `ParamKnob` at line 406 through 464: `ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label, float dialSize, float labelSize) : state_(state), paramID_(std::move(paramID)), dialSize_(dialSize), labelSize_(labelSize)`
+- `ParamKnob` at line 424 through 482: `ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label, float dialSize, float labelSize) : state_(state), paramID_(std::move(paramID)), dialSize_(dialSize), labelSize_(labelSize)`
   Returns the param knob value.
-- `~ParamKnob` at line 466 through 469: `ParamKnob::~ParamKnob()`
+- `~ParamKnob` at line 484 through 487: `ParamKnob::~ParamKnob()`
   Destroys the object.
-- `mouseWheelMove` at line 471 through 503: `void ParamKnob::KnobSlider::mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel)`
+- `mouseWheelMove` at line 489 through 521: `void ParamKnob::KnobSlider::mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel)`
   Handles a mouse interaction.
-- `setParamID` at line 505 through 521: `void ParamKnob::setParamID(const juce::String& paramID)`
+- `setParamID` at line 523 through 539: `void ParamKnob::setParamID(const juce::String& paramID)`
   Writes the param id.
-- `setMacroFeedback` at line 523 through 533: `void ParamKnob::setMacroFeedback(bool targeted, bool hasEffective, double effective)`
+- `setMacroFeedback` at line 541 through 551: `void ParamKnob::setMacroFeedback(bool targeted, bool hasEffective, double effective)`
   Writes the macro feedback.
-- `setModArc` at line 535 through 544: `void ParamKnob::setModArc(double fraction)`
+- `setModArc` at line 553 through 562: `void ParamKnob::setModArc(double fraction)`
   Writes the mod arc.
-- `resized` at line 546 through 557: `void ParamKnob::resized()`
+- `resized` at line 564 through 575: `void ParamKnob::resized()`
   Lays out the child components.
-- `paint` at line 559 through 559: `void ParamKnob::paint(juce::Graphics&)`
+- `paint` at line 577 through 577: `void ParamKnob::paint(juce::Graphics&)`
   Draws the component.
-- `updateValueText` at line 561 through 567: `void ParamKnob::updateValueText()`
+- `updateValueText` at line 579 through 591: `void ParamKnob::updateValueText()`
   Updates the value text.
-- `refreshValueDisplay` at line 569 through 580: `void ParamKnob::refreshValueDisplay()`
+- `refreshValueDisplay` at line 593 through 604: `void ParamKnob::refreshValueDisplay()`
   Refreshes the value display display.
-- `isRatio` at line 582 through 585: `bool ParamKnob::isRatio() const`
+- `isRatio` at line 606 through 609: `bool ParamKnob::isRatio() const`
   Tests whether the the ratio.
-- `snapValue` at line 587 through 597: `void ParamKnob::snapValue()`
+- `snapValue` at line 611 through 621: `void ParamKnob::snapValue()`
   Returns the snap value value.
-- `stepRatio` at line 599 through 615: `bool ParamKnob::stepRatio(const juce::KeyPress& key)`
+- `stepRatio` at line 623 through 639: `bool ParamKnob::stepRatio(const juce::KeyPress& key)`
   Tests the step ratio condition.
-- `commitValue` at line 617 through 627: `void ParamKnob::commitValue()`
+- `commitValue` at line 641 through 663: `void ParamKnob::commitValue()`
   Returns the commit value value.
-- `P1Button` at line 629 through 635: `P1Button::P1Button(const juce::String& label, bool mini) : juce::Button(label)`
+- `P1Button` at line 665 through 671: `P1Button::P1Button(const juce::String& label, bool mini) : juce::Button(label)`
   Returns the p 1 button value.
-- `paintButton` at line 637 through 651: `void P1Button::paintButton(juce::Graphics& g, bool highlighted, bool down)`
+- `paintButton` at line 673 through 687: `void P1Button::paintButton(juce::Graphics& g, bool highlighted, bool down)`
   Draws the button in its normal, highlighted and down states.
-- `P1MuteTile` at line 653 through 666: `P1MuteTile::P1MuteTile(const juce::String& label, bool muted, std::function<void(bool)> onToggle) : juce::Button(label)`
+- `P1MuteTile` at line 689 through 702: `P1MuteTile::P1MuteTile(const juce::String& label, bool muted, std::function<void(bool)> onToggle) : juce::Button(label)`
   Returns the p 1 mute tile value.
-- `paintButton` at line 668 through 682: `void P1MuteTile::paintButton(juce::Graphics& g, bool highlighted, bool)`
+- `paintButton` at line 704 through 718: `void P1MuteTile::paintButton(juce::Graphics& g, bool highlighted, bool)`
   Draws the button in its normal, highlighted and down states.
-- `P1Toggle` at line 684 through 692: `P1Toggle::P1Toggle(APVTS& state, const juce::String& paramID, const juce::String& label) : juce::Button(label), label_(label)`
+- `P1Toggle` at line 720 through 728: `P1Toggle::P1Toggle(APVTS& state, const juce::String& paramID, const juce::String& label) : juce::Button(label), label_(label)`
   Returns the p 1 toggle value.
-- `paintButton` at line 694 through 715: `void P1Toggle::paintButton(juce::Graphics& g, bool highlighted, bool)`
+- `paintButton` at line 730 through 751: `void P1Toggle::paintButton(juce::Graphics& g, bool highlighted, bool)`
   Draws the button in its normal, highlighted and down states.
-- `ParamChoice` at line 717 through 735: `ParamChoice::ParamChoice(APVTS& state, const juce::String& paramID, juce::StringArray items)`
+- `ParamChoice` at line 753 through 771: `ParamChoice::ParamChoice(APVTS& state, const juce::String& paramID, juce::StringArray items)`
   Returns the param choice value.
-- `resized` at line 737 through 740: `void ParamChoice::resized()`
+- `resized` at line 773 through 776: `void ParamChoice::resized()`
   Lays out the child components.
-- `updateFromNormalized` at line 742 through 749: `void ParamChoice::updateFromNormalized(float normalized)`
+- `updateFromNormalized` at line 778 through 785: `void ParamChoice::updateFromNormalized(float normalized)`
   Updates the from normalized.
-- `Tab` at line 751 through 758: `P1TabBar::Tab::Tab(const juce::String& label, int index, P1TabBar& owner) : juce::Button(label), index_(index), owner_(owner)`
+- `Tab` at line 787 through 794: `P1TabBar::Tab::Tab(const juce::String& label, int index, P1TabBar& owner) : juce::Button(label), index_(index), owner_(owner)`
   Returns the tab value.
-- `paintButton` at line 760 through 786: `void P1TabBar::Tab::paintButton(juce::Graphics& g, bool highlighted, bool)`
+- `paintButton` at line 796 through 822: `void P1TabBar::Tab::paintButton(juce::Graphics& g, bool highlighted, bool)`
   Draws the button in its normal, highlighted and down states.
-- `P1TabBar` at line 788 through 788: `P1TabBar::P1TabBar() = default`
+- `P1TabBar` at line 824 through 824: `P1TabBar::P1TabBar() = default`
   Returns the p 1 tab bar value.
-- `setLabels` at line 790 through 804: `void P1TabBar::setLabels(const juce::StringArray& labels)`
+- `setLabels` at line 826 through 840: `void P1TabBar::setLabels(const juce::StringArray& labels)`
   Writes the labels.
-- `setCompact` at line 806 through 813: `void P1TabBar::setCompact(bool compact)`
+- `setCompact` at line 842 through 849: `void P1TabBar::setCompact(bool compact)`
   Sets the compact flag.
-- `setActive` at line 815 through 826: `void P1TabBar::setActive(int index)`
+- `setActive` at line 851 through 862: `void P1TabBar::setActive(int index)`
   Sets the active flag.
-- `resized` at line 828 through 872: `void P1TabBar::resized()`
+- `resized` at line 864 through 908: `void P1TabBar::resized()`
   Lays out the child components.
-- `paint` at line 874 through 879: `void P1TabBar::paint(juce::Graphics& g)`
+- `paint` at line 910 through 915: `void P1TabBar::paint(juce::Graphics& g)`
   Draws the component.
-- `P1Scope` at line 881 through 884: `P1Scope::P1Scope()`
+- `P1Scope` at line 917 through 920: `P1Scope::P1Scope()`
   Returns the p 1 scope value.
-- `setSamples` at line 886 through 894: `void P1Scope::setSamples(const float* samples, int count)`
+- `setSamples` at line 922 through 930: `void P1Scope::setSamples(const float* samples, int count)`
   Writes the samples.
-- `paint` at line 896 through 929: `void P1Scope::paint(juce::Graphics& g)`
+- `paint` at line 932 through 965: `void P1Scope::paint(juce::Graphics& g)`
   Draws the component.
-- `P1Spectro` at line 931 through 944: `P1Spectro::P1Spectro()`
+- `P1Spectro` at line 967 through 980: `P1Spectro::P1Spectro()`
   Returns the p 1 spectro value.
-- `setSamples` at line 946 through 954: `void P1Spectro::setSamples(const float* samples, int count)`
+- `setSamples` at line 982 through 990: `void P1Spectro::setSamples(const float* samples, int count)`
   Writes the samples.
-- `paint` at line 956 through 984: `void P1Spectro::paint(juce::Graphics& g)`
+- `paint` at line 992 through 1020: `void P1Spectro::paint(juce::Graphics& g)`
   Draws the component.
-- `P1SpectralBars` at line 986 through 991: `P1SpectralBars::P1SpectralBars(APVTS& state, juce::StringArray parameterIDs, juce::Colour barColour) : state_(state), parameterIDs_(std::move(parameterIDs)), colour_(barColour)`
+- `P1SpectralBars` at line 1022 through 1027: `P1SpectralBars::P1SpectralBars(APVTS& state, juce::StringArray parameterIDs, juce::Colour barColour) : state_(state), parameterIDs_(std::move(parameterIDs)), colour_(barColour)`
   Returns the p 1 spectral bars value.
-- `levelAt` at line 993 through 1000: `double P1SpectralBars::levelAt(int index) const`
+- `levelAt` at line 1029 through 1036: `double P1SpectralBars::levelAt(int index) const`
   Returns the level at value.
-- `levels` at line 1002 through 1009: `std::vector<double> P1SpectralBars::levels() const`
+- `levels` at line 1038 through 1045: `std::vector<double> P1SpectralBars::levels() const`
   Returns the levels value.
-- `setFirstHarmonic` at line 1011 through 1017: `void P1SpectralBars::setFirstHarmonic(int first)`
+- `setFirstHarmonic` at line 1047 through 1053: `void P1SpectralBars::setFirstHarmonic(int first)`
   Writes the first harmonic.
-- `setEditWindow` at line 1019 through 1024: `void P1SpectralBars::setEditWindow(int first, int last)`
+- `setEditWindow` at line 1055 through 1060: `void P1SpectralBars::setEditWindow(int first, int last)`
   The selection window in absolute harmonics, and the live/dead test that composes with it. Freehand editing only writes a bar both allow.
-- `setEditTest` at line 1026 through 1029: `void P1SpectralBars::setEditTest(std::function<bool(int, double)> test)`
+- `setEditTest` at line 1062 through 1065: `void P1SpectralBars::setEditTest(std::function<bool(int, double)> test)`
   Writes the edit test.
-- `inWindow` at line 1031 through 1034: `bool P1SpectralBars::inWindow(int harmonic) const`
+- `inWindow` at line 1067 through 1070: `bool P1SpectralBars::inWindow(int harmonic) const`
   Tests the in window condition.
-- `setGroupTest` at line 1036 through 1040: `void P1SpectralBars::setGroupTest(std::function<bool(int)> test)`
+- `setGroupTest` at line 1072 through 1076: `void P1SpectralBars::setGroupTest(std::function<bool(int)> test)`
   Writes the group test.
-- `setLevel` at line 1042 through 1049: `void P1SpectralBars::setLevel(int index, double value)`
+- `setLevel` at line 1078 through 1085: `void P1SpectralBars::setLevel(int index, double value)`
   Writes the level.
-- `setLevels` at line 1051 through 1058: `void P1SpectralBars::setLevels(const std::vector<double>& levels)`
+- `setLevels` at line 1087 through 1094: `void P1SpectralBars::setLevels(const std::vector<double>& levels)`
   Writes the levels.
-- `setFromMouse` at line 1060 through 1084: `void P1SpectralBars::setFromMouse(const juce::MouseEvent& event)`
+- `setFromMouse` at line 1096 through 1120: `void P1SpectralBars::setFromMouse(const juce::MouseEvent& event)`
   Writes the from mouse.
-- `mouseDown` at line 1086 through 1091: `void P1SpectralBars::mouseDown(const juce::MouseEvent& event)`
+- `mouseDown` at line 1122 through 1127: `void P1SpectralBars::mouseDown(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `mouseDrag` at line 1093 through 1098: `void P1SpectralBars::mouseDrag(const juce::MouseEvent& event)`
+- `mouseDrag` at line 1129 through 1134: `void P1SpectralBars::mouseDrag(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `paint` at line 1100 through 1168: `void P1SpectralBars::paint(juce::Graphics& g)`
+- `paint` at line 1136 through 1204: `void P1SpectralBars::paint(juce::Graphics& g)`
   Draws the component.
-- `P1SpectrumDisplay` at line 1170 through 1187: `P1SpectrumDisplay::P1SpectrumDisplay(APVTS& state, juce::StringArray aIDs, juce::StringArray bIDs, juce::String morphID, juce::String rangeAID, juce::String rangeBID, juce::Colour aColour, juce::Colour bColour) : state_(state), aIDs_(std::move(aIDs)), bIDs_(std::move(bIDs)), morphID_(std::move(morphID)), rangeAID_(std::move(rangeAID)), rangeBID_(std::move(rangeBID)), aColour_(aColour), bColour_(bColour)`
+- `P1SpectrumDisplay` at line 1206 through 1223: `P1SpectrumDisplay::P1SpectrumDisplay(APVTS& state, juce::StringArray aIDs, juce::StringArray bIDs, juce::String morphID, juce::String rangeAID, juce::String rangeBID, juce::Colour aColour, juce::Colour bColour) : state_(state), aIDs_(std::move(aIDs)), bIDs_(std::move(bIDs)), morphID_(std::move(morphID)), rangeAID_(std::move(rangeAID)), rangeBID_(std::move(rangeBID)), aColour_(aColour), bColour_(bColour)`
   Returns the p 1 spectrum display value.
-- `tick` at line 1189 through 1220: `void P1SpectrumDisplay::tick()`
+- `tick` at line 1225 through 1256: `void P1SpectrumDisplay::tick()`
   Refreshes the live display state.
-- `levelAt` at line 1222 through 1229: `double P1SpectrumDisplay::levelAt(const juce::StringArray& ids, int index) const`
+- `levelAt` at line 1258 through 1265: `double P1SpectrumDisplay::levelAt(const juce::StringArray& ids, int index) const`
   Returns the level at value.
-- `paint` at line 1231 through 1402: `void P1SpectrumDisplay::paint(juce::Graphics& g)`
+- `paint` at line 1267 through 1438: `void P1SpectrumDisplay::paint(juce::Graphics& g)`
   Draws the component.
-- `P1Envelope` at line 1404 through 1422: `P1Envelope::P1Envelope(APVTS& state, juce::StringArray rateIDs, juce::StringArray levelIDs, juce::Colour curveColour, double levelMin, double levelMax, bool zeroLine, EnvelopeShape shape, juce::String modeID, juce::String startID, double startScale) : state_(state), rateIDs_(std::move(rateIDs)), levelIDs_(std::move(levelIDs)), colour_(curveColour), levelMin_(levelMin), levelMax_(levelMax), zeroLine_(zeroLine), shape_(shape), modeID_(std::move(modeID)), startID_(std::move(startID)), startScale_(startScale)`
+- `P1Envelope` at line 1440 through 1458: `P1Envelope::P1Envelope(APVTS& state, juce::StringArray rateIDs, juce::StringArray levelIDs, juce::Colour curveColour, double levelMin, double levelMax, bool zeroLine, EnvelopeShape shape, juce::String modeID, juce::String startID, double startScale) : state_(state), rateIDs_(std::move(rateIDs)), levelIDs_(std::move(levelIDs)), colour_(curveColour), levelMin_(levelMin), levelMax_(levelMax), zeroLine_(zeroLine), shape_(shape), modeID_(std::move(modeID)), startID_(std::move(startID)), startScale_(startScale)`
   Returns the p 1 envelope value.
-- `tick` at line 1424 through 1458: `void P1Envelope::tick()`
+- `tick` at line 1460 through 1494: `void P1Envelope::tick()`
   Refreshes the live display state.
-- `paint` at line 1460 through 1691: `void P1Envelope::paint(juce::Graphics& g)`
+- `paint` at line 1496 through 1727: `void P1Envelope::paint(juce::Graphics& g)`
   Draws the component.
-- `P1Wave` at line 1693 through 1697: `P1Wave::P1Wave(APVTS& state, juce::String waveID, juce::Colour curveColour) : state_(state), waveID_(std::move(waveID)), colour_(curveColour)`
+- `P1Wave` at line 1729 through 1733: `P1Wave::P1Wave(APVTS& state, juce::String waveID, juce::Colour curveColour) : state_(state), waveID_(std::move(waveID)), colour_(curveColour)`
   Returns the p 1 wave value.
-- `tick` at line 1699 through 1714: `void P1Wave::tick()`
+- `tick` at line 1735 through 1750: `void P1Wave::tick()`
   Refreshes the live display state.
-- `paint` at line 1716 through 1751: `void P1Wave::paint(juce::Graphics& g)`
+- `paint` at line 1752 through 1787: `void P1Wave::paint(juce::Graphics& g)`
   Draws the component.
-- `P1LevelSlider` at line 1753 through 1773: `P1LevelSlider::P1LevelSlider(APVTS& state, const juce::String& paramID, juce::String caption, bool bipolar) : state_(state), paramID_(paramID), caption_(std::move(caption)), bipolar_(bipolar)`
+- `P1LevelSlider` at line 1789 through 1809: `P1LevelSlider::P1LevelSlider(APVTS& state, const juce::String& paramID, juce::String caption, bool bipolar) : state_(state), paramID_(paramID), caption_(std::move(caption)), bipolar_(bipolar)`
   Returns the p 1 level slider value.
-- `setMacroFeedback` at line 1775 through 1785: `void P1LevelSlider::setMacroFeedback(bool targeted, bool hasEffective, double effective)`
+- `setMacroFeedback` at line 1811 through 1821: `void P1LevelSlider::setMacroFeedback(bool targeted, bool hasEffective, double effective)`
   Writes the macro feedback.
-- `resized` at line 1787 through 1790: `void P1LevelSlider::resized()`
+- `resized` at line 1823 through 1826: `void P1LevelSlider::resized()`
   Lays out the child components.
-- `paint` at line 1792 through 1857: `void P1LevelSlider::paint(juce::Graphics& g)`
+- `paint` at line 1828 through 1893: `void P1LevelSlider::paint(juce::Graphics& g)`
   Draws the component.
-- `mouseDown` at line 1859 through 1862: `void P1LevelSlider::mouseDown(const juce::MouseEvent& event)`
+- `mouseDown` at line 1895 through 1898: `void P1LevelSlider::mouseDown(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `mouseDrag` at line 1864 through 1867: `void P1LevelSlider::mouseDrag(const juce::MouseEvent& event)`
+- `mouseDrag` at line 1900 through 1903: `void P1LevelSlider::mouseDrag(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `setFromMouse` at line 1869 through 1880: `void P1LevelSlider::setFromMouse(const juce::MouseEvent& event)`
+- `setFromMouse` at line 1905 through 1916: `void P1LevelSlider::setFromMouse(const juce::MouseEvent& event)`
   Writes the from mouse.
-- `P1VolumeSlider` at line 1882 through 1896: `P1VolumeSlider::P1VolumeSlider(APVTS& state, const juce::String& paramID) : state_(state), paramID_(paramID)`
+- `P1VolumeSlider` at line 1918 through 1932: `P1VolumeSlider::P1VolumeSlider(APVTS& state, const juce::String& paramID) : state_(state), paramID_(paramID)`
   Returns the p 1 volume slider value.
-- `resized` at line 1898 through 1901: `void P1VolumeSlider::resized()`
+- `resized` at line 1934 through 1937: `void P1VolumeSlider::resized()`
   Lays out the child components.
-- `paint` at line 1903 through 1932: `void P1VolumeSlider::paint(juce::Graphics& g)`
+- `paint` at line 1939 through 1968: `void P1VolumeSlider::paint(juce::Graphics& g)`
   Draws the component.
-- `mouseDown` at line 1934 through 1937: `void P1VolumeSlider::mouseDown(const juce::MouseEvent& event)`
+- `mouseDown` at line 1970 through 1973: `void P1VolumeSlider::mouseDown(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `mouseDrag` at line 1939 through 1942: `void P1VolumeSlider::mouseDrag(const juce::MouseEvent& event)`
+- `mouseDrag` at line 1975 through 1978: `void P1VolumeSlider::mouseDrag(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `setFromMouse` at line 1944 through 1954: `void P1VolumeSlider::setFromMouse(const juce::MouseEvent& event)`
+- `setFromMouse` at line 1980 through 1990: `void P1VolumeSlider::setFromMouse(const juce::MouseEvent& event)`
   Writes the from mouse.
-- `P1Card` at line 1956 through 1968: `P1Card::P1Card(juce::String title, std::function<void()> onCopy, std::function<void()> onPaste) : title_(std::move(title))`
+- `P1Card` at line 1992 through 2004: `P1Card::P1Card(juce::String title, std::function<void()> onCopy, std::function<void()> onPaste) : title_(std::move(title))`
   Returns the p 1 card value.
-- `paint` at line 1970 through 1974: `void P1Card::paint(juce::Graphics& g)`
+- `paint` at line 2006 through 2010: `void P1Card::paint(juce::Graphics& g)`
   Draws the component.
-- `resized` at line 1976 through 1986: `void P1Card::resized()`
+- `resized` at line 2012 through 2022: `void P1Card::resized()`
   Lays out the child components.
-- `setHeaderTrailingWidth` at line 1988 through 1992: `void P1Card::setHeaderTrailingWidth(int width)`
+- `setHeaderTrailingWidth` at line 2024 through 2028: `void P1Card::setHeaderTrailingWidth(int width)`
   Writes the header trailing width.
-- `headerTrailingBounds` at line 1994 through 1998: `juce::Rectangle<int> P1Card::headerTrailingBounds() const`
+- `headerTrailingBounds` at line 2030 through 2034: `juce::Rectangle<int> P1Card::headerTrailingBounds() const`
   Returns the header trailing bounds value.
-- `contentArea` at line 2000 through 2003: `juce::Rectangle<int> P1Card::contentArea() const`
+- `contentArea` at line 2036 through 2039: `juce::Rectangle<int> P1Card::contentArea() const`
   Returns the content area value.
-- `P1AlgorithmBlock` at line 2005 through 2008: `P1AlgorithmBlock::P1AlgorithmBlock()`
+- `P1AlgorithmBlock` at line 2041 through 2044: `P1AlgorithmBlock::P1AlgorithmBlock()`
   Returns the p 1 algorithm block value.
-- `setAlgorithm` at line 2010 through 2014: `void P1AlgorithmBlock::setAlgorithm(int algorithm)`
+- `setAlgorithm` at line 2046 through 2050: `void P1AlgorithmBlock::setAlgorithm(int algorithm)`
   Writes the algorithm.
-- `setRingMask` at line 2016 through 2022: `void P1AlgorithmBlock::setRingMask(uint8_t mask)`
+- `setRingMask` at line 2052 through 2058: `void P1AlgorithmBlock::setRingMask(uint8_t mask)`
   Writes the ring mask.
-- `setDirectMask` at line 2024 through 2030: `void P1AlgorithmBlock::setDirectMask(uint8_t mask)`
+- `setDirectMask` at line 2060 through 2066: `void P1AlgorithmBlock::setDirectMask(uint8_t mask)`
   Writes the direct mask.
-- `paint` at line 2032 through 2051: `void P1AlgorithmBlock::paint(juce::Graphics& g)`
+- `paint` at line 2068 through 2087: `void P1AlgorithmBlock::paint(juce::Graphics& g)`
   Draws the component.
-- `mouseUp` at line 2053 through 2057: `void P1AlgorithmBlock::mouseUp(const juce::MouseEvent& event)`
+- `mouseUp` at line 2089 through 2093: `void P1AlgorithmBlock::mouseUp(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `mouseEnter` at line 2059 through 2063: `void P1AlgorithmBlock::mouseEnter(const juce::MouseEvent&)`
+- `mouseEnter` at line 2095 through 2099: `void P1AlgorithmBlock::mouseEnter(const juce::MouseEvent&)`
   Handles a mouse interaction.
-- `mouseExit` at line 2065 through 2069: `void P1AlgorithmBlock::mouseExit(const juce::MouseEvent&)`
+- `mouseExit` at line 2101 through 2105: `void P1AlgorithmBlock::mouseExit(const juce::MouseEvent&)`
   Handles a mouse interaction.
-- `mouseWheelMove` at line 2071 through 2076: `void P1AlgorithmBlock::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& wheel)`
+- `mouseWheelMove` at line 2107 through 2112: `void P1AlgorithmBlock::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& wheel)`
   Handles a mouse interaction.
-- `P1Dialog` at line 2078 through 2109: `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, juce::StringArray buttons, std::function<void(int)> onButton, std::function<void()> onClose) : title_(std::move(title)), body_(std::move(body)), buttons_(std::move(buttons)), onButton_(std::move(onButton)), onClose_(std::move(onClose))`
+- `P1Dialog` at line 2114 through 2145: `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, juce::StringArray buttons, std::function<void(int)> onButton, std::function<void()> onClose) : title_(std::move(title)), body_(std::move(body)), buttons_(std::move(buttons)), onButton_(std::move(onButton)), onClose_(std::move(onClose))`
   Returns the p 1 dialog value.
-- `paint` at line 2111 through 2128: `void P1Dialog::paint(juce::Graphics& g)`
+- `paint` at line 2147 through 2164: `void P1Dialog::paint(juce::Graphics& g)`
   Draws the component.
-- `resized` at line 2130 through 2172: `void P1Dialog::resized()`
+- `resized` at line 2166 through 2208: `void P1Dialog::resized()`
   Lays out the child components.
-- `mouseUp` at line 2174 through 2184: `void P1Dialog::mouseUp(const juce::MouseEvent& event)`
+- `mouseUp` at line 2210 through 2220: `void P1Dialog::mouseUp(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `drawAlgorithmGraph` at line 2186 through 2354: `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)`
+- `drawAlgorithmGraph` at line 2222 through 2390: `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)`
   Draws the algorithm graph.
 
 ### `plugin/ui/Widgets.h`

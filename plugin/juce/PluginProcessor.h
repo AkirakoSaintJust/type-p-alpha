@@ -17,6 +17,7 @@
 #include "Params.h"
 #include "PresetStore.hpp"
 #include "RateBridge.hpp"
+#include "TempoTracker.h"
 #include "part_defaults.h"
 
 class ScopeRing {
@@ -95,6 +96,11 @@ public:
     double specMorph(int op, int part) const;
     bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const;
 
+    /* The tempo the engine used on the last block, and its source: 0 none,
+     * 1 host, 2 MIDI clock, 3 manual. The header shows both. */
+    double tempoBpm() const { return effectiveBpm_.load(std::memory_order_relaxed); }
+    int tempoSource() const { return tempoSource_.load(std::memory_order_relaxed); }
+
     juce::String getPatchName() const { return patchName_; }
     void setPatchName(const juce::String& name) { patchName_ = name; }
     juce::String getPartName(int part) const;
@@ -124,6 +130,8 @@ private:
     static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message);
     void syncParams();
     void syncMacros();
+    /* Resolve the host, clock and manual tempo and write it to the engine. */
+    void updateTempo(const juce::MidiBuffer& midi, int frames);
     void renderCore(int32_t* out, int frames);
     void pushTapScopes(p1::Engine& engine, int frames);
     void publishMorph(p1::Engine& engine);
@@ -159,6 +167,11 @@ private:
     std::vector<double> macroOffsets_;
     bool macroApplied_ = false;
     std::atomic<float>* outputVolume_ = nullptr;
+    std::atomic<float>* tempoBpmValue_ = nullptr;
+    std::atomic<float>* tempoManualValue_ = nullptr;
+    p1::TempoTracker tempo_{};
+    std::atomic<double> effectiveBpm_{p1::kTempoDefault};
+    std::atomic<int> tempoSource_{3};
     float volumeGain_ = 1.0f;
     std::vector<int32_t> directBuffer_;
     std::atomic<bool> paramsDirty_{false};

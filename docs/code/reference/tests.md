@@ -23,5 +23,7 @@ explains what each layer proves and how to run it.
 | `preset_smoke` | `preset_smoke` | `plugin/tests/preset_smoke.cpp` |
 | `rate_bridge` | `rate_bridge_test` | `plugin/tests/rate_bridge_test.cpp` |
 | `spectral` | `spectral` | `plugin/tests/spectral.cpp` |
+| `tempo_sync` | `tempo_sync` | `plugin/tests/tempo_sync.cpp` |
+| `tempo_tracker` | `tempo_tracker` | `plugin/tests/tempo_tracker.cpp` |
 | `voice_alloc` | `voice_alloc` | `plugin/tests/voice_alloc.cpp` |
 | `wavetable` | `wavetable` | `plugin/tests/wavetable.cpp` |

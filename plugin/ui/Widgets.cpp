@@ -25,6 +25,14 @@ const char* const waveNames[15] = {
     "2x half sine", "2x half tri", "rect sine", "rect tri", "pulse",
     "half square", "square", "saw", "spectrum"};
 
+/* The 27 tempo divisions, matching p1_division_q16 in the engine: each note
+ * value in straight, dotted and triplet form. */
+const char* const divisionNames[27] = {
+    "2/1",  "2/1.",  "2/1T",  "1/1",  "1/1.",  "1/1T",  "1/2",
+    "1/2.", "1/2T",  "1/4",   "1/4.", "1/4T",  "1/8",   "1/8.",
+    "1/8T", "1/16",  "1/16.", "1/16T", "1/32", "1/32.", "1/32T",
+    "1/64", "1/64.", "1/64T", "1/128", "1/128.", "1/128T"};
+
 juce::String signedNumber(int value)
 {
     return (value > 0 ? "+" : "") + juce::String(value);
@@ -140,6 +148,9 @@ juce::String formatParamValue(const P1ParamSpec& spec, double value)
                                               "inverse saw", "square", "random"};
         return v >= 0 && v < 6 ? names[v] : juce::String(v);
     }
+    if (display == "division")
+        return v >= 0 && v < 27 ? juce::String(divisionNames[v])
+                                : juce::String(v);
     if (display == "frac3")
         return juce::String(value / 1000.0, 3);
     if (display == "off_pct")
@@ -241,6 +252,13 @@ juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)
 double parseParamValue(const P1ParamSpec& spec, const juce::String& text)
 {
     const auto display = juce::String(spec.display);
+    if (display == "division") {
+        const auto wanted = text.trim();
+        for (int i = 0; i < 27; ++i) {
+            if (wanted.equalsIgnoreCase(divisionNames[i]))
+                return static_cast<double>(i);
+        }
+    }
     juce::String numeric;
     for (auto c : text) {
         if ((c >= '0' && c <= '9') || c == '-' || c == '+' || c == '.')
@@ -560,9 +578,15 @@ void ParamKnob::paint(juce::Graphics&) {}
 
 void ParamKnob::updateValueText()
 {
-    if (spec_ != nullptr)
+    if (spec_ != nullptr) {
         value_.setText(formatParamValue(*spec_, slider_.getValue()),
                        juce::dontSendNotification);
+    } else if (auto* parameter = state_.getParameter(paramID_)) {
+        /* A plugin-only parameter has no engine spec but can still supply the
+         * text the host shows, such as the global tempo. */
+        value_.setText(parameter->getCurrentValueAsText(),
+                       juce::dontSendNotification);
+    }
     refreshValueDisplay();
 }
 
@@ -616,8 +640,20 @@ bool ParamKnob::stepRatio(const juce::KeyPress& key)
 
 void ParamKnob::commitValue()
 {
-    if (spec_ == nullptr)
+    if (spec_ == nullptr) {
+        /* A plugin-only parameter, such as the global tempo, still accepts
+         * typed text through the host parameter's own parser. */
+        if (auto* parameter = state_.getParameter(paramID_)) {
+            const float normalized =
+                parameter->getValueForText(value_.getText());
+            parameter->setValueNotifyingHost(
+                juce::jlimit(0.0f, 1.0f, normalized));
+        }
+        updateValueText();
+        if (onUserEditEnd)
+            onUserEditEnd();
         return;
+    }
     const double value = parseParamValue(*spec_, value_.getText());
     slider_.setValue(value, juce::sendNotificationSync);
     snapValue();

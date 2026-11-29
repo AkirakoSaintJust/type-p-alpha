@@ -108,7 +108,10 @@ private:
 class Header : public juce::Component {
 public:
     explicit Header(PluginEditor& editor)
-        : editor_(editor), volume_(editor.state(), p1::kVolumeParamID)
+        : editor_(editor),
+          volume_(editor.state(), p1::kVolumeParamID),
+          bpm_(editor.state(), p1::kTempoParamID, "tempo", 30.0f),
+          manual_(editor.state(), p1::kTempoManualParamID, "manual")
     {
         alg_.onClick = [this] { editor_.showAlgorithmPicker(); };
         alg_.onWheel = [this](int direction) {
@@ -130,6 +133,8 @@ public:
         addAndMakeVisible(scopeSeg_);
         addAndMakeVisible(spectroSeg_);
         addAndMakeVisible(volume_);
+        addAndMakeVisible(bpm_);
+        addAndMakeVisible(manual_);
         setPatchName(editor_.processor().getPatchName());
         setSpectroMode(false);
     }
@@ -144,6 +149,8 @@ public:
         scopeView_.setBounds(650, 44, 330, 50);
         spectroView_.setBounds(650, 44, 330, 50);
         volume_.setBounds(650, 100, 330, 38);
+        bpm_.setBounds(1000, 92, 72, 66);
+        manual_.setBounds(1082, 104, 84, 18);
     }
 
     void paint(juce::Graphics& g) override
@@ -166,6 +173,10 @@ public:
         g.setColour(p1::ui::colour(p1::tokens::green));
         g.drawText("output", 650, 22, 120, 16, juce::Justification::centredLeft,
                    false);
+        g.setFont(p1::ui::uiFont(p1::tokens::textLegend));
+        g.setColour(p1::ui::colour(p1::tokens::dim));
+        g.drawText(tempoStatus_, 1082, 124, 156, 14,
+                   juce::Justification::centredLeft, false);
     }
 
     void tick()
@@ -188,6 +199,15 @@ public:
                 direct |= static_cast<uint8_t>(1u << i);
         }
         alg_.setDirectMask(direct);
+        static const char* const sources[] = {"none", "host", "midi", "manual"};
+        const int source = juce::jlimit(0, 3, editor_.processor().tempoSource());
+        const juce::String status =
+            juce::String(sources[source]) + " " +
+            juce::String(editor_.processor().tempoBpm(), 1);
+        if (status != tempoStatus_) {
+            tempoStatus_ = status;
+            repaint();
+        }
         setPatchName(editor_.processor().getPatchName());
         editor_.processor().readOutputScope(scratch_.data(),
                                             static_cast<int>(scratch_.size()));
@@ -257,6 +277,9 @@ private:
     p1::ui::P1Scope scopeView_;
     p1::ui::P1Spectro spectroView_;
     p1::ui::P1VolumeSlider volume_;
+    p1::ui::ParamKnob bpm_;
+    p1::ui::P1Toggle manual_;
+    juce::String tempoStatus_{"manual 120.0"};
     SegmentButton scopeSeg_{"scope"};
     SegmentButton spectroSeg_{"spectro"};
     bool spectroMode_ = false;
@@ -1135,6 +1158,8 @@ static std::vector<juce::String> fxSectionParamIDs(
     case PluginEditor::PartFxSection::pitchLfo:
         add(p1::params::pitchWave(part));
         add(p1::params::pitchRate(part));
+        add(p1::params::pitchSync(part));
+        add(p1::params::pitchDivision(part));
         add(p1::params::pitchDepth(part));
         add(p1::params::pitchRateFade(part));
         add(p1::params::pitchDepthFade(part));
@@ -1305,6 +1330,8 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         break;
     case PluginEditor::OperatorSection::amplitudeLfo:
         add(p1::params::opTremRate(op, part));
+        add(p1::params::opLfoField(op, "trem", "sync", part));
+        add(p1::params::opLfoField(op, "trem", "division", part));
         add(p1::params::opTremDepth(op, part));
         add(p1::params::opTremWave(op, part));
         add(p1::params::opTremMode(op, part));
@@ -1313,6 +1340,8 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         break;
     case PluginEditor::OperatorSection::feedbackLfo:
         add(p1::params::opFeedbackLfoRate(op, part));
+        add(p1::params::opLfoField(op, "fblfo", "sync", part));
+        add(p1::params::opLfoField(op, "fblfo", "division", part));
         add(p1::params::opFeedbackLfoDepth(op, part));
         add(p1::params::opFeedbackLfoWave(op, part));
         add(p1::params::opFeedbackLfoMode(op, part));
@@ -1321,6 +1350,8 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         break;
     case PluginEditor::OperatorSection::detuneLfo:
         add(p1::params::opDetuneLfoRate(op, part));
+        add(p1::params::opLfoField(op, "dlfo", "sync", part));
+        add(p1::params::opLfoField(op, "dlfo", "division", part));
         add(p1::params::opDetuneLfoDepth(op, part));
         add(p1::params::opDetuneLfoWave(op, part));
         add(p1::params::opDetuneLfoMode(op, part));
@@ -1333,8 +1364,13 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
              {"bp", "segments", "flip", "flip_rate", "reorder",
               "reorder_rate", "jump", "drift", "drift_rate"})
             add(p1::params::opPhase(op, field, part));
+        for (const char* clock : {"flip", "reorder", "drift"}) {
+            add(p1::params::opPhaseClock(op, clock, "sync", part));
+            add(p1::params::opPhaseClock(op, clock, "division", part));
+        }
         for (const char* field :
-             {"rate", "depth", "wave", "mode", "rate_fade", "depth_fade"})
+             {"rate", "sync", "division", "depth", "wave", "mode", "rate_fade",
+              "depth_fade"})
             add(p1::params::opPhaseLfo(op, field, part));
         for (const char* field : {"on", "r1", "r2", "r3", "l1", "l2", "l3",
                                   "relr", "rell", "mode"})
@@ -1342,7 +1378,8 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         break;
     case PluginEditor::OperatorSection::phaseLfo:
         for (const char* field :
-             {"rate", "depth", "wave", "mode", "rate_fade", "depth_fade"})
+             {"rate", "sync", "division", "depth", "wave", "mode", "rate_fade",
+              "depth_fade"})
             add(p1::params::opPhaseLfo(op, field, part));
         break;
     case PluginEditor::OperatorSection::phaseEnvelope:
@@ -1372,6 +1409,8 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         break;
     case PluginEditor::OperatorSection::spectrumLfo:
         add(p1::params::opSpecLfoRate(op, part));
+        add(p1::params::opLfoField(op, "spec_lfo", "sync", part));
+        add(p1::params::opLfoField(op, "spec_lfo", "division", part));
         add(p1::params::opSpecLfoDepth(op, part));
         add(p1::params::opSpecLfoWave(op, part));
         add(p1::params::opSpecLfoMode(op, part));

@@ -84,19 +84,24 @@ because they survive a page change.
 ## The header
 
 `Header` is in `PluginEditor.cpp`. It draws the wordmark, the brand line, the
-patch name, the scope or spectrogram, the output volume and the algorithm block.
-The algorithm block is a `P1AlgorithmBlock`:
+patch name, the scope or spectrogram, the output volume, the global tempo and the
+algorithm block. The tempo knob is `tempo_bpm`, the `manual` toggle is
+`tempo_manual`, and the line under them names the active source and its
+effective BPM: `host`, `midi` or `manual`. In auto mode the resolver takes the
+host BPM first, then a recent
+MIDI clock, then the manual value. Turning `manual` on forces the knob. The
+algorithm block is a `P1AlgorithmBlock`:
 
 ```cpp
 alg_.onClick = [this] { editor_.showAlgorithmPicker(); };
 alg_.onWheel = [this](int direction) {
     const int current = ...
-    editor_.applyAlgorithm((current + direction + 10) % 10);
+    editor_.applyAlgorithm((current + direction + 12) % 12);
 };
 ```
 
 The block paints the 30px Zen Dots algorithm number, a caret and the routing
-graph. The graph uses the ten `drawAlgorithmGraph` layouts. White operators are
+graph. The graph uses the twelve `drawAlgorithmGraph` layouts. White operators are
 modulators, pink operators are carriers, grey lines are modulation and purple
 downward arrows mark carrier output. The ring mask and the direct mask come from
 the part's `ringN_on` and `carN_out` parameters, so the header graph reflects the
@@ -209,7 +214,8 @@ envelope, key follow, velocity follow and ring modulation. Each card is a
 `P1Card` with a header copy and paste action. The filter card has cutoff,
 resonance, type and on. The filter envelope card has the on switch, the graph,
 three rates and levels, the release rate and level, and the mode. The pitch LFO
-card has rate, depth, rate fade, depth fade, wave and bipolar. The pitch envelope
+card has rate, depth, rate fade, depth fade, wave and bipolar, plus a sync
+toggle in its header that swaps the rate knob for a division. The pitch envelope
 card has the same envelope shape. The pan envelope card has the pan graph and
 the same envelope controls. The key follow and velocity follow cards have the
 target choice, the breakpoint or the amount, and the two or one value knobs.
@@ -218,20 +224,24 @@ The ringmod card is described below.
 ### Operator envs
 
 `OperatorsPage` has four `OpColumn`s. Each column has the oscillator card, the
-amplitude envelope card, the feedback envelope card, the amplitude LFO card and
-the feedback LFO card. The oscillator card has a fixed toggle, ratio or frequency,
-detune, level, feedback and the wave select. In fixed mode the ratio knob becomes
-the frequency knob (0 Hz, then logarithmic to 20 kHz) and detune dims. The phase
-page's compact oscillator strip follows the same mode. The envelope cards draw
-the `P1Envelope` graph. The LFO cards draw a wave preview and the rate, depth,
-fade, wave and mode controls.
+amplitude envelope card and the feedback envelope card. The oscillator card has
+a fixed toggle, ratio or frequency, detune, level, feedback and the wave select.
+In fixed mode the ratio knob becomes the frequency knob (0 Hz, then logarithmic
+to 20 kHz) and detune dims. The phase page's compact oscillator strip follows the
+same mode. The envelope cards draw the `P1Envelope` graph.
 
 ### Operator LFOs
 
-`OperatorLfosPage` has four `OpLfoColumn`s. Each column repeats the three LFO
-cards: amplitude, feedback and detune. The detune LFO has a `semi_lfo` display
-because it moves in semitones. The page is separate from the operator page so
-the LFO cards can be 113px tall.
+`OperatorLfosPage` has four `OpLfoColumn`s. Each column has a small
+`OscillatorMiniCard` and the three LFO cards: amplitude, feedback and detune.
+The detune LFO has a `semi_lfo` display because it moves in semitones. The page
+is separate from the operator page so the LFO cards can be 113px tall.
+
+Each `LfoCard` has a sync toggle in its bottom row. When it is on, the rate knob
+is replaced by a division knob at the same position, so the card keeps its
+height. The division list is the 27 tempo divisions. The same swap is used by
+the phase LFO, spectral LFO and part pitch LFO cards, and by the three phase-map
+clocks.
 
 ### Phase map
 
@@ -243,6 +253,11 @@ segments are drawn at 35% opacity, order jumps are pink dashed verticals, the
 fixed y boundaries are faint rules, `F` is a faint polyline, and the breakpoint
 is a pink vertical with the phase dot at the newest voice's phase. The view
 repaints only when the snapshot signature changes.
+
+The phase card has a bottom row of three clock switches: flip, reorder and
+drift. Each switch swaps its own rate knob for a division knob, so the twelve
+phase clocks follow the same tempo and division model as the LFOs. The phase
+LFO card below it has the normal LFO sync row.
 
 ### Spectra a and b
 

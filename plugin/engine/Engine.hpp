@@ -46,6 +46,9 @@ public:
     /* Releases the notes on one channel, or every channel for the panic. */
     void allNotesOff(uint32_t channel = 0xFFFFFFFFu);
     void setBend(uint32_t bend14, uint32_t channel = 0xFFFFFFFFu);
+    /* The effective tempo for every synced LFO and phase clock. The wrapper
+     * resolves host, MIDI-clock and manual sources and writes the result here. */
+    void setTempo(double bpm);
     void render(int32_t* out, uint32_t frames);
     uint32_t lit(uint32_t base);
     bool quiet();

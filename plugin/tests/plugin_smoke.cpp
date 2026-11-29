@@ -87,8 +87,9 @@ int main()
     auto processorOwner = std::make_unique<TypePAlphaAudioProcessor>();
     auto& processor = *processorOwner;
 
-    check(processor.getParameters().size() == kP1ParamCount + 1,
-          "the APVTS exposes every manifest parameter and the output volume");
+    check(processor.getParameters().size() == kP1ParamCount + 3,
+          "the APVTS exposes every manifest parameter, the output volume and "
+          "the two tempo controls");
     {
         int macroAutomatable = 0;
         for (auto* parameter : processor.getParameters()) {

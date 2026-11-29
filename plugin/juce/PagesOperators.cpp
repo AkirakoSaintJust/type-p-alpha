@@ -116,7 +116,10 @@ public:
                       setParam(editor_, params::opMute(op_, part_),
                                muted ? 1 : 0);
                   }),
+          osc_(editor, op, part_),
           ampLfo_(editor, "amp lfo", params::opTremRate(op, part_),
+                  params::opLfoField(op, "trem", "sync", part_),
+                  params::opLfoField(op, "trem", "division", part_),
                   params::opTremDepth(op, part_), params::opTremWave(op, part_),
                   params::opTremMode(op, part_),
                   params::opTremRateFade(op, part_),
@@ -124,6 +127,8 @@ public:
                   PluginEditor::OperatorSection::amplitudeLfo),
           feedbackLfo_(editor, "fb lfo",
                        params::opFeedbackLfoRate(op, part_),
+                       params::opLfoField(op, "fblfo", "sync", part_),
+                       params::opLfoField(op, "fblfo", "division", part_),
                        params::opFeedbackLfoDepth(op, part_),
                        params::opFeedbackLfoWave(op, part_),
                        params::opFeedbackLfoMode(op, part_),
@@ -131,6 +136,8 @@ public:
                        params::opFeedbackLfoDepthFade(op, part_), op, part_,
                        PluginEditor::OperatorSection::feedbackLfo),
           detuneLfo_(editor, "detune lfo", params::opDetuneLfoRate(op, part_),
+                     params::opLfoField(op, "dlfo", "sync", part_),
+                     params::opLfoField(op, "dlfo", "division", part_),
                      params::opDetuneLfoDepth(op, part_),
                      params::opDetuneLfoWave(op, part_),
                      params::opDetuneLfoMode(op, part_),
@@ -141,6 +148,7 @@ public:
         addAndMakeVisible(header_);
         addAndMakeVisible(scope_);
         addAndMakeVisible(spectro_);
+        addAndMakeVisible(osc_);
         addAndMakeVisible(ampLfo_);
         addAndMakeVisible(feedbackLfo_);
         addAndMakeVisible(detuneLfo_);
@@ -150,16 +158,18 @@ public:
     {
         auto area = getLocalBounds().reduced(8);
         header_.setBounds(area.removeFromTop(24));
-        auto visual = area.removeFromTop(240);
+        auto visual = area.removeFromTop(150);
         const int half = (visual.getWidth() - 6) / 2;
         scope_.setBounds(visual.removeFromLeft(half));
         visual.removeFromLeft(6);
         spectro_.setBounds(visual);
-        area.removeFromTop(12);
+        area.removeFromTop(8);
+        osc_.setBounds(area.removeFromTop(84));
+        area.removeFromTop(8);
         ampLfo_.setBounds(area.removeFromTop(113));
-        area.removeFromTop(12);
+        area.removeFromTop(8);
         feedbackLfo_.setBounds(area.removeFromTop(113));
-        area.removeFromTop(12);
+        area.removeFromTop(8);
         detuneLfo_.setBounds(area.removeFromTop(113));
     }
 
@@ -180,7 +190,11 @@ public:
             op_ * 2 + part_, scratch_.data(), static_cast<int>(scratch_.size()));
         scope_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
         spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
+        osc_.tick();
         header_.tick();
+        ampLfo_.tick();
+        feedbackLfo_.tick();
+        detuneLfo_.tick();
         repaint();
     }
 
@@ -191,6 +205,7 @@ private:
     CardHeader header_;
     P1Scope scope_;
     P1Spectro spectro_;
+    OscillatorMiniCard osc_;
     LfoCard ampLfo_;
     LfoCard feedbackLfo_;
     LfoCard detuneLfo_;

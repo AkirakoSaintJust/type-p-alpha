@@ -5,6 +5,7 @@
 
 #include "p1_math.h"  /* brings in spectral.h for the bank offsets */
 #include "PhaseMapLayout.h"
+#include "tempo.h"
 
 namespace p1 {
 namespace {
@@ -82,6 +83,15 @@ void Engine::noteOff(uint32_t note, uint32_t channel)
 void Engine::allNotesOff(uint32_t channel)
 {
     P1_ALL_NOTES_OFF_CH(state_.get(), channel);
+}
+
+void Engine::setTempo(double bpm)
+{
+    if (!(bpm > 0.0))
+        bpm = 120.0;
+    const double q16 = bpm * 65536.0;
+    type_p_alpha_dsp_set_tempo_q16_s(
+        state_.get(), static_cast<uint32_t>(q16));
 }
 
 void Engine::setBend(uint32_t bend14, uint32_t channel)

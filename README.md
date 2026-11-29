@@ -69,6 +69,8 @@ Results so far seem to be fit for intent. I've been able to easily make rudiment
 9. Per-operator stochastic phaseshaping, with a live composed map, zero-crossing locks, drift, flips, a local reorder, and a dedicated LFO and signed envelope on the `op phasemap` tab (see [the stochastic phaseshaping contract](plugin/feature-contract-stochastic-phaseshaping.md)). The shipped read runs at 1× and uses the exact 1024-entry post-F table (`P1_PHASE_READ=11`), which is bit-exact against the F/segment read. The 2× half-band was designed but not built: the current 1× worst case is about 1.5× the phase-off baseline, and the aliasing would need a fresh CPU budget.
 10. Six macros with relative CC, wheel and velocity sources, per-voice operator levels, feedbacks, morphs, envelope rates and LFO rates and depths, and a macros page (see [the macro contract](plugin/feature-contract-macros.md)). The per-voice breakpoints and pan note policy are planned after the first beta.
 11. Ring modulation between consecutive carriers, with three pairs, a per-pair level and one original-output gate per carrier (see [the ringmod contract](plugin/feature-contract-ringmod.md)).
+12. Fixed-frequency operators with a 0 to 20 kHz knob, where 0 Hz turns the amplitude envelope into the emitted phase signal and feedback biases that offset.
+13. Tempo sync for all 21 LFOs and the 12 stochastic phase clocks, with a per-item switch and 27 straight, dotted and triplet divisions. The tempo comes from the host, a MIDI clock or the manual BPM in the header.
 
 ## Empyrical stuff I'd like to try
 

@@ -138,6 +138,7 @@ add_library(p1_engine STATIC
     "${P1_SYNTH_GEN}/${P1_SYNTH_CNAME}_dsp.c"
     "${P1_SYNTH_GEN}/tables.c"
     "${P1_ENGINE}/runtime/synth_midi.c"
+    "${P1_ENGINE}/runtime/tempo.c"
 )
 set_target_properties(p1_engine PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -190,6 +191,17 @@ target_link_libraries(fixed_operator PRIVATE p1_engine)
 target_include_directories(fixed_operator PRIVATE "${P1_GENERATED_DIR}")
 add_dependencies(fixed_operator p1_params)
 add_test(NAME fixed_operator COMMAND fixed_operator)
+
+add_executable(tempo_sync tests/tempo_sync.cpp)
+target_link_libraries(tempo_sync PRIVATE p1_engine)
+target_include_directories(tempo_sync PRIVATE "${P1_GENERATED_DIR}")
+add_dependencies(tempo_sync p1_params)
+add_test(NAME tempo_sync COMMAND tempo_sync)
+
+add_executable(tempo_tracker tests/tempo_tracker.cpp)
+target_include_directories(tempo_tracker PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/juce")
+add_test(NAME tempo_tracker COMMAND tempo_tracker)
 
 add_executable(operator_lfos tests/operator_lfos.cpp)
 target_link_libraries(operator_lfos PRIVATE p1_engine)
@@ -271,6 +283,7 @@ add_library(p1_engine_additive STATIC
     engine/Engine.cpp
     "${P1_ADDITIVE_C}"
     "${P1_SYNTH_GEN}/tables.c"
+    "${P1_ENGINE}/runtime/tempo.c"
 )
 target_include_directories(p1_engine_additive PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/engine"

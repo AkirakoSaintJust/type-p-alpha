@@ -253,8 +253,24 @@ public:
                 28.0f, 10.0f);
             addAndMakeVisible(*knobs_[i]);
         }
+        static constexpr const char* clocks[3] = {"flip", "reorder", "drift"};
+        for (int i = 0; i < 3; ++i) {
+            divisions_[static_cast<std::size_t>(i)] =
+                std::make_unique<ParamKnob>(
+                    editor.state(),
+                    params::opPhaseClock(op, clocks[i], "division", part),
+                    "division", 28.0f, 10.0f);
+            addAndMakeVisible(*divisions_[static_cast<std::size_t>(i)]);
+            syncs_[static_cast<std::size_t>(i)] =
+                std::make_unique<P1Toggle>(
+                    editor.state(),
+                    params::opPhaseClock(op, clocks[i], "sync", part),
+                    clocks[i]);
+            addAndMakeVisible(*syncs_[static_cast<std::size_t>(i)]);
+        }
         addAndMakeVisible(on_);
         setHeaderTrailingWidth(48);
+        tick();
     }
 
     void resized() override
@@ -274,12 +290,39 @@ public:
                     line.removeFromLeft(cell));
             }
         }
+        static const int kRateIndex[3] = {3, 5, 8};
+        for (int i = 0; i < 3; ++i)
+            divisions_[static_cast<std::size_t>(i)]->setBounds(
+                knobs_[static_cast<std::size_t>(kRateIndex[i])]->getBounds());
+        area.removeFromTop(2);
+        auto syncRow = area.removeFromTop(18);
+        /* Reorder needs the widest caption; the two short clocks share the
+         * rest. */
+        const int width = syncRow.getWidth();
+        const int flipWidth = width * 29 / 100;
+        const int reorderWidth = width * 38 / 100;
+        syncs_[0]->setBounds(syncRow.removeFromLeft(flipWidth));
+        syncs_[1]->setBounds(syncRow.removeFromLeft(reorderWidth));
+        syncs_[2]->setBounds(syncRow);
         on_.setBounds(headerTrailingBounds());
+    }
+
+    void tick()
+    {
+        static const int kRateIndex[3] = {3, 5, 8};
+        for (int i = 0; i < 3; ++i) {
+            const bool synced =
+                syncs_[static_cast<std::size_t>(i)]->getToggleState();
+            knobs_[static_cast<std::size_t>(kRateIndex[i])]->setVisible(!synced);
+            divisions_[static_cast<std::size_t>(i)]->setVisible(synced);
+        }
     }
 
 private:
     P1Toggle on_;
     std::array<std::unique_ptr<ParamKnob>, 9> knobs_{};
+    std::array<std::unique_ptr<ParamKnob>, 3> divisions_{};
+    std::array<std::unique_ptr<P1Toggle>, 3> syncs_{};
 };
 
 class PhaseEnvelopeCard : public P1Card {
@@ -372,85 +415,6 @@ private:
     std::array<std::unique_ptr<ParamKnob>, 4> levels_{};
 };
 
-class CompactOscillator : public juce::Component {
-public:
-    CompactOscillator(PluginEditor& editor, int op, int part)
-        : editor_(editor),
-          op_(op),
-          part_(part),
-          ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f),
-          fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 22.0f),
-          detune_(editor.state(), params::opDetune(op, part), "detune", 22.0f),
-          level_(editor.state(), params::opLevel(op, part), "level", 22.0f),
-          feedback_(editor.state(), params::opFeedback(op, part), "feedback",
-                    22.0f),
-          wave_(editor.state(), params::opWaveform(op, part),
-                params::waveNames())
-    {
-        addAndMakeVisible(ratio_);
-        addAndMakeVisible(fixedHz_);
-        addAndMakeVisible(detune_);
-        addAndMakeVisible(level_);
-        addAndMakeVisible(feedback_);
-        addAndMakeVisible(wave_);
-        updateFixedMode();
-    }
-
-    void tick()
-    {
-        if ((getParam(editor_, params::opFixed(op_, part_)) > 0.5) !=
-            fixedMode_)
-            updateFixedMode();
-    }
-
-    void resized() override
-    {
-        auto area = getLocalBounds().reduced(8, 0);
-        area.removeFromTop(2);
-        auto waveArea = area.removeFromRight(70);
-        area.removeFromRight(6);
-        const int cell = area.getWidth() / 4;
-        auto first = area.removeFromLeft(cell);
-        ratio_.setBounds(first);
-        fixedHz_.setBounds(first);
-        detune_.setBounds(area.removeFromLeft(cell));
-        level_.setBounds(area.removeFromLeft(cell));
-        feedback_.setBounds(area.removeFromLeft(cell));
-        waveArea.removeFromTop(26);
-        wave_.setBounds(waveArea.removeFromTop(18));
-    }
-
-    void paint(juce::Graphics& g) override
-    {
-        g.fillAll(colour(tokens::panel));
-        g.setColour(colour(tokens::dim));
-        g.setFont(uiFont(tokens::textLegend));
-        g.drawText("wave", getWidth() - 78, 6, 70, 12,
-                   juce::Justification::centred, false);
-    }
-
-private:
-    void updateFixedMode()
-    {
-        fixedMode_ = getParam(editor_, params::opFixed(op_, part_)) > 0.5;
-        ratio_.setVisible(!fixedMode_);
-        fixedHz_.setVisible(fixedMode_);
-        detune_.setEnabled(!fixedMode_);
-        detune_.setAlpha(fixedMode_ ? 0.35f : 1.0f);
-    }
-
-    PluginEditor& editor_;
-    int op_ = 0;
-    int part_ = 0;
-    ParamKnob ratio_;
-    ParamKnob fixedHz_;
-    ParamKnob detune_;
-    ParamKnob level_;
-    ParamKnob feedback_;
-    ParamChoice wave_;
-    bool fixedMode_ = false;
-};
-
 class PhaseColumn : public juce::Component {
 public:
     PhaseColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy,
@@ -473,6 +437,8 @@ public:
           phase_(editor, op, part_),
           lfo_(editor, "phase lfo",
                params::opPhaseLfo(op, "rate", part_),
+               params::opPhaseLfo(op, "sync", part_),
+               params::opPhaseLfo(op, "division", part_),
                params::opPhaseLfo(op, "depth", part_),
                params::opPhaseLfo(op, "wave", part_),
                params::opPhaseLfo(op, "mode", part_),
@@ -498,7 +464,7 @@ public:
         area.removeFromTop(8);
         map_.setBounds(area.removeFromTop(88));
         area.removeFromTop(8);
-        phase_.setBounds(area.removeFromTop(155));
+        phase_.setBounds(area.removeFromTop(179));
         area.removeFromTop(8);
         lfo_.setBounds(area.removeFromTop(106));
         area.removeFromTop(8);
@@ -522,6 +488,8 @@ public:
         header_.tick();
         osc_.tick();
         map_.tick();
+        phase_.tick();
+        lfo_.tick();
         env_.tick();
     }
 
@@ -530,7 +498,7 @@ private:
     int op_ = 0;
     int part_ = 0;
     CardHeader header_;
-    CompactOscillator osc_;
+    OscillatorStrip osc_;
     PhaseMapView map_;
     PhaseCard phase_;
     LfoCard lfo_;

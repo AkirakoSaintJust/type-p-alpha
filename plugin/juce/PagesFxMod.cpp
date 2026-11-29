@@ -150,6 +150,8 @@ public:
           part_(editor.activePart()),
           waveView_(editor.state(), params::pitchWave(part_), colour(tokens::green)),
           rate_(editor.state(), params::pitchRate(part_), "rate", 36.0f),
+          division_(editor.state(), params::pitchDivision(part_), "division",
+                    36.0f),
           depth_(editor.state(), params::pitchDepth(part_), "depth", 36.0f),
           rateFade_(editor.state(), params::pitchRateFade(part_), "rate fade",
                     36.0f),
@@ -157,27 +159,33 @@ public:
                      36.0f),
           wave_(editor.state(), params::pitchWave(part_), params::lfoWaveNames()),
           mode_(editor.state(), params::pitchMode(part_), "bipolar"),
+          sync_(editor.state(), params::pitchSync(part_), "sync"),
           to_(std::move(toLabel), true)
     {
         addAndMakeVisible(waveView_);
         addAndMakeVisible(rate_);
+        addAndMakeVisible(division_);
         addAndMakeVisible(depth_);
         addAndMakeVisible(rateFade_);
         addAndMakeVisible(depthFade_);
         addAndMakeVisible(wave_);
         addAndMakeVisible(mode_);
+        addAndMakeVisible(sync_);
         to_.onClick = std::move(onToPart);
         addAndMakeVisible(to_);
+        tick();
     }
 
     void resized() override
     {
         auto area = contentArea();
         to_.setBounds(getWidth() - 8 - 32, 1, 32, 18);
+        sync_.setBounds(to_.getX() - 6 - 88, 1, 88, 18);
         waveView_.setBounds(area.removeFromTop(88));
         area.removeFromTop(10);
         auto row = area.removeFromTop(84);
         rate_.setBounds(row.removeFromLeft(row.getWidth() / 2));
+        division_.setBounds(rate_.getBounds());
         depth_.setBounds(row);
         auto fadeRow = area.removeFromTop(80);
         rateFade_.setBounds(fadeRow.removeFromLeft(fadeRow.getWidth() / 2));
@@ -188,17 +196,25 @@ public:
         mode_.setBounds(bottom.removeFromLeft(110));
     }
 
-    void tick() { waveView_.tick(); }
+    void tick()
+    {
+        waveView_.tick();
+        const bool synced = sync_.getToggleState();
+        rate_.setVisible(!synced);
+        division_.setVisible(synced);
+    }
 
 private:
     int part_ = 0;
     P1Wave waveView_;
     ParamKnob rate_;
+    ParamKnob division_;
     ParamKnob depth_;
     ParamKnob rateFade_;
     ParamKnob depthFade_;
     ParamChoice wave_;
     P1Toggle mode_;
+    P1Toggle sync_;
     P1Button to_;
 };
 

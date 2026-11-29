@@ -81,8 +81,8 @@ Xvfb, so the editor snapshot test and the validators can run inside it.
 
 ## The tests
 
-The CTest ladder has two layers. The portable engine and host tests are 17 on
-Windows and 18 on Linux, because the snapshot diff is registered only on Linux.
+The CTest ladder has two layers. The portable engine and host tests are 20 on
+Windows and 21 on Linux, because the snapshot diff is registered only on Linux.
 The test targets are:
 
 | Test | Source | What it proves |
@@ -91,6 +91,9 @@ The test targets are:
 | `feedback_envelope` | `plugin/tests/feedback_envelope.cpp` | the signed feedback envelope changes the positive and negative families |
 | `feedback_bipolar` | `plugin/tests/feedback_bipolar.cpp` | the bipolar feedback law and the negative pulse family |
 | `pitch_envelope` | `plugin/tests/pitch_envelope.cpp` | the pitch envelope and its mode |
+| `fixed_operator` | `plugin/tests/fixed_operator.cpp` | the fixed frequency, the ignored pitch controls, the frequency LFO, the 0 Hz phase signal and the feedback bias |
+| `tempo_sync` | `plugin/tests/tempo_sync.cpp` | the tempo field, the 27 divisions and the LFO rate at 60 and 120 BPM |
+| `tempo_tracker` | `plugin/tests/tempo_tracker.cpp` | the host, MIDI-clock and manual tempo resolution |
 | `operator_lfos` | `plugin/tests/operator_lfos.cpp` | the amplitude, feedback and detune LFOs and their signs |
 | `lfo_fades` | `plugin/tests/lfo_fades.cpp` | the rate and depth fades, the shared time scale and the phase reset |
 | `filter_envelope` | `plugin/tests/filter_envelope.cpp` | the filter envelope rates, the absolute levels and the slowest rate |

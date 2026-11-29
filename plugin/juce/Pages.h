@@ -230,8 +230,117 @@ private:
     bool fixedMode_ = false;
 };
 
-class AmplitudeEnvelopeCard : public P1Card {
+class OscillatorStrip : public juce::Component {
 public:
+    OscillatorStrip(PluginEditor& editor, int op, int part)
+        : editor_(editor),
+          op_(op),
+          part_(part),
+          ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f),
+          fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 22.0f),
+          detune_(editor.state(), params::opDetune(op, part), "detune", 22.0f),
+          level_(editor.state(), params::opLevel(op, part), "level", 22.0f),
+          feedback_(editor.state(), params::opFeedback(op, part), "feedback",
+                    22.0f),
+          wave_(editor.state(), params::opWaveform(op, part),
+                params::waveNames())
+    {
+        addAndMakeVisible(ratio_);
+        addAndMakeVisible(fixedHz_);
+        addAndMakeVisible(detune_);
+        addAndMakeVisible(level_);
+        addAndMakeVisible(feedback_);
+        addAndMakeVisible(wave_);
+        updateFixedMode();
+    }
+
+    void tick()
+    {
+        if ((getParam(editor_, params::opFixed(op_, part_)) > 0.5) !=
+            fixedMode_)
+            updateFixedMode();
+    }
+
+    void resized() override
+    {
+        auto area = getLocalBounds().reduced(8, 0);
+        area.removeFromTop(2);
+        auto waveArea = area.removeFromRight(62);
+        area.removeFromRight(4);
+        const int cell = area.getWidth() / 4;
+        auto first = area.removeFromLeft(cell);
+        ratio_.setBounds(first);
+        fixedHz_.setBounds(first);
+        detune_.setBounds(area.removeFromLeft(cell));
+        level_.setBounds(area.removeFromLeft(cell));
+        feedback_.setBounds(area.removeFromLeft(cell));
+        waveArea.removeFromTop(26);
+        wave_.setBounds(waveArea.removeFromTop(18));
+    }
+
+    void paint(juce::Graphics& g) override
+    {
+        g.fillAll(colour(tokens::panel));
+        g.setColour(colour(tokens::dim));
+        g.setFont(uiFont(tokens::textLegend));
+        g.drawText("wave", getWidth() - 70, 6, 62, 12,
+                   juce::Justification::centred, false);
+    }
+
+private:
+    void updateFixedMode()
+    {
+        fixedMode_ = getParam(editor_, params::opFixed(op_, part_)) > 0.5;
+        ratio_.setVisible(!fixedMode_);
+        fixedHz_.setVisible(fixedMode_);
+        detune_.setEnabled(!fixedMode_);
+        detune_.setAlpha(fixedMode_ ? 0.35f : 1.0f);
+    }
+
+    PluginEditor& editor_;
+    int op_ = 0;
+    int part_ = 0;
+    ParamKnob ratio_;
+    ParamKnob fixedHz_;
+    ParamKnob detune_;
+    ParamKnob level_;
+    ParamKnob feedback_;
+    ParamChoice wave_;
+    bool fixedMode_ = false;
+};
+
+/* The oscillator card for pages where the operator controls are a reference
+ * rather than the focus, such as the op LFOs tab. */
+class OscillatorMiniCard : public P1Card {
+public:
+    OscillatorMiniCard(PluginEditor& editor, int op, int part)
+        : P1Card("oscillator",
+                 [&ed = editor, op, part] {
+                     ed.copyOperatorSection(
+                         op, part, PluginEditor::OperatorSection::oscillator);
+                 },
+                 [&ed = editor, op, part] {
+                     ed.pasteOperatorSection(
+                         op, part, PluginEditor::OperatorSection::oscillator);
+                 }),
+          strip_(editor, op, part)
+    {
+        addAndMakeVisible(strip_);
+    }
+
+    void tick() { strip_.tick(); }
+
+    void resized() override
+    {
+        P1Card::resized();
+        strip_.setBounds(contentArea().reduced(0, 2));
+    }
+
+private:
+    OscillatorStrip strip_;
+};
+
+class AmplitudeEnvelopeCard : public P1Card {public:
     AmplitudeEnvelopeCard(PluginEditor& editor, int op, int part)
         : P1Card("amp env",
                  [&ed = editor, op, part] {
@@ -394,8 +503,9 @@ private:
 class LfoCard : public P1Card {
 public:
     LfoCard(PluginEditor& editor, juce::String title, juce::String rateID,
-            juce::String depthID, juce::String waveID, juce::String modeID,
-            juce::String rateFadeID, juce::String depthFadeID, int op, int part,
+            juce::String syncID, juce::String divisionID, juce::String depthID,
+            juce::String waveID, juce::String modeID, juce::String rateFadeID,
+            juce::String depthFadeID, int op, int part,
             PluginEditor::OperatorSection section,
             std::function<void()> onDepthEdit = {}, bool compact = false,
             juce::String modeLabel = "bipolar")
@@ -407,21 +517,34 @@ public:
                      ed.pasteOperatorSection(op, part, section);
                  }),
           rate_(editor.state(), rateID, "rate", 28.0f),
+          division_(editor.state(), std::move(divisionID), "division",
+                    28.0f),
           depth_(editor.state(), depthID, "depth", 28.0f),
           rateFade_(editor.state(), rateFadeID, "rate fade",
                     compact ? 22.0f : 28.0f),
           depthFade_(editor.state(), depthFadeID, "depth fade",
                      compact ? 22.0f : 28.0f),
           wave_(editor.state(), std::move(waveID), params::lfoWaveNames()),
-          mode_(editor.state(), std::move(modeID), std::move(modeLabel))
+          mode_(editor.state(), std::move(modeID), std::move(modeLabel)),
+          sync_(editor.state(), std::move(syncID), "sync")
     {
         addAndMakeVisible(rate_);
+        addAndMakeVisible(division_);
         addAndMakeVisible(depth_);
         addAndMakeVisible(rateFade_);
         addAndMakeVisible(depthFade_);
         addAndMakeVisible(wave_);
         addAndMakeVisible(mode_);
+        addAndMakeVisible(sync_);
         depth_.onUserEditEnd = std::move(onDepthEdit);
+        tick();
+    }
+
+    void tick()
+    {
+        const bool synced = sync_.getToggleState();
+        rate_.setVisible(!synced);
+        division_.setVisible(synced);
     }
 
     void resized() override
@@ -432,22 +555,30 @@ public:
         auto row = area.removeFromTop(compact_ ? 60 : 63);
         const int cell = row.getWidth() / 4;
         rate_.setBounds(row.removeFromLeft(cell));
+        division_.setBounds(rate_.getBounds());
         depth_.setBounds(row.removeFromLeft(cell));
         rateFade_.setBounds(row.removeFromLeft(cell));
         depthFade_.setBounds(row);
         auto bottom = area.removeFromBottom(tokens::choiceHeight);
-        wave_.setBounds(bottom.removeFromLeft(140));
-        bottom.removeFromLeft(10);
-        mode_.setBounds(bottom.removeFromLeft(110));
+        const int syncWidth = 84;
+        const int modeWidth = juce::jlimit(70, 92, bottom.getWidth() / 3);
+        const int waveWidth = bottom.getWidth() - syncWidth - modeWidth - 12;
+        wave_.setBounds(bottom.removeFromLeft(waveWidth));
+        bottom.removeFromLeft(6);
+        sync_.setBounds(bottom.removeFromRight(syncWidth));
+        bottom.removeFromRight(6);
+        mode_.setBounds(bottom);
     }
 
 private:
     ParamKnob rate_;
+    ParamKnob division_;
     ParamKnob depth_;
     ParamKnob rateFade_;
     ParamKnob depthFade_;
     ParamChoice wave_;
     P1Toggle mode_;
+    P1Toggle sync_;
     bool compact_ = false;
 };
 

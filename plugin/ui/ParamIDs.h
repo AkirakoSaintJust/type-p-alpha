@@ -178,6 +178,21 @@ inline juce::String opPhaseEnv(int op, const char* field, int part)
 {
     return withPart(opBase(op, "_phase_env_") + juce::String(field), part);
 }
+/* The sync switch and division of one operator LFO. `group` is the parameter
+ * stem: trem, fblfo, dlfo, spec_lfo or phase_lfo. */
+inline juce::String opLfoField(int op, const char* group, const char* field,
+                               int part)
+{
+    return withPart("op" + juce::String(op + 1) + "_" + group + "_" + field,
+                    part);
+}
+inline juce::String opPhaseClock(int op, const char* clock, const char* field,
+                                 int part)
+{
+    return withPart("op" + juce::String(op + 1) + "_phase_" + clock + "_" +
+                        field,
+                    part);
+}
 
 inline juce::String opSpecA(int op, int harmonic, int part)
 {
@@ -291,6 +306,11 @@ inline juce::String pitchRateFade(int part)
 inline juce::String pitchDepthFade(int part)
 {
     return withPart("pitch_depth_fade", part);
+}
+inline juce::String pitchSync(int part) { return withPart("pitch_sync", part); }
+inline juce::String pitchDivision(int part)
+{
+    return withPart("pitch_division", part);
 }
 inline juce::String pitchEnvOn(int part) { return withPart("penv_on", part); }
 inline juce::String pitchEnvRate(int index, int part)

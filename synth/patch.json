@@ -7977,6 +7977,10 @@
         "id": "macro",
         "type": "macro",
         "params": {}
+      },
+      {
+        "id": "tempo",
+        "type": "tempo"
       }
     ],
     "wires": [

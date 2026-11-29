@@ -824,6 +824,8 @@ public:
                    colour(tokens::pink)),
           env_(editor, op, part_),
           lfo_(editor, "morph lfo", params::opSpecLfoRate(op, part_),
+               params::opLfoField(op, "spec_lfo", "sync", part_),
+               params::opLfoField(op, "spec_lfo", "division", part_),
                params::opSpecLfoDepth(op, part_),
                params::opSpecLfoWave(op, part_),
                params::opSpecLfoMode(op, part_),
@@ -875,6 +877,7 @@ public:
         display_.setLiveMorph(editor_.processor().specMorph(op_, part_));
         display_.tick();
         env_.tick();
+        lfo_.tick();
         repaint();
     }
 

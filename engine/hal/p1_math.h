@@ -204,6 +204,23 @@ P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)
     return (uint32_t)(((uint64_t)(uint32_t)hz << 32) / 48000u);
 }
 
+/* The 27 tempo divisions in Q16 cycles per quarter-note beat: 2/1, 1/1, 1/2,
+ * 1/4, 1/8, 1/16, 1/32, 1/64 and 1/128, each straight, dotted and triplet.
+ * Index 9 is 1/4 straight, the default. A synced LFO phase increment is
+ * `bpm_q16 * p1_division_q16[division] / 2880000`, because 60 * 48000 * 65536 /
+ * 2^32 cancels to 2,880,000. */
+static const uint32_t p1_division_q16[27] = {
+    8192u, 5461u, 12288u,      /* 2/1, 2/1., 2/1T */
+    16384u, 10923u, 24576u,    /* 1/1 */
+    32768u, 21845u, 49152u,    /* 1/2 */
+    65536u, 43691u, 98304u,    /* 1/4 */
+    131072u, 87381u, 196608u,  /* 1/8 */
+    262144u, 174763u, 393216u, /* 1/16 */
+    524288u, 349525u, 786432u, /* 1/32 */
+    1048576u, 699051u, 1572864u, /* 1/64 */
+    2097152u, 1398101u, 3145728u /* 1/128 */
+};
+
 /* ------------------------------------------------------ key scaling (key-follow) */
 /* The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to
  * `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave).

@@ -454,6 +454,7 @@ typedef struct type_p_alpha_state {
     int32_t fenv_relr_base[NVOICE];
     int32_t dc_x1;
     int32_t dc_y1;
+    int32_t tempo_bpm_q16;
     uint32_t voice_age[NVOICE];
     int32_t voice_velocity[NVOICE];
     uint32_t voice_delay[NVOICE];
@@ -6688,6 +6689,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define fenv_relr_base (S->fenv_relr_base)
 #define dc_x1 (S->dc_x1)
 #define dc_y1 (S->dc_y1)
+#define tempo_bpm_q16 (S->tempo_bpm_q16)
 #define voice_age (S->voice_age)
 #define voice_velocity (S->voice_velocity)
 #define voice_delay (S->voice_delay)
@@ -8046,6 +8048,8 @@ P1_DSP_API void type_p_alpha_render_pre_block(void) {
     patch_trig = 0u;
     for (uint32_t _pt = 0; _pt < NVOICE; _pt++)
         if (voice_trig[_pt]) { patch_trig = 1u; break; }
+    /* State-only node: the tempo field is written by the engine API and read by the
+       synced LFO and phase-clock nodes. */
     /* The macro node carries parameters only. The offset layer reads them. */
     for (uint32_t p = 0; p < N_PART; p++) {
         uint8_t gate = 0;
@@ -8448,7 +8452,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = plfo_rate_ratio[v] ? plfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)plfo_rate[voice_part[v]];
+            uint32_t rate_eff = plfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[plfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)plfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -8669,7 +8676,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             pm[P1_PL_DEPTH_LEVEL] = 0x80000000u;
                     }
                     uint32_t old_phase = pm[P1_PL_PHASE];
-                    pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)op4_phase_lfo_rate[voice_part[v]] *
+                    uint32_t rate_eff = op4_phase_lfo_sync[voice_part[v]]
+                        ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                            p1_division_q16[op4_phase_lfo_division[voice_part[v]]]) / 2880000u)
+                        : (uint32_t)op4_phase_lfo_rate[voice_part[v]];
+                    pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)rate_eff *
                         (int32_t)(pm[P1_PL_RATE_LEVEL] >> 15)) >> 16) * CONTROL_BLOCK);
                     if (pm[P1_PL_PHASE] < old_phase) {
                         uint32_t r = pm[P1_PL_RAND];
@@ -8724,7 +8735,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op4_speclfo_rate_ratio[v] ? op4_speclfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op4_speclfo_rate[voice_part[v]];
+            uint32_t rate_eff = op4_speclfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op4_speclfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op4_speclfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -8889,7 +8903,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op4_dlfo_rate_ratio[v] ? op4_dlfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op4_dlfo_rate[voice_part[v]];
+            uint32_t rate_eff = op4_dlfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op4_dlfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op4_dlfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -8935,7 +8952,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op4_fblfo_rate_ratio[v] ? op4_fblfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op4_fblfo_rate[voice_part[v]];
+            uint32_t rate_eff = op4_fblfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op4_fblfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op4_fblfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -9064,7 +9084,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op4_lfo_rate_ratio[v] ? op4_lfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op4_lfo_rate[voice_part[v]];
+            uint32_t rate_eff = op4_lfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op4_lfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op4_lfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -9364,7 +9387,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             pm[P1_PL_DEPTH_LEVEL] = 0x80000000u;
                     }
                     uint32_t old_phase = pm[P1_PL_PHASE];
-                    pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)op3_phase_lfo_rate[voice_part[v]] *
+                    uint32_t rate_eff = op3_phase_lfo_sync[voice_part[v]]
+                        ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                            p1_division_q16[op3_phase_lfo_division[voice_part[v]]]) / 2880000u)
+                        : (uint32_t)op3_phase_lfo_rate[voice_part[v]];
+                    pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)rate_eff *
                         (int32_t)(pm[P1_PL_RATE_LEVEL] >> 15)) >> 16) * CONTROL_BLOCK);
                     if (pm[P1_PL_PHASE] < old_phase) {
                         uint32_t r = pm[P1_PL_RAND];
@@ -9419,7 +9446,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op3_speclfo_rate_ratio[v] ? op3_speclfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op3_speclfo_rate[voice_part[v]];
+            uint32_t rate_eff = op3_speclfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op3_speclfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op3_speclfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -9584,7 +9614,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op3_dlfo_rate_ratio[v] ? op3_dlfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op3_dlfo_rate[voice_part[v]];
+            uint32_t rate_eff = op3_dlfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op3_dlfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op3_dlfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -9630,7 +9663,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op3_fblfo_rate_ratio[v] ? op3_fblfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op3_fblfo_rate[voice_part[v]];
+            uint32_t rate_eff = op3_fblfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op3_fblfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op3_fblfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -9759,7 +9795,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op3_lfo_rate_ratio[v] ? op3_lfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op3_lfo_rate[voice_part[v]];
+            uint32_t rate_eff = op3_lfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op3_lfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op3_lfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -10059,7 +10098,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             pm[P1_PL_DEPTH_LEVEL] = 0x80000000u;
                     }
                     uint32_t old_phase = pm[P1_PL_PHASE];
-                    pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)op2_phase_lfo_rate[voice_part[v]] *
+                    uint32_t rate_eff = op2_phase_lfo_sync[voice_part[v]]
+                        ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                            p1_division_q16[op2_phase_lfo_division[voice_part[v]]]) / 2880000u)
+                        : (uint32_t)op2_phase_lfo_rate[voice_part[v]];
+                    pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)rate_eff *
                         (int32_t)(pm[P1_PL_RATE_LEVEL] >> 15)) >> 16) * CONTROL_BLOCK);
                     if (pm[P1_PL_PHASE] < old_phase) {
                         uint32_t r = pm[P1_PL_RAND];
@@ -10114,7 +10157,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op2_speclfo_rate_ratio[v] ? op2_speclfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op2_speclfo_rate[voice_part[v]];
+            uint32_t rate_eff = op2_speclfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op2_speclfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op2_speclfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -10279,7 +10325,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op2_dlfo_rate_ratio[v] ? op2_dlfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op2_dlfo_rate[voice_part[v]];
+            uint32_t rate_eff = op2_dlfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op2_dlfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op2_dlfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -10325,7 +10374,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op2_fblfo_rate_ratio[v] ? op2_fblfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op2_fblfo_rate[voice_part[v]];
+            uint32_t rate_eff = op2_fblfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op2_fblfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op2_fblfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -10454,7 +10506,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op2_lfo_rate_ratio[v] ? op2_lfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op2_lfo_rate[voice_part[v]];
+            uint32_t rate_eff = op2_lfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op2_lfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op2_lfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -10754,7 +10809,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             pm[P1_PL_DEPTH_LEVEL] = 0x80000000u;
                     }
                     uint32_t old_phase = pm[P1_PL_PHASE];
-                    pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)op1_phase_lfo_rate[voice_part[v]] *
+                    uint32_t rate_eff = op1_phase_lfo_sync[voice_part[v]]
+                        ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                            p1_division_q16[op1_phase_lfo_division[voice_part[v]]]) / 2880000u)
+                        : (uint32_t)op1_phase_lfo_rate[voice_part[v]];
+                    pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)rate_eff *
                         (int32_t)(pm[P1_PL_RATE_LEVEL] >> 15)) >> 16) * CONTROL_BLOCK);
                     if (pm[P1_PL_PHASE] < old_phase) {
                         uint32_t r = pm[P1_PL_RAND];
@@ -10809,7 +10868,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op1_speclfo_rate_ratio[v] ? op1_speclfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op1_speclfo_rate[voice_part[v]];
+            uint32_t rate_eff = op1_speclfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op1_speclfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op1_speclfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -10974,7 +11036,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op1_dlfo_rate_ratio[v] ? op1_dlfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op1_dlfo_rate[voice_part[v]];
+            uint32_t rate_eff = op1_dlfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op1_dlfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op1_dlfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -11020,7 +11085,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op1_fblfo_rate_ratio[v] ? op1_fblfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op1_fblfo_rate[voice_part[v]];
+            uint32_t rate_eff = op1_fblfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op1_fblfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op1_fblfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -11149,7 +11217,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         }
         {
             uint32_t rate_ratio = op1_lfo_rate_ratio[v] ? op1_lfo_rate_ratio[v] : 65536u;
-            uint32_t rate_eff = (uint32_t)op1_lfo_rate[voice_part[v]];
+            uint32_t rate_eff = op1_lfo_sync[voice_part[v]]
+                ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
+                    p1_division_q16[op1_lfo_division[voice_part[v]]]) / 2880000u)
+                : (uint32_t)op1_lfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
             if (rate_eff > 20000000u) rate_eff = 20000000u;
@@ -12390,7 +12461,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             #endif
                     }
                     uint32_t old = pm[P1_PM_DACC];
-                    pm[P1_PM_DACC] = old + (uint32_t)op4_phase_drift_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_DACC] = old + (uint32_t)(
+                        (op4_phase_drift_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op4_phase_drift_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op4_phase_drift_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_DACC] < old) {
                         uint32_t drift = (uint32_t)op4_phase_drift[voice_part[v]];
                         if (drift > 100u) drift = 100u;
@@ -12430,7 +12505,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t flip = (uint32_t)op4_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
                     old = pm[P1_PM_FACC];
-                    pm[P1_PM_FACC] = old + (uint32_t)op4_phase_flip_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_FACC] = old + (uint32_t)(
+                        (op4_phase_flip_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op4_phase_flip_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op4_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
                         for (uint32_t k = 0u; k < m; k++) {
@@ -12445,7 +12524,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t reorder = (uint32_t)op4_phase_reorder[voice_part[v]];
                     if (reorder > 100u) reorder = 100u;
                     old = pm[P1_PM_RACC];
-                    pm[P1_PM_RACC] = old + (uint32_t)op4_phase_reorder_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_RACC] = old + (uint32_t)(
+                        (op4_phase_reorder_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op4_phase_reorder_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op4_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (m > 1u && pm[P1_PM_RACC] < old &&
                             P1_PHASE_MAP_NEXT(pm) % 100u < reorder) {
                         uint32_t maxd = (uint32_t)op4_phase_jump[voice_part[v]];
@@ -13195,7 +13278,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             #endif
                     }
                     uint32_t old = pm[P1_PM_DACC];
-                    pm[P1_PM_DACC] = old + (uint32_t)op3_phase_drift_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_DACC] = old + (uint32_t)(
+                        (op3_phase_drift_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op3_phase_drift_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op3_phase_drift_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_DACC] < old) {
                         uint32_t drift = (uint32_t)op3_phase_drift[voice_part[v]];
                         if (drift > 100u) drift = 100u;
@@ -13235,7 +13322,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t flip = (uint32_t)op3_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
                     old = pm[P1_PM_FACC];
-                    pm[P1_PM_FACC] = old + (uint32_t)op3_phase_flip_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_FACC] = old + (uint32_t)(
+                        (op3_phase_flip_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op3_phase_flip_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op3_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
                         for (uint32_t k = 0u; k < m; k++) {
@@ -13250,7 +13341,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t reorder = (uint32_t)op3_phase_reorder[voice_part[v]];
                     if (reorder > 100u) reorder = 100u;
                     old = pm[P1_PM_RACC];
-                    pm[P1_PM_RACC] = old + (uint32_t)op3_phase_reorder_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_RACC] = old + (uint32_t)(
+                        (op3_phase_reorder_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op3_phase_reorder_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op3_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (m > 1u && pm[P1_PM_RACC] < old &&
                             P1_PHASE_MAP_NEXT(pm) % 100u < reorder) {
                         uint32_t maxd = (uint32_t)op3_phase_jump[voice_part[v]];
@@ -14000,7 +14095,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             #endif
                     }
                     uint32_t old = pm[P1_PM_DACC];
-                    pm[P1_PM_DACC] = old + (uint32_t)op2_phase_drift_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_DACC] = old + (uint32_t)(
+                        (op2_phase_drift_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op2_phase_drift_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op2_phase_drift_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_DACC] < old) {
                         uint32_t drift = (uint32_t)op2_phase_drift[voice_part[v]];
                         if (drift > 100u) drift = 100u;
@@ -14040,7 +14139,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t flip = (uint32_t)op2_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
                     old = pm[P1_PM_FACC];
-                    pm[P1_PM_FACC] = old + (uint32_t)op2_phase_flip_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_FACC] = old + (uint32_t)(
+                        (op2_phase_flip_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op2_phase_flip_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op2_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
                         for (uint32_t k = 0u; k < m; k++) {
@@ -14055,7 +14158,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t reorder = (uint32_t)op2_phase_reorder[voice_part[v]];
                     if (reorder > 100u) reorder = 100u;
                     old = pm[P1_PM_RACC];
-                    pm[P1_PM_RACC] = old + (uint32_t)op2_phase_reorder_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_RACC] = old + (uint32_t)(
+                        (op2_phase_reorder_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op2_phase_reorder_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op2_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (m > 1u && pm[P1_PM_RACC] < old &&
                             P1_PHASE_MAP_NEXT(pm) % 100u < reorder) {
                         uint32_t maxd = (uint32_t)op2_phase_jump[voice_part[v]];
@@ -14805,7 +14912,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             #endif
                     }
                     uint32_t old = pm[P1_PM_DACC];
-                    pm[P1_PM_DACC] = old + (uint32_t)op1_phase_drift_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_DACC] = old + (uint32_t)(
+                        (op1_phase_drift_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op1_phase_drift_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op1_phase_drift_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_DACC] < old) {
                         uint32_t drift = (uint32_t)op1_phase_drift[voice_part[v]];
                         if (drift > 100u) drift = 100u;
@@ -14845,7 +14956,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t flip = (uint32_t)op1_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
                     old = pm[P1_PM_FACC];
-                    pm[P1_PM_FACC] = old + (uint32_t)op1_phase_flip_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_FACC] = old + (uint32_t)(
+                        (op1_phase_flip_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op1_phase_flip_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op1_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
                         for (uint32_t k = 0u; k < m; k++) {
@@ -14860,7 +14975,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t reorder = (uint32_t)op1_phase_reorder[voice_part[v]];
                     if (reorder > 100u) reorder = 100u;
                     old = pm[P1_PM_RACC];
-                    pm[P1_PM_RACC] = old + (uint32_t)op1_phase_reorder_rate[voice_part[v]] * CONTROL_BLOCK;
+                    pm[P1_PM_RACC] = old + (uint32_t)(
+                        (op1_phase_reorder_sync[voice_part[v]]
+                            ? ((uint64_t)tempo_bpm_q16 *
+                                p1_division_q16[op1_phase_reorder_division[voice_part[v]]]) / 2880000u
+                            : (uint64_t)(uint32_t)op1_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (m > 1u && pm[P1_PM_RACC] < old &&
                             P1_PHASE_MAP_NEXT(pm) % 100u < reorder) {
                         uint32_t maxd = (uint32_t)op1_phase_jump[voice_part[v]];

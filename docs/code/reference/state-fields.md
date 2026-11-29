@@ -448,6 +448,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `fenv_relr_base` | `int32_t fenv_relr_base[NVOICE];` |
 | `dc_x1` | `int32_t dc_x1;` |
 | `dc_y1` | `int32_t dc_y1;` |
+| `tempo_bpm_q16` | `int32_t tempo_bpm_q16;` |
 | `voice_age` | `uint32_t voice_age[NVOICE];` |
 | `voice_velocity` | `int32_t voice_velocity[NVOICE];` |
 | `voice_delay` | `uint32_t voice_delay[NVOICE];` |

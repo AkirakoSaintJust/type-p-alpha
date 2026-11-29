@@ -66,6 +66,23 @@ int main()
 {
     {
         TypePAlphaAudioProcessor processor;
+        processor.setRateAndBufferSizeDetails(48000.0, kFrames);
+        processor.prepareToPlay(48000.0, kFrames);
+        if (auto* bpm = processor.parameters().getParameter(p1::kTempoParamID))
+            bpm->setValueNotifyingHost(bpm->convertTo0to1(90.0f));
+        if (auto* manual =
+                processor.parameters().getParameter(p1::kTempoManualParamID))
+            manual->setValueNotifyingHost(1.0f);
+        juce::MidiBuffer midi;
+        render(processor, midi, 2);
+        check(std::abs(processor.tempoBpm() - 90.0) < 0.01,
+              "the manual tempo reaches the engine");
+        check(processor.tempoSource() == 3,
+              "the manual tempo source is reported");
+    }
+
+    {
+        TypePAlphaAudioProcessor processor;
         processor.setRateAndBufferSizeDetails(44100.0, kFrames);
         processor.prepareToPlay(44100.0, kFrames);
 

@@ -329,6 +329,8 @@ TypePAlphaAudioProcessor::TypePAlphaAudioProcessor()
         paramValues_[static_cast<std::size_t>(i)] =
             apvts_.getRawParameterValue(kP1ParamSpecs[static_cast<std::size_t>(i)].id);
     outputVolume_ = apvts_.getRawParameterValue(p1::kVolumeParamID);
+    tempoBpmValue_ = apvts_.getRawParameterValue(p1::kTempoParamID);
+    tempoManualValue_ = apvts_.getRawParameterValue(p1::kTempoManualParamID);
 
     /* The macro block order is six values, six source selects, six source ranges,
      * eighteen targets and eighteen destination ranges. */
@@ -451,7 +453,8 @@ TypePAlphaAudioProcessor::createLayout()
         auto attributes = juce::AudioParameterIntAttributes()
                               .withAutomatable(spec.automatable);
         if (display == "cutoff" || display == "oct" || display == "pct" ||
-            display == "frac3" || display == "lfo_wave") {
+            display == "frac3" || display == "lfo_wave" ||
+            display == "division") {
             attributes = attributes
                 .withStringFromValueFunction([spec](int value, int) {
                     return p1::ui::formatParamValue(spec, value);
@@ -475,6 +478,30 @@ TypePAlphaAudioProcessor::createLayout()
     layout.add(std::make_unique<juce::AudioParameterInt>(
         juce::ParameterID{p1::kVolumeParamID, 1}, "volume", 0,
         p1::kVolumePositions, p1::kVolumeUnity, volumeAttributes));
+
+    /* Tempo is global: the engine reads one BPM for every synced LFO and phase
+     * clock. The manual value is the fallback when no host tempo and no MIDI
+     * clock are present; the switch forces it. */
+    auto tempoAttributes = juce::AudioParameterFloatAttributes()
+        .withAutomatable(false)
+        .withStringFromValueFunction([](float value, int) {
+            return juce::String(value, 1) + " bpm";
+        })
+        .withValueFromStringFunction([](const juce::String& text) {
+            return juce::jlimit(static_cast<float>(p1::kTempoMin),
+                                static_cast<float>(p1::kTempoMax),
+                                text.getFloatValue());
+        });
+    layout.add(std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID{p1::kTempoParamID, 1}, "tempo",
+        juce::NormalisableRange<float>(static_cast<float>(p1::kTempoMin),
+                                       static_cast<float>(p1::kTempoMax),
+                                       0.1f),
+        static_cast<float>(p1::kTempoDefault), tempoAttributes));
+    layout.add(std::make_unique<juce::AudioParameterChoice>(
+        juce::ParameterID{p1::kTempoManualParamID, 1}, "tempo source",
+        juce::StringArray{"auto", "manual"}, 0,
+        juce::AudioParameterChoiceAttributes().withAutomatable(false)));
     return layout;
 }
 
@@ -482,6 +509,9 @@ void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBl
 {
     hostRate_ = sampleRate;
     engine_.reset();
+    tempo_.reset(tempoBpmValue_ != nullptr ? tempoBpmValue_->load()
+                                           : p1::kTempoDefault);
+    engine_.setTempo(tempo_.bpm(0.0));
     midi_.reset();
     rateBridge_.reset();
     directBuffer_.assign(static_cast<std::size_t>(kControlBlock) * 2u, 0);
@@ -543,6 +573,46 @@ void TypePAlphaAudioProcessor::syncParams()
             lastParams_[static_cast<std::size_t>(i)] = clamped;
         }
     }
+}
+
+void TypePAlphaAudioProcessor::updateTempo(const juce::MidiBuffer& midi,
+                                           int frames)
+{
+    const double now = juce::Time::getMillisecondCounterHiRes() * 0.001;
+
+    /* The host tempo wins when it reports one. A standalone or a host without
+     * tempo information reports no playhead BPM, so the clock path can take
+     * over. */
+    if (auto* playHead = getPlayHead()) {
+        if (const auto position = playHead->getPosition())
+            if (const auto bpm = position->getBpm())
+                tempo_.setHostBpm(*bpm);
+    }
+
+    const double rate = hostRate_ > 0.0 ? hostRate_ : kCoreRate;
+    for (const auto metadata : midi) {
+        const auto message = metadata.getMessage();
+        if (message.isMidiStart() || message.isMidiContinue()) {
+            tempo_.resetClock(now);
+        } else if (message.isMidiClock()) {
+            /* Sample position gives the clock tick a sub-block timestamp, so
+             * the interval estimate does not inherit the block period. */
+            const int position =
+                juce::jlimit(0, frames, metadata.samplePosition);
+            const double sent =
+                now - static_cast<double>(frames - position) / rate;
+            tempo_.observeClock(sent);
+        }
+    }
+
+    tempo_.setManual(tempoBpmValue_ != nullptr ? tempoBpmValue_->load()
+                                               : p1::kTempoDefault);
+    tempo_.setManualSource(tempoManualValue_ != nullptr &&
+                           tempoManualValue_->load() > 0.5f);
+    const double bpm = tempo_.bpm(now);
+    engine_.setTempo(bpm);
+    effectiveBpm_.store(bpm, std::memory_order_relaxed);
+    tempoSource_.store(tempo_.source(now), std::memory_order_relaxed);
 }
 
 void TypePAlphaAudioProcessor::syncMacros()
@@ -767,6 +837,9 @@ void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer,
         midi.clear();
         return;
     }
+
+    updateTempo(midi, frames);
+
     if (std::abs(hostRate_ - kCoreRate) < 0.5) {
         float* left = buffer.getWritePointer(0);
         float* right = channels > 1 ? buffer.getWritePointer(1) : nullptr;

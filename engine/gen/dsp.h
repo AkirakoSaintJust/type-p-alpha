@@ -454,6 +454,7 @@ typedef struct type_p_alpha_state {
     int32_t fenv_relr_base[NVOICE];
     int32_t dc_x1;
     int32_t dc_y1;
+    int32_t tempo_bpm_q16;
     uint32_t voice_age[NVOICE];
     int32_t voice_velocity[NVOICE];
     uint32_t voice_delay[NVOICE];

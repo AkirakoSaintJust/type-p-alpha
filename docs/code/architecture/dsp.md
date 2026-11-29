@@ -270,6 +270,38 @@ all voices. A note trigger on any voice restarts it, and the release starts when
 the part's last gate falls. The phase map uses these values as breakpoint
 modulators.
 
+## Tempo and sync
+
+The engine has one global tempo field, `tempo_bpm_q16`, in BPM Q16. The plugin
+writes it once per block after it resolves the host playhead, an incoming MIDI
+clock or the manual BPM. A zero holds a synced LFO still.
+
+Every LFO and every stochastic phase clock has a sync switch and a division.
+There are 21 LFOs: the amplitude, feedback, detune, spectral and phase LFO of
+each operator, plus the part pitch LFO. There are 12 phase clocks: the flip,
+reorder and drift clock of each operator. `p1_division_q16` holds the 27
+divisions as cycles per quarter note, from 2/1 to 1/128 in straight, dotted and
+triplet form: 2/1, 2/1., 2/1T, 1/1, 1/1., 1/1T, 1/2, 1/2., 1/2T, 1/4, 1/4.,
+1/4T, 1/8, 1/8., 1/8T, 1/16, 1/16., 1/16T, 1/32, 1/32., 1/32T, 1/64, 1/64.,
+1/64T, 1/128, 1/128. and 1/128T. A synced rate is
+
+```c
+rate = (tempo_bpm_q16 * p1_division_q16[division]) / 2880000;
+```
+
+because 60 seconds, 48 kHz and the 2^16 Q16 scale cancel to 2,880,000. The
+default division is 1/4, so a synced LFO runs once per beat. A rate fade and a
+depth fade still apply after the sync rate. A tempo change only moves the phase
+increment and does not reset the phase.
+
+The phase map clocks add the same rate times `CONTROL_BLOCK` to their own
+accumulators. A clock tick wraps at 2^32, which is one cycle of the stochastic
+process. The three clocks are independent, so a map can flip on 1/8, reorder on
+1/2 and drift on a straight rate at the same time.
+
+The per-operator frequency LFO is one of the 21 and remains on the phasor's
+`dlfo` input, so it syncs without touching the note-derived pitch path.
+
 ## The filter
 
 The filter is a four-pole resonant lowpass ladder in the spirit of the Ripples
@@ -423,4 +455,6 @@ reference on the 140-scenario battery.
   audio-rate sideband source, not a slow gate, and high notes can fold.
 - Fixed 0 Hz as a carrier: the output is DC. The post-block DC blocker removes
   most of it, but the quantised pole settles at a small offset rather than
-  exactly zero. Use a fixed 0 Hz operator as a modulator.
+  exactly zero. Use a fixed 0 Hz operator as a modulator. In a ring pair the
+  same DC acts as a level control for the other carrier, which is a useful
+  effect rather than a fault.

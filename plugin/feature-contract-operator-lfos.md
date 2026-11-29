@@ -12,8 +12,9 @@ the per-operator split, the three LFO families and their evidence.
   [`../design/README.md`](../design/README.md) Operators and Operator LFOs.
 - **Owner / date:** P1Onken, 2026-11-12.
 - **Disposition:** complete, with the engine, the two pages, the tests and the Linux
-  goldens in. The oscillator is on the op envs page, and the op lfos
-  page carries the three LFO cards.
+  goldens in. The oscillator is on the op envs page, and the op lfos page carries
+  a compact oscillator card above the three LFO cards. Each LFO card has the
+  tempo sync switch and swaps its rate knob for a division knob.
 
 ## Player outcome
 

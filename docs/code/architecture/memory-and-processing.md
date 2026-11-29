@@ -39,8 +39,8 @@ It never shares memory with the audio callback.
 
 ## The generated state
 
-`engine/gen/dsp.h` declares one struct. Its size is **493,492 bytes** on the
-built Linux target (481.93 KiB). The field order is fixed by the generator and is
+`engine/gen/dsp.h` declares one struct. Its size is **493,112 bytes** on the
+built Linux target (481.55 KiB). The field order is fixed by the generator and is
 part of the ABI between the generated code and the engine API. The state starts
 with per-voice parameter and node fields, then adds the part-level routing and
 macro fields, the per-voice voice allocator fields, and finally the large
@@ -50,17 +50,17 @@ Representative offsets from `offsetof(type_p_alpha_state, ...)`:
 
 | Field | Offset | Size | Role |
 | --- | ---: | ---: | --- |
-| `op1_ph_inc_ratio` | 44,188 | 8 | the two part values of the op1 ratio parameter |
-| `voice_age` | 42,344 | 96 | the 24 voice ages |
-| `op1_osc_bank` | 83,900 | 21,760 | the spectral bank for op1 |
-| `op1_phase_map` | 105,660 | 36,864 | the phase-map pool for op1 |
-| `op1_phase_lfo_pool` | 142,524 | 21,760 | the phase LFO pool for op1 |
-| `op1_phase_env_pool` | 164,284 | 21,760 | the phase envelope pool for op1 |
-| `op4_osc_bank` | 390,332 | 21,760 | the spectral bank for op4 |
-| `voice_gate` | 492,524 | 24 | the 24 gate bytes |
-| `mono_held` | 492,620 | 256 | the two 128-note mono-held tables |
+| `op1_ph_inc_ratio` | 44,192 | 8 | the two part values of the op1 ratio parameter |
+| `voice_age` | 42,348 | 96 | the 24 voice ages |
+| `op1_osc_bank` | 84,112 | 21,760 | the spectral bank for op1 |
+| `op1_phase_map` | 105,872 | 36,864 | the phase-map pool for op1 |
+| `op1_phase_lfo_pool` | 142,736 | 21,760 | the phase LFO pool for op1 |
+| `op1_phase_env_pool` | 164,496 | 21,760 | the phase envelope pool for op1 |
+| `op4_osc_bank` | 390,544 | 21,760 | the spectral bank for op4 |
+| `voice_gate` | 492,736 | 24 | the 24 gate bytes |
+| `mono_held` | 492,832 | 256 | the two 128-note mono-held tables |
 
-The four operator pools account for 408,576 bytes. The first 83,900 bytes hold
+The four operator pools account for 408,576 bytes. The first 84,112 bytes hold
 the per-voice operator state, the per-part parameters and the voice allocator.
 The last 376 bytes hold the voice gate, note, trigger, part, release and mono
 fields.
@@ -345,7 +345,7 @@ writes the base value exactly, which is why the at-rest tests are bit-exact.
 The audio thread does no allocation in the steady state. The allocations happen
 in the constructor and in `prepareToPlay`:
 
-- `Engine` allocates the 493,492-byte state once.
+- `Engine` allocates the 493,112-byte state once.
 - `RateBridge::prepare` resizes the ring and the 128 by 1,024 kernel.
 - `directBuffer_` is 32 stereo frames.
 - `scheduled_` reserves twice the host block size plus 16.
