@@ -248,7 +248,9 @@ the rate knob is replaced by a division knob at the same position, so the card
 keeps its height. The division list is the 27 tempo divisions. The same swap is
 used by the phase LFO, spectral LFO and part pitch LFO cards, and by the three
 phase-map clocks. The part pitch LFO card puts its sync toggle under the bipolar
-toggle at the right edge, which leaves the wave select a wider cell.
+toggle at the right edge, which leaves the wave select a wider cell. Its `to 2`
+action sits in the header to the left of the on/off switch, so the switch keeps
+the right edge on every LFO card.
 
 ### Phase map
 

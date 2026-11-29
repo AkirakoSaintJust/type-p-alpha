@@ -320,7 +320,9 @@ its two follow targets address the active part, because each part has its own
 filter and its own envelope.
 
 The pitch LFO card carries rate, depth, the wave select, the `bipolar` switch,
-and the `rate fade` and `depth fade` pair.
+and the `rate fade` and `depth fade` pair. Its `sync` switch sits under
+`bipolar`, and its `to 2` action sits in the header to the left of the on/off
+switch.
 
 The pan envelope card carries an on switch, three rates, three levels, a release
 rate and level, a mode dropdown and the envelope graph. Its levels are absolute percentage

@@ -306,7 +306,9 @@ a part button in each row and the same bottom row.
   The marker and the trace follow the live morph of the newest rendering voice
   rather than the base parameter.
 - Routing graph: white modulators, pink carriers, grey modulation lines, purple
-  downward arrows under every carrier.
+  downward arrows under every carrier. When several arrows meet one carrier, the
+  heads fan across its top edge instead of stacking on the centre, so algorithm 4
+  reads as three separate routes.
 - Phase map: green forward segments, purple flipped segments at full opacity,
   locked segments at 35%, a pink dashed vertical at an order jump, a faint `line`
   polyline for `F`, the pink breakpoint vertical and a white dot at the newest

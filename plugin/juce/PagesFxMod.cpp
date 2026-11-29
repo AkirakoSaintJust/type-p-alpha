@@ -181,8 +181,8 @@ public:
     void resized() override
     {
         auto area = contentArea();
-        to_.setBounds(getWidth() - 8 - 32, 1, 32, 18);
-        on_.setBounds(to_.getX() - 6 - 48, 1, 48, 18);
+        on_.setBounds(getWidth() - 8 - 48, 1, 48, 18);
+        to_.setBounds(on_.getX() - 6 - 32, 1, 32, 18);
         waveView_.setBounds(area.removeFromTop(88));
         area.removeFromTop(10);
         auto row = area.removeFromTop(84);

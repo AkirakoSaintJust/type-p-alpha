@@ -1,6 +1,7 @@
 build/
 build-vscode/
 publish/
+dist/
 .dev/
 __pycache__/
 *.pyc

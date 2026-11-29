@@ -2335,8 +2335,17 @@ void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algo
     for (int e = 0; e < layout.edgeCount; ++e) {
         const int from = layout.edges[e][0];
         const int to = layout.edges[e][1];
+        /* Algorithm 4 has three modulators into O4. Spread the outer heads
+         * across the carrier's top edge so the three arrows do not collide. */
+        float tipX = layout.x[to] + opw * 0.5f;
+        if (algorithm == 4) {
+            if (from == 0 && to == 3)
+                tipX -= 5.0f;
+            else if (from == 2 && to == 3)
+                tipX += 5.0f;
+        }
         const auto p1 = point(layout.x[from] + opw * 0.5f, layout.y[from] + oph);
-        const auto p2 = point(layout.x[to] + opw * 0.5f, layout.y[to]);
+        const auto p2 = point(tipX, layout.y[to]);
         g.setColour(colour(0xff666666));
         g.drawLine({p1, p2}, 1.2f * scale);
         const auto angle = std::atan2(p2.y - p1.y, p2.x - p1.x);
