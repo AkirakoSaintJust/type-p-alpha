@@ -308,7 +308,9 @@ seven knobs are `midi channel`, `keyzone start`, `keyzone end`, `tune`,
 `transpose`, `delay` and `bend`, where `tune` is the part detune in cents and
 `bend` is the pitch-bend range in semitones. Then a voice mode block with `poly`,
 `mono`, `legato`, `unison` and the unison, detune and porta knobs. The three knobs
-sit next to the mode buttons with a 32px gap rather than at the card edge.
+sit next to the mode buttons with a 32px gap rather than at the card edge. A
+retrigger, mono or a stolen poly voice, attacks from the level the amplitude
+envelope already has, so repeated notes keep their articulation without a thump.
 
 The seven knobs sit 6px below the card header, so the dials clear the part name and
 the rename, copy and paste row.

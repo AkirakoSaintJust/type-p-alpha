@@ -3,9 +3,11 @@
  * takes only its own voice, and the same sequence repeats after the voices have
  * been recycled. */
 #include <cstdio>
+#include <cstring>
 #include <vector>
 
 #include "Engine.hpp"
+#include "Params.h"
 
 namespace {
 
@@ -18,6 +20,26 @@ void check(bool ok, const char* what)
     std::printf("voices: %-58s %s\n", what, ok ? "ok" : "FAIL");
     if (!ok)
         ++failures;
+}
+
+uint32_t param_id(const char* name)
+{
+    for (const auto& spec : kP1ParamSpecs) {
+        if (std::strcmp(spec.id, name) == 0)
+            return static_cast<uint32_t>(spec.engineId);
+    }
+    return ~0u;
+}
+
+bool set_param(p1::Engine& engine, const char* name, int32_t value)
+{
+    const uint32_t id = param_id(name);
+    if (id == ~0u) {
+        std::printf("voices: missing parameter %s\n", name);
+        return false;
+    }
+    engine.setParam(id, value);
+    return true;
 }
 
 bool chord(p1::Engine& engine, uint32_t channel, int& gated, bool* notes)
@@ -149,6 +171,49 @@ int main()
         engine.render(out.data(), 256);
     }
     check(recycled, "chords still allocate three voices after recycling");
+
+    /* A retrigger keeps the amplitude envelope level. The mono voice and a
+     * stolen poly voice both restart the attack from where they are, so the
+     * output does not collapse to silence between notes. */
+    {
+        engine.reset();
+        check(set_param(engine, "mode.p0", 1), "mono mode sets");
+        engine.noteOn(60, 100, 0);
+        std::vector<int32_t> out(2u * 4096u, 0);
+        engine.render(out.data(), 4096);
+        const auto* state = engine.state();
+        int slot = -1;
+        for (int v = 0; v < kVoices; ++v) {
+            if (state->voice_gate[v]) {
+                slot = v;
+                break;
+            }
+        }
+        const int32_t before = slot >= 0 ? state->op1_eg_level[slot] : 0;
+        engine.noteOn(67, 100, 0);
+        engine.render(out.data(), 32);
+        const int32_t after = slot >= 0 ? state->op1_eg_level[slot] : 0;
+        check(slot >= 0 && before > 4000 && after > before / 2,
+              "a mono retrigger attacks from the current level");
+    }
+    {
+        engine.reset();
+        check(set_param(engine, "mode.p0", 0), "poly mode sets");
+        std::vector<int32_t> out(2u * 4096u, 0);
+        for (int i = 0; i < kVoices; ++i)
+            engine.noteOn(static_cast<uint32_t>(40 + i), 100, 0);
+        engine.render(out.data(), 4096);
+        engine.noteOn(70, 100, 0);
+        engine.render(out.data(), 32);
+        int minLevel = 1 << 30;
+        for (int v = 0; v < kVoices; ++v) {
+            const auto* state = engine.state();
+            if (state->voice_gate[v] && state->op1_eg_level[v] < minLevel)
+                minLevel = state->op1_eg_level[v];
+        }
+        check(minLevel > 1000,
+              "a stolen poly voice attacks from the current level");
+    }
 
     std::printf("voices: %s\n", failures ? "FAILED" : "passed");
     return failures ? 1 : 0;

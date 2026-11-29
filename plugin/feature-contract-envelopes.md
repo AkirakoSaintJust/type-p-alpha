@@ -21,8 +21,8 @@ Eight controls per operator:
 
 | Control | Range | Meaning |
 | --- | --- | --- |
-| attack warm-up rate | 0 off, 1 to 99 | Convex rise to 50% of the operator level, or to 100% when the surge is off. 99 is instant. |
-| attack surge rate | 0 off, 1 to 99 | Concave rise to 100% of the operator level, starting from silence when the warm-up is off. 99 is instant. |
+| attack warm-up rate | 0 off, 1 to 99 | Convex rise from the current level to 50% of the operator level, or to 100% when the surge is off. 99 is instant. |
+| attack surge rate | 0 off, 1 to 99 | Concave rise to 100% of the operator level, starting from the current level (silence on a fresh voice). 99 is instant. |
 | decay1 rate | 0 to 99 | Moves to decay1 level. Falling is convex, rising is concave. 99 is instant. |
 | decay1 level | 0 to 99 | 99 is the operator level, 0 is silence. |
 | decay2 rate | 0 to 99 | Moves to decay2 level. Falling is convex, rising is concave. 99 is instant. |
@@ -31,6 +31,14 @@ Eight controls per operator:
 | mode | 0 to 3 | `sustain off`, `sustain on`, `loop 1`, `loop 2`. Default 0. |
 
 Both attack rates off means the attack is instant to full level.
+
+A retrigger keeps the level the envelope already has. Mono re-articulation and a
+stolen poly voice restart the attack from there, so the output never jumps to
+silence between two notes; a fresh voice still starts at zero. This is the
+compromise that keeps the articulation without the low-end thump. If the level is
+already past the warm-up target, the warm-up is skipped and the surge takes over,
+so a retrigger never eases down to half level first. With the warm-up at 99 the
+instant step only raises the level, so it cannot drop a sounding envelope.
 
 Modes:
 

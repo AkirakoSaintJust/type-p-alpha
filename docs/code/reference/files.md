@@ -13,7 +13,7 @@ Every tracked source and build file, with its line count and role.
 | `engine/gen/naive_wave.h` | 915 | C/C++ header | The classic oscillator shapes, Q15 |
 | `engine/gen/tables.c` | 4 | C | generated algorithm routing weights |
 | `engine/gen/tables.h` | 6 | C/C++ header | generated routing table declaration |
-| `engine/gen/type_p_alpha_dsp.c` | 15648 | C | generated parameter table, init table, note allocation and render code |
+| `engine/gen/type_p_alpha_dsp.c` | 15692 | C | generated parameter table, init table, note allocation and render code |
 | `engine/gen/wave_harmonics.h` | 25 | C/C++ header | generated harmonic magnitude table for the 14 waves |
 | `engine/gen/wavetable.h` | 2964 | C/C++ header | generated 14-waveform oscillator union, additive bank included |
 | `engine/hal/p1_math.h` | 391 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
@@ -58,7 +58,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/preset/PresetStore.hpp` | 223 | C++ header | in-memory part and multi library with migrations and merge |
 | `plugin/tests/additive_bench.cpp` | 667 | C++ | Headless additive table experiment |
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
-| `plugin/tests/editor_snapshot.cpp` | 966 | C++ | Milestone 3: render the designed editor to PNG for visual review |
+| `plugin/tests/editor_snapshot.cpp` | 968 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_parity.cpp` | 491 | C++ | Milestone 1: the engine render reference and the state, filter and MIDI isolation checks |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 48 kHz: note on at 60, velocity 100, then the release |
 | `plugin/tests/feedback_bipolar.cpp` | 230 | C++ | Bipolar feedback: the positive half is the current path, the negative half is the square family with the same average, and the envelope level moves the signed feedback level toward or across zero |
@@ -82,7 +82,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/tempo_sync.cpp` | 192 | C++ | Tempo sync: every LFO and phase clock can follow the global tempo |
 | `plugin/tests/tempo_tracker.cpp` | 73 | C++ | The tempo resolver: host tempo first, MIDI clock when the host gives none, and the manual value as the fallback or the forced choice |
 | `plugin/tests/ui_frame_bench.cpp` | 186 | C++ | engine, host, preset, UI and audio tests |
-| `plugin/tests/voice_alloc.cpp` | 155 | C++ | Voice allocation: a held chord or scale takes one voice per note, a release takes only its own voice, and the same sequence repeats after the voices have been recycled |
+| `plugin/tests/voice_alloc.cpp` | 220 | C++ | Voice allocation: a held chord or scale takes one voice per note, a release takes only its own voice, and the same sequence repeats after the voices have been recycled |
 | `plugin/tests/wavetable.cpp` | 129 | C++ | Checks the generated 14-wave table and the analysis table |
 | `plugin/tools/additive_prototype.py` | 174 | Python | parameter, macro, token and snapshot tools |
 | `plugin/tools/feedback_figures.py` | 124 | Python | parameter, macro, token and snapshot tools |

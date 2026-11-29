@@ -101,7 +101,11 @@ voice_target_inc = (note_to_inc(note) * voice_detune) >> 16;
 ```
 
 Poly always snaps the current increment to the target. The `voice_trig` flag is
-set to 1, so the envelopes restart.
+set to 1, so the envelopes restart. The amplitude envelope keeps its current
+level on that restart: the attack begins where the stolen voice left off, so a
+loud held note does not collapse to silence and thump. A fresh voice starts at
+zero anyway. The operator phases keep running; only the envelope articulates the
+new note.
 
 A delayed note stores the gate closed and lets the pre-block open it when the
 delay expires. That path recomputes the note increment, sets `voice_trig` and
@@ -128,8 +132,10 @@ or oldest voices in the same way as poly.
 `part_mono_voice[p][0]` is the lead voice for priority and legato. If the active
 note changes, every stacked voice is retuned. The `legato` flag decides whether
 the envelopes retrigger. `voice_trig` stays 0 when legato is on and a note was
-already sounding. The `portamento` flag decides whether the increment snaps or
-glides. The pre-block glides toward `voice_target_inc` with
+already sounding. When the envelopes do retrigger, the amplitude envelope attacks
+from its current level rather than from zero, so a repeated note does not thump.
+The `portamento` flag decides whether the increment snaps or glides. The pre-block
+glides toward `voice_target_inc` with
 
 ```c
 step = (target * 21845 / portamento) >> 16;

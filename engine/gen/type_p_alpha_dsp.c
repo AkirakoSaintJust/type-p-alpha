@@ -8904,18 +8904,29 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            7 loop down. There are no local declarations, because the body is inlined once
            per operator. */
         if (voice_trig[v]) {
-            op4_eg_stage[v] = 0u; op4_eg_level[v] = 0;
-            op4_eg_warm_start[v] = 0; op4_eg_warm_progress[v] = 0u;
+            op4_eg_stage[v] = 0u;
+            /* Keep the current level. A mono re-articulation or a stolen poly voice
+               restarts the attack from where the envelope already is, so the level
+               never collapses to silence between two notes and the low end does not
+               thump. A fresh voice starts at zero anyway. */
+            op4_eg_warm_start[v] = op4_eg_level[v]; op4_eg_warm_progress[v] = 0u;
         }
         if (!voice_gate[v] && op4_eg_stage[v] != 5u)
             op4_eg_stage[v] = 5u;
         if (op4_eg_stage[v] == 0u) {
-            if (op4_eg_warm[voice_part[v]] == 0u) {
+            if (op4_eg_level[v] >= ((op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384)) {
+                /* A retrigger that is already past the warm-up target skips the
+                   warm-up, so it does not ease down to half level first. */
+                op4_eg_stage[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
+                op4_eg_warm_start[v] = op4_eg_level[v];
+                op4_eg_warm_progress[v] = 0u;
+            } else if (op4_eg_warm[voice_part[v]] == 0u) {
                 op4_eg_stage[v] = 1u;
                 op4_eg_warm_start[v] = op4_eg_level[v];
                 op4_eg_warm_progress[v] = 0u;
             } else if (op4_eg_warm[voice_part[v]] == 99u) {
-                op4_eg_level[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+                if (op4_eg_level[v] < ((op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
+                    op4_eg_level[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
                 op4_eg_stage[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
                 op4_eg_warm_start[v] = op4_eg_level[v];
                 op4_eg_warm_progress[v] = 0u;
@@ -9629,18 +9640,29 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            7 loop down. There are no local declarations, because the body is inlined once
            per operator. */
         if (voice_trig[v]) {
-            op3_eg_stage[v] = 0u; op3_eg_level[v] = 0;
-            op3_eg_warm_start[v] = 0; op3_eg_warm_progress[v] = 0u;
+            op3_eg_stage[v] = 0u;
+            /* Keep the current level. A mono re-articulation or a stolen poly voice
+               restarts the attack from where the envelope already is, so the level
+               never collapses to silence between two notes and the low end does not
+               thump. A fresh voice starts at zero anyway. */
+            op3_eg_warm_start[v] = op3_eg_level[v]; op3_eg_warm_progress[v] = 0u;
         }
         if (!voice_gate[v] && op3_eg_stage[v] != 5u)
             op3_eg_stage[v] = 5u;
         if (op3_eg_stage[v] == 0u) {
-            if (op3_eg_warm[voice_part[v]] == 0u) {
+            if (op3_eg_level[v] >= ((op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384)) {
+                /* A retrigger that is already past the warm-up target skips the
+                   warm-up, so it does not ease down to half level first. */
+                op3_eg_stage[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
+                op3_eg_warm_start[v] = op3_eg_level[v];
+                op3_eg_warm_progress[v] = 0u;
+            } else if (op3_eg_warm[voice_part[v]] == 0u) {
                 op3_eg_stage[v] = 1u;
                 op3_eg_warm_start[v] = op3_eg_level[v];
                 op3_eg_warm_progress[v] = 0u;
             } else if (op3_eg_warm[voice_part[v]] == 99u) {
-                op3_eg_level[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+                if (op3_eg_level[v] < ((op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
+                    op3_eg_level[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
                 op3_eg_stage[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
                 op3_eg_warm_start[v] = op3_eg_level[v];
                 op3_eg_warm_progress[v] = 0u;
@@ -10354,18 +10376,29 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            7 loop down. There are no local declarations, because the body is inlined once
            per operator. */
         if (voice_trig[v]) {
-            op2_eg_stage[v] = 0u; op2_eg_level[v] = 0;
-            op2_eg_warm_start[v] = 0; op2_eg_warm_progress[v] = 0u;
+            op2_eg_stage[v] = 0u;
+            /* Keep the current level. A mono re-articulation or a stolen poly voice
+               restarts the attack from where the envelope already is, so the level
+               never collapses to silence between two notes and the low end does not
+               thump. A fresh voice starts at zero anyway. */
+            op2_eg_warm_start[v] = op2_eg_level[v]; op2_eg_warm_progress[v] = 0u;
         }
         if (!voice_gate[v] && op2_eg_stage[v] != 5u)
             op2_eg_stage[v] = 5u;
         if (op2_eg_stage[v] == 0u) {
-            if (op2_eg_warm[voice_part[v]] == 0u) {
+            if (op2_eg_level[v] >= ((op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384)) {
+                /* A retrigger that is already past the warm-up target skips the
+                   warm-up, so it does not ease down to half level first. */
+                op2_eg_stage[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
+                op2_eg_warm_start[v] = op2_eg_level[v];
+                op2_eg_warm_progress[v] = 0u;
+            } else if (op2_eg_warm[voice_part[v]] == 0u) {
                 op2_eg_stage[v] = 1u;
                 op2_eg_warm_start[v] = op2_eg_level[v];
                 op2_eg_warm_progress[v] = 0u;
             } else if (op2_eg_warm[voice_part[v]] == 99u) {
-                op2_eg_level[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+                if (op2_eg_level[v] < ((op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
+                    op2_eg_level[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
                 op2_eg_stage[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
                 op2_eg_warm_start[v] = op2_eg_level[v];
                 op2_eg_warm_progress[v] = 0u;
@@ -11079,18 +11112,29 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            7 loop down. There are no local declarations, because the body is inlined once
            per operator. */
         if (voice_trig[v]) {
-            op1_eg_stage[v] = 0u; op1_eg_level[v] = 0;
-            op1_eg_warm_start[v] = 0; op1_eg_warm_progress[v] = 0u;
+            op1_eg_stage[v] = 0u;
+            /* Keep the current level. A mono re-articulation or a stolen poly voice
+               restarts the attack from where the envelope already is, so the level
+               never collapses to silence between two notes and the low end does not
+               thump. A fresh voice starts at zero anyway. */
+            op1_eg_warm_start[v] = op1_eg_level[v]; op1_eg_warm_progress[v] = 0u;
         }
         if (!voice_gate[v] && op1_eg_stage[v] != 5u)
             op1_eg_stage[v] = 5u;
         if (op1_eg_stage[v] == 0u) {
-            if (op1_eg_warm[voice_part[v]] == 0u) {
+            if (op1_eg_level[v] >= ((op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384)) {
+                /* A retrigger that is already past the warm-up target skips the
+                   warm-up, so it does not ease down to half level first. */
+                op1_eg_stage[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
+                op1_eg_warm_start[v] = op1_eg_level[v];
+                op1_eg_warm_progress[v] = 0u;
+            } else if (op1_eg_warm[voice_part[v]] == 0u) {
                 op1_eg_stage[v] = 1u;
                 op1_eg_warm_start[v] = op1_eg_level[v];
                 op1_eg_warm_progress[v] = 0u;
             } else if (op1_eg_warm[voice_part[v]] == 99u) {
-                op1_eg_level[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+                if (op1_eg_level[v] < ((op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
+                    op1_eg_level[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
                 op1_eg_stage[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
                 op1_eg_warm_start[v] = op1_eg_level[v];
                 op1_eg_warm_progress[v] = 0u;
