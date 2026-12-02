@@ -247,7 +247,7 @@ public:
         static constexpr const char* fields[5] = {
             "flip", "flip_rate", "reorder", "reorder_rate", "jump"};
         static constexpr const char* labels[5] = {
-            "flip", "flip rate", "reorder", "reorder rate", "jump"};
+            "flip", "flip rate", "reorder", "reord rate", "reord jump"};
         for (std::size_t i = 0; i < knobs_.size(); ++i) {
             knobs_[i] = std::make_unique<ParamKnob>(
                 editor.state(), params::opPhase(op, fields[i], part), labels[i],
@@ -269,6 +269,9 @@ public:
                 clocks[i][0] == 'f' ? "f sync" : "r sync");
             addAndMakeVisible(*syncs_[static_cast<std::size_t>(i)]);
         }
+        wipe_.onClick = [&ed = editor, op, part] { ed.resetPhaseShape(op, part); };
+        addAndMakeVisible(wipe_);
+        setHeaderActionWidth(44);
         setHeaderTrailingWidth(48);
         tick();
     }
@@ -300,6 +303,9 @@ public:
         driftSync_.setBounds(syncRow.removeFromLeft(86));
         syncs_[0]->setBounds(syncRow.removeFromLeft(88));
         syncs_[1]->setBounds(syncRow);
+        const auto copy = headerCopyBounds();
+        wipe_.setBounds(copy.getX() - 4 - 34, copy.getY(), 34,
+                        copy.getHeight());
         on_.setBounds(headerTrailingBounds());
     }
 
@@ -319,6 +325,7 @@ public:
 
 private:
     P1Toggle on_;
+    P1Button wipe_{"wipe", true};
     ParamKnob bp_;
     ParamKnob segments_;
     ParamKnob drift_;

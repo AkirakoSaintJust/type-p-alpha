@@ -105,7 +105,7 @@
     "note_priority": 0,
     "op1_ratio": 65536,
     "op1_waveform": 0,
-    "op1_level": 75,
+    "op1_level": 85,
     "op1_feedback": 0,
     "op1_fbenv_on": 0,
     "op1_fbenv_r1": 80,
@@ -141,7 +141,7 @@
     "op1.eg.mode": 1,
     "op2_ratio": 65536,
     "op2_waveform": 0,
-    "op2_level": 0,
+    "op2_level": 85,
     "op2_feedback": 0,
     "op2_fbenv_on": 0,
     "op2_fbenv_r1": 80,
@@ -177,7 +177,7 @@
     "op2.eg.mode": 1,
     "op3_ratio": 65536,
     "op3_waveform": 0,
-    "op3_level": 0,
+    "op3_level": 85,
     "op3_feedback": 0,
     "op3_fbenv_on": 0,
     "op3_fbenv_r1": 80,
@@ -213,7 +213,7 @@
     "op3.eg.mode": 1,
     "op4_ratio": 65536,
     "op4_waveform": 0,
-    "op4_level": 0,
+    "op4_level": 85,
     "op4_feedback": 0,
     "op4_fbenv_on": 0,
     "op4_fbenv_r1": 80,
@@ -411,7 +411,7 @@
     "count": 2,
     "channel": [
       0,
-      1
+      0
     ],
     "low": [
       0,
@@ -423,7 +423,7 @@
     ],
     "level": [
       99,
-      99
+      0
     ],
     "delay": [
       0,

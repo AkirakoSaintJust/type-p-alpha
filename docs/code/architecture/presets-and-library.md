@@ -108,8 +108,9 @@ feedback, frequency, spectral and phase LFO of each operator and the part pitch
 LFO, 21 values per part. They come after the version 20 rows and keep their 1
 defaults for old records, whose LFOs ran before the switch existed. A new part
 starts with them off, together with the filter, pitch, pan, feedback, spectral
-and phase envelopes; the operator amplitude envelope stays active. No existing
-index moves.
+and phase envelopes; the operator amplitude envelope stays active. Both parts
+start on MIDI channel 1, and every operator starts at level 85, with operators 2
+to 4 muted and part 2's level at 0. No existing index moves.
 
 ### The value remaps
 

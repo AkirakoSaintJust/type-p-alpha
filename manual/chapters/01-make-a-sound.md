@@ -32,10 +32,10 @@ Each operator card carries the same controls:
 <table>
 <thead><tr><th>Operator</th><th>Ratio</th><th>Level</th><th>Waveform</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>1.00</td><td>75</td><td>sine</td></tr>
+<tr><td>1</td><td>1.00</td><td>85</td><td>sine</td></tr>
 </tbody>
 </table>
-<p>Operators 2 to 4 are muted at level 0, part 2 is silent, and the filter is off
+<p>Operators 2 to 4 are muted at level 85, part 2 is silent, and the filter is off
 at 20 kHz with 0 percent resonance.</p>
 </div>
 
@@ -47,7 +47,7 @@ on a carrier it changes the mix, and on a modulator it changes the timbre.
 
 ## Add a fifth
 
-Unmute operator 4, set its level to 85 and its ratio to 1.50. The sine at the fifth
+Unmute operator 4 and set its ratio to 1.50. The sine at the fifth
 joins the note. A ratio of 1.50 is the perfect fifth above the note, and the two
 operators together sound like an interval rather than a chord. A fifth, then. I like this pair
 because it's the smallest change that makes a two-operator patch sound
@@ -64,7 +64,7 @@ operator modulates another one.
 <table>
 <thead><tr><th>Operator</th><th>Ratio</th><th>Level</th><th>Waveform</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>1.00</td><td>75</td><td>sine</td></tr>
+<tr><td>1</td><td>1.00</td><td>85</td><td>sine</td></tr>
 <tr><td>2</td><td>1.00</td><td>0</td><td>sine</td></tr>
 <tr><td>3</td><td>2.00</td><td>60</td><td>sine</td></tr>
 <tr><td>4</td><td>1.50</td><td>85</td><td>sine</td></tr>

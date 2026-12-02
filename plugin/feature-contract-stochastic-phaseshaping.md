@@ -507,7 +507,7 @@ The page is one row of four 294 px columns, the same rhythm as `op lfos`:
 | operator header | 26 | `opN`, copy, paste, mute |
 | oscillator strip | 60 | `ratio`, `detune`, `level`, `feedback` and the wave select |
 | composed map | 80 | the plot, with no caption row |
-| `shape` card | 172 | two rows: breakpoint/segments/drift/drift rate, then flip/flip rate/reorder/reorder rate/jump; the three clock switches |
+| `shape` card | 172 | two rows: breakpoint/segments/drift/drift rate, then flip/flip rate/reorder/reord rate/reord jump; the three clock switches and `wipe` |
 | `bp x lfo` card | 112 | four compact knobs in one row, with fades |
 | `bp x env` card | 205 | graph, three rate/level rows with 2 px between them, mode, `on` |
 
@@ -519,8 +519,8 @@ JUCE finds a clip, the map loses pixels before the value text does.
 ### Controls
 
 The `shape` card's first row is `breakpoint x`, `segments`, `drift` and
-`drift rate`. Its second row is `flip`, `flip rate`, `reorder`, `reorder rate`
-and `reorder jump`. The jump sits with the reorder group. The knobs are 22 px
+`drift rate`. Its second row is `flip`, `flip rate`, `reorder`, `reord rate`
+and `reord jump`. The jump sits with the reorder group. The knobs are 22 px
 dials with 10 px labels. The panel labels are shorter than the parameter names.
 The targets keep `bp`, `segments`, `flip`, `flip_rate`, `reorder`,
 `reorder_rate`, `jump`, `drift` and `drift_rate`, so automation and old presets
@@ -528,12 +528,16 @@ continue to resolve.
 
 The `on` switch is in the shape card header. The shape card has the `d sync`,
 `f sync` and `r sync` clock switches below its second row, and each rate knob
-swaps for a `d division`, `f division` or `r division` knob. The `bp x lfo` card
-puts rate, depth, `rate fade` and `depth fade` in one row of 22 px dials, with the
-wave select and `bipolar` below. The `bp x env` card uses a 46 px purple graph,
-`r1..r3`, `l1..l3`, `rel rate`/`rl`/`mode` in compact rows, and `on` in the
-header. The mode is a dropdown with `sustain off`, `sustain on`, `loop 1` and
-`loop 2`.
+swaps for a `d division`, `f division` or `r division` knob. The header also
+carries `wipe` before `copy` and `paste`, which narrow to 44 px to keep the title
+clear. `wipe` writes the clean transfer: `bp` 500, `segments` 1, `jump` 1, and
+`drift`, `drift_rate`, `flip`, `flip_rate`, `reorder` and `reorder_rate` at 0.
+It leaves the clocks, the `on` switch, the LFO and the envelope alone. The
+`bp x lfo` card puts rate, depth, `rate fade` and `depth fade` in one row of
+22 px dials, with the wave select and `bipolar` below. The `bp x env` card uses a
+46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`/`rl`/`mode` in compact rows,
+and `on` in the header. The mode is a dropdown with `sustain off`, `sustain on`,
+`loop 1` and `loop 2`.
 
 ### Map display
 
@@ -576,7 +580,7 @@ resumes it. Parameter edits rebuild the static geometry immediately.
 - The three cards carry `copy` and `paste` in their headers.
 - The snapshot sweep writes a value into each source and checks every
   destination, including `phase_on`, `phase_bp`, `phase_lfo_depth` and
-  `phase_env_l1`.
+  `phase_env_l1`. It also calls the wipe action and checks the nine base values.
 
 ### Goldens
 

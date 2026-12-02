@@ -390,13 +390,20 @@ public:
     void resized() override;
 
     void setHeaderTrailingWidth(int width);
+    /* Narrow the copy/paste pair to leave room for one more header action. */
+    void setHeaderActionWidth(int width);
     juce::Rectangle<int> headerTrailingBounds() const;
+    /* The copy/paste pair's bounds, so a card can place one more header
+     * action to their left. */
+    juce::Rectangle<int> headerCopyBounds() const;
     juce::Rectangle<int> contentArea() const;
 
 private:
     juce::String title_;
     bool hasActions_ = false;
     int trailingWidth_ = 0;
+    int actionWidth_ = 52;
+    juce::Rectangle<int> copyBounds_;
     P1Button copy_{"copy", true};
     P1Button paste_{"paste", true};
 };

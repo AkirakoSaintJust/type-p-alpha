@@ -90,6 +90,9 @@ public:
     void pasteOperator(int op);
     void copyOperatorSection(int op, int part, OperatorSection section);
     void pasteOperatorSection(int op, int part, OperatorSection section);
+    /* Set the phase shape back to the clean transfer: breakpoint 0.5, one
+     * segment, jump 1, and the drift and event values at 0. */
+    void resetPhaseShape(int op, int part);
     /* Copy one part fx/mod card from the active part to the other part. */
     void copyPartFxSection(PartFxSection section);
     void initPart(int part);

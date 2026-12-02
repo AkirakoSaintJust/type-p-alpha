@@ -110,7 +110,9 @@ Every page fills the same height:
 
 - patch settings: two part cards, each with seven knobs, a level slider, a pan
   slider and a scope and spectro, which grow to fill the remaining card height,
-  followed by the voice mode block.
+  followed by the voice mode block. The factory patch puts both parts on MIDI
+  channel 1, every operator at level 85, operators 2 to 4 muted and part 2's
+  level at 0.
 - part params: a three by two grid. `filter`, the filter envelope and the pitch LFO
   fill the first row. Pitch envelope, key follow and velocity fill the second
   row. Every card header carries a `to 1` or `to 2` action that copies that card to
@@ -150,10 +152,12 @@ Every page fills the same height:
   is off, the map draws the neutral parameter geometry and the live dot
   disappears. The shape card carries the on switch, `breakpoint x`, `segments`,
   `drift` and `drift rate` in its first row, and `flip`, `flip rate`, `reorder`,
-  `reorder rate` and `reorder jump` in its second row, with the `d sync`, `f sync`
+  `reord rate` and `reord jump` in its second row, with the `d sync`, `f sync`
   and `r sync` clock switches below. The knobs are 22 px dials with 10 px labels,
   and each rate knob swaps for a `d division`, `f division` or `r division` knob.
-  The LFO card puts rate,
+  The header holds `wipe` before the 44 px `copy` and `paste`, and `wipe` resets
+  the breakpoint to 0.5, the segment count and jump to 1, and the six drift and
+  event values to 0. The LFO card puts rate,
   depth, `rate fade` and `depth fade` in one row, and the envelope card is the
   signed purple graph with its rates, levels and mode dropdown.
 - op spectra a: four operator and oscillator cards across the top, a 6 px empty

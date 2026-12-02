@@ -192,7 +192,7 @@ offset by 1,089.
 | 181 | `op1.velamp.depth.p0` | `op1.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 182 | `op1.velfm.depth.p0` | `op1.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 183 | `op1.velrate.depth.p0` | `op1.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
-| 184 | `op1_level.p0` | `op1.tl.level.p0` | 0..99 | 75 | linear | block | raw | yes | no |
+| 184 | `op1_level.p0` | `op1.tl.level.p0` | 0..99 | 85 | linear | block | raw | yes | no |
 | 185 | `op1_feedback.p0` | `op1.fb.level.p0` | -32767..32767 | 0 | linear | block | pct_bip | yes | no |
 | 186 | `op1_level_ks_lo.p0` | `op1.level_ks.lo.p0` | -100..100 | -50 | linear | block | pct_bip | yes | no |
 | 187 | `op1_level_ks_hi.p0` | `op1.level_ks.hi.p0` | -100..100 | -50 | linear | block | pct_bip | yes | no |
@@ -407,7 +407,7 @@ offset by 1,089.
 | 396 | `op2.velamp.depth.p0` | `op2.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 397 | `op2.velfm.depth.p0` | `op2.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 398 | `op2.velrate.depth.p0` | `op2.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
-| 399 | `op2_level.p0` | `op2.tl.level.p0` | 0..99 | 0 | linear | block | raw | yes | no |
+| 399 | `op2_level.p0` | `op2.tl.level.p0` | 0..99 | 85 | linear | block | raw | yes | no |
 | 400 | `op2_feedback.p0` | `op2.fb.level.p0` | -32767..32767 | 0 | linear | block | pct_bip | yes | no |
 | 401 | `op2_level_ks_lo.p0` | `op2.level_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 402 | `op2_level_ks_hi.p0` | `op2.level_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
@@ -622,7 +622,7 @@ offset by 1,089.
 | 611 | `op3.velamp.depth.p0` | `op3.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 612 | `op3.velfm.depth.p0` | `op3.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 613 | `op3.velrate.depth.p0` | `op3.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
-| 614 | `op3_level.p0` | `op3.tl.level.p0` | 0..99 | 0 | linear | block | raw | yes | no |
+| 614 | `op3_level.p0` | `op3.tl.level.p0` | 0..99 | 85 | linear | block | raw | yes | no |
 | 615 | `op3_feedback.p0` | `op3.fb.level.p0` | -32767..32767 | 0 | linear | block | pct_bip | yes | no |
 | 616 | `op3_level_ks_lo.p0` | `op3.level_ks.lo.p0` | -100..100 | -50 | linear | block | pct_bip | yes | no |
 | 617 | `op3_level_ks_hi.p0` | `op3.level_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
@@ -837,7 +837,7 @@ offset by 1,089.
 | 826 | `op4.velamp.depth.p0` | `op4.velamp.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 827 | `op4.velfm.depth.p0` | `op4.velfm.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
 | 828 | `op4.velrate.depth.p0` | `op4.velrate.depth.p0` | -32768..32767 | 0 | linear | block | raw | yes | no |
-| 829 | `op4_level.p0` | `op4.tl.level.p0` | 0..99 | 0 | linear | block | raw | yes | no |
+| 829 | `op4_level.p0` | `op4.tl.level.p0` | 0..99 | 85 | linear | block | raw | yes | no |
 | 830 | `op4_feedback.p0` | `op4.fb.level.p0` | -32767..32767 | 0 | linear | block | pct_bip | yes | no |
 | 831 | `op4_level_ks_lo.p0` | `op4.level_ks.lo.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |
 | 832 | `op4_level_ks_hi.p0` | `op4.level_ks.hi.p0` | -100..100 | 0 | linear | block | pct_bip | yes | no |

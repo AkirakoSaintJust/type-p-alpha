@@ -43,10 +43,10 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/PagesFxMod.cpp` | 871 | C++ | part filter, envelopes, follow and ring-modulation cards |
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
 | `plugin/juce/PagesOperators.cpp` | 314 | C++ | operator oscillator, envelope and LFO columns |
-| `plugin/juce/PagesPhase.cpp` | 558 | C++ | phase-map page, transfer-curve view and phase controls |
+| `plugin/juce/PagesPhase.cpp` | 565 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 996 | C++ | spectral a/b editors, spectral modulation page and displays |
-| `plugin/juce/PluginEditor.cpp` | 1938 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
-| `plugin/juce/PluginEditor.h` | 147 | C/C++ header | JUCE editor declaration and page state |
+| `plugin/juce/PluginEditor.cpp` | 1955 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
+| `plugin/juce/PluginEditor.h` | 150 | C/C++ header | JUCE editor declaration and page state |
 | `plugin/juce/PluginProcessor.cpp` | 1290 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
 | `plugin/juce/PluginProcessor.h` | 205 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
 | `plugin/juce/TempoTracker.h` | 106 | C/C++ header | JUCE host, editor, pages and processor |
@@ -58,8 +58,8 @@ Every tracked source and build file, with its line count and role.
 | `plugin/preset/PresetStore.hpp` | 223 | C++ header | in-memory part and multi library with migrations and merge |
 | `plugin/tests/additive_bench.cpp` | 667 | C++ | Headless additive table experiment |
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
-| `plugin/tests/editor_snapshot.cpp` | 968 | C++ | Milestone 3: render the designed editor to PNG for visual review |
-| `plugin/tests/engine_parity.cpp` | 491 | C++ | Milestone 1: the engine render reference and the state, filter and MIDI isolation checks |
+| `plugin/tests/editor_snapshot.cpp` | 991 | C++ | Milestone 3: render the designed editor to PNG for visual review |
+| `plugin/tests/engine_parity.cpp` | 507 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 48 kHz: note on at 60, velocity 100, then the release |
 | `plugin/tests/feedback_bipolar.cpp` | 230 | C++ | Bipolar feedback: the positive half is the current path, the negative half is the square family with the same average, and the envelope level moves the signed feedback level toward or across zero |
 | `plugin/tests/feedback_envelope.cpp` | 256 | C++ | Feedback envelope: each operator's internal fbenv node adds a signed offset to that operator's signed feedback level |
@@ -82,7 +82,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/tempo_sync.cpp` | 192 | C++ | Tempo sync: every LFO and phase clock can follow the global tempo |
 | `plugin/tests/tempo_tracker.cpp` | 73 | C++ | The tempo resolver: host tempo first, MIDI clock when the host gives none, and the manual value as the fallback or the forced choice |
 | `plugin/tests/ui_frame_bench.cpp` | 186 | C++ | engine, host, preset, UI and audio tests |
-| `plugin/tests/voice_alloc.cpp` | 220 | C++ | Voice allocation: a held chord or scale takes one voice per note, a release takes only its own voice, and the same sequence repeats after the voices have been recycled |
+| `plugin/tests/voice_alloc.cpp` | 225 | C++ | Voice allocation: a held chord or scale takes one voice per note, a release takes only its own voice, and the same sequence repeats after the voices have been recycled |
 | `plugin/tests/wavetable.cpp` | 129 | C++ | Checks the generated 14-wave table and the analysis table |
 | `plugin/tools/additive_prototype.py` | 174 | Python | parameter, macro, token and snapshot tools |
 | `plugin/tools/feedback_figures.py` | 124 | Python | parameter, macro, token and snapshot tools |
@@ -97,8 +97,8 @@ Every tracked source and build file, with its line count and role.
 | `plugin/ui/SpectrumAnalysis.h` | 13 | C/C++ header | wavetable harmonic analysis interface |
 | `plugin/ui/Theme.cpp` | 248 | C++ | font loading, palette and the panel look and feel |
 | `plugin/ui/Theme.h` | 60 | C/C++ header | font, colour and look-and-feel declarations |
-| `plugin/ui/Widgets.cpp` | 2431 | C++ | panel widget painting, parameter binding and edit gestures |
-| `plugin/ui/Widgets.h` | 458 | C/C++ header | panel widget declarations: cards, knobs, toggles, bars and scopes |
+| `plugin/ui/Widgets.cpp` | 2443 | C++ | panel widget painting, parameter binding and edit gestures |
+| `plugin/ui/Widgets.h` | 465 | C/C++ header | panel widget declarations: cards, knobs, toggles, bars and scopes |
 | `tools/audit_modules.py` | 135 | Python | wavetable and maths table generators |
 | `tools/gen_code_docs.py` | 1588 | Python | wavetable and maths table generators |
 | `tools/gen_math_tables.py` | 172 | Python | wavetable and maths table generators |

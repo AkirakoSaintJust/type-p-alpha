@@ -73,6 +73,11 @@ int main()
     int gated = 0;
     bool notes[3] = {};
 
+    /* The factory patch puts both parts on channel 1. The allocation checks
+     * count each part, so keep part 2 on its own channel here. */
+    if (!set_param(engine, "channel.p1", 1))
+        return 1;
+
     engine.reset();
     const bool first = chord(engine, 0, gated, notes);
     check(first, "a three-note chord takes three voices on part one");

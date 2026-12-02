@@ -309,6 +309,29 @@ int main(int argc, char** argv)
                  *editor,
                  directory.getChildFile("editor-op-phasemap-live.png")) &&
              ok;
+        {
+            /* The wipe action returns the transfer to its clean base. */
+            auto raw = [&](const char* id) {
+                if (auto* value = p1editor->state().getRawParameterValue(id))
+                    return value->load();
+                return -1.0f;
+            };
+            p1editor->resetPhaseShape(0, 0);
+            bool clean = raw("op1_phase_bp.p0") == 500.0f &&
+                         raw("op1_phase_segments.p0") == 1.0f &&
+                         raw("op1_phase_jump.p0") == 1.0f;
+            for (const char* field :
+                 {"drift", "drift_rate", "flip", "flip_rate", "reorder",
+                  "reorder_rate"}) {
+                const auto id = juce::String("op1_phase_") + field + ".p0";
+                clean = clean && raw(id.toRawUTF8()) == 0.0f;
+            }
+            if (!clean) {
+                std::printf(
+                    "editor snapshot: wipe did not reset the phase shape\n");
+                ok = false;
+            }
+        }
         const std::array<std::pair<const char*, float>, 26> neutral{{
             {"op1_phase_on.p0", 0.0f},
             {"op1_phase_bp.p0", 500.0f},

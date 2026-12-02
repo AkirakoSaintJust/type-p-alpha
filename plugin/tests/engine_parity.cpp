@@ -45,6 +45,16 @@ uint32_t param_id(const char* name)
     return ~0u;
 }
 
+/* These isolation tests address the two parts by channel. The factory patch
+ * now puts both parts on channel 1, so the test separates them explicitly. */
+void separate_channels(p1::Engine& engine)
+{
+    engine.setParam(param_id("channel.p1"), 1);
+    /* The factory part 2 level is silent, so give it a level for the tests
+     * that address it by channel. */
+    engine.setParam(param_id("level.p1"), 99);
+}
+
 void test_engine_render()
 {
     p1::Engine engine;
@@ -122,6 +132,8 @@ void test_filter_is_per_part()
     int32_t rb[512] = {};
     a.reset();
     b.reset();
+    separate_channels(a);
+    separate_channels(b);
     a.setParam(on0, 1);
     a.setParam(on1, 1);
     b.setParam(on0, 1);
@@ -239,9 +251,10 @@ void test_channel_separation()
     p1::Engine engine;
     p1::MidiBridge midi(engine);
     engine.reset();
+    separate_channels(engine);
     midi.reset();
 
-    /* The patch puts part 1 on channel 0 and part 2 on channel 1. */
+    /* The test puts part 1 on channel 0 and part 2 on channel 1. */
     midi.feed(0x90, 60, 100);
     midi.feed(0x91, 60, 100);
     const uint32_t bit = 1u << 7; /* note 60 from base 53 */
@@ -262,6 +275,7 @@ void test_sustain_per_channel()
     p1::Engine engine;
     p1::MidiBridge midi(engine);
     engine.reset();
+    separate_channels(engine);
     midi.reset();
 
     midi.feed(0x90, 64, 100);
@@ -285,9 +299,10 @@ void test_all_notes_off_per_channel()
     p1::Engine engine;
     p1::MidiBridge midi(engine);
     engine.reset();
+    separate_channels(engine);
     midi.reset();
 
-    /* Part 1 listens on channel 0 and part 2 on channel 1. */
+    /* The test puts part 1 on channel 0 and part 2 on channel 1. */
     const uint32_t first = 1u << 7;   /* note 60 from base 53 */
     const uint32_t second = 1u << 12; /* note 65 from base 53 */
     midi.feed(0x90, 60, 100);
@@ -311,6 +326,7 @@ void test_bend_per_part()
     p1::Engine engine;
     p1::MidiBridge midi(engine);
     engine.reset();
+    separate_channels(engine);
     midi.reset();
 
     /* A quarter of the default +/-2 semitone span, on channel 0. */

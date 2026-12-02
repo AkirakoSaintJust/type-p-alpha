@@ -1536,6 +1536,23 @@ void PluginEditor::pasteOperatorSection(int op, int part,
     buildPage();
 }
 
+void PluginEditor::resetPhaseShape(int op, int part)
+{
+    const auto set = [this, op, part](const char* field, int value) {
+        if (auto* parameter =
+                state().getParameter(p1::params::opPhase(op, field, part))) {
+            parameter->setValueNotifyingHost(
+                parameter->convertTo0to1(static_cast<float>(value)));
+        }
+    };
+    set("bp", 500);
+    set("segments", 1);
+    set("jump", 1);
+    for (const char* field : {"drift", "drift_rate", "flip", "flip_rate",
+                              "reorder", "reorder_rate"})
+        set(field, 0);
+}
+
 void PluginEditor::initPart(int part)
 {
     const int index = juce::jlimit(0, 1, part);

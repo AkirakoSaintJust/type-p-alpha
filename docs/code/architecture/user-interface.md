@@ -193,6 +193,10 @@ sums for each part.
 knobs (`unison`, `detune`, `porta`). The legato and unison buttons toggle their
 parameters, and the knobs are disabled and dimmed when the part is poly.
 
+The factory patch puts both parts on MIDI channel 1 and every operator at level
+85. Operators 2 to 4 are muted and part 2's level is 0, so the init sound is one
+sine from operator 1.
+
 ### Macros
 
 `MacrosPage` has six `MacroCard`s. A macro card has the macro value, the source
@@ -260,11 +264,13 @@ the right edge on every LFO card.
 strip, an 80px `PhaseMapView` preview, the `shape` card, the `bp x lfo` card and
 the `bp x env` card. The shape card merges the old shape and events cards: its
 first row is the on switch, the breakpoint x, the segment count, the drift and
-the drift rate, and its second row is flip, flip rate, reorder, reorder rate and
-reorder jump, with the `d sync`, `f sync` and `r sync` clock switches below. The
+the drift rate, and its second row is flip, flip rate, reorder, reord rate and
+reord jump, with the `d sync`, `f sync` and `r sync` clock switches below. The
 jump sits with the reorder group. The knobs are 22px dials with 10px labels, so
-the card reads at a glance. `PhaseMapView` draws the composed transfer curve from
-the per-part snapshot. The
+the card reads at a glance. The header carries `wipe` before the 44px `copy` and
+`paste`; `wipe` resets the breakpoint to 0.5, the segment count and jump to 1,
+and the drift and event values to 0. `PhaseMapView` draws the composed transfer
+curve from the per-part snapshot. The
 green curve is the forward map and the purple segments are flipped. Locked
 segments are drawn at 35% opacity, order jumps are pink dashed verticals, the
 fixed y boundaries are faint rules, `F` is a faint polyline, and the breakpoint

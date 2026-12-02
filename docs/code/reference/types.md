@@ -51,10 +51,10 @@ field index in `state-fields.md`.
 | `OperatorsPage` | class | `plugin/juce/PagesOperators.cpp:236` | 2 |  |
 | `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:269` | 2 |  |
 | `PhaseMapView` | class | `plugin/juce/PagesPhase.cpp:31` | 6 | The static parameter preview is the fallback until the part's map has been seeded. Once the engine publishes one, the same plot uses the real composed geometry and the newest voice's mapped phase. |
-| `PhaseShapeCard` | class | `plugin/juce/PagesPhase.cpp:212` | 10 |  |
-| `PhaseEnvelopeCard` | class | `plugin/juce/PagesPhase.cpp:333` | 5 |  |
-| `PhaseColumn` | class | `plugin/juce/PagesPhase.cpp:423` | 9 |  |
-| `PhaseMapPage` | class | `plugin/juce/PagesPhase.cpp:514` | 2 |  |
+| `PhaseShapeCard` | class | `plugin/juce/PagesPhase.cpp:212` | 11 |  |
+| `PhaseEnvelopeCard` | class | `plugin/juce/PagesPhase.cpp:340` | 5 |  |
+| `PhaseColumn` | class | `plugin/juce/PagesPhase.cpp:430` | 9 |  |
+| `PhaseMapPage` | class | `plugin/juce/PagesPhase.cpp:521` | 2 |  |
 | `SpringSlider` | class | `plugin/juce/PagesSpectral.cpp:83` | 7 |  |
 | `MaskRow` | class | `plugin/juce/PagesSpectral.cpp:179` | 2 |  |
 | `MorphEnvelopeCard` | class | `plugin/juce/PagesSpectral.cpp:231` | 5 |  |
@@ -80,7 +80,7 @@ field index in `state-fields.md`.
 | `Toolbar` | class forward declaration | `plugin/juce/PluginEditor.h:17` | 0 |  |
 | `P1Canvas` | class | `plugin/juce/PluginEditor.h:21` | 1 |  |
 | `PageBase` | class | `plugin/juce/PluginEditor.h:26` | 1 |  |
-| `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 72 | The JUCE editor for the whole panel. |
+| `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 73 | The JUCE editor for the whole panel. |
 | `PartFxSection` | enum | `plugin/juce/PluginEditor.h:36` | 7 |  |
 | `OperatorSection` | enum | `plugin/juce/PluginEditor.h:46` | 13 |  |
 | `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1075` | 1 |  |
@@ -119,9 +119,9 @@ field index in `state-fields.md`.
 | `FollowTarget` | struct | `plugin/ui/ParamIDs.h:373` | 4 |  |
 | `P1LookAndFeel` | class | `plugin/ui/Theme.h:31` | 5 |  |
 | `KnobLookAndFeel` | class | `plugin/ui/Theme.h:53` | 1 |  |
-| `Item` | struct | `plugin/ui/Widgets.cpp:2203` | 2 |  |
-| `Layout` | struct | `plugin/ui/Widgets.cpp:2255` | 6 |  |
-| `RingBox` | struct | `plugin/ui/Widgets.cpp:2280` | 4 |  |
+| `Item` | struct | `plugin/ui/Widgets.cpp:2215` | 2 |  |
+| `Layout` | struct | `plugin/ui/Widgets.cpp:2267` | 6 |  |
+| `RingBox` | struct | `plugin/ui/Widgets.cpp:2292` | 4 |  |
 | `MacroFeedbackTarget` | class | `plugin/ui/Widgets.h:35` | 2 | A control whose parameter can be a macro destination. The editor asks the processor once per refresh and the control draws the stored value with the effective value beside it while a macro deviates. |
 | `ParamValueLabel` | class | `plugin/ui/Widgets.h:46` | 6 | The value line of a knob. A plain value draws in its stored colour. When a targeted parameter has an effective value, the stored value keeps its unit and the effective value follows in smaller green type without a unit. |
 | `ParamKnob` | class | `plugin/ui/Widgets.h:59` | 29 | A parameter-bound rotary knob with a value line and macro feedback. |
@@ -142,9 +142,9 @@ field index in `state-fields.md`.
 | `P1Wave` | class | `plugin/ui/Widgets.h:321` | 7 | The small waveform preview. |
 | `P1LevelSlider` | class | `plugin/ui/Widgets.h:335` | 18 |  |
 | `P1VolumeSlider` | class | `plugin/ui/Widgets.h:367` | 10 | The master output fader. The parameter is the fader position, so the fill is linear in position whilst the gain follows the law in VolumeLaw.h, and the unity mark sits at 75 percent of the track. |
-| `P1Card` | class | `plugin/ui/Widgets.h:385` | 10 | The shared card frame and header. |
-| `P1AlgorithmBlock` | class | `plugin/ui/Widgets.h:404` | 14 |  |
-| `P1Dialog` | class | `plugin/ui/Widgets.h:427` | 13 |  |
+| `P1Card` | class | `plugin/ui/Widgets.h:385` | 14 | The shared card frame and header. |
+| `P1AlgorithmBlock` | class | `plugin/ui/Widgets.h:411` | 14 |  |
+| `P1Dialog` | class | `plugin/ui/Widgets.h:434` | 13 |  |
 | `Function` | class | `tools/gen_code_docs.py:52` | 0 |  |
 | `Type` | class | `tools/gen_code_docs.py:65` | 0 |  |
 | `Symbol` | class | `tools/gen_code_docs.py:77` | 0 |  |
@@ -968,11 +968,12 @@ Methods:
 
 ### `PhaseShapeCard`
 
-`class` at `plugin/juce/PagesPhase.cpp:212` through line 331.
+`class` at `plugin/juce/PagesPhase.cpp:212` through line 338.
 
 Fields and enumerators:
 
 - `P1Toggle on_;`
+- `P1Button wipe_{"wipe", true};`
 - `ParamKnob bp_;`
 - `ParamKnob segments_;`
 - `ParamKnob drift_;`
@@ -991,7 +992,7 @@ Methods:
 
 ### `PhaseEnvelopeCard`
 
-`class` at `plugin/juce/PagesPhase.cpp:333` through line 421.
+`class` at `plugin/juce/PagesPhase.cpp:340` through line 428.
 
 Fields and enumerators:
 
@@ -1009,7 +1010,7 @@ Methods:
 
 ### `PhaseColumn`
 
-`class` at `plugin/juce/PagesPhase.cpp:423` through line 512.
+`class` at `plugin/juce/PagesPhase.cpp:430` through line 519.
 
 Fields and enumerators:
 
@@ -1032,7 +1033,7 @@ Methods:
 
 ### `PhaseMapPage`
 
-`class` at `plugin/juce/PagesPhase.cpp:514` through line 549.
+`class` at `plugin/juce/PagesPhase.cpp:521` through line 556.
 
 Fields and enumerators:
 
@@ -1480,7 +1481,7 @@ Methods:
 
 ### `PluginEditor`
 
-`class` at `plugin/juce/PluginEditor.h:34` through line 147.
+`class` at `plugin/juce/PluginEditor.h:34` through line 150.
 
 The JUCE editor for the whole panel.
 
@@ -1510,6 +1511,7 @@ Fields and enumerators:
 - `void pasteOperator(int op);`
 - `void copyOperatorSection(int op, int part, OperatorSection section);`
 - `void pasteOperatorSection(int op, int part, OperatorSection section);`
+- `void resetPhaseShape(int op, int part);`
 - `void copyPartFxSection(PartFxSection section);`
 - `void initPart(int part);`
 - `void initMultiPatch();`
@@ -1525,8 +1527,7 @@ Fields and enumerators:
 - `void buildHeader();`
 - `void buildToolbar();`
 - `void buildPage();`
-- `void refreshMacroFeedback(juce::Component& root);`
-- ... and 32 more fields.
+- ... and 33 more fields.
 
 Methods:
 
@@ -2145,7 +2146,7 @@ Fields and enumerators:
 
 ### `Item`
 
-`struct` at `plugin/ui/Widgets.cpp:2203` through line 2206.
+`struct` at `plugin/ui/Widgets.cpp:2215` through line 2218.
 
 Fields and enumerators:
 
@@ -2154,7 +2155,7 @@ Fields and enumerators:
 
 ### `Layout`
 
-`struct` at `plugin/ui/Widgets.cpp:2255` through line 2262.
+`struct` at `plugin/ui/Widgets.cpp:2267` through line 2274.
 
 Fields and enumerators:
 
@@ -2167,7 +2168,7 @@ Fields and enumerators:
 
 ### `RingBox`
 
-`struct` at `plugin/ui/Widgets.cpp:2280` through line 2285.
+`struct` at `plugin/ui/Widgets.cpp:2292` through line 2297.
 
 Fields and enumerators:
 
@@ -2529,7 +2530,7 @@ Fields and enumerators:
 
 ### `P1Card`
 
-`class` at `plugin/ui/Widgets.h:385` through line 402.
+`class` at `plugin/ui/Widgets.h:385` through line 409.
 
 The shared card frame and header.
 
@@ -2538,17 +2539,21 @@ Fields and enumerators:
 - `void paint(juce::Graphics& g) override;`
 - `void resized() override;`
 - `void setHeaderTrailingWidth(int width);`
+- `void setHeaderActionWidth(int width);`
 - `juce::Rectangle<int> headerTrailingBounds() const;`
+- `juce::Rectangle<int> headerCopyBounds() const;`
 - `juce::Rectangle<int> contentArea() const;`
 - `juce::String title_;`
 - `bool hasActions_ = false;`
 - `int trailingWidth_ = 0;`
+- `int actionWidth_ = 52;`
+- `juce::Rectangle<int> copyBounds_;`
 - `P1Button copy_{"copy", true};`
 - `P1Button paste_{"paste", true};`
 
 ### `P1AlgorithmBlock`
 
-`class` at `plugin/ui/Widgets.h:404` through line 425.
+`class` at `plugin/ui/Widgets.h:411` through line 432.
 
 Fields and enumerators:
 
@@ -2569,7 +2574,7 @@ Fields and enumerators:
 
 ### `P1Dialog`
 
-`class` at `plugin/ui/Widgets.h:427` through line 452.
+`class` at `plugin/ui/Widgets.h:434` through line 459.
 
 Fields and enumerators:
 

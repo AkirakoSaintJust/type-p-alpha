@@ -2018,9 +2018,21 @@ void P1Card::resized()
     auto row = getLocalBounds().removeFromTop(20).reduced(4, 1);
     if (trailingWidth_ > 0)
         row.removeFromRight(trailingWidth_ + 6);
-    paste_.setBounds(row.removeFromRight(52));
+    paste_.setBounds(row.removeFromRight(actionWidth_));
     row.removeFromRight(2);
-    copy_.setBounds(row.removeFromRight(52));
+    copy_.setBounds(row.removeFromRight(actionWidth_));
+    copyBounds_ = copy_.getBounds();
+}
+
+juce::Rectangle<int> P1Card::headerCopyBounds() const
+{
+    return copyBounds_;
+}
+
+void P1Card::setHeaderActionWidth(int width)
+{
+    actionWidth_ = juce::jmax(24, width);
+    resized();
 }
 
 void P1Card::setHeaderTrailingWidth(int width)

@@ -315,6 +315,11 @@ envelope already has, so repeated notes keep their articulation without a thump.
 The seven knobs sit 6px below the card header, so the dials clear the part name and
 the rename, copy and paste row.
 
+The factory init patch puts both parts on MIDI channel 1 and every operator at
+level 85. Operators 2 to 4 are muted and part 2's level is 0, so the init sound is
+still operator 1's sine on part 1; unmuting an operator or raising part 2's
+level brings that prepared level into the mix.
+
 ### Part params
 
 One page, a four by two grid that fills the window. `filter`, the filter envelope,
@@ -450,10 +455,13 @@ phase. It has no caption row. The map does not take a drag.
 The `shape` card holds `on` in its header. Its knobs are 22 px dials with 10 px
 labels, so the card reads at a glance. Its first row puts `breakpoint x`,
 `segments`, `drift` and `drift rate` across four cells. Its second row puts
-`flip`, `flip rate`, `reorder`, `reorder rate` and `reorder jump` across five
+`flip`, `flip rate`, `reorder`, `reord rate` and `reord jump` across five
 cells, so the reorder group stays together. A row of three clock switches closes
 the card: `d sync`, `f sync` and `r sync`, and each rate knob swaps for a
-`d division`, `f division` or `r division` knob. The `bp x lfo` card puts rate,
+`d division`, `f division` or `r division` knob. The header also carries a `wipe`
+button before `copy` and `paste`, which are 44 px so the title keeps its air;
+`wipe` returns the transfer to its clean base: breakpoint 0.500, one segment,
+jump 1, and the drift and event values at 0. The `bp x lfo` card puts rate,
 depth, `rate fade` and `depth fade` in one compact row of 22 px dials, with the
 wave select and `bipolar` below. The `bp x env` card is the signed envelope with
 a 46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`, `rl`, the mode dropdown and
