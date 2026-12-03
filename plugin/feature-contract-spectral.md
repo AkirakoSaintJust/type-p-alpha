@@ -110,6 +110,10 @@ The envelope is an absolute 0..99 position: it starts at the morph knob, moves t
 its levels, and holds, loops or releases by mode. The envelope and LFO run per voice,
 the a and b tables are per part, and each spectrum has its own 64-harmonic range. The
 wave values are the mode: 14 reads the additive bank, and 0 to 13 read the wave table.
+The envelope keeps a fractional one-pole remainder, so its rates move the 0..99
+position at the speed the rate implies. A level equal to the current position makes a
+flat stage, and note-off enters the release stage; the envelope is gated, not a
+one-shot.
 
 The editor writes a template into the chosen row only, 64 parameters at a time, and
 selecting a wave keeps the stored spectra, so the editor does not write the waveform

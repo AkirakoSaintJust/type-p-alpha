@@ -109,6 +109,21 @@ P1_MATH_INLINE int32_t p1_onepole(int32_t level, int32_t target, int32_t coeff)
     return p1_sat_add32(level, u);
 }
 
+/* The same one-pole, but the discarded fraction is kept in `frac` between
+ * blocks. A 0..99 envelope then moves at the rate's real speed instead of
+ * falling back to one unit per block, which made every slow rate feel the
+ * same. Stage changes reset `frac` with the stage. */
+P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target,
+                                       int32_t coeff, int32_t *frac)
+{
+    int64_t d = ((int64_t)(target - level) * coeff) + *frac;
+    int32_t u = (int32_t)(d >> 16);
+    *frac = (int32_t)(d - ((int64_t)u << 16));
+    if (u == 0)
+        return level;
+    return p1_sat_add32(level, u);
+}
+
 /* Slow-start (ease-in) interpolation for the attack warm-up. `progress` runs
  * 0..65536, and the squared progress makes the motion start slowly and
  * accelerate toward the target, which is the convex "slow then abrupt" shape.

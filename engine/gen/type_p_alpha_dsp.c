@@ -25,6 +25,8 @@ typedef struct type_p_alpha_state {
     int32_t op1_eg_level[NVOICE];
     int32_t op1_eg_warm_start[NVOICE];
     uint32_t op1_eg_warm_progress[NVOICE];
+    uint32_t op1_eg_progress[NVOICE];
+    uint32_t op1_eg_flat[NVOICE];
     uint32_t op1_eg_warm_eff[NVOICE];
     uint32_t op1_eg_surge_eff[NVOICE];
     uint32_t op1_eg_d1_eff[NVOICE];
@@ -47,6 +49,9 @@ typedef struct type_p_alpha_state {
     int32_t op1_lfo_depth_macro[NVOICE];
     uint32_t op1_fbenv_stage[NVOICE];
     int32_t op1_fbenv_level[NVOICE];
+    int32_t op1_fbenv_frac[NVOICE];
+    uint32_t op1_fbenv_progress[NVOICE];
+    uint32_t op1_fbenv_flat[NVOICE];
     uint32_t op1_fbenv_r1_eff[NVOICE];
     uint32_t op1_fbenv_r2_eff[NVOICE];
     uint32_t op1_fbenv_r3_eff[NVOICE];
@@ -91,6 +96,9 @@ typedef struct type_p_alpha_state {
     int32_t op1_d1_prev[NVOICE];
     uint32_t op1_specenv_stage[NVOICE];
     int32_t op1_specenv_level[NVOICE];
+    int32_t op1_specenv_frac[NVOICE];
+    uint32_t op1_specenv_progress[NVOICE];
+    uint32_t op1_specenv_flat[NVOICE];
     uint32_t op1_specenv_r1_eff[NVOICE];
     uint32_t op1_specenv_r2_eff[NVOICE];
     uint32_t op1_specenv_r3_eff[NVOICE];
@@ -123,6 +131,8 @@ typedef struct type_p_alpha_state {
     int32_t op2_eg_level[NVOICE];
     int32_t op2_eg_warm_start[NVOICE];
     uint32_t op2_eg_warm_progress[NVOICE];
+    uint32_t op2_eg_progress[NVOICE];
+    uint32_t op2_eg_flat[NVOICE];
     uint32_t op2_eg_warm_eff[NVOICE];
     uint32_t op2_eg_surge_eff[NVOICE];
     uint32_t op2_eg_d1_eff[NVOICE];
@@ -145,6 +155,9 @@ typedef struct type_p_alpha_state {
     int32_t op2_lfo_depth_macro[NVOICE];
     uint32_t op2_fbenv_stage[NVOICE];
     int32_t op2_fbenv_level[NVOICE];
+    int32_t op2_fbenv_frac[NVOICE];
+    uint32_t op2_fbenv_progress[NVOICE];
+    uint32_t op2_fbenv_flat[NVOICE];
     uint32_t op2_fbenv_r1_eff[NVOICE];
     uint32_t op2_fbenv_r2_eff[NVOICE];
     uint32_t op2_fbenv_r3_eff[NVOICE];
@@ -189,6 +202,9 @@ typedef struct type_p_alpha_state {
     int32_t op2_d1_prev[NVOICE];
     uint32_t op2_specenv_stage[NVOICE];
     int32_t op2_specenv_level[NVOICE];
+    int32_t op2_specenv_frac[NVOICE];
+    uint32_t op2_specenv_progress[NVOICE];
+    uint32_t op2_specenv_flat[NVOICE];
     uint32_t op2_specenv_r1_eff[NVOICE];
     uint32_t op2_specenv_r2_eff[NVOICE];
     uint32_t op2_specenv_r3_eff[NVOICE];
@@ -221,6 +237,8 @@ typedef struct type_p_alpha_state {
     int32_t op3_eg_level[NVOICE];
     int32_t op3_eg_warm_start[NVOICE];
     uint32_t op3_eg_warm_progress[NVOICE];
+    uint32_t op3_eg_progress[NVOICE];
+    uint32_t op3_eg_flat[NVOICE];
     uint32_t op3_eg_warm_eff[NVOICE];
     uint32_t op3_eg_surge_eff[NVOICE];
     uint32_t op3_eg_d1_eff[NVOICE];
@@ -243,6 +261,9 @@ typedef struct type_p_alpha_state {
     int32_t op3_lfo_depth_macro[NVOICE];
     uint32_t op3_fbenv_stage[NVOICE];
     int32_t op3_fbenv_level[NVOICE];
+    int32_t op3_fbenv_frac[NVOICE];
+    uint32_t op3_fbenv_progress[NVOICE];
+    uint32_t op3_fbenv_flat[NVOICE];
     uint32_t op3_fbenv_r1_eff[NVOICE];
     uint32_t op3_fbenv_r2_eff[NVOICE];
     uint32_t op3_fbenv_r3_eff[NVOICE];
@@ -287,6 +308,9 @@ typedef struct type_p_alpha_state {
     int32_t op3_d1_prev[NVOICE];
     uint32_t op3_specenv_stage[NVOICE];
     int32_t op3_specenv_level[NVOICE];
+    int32_t op3_specenv_frac[NVOICE];
+    uint32_t op3_specenv_progress[NVOICE];
+    uint32_t op3_specenv_flat[NVOICE];
     uint32_t op3_specenv_r1_eff[NVOICE];
     uint32_t op3_specenv_r2_eff[NVOICE];
     uint32_t op3_specenv_r3_eff[NVOICE];
@@ -319,6 +343,8 @@ typedef struct type_p_alpha_state {
     int32_t op4_eg_level[NVOICE];
     int32_t op4_eg_warm_start[NVOICE];
     uint32_t op4_eg_warm_progress[NVOICE];
+    uint32_t op4_eg_progress[NVOICE];
+    uint32_t op4_eg_flat[NVOICE];
     uint32_t op4_eg_warm_eff[NVOICE];
     uint32_t op4_eg_surge_eff[NVOICE];
     uint32_t op4_eg_d1_eff[NVOICE];
@@ -341,6 +367,9 @@ typedef struct type_p_alpha_state {
     int32_t op4_lfo_depth_macro[NVOICE];
     uint32_t op4_fbenv_stage[NVOICE];
     int32_t op4_fbenv_level[NVOICE];
+    int32_t op4_fbenv_frac[NVOICE];
+    uint32_t op4_fbenv_progress[NVOICE];
+    uint32_t op4_fbenv_flat[NVOICE];
     uint32_t op4_fbenv_r1_eff[NVOICE];
     uint32_t op4_fbenv_r2_eff[NVOICE];
     uint32_t op4_fbenv_r3_eff[NVOICE];
@@ -385,6 +414,9 @@ typedef struct type_p_alpha_state {
     int32_t op4_d1_prev[NVOICE];
     uint32_t op4_specenv_stage[NVOICE];
     int32_t op4_specenv_level[NVOICE];
+    int32_t op4_specenv_frac[NVOICE];
+    uint32_t op4_specenv_progress[NVOICE];
+    uint32_t op4_specenv_flat[NVOICE];
     uint32_t op4_specenv_r1_eff[NVOICE];
     uint32_t op4_specenv_r2_eff[NVOICE];
     uint32_t op4_specenv_r3_eff[NVOICE];
@@ -409,6 +441,9 @@ typedef struct type_p_alpha_state {
     int32_t d4_prev[NVOICE];
     uint32_t penv_stage[NVOICE];
     int32_t penv_level[NVOICE];
+    int32_t penv_frac[NVOICE];
+    uint32_t penv_progress[NVOICE];
+    uint32_t penv_flat[NVOICE];
     uint32_t penv_r1_eff[NVOICE];
     uint32_t penv_r2_eff[NVOICE];
     uint32_t penv_r3_eff[NVOICE];
@@ -443,6 +478,9 @@ typedef struct type_p_alpha_state {
     int32_t lp_gate[NVOICE];
     uint32_t fenv_stage[NVOICE];
     int32_t fenv_level[NVOICE];
+    int32_t fenv_frac[NVOICE];
+    uint32_t fenv_progress[NVOICE];
+    uint32_t fenv_flat[NVOICE];
     uint32_t fenv_r1_eff[NVOICE];
     uint32_t fenv_r2_eff[NVOICE];
     uint32_t fenv_r3_eff[NVOICE];
@@ -6365,6 +6403,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_eg_level (S->op1_eg_level)
 #define op1_eg_warm_start (S->op1_eg_warm_start)
 #define op1_eg_warm_progress (S->op1_eg_warm_progress)
+#define op1_eg_progress (S->op1_eg_progress)
+#define op1_eg_flat (S->op1_eg_flat)
 #define op1_eg_warm_eff (S->op1_eg_warm_eff)
 #define op1_eg_surge_eff (S->op1_eg_surge_eff)
 #define op1_eg_d1_eff (S->op1_eg_d1_eff)
@@ -6387,6 +6427,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_lfo_depth_macro (S->op1_lfo_depth_macro)
 #define op1_fbenv_stage (S->op1_fbenv_stage)
 #define op1_fbenv_level (S->op1_fbenv_level)
+#define op1_fbenv_frac (S->op1_fbenv_frac)
+#define op1_fbenv_progress (S->op1_fbenv_progress)
+#define op1_fbenv_flat (S->op1_fbenv_flat)
 #define op1_fbenv_r1_eff (S->op1_fbenv_r1_eff)
 #define op1_fbenv_r2_eff (S->op1_fbenv_r2_eff)
 #define op1_fbenv_r3_eff (S->op1_fbenv_r3_eff)
@@ -6431,6 +6474,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_d1_prev (S->op1_d1_prev)
 #define op1_specenv_stage (S->op1_specenv_stage)
 #define op1_specenv_level (S->op1_specenv_level)
+#define op1_specenv_frac (S->op1_specenv_frac)
+#define op1_specenv_progress (S->op1_specenv_progress)
+#define op1_specenv_flat (S->op1_specenv_flat)
 #define op1_specenv_r1_eff (S->op1_specenv_r1_eff)
 #define op1_specenv_r2_eff (S->op1_specenv_r2_eff)
 #define op1_specenv_r3_eff (S->op1_specenv_r3_eff)
@@ -6463,6 +6509,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_eg_level (S->op2_eg_level)
 #define op2_eg_warm_start (S->op2_eg_warm_start)
 #define op2_eg_warm_progress (S->op2_eg_warm_progress)
+#define op2_eg_progress (S->op2_eg_progress)
+#define op2_eg_flat (S->op2_eg_flat)
 #define op2_eg_warm_eff (S->op2_eg_warm_eff)
 #define op2_eg_surge_eff (S->op2_eg_surge_eff)
 #define op2_eg_d1_eff (S->op2_eg_d1_eff)
@@ -6485,6 +6533,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_lfo_depth_macro (S->op2_lfo_depth_macro)
 #define op2_fbenv_stage (S->op2_fbenv_stage)
 #define op2_fbenv_level (S->op2_fbenv_level)
+#define op2_fbenv_frac (S->op2_fbenv_frac)
+#define op2_fbenv_progress (S->op2_fbenv_progress)
+#define op2_fbenv_flat (S->op2_fbenv_flat)
 #define op2_fbenv_r1_eff (S->op2_fbenv_r1_eff)
 #define op2_fbenv_r2_eff (S->op2_fbenv_r2_eff)
 #define op2_fbenv_r3_eff (S->op2_fbenv_r3_eff)
@@ -6529,6 +6580,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_d1_prev (S->op2_d1_prev)
 #define op2_specenv_stage (S->op2_specenv_stage)
 #define op2_specenv_level (S->op2_specenv_level)
+#define op2_specenv_frac (S->op2_specenv_frac)
+#define op2_specenv_progress (S->op2_specenv_progress)
+#define op2_specenv_flat (S->op2_specenv_flat)
 #define op2_specenv_r1_eff (S->op2_specenv_r1_eff)
 #define op2_specenv_r2_eff (S->op2_specenv_r2_eff)
 #define op2_specenv_r3_eff (S->op2_specenv_r3_eff)
@@ -6561,6 +6615,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_eg_level (S->op3_eg_level)
 #define op3_eg_warm_start (S->op3_eg_warm_start)
 #define op3_eg_warm_progress (S->op3_eg_warm_progress)
+#define op3_eg_progress (S->op3_eg_progress)
+#define op3_eg_flat (S->op3_eg_flat)
 #define op3_eg_warm_eff (S->op3_eg_warm_eff)
 #define op3_eg_surge_eff (S->op3_eg_surge_eff)
 #define op3_eg_d1_eff (S->op3_eg_d1_eff)
@@ -6583,6 +6639,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_lfo_depth_macro (S->op3_lfo_depth_macro)
 #define op3_fbenv_stage (S->op3_fbenv_stage)
 #define op3_fbenv_level (S->op3_fbenv_level)
+#define op3_fbenv_frac (S->op3_fbenv_frac)
+#define op3_fbenv_progress (S->op3_fbenv_progress)
+#define op3_fbenv_flat (S->op3_fbenv_flat)
 #define op3_fbenv_r1_eff (S->op3_fbenv_r1_eff)
 #define op3_fbenv_r2_eff (S->op3_fbenv_r2_eff)
 #define op3_fbenv_r3_eff (S->op3_fbenv_r3_eff)
@@ -6627,6 +6686,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_d1_prev (S->op3_d1_prev)
 #define op3_specenv_stage (S->op3_specenv_stage)
 #define op3_specenv_level (S->op3_specenv_level)
+#define op3_specenv_frac (S->op3_specenv_frac)
+#define op3_specenv_progress (S->op3_specenv_progress)
+#define op3_specenv_flat (S->op3_specenv_flat)
 #define op3_specenv_r1_eff (S->op3_specenv_r1_eff)
 #define op3_specenv_r2_eff (S->op3_specenv_r2_eff)
 #define op3_specenv_r3_eff (S->op3_specenv_r3_eff)
@@ -6659,6 +6721,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_eg_level (S->op4_eg_level)
 #define op4_eg_warm_start (S->op4_eg_warm_start)
 #define op4_eg_warm_progress (S->op4_eg_warm_progress)
+#define op4_eg_progress (S->op4_eg_progress)
+#define op4_eg_flat (S->op4_eg_flat)
 #define op4_eg_warm_eff (S->op4_eg_warm_eff)
 #define op4_eg_surge_eff (S->op4_eg_surge_eff)
 #define op4_eg_d1_eff (S->op4_eg_d1_eff)
@@ -6681,6 +6745,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_lfo_depth_macro (S->op4_lfo_depth_macro)
 #define op4_fbenv_stage (S->op4_fbenv_stage)
 #define op4_fbenv_level (S->op4_fbenv_level)
+#define op4_fbenv_frac (S->op4_fbenv_frac)
+#define op4_fbenv_progress (S->op4_fbenv_progress)
+#define op4_fbenv_flat (S->op4_fbenv_flat)
 #define op4_fbenv_r1_eff (S->op4_fbenv_r1_eff)
 #define op4_fbenv_r2_eff (S->op4_fbenv_r2_eff)
 #define op4_fbenv_r3_eff (S->op4_fbenv_r3_eff)
@@ -6725,6 +6792,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_d1_prev (S->op4_d1_prev)
 #define op4_specenv_stage (S->op4_specenv_stage)
 #define op4_specenv_level (S->op4_specenv_level)
+#define op4_specenv_frac (S->op4_specenv_frac)
+#define op4_specenv_progress (S->op4_specenv_progress)
+#define op4_specenv_flat (S->op4_specenv_flat)
 #define op4_specenv_r1_eff (S->op4_specenv_r1_eff)
 #define op4_specenv_r2_eff (S->op4_specenv_r2_eff)
 #define op4_specenv_r3_eff (S->op4_specenv_r3_eff)
@@ -6749,6 +6819,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define d4_prev (S->d4_prev)
 #define penv_stage (S->penv_stage)
 #define penv_level (S->penv_level)
+#define penv_frac (S->penv_frac)
+#define penv_progress (S->penv_progress)
+#define penv_flat (S->penv_flat)
 #define penv_r1_eff (S->penv_r1_eff)
 #define penv_r2_eff (S->penv_r2_eff)
 #define penv_r3_eff (S->penv_r3_eff)
@@ -6783,6 +6856,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define lp_gate (S->lp_gate)
 #define fenv_stage (S->fenv_stage)
 #define fenv_level (S->fenv_level)
+#define fenv_frac (S->fenv_frac)
+#define fenv_progress (S->fenv_progress)
+#define fenv_flat (S->fenv_flat)
 #define fenv_r1_eff (S->fenv_r1_eff)
 #define fenv_r2_eff (S->fenv_r2_eff)
 #define fenv_r3_eff (S->fenv_r3_eff)
@@ -8330,82 +8406,147 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            penv_stage[v] = 0u; penv_level[v] = 0 * (1 > 0 ? 1 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (penv_stage[v] == 4u && penv_mode[voice_part[v]] != 0u) {
-                penv_stage[v] = 0u; penv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            const int32_t t1 = (int32_t)penv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)penv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)penv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)penv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)penv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                penv_stage[v] = 0u;
+                penv_level[v] = 0 * scale;
+                penv_frac[v] = 0;
+                penv_progress[v] = 0u;
+                penv_flat[v] = penv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (penv_stage[v] != 4u) {
-            penv_stage[v] = 4u;
-        }
-        if (penv_stage[v] == 0u) {
-            penv_level[v] = p1_onepole(penv_level[v], penv_l1[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[penv_r1_eff[v]]);
-            if (penv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) >= penv_level[v]
-                    ? penv_level[v] >= penv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : penv_level[v] <= penv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                penv_level[v] = penv_l1[voice_part[v]] * (1 > 0 ? 1 : 1); penv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (penv_stage[v] == 4u && mode != 0u) {
+                    penv_stage[v] = 0u; penv_level[v] = 0;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (penv_stage[v] != 4u) {
+                penv_stage[v] = 4u;
+                penv_frac[v] = 0; penv_progress[v] = 0u;
+                penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (penv_stage[v] == 1u) {
-            penv_level[v] = p1_onepole(penv_level[v], penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[penv_r2_eff[v]]);
-            if (penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= penv_level[v]
-                    ? penv_level[v] >= penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : penv_level[v] <= penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                penv_level[v] = penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); penv_stage[v] = 2u;
+            if (penv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[penv_r1_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t1, coeff,
+                                                 &penv_frac[v]);
+                if ((!penv_flat[v] && (t1 >= penv_level[v]
+                         ? penv_level[v] >= t1 - 8 * scale
+                         : penv_level[v] <= t1 + 8 * scale))) {
+                    penv_level[v] = t1; penv_stage[v] = 1u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                } else if (penv_flat[v] && (penv_progress[v] += (uint32_t)coeff) >= hold) {
+                    penv_level[v] = t1; penv_stage[v] = 1u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (penv_stage[v] == 2u) {
-            penv_level[v] = p1_onepole(penv_level[v], penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[penv_r3_eff[v]]);
-            if (penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= penv_level[v]
-                    ? penv_level[v] >= penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : penv_level[v] <= penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                penv_level[v] = penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-                if (penv_mode[voice_part[v]] == 0u)
-                    penv_stage[v] = 4u;
-                else if (penv_mode[voice_part[v]] == 1u)
-                    penv_stage[v] = 3u;
-                else
-                    penv_stage[v] = 5u;
+            if (penv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[penv_r2_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t2, coeff,
+                                                 &penv_frac[v]);
+                if ((!penv_flat[v] && (t2 >= penv_level[v]
+                         ? penv_level[v] >= t2 - 8 * scale
+                         : penv_level[v] <= t2 + 8 * scale))) {
+                    penv_level[v] = t2; penv_stage[v] = 2u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
+                } else if (penv_flat[v] && (penv_progress[v] += (uint32_t)coeff) >= hold) {
+                    penv_level[v] = t2; penv_stage[v] = 2u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (penv_stage[v] == 3u)
-            penv_level[v] = penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-        if (penv_stage[v] == 5u) {
-            penv_level[v] = p1_onepole(penv_level[v], penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[(penv_mode[voice_part[v]] == 2u) ? penv_r2_eff[v] : penv_r3_eff[v]]);
-            if (penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= penv_level[v]
-                    ? penv_level[v] >= penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : penv_level[v] <= penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                penv_level[v] = penv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); penv_stage[v] = 6u;
+            if (penv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[penv_r3_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t3, coeff,
+                                                 &penv_frac[v]);
+                uint32_t done = 0u;
+                if (!penv_flat[v] && (t3 >= penv_level[v]
+                        ? penv_level[v] >= t3 - 8 * scale
+                        : penv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (penv_flat[v] &&
+                         (penv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    penv_level[v] = t3;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        penv_stage[v] = 4u;
+                        penv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        penv_stage[v] = 3u;
+                    } else {
+                        penv_stage[v] = 5u;
+                        penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (penv_stage[v] == 6u) {
-            penv_level[v] = p1_onepole(penv_level[v], penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[penv_r3_eff[v]]);
-            if (penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= penv_level[v]
-                    ? penv_level[v] >= penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : penv_level[v] <= penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                penv_level[v] = penv_l3[voice_part[v]] * (1 > 0 ? 1 : 1); penv_stage[v] = 5u;
+            if (penv_stage[v] == 3u)
+                penv_level[v] = t3;
+            if (penv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? penv_r2_eff[v]
+                                                                 : penv_r3_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t2, coeff,
+                                                 &penv_frac[v]);
+                if ((!penv_flat[v] && (t2 >= penv_level[v]
+                         ? penv_level[v] >= t2 - 8 * scale
+                         : penv_level[v] <= t2 + 8 * scale))) {
+                    penv_level[v] = t2; penv_stage[v] = 6u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
+                } else if (penv_flat[v] && (penv_progress[v] += (uint32_t)coeff) >= hold) {
+                    penv_level[v] = t2; penv_stage[v] = 6u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (penv_stage[v] == 4u) {
-            penv_level[v] = p1_onepole(penv_level[v], penv_rell[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[penv_r4_eff[v]]);
-            if (penv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) >= penv_level[v]
-                    ? penv_level[v] >= penv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : penv_level[v] <= penv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1))
-                penv_level[v] = penv_rell[voice_part[v]] * (1 > 0 ? 1 : 1);
+            if (penv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[penv_r3_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t3, coeff,
+                                                 &penv_frac[v]);
+                if ((!penv_flat[v] && (t3 >= penv_level[v]
+                         ? penv_level[v] >= t3 - 8 * scale
+                         : penv_level[v] <= t3 + 8 * scale))) {
+                    penv_level[v] = t3; penv_stage[v] = 5u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                } else if (penv_flat[v] && (penv_progress[v] += (uint32_t)coeff) >= hold) {
+                    penv_level[v] = t3; penv_stage[v] = 5u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (penv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[penv_r4_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], rl, coeff,
+                                                 &penv_frac[v]);
+                if ((!penv_flat[v] && (rl >= penv_level[v]
+                         ? penv_level[v] >= rl - 8 * scale
+                         : penv_level[v] <= rl + 8 * scale))) {
+                    penv_level[v] = rl;
+                } else if (penv_flat[v] &&
+                           (penv_progress[v] += (uint32_t)coeff) >= hold) {
+                    penv_level[v] = rl;
+                }
+            }
         }
         penv_cv_x[v] = penv_on[voice_part[v]] ? penv_level[v] / (1 > 0 ? 1 : 1) : 0;
         penv_active_x[v] = penv_on[voice_part[v]] ? 1 : 0;
@@ -8475,82 +8616,147 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            fenv_stage[v] = 0u; fenv_level[v] = cutoff_pos_pos_x[v] * (256 > 0 ? 256 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (fenv_stage[v] == 4u && fenv_mode[voice_part[v]] != 0u) {
-                fenv_stage[v] = 0u; fenv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 256 > 0 ? 256 : 1;
+            const int32_t t1 = (int32_t)fenv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)fenv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)fenv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)fenv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)fenv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                fenv_stage[v] = 0u;
+                fenv_level[v] = cutoff_pos_pos_x[v] * scale;
+                fenv_frac[v] = 0;
+                fenv_progress[v] = 0u;
+                fenv_flat[v] = fenv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (fenv_stage[v] != 4u) {
-            fenv_stage[v] = 4u;
-        }
-        if (fenv_stage[v] == 0u) {
-            fenv_level[v] = p1_onepole(fenv_level[v], fenv_l1[voice_part[v]] * (256 > 0 ? 256 : 1),
-                p1_rate_coeff[fenv_r1_eff[v]]);
-            if (fenv_l1[voice_part[v]] * (256 > 0 ? 256 : 1) >= fenv_level[v]
-                    ? fenv_level[v] >= fenv_l1[voice_part[v]] * (256 > 0 ? 256 : 1) - 8 * (256 > 0 ? 256 : 1)
-                    : fenv_level[v] <= fenv_l1[voice_part[v]] * (256 > 0 ? 256 : 1) + 8 * (256 > 0 ? 256 : 1)) {
-                fenv_level[v] = fenv_l1[voice_part[v]] * (256 > 0 ? 256 : 1); fenv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (fenv_stage[v] == 4u && mode != 0u) {
+                    fenv_stage[v] = 0u; fenv_level[v] = 0;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (fenv_stage[v] != 4u) {
+                fenv_stage[v] = 4u;
+                fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (fenv_stage[v] == 1u) {
-            fenv_level[v] = p1_onepole(fenv_level[v], fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1),
-                p1_rate_coeff[fenv_r2_eff[v]]);
-            if (fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1) >= fenv_level[v]
-                    ? fenv_level[v] >= fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1) - 8 * (256 > 0 ? 256 : 1)
-                    : fenv_level[v] <= fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1) + 8 * (256 > 0 ? 256 : 1)) {
-                fenv_level[v] = fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1); fenv_stage[v] = 2u;
+            if (fenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r1_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t1, coeff,
+                                                 &fenv_frac[v]);
+                if ((!fenv_flat[v] && (t1 >= fenv_level[v]
+                         ? fenv_level[v] >= t1 - 8 * scale
+                         : fenv_level[v] <= t1 + 8 * scale))) {
+                    fenv_level[v] = t1; fenv_stage[v] = 1u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                } else if (fenv_flat[v] && (fenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    fenv_level[v] = t1; fenv_stage[v] = 1u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (fenv_stage[v] == 2u) {
-            fenv_level[v] = p1_onepole(fenv_level[v], fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1),
-                p1_rate_coeff[fenv_r3_eff[v]]);
-            if (fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1) >= fenv_level[v]
-                    ? fenv_level[v] >= fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1) - 8 * (256 > 0 ? 256 : 1)
-                    : fenv_level[v] <= fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1) + 8 * (256 > 0 ? 256 : 1)) {
-                fenv_level[v] = fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1);
-                if (fenv_mode[voice_part[v]] == 0u)
-                    fenv_stage[v] = 4u;
-                else if (fenv_mode[voice_part[v]] == 1u)
-                    fenv_stage[v] = 3u;
-                else
-                    fenv_stage[v] = 5u;
+            if (fenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r2_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t2, coeff,
+                                                 &fenv_frac[v]);
+                if ((!fenv_flat[v] && (t2 >= fenv_level[v]
+                         ? fenv_level[v] >= t2 - 8 * scale
+                         : fenv_level[v] <= t2 + 8 * scale))) {
+                    fenv_level[v] = t2; fenv_stage[v] = 2u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
+                } else if (fenv_flat[v] && (fenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    fenv_level[v] = t2; fenv_stage[v] = 2u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (fenv_stage[v] == 3u)
-            fenv_level[v] = fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1);
-        if (fenv_stage[v] == 5u) {
-            fenv_level[v] = p1_onepole(fenv_level[v], fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1),
-                p1_rate_coeff[(fenv_mode[voice_part[v]] == 2u) ? fenv_r2_eff[v] : fenv_r3_eff[v]]);
-            if (fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1) >= fenv_level[v]
-                    ? fenv_level[v] >= fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1) - 8 * (256 > 0 ? 256 : 1)
-                    : fenv_level[v] <= fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1) + 8 * (256 > 0 ? 256 : 1)) {
-                fenv_level[v] = fenv_l2[voice_part[v]] * (256 > 0 ? 256 : 1); fenv_stage[v] = 6u;
+            if (fenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r3_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t3, coeff,
+                                                 &fenv_frac[v]);
+                uint32_t done = 0u;
+                if (!fenv_flat[v] && (t3 >= fenv_level[v]
+                        ? fenv_level[v] >= t3 - 8 * scale
+                        : fenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (fenv_flat[v] &&
+                         (fenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    fenv_level[v] = t3;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        fenv_stage[v] = 4u;
+                        fenv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        fenv_stage[v] = 3u;
+                    } else {
+                        fenv_stage[v] = 5u;
+                        fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (fenv_stage[v] == 6u) {
-            fenv_level[v] = p1_onepole(fenv_level[v], fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1),
-                p1_rate_coeff[fenv_r3_eff[v]]);
-            if (fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1) >= fenv_level[v]
-                    ? fenv_level[v] >= fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1) - 8 * (256 > 0 ? 256 : 1)
-                    : fenv_level[v] <= fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1) + 8 * (256 > 0 ? 256 : 1)) {
-                fenv_level[v] = fenv_l3[voice_part[v]] * (256 > 0 ? 256 : 1); fenv_stage[v] = 5u;
+            if (fenv_stage[v] == 3u)
+                fenv_level[v] = t3;
+            if (fenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? fenv_r2_eff[v]
+                                                                 : fenv_r3_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t2, coeff,
+                                                 &fenv_frac[v]);
+                if ((!fenv_flat[v] && (t2 >= fenv_level[v]
+                         ? fenv_level[v] >= t2 - 8 * scale
+                         : fenv_level[v] <= t2 + 8 * scale))) {
+                    fenv_level[v] = t2; fenv_stage[v] = 6u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
+                } else if (fenv_flat[v] && (fenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    fenv_level[v] = t2; fenv_stage[v] = 6u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (fenv_stage[v] == 4u) {
-            fenv_level[v] = p1_onepole(fenv_level[v], fenv_rell[voice_part[v]] * (256 > 0 ? 256 : 1),
-                p1_rate_coeff[fenv_r4_eff[v]]);
-            if (fenv_rell[voice_part[v]] * (256 > 0 ? 256 : 1) >= fenv_level[v]
-                    ? fenv_level[v] >= fenv_rell[voice_part[v]] * (256 > 0 ? 256 : 1) - 8 * (256 > 0 ? 256 : 1)
-                    : fenv_level[v] <= fenv_rell[voice_part[v]] * (256 > 0 ? 256 : 1) + 8 * (256 > 0 ? 256 : 1))
-                fenv_level[v] = fenv_rell[voice_part[v]] * (256 > 0 ? 256 : 1);
+            if (fenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r3_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t3, coeff,
+                                                 &fenv_frac[v]);
+                if ((!fenv_flat[v] && (t3 >= fenv_level[v]
+                         ? fenv_level[v] >= t3 - 8 * scale
+                         : fenv_level[v] <= t3 + 8 * scale))) {
+                    fenv_level[v] = t3; fenv_stage[v] = 5u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                } else if (fenv_flat[v] && (fenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    fenv_level[v] = t3; fenv_stage[v] = 5u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (fenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r4_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], rl, coeff,
+                                                 &fenv_frac[v]);
+                if ((!fenv_flat[v] && (rl >= fenv_level[v]
+                         ? fenv_level[v] >= rl - 8 * scale
+                         : fenv_level[v] <= rl + 8 * scale))) {
+                    fenv_level[v] = rl;
+                } else if (fenv_flat[v] &&
+                           (fenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    fenv_level[v] = rl;
+                }
+            }
         }
         fenv_cv_x[v] = fenv_on[voice_part[v]] ? fenv_level[v] / (256 > 0 ? 256 : 1) : cutoff_pos_pos_x[v];
         fenv_active_x[v] = fenv_on[voice_part[v]] ? 1 : 0;
@@ -8615,13 +8821,17 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
            any voice of the part restarts the attack. The levels are absolute percent of
-           the breakpoint field. */
-        #define P1_PE_WORDS 64u
+           the breakpoint field. A stage whose target equals its starting level holds for
+           four one-pole time constants, so equal levels make a rate-controlled flat
+           stage. */
+        #define P1_PE_WORDS 66u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
         #define P1_PE_SEEDED 3u
         #define P1_PE_HADGATE 4u
+        #define P1_PE_PROGRESS 5u
+        #define P1_PE_FLAT 6u
         op4_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -8635,7 +8845,33 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_LEVEL] = 0u;
                     pm[P1_PE_LASTB] = 0xFFFFFFFFu;
                     pm[P1_PE_HADGATE] = 0u;
+                    pm[P1_PE_PROGRESS] = 0u;
+                    pm[P1_PE_FLAT] = 0u;
                 }
+                int32_t l1 = (int32_t)op4_phase_env_l1[voice_part[v]];
+                int32_t l2 = (int32_t)op4_phase_env_l2[voice_part[v]];
+                int32_t l3 = (int32_t)op4_phase_env_l3[voice_part[v]];
+                int32_t rl = (int32_t)op4_phase_env_rell[voice_part[v]];
+                if (l1 < -100) l1 = -100;
+                if (l1 > 100) l1 = 100;
+                if (l2 < -100) l2 = -100;
+                if (l2 > 100) l2 = 100;
+                if (l3 < -100) l3 = -100;
+                if (l3 > 100) l3 = 100;
+                if (rl < -100) rl = -100;
+                if (rl > 100) rl = 100;
+                int32_t r1 = (int32_t)op4_phase_env_r1[voice_part[v]];
+                int32_t r2 = (int32_t)op4_phase_env_r2[voice_part[v]];
+                int32_t r3 = (int32_t)op4_phase_env_r3[voice_part[v]];
+                int32_t r4 = (int32_t)op4_phase_env_relr[voice_part[v]];
+                if (r1 < 0) r1 = 0;
+                if (r1 > 99) r1 = 99;
+                if (r2 < 0) r2 = 0;
+                if (r2 > 99) r2 = 99;
+                if (r3 < 0) r3 = 0;
+                if (r3 > 99) r3 = 99;
+                if (r4 < 0) r4 = 0;
+                if (r4 > 99) r4 = 99;
                 if (pm[P1_PE_LASTB] != ctrl_serial) {
                     pm[P1_PE_LASTB] = ctrl_serial;
                     uint32_t trig = 0u;
@@ -8647,6 +8883,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t stage = pm[P1_PE_STAGE];
                     int32_t level = (int32_t)pm[P1_PE_LEVEL];
+                    uint32_t progress = pm[P1_PE_PROGRESS];
+                    uint32_t flat = pm[P1_PE_FLAT];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -8654,64 +8892,60 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (trig && (mode == 0u || !pm[P1_PE_HADGATE])) {
                         stage = 0u;
                         level = 0;
+                        progress = 0u;
+                        flat = l1 == 0 ? 1u : 0u;
                     }
                     if (gate) {
                         if (stage == 4u && op4_phase_env_mode[voice_part[v]] != 0) {
                             stage = 0u;
                             level = 0;
+                            progress = 0u;
+                            flat = l1 == 0 ? 1u : 0u;
                         }
                     } else if (stage != 4u) {
                         stage = 4u;
+                        progress = 0u;
+                        flat = level == rl ? 1u : 0u;
                     }
                     pm[P1_PE_HADGATE] = gate;
-                    int32_t l1 = (int32_t)op4_phase_env_l1[voice_part[v]];
-                    int32_t l2 = (int32_t)op4_phase_env_l2[voice_part[v]];
-                    int32_t l3 = (int32_t)op4_phase_env_l3[voice_part[v]];
-                    int32_t rl = (int32_t)op4_phase_env_rell[voice_part[v]];
-                    if (l1 < -100) l1 = -100;
-                    if (l1 > 100) l1 = 100;
-                    if (l2 < -100) l2 = -100;
-                    if (l2 > 100) l2 = 100;
-                    if (l3 < -100) l3 = -100;
-                    if (l3 > 100) l3 = 100;
-                    if (rl < -100) rl = -100;
-                    if (rl > 100) rl = 100;
-                    int32_t r1 = (int32_t)op4_phase_env_r1[voice_part[v]];
-                    int32_t r2 = (int32_t)op4_phase_env_r2[voice_part[v]];
-                    int32_t r3 = (int32_t)op4_phase_env_r3[voice_part[v]];
-                    int32_t r4 = (int32_t)op4_phase_env_relr[voice_part[v]];
-                    if (r1 < 0) r1 = 0;
-                    if (r1 > 99) r1 = 99;
-                    if (r2 < 0) r2 = 0;
-                    if (r2 > 99) r2 = 99;
-                    if (r3 < 0) r3 = 0;
-                    if (r3 > 99) r3 = 99;
-                    if (r4 < 0) r4 = 0;
-                    if (r4 > 99) r4 = 99;
                     if (stage == 0u) {
                         level = p1_onepole(level, l1, p1_rate_coeff[r1]);
-                        if (l1 >= level ? level >= l1 - 8 : level <= l1 + 8) {
+                        if ((!flat && (l1 >= level ? level >= l1 - 8
+                                                   : level <= l1 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
                             stage = 1u;
+                            progress = 0u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 1u) {
                         level = p1_onepole(level, l2, p1_rate_coeff[r2]);
-                        if (l2 >= level ? level >= l2 - 8 : level <= l2 + 8) {
+                        if ((!flat && (l2 >= level ? level >= l2 - 8
+                                                   : level <= l2 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
                             stage = 2u;
+                            progress = 0u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 2u) {
                         level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if (l3 >= level ? level >= l3 - 8 : level <= l3 + 8) {
+                        if ((!flat && (l3 >= level ? level >= l3 - 8
+                                                   : level <= l3 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
-                            if (op4_phase_env_mode[voice_part[v]] == 0u)
+                            progress = 0u;
+                            if (op4_phase_env_mode[voice_part[v]] == 0u) {
                                 stage = 4u;
-                            else if (op4_phase_env_mode[voice_part[v]] == 1u)
+                                flat = level == rl ? 1u : 0u;
+                            } else if (op4_phase_env_mode[voice_part[v]] == 1u) {
                                 stage = 3u;
-                            else
+                            } else {
                                 stage = 5u;
+                                flat = level == l2 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 3u)
@@ -8719,25 +8953,40 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (stage == 5u) {
                         level = p1_onepole(level, l2,
                             p1_rate_coeff[(op4_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3]);
-                        if (l2 >= level ? level >= l2 - 8 : level <= l2 + 8) {
+                        const uint32_t coeff =
+                            (uint32_t)p1_rate_coeff[(op4_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3];
+                        if ((!flat && (l2 >= level ? level >= l2 - 8
+                                                   : level <= l2 + 8)) ||
+                            (flat && (progress += coeff) >= 262144u)) {
                             level = l2;
                             stage = 6u;
+                            progress = 0u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
                         level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if (l3 >= level ? level >= l3 - 8 : level <= l3 + 8) {
+                        if ((!flat && (l3 >= level ? level >= l3 - 8
+                                                   : level <= l3 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             stage = 5u;
+                            progress = 0u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
                         level = p1_onepole(level, rl, p1_rate_coeff[r4]);
-                        if (rl >= level ? level >= rl - 8 : level <= rl + 8)
+                        if ((!flat && (rl >= level ? level >= rl - 8
+                                                   : level <= rl + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r4]) >= 262144u)) {
                             level = rl;
+                        }
                     }
                     pm[P1_PE_STAGE] = stage;
                     pm[P1_PE_LEVEL] = (uint32_t)level;
+                    pm[P1_PE_PROGRESS] = progress;
+                    pm[P1_PE_FLAT] = flat;
                 }
                 op4_phase_env_cv_x[v] = op4_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
             }
@@ -8901,121 +9150,176 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            to full level. The two decays bend with their direction (the one-pole), the
            release falls to silence, and the mode holds or loops at the decay2 level.
            Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop up,
-           7 loop down. There are no local declarations, because the body is inlined once
-           per operator. */
-        if (voice_trig[v]) {
-            op4_eg_stage[v] = 0u;
-            /* Keep the current level. A mono re-articulation or a stolen poly voice
-               restarts the attack from where the envelope already is, so the level
-               never collapses to silence between two notes and the low end does not
-               thump. A fresh voice starts at zero anyway. */
-            op4_eg_warm_start[v] = op4_eg_level[v]; op4_eg_warm_progress[v] = 0u;
-        }
-        if (!voice_gate[v] && op4_eg_stage[v] != 5u)
-            op4_eg_stage[v] = 5u;
-        if (op4_eg_stage[v] == 0u) {
-            if (op4_eg_level[v] >= ((op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384)) {
-                /* A retrigger that is already past the warm-up target skips the
-                   warm-up, so it does not ease down to half level first. */
-                op4_eg_stage[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
-                op4_eg_warm_start[v] = op4_eg_level[v];
-                op4_eg_warm_progress[v] = 0u;
-            } else if (op4_eg_warm[voice_part[v]] == 0u) {
-                op4_eg_stage[v] = 1u;
-                op4_eg_warm_start[v] = op4_eg_level[v];
-                op4_eg_warm_progress[v] = 0u;
-            } else if (op4_eg_warm[voice_part[v]] == 99u) {
-                if (op4_eg_level[v] < ((op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
-                    op4_eg_level[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
-                op4_eg_stage[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
-                op4_eg_warm_start[v] = op4_eg_level[v];
-                op4_eg_warm_progress[v] = 0u;
-            } else {
-                op4_eg_warm_progress[v] = op4_eg_warm_progress[v] +
-                    (uint32_t)p1_q16_mul(p1_rate_coeff[op4_eg_warm_eff[v]],
-                                         op4_velrate_cv_x[v] << 1);
-                if (op4_eg_warm_progress[v] > 65536u) op4_eg_warm_progress[v] = 65536u;
-                op4_eg_level[v] = p1_ease_in(op4_eg_warm_start[v],
-                    (op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384, op4_eg_warm_progress[v]);
-                if (op4_eg_warm_progress[v] == 65536u) {
-                    op4_eg_level[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+           7 loop down. A decay or release stage whose target equals its starting level
+           holds for four one-pole time constants, so equal levels make a rate-controlled
+           flat stage; the attack is exempt, so a retrigger at full level still decays. */
+        {
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            const int32_t d1 = p1_level_gain[op4_eg_d1l[voice_part[v]]];
+            const int32_t d2 = p1_level_gain[op4_eg_d2l[voice_part[v]]];
+            if (voice_trig[v]) {
+                op4_eg_stage[v] = 0u;
+                /* Keep the current level. A mono re-articulation or a stolen poly voice
+                   restarts the attack from where the envelope already is, so the level
+                   never collapses to silence between two notes and the low end does not
+                   thump. A fresh voice starts at zero anyway. */
+                op4_eg_warm_start[v] = op4_eg_level[v]; op4_eg_warm_progress[v] = 0u;
+                op4_eg_progress[v] = 0u; op4_eg_flat[v] = 0u;
+            }
+            if (!voice_gate[v] && op4_eg_stage[v] != 5u) {
+                op4_eg_stage[v] = 5u;
+                op4_eg_progress[v] = 0u;
+                op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
+            }
+            if (op4_eg_stage[v] == 0u) {
+                if (op4_eg_warm[voice_part[v]] == 0u) {
+                    op4_eg_stage[v] = 1u;
+                    op4_eg_warm_start[v] = op4_eg_level[v];
+                    op4_eg_warm_progress[v] = 0u;
+                } else if (op4_eg_warm[voice_part[v]] == 99u) {
+                    if (op4_eg_level[v] < ((op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
+                        op4_eg_level[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
                     op4_eg_stage[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
                     op4_eg_warm_start[v] = op4_eg_level[v];
                     op4_eg_warm_progress[v] = 0u;
+                    if (op4_eg_stage[v] == 2u) {
+                        op4_eg_progress[v] = 0u;
+                        op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                } else {
+                    op4_eg_warm_progress[v] = op4_eg_warm_progress[v] +
+                        (uint32_t)p1_q16_mul(p1_rate_coeff[op4_eg_warm_eff[v]],
+                                             op4_velrate_cv_x[v] << 1);
+                    if (op4_eg_warm_progress[v] > 65536u) op4_eg_warm_progress[v] = 65536u;
+                    op4_eg_level[v] = p1_ease_in(op4_eg_warm_start[v],
+                        (op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384, op4_eg_warm_progress[v]);
+                    if (op4_eg_warm_progress[v] == 65536u) {
+                        op4_eg_level[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+                        op4_eg_stage[v] = (op4_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
+                        op4_eg_warm_start[v] = op4_eg_level[v];
+                        op4_eg_warm_progress[v] = 0u;
+                        if (op4_eg_stage[v] == 2u) {
+                            op4_eg_progress[v] = 0u;
+                            op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                        }
+                    }
                 }
             }
-        }
-        if (op4_eg_stage[v] == 1u) {
-            if (op4_eg_surge[voice_part[v]] == 0u) {
-                op4_eg_level[v] = 32768;
-                op4_eg_stage[v] = 2u;
-            } else {
-                op4_eg_level[v] = p1_onepole(op4_eg_level[v], 32768,
-                    p1_q16_mul(p1_rate_coeff[op4_eg_surge_eff[v]],
-                               op4_velrate_cv_x[v] << 1));
-                if (op4_eg_level[v] >= 32760) {
-                    op4_eg_level[v] = 32768; op4_eg_stage[v] = 2u;
+            if (op4_eg_stage[v] == 1u) {
+                if (op4_eg_surge[voice_part[v]] == 0u) {
+                    op4_eg_level[v] = 32768;
+                    op4_eg_stage[v] = 2u;
+                    op4_eg_progress[v] = 0u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                } else {
+                    op4_eg_level[v] = p1_onepole(op4_eg_level[v], 32768,
+                        p1_q16_mul(p1_rate_coeff[op4_eg_surge_eff[v]],
+                                   op4_velrate_cv_x[v] << 1));
+                    if (op4_eg_level[v] >= 32760) {
+                        op4_eg_level[v] = 32768; op4_eg_stage[v] = 2u;
+                        op4_eg_progress[v] = 0u;
+                        op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
                 }
             }
-        }
-        if (op4_eg_stage[v] == 2u) {
-            op4_eg_level[v] = p1_onepole(op4_eg_level[v],
-                p1_level_gain[op4_eg_d1l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff[op4_eg_d1_eff[v]],
-                           op4_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op4_eg_d1l[voice_part[v]]] >= op4_eg_level[v]
-                    ? op4_eg_level[v] >= p1_level_gain[op4_eg_d1l[voice_part[v]]] - 8
-                    : op4_eg_level[v] <= p1_level_gain[op4_eg_d1l[voice_part[v]]] + 8) {
-                op4_eg_level[v] = p1_level_gain[op4_eg_d1l[voice_part[v]]]; op4_eg_stage[v] = 3u;
+            if (op4_eg_stage[v] == 2u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_d1_eff[v]],
+                                                 op4_velrate_cv_x[v] << 1);
+                op4_eg_level[v] = p1_onepole(op4_eg_level[v], d1, coeff);
+                if ((!op4_eg_flat[v] && (d1 >= op4_eg_level[v]
+                         ? op4_eg_level[v] >= d1 - 8
+                         : op4_eg_level[v] <= d1 + 8))) {
+                    op4_eg_level[v] = d1; op4_eg_stage[v] = 3u;
+                    op4_eg_progress[v] = 0u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                } else if (op4_eg_flat[v] &&
+                           (op4_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_eg_level[v] = d1; op4_eg_stage[v] = 3u;
+                    op4_eg_progress[v] = 0u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op4_eg_stage[v] == 3u) {
-            op4_eg_level[v] = p1_onepole(op4_eg_level[v],
-                p1_level_gain[op4_eg_d2l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff_r3[op4_eg_d2_eff[v]],
-                           op4_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op4_eg_d2l[voice_part[v]]] >= op4_eg_level[v]
-                    ? op4_eg_level[v] >= p1_level_gain[op4_eg_d2l[voice_part[v]]] - 8
-                    : op4_eg_level[v] <= p1_level_gain[op4_eg_d2l[voice_part[v]]] + 8) {
-                op4_eg_level[v] = p1_level_gain[op4_eg_d2l[voice_part[v]]];
-                if (op4_eg_mode[voice_part[v]] == 0u || (op4_eg_mode[voice_part[v]] == 1u && op4_eg_d2l[voice_part[v]] == 0u))
-                    op4_eg_stage[v] = 5u;
-                else if (op4_eg_mode[voice_part[v]] == 1u)
-                    op4_eg_stage[v] = 4u;
-                else
-                    op4_eg_stage[v] = 6u;
+            if (op4_eg_stage[v] == 3u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op4_eg_d2_eff[v]],
+                                                 op4_velrate_cv_x[v] << 1);
+                op4_eg_level[v] = p1_onepole(op4_eg_level[v], d2, coeff);
+                if ((!op4_eg_flat[v] && (d2 >= op4_eg_level[v]
+                         ? op4_eg_level[v] >= d2 - 8
+                         : op4_eg_level[v] <= d2 + 8))) {
+                    op4_eg_level[v] = d2;
+                    op4_eg_progress[v] = 0u;
+                    if (op4_eg_mode[voice_part[v]] == 0u || (op4_eg_mode[voice_part[v]] == 1u && op4_eg_d2l[voice_part[v]] == 0u)) {
+                        op4_eg_stage[v] = 5u;
+                        op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
+                    } else if (op4_eg_mode[voice_part[v]] == 1u) {
+                        op4_eg_stage[v] = 4u;
+                    } else {
+                        op4_eg_stage[v] = 6u;
+                        op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                } else if (op4_eg_flat[v] &&
+                           (op4_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_eg_level[v] = d2;
+                    op4_eg_progress[v] = 0u;
+                    if (op4_eg_mode[voice_part[v]] == 0u || (op4_eg_mode[voice_part[v]] == 1u && op4_eg_d2l[voice_part[v]] == 0u)) {
+                        op4_eg_stage[v] = 5u;
+                        op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
+                    } else if (op4_eg_mode[voice_part[v]] == 1u) {
+                        op4_eg_stage[v] = 4u;
+                    } else {
+                        op4_eg_stage[v] = 6u;
+                        op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op4_eg_stage[v] == 4u)
-            op4_eg_level[v] = p1_level_gain[op4_eg_d2l[voice_part[v]]];
-        if (op4_eg_stage[v] == 6u) {
-            op4_eg_level[v] = p1_onepole(op4_eg_level[v],
-                p1_level_gain[op4_eg_d1l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff[
+            if (op4_eg_stage[v] == 4u)
+                op4_eg_level[v] = d2;
+            if (op4_eg_stage[v] == 6u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[
                     (op4_eg_mode[voice_part[v]] == 2u) ? op4_eg_d1_eff[v] : op4_eg_d2_eff[v]],
-                    op4_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op4_eg_d1l[voice_part[v]]] >= op4_eg_level[v]
-                    ? op4_eg_level[v] >= p1_level_gain[op4_eg_d1l[voice_part[v]]] - 8
-                    : op4_eg_level[v] <= p1_level_gain[op4_eg_d1l[voice_part[v]]] + 8) {
-                op4_eg_level[v] = p1_level_gain[op4_eg_d1l[voice_part[v]]]; op4_eg_stage[v] = 7u;
+                    op4_velrate_cv_x[v] << 1);
+                op4_eg_level[v] = p1_onepole(op4_eg_level[v], d1, coeff);
+                if ((!op4_eg_flat[v] && (d1 >= op4_eg_level[v]
+                         ? op4_eg_level[v] >= d1 - 8
+                         : op4_eg_level[v] <= d1 + 8))) {
+                    op4_eg_level[v] = d1; op4_eg_stage[v] = 7u;
+                    op4_eg_progress[v] = 0u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                } else if (op4_eg_flat[v] &&
+                           (op4_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_eg_level[v] = d1; op4_eg_stage[v] = 7u;
+                    op4_eg_progress[v] = 0u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op4_eg_stage[v] == 7u) {
-            op4_eg_level[v] = p1_onepole(op4_eg_level[v],
-                p1_level_gain[op4_eg_d2l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff_r3[op4_eg_d2_eff[v]],
-                           op4_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op4_eg_d2l[voice_part[v]]] >= op4_eg_level[v]
-                    ? op4_eg_level[v] >= p1_level_gain[op4_eg_d2l[voice_part[v]]] - 8
-                    : op4_eg_level[v] <= p1_level_gain[op4_eg_d2l[voice_part[v]]] + 8) {
-                op4_eg_level[v] = p1_level_gain[op4_eg_d2l[voice_part[v]]]; op4_eg_stage[v] = 6u;
+            if (op4_eg_stage[v] == 7u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op4_eg_d2_eff[v]],
+                                                 op4_velrate_cv_x[v] << 1);
+                op4_eg_level[v] = p1_onepole(op4_eg_level[v], d2, coeff);
+                if ((!op4_eg_flat[v] && (d2 >= op4_eg_level[v]
+                         ? op4_eg_level[v] >= d2 - 8
+                         : op4_eg_level[v] <= d2 + 8))) {
+                    op4_eg_level[v] = d2; op4_eg_stage[v] = 6u;
+                    op4_eg_progress[v] = 0u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                } else if (op4_eg_flat[v] &&
+                           (op4_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_eg_level[v] = d2; op4_eg_stage[v] = 6u;
+                    op4_eg_progress[v] = 0u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op4_eg_stage[v] == 5u) {
-            op4_eg_level[v] = p1_onepole(op4_eg_level[v], 0,
-                p1_q16_mul(p1_rate_coeff[op4_eg_rel_eff[v]],
-                           op4_velrate_cv_x[v] << 1));
-            if (op4_eg_level[v] < 8) op4_eg_level[v] = 0;
+            if (op4_eg_stage[v] == 5u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_rel_eff[v]],
+                                                 op4_velrate_cv_x[v] << 1);
+                op4_eg_level[v] = p1_onepole(op4_eg_level[v], 0, coeff);
+                if ((!op4_eg_flat[v] && op4_eg_level[v] <= 8)) {
+                    op4_eg_level[v] = 0;
+                } else if (op4_eg_flat[v] &&
+                           (op4_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_eg_level[v] = 0;
+                }
+            }
         }
         op4_eg_cv_x[v] = op4_eg_level[v];
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
@@ -9131,82 +9435,147 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            op4_fbenv_stage[v] = 0u; op4_fbenv_level[v] = 0 * (1 > 0 ? 1 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (op4_fbenv_stage[v] == 4u && op4_fbenv_mode[voice_part[v]] != 0u) {
-                op4_fbenv_stage[v] = 0u; op4_fbenv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            const int32_t t1 = (int32_t)op4_fbenv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)op4_fbenv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)op4_fbenv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)op4_fbenv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)op4_fbenv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                op4_fbenv_stage[v] = 0u;
+                op4_fbenv_level[v] = 0 * scale;
+                op4_fbenv_frac[v] = 0;
+                op4_fbenv_progress[v] = 0u;
+                op4_fbenv_flat[v] = op4_fbenv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (op4_fbenv_stage[v] != 4u) {
-            op4_fbenv_stage[v] = 4u;
-        }
-        if (op4_fbenv_stage[v] == 0u) {
-            op4_fbenv_level[v] = p1_onepole(op4_fbenv_level[v], op4_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_fbenv_r1_eff[v]]);
-            if (op4_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_fbenv_level[v]
-                    ? op4_fbenv_level[v] >= op4_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_fbenv_level[v] <= op4_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_fbenv_level[v] = op4_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1); op4_fbenv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (op4_fbenv_stage[v] == 4u && mode != 0u) {
+                    op4_fbenv_stage[v] = 0u; op4_fbenv_level[v] = 0;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (op4_fbenv_stage[v] != 4u) {
+                op4_fbenv_stage[v] = 4u;
+                op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (op4_fbenv_stage[v] == 1u) {
-            op4_fbenv_level[v] = p1_onepole(op4_fbenv_level[v], op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_fbenv_r2_eff[v]]);
-            if (op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_fbenv_level[v]
-                    ? op4_fbenv_level[v] >= op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_fbenv_level[v] <= op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_fbenv_level[v] = op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op4_fbenv_stage[v] = 2u;
+            if (op4_fbenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r1_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t1, coeff,
+                                                 &op4_fbenv_frac[v]);
+                if ((!op4_fbenv_flat[v] && (t1 >= op4_fbenv_level[v]
+                         ? op4_fbenv_level[v] >= t1 - 8 * scale
+                         : op4_fbenv_level[v] <= t1 + 8 * scale))) {
+                    op4_fbenv_level[v] = t1; op4_fbenv_stage[v] = 1u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                } else if (op4_fbenv_flat[v] && (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_fbenv_level[v] = t1; op4_fbenv_stage[v] = 1u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (op4_fbenv_stage[v] == 2u) {
-            op4_fbenv_level[v] = p1_onepole(op4_fbenv_level[v], op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_fbenv_r3_eff[v]]);
-            if (op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_fbenv_level[v]
-                    ? op4_fbenv_level[v] >= op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_fbenv_level[v] <= op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_fbenv_level[v] = op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-                if (op4_fbenv_mode[voice_part[v]] == 0u)
-                    op4_fbenv_stage[v] = 4u;
-                else if (op4_fbenv_mode[voice_part[v]] == 1u)
-                    op4_fbenv_stage[v] = 3u;
-                else
-                    op4_fbenv_stage[v] = 5u;
+            if (op4_fbenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r2_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t2, coeff,
+                                                 &op4_fbenv_frac[v]);
+                if ((!op4_fbenv_flat[v] && (t2 >= op4_fbenv_level[v]
+                         ? op4_fbenv_level[v] >= t2 - 8 * scale
+                         : op4_fbenv_level[v] <= t2 + 8 * scale))) {
+                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 2u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
+                } else if (op4_fbenv_flat[v] && (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 2u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op4_fbenv_stage[v] == 3u)
-            op4_fbenv_level[v] = op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-        if (op4_fbenv_stage[v] == 5u) {
-            op4_fbenv_level[v] = p1_onepole(op4_fbenv_level[v], op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[(op4_fbenv_mode[voice_part[v]] == 2u) ? op4_fbenv_r2_eff[v] : op4_fbenv_r3_eff[v]]);
-            if (op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_fbenv_level[v]
-                    ? op4_fbenv_level[v] >= op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_fbenv_level[v] <= op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_fbenv_level[v] = op4_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op4_fbenv_stage[v] = 6u;
+            if (op4_fbenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r3_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t3, coeff,
+                                                 &op4_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_fbenv_flat[v] && (t3 >= op4_fbenv_level[v]
+                        ? op4_fbenv_level[v] >= t3 - 8 * scale
+                        : op4_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op4_fbenv_flat[v] &&
+                         (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_fbenv_level[v] = t3;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        op4_fbenv_stage[v] = 4u;
+                        op4_fbenv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op4_fbenv_stage[v] = 3u;
+                    } else {
+                        op4_fbenv_stage[v] = 5u;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op4_fbenv_stage[v] == 6u) {
-            op4_fbenv_level[v] = p1_onepole(op4_fbenv_level[v], op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_fbenv_r3_eff[v]]);
-            if (op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_fbenv_level[v]
-                    ? op4_fbenv_level[v] >= op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_fbenv_level[v] <= op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_fbenv_level[v] = op4_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1); op4_fbenv_stage[v] = 5u;
+            if (op4_fbenv_stage[v] == 3u)
+                op4_fbenv_level[v] = t3;
+            if (op4_fbenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op4_fbenv_r2_eff[v]
+                                                                 : op4_fbenv_r3_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t2, coeff,
+                                                 &op4_fbenv_frac[v]);
+                if ((!op4_fbenv_flat[v] && (t2 >= op4_fbenv_level[v]
+                         ? op4_fbenv_level[v] >= t2 - 8 * scale
+                         : op4_fbenv_level[v] <= t2 + 8 * scale))) {
+                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 6u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
+                } else if (op4_fbenv_flat[v] && (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 6u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op4_fbenv_stage[v] == 4u) {
-            op4_fbenv_level[v] = p1_onepole(op4_fbenv_level[v], op4_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_fbenv_r4_eff[v]]);
-            if (op4_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_fbenv_level[v]
-                    ? op4_fbenv_level[v] >= op4_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_fbenv_level[v] <= op4_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1))
-                op4_fbenv_level[v] = op4_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1);
+            if (op4_fbenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r3_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t3, coeff,
+                                                 &op4_fbenv_frac[v]);
+                if ((!op4_fbenv_flat[v] && (t3 >= op4_fbenv_level[v]
+                         ? op4_fbenv_level[v] >= t3 - 8 * scale
+                         : op4_fbenv_level[v] <= t3 + 8 * scale))) {
+                    op4_fbenv_level[v] = t3; op4_fbenv_stage[v] = 5u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                } else if (op4_fbenv_flat[v] && (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_fbenv_level[v] = t3; op4_fbenv_stage[v] = 5u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (op4_fbenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r4_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], rl, coeff,
+                                                 &op4_fbenv_frac[v]);
+                if ((!op4_fbenv_flat[v] && (rl >= op4_fbenv_level[v]
+                         ? op4_fbenv_level[v] >= rl - 8 * scale
+                         : op4_fbenv_level[v] <= rl + 8 * scale))) {
+                    op4_fbenv_level[v] = rl;
+                } else if (op4_fbenv_flat[v] &&
+                           (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_fbenv_level[v] = rl;
+                }
+            }
         }
         op4_fbenv_cv_x[v] = op4_fbenv_on[voice_part[v]] ? op4_fbenv_level[v] / (1 > 0 ? 1 : 1) : 0;
         op4_fbenv_active_x[v] = op4_fbenv_on[voice_part[v]] ? 1 : 0;
@@ -9269,95 +9638,164 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            op4_specenv_stage[v] = 0u; op4_specenv_level[v] = op4_morphbase_out_x[v] * (1 > 0 ? 1 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (op4_specenv_stage[v] == 4u && op4_specenv_mode[voice_part[v]] != 0u) {
-                op4_specenv_stage[v] = 0u; op4_specenv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            const int32_t t1 = (int32_t)op4_specenv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)op4_specenv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)op4_specenv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)op4_specenv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)op4_specenv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                op4_specenv_stage[v] = 0u;
+                op4_specenv_level[v] = op4_morphbase_out_x[v] * scale;
+                op4_specenv_frac[v] = 0;
+                op4_specenv_progress[v] = 0u;
+                op4_specenv_flat[v] = op4_specenv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (op4_specenv_stage[v] != 4u) {
-            op4_specenv_stage[v] = 4u;
-        }
-        if (op4_specenv_stage[v] == 0u) {
-            op4_specenv_level[v] = p1_onepole(op4_specenv_level[v], op4_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_specenv_r1_eff[v]]);
-            if (op4_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_specenv_level[v]
-                    ? op4_specenv_level[v] >= op4_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_specenv_level[v] <= op4_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_specenv_level[v] = op4_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1); op4_specenv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (op4_specenv_stage[v] == 4u && mode != 0u) {
+                    op4_specenv_stage[v] = 0u; op4_specenv_level[v] = 0;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (op4_specenv_stage[v] != 4u) {
+                op4_specenv_stage[v] = 4u;
+                op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (op4_specenv_stage[v] == 1u) {
-            op4_specenv_level[v] = p1_onepole(op4_specenv_level[v], op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_specenv_r2_eff[v]]);
-            if (op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_specenv_level[v]
-                    ? op4_specenv_level[v] >= op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_specenv_level[v] <= op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_specenv_level[v] = op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op4_specenv_stage[v] = 2u;
+            if (op4_specenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r1_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t1, coeff,
+                                                 &op4_specenv_frac[v]);
+                if ((!op4_specenv_flat[v] && (t1 >= op4_specenv_level[v]
+                         ? op4_specenv_level[v] >= t1 - 8 * scale
+                         : op4_specenv_level[v] <= t1 + 8 * scale))) {
+                    op4_specenv_level[v] = t1; op4_specenv_stage[v] = 1u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                } else if (op4_specenv_flat[v] && (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_specenv_level[v] = t1; op4_specenv_stage[v] = 1u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (op4_specenv_stage[v] == 2u) {
-            op4_specenv_level[v] = p1_onepole(op4_specenv_level[v], op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_specenv_r3_eff[v]]);
-            if (op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_specenv_level[v]
-                    ? op4_specenv_level[v] >= op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_specenv_level[v] <= op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_specenv_level[v] = op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-                if (op4_specenv_mode[voice_part[v]] == 0u)
-                    op4_specenv_stage[v] = 4u;
-                else if (op4_specenv_mode[voice_part[v]] == 1u)
-                    op4_specenv_stage[v] = 3u;
-                else
-                    op4_specenv_stage[v] = 5u;
+            if (op4_specenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r2_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t2, coeff,
+                                                 &op4_specenv_frac[v]);
+                if ((!op4_specenv_flat[v] && (t2 >= op4_specenv_level[v]
+                         ? op4_specenv_level[v] >= t2 - 8 * scale
+                         : op4_specenv_level[v] <= t2 + 8 * scale))) {
+                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 2u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
+                } else if (op4_specenv_flat[v] && (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 2u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op4_specenv_stage[v] == 3u)
-            op4_specenv_level[v] = op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-        if (op4_specenv_stage[v] == 5u) {
-            op4_specenv_level[v] = p1_onepole(op4_specenv_level[v], op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[(op4_specenv_mode[voice_part[v]] == 2u) ? op4_specenv_r2_eff[v] : op4_specenv_r3_eff[v]]);
-            if (op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_specenv_level[v]
-                    ? op4_specenv_level[v] >= op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_specenv_level[v] <= op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_specenv_level[v] = op4_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op4_specenv_stage[v] = 6u;
+            if (op4_specenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r3_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t3, coeff,
+                                                 &op4_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_specenv_flat[v] && (t3 >= op4_specenv_level[v]
+                        ? op4_specenv_level[v] >= t3 - 8 * scale
+                        : op4_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op4_specenv_flat[v] &&
+                         (op4_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_specenv_level[v] = t3;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        op4_specenv_stage[v] = 4u;
+                        op4_specenv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op4_specenv_stage[v] = 3u;
+                    } else {
+                        op4_specenv_stage[v] = 5u;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op4_specenv_stage[v] == 6u) {
-            op4_specenv_level[v] = p1_onepole(op4_specenv_level[v], op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_specenv_r3_eff[v]]);
-            if (op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_specenv_level[v]
-                    ? op4_specenv_level[v] >= op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_specenv_level[v] <= op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op4_specenv_level[v] = op4_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1); op4_specenv_stage[v] = 5u;
+            if (op4_specenv_stage[v] == 3u)
+                op4_specenv_level[v] = t3;
+            if (op4_specenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op4_specenv_r2_eff[v]
+                                                                 : op4_specenv_r3_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t2, coeff,
+                                                 &op4_specenv_frac[v]);
+                if ((!op4_specenv_flat[v] && (t2 >= op4_specenv_level[v]
+                         ? op4_specenv_level[v] >= t2 - 8 * scale
+                         : op4_specenv_level[v] <= t2 + 8 * scale))) {
+                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 6u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
+                } else if (op4_specenv_flat[v] && (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 6u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op4_specenv_stage[v] == 4u) {
-            op4_specenv_level[v] = p1_onepole(op4_specenv_level[v], op4_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op4_specenv_r4_eff[v]]);
-            if (op4_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) >= op4_specenv_level[v]
-                    ? op4_specenv_level[v] >= op4_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op4_specenv_level[v] <= op4_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1))
-                op4_specenv_level[v] = op4_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1);
+            if (op4_specenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r3_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t3, coeff,
+                                                 &op4_specenv_frac[v]);
+                if ((!op4_specenv_flat[v] && (t3 >= op4_specenv_level[v]
+                         ? op4_specenv_level[v] >= t3 - 8 * scale
+                         : op4_specenv_level[v] <= t3 + 8 * scale))) {
+                    op4_specenv_level[v] = t3; op4_specenv_stage[v] = 5u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                } else if (op4_specenv_flat[v] && (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_specenv_level[v] = t3; op4_specenv_stage[v] = 5u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (op4_specenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r4_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], rl, coeff,
+                                                 &op4_specenv_frac[v]);
+                if ((!op4_specenv_flat[v] && (rl >= op4_specenv_level[v]
+                         ? op4_specenv_level[v] >= rl - 8 * scale
+                         : op4_specenv_level[v] <= rl + 8 * scale))) {
+                    op4_specenv_level[v] = rl;
+                } else if (op4_specenv_flat[v] &&
+                           (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_specenv_level[v] = rl;
+                }
+            }
         }
         op4_specenv_cv_x[v] = op4_specenv_on[voice_part[v]] ? op4_specenv_level[v] / (1 > 0 ? 1 : 1) : op4_morphbase_out_x[v];
         op4_specenv_active_x[v] = op4_specenv_on[voice_part[v]] ? 1 : 0;
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
            any voice of the part restarts the attack. The levels are absolute percent of
-           the breakpoint field. */
-        #define P1_PE_WORDS 64u
+           the breakpoint field. A stage whose target equals its starting level holds for
+           four one-pole time constants, so equal levels make a rate-controlled flat
+           stage. */
+        #define P1_PE_WORDS 66u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
         #define P1_PE_SEEDED 3u
         #define P1_PE_HADGATE 4u
+        #define P1_PE_PROGRESS 5u
+        #define P1_PE_FLAT 6u
         op3_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -9371,7 +9809,33 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_LEVEL] = 0u;
                     pm[P1_PE_LASTB] = 0xFFFFFFFFu;
                     pm[P1_PE_HADGATE] = 0u;
+                    pm[P1_PE_PROGRESS] = 0u;
+                    pm[P1_PE_FLAT] = 0u;
                 }
+                int32_t l1 = (int32_t)op3_phase_env_l1[voice_part[v]];
+                int32_t l2 = (int32_t)op3_phase_env_l2[voice_part[v]];
+                int32_t l3 = (int32_t)op3_phase_env_l3[voice_part[v]];
+                int32_t rl = (int32_t)op3_phase_env_rell[voice_part[v]];
+                if (l1 < -100) l1 = -100;
+                if (l1 > 100) l1 = 100;
+                if (l2 < -100) l2 = -100;
+                if (l2 > 100) l2 = 100;
+                if (l3 < -100) l3 = -100;
+                if (l3 > 100) l3 = 100;
+                if (rl < -100) rl = -100;
+                if (rl > 100) rl = 100;
+                int32_t r1 = (int32_t)op3_phase_env_r1[voice_part[v]];
+                int32_t r2 = (int32_t)op3_phase_env_r2[voice_part[v]];
+                int32_t r3 = (int32_t)op3_phase_env_r3[voice_part[v]];
+                int32_t r4 = (int32_t)op3_phase_env_relr[voice_part[v]];
+                if (r1 < 0) r1 = 0;
+                if (r1 > 99) r1 = 99;
+                if (r2 < 0) r2 = 0;
+                if (r2 > 99) r2 = 99;
+                if (r3 < 0) r3 = 0;
+                if (r3 > 99) r3 = 99;
+                if (r4 < 0) r4 = 0;
+                if (r4 > 99) r4 = 99;
                 if (pm[P1_PE_LASTB] != ctrl_serial) {
                     pm[P1_PE_LASTB] = ctrl_serial;
                     uint32_t trig = 0u;
@@ -9383,6 +9847,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t stage = pm[P1_PE_STAGE];
                     int32_t level = (int32_t)pm[P1_PE_LEVEL];
+                    uint32_t progress = pm[P1_PE_PROGRESS];
+                    uint32_t flat = pm[P1_PE_FLAT];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -9390,64 +9856,60 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (trig && (mode == 0u || !pm[P1_PE_HADGATE])) {
                         stage = 0u;
                         level = 0;
+                        progress = 0u;
+                        flat = l1 == 0 ? 1u : 0u;
                     }
                     if (gate) {
                         if (stage == 4u && op3_phase_env_mode[voice_part[v]] != 0) {
                             stage = 0u;
                             level = 0;
+                            progress = 0u;
+                            flat = l1 == 0 ? 1u : 0u;
                         }
                     } else if (stage != 4u) {
                         stage = 4u;
+                        progress = 0u;
+                        flat = level == rl ? 1u : 0u;
                     }
                     pm[P1_PE_HADGATE] = gate;
-                    int32_t l1 = (int32_t)op3_phase_env_l1[voice_part[v]];
-                    int32_t l2 = (int32_t)op3_phase_env_l2[voice_part[v]];
-                    int32_t l3 = (int32_t)op3_phase_env_l3[voice_part[v]];
-                    int32_t rl = (int32_t)op3_phase_env_rell[voice_part[v]];
-                    if (l1 < -100) l1 = -100;
-                    if (l1 > 100) l1 = 100;
-                    if (l2 < -100) l2 = -100;
-                    if (l2 > 100) l2 = 100;
-                    if (l3 < -100) l3 = -100;
-                    if (l3 > 100) l3 = 100;
-                    if (rl < -100) rl = -100;
-                    if (rl > 100) rl = 100;
-                    int32_t r1 = (int32_t)op3_phase_env_r1[voice_part[v]];
-                    int32_t r2 = (int32_t)op3_phase_env_r2[voice_part[v]];
-                    int32_t r3 = (int32_t)op3_phase_env_r3[voice_part[v]];
-                    int32_t r4 = (int32_t)op3_phase_env_relr[voice_part[v]];
-                    if (r1 < 0) r1 = 0;
-                    if (r1 > 99) r1 = 99;
-                    if (r2 < 0) r2 = 0;
-                    if (r2 > 99) r2 = 99;
-                    if (r3 < 0) r3 = 0;
-                    if (r3 > 99) r3 = 99;
-                    if (r4 < 0) r4 = 0;
-                    if (r4 > 99) r4 = 99;
                     if (stage == 0u) {
                         level = p1_onepole(level, l1, p1_rate_coeff[r1]);
-                        if (l1 >= level ? level >= l1 - 8 : level <= l1 + 8) {
+                        if ((!flat && (l1 >= level ? level >= l1 - 8
+                                                   : level <= l1 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
                             stage = 1u;
+                            progress = 0u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 1u) {
                         level = p1_onepole(level, l2, p1_rate_coeff[r2]);
-                        if (l2 >= level ? level >= l2 - 8 : level <= l2 + 8) {
+                        if ((!flat && (l2 >= level ? level >= l2 - 8
+                                                   : level <= l2 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
                             stage = 2u;
+                            progress = 0u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 2u) {
                         level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if (l3 >= level ? level >= l3 - 8 : level <= l3 + 8) {
+                        if ((!flat && (l3 >= level ? level >= l3 - 8
+                                                   : level <= l3 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
-                            if (op3_phase_env_mode[voice_part[v]] == 0u)
+                            progress = 0u;
+                            if (op3_phase_env_mode[voice_part[v]] == 0u) {
                                 stage = 4u;
-                            else if (op3_phase_env_mode[voice_part[v]] == 1u)
+                                flat = level == rl ? 1u : 0u;
+                            } else if (op3_phase_env_mode[voice_part[v]] == 1u) {
                                 stage = 3u;
-                            else
+                            } else {
                                 stage = 5u;
+                                flat = level == l2 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 3u)
@@ -9455,25 +9917,40 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (stage == 5u) {
                         level = p1_onepole(level, l2,
                             p1_rate_coeff[(op3_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3]);
-                        if (l2 >= level ? level >= l2 - 8 : level <= l2 + 8) {
+                        const uint32_t coeff =
+                            (uint32_t)p1_rate_coeff[(op3_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3];
+                        if ((!flat && (l2 >= level ? level >= l2 - 8
+                                                   : level <= l2 + 8)) ||
+                            (flat && (progress += coeff) >= 262144u)) {
                             level = l2;
                             stage = 6u;
+                            progress = 0u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
                         level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if (l3 >= level ? level >= l3 - 8 : level <= l3 + 8) {
+                        if ((!flat && (l3 >= level ? level >= l3 - 8
+                                                   : level <= l3 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             stage = 5u;
+                            progress = 0u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
                         level = p1_onepole(level, rl, p1_rate_coeff[r4]);
-                        if (rl >= level ? level >= rl - 8 : level <= rl + 8)
+                        if ((!flat && (rl >= level ? level >= rl - 8
+                                                   : level <= rl + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r4]) >= 262144u)) {
                             level = rl;
+                        }
                     }
                     pm[P1_PE_STAGE] = stage;
                     pm[P1_PE_LEVEL] = (uint32_t)level;
+                    pm[P1_PE_PROGRESS] = progress;
+                    pm[P1_PE_FLAT] = flat;
                 }
                 op3_phase_env_cv_x[v] = op3_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
             }
@@ -9637,121 +10114,176 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            to full level. The two decays bend with their direction (the one-pole), the
            release falls to silence, and the mode holds or loops at the decay2 level.
            Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop up,
-           7 loop down. There are no local declarations, because the body is inlined once
-           per operator. */
-        if (voice_trig[v]) {
-            op3_eg_stage[v] = 0u;
-            /* Keep the current level. A mono re-articulation or a stolen poly voice
-               restarts the attack from where the envelope already is, so the level
-               never collapses to silence between two notes and the low end does not
-               thump. A fresh voice starts at zero anyway. */
-            op3_eg_warm_start[v] = op3_eg_level[v]; op3_eg_warm_progress[v] = 0u;
-        }
-        if (!voice_gate[v] && op3_eg_stage[v] != 5u)
-            op3_eg_stage[v] = 5u;
-        if (op3_eg_stage[v] == 0u) {
-            if (op3_eg_level[v] >= ((op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384)) {
-                /* A retrigger that is already past the warm-up target skips the
-                   warm-up, so it does not ease down to half level first. */
-                op3_eg_stage[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
-                op3_eg_warm_start[v] = op3_eg_level[v];
-                op3_eg_warm_progress[v] = 0u;
-            } else if (op3_eg_warm[voice_part[v]] == 0u) {
-                op3_eg_stage[v] = 1u;
-                op3_eg_warm_start[v] = op3_eg_level[v];
-                op3_eg_warm_progress[v] = 0u;
-            } else if (op3_eg_warm[voice_part[v]] == 99u) {
-                if (op3_eg_level[v] < ((op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
-                    op3_eg_level[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
-                op3_eg_stage[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
-                op3_eg_warm_start[v] = op3_eg_level[v];
-                op3_eg_warm_progress[v] = 0u;
-            } else {
-                op3_eg_warm_progress[v] = op3_eg_warm_progress[v] +
-                    (uint32_t)p1_q16_mul(p1_rate_coeff[op3_eg_warm_eff[v]],
-                                         op3_velrate_cv_x[v] << 1);
-                if (op3_eg_warm_progress[v] > 65536u) op3_eg_warm_progress[v] = 65536u;
-                op3_eg_level[v] = p1_ease_in(op3_eg_warm_start[v],
-                    (op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384, op3_eg_warm_progress[v]);
-                if (op3_eg_warm_progress[v] == 65536u) {
-                    op3_eg_level[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+           7 loop down. A decay or release stage whose target equals its starting level
+           holds for four one-pole time constants, so equal levels make a rate-controlled
+           flat stage; the attack is exempt, so a retrigger at full level still decays. */
+        {
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            const int32_t d1 = p1_level_gain[op3_eg_d1l[voice_part[v]]];
+            const int32_t d2 = p1_level_gain[op3_eg_d2l[voice_part[v]]];
+            if (voice_trig[v]) {
+                op3_eg_stage[v] = 0u;
+                /* Keep the current level. A mono re-articulation or a stolen poly voice
+                   restarts the attack from where the envelope already is, so the level
+                   never collapses to silence between two notes and the low end does not
+                   thump. A fresh voice starts at zero anyway. */
+                op3_eg_warm_start[v] = op3_eg_level[v]; op3_eg_warm_progress[v] = 0u;
+                op3_eg_progress[v] = 0u; op3_eg_flat[v] = 0u;
+            }
+            if (!voice_gate[v] && op3_eg_stage[v] != 5u) {
+                op3_eg_stage[v] = 5u;
+                op3_eg_progress[v] = 0u;
+                op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
+            }
+            if (op3_eg_stage[v] == 0u) {
+                if (op3_eg_warm[voice_part[v]] == 0u) {
+                    op3_eg_stage[v] = 1u;
+                    op3_eg_warm_start[v] = op3_eg_level[v];
+                    op3_eg_warm_progress[v] = 0u;
+                } else if (op3_eg_warm[voice_part[v]] == 99u) {
+                    if (op3_eg_level[v] < ((op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
+                        op3_eg_level[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
                     op3_eg_stage[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
                     op3_eg_warm_start[v] = op3_eg_level[v];
                     op3_eg_warm_progress[v] = 0u;
+                    if (op3_eg_stage[v] == 2u) {
+                        op3_eg_progress[v] = 0u;
+                        op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                } else {
+                    op3_eg_warm_progress[v] = op3_eg_warm_progress[v] +
+                        (uint32_t)p1_q16_mul(p1_rate_coeff[op3_eg_warm_eff[v]],
+                                             op3_velrate_cv_x[v] << 1);
+                    if (op3_eg_warm_progress[v] > 65536u) op3_eg_warm_progress[v] = 65536u;
+                    op3_eg_level[v] = p1_ease_in(op3_eg_warm_start[v],
+                        (op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384, op3_eg_warm_progress[v]);
+                    if (op3_eg_warm_progress[v] == 65536u) {
+                        op3_eg_level[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+                        op3_eg_stage[v] = (op3_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
+                        op3_eg_warm_start[v] = op3_eg_level[v];
+                        op3_eg_warm_progress[v] = 0u;
+                        if (op3_eg_stage[v] == 2u) {
+                            op3_eg_progress[v] = 0u;
+                            op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                        }
+                    }
                 }
             }
-        }
-        if (op3_eg_stage[v] == 1u) {
-            if (op3_eg_surge[voice_part[v]] == 0u) {
-                op3_eg_level[v] = 32768;
-                op3_eg_stage[v] = 2u;
-            } else {
-                op3_eg_level[v] = p1_onepole(op3_eg_level[v], 32768,
-                    p1_q16_mul(p1_rate_coeff[op3_eg_surge_eff[v]],
-                               op3_velrate_cv_x[v] << 1));
-                if (op3_eg_level[v] >= 32760) {
-                    op3_eg_level[v] = 32768; op3_eg_stage[v] = 2u;
+            if (op3_eg_stage[v] == 1u) {
+                if (op3_eg_surge[voice_part[v]] == 0u) {
+                    op3_eg_level[v] = 32768;
+                    op3_eg_stage[v] = 2u;
+                    op3_eg_progress[v] = 0u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                } else {
+                    op3_eg_level[v] = p1_onepole(op3_eg_level[v], 32768,
+                        p1_q16_mul(p1_rate_coeff[op3_eg_surge_eff[v]],
+                                   op3_velrate_cv_x[v] << 1));
+                    if (op3_eg_level[v] >= 32760) {
+                        op3_eg_level[v] = 32768; op3_eg_stage[v] = 2u;
+                        op3_eg_progress[v] = 0u;
+                        op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
                 }
             }
-        }
-        if (op3_eg_stage[v] == 2u) {
-            op3_eg_level[v] = p1_onepole(op3_eg_level[v],
-                p1_level_gain[op3_eg_d1l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff[op3_eg_d1_eff[v]],
-                           op3_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op3_eg_d1l[voice_part[v]]] >= op3_eg_level[v]
-                    ? op3_eg_level[v] >= p1_level_gain[op3_eg_d1l[voice_part[v]]] - 8
-                    : op3_eg_level[v] <= p1_level_gain[op3_eg_d1l[voice_part[v]]] + 8) {
-                op3_eg_level[v] = p1_level_gain[op3_eg_d1l[voice_part[v]]]; op3_eg_stage[v] = 3u;
+            if (op3_eg_stage[v] == 2u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_d1_eff[v]],
+                                                 op3_velrate_cv_x[v] << 1);
+                op3_eg_level[v] = p1_onepole(op3_eg_level[v], d1, coeff);
+                if ((!op3_eg_flat[v] && (d1 >= op3_eg_level[v]
+                         ? op3_eg_level[v] >= d1 - 8
+                         : op3_eg_level[v] <= d1 + 8))) {
+                    op3_eg_level[v] = d1; op3_eg_stage[v] = 3u;
+                    op3_eg_progress[v] = 0u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                } else if (op3_eg_flat[v] &&
+                           (op3_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_eg_level[v] = d1; op3_eg_stage[v] = 3u;
+                    op3_eg_progress[v] = 0u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op3_eg_stage[v] == 3u) {
-            op3_eg_level[v] = p1_onepole(op3_eg_level[v],
-                p1_level_gain[op3_eg_d2l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff_r3[op3_eg_d2_eff[v]],
-                           op3_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op3_eg_d2l[voice_part[v]]] >= op3_eg_level[v]
-                    ? op3_eg_level[v] >= p1_level_gain[op3_eg_d2l[voice_part[v]]] - 8
-                    : op3_eg_level[v] <= p1_level_gain[op3_eg_d2l[voice_part[v]]] + 8) {
-                op3_eg_level[v] = p1_level_gain[op3_eg_d2l[voice_part[v]]];
-                if (op3_eg_mode[voice_part[v]] == 0u || (op3_eg_mode[voice_part[v]] == 1u && op3_eg_d2l[voice_part[v]] == 0u))
-                    op3_eg_stage[v] = 5u;
-                else if (op3_eg_mode[voice_part[v]] == 1u)
-                    op3_eg_stage[v] = 4u;
-                else
-                    op3_eg_stage[v] = 6u;
+            if (op3_eg_stage[v] == 3u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op3_eg_d2_eff[v]],
+                                                 op3_velrate_cv_x[v] << 1);
+                op3_eg_level[v] = p1_onepole(op3_eg_level[v], d2, coeff);
+                if ((!op3_eg_flat[v] && (d2 >= op3_eg_level[v]
+                         ? op3_eg_level[v] >= d2 - 8
+                         : op3_eg_level[v] <= d2 + 8))) {
+                    op3_eg_level[v] = d2;
+                    op3_eg_progress[v] = 0u;
+                    if (op3_eg_mode[voice_part[v]] == 0u || (op3_eg_mode[voice_part[v]] == 1u && op3_eg_d2l[voice_part[v]] == 0u)) {
+                        op3_eg_stage[v] = 5u;
+                        op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
+                    } else if (op3_eg_mode[voice_part[v]] == 1u) {
+                        op3_eg_stage[v] = 4u;
+                    } else {
+                        op3_eg_stage[v] = 6u;
+                        op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                } else if (op3_eg_flat[v] &&
+                           (op3_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_eg_level[v] = d2;
+                    op3_eg_progress[v] = 0u;
+                    if (op3_eg_mode[voice_part[v]] == 0u || (op3_eg_mode[voice_part[v]] == 1u && op3_eg_d2l[voice_part[v]] == 0u)) {
+                        op3_eg_stage[v] = 5u;
+                        op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
+                    } else if (op3_eg_mode[voice_part[v]] == 1u) {
+                        op3_eg_stage[v] = 4u;
+                    } else {
+                        op3_eg_stage[v] = 6u;
+                        op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op3_eg_stage[v] == 4u)
-            op3_eg_level[v] = p1_level_gain[op3_eg_d2l[voice_part[v]]];
-        if (op3_eg_stage[v] == 6u) {
-            op3_eg_level[v] = p1_onepole(op3_eg_level[v],
-                p1_level_gain[op3_eg_d1l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff[
+            if (op3_eg_stage[v] == 4u)
+                op3_eg_level[v] = d2;
+            if (op3_eg_stage[v] == 6u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[
                     (op3_eg_mode[voice_part[v]] == 2u) ? op3_eg_d1_eff[v] : op3_eg_d2_eff[v]],
-                    op3_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op3_eg_d1l[voice_part[v]]] >= op3_eg_level[v]
-                    ? op3_eg_level[v] >= p1_level_gain[op3_eg_d1l[voice_part[v]]] - 8
-                    : op3_eg_level[v] <= p1_level_gain[op3_eg_d1l[voice_part[v]]] + 8) {
-                op3_eg_level[v] = p1_level_gain[op3_eg_d1l[voice_part[v]]]; op3_eg_stage[v] = 7u;
+                    op3_velrate_cv_x[v] << 1);
+                op3_eg_level[v] = p1_onepole(op3_eg_level[v], d1, coeff);
+                if ((!op3_eg_flat[v] && (d1 >= op3_eg_level[v]
+                         ? op3_eg_level[v] >= d1 - 8
+                         : op3_eg_level[v] <= d1 + 8))) {
+                    op3_eg_level[v] = d1; op3_eg_stage[v] = 7u;
+                    op3_eg_progress[v] = 0u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                } else if (op3_eg_flat[v] &&
+                           (op3_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_eg_level[v] = d1; op3_eg_stage[v] = 7u;
+                    op3_eg_progress[v] = 0u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op3_eg_stage[v] == 7u) {
-            op3_eg_level[v] = p1_onepole(op3_eg_level[v],
-                p1_level_gain[op3_eg_d2l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff_r3[op3_eg_d2_eff[v]],
-                           op3_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op3_eg_d2l[voice_part[v]]] >= op3_eg_level[v]
-                    ? op3_eg_level[v] >= p1_level_gain[op3_eg_d2l[voice_part[v]]] - 8
-                    : op3_eg_level[v] <= p1_level_gain[op3_eg_d2l[voice_part[v]]] + 8) {
-                op3_eg_level[v] = p1_level_gain[op3_eg_d2l[voice_part[v]]]; op3_eg_stage[v] = 6u;
+            if (op3_eg_stage[v] == 7u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op3_eg_d2_eff[v]],
+                                                 op3_velrate_cv_x[v] << 1);
+                op3_eg_level[v] = p1_onepole(op3_eg_level[v], d2, coeff);
+                if ((!op3_eg_flat[v] && (d2 >= op3_eg_level[v]
+                         ? op3_eg_level[v] >= d2 - 8
+                         : op3_eg_level[v] <= d2 + 8))) {
+                    op3_eg_level[v] = d2; op3_eg_stage[v] = 6u;
+                    op3_eg_progress[v] = 0u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                } else if (op3_eg_flat[v] &&
+                           (op3_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_eg_level[v] = d2; op3_eg_stage[v] = 6u;
+                    op3_eg_progress[v] = 0u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op3_eg_stage[v] == 5u) {
-            op3_eg_level[v] = p1_onepole(op3_eg_level[v], 0,
-                p1_q16_mul(p1_rate_coeff[op3_eg_rel_eff[v]],
-                           op3_velrate_cv_x[v] << 1));
-            if (op3_eg_level[v] < 8) op3_eg_level[v] = 0;
+            if (op3_eg_stage[v] == 5u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_rel_eff[v]],
+                                                 op3_velrate_cv_x[v] << 1);
+                op3_eg_level[v] = p1_onepole(op3_eg_level[v], 0, coeff);
+                if ((!op3_eg_flat[v] && op3_eg_level[v] <= 8)) {
+                    op3_eg_level[v] = 0;
+                } else if (op3_eg_flat[v] &&
+                           (op3_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_eg_level[v] = 0;
+                }
+            }
         }
         op3_eg_cv_x[v] = op3_eg_level[v];
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
@@ -9867,82 +10399,147 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            op3_fbenv_stage[v] = 0u; op3_fbenv_level[v] = 0 * (1 > 0 ? 1 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (op3_fbenv_stage[v] == 4u && op3_fbenv_mode[voice_part[v]] != 0u) {
-                op3_fbenv_stage[v] = 0u; op3_fbenv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            const int32_t t1 = (int32_t)op3_fbenv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)op3_fbenv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)op3_fbenv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)op3_fbenv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)op3_fbenv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                op3_fbenv_stage[v] = 0u;
+                op3_fbenv_level[v] = 0 * scale;
+                op3_fbenv_frac[v] = 0;
+                op3_fbenv_progress[v] = 0u;
+                op3_fbenv_flat[v] = op3_fbenv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (op3_fbenv_stage[v] != 4u) {
-            op3_fbenv_stage[v] = 4u;
-        }
-        if (op3_fbenv_stage[v] == 0u) {
-            op3_fbenv_level[v] = p1_onepole(op3_fbenv_level[v], op3_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_fbenv_r1_eff[v]]);
-            if (op3_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_fbenv_level[v]
-                    ? op3_fbenv_level[v] >= op3_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_fbenv_level[v] <= op3_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_fbenv_level[v] = op3_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1); op3_fbenv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (op3_fbenv_stage[v] == 4u && mode != 0u) {
+                    op3_fbenv_stage[v] = 0u; op3_fbenv_level[v] = 0;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (op3_fbenv_stage[v] != 4u) {
+                op3_fbenv_stage[v] = 4u;
+                op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (op3_fbenv_stage[v] == 1u) {
-            op3_fbenv_level[v] = p1_onepole(op3_fbenv_level[v], op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_fbenv_r2_eff[v]]);
-            if (op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_fbenv_level[v]
-                    ? op3_fbenv_level[v] >= op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_fbenv_level[v] <= op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_fbenv_level[v] = op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op3_fbenv_stage[v] = 2u;
+            if (op3_fbenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r1_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t1, coeff,
+                                                 &op3_fbenv_frac[v]);
+                if ((!op3_fbenv_flat[v] && (t1 >= op3_fbenv_level[v]
+                         ? op3_fbenv_level[v] >= t1 - 8 * scale
+                         : op3_fbenv_level[v] <= t1 + 8 * scale))) {
+                    op3_fbenv_level[v] = t1; op3_fbenv_stage[v] = 1u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                } else if (op3_fbenv_flat[v] && (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_fbenv_level[v] = t1; op3_fbenv_stage[v] = 1u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (op3_fbenv_stage[v] == 2u) {
-            op3_fbenv_level[v] = p1_onepole(op3_fbenv_level[v], op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_fbenv_r3_eff[v]]);
-            if (op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_fbenv_level[v]
-                    ? op3_fbenv_level[v] >= op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_fbenv_level[v] <= op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_fbenv_level[v] = op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-                if (op3_fbenv_mode[voice_part[v]] == 0u)
-                    op3_fbenv_stage[v] = 4u;
-                else if (op3_fbenv_mode[voice_part[v]] == 1u)
-                    op3_fbenv_stage[v] = 3u;
-                else
-                    op3_fbenv_stage[v] = 5u;
+            if (op3_fbenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r2_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t2, coeff,
+                                                 &op3_fbenv_frac[v]);
+                if ((!op3_fbenv_flat[v] && (t2 >= op3_fbenv_level[v]
+                         ? op3_fbenv_level[v] >= t2 - 8 * scale
+                         : op3_fbenv_level[v] <= t2 + 8 * scale))) {
+                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 2u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
+                } else if (op3_fbenv_flat[v] && (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 2u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op3_fbenv_stage[v] == 3u)
-            op3_fbenv_level[v] = op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-        if (op3_fbenv_stage[v] == 5u) {
-            op3_fbenv_level[v] = p1_onepole(op3_fbenv_level[v], op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[(op3_fbenv_mode[voice_part[v]] == 2u) ? op3_fbenv_r2_eff[v] : op3_fbenv_r3_eff[v]]);
-            if (op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_fbenv_level[v]
-                    ? op3_fbenv_level[v] >= op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_fbenv_level[v] <= op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_fbenv_level[v] = op3_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op3_fbenv_stage[v] = 6u;
+            if (op3_fbenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r3_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t3, coeff,
+                                                 &op3_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_fbenv_flat[v] && (t3 >= op3_fbenv_level[v]
+                        ? op3_fbenv_level[v] >= t3 - 8 * scale
+                        : op3_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op3_fbenv_flat[v] &&
+                         (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_fbenv_level[v] = t3;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        op3_fbenv_stage[v] = 4u;
+                        op3_fbenv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op3_fbenv_stage[v] = 3u;
+                    } else {
+                        op3_fbenv_stage[v] = 5u;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op3_fbenv_stage[v] == 6u) {
-            op3_fbenv_level[v] = p1_onepole(op3_fbenv_level[v], op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_fbenv_r3_eff[v]]);
-            if (op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_fbenv_level[v]
-                    ? op3_fbenv_level[v] >= op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_fbenv_level[v] <= op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_fbenv_level[v] = op3_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1); op3_fbenv_stage[v] = 5u;
+            if (op3_fbenv_stage[v] == 3u)
+                op3_fbenv_level[v] = t3;
+            if (op3_fbenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op3_fbenv_r2_eff[v]
+                                                                 : op3_fbenv_r3_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t2, coeff,
+                                                 &op3_fbenv_frac[v]);
+                if ((!op3_fbenv_flat[v] && (t2 >= op3_fbenv_level[v]
+                         ? op3_fbenv_level[v] >= t2 - 8 * scale
+                         : op3_fbenv_level[v] <= t2 + 8 * scale))) {
+                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 6u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
+                } else if (op3_fbenv_flat[v] && (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 6u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op3_fbenv_stage[v] == 4u) {
-            op3_fbenv_level[v] = p1_onepole(op3_fbenv_level[v], op3_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_fbenv_r4_eff[v]]);
-            if (op3_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_fbenv_level[v]
-                    ? op3_fbenv_level[v] >= op3_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_fbenv_level[v] <= op3_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1))
-                op3_fbenv_level[v] = op3_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1);
+            if (op3_fbenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r3_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t3, coeff,
+                                                 &op3_fbenv_frac[v]);
+                if ((!op3_fbenv_flat[v] && (t3 >= op3_fbenv_level[v]
+                         ? op3_fbenv_level[v] >= t3 - 8 * scale
+                         : op3_fbenv_level[v] <= t3 + 8 * scale))) {
+                    op3_fbenv_level[v] = t3; op3_fbenv_stage[v] = 5u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                } else if (op3_fbenv_flat[v] && (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_fbenv_level[v] = t3; op3_fbenv_stage[v] = 5u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (op3_fbenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r4_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], rl, coeff,
+                                                 &op3_fbenv_frac[v]);
+                if ((!op3_fbenv_flat[v] && (rl >= op3_fbenv_level[v]
+                         ? op3_fbenv_level[v] >= rl - 8 * scale
+                         : op3_fbenv_level[v] <= rl + 8 * scale))) {
+                    op3_fbenv_level[v] = rl;
+                } else if (op3_fbenv_flat[v] &&
+                           (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_fbenv_level[v] = rl;
+                }
+            }
         }
         op3_fbenv_cv_x[v] = op3_fbenv_on[voice_part[v]] ? op3_fbenv_level[v] / (1 > 0 ? 1 : 1) : 0;
         op3_fbenv_active_x[v] = op3_fbenv_on[voice_part[v]] ? 1 : 0;
@@ -10005,95 +10602,164 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            op3_specenv_stage[v] = 0u; op3_specenv_level[v] = op3_morphbase_out_x[v] * (1 > 0 ? 1 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (op3_specenv_stage[v] == 4u && op3_specenv_mode[voice_part[v]] != 0u) {
-                op3_specenv_stage[v] = 0u; op3_specenv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            const int32_t t1 = (int32_t)op3_specenv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)op3_specenv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)op3_specenv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)op3_specenv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)op3_specenv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                op3_specenv_stage[v] = 0u;
+                op3_specenv_level[v] = op3_morphbase_out_x[v] * scale;
+                op3_specenv_frac[v] = 0;
+                op3_specenv_progress[v] = 0u;
+                op3_specenv_flat[v] = op3_specenv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (op3_specenv_stage[v] != 4u) {
-            op3_specenv_stage[v] = 4u;
-        }
-        if (op3_specenv_stage[v] == 0u) {
-            op3_specenv_level[v] = p1_onepole(op3_specenv_level[v], op3_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_specenv_r1_eff[v]]);
-            if (op3_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_specenv_level[v]
-                    ? op3_specenv_level[v] >= op3_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_specenv_level[v] <= op3_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_specenv_level[v] = op3_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1); op3_specenv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (op3_specenv_stage[v] == 4u && mode != 0u) {
+                    op3_specenv_stage[v] = 0u; op3_specenv_level[v] = 0;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (op3_specenv_stage[v] != 4u) {
+                op3_specenv_stage[v] = 4u;
+                op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (op3_specenv_stage[v] == 1u) {
-            op3_specenv_level[v] = p1_onepole(op3_specenv_level[v], op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_specenv_r2_eff[v]]);
-            if (op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_specenv_level[v]
-                    ? op3_specenv_level[v] >= op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_specenv_level[v] <= op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_specenv_level[v] = op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op3_specenv_stage[v] = 2u;
+            if (op3_specenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r1_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t1, coeff,
+                                                 &op3_specenv_frac[v]);
+                if ((!op3_specenv_flat[v] && (t1 >= op3_specenv_level[v]
+                         ? op3_specenv_level[v] >= t1 - 8 * scale
+                         : op3_specenv_level[v] <= t1 + 8 * scale))) {
+                    op3_specenv_level[v] = t1; op3_specenv_stage[v] = 1u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                } else if (op3_specenv_flat[v] && (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_specenv_level[v] = t1; op3_specenv_stage[v] = 1u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (op3_specenv_stage[v] == 2u) {
-            op3_specenv_level[v] = p1_onepole(op3_specenv_level[v], op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_specenv_r3_eff[v]]);
-            if (op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_specenv_level[v]
-                    ? op3_specenv_level[v] >= op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_specenv_level[v] <= op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_specenv_level[v] = op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-                if (op3_specenv_mode[voice_part[v]] == 0u)
-                    op3_specenv_stage[v] = 4u;
-                else if (op3_specenv_mode[voice_part[v]] == 1u)
-                    op3_specenv_stage[v] = 3u;
-                else
-                    op3_specenv_stage[v] = 5u;
+            if (op3_specenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r2_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t2, coeff,
+                                                 &op3_specenv_frac[v]);
+                if ((!op3_specenv_flat[v] && (t2 >= op3_specenv_level[v]
+                         ? op3_specenv_level[v] >= t2 - 8 * scale
+                         : op3_specenv_level[v] <= t2 + 8 * scale))) {
+                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 2u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
+                } else if (op3_specenv_flat[v] && (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 2u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op3_specenv_stage[v] == 3u)
-            op3_specenv_level[v] = op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-        if (op3_specenv_stage[v] == 5u) {
-            op3_specenv_level[v] = p1_onepole(op3_specenv_level[v], op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[(op3_specenv_mode[voice_part[v]] == 2u) ? op3_specenv_r2_eff[v] : op3_specenv_r3_eff[v]]);
-            if (op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_specenv_level[v]
-                    ? op3_specenv_level[v] >= op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_specenv_level[v] <= op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_specenv_level[v] = op3_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op3_specenv_stage[v] = 6u;
+            if (op3_specenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r3_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t3, coeff,
+                                                 &op3_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_specenv_flat[v] && (t3 >= op3_specenv_level[v]
+                        ? op3_specenv_level[v] >= t3 - 8 * scale
+                        : op3_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op3_specenv_flat[v] &&
+                         (op3_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_specenv_level[v] = t3;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        op3_specenv_stage[v] = 4u;
+                        op3_specenv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op3_specenv_stage[v] = 3u;
+                    } else {
+                        op3_specenv_stage[v] = 5u;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op3_specenv_stage[v] == 6u) {
-            op3_specenv_level[v] = p1_onepole(op3_specenv_level[v], op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_specenv_r3_eff[v]]);
-            if (op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_specenv_level[v]
-                    ? op3_specenv_level[v] >= op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_specenv_level[v] <= op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op3_specenv_level[v] = op3_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1); op3_specenv_stage[v] = 5u;
+            if (op3_specenv_stage[v] == 3u)
+                op3_specenv_level[v] = t3;
+            if (op3_specenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op3_specenv_r2_eff[v]
+                                                                 : op3_specenv_r3_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t2, coeff,
+                                                 &op3_specenv_frac[v]);
+                if ((!op3_specenv_flat[v] && (t2 >= op3_specenv_level[v]
+                         ? op3_specenv_level[v] >= t2 - 8 * scale
+                         : op3_specenv_level[v] <= t2 + 8 * scale))) {
+                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 6u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
+                } else if (op3_specenv_flat[v] && (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 6u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op3_specenv_stage[v] == 4u) {
-            op3_specenv_level[v] = p1_onepole(op3_specenv_level[v], op3_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op3_specenv_r4_eff[v]]);
-            if (op3_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) >= op3_specenv_level[v]
-                    ? op3_specenv_level[v] >= op3_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op3_specenv_level[v] <= op3_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1))
-                op3_specenv_level[v] = op3_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1);
+            if (op3_specenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r3_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t3, coeff,
+                                                 &op3_specenv_frac[v]);
+                if ((!op3_specenv_flat[v] && (t3 >= op3_specenv_level[v]
+                         ? op3_specenv_level[v] >= t3 - 8 * scale
+                         : op3_specenv_level[v] <= t3 + 8 * scale))) {
+                    op3_specenv_level[v] = t3; op3_specenv_stage[v] = 5u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                } else if (op3_specenv_flat[v] && (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_specenv_level[v] = t3; op3_specenv_stage[v] = 5u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (op3_specenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r4_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], rl, coeff,
+                                                 &op3_specenv_frac[v]);
+                if ((!op3_specenv_flat[v] && (rl >= op3_specenv_level[v]
+                         ? op3_specenv_level[v] >= rl - 8 * scale
+                         : op3_specenv_level[v] <= rl + 8 * scale))) {
+                    op3_specenv_level[v] = rl;
+                } else if (op3_specenv_flat[v] &&
+                           (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_specenv_level[v] = rl;
+                }
+            }
         }
         op3_specenv_cv_x[v] = op3_specenv_on[voice_part[v]] ? op3_specenv_level[v] / (1 > 0 ? 1 : 1) : op3_morphbase_out_x[v];
         op3_specenv_active_x[v] = op3_specenv_on[voice_part[v]] ? 1 : 0;
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
            any voice of the part restarts the attack. The levels are absolute percent of
-           the breakpoint field. */
-        #define P1_PE_WORDS 64u
+           the breakpoint field. A stage whose target equals its starting level holds for
+           four one-pole time constants, so equal levels make a rate-controlled flat
+           stage. */
+        #define P1_PE_WORDS 66u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
         #define P1_PE_SEEDED 3u
         #define P1_PE_HADGATE 4u
+        #define P1_PE_PROGRESS 5u
+        #define P1_PE_FLAT 6u
         op2_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -10107,7 +10773,33 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_LEVEL] = 0u;
                     pm[P1_PE_LASTB] = 0xFFFFFFFFu;
                     pm[P1_PE_HADGATE] = 0u;
+                    pm[P1_PE_PROGRESS] = 0u;
+                    pm[P1_PE_FLAT] = 0u;
                 }
+                int32_t l1 = (int32_t)op2_phase_env_l1[voice_part[v]];
+                int32_t l2 = (int32_t)op2_phase_env_l2[voice_part[v]];
+                int32_t l3 = (int32_t)op2_phase_env_l3[voice_part[v]];
+                int32_t rl = (int32_t)op2_phase_env_rell[voice_part[v]];
+                if (l1 < -100) l1 = -100;
+                if (l1 > 100) l1 = 100;
+                if (l2 < -100) l2 = -100;
+                if (l2 > 100) l2 = 100;
+                if (l3 < -100) l3 = -100;
+                if (l3 > 100) l3 = 100;
+                if (rl < -100) rl = -100;
+                if (rl > 100) rl = 100;
+                int32_t r1 = (int32_t)op2_phase_env_r1[voice_part[v]];
+                int32_t r2 = (int32_t)op2_phase_env_r2[voice_part[v]];
+                int32_t r3 = (int32_t)op2_phase_env_r3[voice_part[v]];
+                int32_t r4 = (int32_t)op2_phase_env_relr[voice_part[v]];
+                if (r1 < 0) r1 = 0;
+                if (r1 > 99) r1 = 99;
+                if (r2 < 0) r2 = 0;
+                if (r2 > 99) r2 = 99;
+                if (r3 < 0) r3 = 0;
+                if (r3 > 99) r3 = 99;
+                if (r4 < 0) r4 = 0;
+                if (r4 > 99) r4 = 99;
                 if (pm[P1_PE_LASTB] != ctrl_serial) {
                     pm[P1_PE_LASTB] = ctrl_serial;
                     uint32_t trig = 0u;
@@ -10119,6 +10811,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t stage = pm[P1_PE_STAGE];
                     int32_t level = (int32_t)pm[P1_PE_LEVEL];
+                    uint32_t progress = pm[P1_PE_PROGRESS];
+                    uint32_t flat = pm[P1_PE_FLAT];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -10126,64 +10820,60 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (trig && (mode == 0u || !pm[P1_PE_HADGATE])) {
                         stage = 0u;
                         level = 0;
+                        progress = 0u;
+                        flat = l1 == 0 ? 1u : 0u;
                     }
                     if (gate) {
                         if (stage == 4u && op2_phase_env_mode[voice_part[v]] != 0) {
                             stage = 0u;
                             level = 0;
+                            progress = 0u;
+                            flat = l1 == 0 ? 1u : 0u;
                         }
                     } else if (stage != 4u) {
                         stage = 4u;
+                        progress = 0u;
+                        flat = level == rl ? 1u : 0u;
                     }
                     pm[P1_PE_HADGATE] = gate;
-                    int32_t l1 = (int32_t)op2_phase_env_l1[voice_part[v]];
-                    int32_t l2 = (int32_t)op2_phase_env_l2[voice_part[v]];
-                    int32_t l3 = (int32_t)op2_phase_env_l3[voice_part[v]];
-                    int32_t rl = (int32_t)op2_phase_env_rell[voice_part[v]];
-                    if (l1 < -100) l1 = -100;
-                    if (l1 > 100) l1 = 100;
-                    if (l2 < -100) l2 = -100;
-                    if (l2 > 100) l2 = 100;
-                    if (l3 < -100) l3 = -100;
-                    if (l3 > 100) l3 = 100;
-                    if (rl < -100) rl = -100;
-                    if (rl > 100) rl = 100;
-                    int32_t r1 = (int32_t)op2_phase_env_r1[voice_part[v]];
-                    int32_t r2 = (int32_t)op2_phase_env_r2[voice_part[v]];
-                    int32_t r3 = (int32_t)op2_phase_env_r3[voice_part[v]];
-                    int32_t r4 = (int32_t)op2_phase_env_relr[voice_part[v]];
-                    if (r1 < 0) r1 = 0;
-                    if (r1 > 99) r1 = 99;
-                    if (r2 < 0) r2 = 0;
-                    if (r2 > 99) r2 = 99;
-                    if (r3 < 0) r3 = 0;
-                    if (r3 > 99) r3 = 99;
-                    if (r4 < 0) r4 = 0;
-                    if (r4 > 99) r4 = 99;
                     if (stage == 0u) {
                         level = p1_onepole(level, l1, p1_rate_coeff[r1]);
-                        if (l1 >= level ? level >= l1 - 8 : level <= l1 + 8) {
+                        if ((!flat && (l1 >= level ? level >= l1 - 8
+                                                   : level <= l1 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
                             stage = 1u;
+                            progress = 0u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 1u) {
                         level = p1_onepole(level, l2, p1_rate_coeff[r2]);
-                        if (l2 >= level ? level >= l2 - 8 : level <= l2 + 8) {
+                        if ((!flat && (l2 >= level ? level >= l2 - 8
+                                                   : level <= l2 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
                             stage = 2u;
+                            progress = 0u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 2u) {
                         level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if (l3 >= level ? level >= l3 - 8 : level <= l3 + 8) {
+                        if ((!flat && (l3 >= level ? level >= l3 - 8
+                                                   : level <= l3 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
-                            if (op2_phase_env_mode[voice_part[v]] == 0u)
+                            progress = 0u;
+                            if (op2_phase_env_mode[voice_part[v]] == 0u) {
                                 stage = 4u;
-                            else if (op2_phase_env_mode[voice_part[v]] == 1u)
+                                flat = level == rl ? 1u : 0u;
+                            } else if (op2_phase_env_mode[voice_part[v]] == 1u) {
                                 stage = 3u;
-                            else
+                            } else {
                                 stage = 5u;
+                                flat = level == l2 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 3u)
@@ -10191,25 +10881,40 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (stage == 5u) {
                         level = p1_onepole(level, l2,
                             p1_rate_coeff[(op2_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3]);
-                        if (l2 >= level ? level >= l2 - 8 : level <= l2 + 8) {
+                        const uint32_t coeff =
+                            (uint32_t)p1_rate_coeff[(op2_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3];
+                        if ((!flat && (l2 >= level ? level >= l2 - 8
+                                                   : level <= l2 + 8)) ||
+                            (flat && (progress += coeff) >= 262144u)) {
                             level = l2;
                             stage = 6u;
+                            progress = 0u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
                         level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if (l3 >= level ? level >= l3 - 8 : level <= l3 + 8) {
+                        if ((!flat && (l3 >= level ? level >= l3 - 8
+                                                   : level <= l3 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             stage = 5u;
+                            progress = 0u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
                         level = p1_onepole(level, rl, p1_rate_coeff[r4]);
-                        if (rl >= level ? level >= rl - 8 : level <= rl + 8)
+                        if ((!flat && (rl >= level ? level >= rl - 8
+                                                   : level <= rl + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r4]) >= 262144u)) {
                             level = rl;
+                        }
                     }
                     pm[P1_PE_STAGE] = stage;
                     pm[P1_PE_LEVEL] = (uint32_t)level;
+                    pm[P1_PE_PROGRESS] = progress;
+                    pm[P1_PE_FLAT] = flat;
                 }
                 op2_phase_env_cv_x[v] = op2_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
             }
@@ -10373,121 +11078,176 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            to full level. The two decays bend with their direction (the one-pole), the
            release falls to silence, and the mode holds or loops at the decay2 level.
            Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop up,
-           7 loop down. There are no local declarations, because the body is inlined once
-           per operator. */
-        if (voice_trig[v]) {
-            op2_eg_stage[v] = 0u;
-            /* Keep the current level. A mono re-articulation or a stolen poly voice
-               restarts the attack from where the envelope already is, so the level
-               never collapses to silence between two notes and the low end does not
-               thump. A fresh voice starts at zero anyway. */
-            op2_eg_warm_start[v] = op2_eg_level[v]; op2_eg_warm_progress[v] = 0u;
-        }
-        if (!voice_gate[v] && op2_eg_stage[v] != 5u)
-            op2_eg_stage[v] = 5u;
-        if (op2_eg_stage[v] == 0u) {
-            if (op2_eg_level[v] >= ((op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384)) {
-                /* A retrigger that is already past the warm-up target skips the
-                   warm-up, so it does not ease down to half level first. */
-                op2_eg_stage[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
-                op2_eg_warm_start[v] = op2_eg_level[v];
-                op2_eg_warm_progress[v] = 0u;
-            } else if (op2_eg_warm[voice_part[v]] == 0u) {
-                op2_eg_stage[v] = 1u;
-                op2_eg_warm_start[v] = op2_eg_level[v];
-                op2_eg_warm_progress[v] = 0u;
-            } else if (op2_eg_warm[voice_part[v]] == 99u) {
-                if (op2_eg_level[v] < ((op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
-                    op2_eg_level[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
-                op2_eg_stage[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
-                op2_eg_warm_start[v] = op2_eg_level[v];
-                op2_eg_warm_progress[v] = 0u;
-            } else {
-                op2_eg_warm_progress[v] = op2_eg_warm_progress[v] +
-                    (uint32_t)p1_q16_mul(p1_rate_coeff[op2_eg_warm_eff[v]],
-                                         op2_velrate_cv_x[v] << 1);
-                if (op2_eg_warm_progress[v] > 65536u) op2_eg_warm_progress[v] = 65536u;
-                op2_eg_level[v] = p1_ease_in(op2_eg_warm_start[v],
-                    (op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384, op2_eg_warm_progress[v]);
-                if (op2_eg_warm_progress[v] == 65536u) {
-                    op2_eg_level[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+           7 loop down. A decay or release stage whose target equals its starting level
+           holds for four one-pole time constants, so equal levels make a rate-controlled
+           flat stage; the attack is exempt, so a retrigger at full level still decays. */
+        {
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            const int32_t d1 = p1_level_gain[op2_eg_d1l[voice_part[v]]];
+            const int32_t d2 = p1_level_gain[op2_eg_d2l[voice_part[v]]];
+            if (voice_trig[v]) {
+                op2_eg_stage[v] = 0u;
+                /* Keep the current level. A mono re-articulation or a stolen poly voice
+                   restarts the attack from where the envelope already is, so the level
+                   never collapses to silence between two notes and the low end does not
+                   thump. A fresh voice starts at zero anyway. */
+                op2_eg_warm_start[v] = op2_eg_level[v]; op2_eg_warm_progress[v] = 0u;
+                op2_eg_progress[v] = 0u; op2_eg_flat[v] = 0u;
+            }
+            if (!voice_gate[v] && op2_eg_stage[v] != 5u) {
+                op2_eg_stage[v] = 5u;
+                op2_eg_progress[v] = 0u;
+                op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
+            }
+            if (op2_eg_stage[v] == 0u) {
+                if (op2_eg_warm[voice_part[v]] == 0u) {
+                    op2_eg_stage[v] = 1u;
+                    op2_eg_warm_start[v] = op2_eg_level[v];
+                    op2_eg_warm_progress[v] = 0u;
+                } else if (op2_eg_warm[voice_part[v]] == 99u) {
+                    if (op2_eg_level[v] < ((op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
+                        op2_eg_level[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
                     op2_eg_stage[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
                     op2_eg_warm_start[v] = op2_eg_level[v];
                     op2_eg_warm_progress[v] = 0u;
+                    if (op2_eg_stage[v] == 2u) {
+                        op2_eg_progress[v] = 0u;
+                        op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                } else {
+                    op2_eg_warm_progress[v] = op2_eg_warm_progress[v] +
+                        (uint32_t)p1_q16_mul(p1_rate_coeff[op2_eg_warm_eff[v]],
+                                             op2_velrate_cv_x[v] << 1);
+                    if (op2_eg_warm_progress[v] > 65536u) op2_eg_warm_progress[v] = 65536u;
+                    op2_eg_level[v] = p1_ease_in(op2_eg_warm_start[v],
+                        (op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384, op2_eg_warm_progress[v]);
+                    if (op2_eg_warm_progress[v] == 65536u) {
+                        op2_eg_level[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+                        op2_eg_stage[v] = (op2_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
+                        op2_eg_warm_start[v] = op2_eg_level[v];
+                        op2_eg_warm_progress[v] = 0u;
+                        if (op2_eg_stage[v] == 2u) {
+                            op2_eg_progress[v] = 0u;
+                            op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                        }
+                    }
                 }
             }
-        }
-        if (op2_eg_stage[v] == 1u) {
-            if (op2_eg_surge[voice_part[v]] == 0u) {
-                op2_eg_level[v] = 32768;
-                op2_eg_stage[v] = 2u;
-            } else {
-                op2_eg_level[v] = p1_onepole(op2_eg_level[v], 32768,
-                    p1_q16_mul(p1_rate_coeff[op2_eg_surge_eff[v]],
-                               op2_velrate_cv_x[v] << 1));
-                if (op2_eg_level[v] >= 32760) {
-                    op2_eg_level[v] = 32768; op2_eg_stage[v] = 2u;
+            if (op2_eg_stage[v] == 1u) {
+                if (op2_eg_surge[voice_part[v]] == 0u) {
+                    op2_eg_level[v] = 32768;
+                    op2_eg_stage[v] = 2u;
+                    op2_eg_progress[v] = 0u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                } else {
+                    op2_eg_level[v] = p1_onepole(op2_eg_level[v], 32768,
+                        p1_q16_mul(p1_rate_coeff[op2_eg_surge_eff[v]],
+                                   op2_velrate_cv_x[v] << 1));
+                    if (op2_eg_level[v] >= 32760) {
+                        op2_eg_level[v] = 32768; op2_eg_stage[v] = 2u;
+                        op2_eg_progress[v] = 0u;
+                        op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
                 }
             }
-        }
-        if (op2_eg_stage[v] == 2u) {
-            op2_eg_level[v] = p1_onepole(op2_eg_level[v],
-                p1_level_gain[op2_eg_d1l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff[op2_eg_d1_eff[v]],
-                           op2_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op2_eg_d1l[voice_part[v]]] >= op2_eg_level[v]
-                    ? op2_eg_level[v] >= p1_level_gain[op2_eg_d1l[voice_part[v]]] - 8
-                    : op2_eg_level[v] <= p1_level_gain[op2_eg_d1l[voice_part[v]]] + 8) {
-                op2_eg_level[v] = p1_level_gain[op2_eg_d1l[voice_part[v]]]; op2_eg_stage[v] = 3u;
+            if (op2_eg_stage[v] == 2u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_d1_eff[v]],
+                                                 op2_velrate_cv_x[v] << 1);
+                op2_eg_level[v] = p1_onepole(op2_eg_level[v], d1, coeff);
+                if ((!op2_eg_flat[v] && (d1 >= op2_eg_level[v]
+                         ? op2_eg_level[v] >= d1 - 8
+                         : op2_eg_level[v] <= d1 + 8))) {
+                    op2_eg_level[v] = d1; op2_eg_stage[v] = 3u;
+                    op2_eg_progress[v] = 0u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                } else if (op2_eg_flat[v] &&
+                           (op2_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_eg_level[v] = d1; op2_eg_stage[v] = 3u;
+                    op2_eg_progress[v] = 0u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op2_eg_stage[v] == 3u) {
-            op2_eg_level[v] = p1_onepole(op2_eg_level[v],
-                p1_level_gain[op2_eg_d2l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff_r3[op2_eg_d2_eff[v]],
-                           op2_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op2_eg_d2l[voice_part[v]]] >= op2_eg_level[v]
-                    ? op2_eg_level[v] >= p1_level_gain[op2_eg_d2l[voice_part[v]]] - 8
-                    : op2_eg_level[v] <= p1_level_gain[op2_eg_d2l[voice_part[v]]] + 8) {
-                op2_eg_level[v] = p1_level_gain[op2_eg_d2l[voice_part[v]]];
-                if (op2_eg_mode[voice_part[v]] == 0u || (op2_eg_mode[voice_part[v]] == 1u && op2_eg_d2l[voice_part[v]] == 0u))
-                    op2_eg_stage[v] = 5u;
-                else if (op2_eg_mode[voice_part[v]] == 1u)
-                    op2_eg_stage[v] = 4u;
-                else
-                    op2_eg_stage[v] = 6u;
+            if (op2_eg_stage[v] == 3u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op2_eg_d2_eff[v]],
+                                                 op2_velrate_cv_x[v] << 1);
+                op2_eg_level[v] = p1_onepole(op2_eg_level[v], d2, coeff);
+                if ((!op2_eg_flat[v] && (d2 >= op2_eg_level[v]
+                         ? op2_eg_level[v] >= d2 - 8
+                         : op2_eg_level[v] <= d2 + 8))) {
+                    op2_eg_level[v] = d2;
+                    op2_eg_progress[v] = 0u;
+                    if (op2_eg_mode[voice_part[v]] == 0u || (op2_eg_mode[voice_part[v]] == 1u && op2_eg_d2l[voice_part[v]] == 0u)) {
+                        op2_eg_stage[v] = 5u;
+                        op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
+                    } else if (op2_eg_mode[voice_part[v]] == 1u) {
+                        op2_eg_stage[v] = 4u;
+                    } else {
+                        op2_eg_stage[v] = 6u;
+                        op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                } else if (op2_eg_flat[v] &&
+                           (op2_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_eg_level[v] = d2;
+                    op2_eg_progress[v] = 0u;
+                    if (op2_eg_mode[voice_part[v]] == 0u || (op2_eg_mode[voice_part[v]] == 1u && op2_eg_d2l[voice_part[v]] == 0u)) {
+                        op2_eg_stage[v] = 5u;
+                        op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
+                    } else if (op2_eg_mode[voice_part[v]] == 1u) {
+                        op2_eg_stage[v] = 4u;
+                    } else {
+                        op2_eg_stage[v] = 6u;
+                        op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op2_eg_stage[v] == 4u)
-            op2_eg_level[v] = p1_level_gain[op2_eg_d2l[voice_part[v]]];
-        if (op2_eg_stage[v] == 6u) {
-            op2_eg_level[v] = p1_onepole(op2_eg_level[v],
-                p1_level_gain[op2_eg_d1l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff[
+            if (op2_eg_stage[v] == 4u)
+                op2_eg_level[v] = d2;
+            if (op2_eg_stage[v] == 6u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[
                     (op2_eg_mode[voice_part[v]] == 2u) ? op2_eg_d1_eff[v] : op2_eg_d2_eff[v]],
-                    op2_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op2_eg_d1l[voice_part[v]]] >= op2_eg_level[v]
-                    ? op2_eg_level[v] >= p1_level_gain[op2_eg_d1l[voice_part[v]]] - 8
-                    : op2_eg_level[v] <= p1_level_gain[op2_eg_d1l[voice_part[v]]] + 8) {
-                op2_eg_level[v] = p1_level_gain[op2_eg_d1l[voice_part[v]]]; op2_eg_stage[v] = 7u;
+                    op2_velrate_cv_x[v] << 1);
+                op2_eg_level[v] = p1_onepole(op2_eg_level[v], d1, coeff);
+                if ((!op2_eg_flat[v] && (d1 >= op2_eg_level[v]
+                         ? op2_eg_level[v] >= d1 - 8
+                         : op2_eg_level[v] <= d1 + 8))) {
+                    op2_eg_level[v] = d1; op2_eg_stage[v] = 7u;
+                    op2_eg_progress[v] = 0u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                } else if (op2_eg_flat[v] &&
+                           (op2_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_eg_level[v] = d1; op2_eg_stage[v] = 7u;
+                    op2_eg_progress[v] = 0u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op2_eg_stage[v] == 7u) {
-            op2_eg_level[v] = p1_onepole(op2_eg_level[v],
-                p1_level_gain[op2_eg_d2l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff_r3[op2_eg_d2_eff[v]],
-                           op2_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op2_eg_d2l[voice_part[v]]] >= op2_eg_level[v]
-                    ? op2_eg_level[v] >= p1_level_gain[op2_eg_d2l[voice_part[v]]] - 8
-                    : op2_eg_level[v] <= p1_level_gain[op2_eg_d2l[voice_part[v]]] + 8) {
-                op2_eg_level[v] = p1_level_gain[op2_eg_d2l[voice_part[v]]]; op2_eg_stage[v] = 6u;
+            if (op2_eg_stage[v] == 7u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op2_eg_d2_eff[v]],
+                                                 op2_velrate_cv_x[v] << 1);
+                op2_eg_level[v] = p1_onepole(op2_eg_level[v], d2, coeff);
+                if ((!op2_eg_flat[v] && (d2 >= op2_eg_level[v]
+                         ? op2_eg_level[v] >= d2 - 8
+                         : op2_eg_level[v] <= d2 + 8))) {
+                    op2_eg_level[v] = d2; op2_eg_stage[v] = 6u;
+                    op2_eg_progress[v] = 0u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                } else if (op2_eg_flat[v] &&
+                           (op2_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_eg_level[v] = d2; op2_eg_stage[v] = 6u;
+                    op2_eg_progress[v] = 0u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op2_eg_stage[v] == 5u) {
-            op2_eg_level[v] = p1_onepole(op2_eg_level[v], 0,
-                p1_q16_mul(p1_rate_coeff[op2_eg_rel_eff[v]],
-                           op2_velrate_cv_x[v] << 1));
-            if (op2_eg_level[v] < 8) op2_eg_level[v] = 0;
+            if (op2_eg_stage[v] == 5u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_rel_eff[v]],
+                                                 op2_velrate_cv_x[v] << 1);
+                op2_eg_level[v] = p1_onepole(op2_eg_level[v], 0, coeff);
+                if ((!op2_eg_flat[v] && op2_eg_level[v] <= 8)) {
+                    op2_eg_level[v] = 0;
+                } else if (op2_eg_flat[v] &&
+                           (op2_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_eg_level[v] = 0;
+                }
+            }
         }
         op2_eg_cv_x[v] = op2_eg_level[v];
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
@@ -10603,82 +11363,147 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            op2_fbenv_stage[v] = 0u; op2_fbenv_level[v] = 0 * (1 > 0 ? 1 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (op2_fbenv_stage[v] == 4u && op2_fbenv_mode[voice_part[v]] != 0u) {
-                op2_fbenv_stage[v] = 0u; op2_fbenv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            const int32_t t1 = (int32_t)op2_fbenv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)op2_fbenv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)op2_fbenv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)op2_fbenv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)op2_fbenv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                op2_fbenv_stage[v] = 0u;
+                op2_fbenv_level[v] = 0 * scale;
+                op2_fbenv_frac[v] = 0;
+                op2_fbenv_progress[v] = 0u;
+                op2_fbenv_flat[v] = op2_fbenv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (op2_fbenv_stage[v] != 4u) {
-            op2_fbenv_stage[v] = 4u;
-        }
-        if (op2_fbenv_stage[v] == 0u) {
-            op2_fbenv_level[v] = p1_onepole(op2_fbenv_level[v], op2_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_fbenv_r1_eff[v]]);
-            if (op2_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_fbenv_level[v]
-                    ? op2_fbenv_level[v] >= op2_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_fbenv_level[v] <= op2_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_fbenv_level[v] = op2_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1); op2_fbenv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (op2_fbenv_stage[v] == 4u && mode != 0u) {
+                    op2_fbenv_stage[v] = 0u; op2_fbenv_level[v] = 0;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (op2_fbenv_stage[v] != 4u) {
+                op2_fbenv_stage[v] = 4u;
+                op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (op2_fbenv_stage[v] == 1u) {
-            op2_fbenv_level[v] = p1_onepole(op2_fbenv_level[v], op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_fbenv_r2_eff[v]]);
-            if (op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_fbenv_level[v]
-                    ? op2_fbenv_level[v] >= op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_fbenv_level[v] <= op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_fbenv_level[v] = op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op2_fbenv_stage[v] = 2u;
+            if (op2_fbenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r1_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t1, coeff,
+                                                 &op2_fbenv_frac[v]);
+                if ((!op2_fbenv_flat[v] && (t1 >= op2_fbenv_level[v]
+                         ? op2_fbenv_level[v] >= t1 - 8 * scale
+                         : op2_fbenv_level[v] <= t1 + 8 * scale))) {
+                    op2_fbenv_level[v] = t1; op2_fbenv_stage[v] = 1u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                } else if (op2_fbenv_flat[v] && (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_fbenv_level[v] = t1; op2_fbenv_stage[v] = 1u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (op2_fbenv_stage[v] == 2u) {
-            op2_fbenv_level[v] = p1_onepole(op2_fbenv_level[v], op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_fbenv_r3_eff[v]]);
-            if (op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_fbenv_level[v]
-                    ? op2_fbenv_level[v] >= op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_fbenv_level[v] <= op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_fbenv_level[v] = op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-                if (op2_fbenv_mode[voice_part[v]] == 0u)
-                    op2_fbenv_stage[v] = 4u;
-                else if (op2_fbenv_mode[voice_part[v]] == 1u)
-                    op2_fbenv_stage[v] = 3u;
-                else
-                    op2_fbenv_stage[v] = 5u;
+            if (op2_fbenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r2_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t2, coeff,
+                                                 &op2_fbenv_frac[v]);
+                if ((!op2_fbenv_flat[v] && (t2 >= op2_fbenv_level[v]
+                         ? op2_fbenv_level[v] >= t2 - 8 * scale
+                         : op2_fbenv_level[v] <= t2 + 8 * scale))) {
+                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 2u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
+                } else if (op2_fbenv_flat[v] && (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 2u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op2_fbenv_stage[v] == 3u)
-            op2_fbenv_level[v] = op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-        if (op2_fbenv_stage[v] == 5u) {
-            op2_fbenv_level[v] = p1_onepole(op2_fbenv_level[v], op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[(op2_fbenv_mode[voice_part[v]] == 2u) ? op2_fbenv_r2_eff[v] : op2_fbenv_r3_eff[v]]);
-            if (op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_fbenv_level[v]
-                    ? op2_fbenv_level[v] >= op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_fbenv_level[v] <= op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_fbenv_level[v] = op2_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op2_fbenv_stage[v] = 6u;
+            if (op2_fbenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r3_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t3, coeff,
+                                                 &op2_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_fbenv_flat[v] && (t3 >= op2_fbenv_level[v]
+                        ? op2_fbenv_level[v] >= t3 - 8 * scale
+                        : op2_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op2_fbenv_flat[v] &&
+                         (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_fbenv_level[v] = t3;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        op2_fbenv_stage[v] = 4u;
+                        op2_fbenv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op2_fbenv_stage[v] = 3u;
+                    } else {
+                        op2_fbenv_stage[v] = 5u;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op2_fbenv_stage[v] == 6u) {
-            op2_fbenv_level[v] = p1_onepole(op2_fbenv_level[v], op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_fbenv_r3_eff[v]]);
-            if (op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_fbenv_level[v]
-                    ? op2_fbenv_level[v] >= op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_fbenv_level[v] <= op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_fbenv_level[v] = op2_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1); op2_fbenv_stage[v] = 5u;
+            if (op2_fbenv_stage[v] == 3u)
+                op2_fbenv_level[v] = t3;
+            if (op2_fbenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op2_fbenv_r2_eff[v]
+                                                                 : op2_fbenv_r3_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t2, coeff,
+                                                 &op2_fbenv_frac[v]);
+                if ((!op2_fbenv_flat[v] && (t2 >= op2_fbenv_level[v]
+                         ? op2_fbenv_level[v] >= t2 - 8 * scale
+                         : op2_fbenv_level[v] <= t2 + 8 * scale))) {
+                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 6u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
+                } else if (op2_fbenv_flat[v] && (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 6u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op2_fbenv_stage[v] == 4u) {
-            op2_fbenv_level[v] = p1_onepole(op2_fbenv_level[v], op2_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_fbenv_r4_eff[v]]);
-            if (op2_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_fbenv_level[v]
-                    ? op2_fbenv_level[v] >= op2_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_fbenv_level[v] <= op2_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1))
-                op2_fbenv_level[v] = op2_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1);
+            if (op2_fbenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r3_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t3, coeff,
+                                                 &op2_fbenv_frac[v]);
+                if ((!op2_fbenv_flat[v] && (t3 >= op2_fbenv_level[v]
+                         ? op2_fbenv_level[v] >= t3 - 8 * scale
+                         : op2_fbenv_level[v] <= t3 + 8 * scale))) {
+                    op2_fbenv_level[v] = t3; op2_fbenv_stage[v] = 5u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                } else if (op2_fbenv_flat[v] && (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_fbenv_level[v] = t3; op2_fbenv_stage[v] = 5u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (op2_fbenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r4_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], rl, coeff,
+                                                 &op2_fbenv_frac[v]);
+                if ((!op2_fbenv_flat[v] && (rl >= op2_fbenv_level[v]
+                         ? op2_fbenv_level[v] >= rl - 8 * scale
+                         : op2_fbenv_level[v] <= rl + 8 * scale))) {
+                    op2_fbenv_level[v] = rl;
+                } else if (op2_fbenv_flat[v] &&
+                           (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_fbenv_level[v] = rl;
+                }
+            }
         }
         op2_fbenv_cv_x[v] = op2_fbenv_on[voice_part[v]] ? op2_fbenv_level[v] / (1 > 0 ? 1 : 1) : 0;
         op2_fbenv_active_x[v] = op2_fbenv_on[voice_part[v]] ? 1 : 0;
@@ -10741,95 +11566,164 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            op2_specenv_stage[v] = 0u; op2_specenv_level[v] = op2_morphbase_out_x[v] * (1 > 0 ? 1 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (op2_specenv_stage[v] == 4u && op2_specenv_mode[voice_part[v]] != 0u) {
-                op2_specenv_stage[v] = 0u; op2_specenv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            const int32_t t1 = (int32_t)op2_specenv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)op2_specenv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)op2_specenv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)op2_specenv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)op2_specenv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                op2_specenv_stage[v] = 0u;
+                op2_specenv_level[v] = op2_morphbase_out_x[v] * scale;
+                op2_specenv_frac[v] = 0;
+                op2_specenv_progress[v] = 0u;
+                op2_specenv_flat[v] = op2_specenv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (op2_specenv_stage[v] != 4u) {
-            op2_specenv_stage[v] = 4u;
-        }
-        if (op2_specenv_stage[v] == 0u) {
-            op2_specenv_level[v] = p1_onepole(op2_specenv_level[v], op2_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_specenv_r1_eff[v]]);
-            if (op2_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_specenv_level[v]
-                    ? op2_specenv_level[v] >= op2_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_specenv_level[v] <= op2_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_specenv_level[v] = op2_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1); op2_specenv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (op2_specenv_stage[v] == 4u && mode != 0u) {
+                    op2_specenv_stage[v] = 0u; op2_specenv_level[v] = 0;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (op2_specenv_stage[v] != 4u) {
+                op2_specenv_stage[v] = 4u;
+                op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (op2_specenv_stage[v] == 1u) {
-            op2_specenv_level[v] = p1_onepole(op2_specenv_level[v], op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_specenv_r2_eff[v]]);
-            if (op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_specenv_level[v]
-                    ? op2_specenv_level[v] >= op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_specenv_level[v] <= op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_specenv_level[v] = op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op2_specenv_stage[v] = 2u;
+            if (op2_specenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r1_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t1, coeff,
+                                                 &op2_specenv_frac[v]);
+                if ((!op2_specenv_flat[v] && (t1 >= op2_specenv_level[v]
+                         ? op2_specenv_level[v] >= t1 - 8 * scale
+                         : op2_specenv_level[v] <= t1 + 8 * scale))) {
+                    op2_specenv_level[v] = t1; op2_specenv_stage[v] = 1u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                } else if (op2_specenv_flat[v] && (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_specenv_level[v] = t1; op2_specenv_stage[v] = 1u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (op2_specenv_stage[v] == 2u) {
-            op2_specenv_level[v] = p1_onepole(op2_specenv_level[v], op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_specenv_r3_eff[v]]);
-            if (op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_specenv_level[v]
-                    ? op2_specenv_level[v] >= op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_specenv_level[v] <= op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_specenv_level[v] = op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-                if (op2_specenv_mode[voice_part[v]] == 0u)
-                    op2_specenv_stage[v] = 4u;
-                else if (op2_specenv_mode[voice_part[v]] == 1u)
-                    op2_specenv_stage[v] = 3u;
-                else
-                    op2_specenv_stage[v] = 5u;
+            if (op2_specenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r2_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t2, coeff,
+                                                 &op2_specenv_frac[v]);
+                if ((!op2_specenv_flat[v] && (t2 >= op2_specenv_level[v]
+                         ? op2_specenv_level[v] >= t2 - 8 * scale
+                         : op2_specenv_level[v] <= t2 + 8 * scale))) {
+                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 2u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
+                } else if (op2_specenv_flat[v] && (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 2u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op2_specenv_stage[v] == 3u)
-            op2_specenv_level[v] = op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-        if (op2_specenv_stage[v] == 5u) {
-            op2_specenv_level[v] = p1_onepole(op2_specenv_level[v], op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[(op2_specenv_mode[voice_part[v]] == 2u) ? op2_specenv_r2_eff[v] : op2_specenv_r3_eff[v]]);
-            if (op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_specenv_level[v]
-                    ? op2_specenv_level[v] >= op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_specenv_level[v] <= op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_specenv_level[v] = op2_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op2_specenv_stage[v] = 6u;
+            if (op2_specenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r3_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t3, coeff,
+                                                 &op2_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_specenv_flat[v] && (t3 >= op2_specenv_level[v]
+                        ? op2_specenv_level[v] >= t3 - 8 * scale
+                        : op2_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op2_specenv_flat[v] &&
+                         (op2_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_specenv_level[v] = t3;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        op2_specenv_stage[v] = 4u;
+                        op2_specenv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op2_specenv_stage[v] = 3u;
+                    } else {
+                        op2_specenv_stage[v] = 5u;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op2_specenv_stage[v] == 6u) {
-            op2_specenv_level[v] = p1_onepole(op2_specenv_level[v], op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_specenv_r3_eff[v]]);
-            if (op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_specenv_level[v]
-                    ? op2_specenv_level[v] >= op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_specenv_level[v] <= op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op2_specenv_level[v] = op2_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1); op2_specenv_stage[v] = 5u;
+            if (op2_specenv_stage[v] == 3u)
+                op2_specenv_level[v] = t3;
+            if (op2_specenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op2_specenv_r2_eff[v]
+                                                                 : op2_specenv_r3_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t2, coeff,
+                                                 &op2_specenv_frac[v]);
+                if ((!op2_specenv_flat[v] && (t2 >= op2_specenv_level[v]
+                         ? op2_specenv_level[v] >= t2 - 8 * scale
+                         : op2_specenv_level[v] <= t2 + 8 * scale))) {
+                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 6u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
+                } else if (op2_specenv_flat[v] && (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 6u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op2_specenv_stage[v] == 4u) {
-            op2_specenv_level[v] = p1_onepole(op2_specenv_level[v], op2_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op2_specenv_r4_eff[v]]);
-            if (op2_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) >= op2_specenv_level[v]
-                    ? op2_specenv_level[v] >= op2_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op2_specenv_level[v] <= op2_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1))
-                op2_specenv_level[v] = op2_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1);
+            if (op2_specenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r3_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t3, coeff,
+                                                 &op2_specenv_frac[v]);
+                if ((!op2_specenv_flat[v] && (t3 >= op2_specenv_level[v]
+                         ? op2_specenv_level[v] >= t3 - 8 * scale
+                         : op2_specenv_level[v] <= t3 + 8 * scale))) {
+                    op2_specenv_level[v] = t3; op2_specenv_stage[v] = 5u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                } else if (op2_specenv_flat[v] && (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_specenv_level[v] = t3; op2_specenv_stage[v] = 5u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (op2_specenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r4_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], rl, coeff,
+                                                 &op2_specenv_frac[v]);
+                if ((!op2_specenv_flat[v] && (rl >= op2_specenv_level[v]
+                         ? op2_specenv_level[v] >= rl - 8 * scale
+                         : op2_specenv_level[v] <= rl + 8 * scale))) {
+                    op2_specenv_level[v] = rl;
+                } else if (op2_specenv_flat[v] &&
+                           (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_specenv_level[v] = rl;
+                }
+            }
         }
         op2_specenv_cv_x[v] = op2_specenv_on[voice_part[v]] ? op2_specenv_level[v] / (1 > 0 ? 1 : 1) : op2_morphbase_out_x[v];
         op2_specenv_active_x[v] = op2_specenv_on[voice_part[v]] ? 1 : 0;
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
            any voice of the part restarts the attack. The levels are absolute percent of
-           the breakpoint field. */
-        #define P1_PE_WORDS 64u
+           the breakpoint field. A stage whose target equals its starting level holds for
+           four one-pole time constants, so equal levels make a rate-controlled flat
+           stage. */
+        #define P1_PE_WORDS 66u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
         #define P1_PE_SEEDED 3u
         #define P1_PE_HADGATE 4u
+        #define P1_PE_PROGRESS 5u
+        #define P1_PE_FLAT 6u
         op1_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -10843,7 +11737,33 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_LEVEL] = 0u;
                     pm[P1_PE_LASTB] = 0xFFFFFFFFu;
                     pm[P1_PE_HADGATE] = 0u;
+                    pm[P1_PE_PROGRESS] = 0u;
+                    pm[P1_PE_FLAT] = 0u;
                 }
+                int32_t l1 = (int32_t)op1_phase_env_l1[voice_part[v]];
+                int32_t l2 = (int32_t)op1_phase_env_l2[voice_part[v]];
+                int32_t l3 = (int32_t)op1_phase_env_l3[voice_part[v]];
+                int32_t rl = (int32_t)op1_phase_env_rell[voice_part[v]];
+                if (l1 < -100) l1 = -100;
+                if (l1 > 100) l1 = 100;
+                if (l2 < -100) l2 = -100;
+                if (l2 > 100) l2 = 100;
+                if (l3 < -100) l3 = -100;
+                if (l3 > 100) l3 = 100;
+                if (rl < -100) rl = -100;
+                if (rl > 100) rl = 100;
+                int32_t r1 = (int32_t)op1_phase_env_r1[voice_part[v]];
+                int32_t r2 = (int32_t)op1_phase_env_r2[voice_part[v]];
+                int32_t r3 = (int32_t)op1_phase_env_r3[voice_part[v]];
+                int32_t r4 = (int32_t)op1_phase_env_relr[voice_part[v]];
+                if (r1 < 0) r1 = 0;
+                if (r1 > 99) r1 = 99;
+                if (r2 < 0) r2 = 0;
+                if (r2 > 99) r2 = 99;
+                if (r3 < 0) r3 = 0;
+                if (r3 > 99) r3 = 99;
+                if (r4 < 0) r4 = 0;
+                if (r4 > 99) r4 = 99;
                 if (pm[P1_PE_LASTB] != ctrl_serial) {
                     pm[P1_PE_LASTB] = ctrl_serial;
                     uint32_t trig = 0u;
@@ -10855,6 +11775,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t stage = pm[P1_PE_STAGE];
                     int32_t level = (int32_t)pm[P1_PE_LEVEL];
+                    uint32_t progress = pm[P1_PE_PROGRESS];
+                    uint32_t flat = pm[P1_PE_FLAT];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -10862,64 +11784,60 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (trig && (mode == 0u || !pm[P1_PE_HADGATE])) {
                         stage = 0u;
                         level = 0;
+                        progress = 0u;
+                        flat = l1 == 0 ? 1u : 0u;
                     }
                     if (gate) {
                         if (stage == 4u && op1_phase_env_mode[voice_part[v]] != 0) {
                             stage = 0u;
                             level = 0;
+                            progress = 0u;
+                            flat = l1 == 0 ? 1u : 0u;
                         }
                     } else if (stage != 4u) {
                         stage = 4u;
+                        progress = 0u;
+                        flat = level == rl ? 1u : 0u;
                     }
                     pm[P1_PE_HADGATE] = gate;
-                    int32_t l1 = (int32_t)op1_phase_env_l1[voice_part[v]];
-                    int32_t l2 = (int32_t)op1_phase_env_l2[voice_part[v]];
-                    int32_t l3 = (int32_t)op1_phase_env_l3[voice_part[v]];
-                    int32_t rl = (int32_t)op1_phase_env_rell[voice_part[v]];
-                    if (l1 < -100) l1 = -100;
-                    if (l1 > 100) l1 = 100;
-                    if (l2 < -100) l2 = -100;
-                    if (l2 > 100) l2 = 100;
-                    if (l3 < -100) l3 = -100;
-                    if (l3 > 100) l3 = 100;
-                    if (rl < -100) rl = -100;
-                    if (rl > 100) rl = 100;
-                    int32_t r1 = (int32_t)op1_phase_env_r1[voice_part[v]];
-                    int32_t r2 = (int32_t)op1_phase_env_r2[voice_part[v]];
-                    int32_t r3 = (int32_t)op1_phase_env_r3[voice_part[v]];
-                    int32_t r4 = (int32_t)op1_phase_env_relr[voice_part[v]];
-                    if (r1 < 0) r1 = 0;
-                    if (r1 > 99) r1 = 99;
-                    if (r2 < 0) r2 = 0;
-                    if (r2 > 99) r2 = 99;
-                    if (r3 < 0) r3 = 0;
-                    if (r3 > 99) r3 = 99;
-                    if (r4 < 0) r4 = 0;
-                    if (r4 > 99) r4 = 99;
                     if (stage == 0u) {
                         level = p1_onepole(level, l1, p1_rate_coeff[r1]);
-                        if (l1 >= level ? level >= l1 - 8 : level <= l1 + 8) {
+                        if ((!flat && (l1 >= level ? level >= l1 - 8
+                                                   : level <= l1 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
                             stage = 1u;
+                            progress = 0u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 1u) {
                         level = p1_onepole(level, l2, p1_rate_coeff[r2]);
-                        if (l2 >= level ? level >= l2 - 8 : level <= l2 + 8) {
+                        if ((!flat && (l2 >= level ? level >= l2 - 8
+                                                   : level <= l2 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
                             stage = 2u;
+                            progress = 0u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 2u) {
                         level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if (l3 >= level ? level >= l3 - 8 : level <= l3 + 8) {
+                        if ((!flat && (l3 >= level ? level >= l3 - 8
+                                                   : level <= l3 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
-                            if (op1_phase_env_mode[voice_part[v]] == 0u)
+                            progress = 0u;
+                            if (op1_phase_env_mode[voice_part[v]] == 0u) {
                                 stage = 4u;
-                            else if (op1_phase_env_mode[voice_part[v]] == 1u)
+                                flat = level == rl ? 1u : 0u;
+                            } else if (op1_phase_env_mode[voice_part[v]] == 1u) {
                                 stage = 3u;
-                            else
+                            } else {
                                 stage = 5u;
+                                flat = level == l2 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 3u)
@@ -10927,25 +11845,40 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (stage == 5u) {
                         level = p1_onepole(level, l2,
                             p1_rate_coeff[(op1_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3]);
-                        if (l2 >= level ? level >= l2 - 8 : level <= l2 + 8) {
+                        const uint32_t coeff =
+                            (uint32_t)p1_rate_coeff[(op1_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3];
+                        if ((!flat && (l2 >= level ? level >= l2 - 8
+                                                   : level <= l2 + 8)) ||
+                            (flat && (progress += coeff) >= 262144u)) {
                             level = l2;
                             stage = 6u;
+                            progress = 0u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
                         level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if (l3 >= level ? level >= l3 - 8 : level <= l3 + 8) {
+                        if ((!flat && (l3 >= level ? level >= l3 - 8
+                                                   : level <= l3 + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             stage = 5u;
+                            progress = 0u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
                         level = p1_onepole(level, rl, p1_rate_coeff[r4]);
-                        if (rl >= level ? level >= rl - 8 : level <= rl + 8)
+                        if ((!flat && (rl >= level ? level >= rl - 8
+                                                   : level <= rl + 8)) ||
+                            (flat && (progress += (uint32_t)p1_rate_coeff[r4]) >= 262144u)) {
                             level = rl;
+                        }
                     }
                     pm[P1_PE_STAGE] = stage;
                     pm[P1_PE_LEVEL] = (uint32_t)level;
+                    pm[P1_PE_PROGRESS] = progress;
+                    pm[P1_PE_FLAT] = flat;
                 }
                 op1_phase_env_cv_x[v] = op1_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
             }
@@ -11109,121 +12042,176 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            to full level. The two decays bend with their direction (the one-pole), the
            release falls to silence, and the mode holds or loops at the decay2 level.
            Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop up,
-           7 loop down. There are no local declarations, because the body is inlined once
-           per operator. */
-        if (voice_trig[v]) {
-            op1_eg_stage[v] = 0u;
-            /* Keep the current level. A mono re-articulation or a stolen poly voice
-               restarts the attack from where the envelope already is, so the level
-               never collapses to silence between two notes and the low end does not
-               thump. A fresh voice starts at zero anyway. */
-            op1_eg_warm_start[v] = op1_eg_level[v]; op1_eg_warm_progress[v] = 0u;
-        }
-        if (!voice_gate[v] && op1_eg_stage[v] != 5u)
-            op1_eg_stage[v] = 5u;
-        if (op1_eg_stage[v] == 0u) {
-            if (op1_eg_level[v] >= ((op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384)) {
-                /* A retrigger that is already past the warm-up target skips the
-                   warm-up, so it does not ease down to half level first. */
-                op1_eg_stage[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
-                op1_eg_warm_start[v] = op1_eg_level[v];
-                op1_eg_warm_progress[v] = 0u;
-            } else if (op1_eg_warm[voice_part[v]] == 0u) {
-                op1_eg_stage[v] = 1u;
-                op1_eg_warm_start[v] = op1_eg_level[v];
-                op1_eg_warm_progress[v] = 0u;
-            } else if (op1_eg_warm[voice_part[v]] == 99u) {
-                if (op1_eg_level[v] < ((op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
-                    op1_eg_level[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
-                op1_eg_stage[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
-                op1_eg_warm_start[v] = op1_eg_level[v];
-                op1_eg_warm_progress[v] = 0u;
-            } else {
-                op1_eg_warm_progress[v] = op1_eg_warm_progress[v] +
-                    (uint32_t)p1_q16_mul(p1_rate_coeff[op1_eg_warm_eff[v]],
-                                         op1_velrate_cv_x[v] << 1);
-                if (op1_eg_warm_progress[v] > 65536u) op1_eg_warm_progress[v] = 65536u;
-                op1_eg_level[v] = p1_ease_in(op1_eg_warm_start[v],
-                    (op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384, op1_eg_warm_progress[v]);
-                if (op1_eg_warm_progress[v] == 65536u) {
-                    op1_eg_level[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+           7 loop down. A decay or release stage whose target equals its starting level
+           holds for four one-pole time constants, so equal levels make a rate-controlled
+           flat stage; the attack is exempt, so a retrigger at full level still decays. */
+        {
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            const int32_t d1 = p1_level_gain[op1_eg_d1l[voice_part[v]]];
+            const int32_t d2 = p1_level_gain[op1_eg_d2l[voice_part[v]]];
+            if (voice_trig[v]) {
+                op1_eg_stage[v] = 0u;
+                /* Keep the current level. A mono re-articulation or a stolen poly voice
+                   restarts the attack from where the envelope already is, so the level
+                   never collapses to silence between two notes and the low end does not
+                   thump. A fresh voice starts at zero anyway. */
+                op1_eg_warm_start[v] = op1_eg_level[v]; op1_eg_warm_progress[v] = 0u;
+                op1_eg_progress[v] = 0u; op1_eg_flat[v] = 0u;
+            }
+            if (!voice_gate[v] && op1_eg_stage[v] != 5u) {
+                op1_eg_stage[v] = 5u;
+                op1_eg_progress[v] = 0u;
+                op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
+            }
+            if (op1_eg_stage[v] == 0u) {
+                if (op1_eg_warm[voice_part[v]] == 0u) {
+                    op1_eg_stage[v] = 1u;
+                    op1_eg_warm_start[v] = op1_eg_level[v];
+                    op1_eg_warm_progress[v] = 0u;
+                } else if (op1_eg_warm[voice_part[v]] == 99u) {
+                    if (op1_eg_level[v] < ((op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384))
+                        op1_eg_level[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
                     op1_eg_stage[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
                     op1_eg_warm_start[v] = op1_eg_level[v];
                     op1_eg_warm_progress[v] = 0u;
+                    if (op1_eg_stage[v] == 2u) {
+                        op1_eg_progress[v] = 0u;
+                        op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                } else {
+                    op1_eg_warm_progress[v] = op1_eg_warm_progress[v] +
+                        (uint32_t)p1_q16_mul(p1_rate_coeff[op1_eg_warm_eff[v]],
+                                             op1_velrate_cv_x[v] << 1);
+                    if (op1_eg_warm_progress[v] > 65536u) op1_eg_warm_progress[v] = 65536u;
+                    op1_eg_level[v] = p1_ease_in(op1_eg_warm_start[v],
+                        (op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384, op1_eg_warm_progress[v]);
+                    if (op1_eg_warm_progress[v] == 65536u) {
+                        op1_eg_level[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 32768 : 16384;
+                        op1_eg_stage[v] = (op1_eg_surge[voice_part[v]] == 0u) ? 2u : 1u;
+                        op1_eg_warm_start[v] = op1_eg_level[v];
+                        op1_eg_warm_progress[v] = 0u;
+                        if (op1_eg_stage[v] == 2u) {
+                            op1_eg_progress[v] = 0u;
+                            op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                        }
+                    }
                 }
             }
-        }
-        if (op1_eg_stage[v] == 1u) {
-            if (op1_eg_surge[voice_part[v]] == 0u) {
-                op1_eg_level[v] = 32768;
-                op1_eg_stage[v] = 2u;
-            } else {
-                op1_eg_level[v] = p1_onepole(op1_eg_level[v], 32768,
-                    p1_q16_mul(p1_rate_coeff[op1_eg_surge_eff[v]],
-                               op1_velrate_cv_x[v] << 1));
-                if (op1_eg_level[v] >= 32760) {
-                    op1_eg_level[v] = 32768; op1_eg_stage[v] = 2u;
+            if (op1_eg_stage[v] == 1u) {
+                if (op1_eg_surge[voice_part[v]] == 0u) {
+                    op1_eg_level[v] = 32768;
+                    op1_eg_stage[v] = 2u;
+                    op1_eg_progress[v] = 0u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                } else {
+                    op1_eg_level[v] = p1_onepole(op1_eg_level[v], 32768,
+                        p1_q16_mul(p1_rate_coeff[op1_eg_surge_eff[v]],
+                                   op1_velrate_cv_x[v] << 1));
+                    if (op1_eg_level[v] >= 32760) {
+                        op1_eg_level[v] = 32768; op1_eg_stage[v] = 2u;
+                        op1_eg_progress[v] = 0u;
+                        op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
                 }
             }
-        }
-        if (op1_eg_stage[v] == 2u) {
-            op1_eg_level[v] = p1_onepole(op1_eg_level[v],
-                p1_level_gain[op1_eg_d1l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff[op1_eg_d1_eff[v]],
-                           op1_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op1_eg_d1l[voice_part[v]]] >= op1_eg_level[v]
-                    ? op1_eg_level[v] >= p1_level_gain[op1_eg_d1l[voice_part[v]]] - 8
-                    : op1_eg_level[v] <= p1_level_gain[op1_eg_d1l[voice_part[v]]] + 8) {
-                op1_eg_level[v] = p1_level_gain[op1_eg_d1l[voice_part[v]]]; op1_eg_stage[v] = 3u;
+            if (op1_eg_stage[v] == 2u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_d1_eff[v]],
+                                                 op1_velrate_cv_x[v] << 1);
+                op1_eg_level[v] = p1_onepole(op1_eg_level[v], d1, coeff);
+                if ((!op1_eg_flat[v] && (d1 >= op1_eg_level[v]
+                         ? op1_eg_level[v] >= d1 - 8
+                         : op1_eg_level[v] <= d1 + 8))) {
+                    op1_eg_level[v] = d1; op1_eg_stage[v] = 3u;
+                    op1_eg_progress[v] = 0u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                } else if (op1_eg_flat[v] &&
+                           (op1_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_eg_level[v] = d1; op1_eg_stage[v] = 3u;
+                    op1_eg_progress[v] = 0u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op1_eg_stage[v] == 3u) {
-            op1_eg_level[v] = p1_onepole(op1_eg_level[v],
-                p1_level_gain[op1_eg_d2l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff_r3[op1_eg_d2_eff[v]],
-                           op1_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op1_eg_d2l[voice_part[v]]] >= op1_eg_level[v]
-                    ? op1_eg_level[v] >= p1_level_gain[op1_eg_d2l[voice_part[v]]] - 8
-                    : op1_eg_level[v] <= p1_level_gain[op1_eg_d2l[voice_part[v]]] + 8) {
-                op1_eg_level[v] = p1_level_gain[op1_eg_d2l[voice_part[v]]];
-                if (op1_eg_mode[voice_part[v]] == 0u || (op1_eg_mode[voice_part[v]] == 1u && op1_eg_d2l[voice_part[v]] == 0u))
-                    op1_eg_stage[v] = 5u;
-                else if (op1_eg_mode[voice_part[v]] == 1u)
-                    op1_eg_stage[v] = 4u;
-                else
-                    op1_eg_stage[v] = 6u;
+            if (op1_eg_stage[v] == 3u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op1_eg_d2_eff[v]],
+                                                 op1_velrate_cv_x[v] << 1);
+                op1_eg_level[v] = p1_onepole(op1_eg_level[v], d2, coeff);
+                if ((!op1_eg_flat[v] && (d2 >= op1_eg_level[v]
+                         ? op1_eg_level[v] >= d2 - 8
+                         : op1_eg_level[v] <= d2 + 8))) {
+                    op1_eg_level[v] = d2;
+                    op1_eg_progress[v] = 0u;
+                    if (op1_eg_mode[voice_part[v]] == 0u || (op1_eg_mode[voice_part[v]] == 1u && op1_eg_d2l[voice_part[v]] == 0u)) {
+                        op1_eg_stage[v] = 5u;
+                        op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
+                    } else if (op1_eg_mode[voice_part[v]] == 1u) {
+                        op1_eg_stage[v] = 4u;
+                    } else {
+                        op1_eg_stage[v] = 6u;
+                        op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                } else if (op1_eg_flat[v] &&
+                           (op1_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_eg_level[v] = d2;
+                    op1_eg_progress[v] = 0u;
+                    if (op1_eg_mode[voice_part[v]] == 0u || (op1_eg_mode[voice_part[v]] == 1u && op1_eg_d2l[voice_part[v]] == 0u)) {
+                        op1_eg_stage[v] = 5u;
+                        op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
+                    } else if (op1_eg_mode[voice_part[v]] == 1u) {
+                        op1_eg_stage[v] = 4u;
+                    } else {
+                        op1_eg_stage[v] = 6u;
+                        op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op1_eg_stage[v] == 4u)
-            op1_eg_level[v] = p1_level_gain[op1_eg_d2l[voice_part[v]]];
-        if (op1_eg_stage[v] == 6u) {
-            op1_eg_level[v] = p1_onepole(op1_eg_level[v],
-                p1_level_gain[op1_eg_d1l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff[
+            if (op1_eg_stage[v] == 4u)
+                op1_eg_level[v] = d2;
+            if (op1_eg_stage[v] == 6u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[
                     (op1_eg_mode[voice_part[v]] == 2u) ? op1_eg_d1_eff[v] : op1_eg_d2_eff[v]],
-                    op1_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op1_eg_d1l[voice_part[v]]] >= op1_eg_level[v]
-                    ? op1_eg_level[v] >= p1_level_gain[op1_eg_d1l[voice_part[v]]] - 8
-                    : op1_eg_level[v] <= p1_level_gain[op1_eg_d1l[voice_part[v]]] + 8) {
-                op1_eg_level[v] = p1_level_gain[op1_eg_d1l[voice_part[v]]]; op1_eg_stage[v] = 7u;
+                    op1_velrate_cv_x[v] << 1);
+                op1_eg_level[v] = p1_onepole(op1_eg_level[v], d1, coeff);
+                if ((!op1_eg_flat[v] && (d1 >= op1_eg_level[v]
+                         ? op1_eg_level[v] >= d1 - 8
+                         : op1_eg_level[v] <= d1 + 8))) {
+                    op1_eg_level[v] = d1; op1_eg_stage[v] = 7u;
+                    op1_eg_progress[v] = 0u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                } else if (op1_eg_flat[v] &&
+                           (op1_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_eg_level[v] = d1; op1_eg_stage[v] = 7u;
+                    op1_eg_progress[v] = 0u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op1_eg_stage[v] == 7u) {
-            op1_eg_level[v] = p1_onepole(op1_eg_level[v],
-                p1_level_gain[op1_eg_d2l[voice_part[v]]],
-                p1_q16_mul(p1_rate_coeff_r3[op1_eg_d2_eff[v]],
-                           op1_velrate_cv_x[v] << 1));
-            if (p1_level_gain[op1_eg_d2l[voice_part[v]]] >= op1_eg_level[v]
-                    ? op1_eg_level[v] >= p1_level_gain[op1_eg_d2l[voice_part[v]]] - 8
-                    : op1_eg_level[v] <= p1_level_gain[op1_eg_d2l[voice_part[v]]] + 8) {
-                op1_eg_level[v] = p1_level_gain[op1_eg_d2l[voice_part[v]]]; op1_eg_stage[v] = 6u;
+            if (op1_eg_stage[v] == 7u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op1_eg_d2_eff[v]],
+                                                 op1_velrate_cv_x[v] << 1);
+                op1_eg_level[v] = p1_onepole(op1_eg_level[v], d2, coeff);
+                if ((!op1_eg_flat[v] && (d2 >= op1_eg_level[v]
+                         ? op1_eg_level[v] >= d2 - 8
+                         : op1_eg_level[v] <= d2 + 8))) {
+                    op1_eg_level[v] = d2; op1_eg_stage[v] = 6u;
+                    op1_eg_progress[v] = 0u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                } else if (op1_eg_flat[v] &&
+                           (op1_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_eg_level[v] = d2; op1_eg_stage[v] = 6u;
+                    op1_eg_progress[v] = 0u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                }
             }
-        }
-        if (op1_eg_stage[v] == 5u) {
-            op1_eg_level[v] = p1_onepole(op1_eg_level[v], 0,
-                p1_q16_mul(p1_rate_coeff[op1_eg_rel_eff[v]],
-                           op1_velrate_cv_x[v] << 1));
-            if (op1_eg_level[v] < 8) op1_eg_level[v] = 0;
+            if (op1_eg_stage[v] == 5u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_rel_eff[v]],
+                                                 op1_velrate_cv_x[v] << 1);
+                op1_eg_level[v] = p1_onepole(op1_eg_level[v], 0, coeff);
+                if ((!op1_eg_flat[v] && op1_eg_level[v] <= 8)) {
+                    op1_eg_level[v] = 0;
+                } else if (op1_eg_flat[v] &&
+                           (op1_eg_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_eg_level[v] = 0;
+                }
+            }
         }
         op1_eg_cv_x[v] = op1_eg_level[v];
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
@@ -11339,82 +12327,147 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            op1_fbenv_stage[v] = 0u; op1_fbenv_level[v] = 0 * (1 > 0 ? 1 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (op1_fbenv_stage[v] == 4u && op1_fbenv_mode[voice_part[v]] != 0u) {
-                op1_fbenv_stage[v] = 0u; op1_fbenv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            const int32_t t1 = (int32_t)op1_fbenv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)op1_fbenv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)op1_fbenv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)op1_fbenv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)op1_fbenv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                op1_fbenv_stage[v] = 0u;
+                op1_fbenv_level[v] = 0 * scale;
+                op1_fbenv_frac[v] = 0;
+                op1_fbenv_progress[v] = 0u;
+                op1_fbenv_flat[v] = op1_fbenv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (op1_fbenv_stage[v] != 4u) {
-            op1_fbenv_stage[v] = 4u;
-        }
-        if (op1_fbenv_stage[v] == 0u) {
-            op1_fbenv_level[v] = p1_onepole(op1_fbenv_level[v], op1_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_fbenv_r1_eff[v]]);
-            if (op1_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_fbenv_level[v]
-                    ? op1_fbenv_level[v] >= op1_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_fbenv_level[v] <= op1_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_fbenv_level[v] = op1_fbenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1); op1_fbenv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (op1_fbenv_stage[v] == 4u && mode != 0u) {
+                    op1_fbenv_stage[v] = 0u; op1_fbenv_level[v] = 0;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (op1_fbenv_stage[v] != 4u) {
+                op1_fbenv_stage[v] = 4u;
+                op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (op1_fbenv_stage[v] == 1u) {
-            op1_fbenv_level[v] = p1_onepole(op1_fbenv_level[v], op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_fbenv_r2_eff[v]]);
-            if (op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_fbenv_level[v]
-                    ? op1_fbenv_level[v] >= op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_fbenv_level[v] <= op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_fbenv_level[v] = op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op1_fbenv_stage[v] = 2u;
+            if (op1_fbenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r1_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t1, coeff,
+                                                 &op1_fbenv_frac[v]);
+                if ((!op1_fbenv_flat[v] && (t1 >= op1_fbenv_level[v]
+                         ? op1_fbenv_level[v] >= t1 - 8 * scale
+                         : op1_fbenv_level[v] <= t1 + 8 * scale))) {
+                    op1_fbenv_level[v] = t1; op1_fbenv_stage[v] = 1u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                } else if (op1_fbenv_flat[v] && (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_fbenv_level[v] = t1; op1_fbenv_stage[v] = 1u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (op1_fbenv_stage[v] == 2u) {
-            op1_fbenv_level[v] = p1_onepole(op1_fbenv_level[v], op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_fbenv_r3_eff[v]]);
-            if (op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_fbenv_level[v]
-                    ? op1_fbenv_level[v] >= op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_fbenv_level[v] <= op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_fbenv_level[v] = op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-                if (op1_fbenv_mode[voice_part[v]] == 0u)
-                    op1_fbenv_stage[v] = 4u;
-                else if (op1_fbenv_mode[voice_part[v]] == 1u)
-                    op1_fbenv_stage[v] = 3u;
-                else
-                    op1_fbenv_stage[v] = 5u;
+            if (op1_fbenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r2_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t2, coeff,
+                                                 &op1_fbenv_frac[v]);
+                if ((!op1_fbenv_flat[v] && (t2 >= op1_fbenv_level[v]
+                         ? op1_fbenv_level[v] >= t2 - 8 * scale
+                         : op1_fbenv_level[v] <= t2 + 8 * scale))) {
+                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 2u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
+                } else if (op1_fbenv_flat[v] && (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 2u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op1_fbenv_stage[v] == 3u)
-            op1_fbenv_level[v] = op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-        if (op1_fbenv_stage[v] == 5u) {
-            op1_fbenv_level[v] = p1_onepole(op1_fbenv_level[v], op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[(op1_fbenv_mode[voice_part[v]] == 2u) ? op1_fbenv_r2_eff[v] : op1_fbenv_r3_eff[v]]);
-            if (op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_fbenv_level[v]
-                    ? op1_fbenv_level[v] >= op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_fbenv_level[v] <= op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_fbenv_level[v] = op1_fbenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op1_fbenv_stage[v] = 6u;
+            if (op1_fbenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r3_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t3, coeff,
+                                                 &op1_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_fbenv_flat[v] && (t3 >= op1_fbenv_level[v]
+                        ? op1_fbenv_level[v] >= t3 - 8 * scale
+                        : op1_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op1_fbenv_flat[v] &&
+                         (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_fbenv_level[v] = t3;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        op1_fbenv_stage[v] = 4u;
+                        op1_fbenv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op1_fbenv_stage[v] = 3u;
+                    } else {
+                        op1_fbenv_stage[v] = 5u;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op1_fbenv_stage[v] == 6u) {
-            op1_fbenv_level[v] = p1_onepole(op1_fbenv_level[v], op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_fbenv_r3_eff[v]]);
-            if (op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_fbenv_level[v]
-                    ? op1_fbenv_level[v] >= op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_fbenv_level[v] <= op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_fbenv_level[v] = op1_fbenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1); op1_fbenv_stage[v] = 5u;
+            if (op1_fbenv_stage[v] == 3u)
+                op1_fbenv_level[v] = t3;
+            if (op1_fbenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op1_fbenv_r2_eff[v]
+                                                                 : op1_fbenv_r3_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t2, coeff,
+                                                 &op1_fbenv_frac[v]);
+                if ((!op1_fbenv_flat[v] && (t2 >= op1_fbenv_level[v]
+                         ? op1_fbenv_level[v] >= t2 - 8 * scale
+                         : op1_fbenv_level[v] <= t2 + 8 * scale))) {
+                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 6u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
+                } else if (op1_fbenv_flat[v] && (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 6u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op1_fbenv_stage[v] == 4u) {
-            op1_fbenv_level[v] = p1_onepole(op1_fbenv_level[v], op1_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_fbenv_r4_eff[v]]);
-            if (op1_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_fbenv_level[v]
-                    ? op1_fbenv_level[v] >= op1_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_fbenv_level[v] <= op1_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1))
-                op1_fbenv_level[v] = op1_fbenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1);
+            if (op1_fbenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r3_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t3, coeff,
+                                                 &op1_fbenv_frac[v]);
+                if ((!op1_fbenv_flat[v] && (t3 >= op1_fbenv_level[v]
+                         ? op1_fbenv_level[v] >= t3 - 8 * scale
+                         : op1_fbenv_level[v] <= t3 + 8 * scale))) {
+                    op1_fbenv_level[v] = t3; op1_fbenv_stage[v] = 5u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                } else if (op1_fbenv_flat[v] && (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_fbenv_level[v] = t3; op1_fbenv_stage[v] = 5u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (op1_fbenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r4_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], rl, coeff,
+                                                 &op1_fbenv_frac[v]);
+                if ((!op1_fbenv_flat[v] && (rl >= op1_fbenv_level[v]
+                         ? op1_fbenv_level[v] >= rl - 8 * scale
+                         : op1_fbenv_level[v] <= rl + 8 * scale))) {
+                    op1_fbenv_level[v] = rl;
+                } else if (op1_fbenv_flat[v] &&
+                           (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_fbenv_level[v] = rl;
+                }
+            }
         }
         op1_fbenv_cv_x[v] = op1_fbenv_on[voice_part[v]] ? op1_fbenv_level[v] / (1 > 0 ? 1 : 1) : 0;
         op1_fbenv_active_x[v] = op1_fbenv_on[voice_part[v]] ? 1 : 0;
@@ -11477,82 +12530,147 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Modulation envelope (control rate). Starts at the `start` input, which is a
            zero offset when it is unconnected and the target knob when it is wired, then
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
-           release level. The one-pole is concave rising and convex falling. Stages: 0 to
-           l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop down. No local
-           declarations, because the body is inlined once per instance. */
-        if (voice_trig[v]) {
-            op1_specenv_stage[v] = 0u; op1_specenv_level[v] = op1_morphbase_out_x[v] * (1 > 0 ? 1 : 1);
-        }
-        if (voice_gate[v]) {
-            /* A fresh gate after a gate-off release restarts the attack. Mode 0
-             * releases after decay2 with the gate still high, so it must not restart
-             * itself every sample. */
-            if (op1_specenv_stage[v] == 4u && op1_specenv_mode[voice_part[v]] != 0u) {
-                op1_specenv_stage[v] = 0u; op1_specenv_level[v] = 0;
+           release level. The one-pole is concave rising and convex falling, and keeps a
+           fractional remainder so a 0..99 target moves at the rate's real speed.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
+           down. A stage whose target equals its starting level holds for four one-pole
+           time constants instead of finishing on the first block, so equal levels make
+           a rate-controlled flat stage. */
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            const int32_t t1 = (int32_t)op1_specenv_l1[voice_part[v]] * scale;
+            const int32_t t2 = (int32_t)op1_specenv_l2[voice_part[v]] * scale;
+            const int32_t t3 = (int32_t)op1_specenv_l3[voice_part[v]] * scale;
+            const int32_t rl = (int32_t)op1_specenv_rell[voice_part[v]] * scale;
+            const uint32_t mode = (uint32_t)op1_specenv_mode[voice_part[v]];
+            const uint32_t hold = 262144u; /* four one-pole time constants */
+            if (voice_trig[v]) {
+                op1_specenv_stage[v] = 0u;
+                op1_specenv_level[v] = op1_morphbase_out_x[v] * scale;
+                op1_specenv_frac[v] = 0;
+                op1_specenv_progress[v] = 0u;
+                op1_specenv_flat[v] = op1_specenv_level[v] == t1 ? 1u : 0u;
             }
-        } else if (op1_specenv_stage[v] != 4u) {
-            op1_specenv_stage[v] = 4u;
-        }
-        if (op1_specenv_stage[v] == 0u) {
-            op1_specenv_level[v] = p1_onepole(op1_specenv_level[v], op1_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_specenv_r1_eff[v]]);
-            if (op1_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_specenv_level[v]
-                    ? op1_specenv_level[v] >= op1_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_specenv_level[v] <= op1_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_specenv_level[v] = op1_specenv_l1[voice_part[v]] * (1 > 0 ? 1 : 1); op1_specenv_stage[v] = 1u;
+            if (voice_gate[v]) {
+                /* A fresh gate after a gate-off release restarts the attack. Mode 0
+                 * releases after decay2 with the gate still high, so it must not restart
+                 * itself every sample. */
+                if (op1_specenv_stage[v] == 4u && mode != 0u) {
+                    op1_specenv_stage[v] = 0u; op1_specenv_level[v] = 0;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = t1 == 0 ? 1u : 0u;
+                }
+            } else if (op1_specenv_stage[v] != 4u) {
+                op1_specenv_stage[v] = 4u;
+                op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
             }
-        }
-        if (op1_specenv_stage[v] == 1u) {
-            op1_specenv_level[v] = p1_onepole(op1_specenv_level[v], op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_specenv_r2_eff[v]]);
-            if (op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_specenv_level[v]
-                    ? op1_specenv_level[v] >= op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_specenv_level[v] <= op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_specenv_level[v] = op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op1_specenv_stage[v] = 2u;
+            if (op1_specenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r1_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t1, coeff,
+                                                 &op1_specenv_frac[v]);
+                if ((!op1_specenv_flat[v] && (t1 >= op1_specenv_level[v]
+                         ? op1_specenv_level[v] >= t1 - 8 * scale
+                         : op1_specenv_level[v] <= t1 + 8 * scale))) {
+                    op1_specenv_level[v] = t1; op1_specenv_stage[v] = 1u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                } else if (op1_specenv_flat[v] && (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_specenv_level[v] = t1; op1_specenv_stage[v] = 1u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                }
             }
-        }
-        if (op1_specenv_stage[v] == 2u) {
-            op1_specenv_level[v] = p1_onepole(op1_specenv_level[v], op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_specenv_r3_eff[v]]);
-            if (op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_specenv_level[v]
-                    ? op1_specenv_level[v] >= op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_specenv_level[v] <= op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_specenv_level[v] = op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-                if (op1_specenv_mode[voice_part[v]] == 0u)
-                    op1_specenv_stage[v] = 4u;
-                else if (op1_specenv_mode[voice_part[v]] == 1u)
-                    op1_specenv_stage[v] = 3u;
-                else
-                    op1_specenv_stage[v] = 5u;
+            if (op1_specenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r2_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t2, coeff,
+                                                 &op1_specenv_frac[v]);
+                if ((!op1_specenv_flat[v] && (t2 >= op1_specenv_level[v]
+                         ? op1_specenv_level[v] >= t2 - 8 * scale
+                         : op1_specenv_level[v] <= t2 + 8 * scale))) {
+                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 2u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
+                } else if (op1_specenv_flat[v] && (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 2u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op1_specenv_stage[v] == 3u)
-            op1_specenv_level[v] = op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1);
-        if (op1_specenv_stage[v] == 5u) {
-            op1_specenv_level[v] = p1_onepole(op1_specenv_level[v], op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[(op1_specenv_mode[voice_part[v]] == 2u) ? op1_specenv_r2_eff[v] : op1_specenv_r3_eff[v]]);
-            if (op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_specenv_level[v]
-                    ? op1_specenv_level[v] >= op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_specenv_level[v] <= op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_specenv_level[v] = op1_specenv_l2[voice_part[v]] * (1 > 0 ? 1 : 1); op1_specenv_stage[v] = 6u;
+            if (op1_specenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r3_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t3, coeff,
+                                                 &op1_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_specenv_flat[v] && (t3 >= op1_specenv_level[v]
+                        ? op1_specenv_level[v] >= t3 - 8 * scale
+                        : op1_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op1_specenv_flat[v] &&
+                         (op1_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_specenv_level[v] = t3;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    if (mode == 0u) {
+                        op1_specenv_stage[v] = 4u;
+                        op1_specenv_flat[v] = t3 == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op1_specenv_stage[v] = 3u;
+                    } else {
+                        op1_specenv_stage[v] = 5u;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
             }
-        }
-        if (op1_specenv_stage[v] == 6u) {
-            op1_specenv_level[v] = p1_onepole(op1_specenv_level[v], op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_specenv_r3_eff[v]]);
-            if (op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_specenv_level[v]
-                    ? op1_specenv_level[v] >= op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_specenv_level[v] <= op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1)) {
-                op1_specenv_level[v] = op1_specenv_l3[voice_part[v]] * (1 > 0 ? 1 : 1); op1_specenv_stage[v] = 5u;
+            if (op1_specenv_stage[v] == 3u)
+                op1_specenv_level[v] = t3;
+            if (op1_specenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op1_specenv_r2_eff[v]
+                                                                 : op1_specenv_r3_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t2, coeff,
+                                                 &op1_specenv_frac[v]);
+                if ((!op1_specenv_flat[v] && (t2 >= op1_specenv_level[v]
+                         ? op1_specenv_level[v] >= t2 - 8 * scale
+                         : op1_specenv_level[v] <= t2 + 8 * scale))) {
+                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 6u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
+                } else if (op1_specenv_flat[v] && (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 6u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
+                }
             }
-        }
-        if (op1_specenv_stage[v] == 4u) {
-            op1_specenv_level[v] = p1_onepole(op1_specenv_level[v], op1_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1),
-                p1_rate_coeff[op1_specenv_r4_eff[v]]);
-            if (op1_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) >= op1_specenv_level[v]
-                    ? op1_specenv_level[v] >= op1_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) - 8 * (1 > 0 ? 1 : 1)
-                    : op1_specenv_level[v] <= op1_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1) + 8 * (1 > 0 ? 1 : 1))
-                op1_specenv_level[v] = op1_specenv_rell[voice_part[v]] * (1 > 0 ? 1 : 1);
+            if (op1_specenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r3_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t3, coeff,
+                                                 &op1_specenv_frac[v]);
+                if ((!op1_specenv_flat[v] && (t3 >= op1_specenv_level[v]
+                         ? op1_specenv_level[v] >= t3 - 8 * scale
+                         : op1_specenv_level[v] <= t3 + 8 * scale))) {
+                    op1_specenv_level[v] = t3; op1_specenv_stage[v] = 5u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                } else if (op1_specenv_flat[v] && (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_specenv_level[v] = t3; op1_specenv_stage[v] = 5u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                }
+            }
+            if (op1_specenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r4_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], rl, coeff,
+                                                 &op1_specenv_frac[v]);
+                if ((!op1_specenv_flat[v] && (rl >= op1_specenv_level[v]
+                         ? op1_specenv_level[v] >= rl - 8 * scale
+                         : op1_specenv_level[v] <= rl + 8 * scale))) {
+                    op1_specenv_level[v] = rl;
+                } else if (op1_specenv_flat[v] &&
+                           (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_specenv_level[v] = rl;
+                }
+            }
         }
         op1_specenv_cv_x[v] = op1_specenv_on[voice_part[v]] ? op1_specenv_level[v] / (1 > 0 ? 1 : 1) : op1_morphbase_out_x[v];
         op1_specenv_active_x[v] = op1_specenv_on[voice_part[v]] ? 1 : 0;

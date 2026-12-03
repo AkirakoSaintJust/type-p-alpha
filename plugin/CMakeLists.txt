@@ -221,6 +221,12 @@ target_include_directories(filter_envelope PRIVATE "${P1_GENERATED_DIR}")
 add_dependencies(filter_envelope p1_params)
 add_test(NAME filter_envelope COMMAND filter_envelope)
 
+add_executable(envelope_stages tests/envelope_stages.cpp)
+target_link_libraries(envelope_stages PRIVATE p1_engine)
+target_include_directories(envelope_stages PRIVATE "${P1_GENERATED_DIR}")
+add_dependencies(envelope_stages p1_params)
+add_test(NAME envelope_stages COMMAND envelope_stages)
+
 add_executable(phase_map tests/phase_map.cpp)
 target_link_libraries(phase_map PRIVATE p1_engine)
 target_include_directories(phase_map PRIVATE "${P1_GENERATED_DIR}")

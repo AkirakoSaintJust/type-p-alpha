@@ -40,6 +40,11 @@ already past the warm-up target, the warm-up is skipped and the surge takes over
 so a retrigger never eases down to half level first. With the warm-up at 99 the
 instant step only raises the level, so it cannot drop a sounding envelope.
 
+The decay, loop and release stages also treat a target equal to the current level
+as a flat stage: they hold for four one-pole time constants of that stage's rate.
+The warm-up and surge are exempt, so a retrigger at full level still decays
+instead of holding the attack.
+
 Modes:
 
 - **Sustain off:** the release starts at the end of decay2. A note-off earlier
@@ -81,10 +86,21 @@ the feedback amount.
 - **Loop1:** level2 to level3 at rate2, back at rate3.
 - **Loop2:** the same cycle with both directions at rate3.
 
+A stage whose target equals its starting level is a flat stage. It holds for four
+one-pole time constants of that stage's rate instead of finishing on the first
+control block, so equal levels make a rate-controlled flat segment. This applies
+to every level stage of the modulation and phase envelopes. The modulation
+envelope keeps a fractional one-pole remainder, so a 0..99 morph target moves at
+the rate's real speed instead of every slow rate collapsing to one unit per
+block.
+
 ## Curves
 
 - `p1_onepole` is concave on a rise and convex on a fall. All surge, decay, loop
   and release segments use it.
+- `p1_onepole_frac` is the same curve with the remainder carried between blocks.
+  The modulation envelope uses it so the 0..99 targets have usable rate
+  resolution; a stage change clears the remainder.
 - `p1_ease_in` is the new slow-start primitive for the warm-up: a squared progress
   over 0..65536, so the motion starts slowly and accelerates. It is the only new
   maths, and it is the convex rise the warm-up needs.
@@ -131,6 +147,9 @@ Old libraries are remapped, not rejected.
   move the signed feedback amount.
 - `pitch_envelope` covers the zero start, the slow first stage, sustain on and off,
   the release level, and the loop2 cycle between level2 and level3.
+- `envelope_stages` checks that an equal decay pair holds the decay1 stage, that a
+  flat morph attack holds, that the morph attack and release rates change the
+  level, and that note-off enters the release stage.
 - `preset_smoke` migrates a fabricated version 10 record, a version 12 record, a
   version 13 record and the intermediate version 14 record, covering the operator,
   pan, offset, filter and spectral envelope blocks in one chain. The version 13
@@ -152,13 +171,15 @@ Old libraries are remapped, not rejected.
 ### Filter envelope rate resolution
 
 The filter envelope's levels are 0..99 on the panel. The engine scales them by
-256 internally and divides the output back before the cutoff, because the
-one-pole enforces a minimum step of one unit. Without the scale, every slow
-rate finished in about 66 ms. The parameter values and the preset block are
-unchanged. The scale is an input on the `fenv` instance rather than a parameter,
-so the part record keeps its 981 parameters and the historical counts in
-`migratePartBank` still line up. (The current part block is 1,089 and preset version
-19 after the later slices.) `filter_envelope` checks that the
+256 internally and divides the output back before the cutoff. The scale was
+added when the one-pole forced a one-unit minimum step, so without it every slow
+rate finished in about 66 ms. The modulation envelope now carries a fractional
+remainder, which removes that floor, but the scale stays because the cutoff input
+and the historical tests are written in those units. The parameter values and the
+preset block are unchanged. The scale is an input on the `fenv` instance rather
+than a parameter, so the part record keeps its 981 parameters and the historical
+counts in `migratePartBank` still line up. (The current part block is 1,089 and
+preset version 22.) `filter_envelope` checks that the
 slowest rate is still moving after 100 blocks, that it has not snapped to the
 target after 1,000, that a fast rate is well advanced, and that 99 is instant.
 

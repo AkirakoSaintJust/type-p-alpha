@@ -7,12 +7,12 @@ field index in `state-fields.md`.
 | Type | Kind | File:Line | Fields | Description |
 | --- | --- | --- | ---: | --- |
 | `type_p_alpha_state` | typedef | `engine/gen/dsp.h:13` | 1 | The generated engine state. One instance per plugin instance. |
-| `type_p_alpha_init_entry` | typedef | `engine/gen/dsp.h:1784` | 1 |  |
+| `type_p_alpha_init_entry` | typedef | `engine/gen/dsp.h:1822` | 1 |  |
 | `type_p_alpha_state` | typedef | `engine/gen/type_p_alpha_dsp.c:13` | 1 | The generated engine state. One instance per plugin instance. |
-| `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:1836` | 1 |  |
-| `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4083` | 1 |  |
-| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:385` | 1 |  |
-| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:386` | 1 |  |
+| `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:1874` | 1 |  |
+| `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4121` | 1 |  |
+| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:400` | 1 |  |
+| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:401` | 1 |  |
 | `synth_midi_ctx` | typedef | `engine/runtime/synth_midi.h:20` | 1 |  |
 | `PhaseMapSnapshot` | struct | `plugin/engine/Engine.hpp:15` | 13 | The display view of one per-part phase map. It is a copy of the map pool geometry plus the newest voice's mapped phase, so the UI never reads the engine state directly. |
 | `Engine` | class | `plugin/engine/Engine.hpp:34` | 17 | One generated engine state behind a small C++ interface. There is no JUCE and no audio backend here, because the wrappers are the only place the host touches the generated C API. |
@@ -153,7 +153,7 @@ field index in `state-fields.md`.
 
 ### `type_p_alpha_state`
 
-`typedef` at `engine/gen/dsp.h:13` through line 1765.
+`typedef` at `engine/gen/dsp.h:13` through line 1803.
 
 The generated engine state. One instance per plugin instance.
 
@@ -163,7 +163,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_init_entry`
 
-`typedef` at `engine/gen/dsp.h:1784` through line 1784.
+`typedef` at `engine/gen/dsp.h:1822` through line 1822.
 
 Fields and enumerators:
 
@@ -171,7 +171,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_state`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:13` through line 1765.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:13` through line 1803.
 
 The generated engine state. One instance per plugin instance.
 
@@ -181,7 +181,7 @@ Fields and enumerators:
 
 ### `dsp_param`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:1836` through line 1837.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:1874` through line 1875.
 
 Fields and enumerators:
 
@@ -189,7 +189,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_slot_t`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:4083` through line 4083.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:4121` through line 4121.
 
 Fields and enumerators:
 
@@ -197,7 +197,7 @@ Fields and enumerators:
 
 ### `p1_fft_cfg`
 
-`typedef` at `engine/hal/p1_math.h:385` through line 385.
+`typedef` at `engine/hal/p1_math.h:400` through line 400.
 
 Fields and enumerators:
 
@@ -205,7 +205,7 @@ Fields and enumerators:
 
 ### `p1_fft_cpx`
 
-`typedef` at `engine/hal/p1_math.h:386` through line 386.
+`typedef` at `engine/hal/p1_math.h:401` through line 401.
 
 Fields and enumerators:
 

@@ -6,6 +6,7 @@ explains what each layer proves and how to run it.
 | CTest name | Executable | Source |
 | --- | --- | --- |
 | `engine_parity` | `engine_parity` | `plugin/tests/engine_parity.cpp` |
+| `envelope_stages` | `envelope_stages` | `plugin/tests/envelope_stages.cpp` |
 | `feedback_bipolar` | `feedback_bipolar` | `plugin/tests/feedback_bipolar.cpp` |
 | `feedback_envelope` | `feedback_envelope` | `plugin/tests/feedback_envelope.cpp` |
 | `filter_envelope` | `filter_envelope` | `plugin/tests/filter_envelope.cpp` |

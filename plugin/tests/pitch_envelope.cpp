@@ -118,7 +118,7 @@ int main()
         bool ok = setup(engine, 8192, 8192, 8192, 0, 1, 40);
         engine.noteOn(60, 100, 0);
         int32_t level = 0;
-        render(engine, 1, &level);
+        render(engine, 2, &level);
         check(ok && level > 0 && level < 8192,
               "the envelope starts at zero and moves toward level1");
         ok &= set_param(engine, "penv_r1.p0", 99);

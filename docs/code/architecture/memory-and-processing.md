@@ -39,8 +39,8 @@ It never shares memory with the audio callback.
 
 ## The generated state
 
-`engine/gen/dsp.h` declares one struct. Its size is **493,280 bytes** on the
-built Linux target (481.72 KiB). The field order is fixed by the generator and is
+`engine/gen/dsp.h` declares one struct. Its size is **496,928 bytes** on the
+built Linux target (485.28 KiB). The field order is fixed by the generator and is
 part of the ABI between the generated code and the engine API. The state starts
 with per-voice parameter and node fields, then adds the part-level routing and
 macro fields, the per-voice voice allocator fields, and finally the large
@@ -345,7 +345,7 @@ writes the base value exactly, which is why the at-rest tests are bit-exact.
 The audio thread does no allocation in the steady state. The allocations happen
 in the constructor and in `prepareToPlay`:
 
-- `Engine` allocates the 493,280-byte state once.
+- `Engine` allocates the 496,928-byte state once.
 - `RateBridge::prepare` resizes the ring and the 128 by 1,024 kernel.
 - `directBuffer_` is 32 stereo frames.
 - `scheduled_` reserves twice the host block size plus 16.

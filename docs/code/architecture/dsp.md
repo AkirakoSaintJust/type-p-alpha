@@ -219,8 +219,19 @@ warm or surge stage means the stage is off. The envelope stage numbers are:
 
 The exact generated stage logic is in the block comments at the operator
 envelope. The envelope level is a 0 to 99 panel level converted through
-`p1_level_gain`. The one-pole forces a minimum step of one LSB, so a slow
-envelope always reaches its target rather than stalling.
+`p1_level_gain`. The amplitude one-pole forces a minimum step of one LSB, so a
+slow envelope always reaches its target rather than stalling.
+
+A decay, loop or release stage whose target equals its starting level is a flat
+stage: it holds for four one-pole time constants of that stage's rate. The attack
+stages are exempt, so a retrigger at full level still decays. The modulation and
+phase envelopes use the same flat rule for every level stage.
+
+The modulation envelope's levels are target positions rather than Q15 gains, and
+some run over 0 to 99 (the morph envelope). It uses `p1_onepole_frac`, which
+carries the discarded fraction between control blocks, so a low rate still takes
+the time its coefficient implies instead of collapsing to one unit per block.
+Stage changes clear the remainder.
 
 ## The feedback envelope and LFO
 

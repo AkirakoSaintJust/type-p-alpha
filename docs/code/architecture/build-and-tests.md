@@ -97,6 +97,7 @@ The test targets are:
 | `operator_lfos` | `plugin/tests/operator_lfos.cpp` | the amplitude, feedback and frequency LFOs and their signs |
 | `lfo_fades` | `plugin/tests/lfo_fades.cpp` | the rate and depth fades, the shared time scale and the phase reset |
 | `filter_envelope` | `plugin/tests/filter_envelope.cpp` | the filter envelope rates, the absolute levels and the slowest rate |
+| `envelope_stages` | `plugin/tests/envelope_stages.cpp` | flat stages, the morph rates and the gated release |
 | `phase_map` | `plugin/tests/phase_map.cpp` | the phase-map geometry, locks, flips, reorder, drift, key and velocity follow, the protected mask and the CPU ratio |
 | `voice_alloc` | `plugin/tests/voice_alloc.cpp` | poly stealing, mono priority, two parts and the release tail |
 | `wavetable` | `plugin/tests/wavetable.cpp` | the 14-wave table, the analysis table, the base offsets and the checksums |

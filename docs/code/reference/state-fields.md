@@ -19,6 +19,8 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op1_eg_level` | `int32_t op1_eg_level[NVOICE];` |
 | `op1_eg_warm_start` | `int32_t op1_eg_warm_start[NVOICE];` |
 | `op1_eg_warm_progress` | `uint32_t op1_eg_warm_progress[NVOICE];` |
+| `op1_eg_progress` | `uint32_t op1_eg_progress[NVOICE];` |
+| `op1_eg_flat` | `uint32_t op1_eg_flat[NVOICE];` |
 | `op1_eg_warm_eff` | `uint32_t op1_eg_warm_eff[NVOICE];` |
 | `op1_eg_surge_eff` | `uint32_t op1_eg_surge_eff[NVOICE];` |
 | `op1_eg_d1_eff` | `uint32_t op1_eg_d1_eff[NVOICE];` |
@@ -41,6 +43,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op1_lfo_depth_macro` | `int32_t op1_lfo_depth_macro[NVOICE];` |
 | `op1_fbenv_stage` | `uint32_t op1_fbenv_stage[NVOICE];` |
 | `op1_fbenv_level` | `int32_t op1_fbenv_level[NVOICE];` |
+| `op1_fbenv_frac` | `int32_t op1_fbenv_frac[NVOICE];` |
+| `op1_fbenv_progress` | `uint32_t op1_fbenv_progress[NVOICE];` |
+| `op1_fbenv_flat` | `uint32_t op1_fbenv_flat[NVOICE];` |
 | `op1_fbenv_r1_eff` | `uint32_t op1_fbenv_r1_eff[NVOICE];` |
 | `op1_fbenv_r2_eff` | `uint32_t op1_fbenv_r2_eff[NVOICE];` |
 | `op1_fbenv_r3_eff` | `uint32_t op1_fbenv_r3_eff[NVOICE];` |
@@ -85,6 +90,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op1_d1_prev` | `int32_t op1_d1_prev[NVOICE];` |
 | `op1_specenv_stage` | `uint32_t op1_specenv_stage[NVOICE];` |
 | `op1_specenv_level` | `int32_t op1_specenv_level[NVOICE];` |
+| `op1_specenv_frac` | `int32_t op1_specenv_frac[NVOICE];` |
+| `op1_specenv_progress` | `uint32_t op1_specenv_progress[NVOICE];` |
+| `op1_specenv_flat` | `uint32_t op1_specenv_flat[NVOICE];` |
 | `op1_specenv_r1_eff` | `uint32_t op1_specenv_r1_eff[NVOICE];` |
 | `op1_specenv_r2_eff` | `uint32_t op1_specenv_r2_eff[NVOICE];` |
 | `op1_specenv_r3_eff` | `uint32_t op1_specenv_r3_eff[NVOICE];` |
@@ -117,6 +125,8 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op2_eg_level` | `int32_t op2_eg_level[NVOICE];` |
 | `op2_eg_warm_start` | `int32_t op2_eg_warm_start[NVOICE];` |
 | `op2_eg_warm_progress` | `uint32_t op2_eg_warm_progress[NVOICE];` |
+| `op2_eg_progress` | `uint32_t op2_eg_progress[NVOICE];` |
+| `op2_eg_flat` | `uint32_t op2_eg_flat[NVOICE];` |
 | `op2_eg_warm_eff` | `uint32_t op2_eg_warm_eff[NVOICE];` |
 | `op2_eg_surge_eff` | `uint32_t op2_eg_surge_eff[NVOICE];` |
 | `op2_eg_d1_eff` | `uint32_t op2_eg_d1_eff[NVOICE];` |
@@ -139,6 +149,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op2_lfo_depth_macro` | `int32_t op2_lfo_depth_macro[NVOICE];` |
 | `op2_fbenv_stage` | `uint32_t op2_fbenv_stage[NVOICE];` |
 | `op2_fbenv_level` | `int32_t op2_fbenv_level[NVOICE];` |
+| `op2_fbenv_frac` | `int32_t op2_fbenv_frac[NVOICE];` |
+| `op2_fbenv_progress` | `uint32_t op2_fbenv_progress[NVOICE];` |
+| `op2_fbenv_flat` | `uint32_t op2_fbenv_flat[NVOICE];` |
 | `op2_fbenv_r1_eff` | `uint32_t op2_fbenv_r1_eff[NVOICE];` |
 | `op2_fbenv_r2_eff` | `uint32_t op2_fbenv_r2_eff[NVOICE];` |
 | `op2_fbenv_r3_eff` | `uint32_t op2_fbenv_r3_eff[NVOICE];` |
@@ -183,6 +196,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op2_d1_prev` | `int32_t op2_d1_prev[NVOICE];` |
 | `op2_specenv_stage` | `uint32_t op2_specenv_stage[NVOICE];` |
 | `op2_specenv_level` | `int32_t op2_specenv_level[NVOICE];` |
+| `op2_specenv_frac` | `int32_t op2_specenv_frac[NVOICE];` |
+| `op2_specenv_progress` | `uint32_t op2_specenv_progress[NVOICE];` |
+| `op2_specenv_flat` | `uint32_t op2_specenv_flat[NVOICE];` |
 | `op2_specenv_r1_eff` | `uint32_t op2_specenv_r1_eff[NVOICE];` |
 | `op2_specenv_r2_eff` | `uint32_t op2_specenv_r2_eff[NVOICE];` |
 | `op2_specenv_r3_eff` | `uint32_t op2_specenv_r3_eff[NVOICE];` |
@@ -215,6 +231,8 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op3_eg_level` | `int32_t op3_eg_level[NVOICE];` |
 | `op3_eg_warm_start` | `int32_t op3_eg_warm_start[NVOICE];` |
 | `op3_eg_warm_progress` | `uint32_t op3_eg_warm_progress[NVOICE];` |
+| `op3_eg_progress` | `uint32_t op3_eg_progress[NVOICE];` |
+| `op3_eg_flat` | `uint32_t op3_eg_flat[NVOICE];` |
 | `op3_eg_warm_eff` | `uint32_t op3_eg_warm_eff[NVOICE];` |
 | `op3_eg_surge_eff` | `uint32_t op3_eg_surge_eff[NVOICE];` |
 | `op3_eg_d1_eff` | `uint32_t op3_eg_d1_eff[NVOICE];` |
@@ -237,6 +255,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op3_lfo_depth_macro` | `int32_t op3_lfo_depth_macro[NVOICE];` |
 | `op3_fbenv_stage` | `uint32_t op3_fbenv_stage[NVOICE];` |
 | `op3_fbenv_level` | `int32_t op3_fbenv_level[NVOICE];` |
+| `op3_fbenv_frac` | `int32_t op3_fbenv_frac[NVOICE];` |
+| `op3_fbenv_progress` | `uint32_t op3_fbenv_progress[NVOICE];` |
+| `op3_fbenv_flat` | `uint32_t op3_fbenv_flat[NVOICE];` |
 | `op3_fbenv_r1_eff` | `uint32_t op3_fbenv_r1_eff[NVOICE];` |
 | `op3_fbenv_r2_eff` | `uint32_t op3_fbenv_r2_eff[NVOICE];` |
 | `op3_fbenv_r3_eff` | `uint32_t op3_fbenv_r3_eff[NVOICE];` |
@@ -281,6 +302,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op3_d1_prev` | `int32_t op3_d1_prev[NVOICE];` |
 | `op3_specenv_stage` | `uint32_t op3_specenv_stage[NVOICE];` |
 | `op3_specenv_level` | `int32_t op3_specenv_level[NVOICE];` |
+| `op3_specenv_frac` | `int32_t op3_specenv_frac[NVOICE];` |
+| `op3_specenv_progress` | `uint32_t op3_specenv_progress[NVOICE];` |
+| `op3_specenv_flat` | `uint32_t op3_specenv_flat[NVOICE];` |
 | `op3_specenv_r1_eff` | `uint32_t op3_specenv_r1_eff[NVOICE];` |
 | `op3_specenv_r2_eff` | `uint32_t op3_specenv_r2_eff[NVOICE];` |
 | `op3_specenv_r3_eff` | `uint32_t op3_specenv_r3_eff[NVOICE];` |
@@ -313,6 +337,8 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_eg_level` | `int32_t op4_eg_level[NVOICE];` |
 | `op4_eg_warm_start` | `int32_t op4_eg_warm_start[NVOICE];` |
 | `op4_eg_warm_progress` | `uint32_t op4_eg_warm_progress[NVOICE];` |
+| `op4_eg_progress` | `uint32_t op4_eg_progress[NVOICE];` |
+| `op4_eg_flat` | `uint32_t op4_eg_flat[NVOICE];` |
 | `op4_eg_warm_eff` | `uint32_t op4_eg_warm_eff[NVOICE];` |
 | `op4_eg_surge_eff` | `uint32_t op4_eg_surge_eff[NVOICE];` |
 | `op4_eg_d1_eff` | `uint32_t op4_eg_d1_eff[NVOICE];` |
@@ -335,6 +361,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_lfo_depth_macro` | `int32_t op4_lfo_depth_macro[NVOICE];` |
 | `op4_fbenv_stage` | `uint32_t op4_fbenv_stage[NVOICE];` |
 | `op4_fbenv_level` | `int32_t op4_fbenv_level[NVOICE];` |
+| `op4_fbenv_frac` | `int32_t op4_fbenv_frac[NVOICE];` |
+| `op4_fbenv_progress` | `uint32_t op4_fbenv_progress[NVOICE];` |
+| `op4_fbenv_flat` | `uint32_t op4_fbenv_flat[NVOICE];` |
 | `op4_fbenv_r1_eff` | `uint32_t op4_fbenv_r1_eff[NVOICE];` |
 | `op4_fbenv_r2_eff` | `uint32_t op4_fbenv_r2_eff[NVOICE];` |
 | `op4_fbenv_r3_eff` | `uint32_t op4_fbenv_r3_eff[NVOICE];` |
@@ -379,6 +408,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_d1_prev` | `int32_t op4_d1_prev[NVOICE];` |
 | `op4_specenv_stage` | `uint32_t op4_specenv_stage[NVOICE];` |
 | `op4_specenv_level` | `int32_t op4_specenv_level[NVOICE];` |
+| `op4_specenv_frac` | `int32_t op4_specenv_frac[NVOICE];` |
+| `op4_specenv_progress` | `uint32_t op4_specenv_progress[NVOICE];` |
+| `op4_specenv_flat` | `uint32_t op4_specenv_flat[NVOICE];` |
 | `op4_specenv_r1_eff` | `uint32_t op4_specenv_r1_eff[NVOICE];` |
 | `op4_specenv_r2_eff` | `uint32_t op4_specenv_r2_eff[NVOICE];` |
 | `op4_specenv_r3_eff` | `uint32_t op4_specenv_r3_eff[NVOICE];` |
@@ -403,6 +435,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `d4_prev` | `int32_t d4_prev[NVOICE];` |
 | `penv_stage` | `uint32_t penv_stage[NVOICE];` |
 | `penv_level` | `int32_t penv_level[NVOICE];` |
+| `penv_frac` | `int32_t penv_frac[NVOICE];` |
+| `penv_progress` | `uint32_t penv_progress[NVOICE];` |
+| `penv_flat` | `uint32_t penv_flat[NVOICE];` |
 | `penv_r1_eff` | `uint32_t penv_r1_eff[NVOICE];` |
 | `penv_r2_eff` | `uint32_t penv_r2_eff[NVOICE];` |
 | `penv_r3_eff` | `uint32_t penv_r3_eff[NVOICE];` |
@@ -437,6 +472,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `lp_gate` | `int32_t lp_gate[NVOICE];` |
 | `fenv_stage` | `uint32_t fenv_stage[NVOICE];` |
 | `fenv_level` | `int32_t fenv_level[NVOICE];` |
+| `fenv_frac` | `int32_t fenv_frac[NVOICE];` |
+| `fenv_progress` | `uint32_t fenv_progress[NVOICE];` |
+| `fenv_flat` | `uint32_t fenv_flat[NVOICE];` |
 | `fenv_r1_eff` | `uint32_t fenv_r1_eff[NVOICE];` |
 | `fenv_r2_eff` | `uint32_t fenv_r2_eff[NVOICE];` |
 | `fenv_r3_eff` | `uint32_t fenv_r3_eff[NVOICE];` |
