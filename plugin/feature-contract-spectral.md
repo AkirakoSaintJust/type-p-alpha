@@ -37,7 +37,12 @@
   128, and the mod display zooms to the union of the two spans when a and b differ.
   The selection window composes with the group and the live or dead mask for both the
   springs and the freehand editor, and it is editor state, so it adds no manifest
-  parameters. A template load does not change the waveform, whilst the wave select, a
+  parameters. The freehand editor refuses a bar outside the window, group or mask.
+  `tilt` ramps its gain across the selected group, mask and window from the first
+  selected harmonic to the last: the start sits at `1 - amount` and the end at
+  `1 + amount`, so a window in one half still tilts across its own range instead of
+  pivoting on the whole 64-bar display. A template load does not change the waveform,
+  whilst the wave select, a
   spectrum paste, or the morph envelope switch or a morph LFO depth moved away from
   zero selects `spectrum`.
   The mode switch crossfades over 10 ms, a silent part commits a new spectrum at once

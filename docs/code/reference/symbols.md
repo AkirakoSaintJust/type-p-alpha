@@ -856,6 +856,7 @@ definition. An empty description means the declaration has no leading comment.
 | `failures` | global | `plugin/tests/engine_parity.cpp:25` | `int failures = 0` |  |
 | `kEngineNoteOn` | global | `plugin/tests/engine_render_reference.h:8` | `inline constexpr std::int32_t kEngineNoteOn[512] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0...` |  |
 | `kEngineRelease` | global | `plugin/tests/engine_render_reference.h:54` | `inline constexpr std::int32_t kEngineRelease[512] = { -130, -130, -126, -126, -119, -119, -116, -116, -109, -109, -10...` |  |
+| `failures` | global | `plugin/tests/envelope_stages.cpp:15` | `int failures = 0` |  |
 | `kPi` | global | `plugin/tests/feedback_bipolar.cpp:17` | `constexpr double kPi = 3.14159265358979323846` |  |
 | `kSampleRate` | global | `plugin/tests/feedback_bipolar.cpp:18` | `constexpr double kSampleRate = 48000.0` |  |
 | `kFundamental` | global | `plugin/tests/feedback_bipolar.cpp:19` | `constexpr double kFundamental = 261.6255653005986` |  |

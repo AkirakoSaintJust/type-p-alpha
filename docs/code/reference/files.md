@@ -44,7 +44,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
 | `plugin/juce/PagesOperators.cpp` | 314 | C++ | operator oscillator, envelope and LFO columns |
 | `plugin/juce/PagesPhase.cpp` | 565 | C++ | phase-map page, transfer-curve view and phase controls |
-| `plugin/juce/PagesSpectral.cpp` | 996 | C++ | spectral a/b editors, spectral modulation page and displays |
+| `plugin/juce/PagesSpectral.cpp` | 1011 | C++ | spectral a/b editors, spectral modulation page and displays |
 | `plugin/juce/PluginEditor.cpp` | 1955 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
 | `plugin/juce/PluginEditor.h` | 150 | C/C++ header | JUCE editor declaration and page state |
 | `plugin/juce/PluginProcessor.cpp` | 1290 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
@@ -61,6 +61,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/editor_snapshot.cpp` | 991 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_parity.cpp` | 507 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 48 kHz: note on at 60, velocity 100, then the release |
+| `plugin/tests/envelope_stages.cpp` | 167 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/feedback_bipolar.cpp` | 230 | C++ | Bipolar feedback: the positive half is the current path, the negative half is the square family with the same average, and the envelope level moves the signed feedback level toward or across zero |
 | `plugin/tests/feedback_envelope.cpp` | 256 | C++ | Feedback envelope: each operator's internal fbenv node adds a signed offset to that operator's signed feedback level |
 | `plugin/tests/filter_envelope.cpp` | 110 | C++ | Filter envelope rate response: the slow settings must stay slow |

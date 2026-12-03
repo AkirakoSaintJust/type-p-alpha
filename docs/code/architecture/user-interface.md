@@ -291,7 +291,9 @@ spectro pair that follows it. A
 `SpectrumRow` has 64 `P1SpectralBars`, the range select, the group select, the
 mask switch, the selection window, the `norm`, `to b` or `to a` buttons, copy and
 paste, and the `load spectrum template...` button. The bars support a freehand
-drag, a spring/tilt/formant gesture and a group edit. The analysis uses
+drag, a spring/tilt/formant gesture and a group edit. The selection window, group
+and live/dead mask all gate the freehand drag; `tilt` ramps across the first
+selected harmonic to the last. The analysis uses
 `analyseWaveTable` from `plugin/ui/SpectrumAnalysis.cpp`, which reads the mip-0
 wavetable and returns 64 harmonic magnitudes.
 

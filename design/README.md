@@ -414,7 +414,10 @@ template...` button, `norm`, `to b` or `to a`, copy and paste. The body holds th
 `formant` springs on the right, with the formant picker h1 to h64 beside the
 formant lever. The selection offers seven windows that follow the card's range,
 from the whole spectrum down to 16-harmonic blocks, and it gates the springs and
-the freehand editor. The four bands fit under the strip without a scroll.
+the freehand editor. The group and the live/dead mask compose with that window for
+the freehand drag as well as the springs. `tilt` ramps the gain across the first
+selected harmonic to the last, so a window in one half still tilts across its own
+range. The four bands fit under the strip without a scroll.
 The bars preview a spring curve from the levels at the start of the drag, and the
 release leaves the result in place.
 

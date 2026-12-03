@@ -535,6 +535,8 @@ private:
         const auto [first, last] = windowFor(selection_.getSelectedItemIndex());
         if (harmonic < first || harmonic > last)
             return false;
+        if (!groupHas(group_.getSelectedItemIndex(), harmonic))
+            return false;
         const int mask = mask_.index();
         if (mask == 2)
             return true;
@@ -569,17 +571,30 @@ private:
     {
         if (snapshot_.empty())
             return;
-        auto levels = snapshot_;
-        const double centre =
-            (static_cast<double>(levels.size()) - 1.0) * 0.5;
-        for (int i = 0; i < static_cast<int>(levels.size()); ++i) {
+        /* The ramp spans the selected group, mask and window from its first
+         * selected harmonic to its last, rather than pivoting on the whole
+         * 64-bar display. A window in the lower half therefore still tilts
+         * across its own range. */
+        int first = -1;
+        int last = -1;
+        for (int i = 0; i < static_cast<int>(snapshot_.size()); ++i) {
             if (!selected(i))
                 continue;
+            if (first < 0)
+                first = i;
+            last = i;
+        }
+        if (first < 0 || first == last)
+            return;
+        auto levels = snapshot_;
+        const double span = static_cast<double>(last - first);
+        for (int i = first; i <= last; ++i) {
+            if (!selected(i))
+                continue;
+            const double t = static_cast<double>(i - first) / span;
+            const double gain = 1.0 + amount * (2.0 * t - 1.0);
             levels[static_cast<std::size_t>(i)] = juce::jlimit(
-                0.0, 99.0,
-                levels[static_cast<std::size_t>(i)] *
-                    (1.0 + amount *
-                               (static_cast<double>(i) - centre) / centre));
+                0.0, 99.0, levels[static_cast<std::size_t>(i)] * gain);
         }
         bars_.setLevels(levels);
     }
