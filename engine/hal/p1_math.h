@@ -118,7 +118,7 @@ P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target,
 {
     int64_t d = ((int64_t)(target - level) * coeff) + *frac;
     int32_t u = (int32_t)(d >> 16);
-    *frac = (int32_t)(d - ((int64_t)u << 16));
+    *frac = (int32_t)(d - (int64_t)u * 65536);
     if (u == 0)
         return level;
     return p1_sat_add32(level, u);
