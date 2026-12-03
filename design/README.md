@@ -318,7 +318,9 @@ the rename, copy and paste row.
 The factory init patch puts both parts on MIDI channel 1 and every operator at
 level 85. Operators 2 to 4 are muted and part 2's level is 0, so the init sound is
 still operator 1's sine on part 1; unmuting an operator or raising part 2's
-level brings that prepared level into the mix.
+level brings that prepared level into the mix. A silent part does not allocate a
+voice, so part 2's channel does not halve part 1's polyphony until it is turned
+up.
 
 ### Part params
 

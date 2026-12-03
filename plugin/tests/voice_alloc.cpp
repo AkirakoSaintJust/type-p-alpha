@@ -73,9 +73,11 @@ int main()
     int gated = 0;
     bool notes[3] = {};
 
-    /* The factory patch puts both parts on channel 1. The allocation checks
-     * count each part, so keep part 2 on its own channel here. */
-    if (!set_param(engine, "channel.p1", 1))
+    /* The factory patch puts both parts on channel 1 and part 2's level at 0.
+     * The allocation checks count each part, so separate the channels and
+     * give part 2 a level. */
+    if (!set_param(engine, "channel.p1", 1) ||
+        !set_param(engine, "level.p1", 99))
         return 1;
 
     engine.reset();
@@ -218,6 +220,30 @@ int main()
         }
         check(minLevel > 1000,
               "a stolen poly voice attacks from the current level");
+    }
+
+    {
+        /* A silent part on the same channel does not take a voice from the
+         * audible part. */
+        engine.reset();
+        set_param(engine, "channel.p0", 0);
+        set_param(engine, "channel.p1", 0);
+        set_param(engine, "level.p1", 0);
+        for (int i = 0; i < 12; ++i)
+            engine.noteOn(static_cast<uint32_t>(48 + i), 100, 0);
+        int part0 = 0;
+        int part1 = 0;
+        for (int v = 0; v < kVoices; ++v) {
+            const auto* state = engine.state();
+            if (!state->voice_gate[v])
+                continue;
+            if (state->voice_part[v] == 0)
+                ++part0;
+            else
+                ++part1;
+        }
+        check(part0 == 12 && part1 == 0,
+              "a silent part does not allocate a voice");
     }
 
     std::printf("voices: %s\n", failures ? "FAILED" : "passed");

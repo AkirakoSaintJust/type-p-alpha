@@ -16586,6 +16586,9 @@ P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_
         if (part_channel[p] != -1 && channel != 0xFFFFFFFFu &&
             part_channel[p] != (int32_t)channel) continue;
         if (note < (uint32_t)part_low[p] || note > (uint32_t)part_high[p]) continue;
+        /* A silent part does not allocate a voice. Otherwise the shared
+         * pool loses a voice per part for a part that cannot be heard. */
+        if (part_level[p] == 0) continue;
         pan_env_trig[p] = 1;
         uint32_t m = (uint32_t)vm_mode[p];
         if (m == 1u) {

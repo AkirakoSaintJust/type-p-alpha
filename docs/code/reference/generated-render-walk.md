@@ -18,19 +18,19 @@ description of each generated node block.
 | `type_p_alpha_dsp_render_s` | 16557 | drive 32-sample blocks through pre, voices and post |
 | `type_p_alpha_dsp_reset_s` | 16567 | clear the voice and mono state |
 | `type_p_alpha_dsp_note_on_ch_s` | 16578 | part/channel routing, poly and mono allocation |
-| `type_p_alpha_dsp_note_on_s` | 16690 | omni note-on wrapper |
-| `type_p_alpha_dsp_note_off_ch_s` | 16695 | channel-aware release and mono fallback |
-| `type_p_alpha_dsp_note_off_s` | 16734 | omni note-off wrapper |
-| `type_p_alpha_dsp_all_notes_off_ch_s` | 16738 | per-channel panic |
-| `type_p_alpha_dsp_all_notes_off_s` | 16753 | global panic |
-| `type_p_alpha_dsp_set_bend_ch_q16_s` | 16757 | per-channel bend and note-derived increments |
-| `type_p_alpha_dsp_set_bend_q16_s` | 16773 | omni bend wrapper |
-| `type_p_alpha_dsp_lit_s` | 16777 | 27-note voice activity mask |
-| `type_p_alpha_dsp_quiet_s` | 16786 | gate test |
-| `type_p_alpha_dsp_set_param_s` | 16792 | clamped parameter write through the slot table |
-| `type_p_alpha_dsp_get_param_s` | 16800 | parameter read through the slot table |
-| `type_p_alpha_dsp_param_count` | 16804 | manifest parameter count |
-| `type_p_alpha_dsp_tap_s` | 16806 | per-channel tap buffer |
+| `type_p_alpha_dsp_note_on_s` | 16693 | omni note-on wrapper |
+| `type_p_alpha_dsp_note_off_ch_s` | 16698 | channel-aware release and mono fallback |
+| `type_p_alpha_dsp_note_off_s` | 16737 | omni note-off wrapper |
+| `type_p_alpha_dsp_all_notes_off_ch_s` | 16741 | per-channel panic |
+| `type_p_alpha_dsp_all_notes_off_s` | 16756 | global panic |
+| `type_p_alpha_dsp_set_bend_ch_q16_s` | 16760 | per-channel bend and note-derived increments |
+| `type_p_alpha_dsp_set_bend_q16_s` | 16776 | omni bend wrapper |
+| `type_p_alpha_dsp_lit_s` | 16780 | 27-note voice activity mask |
+| `type_p_alpha_dsp_quiet_s` | 16789 | gate test |
+| `type_p_alpha_dsp_set_param_s` | 16795 | clamped parameter write through the slot table |
+| `type_p_alpha_dsp_get_param_s` | 16803 | parameter read through the slot table |
+| `type_p_alpha_dsp_param_count` | 16807 | manifest parameter count |
+| `type_p_alpha_dsp_tap_s` | 16809 | per-channel tap buffer |
 
 ## Distinct block comments in the per-voice renderer
 

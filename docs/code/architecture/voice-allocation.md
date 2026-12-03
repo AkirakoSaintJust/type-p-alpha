@@ -58,11 +58,14 @@ allocator visits both parts:
 if (part_channel[p] != -1 && channel != 0xFFFFFFFFu &&
     part_channel[p] != (int32_t)channel) continue;
 if (note < part_low[p] || note > part_high[p]) continue;
+if (part_level[p] == 0) continue;
 ```
 
 A part channel of -1 is omni. A note below the low key or above the high key
-does not reach that part. If the note reaches both parts, each part gets its own
-voice. That is how a layered patch works.
+does not reach that part. A part at level 0 is silent and skipped, so a silent
+part on the same channel does not consume a voice from the audible part; turning
+its level up applies to the next note. If the note reaches two audible parts,
+each part gets its own voice. That is how a layered patch works.
 
 The note-off path computes a `part_match` table first and then applies it to both
 the mono and poly paths. A note-off on channel 3 therefore releases only the
