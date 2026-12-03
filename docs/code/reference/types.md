@@ -59,10 +59,10 @@ field index in `state-fields.md`.
 | `MaskRow` | class | `plugin/juce/PagesSpectral.cpp:179` | 2 |  |
 | `MorphEnvelopeCard` | class | `plugin/juce/PagesSpectral.cpp:231` | 5 |  |
 | `SpectrumRow` | class | `plugin/juce/PagesSpectral.cpp:319` | 23 |  |
-| `SpectraOperatorCard` | class | `plugin/juce/PagesSpectral.cpp:741` | 8 |  |
-| `SpectraModColumn` | class | `plugin/juce/PagesSpectral.cpp:815` | 8 |  |
-| `OperatorSpectraPage` | class | `plugin/juce/PagesSpectral.cpp:911` | 4 |  |
-| `OperatorSpectraModPage` | class | `plugin/juce/PagesSpectral.cpp:965` | 2 |  |
+| `SpectraOperatorCard` | class | `plugin/juce/PagesSpectral.cpp:739` | 8 |  |
+| `SpectraModColumn` | class | `plugin/juce/PagesSpectral.cpp:813` | 8 |  |
+| `OperatorSpectraPage` | class | `plugin/juce/PagesSpectral.cpp:909` | 4 |  |
+| `OperatorSpectraModPage` | class | `plugin/juce/PagesSpectral.cpp:963` | 2 |  |
 | `PatchButton` | class | `plugin/juce/PluginEditor.cpp:17` | 0 |  |
 | `SegmentButton` | class | `plugin/juce/PluginEditor.cpp:38` | 1 |  |
 | `PartChoiceButton` | class | `plugin/juce/PluginEditor.cpp:72` | 1 |  |
@@ -1106,7 +1106,7 @@ Methods:
 
 ### `SpectrumRow`
 
-`class` at `plugin/juce/PagesSpectral.cpp:319` through line 739.
+`class` at `plugin/juce/PagesSpectral.cpp:319` through line 737.
 
 Fields and enumerators:
 
@@ -1159,7 +1159,7 @@ Methods:
 
 ### `SpectraOperatorCard`
 
-`class` at `plugin/juce/PagesSpectral.cpp:741` through line 813.
+`class` at `plugin/juce/PagesSpectral.cpp:739` through line 811.
 
 Fields and enumerators:
 
@@ -1181,7 +1181,7 @@ Methods:
 
 ### `SpectraModColumn`
 
-`class` at `plugin/juce/PagesSpectral.cpp:815` through line 909.
+`class` at `plugin/juce/PagesSpectral.cpp:813` through line 907.
 
 Fields and enumerators:
 
@@ -1203,7 +1203,7 @@ Methods:
 
 ### `OperatorSpectraPage`
 
-`class` at `plugin/juce/PagesSpectral.cpp:911` through line 963.
+`class` at `plugin/juce/PagesSpectral.cpp:909` through line 961.
 
 Fields and enumerators:
 
@@ -1220,7 +1220,7 @@ Methods:
 
 ### `OperatorSpectraModPage`
 
-`class` at `plugin/juce/PagesSpectral.cpp:965` through line 997.
+`class` at `plugin/juce/PagesSpectral.cpp:963` through line 995.
 
 Fields and enumerators:
 

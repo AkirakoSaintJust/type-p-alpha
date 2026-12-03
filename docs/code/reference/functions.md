@@ -385,27 +385,27 @@ paths in depth.
 | `applyTilt` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:570` | `void applyTilt(double amount)` | Applies the tilt. |
 | `applyLevel` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:602` | `void applyLevel(double amount)` | Applies the level. |
 | `applyFormant` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:617` | `void applyFormant(double amount)` | Applies the formant. |
-| `normalise` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:639` | `void normalise()` | Runs the normalise step for the surrounding code. |
-| `copyToOther` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:652` | `void copyToOther()` | Copies the to other. |
-| `showTemplateMenu` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:665` | `void showTemplateMenu()` | Opens the template menu. |
-| `loadTemplate` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:680` | `void loadTemplate(int wave)` | Loads the template. |
-| `refreshLegend` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:691` | `void refreshLegend()` | Refreshes the legend display. |
-| `SpectraOperatorCard` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:743` | `SpectraOperatorCard(PluginEditor& editor, int op) : editor_(editor), op_(op), part_(editor.activePart()), header_( false, false, {}, [&ed = editor, op] { ed.copyOperator(op); },...` | Constructs the object. |
-| `resized` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:768` | `void resized() override` | Lays out the child components. |
-| `tick` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:781` | `void tick()` | Refreshes the live display state. |
-| `paint` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:792` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `SpectraModColumn` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:817` | `SpectraModColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_...` | Constructs the object. |
-| `resized` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:864` | `void resized() override` | Lays out the child components. |
-| `paint` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:878` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `tick` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:890` | `void tick()` | Refreshes the live display state. |
-| `OperatorSpectraPage` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:913` | `OperatorSpectraPage(PluginEditor& editor, bool a)` | Constructs the object. |
-| `resized` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:929` | `void resized() override` | Lays out the child components. |
-| `tick` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:950` | `void tick() override` | Refreshes the live display state. |
-| `OperatorSpectraModPage` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:967` | `explicit OperatorSpectraModPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:978` | `void resized() override` | Lays out the child components. |
-| `tick` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:988` | `void tick() override` | Refreshes the live display state. |
-| `makeOperatorSpectraPage` |  | `plugin/juce/PagesSpectral.cpp:1001` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
-| `makeOperatorSpectraModPage` |  | `plugin/juce/PagesSpectral.cpp:1006` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
+| `normalise` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:637` | `void normalise()` | Runs the normalise step for the surrounding code. |
+| `copyToOther` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:650` | `void copyToOther()` | Copies the to other. |
+| `showTemplateMenu` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:663` | `void showTemplateMenu()` | Opens the template menu. |
+| `loadTemplate` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:678` | `void loadTemplate(int wave)` | Loads the template. |
+| `refreshLegend` | SpectrumRow | `plugin/juce/PagesSpectral.cpp:689` | `void refreshLegend()` | Refreshes the legend display. |
+| `SpectraOperatorCard` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:741` | `SpectraOperatorCard(PluginEditor& editor, int op) : editor_(editor), op_(op), part_(editor.activePart()), header_( false, false, {}, [&ed = editor, op] { ed.copyOperator(op); },...` | Constructs the object. |
+| `resized` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:766` | `void resized() override` | Lays out the child components. |
+| `tick` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:779` | `void tick()` | Refreshes the live display state. |
+| `paint` | SpectraOperatorCard | `plugin/juce/PagesSpectral.cpp:790` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `SpectraModColumn` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:815` | `SpectraModColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_...` | Constructs the object. |
+| `resized` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:862` | `void resized() override` | Lays out the child components. |
+| `paint` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:876` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `tick` | SpectraModColumn | `plugin/juce/PagesSpectral.cpp:888` | `void tick()` | Refreshes the live display state. |
+| `OperatorSpectraPage` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:911` | `OperatorSpectraPage(PluginEditor& editor, bool a)` | Constructs the object. |
+| `resized` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:927` | `void resized() override` | Lays out the child components. |
+| `tick` | OperatorSpectraPage | `plugin/juce/PagesSpectral.cpp:948` | `void tick() override` | Refreshes the live display state. |
+| `OperatorSpectraModPage` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:965` | `explicit OperatorSpectraModPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
+| `resized` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:976` | `void resized() override` | Lays out the child components. |
+| `tick` | OperatorSpectraModPage | `plugin/juce/PagesSpectral.cpp:986` | `void tick() override` | Refreshes the live display state. |
+| `makeOperatorSpectraPage` |  | `plugin/juce/PagesSpectral.cpp:999` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
+| `makeOperatorSpectraModPage` |  | `plugin/juce/PagesSpectral.cpp:1004` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
 | `PatchButton` | PatchButton | `plugin/juce/PluginEditor.cpp:19` | `PatchButton() : juce::Button("multi-patch library...")` | Constructs the object. |
 | `paintButton` | PatchButton | `plugin/juce/PluginEditor.cpp:24` | `void paintButton(juce::Graphics& g, bool highlighted, bool) override` | Draws the button in its normal, highlighted and down states. |
 | `SegmentButton` | SegmentButton | `plugin/juce/PluginEditor.cpp:40` | `explicit SegmentButton(const juce::String& label) : juce::Button(label)` | Constructs the object. |
@@ -2305,49 +2305,49 @@ paths in depth.
   Applies the tilt.
 - `applyLevel` at line 602 through 615: `void applyLevel(double amount)`
   Applies the level.
-- `applyFormant` at line 617 through 637: `void applyFormant(double amount)`
+- `applyFormant` at line 617 through 635: `void applyFormant(double amount)`
   Applies the formant.
-- `normalise` at line 639 through 650: `void normalise()`
+- `normalise` at line 637 through 648: `void normalise()`
   Runs the normalise step for the surrounding code.
-- `copyToOther` at line 652 through 663: `void copyToOther()`
+- `copyToOther` at line 650 through 661: `void copyToOther()`
   Copies the to other.
-- `showTemplateMenu` at line 665 through 678: `void showTemplateMenu()`
+- `showTemplateMenu` at line 663 through 676: `void showTemplateMenu()`
   Opens the template menu.
-- `loadTemplate` at line 680 through 689: `void loadTemplate(int wave)`
+- `loadTemplate` at line 678 through 687: `void loadTemplate(int wave)`
   Loads the template.
-- `refreshLegend` at line 691 through 714: `void refreshLegend()`
+- `refreshLegend` at line 689 through 712: `void refreshLegend()`
   Refreshes the legend display.
-- `SpectraOperatorCard` at line 743 through 766: `SpectraOperatorCard(PluginEditor& editor, int op) : editor_(editor), op_(op), part_(editor.activePart()), header_( false, false, {}, [&ed = editor, op] { ed.copyOperator(op); }, [&ed = editor, op] { ed.pasteOperator(op); }, [&ed = editor, op] { return getParam(ed, params::opMute(op, ed.activePart())) > 0.5; }, [&ed = editor, op](bool muted) { setParam(ed, params::opMute(op, ed.activePart()), muted ? 1 : 0); }, true), osc_(editor, op, editor.activePart(), true)`
+- `SpectraOperatorCard` at line 741 through 764: `SpectraOperatorCard(PluginEditor& editor, int op) : editor_(editor), op_(op), part_(editor.activePart()), header_( false, false, {}, [&ed = editor, op] { ed.copyOperator(op); }, [&ed = editor, op] { ed.pasteOperator(op); }, [&ed = editor, op] { return getParam(ed, params::opMute(op, ed.activePart())) > 0.5; }, [&ed = editor, op](bool muted) { setParam(ed, params::opMute(op, ed.activePart()), muted ? 1 : 0); }, true), osc_(editor, op, editor.activePart(), true)`
   Constructs the object.
-- `resized` at line 768 through 779: `void resized() override`
+- `resized` at line 766 through 777: `void resized() override`
   Lays out the child components.
-- `tick` at line 781 through 790: `void tick()`
+- `tick` at line 779 through 788: `void tick()`
   Refreshes the live display state.
-- `paint` at line 792 through 802: `void paint(juce::Graphics& g) override`
+- `paint` at line 790 through 800: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `SpectraModColumn` at line 817 through 862: `SpectraModColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_, true), display_(editor.state(), spectrumIDs(op, part_, true), spectrumIDs(op, part_, false), params::opSpecMorph(op, part_), params::opSpecRangeA(op, part_), params::opSpecRangeB(op, part_), colour(tokens::purple), colour(tokens::pink)), env_(editor, op, part_), lfo_(editor, "morph lfo", params::opSpecLfoRate(op, part_), params::opLfoField(op, "spec_lfo", "on", part_), params::opLfoField(op, "spec_lfo", "sync", part_), params::opLfoField(op, "spec_lfo", "division", part_), params::opSpecLfoDepth(op, part_), params::opSpecLfoWave(op, part_), params::opSpecLfoMode(op, part_), params::opSpecLfoRateFade(op, part_), params::opSpecLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::spectrumLfo, [&ed = editor, op] { ensureSpectrumMode(ed, op, ed.activePart(), params::opSpecLfoDepth(op, ed.activePart())); }, true)`
+- `SpectraModColumn` at line 815 through 860: `SpectraModColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : editor_(editor), op_(op), part_(editor.activePart()), header_(false, false, {}, [this, onCopy] { onCopy(op_); }, [this, onPaste] { onPaste(op_); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part_, true), display_(editor.state(), spectrumIDs(op, part_, true), spectrumIDs(op, part_, false), params::opSpecMorph(op, part_), params::opSpecRangeA(op, part_), params::opSpecRangeB(op, part_), colour(tokens::purple), colour(tokens::pink)), env_(editor, op, part_), lfo_(editor, "morph lfo", params::opSpecLfoRate(op, part_), params::opLfoField(op, "spec_lfo", "on", part_), params::opLfoField(op, "spec_lfo", "sync", part_), params::opLfoField(op, "spec_lfo", "division", part_), params::opSpecLfoDepth(op, part_), params::opSpecLfoWave(op, part_), params::opSpecLfoMode(op, part_), params::opSpecLfoRateFade(op, part_), params::opSpecLfoDepthFade(op, part_), op, part_, PluginEditor::OperatorSection::spectrumLfo, [&ed = editor, op] { ensureSpectrumMode(ed, op, ed.activePart(), params::opSpecLfoDepth(op, ed.activePart())); }, true)`
   Constructs the object.
-- `resized` at line 864 through 876: `void resized() override`
+- `resized` at line 862 through 874: `void resized() override`
   Lays out the child components.
-- `paint` at line 878 through 888: `void paint(juce::Graphics& g) override`
+- `paint` at line 876 through 886: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `tick` at line 890 through 898: `void tick()`
+- `tick` at line 888 through 896: `void tick()`
   Refreshes the live display state.
-- `OperatorSpectraPage` at line 913 through 927: `OperatorSpectraPage(PluginEditor& editor, bool a)`
+- `OperatorSpectraPage` at line 911 through 925: `OperatorSpectraPage(PluginEditor& editor, bool a)`
   Constructs the object.
-- `resized` at line 929 through 948: `void resized() override`
+- `resized` at line 927 through 946: `void resized() override`
   Lays out the child components.
-- `tick` at line 950 through 956: `void tick() override`
+- `tick` at line 948 through 954: `void tick() override`
   Refreshes the live display state.
-- `OperatorSpectraModPage` at line 967 through 976: `explicit OperatorSpectraModPage(PluginEditor& editor) : editor_(editor)`
+- `OperatorSpectraModPage` at line 965 through 974: `explicit OperatorSpectraModPage(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 978 through 986: `void resized() override`
+- `resized` at line 976 through 984: `void resized() override`
   Lays out the child components.
-- `tick` at line 988 through 992: `void tick() override`
+- `tick` at line 986 through 990: `void tick() override`
   Refreshes the live display state.
-- `makeOperatorSpectraPage` at line 1001 through 1004: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
+- `makeOperatorSpectraPage` at line 999 through 1002: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
   Creates the operator spectra page.
-- `makeOperatorSpectraModPage` at line 1006 through 1009: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
+- `makeOperatorSpectraModPage` at line 1004 through 1007: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
   Creates the operator spectra mod page.
 
 ### `plugin/juce/PluginEditor.cpp`

@@ -44,7 +44,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
 | `plugin/juce/PagesOperators.cpp` | 314 | C++ | operator oscillator, envelope and LFO columns |
 | `plugin/juce/PagesPhase.cpp` | 565 | C++ | phase-map page, transfer-curve view and phase controls |
-| `plugin/juce/PagesSpectral.cpp` | 1011 | C++ | spectral a/b editors, spectral modulation page and displays |
+| `plugin/juce/PagesSpectral.cpp` | 1009 | C++ | spectral a/b editors, spectral modulation page and displays |
 | `plugin/juce/PluginEditor.cpp` | 1955 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
 | `plugin/juce/PluginEditor.h` | 150 | C/C++ header | JUCE editor declaration and page state |
 | `plugin/juce/PluginProcessor.cpp` | 1290 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |

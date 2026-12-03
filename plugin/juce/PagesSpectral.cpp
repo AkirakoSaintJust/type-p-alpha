@@ -620,12 +620,10 @@ private:
             return;
         auto levels = snapshot_;
         const int formantCentre = centre_.getSelectedItemIndex() + 1;
-        const auto [winFirst, winLast] =
-            windowFor(selection_.getSelectedItemIndex());
         for (int i = 0; i < static_cast<int>(levels.size()); ++i) {
-            const int h = firstHarmonic() + i;
-            if (h < winFirst || h > winLast)
+            if (!selected(i))
                 continue;
+            const int h = firstHarmonic() + i;
             levels[static_cast<std::size_t>(i)] = juce::jlimit(
                 0.0, 99.0,
                 levels[static_cast<std::size_t>(i)] +
