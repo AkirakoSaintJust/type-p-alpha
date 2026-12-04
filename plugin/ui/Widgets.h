@@ -219,7 +219,9 @@ public:
 
 private:
     static constexpr int kWindow = 512;
-    static constexpr int kBars = 22;
+    static constexpr int kBars = 64;
+    static constexpr double kMinHz = 40.0;
+    static constexpr double kMaxHz = 20000.0;
     juce::dsp::FFT fft_{9};
     std::array<float, 1024> fftData_{};
     std::array<float, kWindow> window_{};

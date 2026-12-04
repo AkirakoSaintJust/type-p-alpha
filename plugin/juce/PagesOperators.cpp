@@ -107,17 +107,7 @@ public:
         : editor_(editor),
           op_(op),
           part_(editor.activePart()),
-          header_(false, false, {},
-                  [this, onCopy] { onCopy(op_); },
-                  [this, onPaste] { onPaste(op_); },
-                  [this] {
-                      return getParam(editor_, params::opMute(op_, part_)) > 0.5;
-                  },
-                  [this](bool muted) {
-                      setParam(editor_, params::opMute(op_, part_),
-                               muted ? 1 : 0);
-                  }),
-          osc_(editor, op, part_),
+          top_(editor, op, part_),
           ampLfo_(editor, "amp lfo", params::opTremRate(op, part_),
                   params::opLfoField(op, "trem", "on", part_),
                   params::opLfoField(op, "trem", "sync", part_),
@@ -139,8 +129,9 @@ public:
                        params::opFeedbackLfoDepthFade(op, part_), op, part_,
                        PluginEditor::OperatorSection::feedbackLfo)
     {
-        addAndMakeVisible(header_);
-        addAndMakeVisible(osc_);
+        (void)onCopy;
+        (void)onPaste;
+        addAndMakeVisible(top_);
         addAndMakeVisible(ampLfo_);
         addAndMakeVisible(feedbackLfo_);
     }
@@ -148,41 +139,31 @@ public:
     void resized() override
     {
         auto area = getLocalBounds().reduced(8);
-        header_.setBounds(area.removeFromTop(24));
-        area.removeFromTop(10);
-        osc_.setBounds(area.removeFromTop(84));
-        area.removeFromTop(20);
-        ampLfo_.setBounds(area.removeFromTop(200));
-        area.removeFromTop(20);
-        feedbackLfo_.setBounds(area.removeFromTop(200));
+        top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
+        area.removeFromTop(5);
+        const int lfoHeight = (area.getHeight() - 5) / 2;
+        ampLfo_.setBounds(area.removeFromTop(lfoHeight));
+        area.removeFromTop(5);
+        feedbackLfo_.setBounds(area);
     }
 
     void paint(juce::Graphics& g) override
     {
         g.fillAll(colour(tokens::bg));
-        const int algorithm = static_cast<int>(
-            std::lround(getParam(editor_, params::algorithm(part_))));
-        g.setFont(displayFont(tokens::textOperatorName));
-        g.setColour(colour(isCarrier(algorithm, op_) ? tokens::pink : tokens::white));
-        g.drawText("op" + juce::String(op_ + 1), 8, 10, 64, 20,
-                   juce::Justification::centredLeft, false);
     }
 
     void tick()
     {
-        osc_.tick();
-        header_.tick();
+        top_.tick();
         ampLfo_.tick();
         feedbackLfo_.tick();
-        repaint();
     }
 
 private:
     PluginEditor& editor_;
     int op_ = 0;
     int part_ = 0;
-    CardHeader header_;
-    OscillatorMiniCard osc_;
+    OperatorTop top_;
     LfoCard ampLfo_;
     LfoCard feedbackLfo_;
 };

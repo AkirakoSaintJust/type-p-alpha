@@ -1034,7 +1034,8 @@ void PluginEditor::applyAlgorithm(int algorithm)
         header_->tick();
 }
 
-void PluginEditor::showRenameDialog(bool part, int index)
+void PluginEditor::showRenameDialog(bool part, int index,
+                                    std::function<void()> returnTo)
 {
     const juce::String initial =
         part ? processor_.getPartName(index) : processor_.getPatchName();
@@ -1043,7 +1044,7 @@ void PluginEditor::showRenameDialog(bool part, int index)
     dialog_ = std::make_unique<p1::ui::P1Dialog>(
         part ? "rename part " + juce::String(index + 1) : "rename patch",
         std::move(body), 420, 190, juce::StringArray{"save", "cancel"},
-        [this, bodyPtr, part, index](int button) {
+        [this, bodyPtr, part, index, returnTo](int button) {
             if (button == 0) {
                 const juce::String text = bodyPtr->text();
                 if (part)
@@ -1053,8 +1054,14 @@ void PluginEditor::showRenameDialog(bool part, int index)
                 refreshNames();
             }
             closeDialog();
+            if (returnTo)
+                returnTo();
         },
-        [this] { closeDialog(); });
+        [this, returnTo] {
+            closeDialog();
+            if (returnTo)
+                returnTo();
+        });
     canvas_.addAndMakeVisible(*dialog_);
     dialog_->setBounds(0, 0, kWidth, kHeight);
     dialog_->toFront(true);
@@ -1135,12 +1142,12 @@ void PluginEditor::showSinglePartsBrowser()
             {"rename part 1",
              [this] {
                  closeDialog();
-                 showRenameDialog(true, 0);
+                 showRenameDialog(true, 0, [this] { showSinglePartsBrowser(); });
              }},
             {"rename part 2",
              [this] {
                  closeDialog();
-                 showRenameDialog(true, 1);
+                 showRenameDialog(true, 1, [this] { showSinglePartsBrowser(); });
              }},
             {"load part 1", [this, load] { load(0); }},
             {"load part 2", [this, load] { load(1); }},
@@ -1897,7 +1904,7 @@ void PluginEditor::showPatchBrowser()
             {"rename multi",
              [this] {
                  closeDialog();
-                 showRenameDialog(false, 0);
+                 showRenameDialog(false, 0, [this] { showPatchBrowser(); });
              }},
             {"load multi",
              [this, bodyPtr] {

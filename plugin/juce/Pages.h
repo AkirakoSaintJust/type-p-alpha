@@ -4,6 +4,7 @@
 #include <memory>
 
 #include "ParamIDs.h"
+#include "MacroTargets.h"
 #include "PluginEditor.h"
 
 namespace p1::ui {
@@ -244,6 +245,89 @@ private:
     ParamChoice wave_;
     std::unique_ptr<ParamKnob> morph_;
     bool fixedMode_ = false;
+};
+
+inline bool isCarrierOperator(int algorithm, int op)
+{
+    const auto& mask = p1::macros::kCarrierMasks[static_cast<std::size_t>(
+        juce::jlimit(0, 11, algorithm))];
+    return mask[static_cast<std::size_t>(juce::jlimit(0, 3, op))] != 0;
+}
+
+/* The operator heading, scope, spectrogram and full oscillator card shared by
+ * the phase, phase-envelope, phase-LFO, sync and LFO pages. */
+class OperatorTop : public juce::Component {
+public:
+    OperatorTop(PluginEditor& editor, int op, int part)
+        : editor_(editor),
+          op_(op),
+          part_(part),
+          header_(false, false, {},
+                  [this, op, &editor] { editor.copyOperator(op); },
+                  [this, op, &editor] { editor.pasteOperator(op); },
+                  [this] {
+                      return getParam(editor_, params::opMute(op_, part_)) > 0.5;
+                  },
+                  [this](bool muted) {
+                      setParam(editor_, params::opMute(op_, part_),
+                               muted ? 1 : 0);
+                  }),
+          osc_(editor, op, part)
+    {
+        addAndMakeVisible(header_);
+        addAndMakeVisible(scope_);
+        addAndMakeVisible(spectro_);
+        addAndMakeVisible(osc_);
+    }
+
+    static int preferredHeight() { return 212; }
+
+    void resized() override
+    {
+        auto area = getLocalBounds();
+        header_.setBounds(area.removeFromTop(24));
+        auto visual = area.removeFromTop(40);
+        const int half = (visual.getWidth() - 6) / 2;
+        scope_.setBounds(visual.removeFromLeft(half));
+        visual.removeFromLeft(6);
+        spectro_.setBounds(visual);
+        area.removeFromTop(6);
+        osc_.setBounds(area.removeFromTop(136));
+    }
+
+    void paint(juce::Graphics& g) override
+    {
+        const int algorithm = static_cast<int>(
+            std::lround(getParam(editor_, params::algorithm(part_))));
+        g.setFont(displayFont(tokens::textOperatorName));
+        g.setColour(colour(isCarrierOperator(algorithm, op_) ? tokens::pink
+                                                             : tokens::white));
+        /* Sit the name on the same horizontal centre line as the header
+           buttons, instead of letting its descenders run into the scope. */
+        g.drawText("op" + juce::String(op_ + 1), 8, 0, 120, 24,
+                   juce::Justification::centredLeft, false);
+    }
+
+    void tick()
+    {
+        editor_.processor().readTapScope(
+            op_ * 2 + part_, scratch_.data(), static_cast<int>(scratch_.size()));
+        scope_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
+        spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
+        header_.tick();
+        osc_.tick();
+        repaint();
+    }
+
+private:
+    PluginEditor& editor_;
+    int op_ = 0;
+    int part_ = 0;
+    CardHeader header_;
+    P1Scope scope_;
+    P1Spectro spectro_;
+    OscillatorCard osc_;
+    std::array<float, 512> scratch_{};
 };
 
 class OscillatorStrip : public juce::Component {
@@ -594,9 +678,14 @@ public:
         P1Card::resized();
         auto area = contentArea();
         auto bottom = area.removeFromBottom(tokens::choiceHeight);
-        const int rowHeight = compact_ ? 60 : 84;
-        auto row = area.withSizeKeepingCentre(
-            area.getWidth(), juce::jmin(rowHeight, area.getHeight()));
+        const int rowHeight =
+            (compact_ ? 60 : 84) + (absoluteReadout_ ? 12 : 0);
+        juce::Rectangle<int> row;
+        if (absoluteReadout_)
+            row = area.removeFromTop(juce::jmin(rowHeight, area.getHeight()));
+        else
+            row = area.withSizeKeepingCentre(
+                area.getWidth(), juce::jmin(rowHeight, area.getHeight()));
         const int cell = row.getWidth() / 4;
         rate_.setBounds(row.removeFromLeft(cell));
         division_.setBounds(rate_.getBounds());

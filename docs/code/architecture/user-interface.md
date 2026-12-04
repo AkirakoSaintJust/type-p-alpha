@@ -114,7 +114,7 @@ The output section is a `scope` and `spectro` segmented control. The two
 `P1Scope` and `P1Spectro` components share the same 330 by 50 area and one is
 visible at a time. The scope draws the last samples from the output
 `ScopeRing`. The spectrogram computes a 512-sample FFT with `juce::dsp::FFT` and
-draws 22 bars. The `volume` slider is `P1VolumeSlider`, which shows the fader
+draws 64 bars on a logarithmic 40 Hz to 20 kHz axis, with Hz labels along the bottom. The `volume` slider is `P1VolumeSlider`, which shows the fader
 position and the dB text from `VolumeLaw.h`.
 
 ## The toolbar
@@ -186,14 +186,17 @@ The stored value is not overwritten.
 
 ### Multi
 
-`PatchPage` has two `PartCard`s and one `VoiceMode` block. A part card has a
+`PatchPage` has two `PartCard`s, each with its own `VoiceMode` block underneath, so both parts can be edited side by side. A part card has a
 header with rename, copy, paste and mute, seven knobs (MIDI channel, keyzone
 start, keyzone end, tune, transpose, delay and bend), the level and pan sliders,
-a scope and a spectrogram. The scope and spectrogram read tap 8 and 9, the carrier
+a scope and a spectrogram. The scope takes the top two thirds of the remaining
+column and the spectrogram the bottom third, with the same side, pan and
+inter-widget margins. The scope and spectrogram read tap 8 and 9, the carrier
 sums for each part.
 
-`VoiceMode` has four mode buttons (`poly`, `mono`, `legato`, `unison`) and three
-knobs (`unison`, `detune`, `porta`). The legato and unison buttons toggle their
+Each `VoiceMode` card is titled `part 1 voice mode` or `part 2 voice mode`, has
+four mode buttons (`poly`, `mono`, `legato`, `unison`) and three knobs
+(`unison`, `detune`, `porta`). The legato and unison buttons toggle their
 parameters, and the knobs are disabled and dimmed when the part is poly.
 
 The factory patch puts both parts on MIDI channel 1 and every operator at level
@@ -241,14 +244,13 @@ sits directly underneath it. The envelope cards draw the `P1Envelope` graph.
 
 ### Operator LFOs
 
-`OperatorLfosPage` has four `OpLfoColumn`s. Each column has a small
-`OscillatorMiniCard` and the three 165px LFO cards: amplitude, feedback and
-frequency, with 16px gaps. The scope and spectro pair is gone, and the cards use
-the height for 44px dials. The frequency LFO has a `semi_lfo` display and
-reaches ±48 st. A green line under its depth knob shows the absolute ratio at
-the depth extreme including the operator detune, or the fixed Hz in fixed mode.
-The page is separate from the operator page so the LFO cards can hold their sync
-row.
+`OperatorLfosPage` has four `OpLfoColumn`s. Each column has the full operator
+top: the scope and spectrogram pair, the oscillator card and the amplitude and
+feedback LFO cards. The frequency LFO moved to `op sync`. The larger height lets
+the LFO cards keep 44px dials and their sync row. The frequency LFO has a
+`semi_lfo` display and reaches ±48 st; a green line under its depth knob shows
+the absolute ratio at the depth extreme including the operator detune, or the
+fixed Hz in fixed mode.
 
 Each LFO card has an on/off toggle in its header to the right of copy and paste.
 The LFO nodes gate their output when it is off, so the saved rate and depth stay

@@ -20,13 +20,6 @@ float rawValue(APVTS& state, const juce::String& id)
     return 0.0f;
 }
 
-bool isCarrier(int algorithm, int op)
-{
-    const auto& mask = p1::macros::kCarrierMasks[static_cast<std::size_t>(
-        juce::jlimit(0, 11, algorithm))];
-    return mask[static_cast<std::size_t>(juce::jlimit(0, 3, op))] != 0;
-}
-
 juce::String frequencyText(double hz)
 {
     if (hz <= 0.0)
@@ -38,7 +31,6 @@ juce::String frequencyText(double hz)
     return juce::String(hz / 1000.0, 2) + "kHz";
 }
 
-/* The absolute ratio or fixed frequency at the frequency LFO's depth extreme. */
 juce::String frequencyLfoAbsolute(PluginEditor& editor, int op, int part)
 {
     const double semitones =
@@ -61,80 +53,6 @@ juce::String freqEnvLevelText(PluginEditor& editor, int op, int part,
         return frequencyText(value / 65535.0 * 20000.0);
     return "x" + juce::String(value / 4096.0, 2);
 }
-
-/* The operator heading, scope, spectrogram and full oscillator card shared by
- * the phase, phase-envelope, phase-LFO and sync pages. */
-class OperatorTop : public juce::Component {
-public:
-    OperatorTop(PluginEditor& editor, int op, int part)
-        : editor_(editor),
-          op_(op),
-          part_(part),
-          header_(false, false, {},
-                  [this, op, &editor] { editor.copyOperator(op); },
-                  [this, op, &editor] { editor.pasteOperator(op); },
-                  [this] {
-                      return getParam(editor_, params::opMute(op_, part_)) > 0.5;
-                  },
-                  [this](bool muted) {
-                      setParam(editor_, params::opMute(op_, part_),
-                               muted ? 1 : 0);
-                  }),
-          osc_(editor, op, part)
-    {
-        addAndMakeVisible(header_);
-        addAndMakeVisible(scope_);
-        addAndMakeVisible(spectro_);
-        addAndMakeVisible(osc_);
-    }
-
-    static int preferredHeight() { return 216; }
-
-    void resized() override
-    {
-        auto area = getLocalBounds();
-        header_.setBounds(area.removeFromTop(24));
-        auto visual = area.removeFromTop(40);
-        const int half = (visual.getWidth() - 6) / 2;
-        scope_.setBounds(visual.removeFromLeft(half));
-        visual.removeFromLeft(6);
-        spectro_.setBounds(visual);
-        area.removeFromTop(6);
-        osc_.setBounds(area.removeFromTop(140));
-    }
-
-    void paint(juce::Graphics& g) override
-    {
-        const int algorithm = static_cast<int>(
-            std::lround(getParam(editor_, params::algorithm(part_))));
-        g.setFont(displayFont(tokens::textOperatorName));
-        g.setColour(colour(isCarrier(algorithm, op_) ? tokens::pink
-                                                      : tokens::white));
-        g.drawText("op" + juce::String(op_ + 1), 8, 10, 64, 20,
-                   juce::Justification::centredLeft, false);
-    }
-
-    void tick()
-    {
-        editor_.processor().readTapScope(
-            op_ * 2 + part_, scratch_.data(), static_cast<int>(scratch_.size()));
-        scope_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
-        spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
-        header_.tick();
-        osc_.tick();
-        repaint();
-    }
-
-private:
-    PluginEditor& editor_;
-    int op_ = 0;
-    int part_ = 0;
-    CardHeader header_;
-    P1Scope scope_;
-    P1Spectro spectro_;
-    OscillatorCard osc_;
-    std::array<float, 512> scratch_{};
-};
 
 /* The static parameter preview is the fallback until the part's map has been
  * seeded. Once the engine publishes one, the same plot uses the real composed
@@ -334,16 +252,16 @@ public:
                  }),
           on_(editor.state(), params::opPhase(op, "on", part), "on"),
           bp_(editor.state(), params::opPhase(op, "bp", part),
-              "breakpoint x", 22.0f, 10.0f),
+              "breakpoint x", 34.0f, 10.0f),
           segments_(editor.state(), params::opPhase(op, "segments", part),
-                    "segments", 22.0f, 10.0f),
+                    "segments", 34.0f, 10.0f),
           drift_(editor.state(), params::opPhase(op, "drift", part), "drift",
-                 22.0f, 10.0f),
+                 34.0f, 10.0f),
           driftRate_(editor.state(), params::opPhase(op, "drift_rate", part),
-                     "drift rate", 22.0f, 10.0f),
+                     "drift rate", 34.0f, 10.0f),
           driftDivision_(editor.state(),
                          params::opPhaseClock(op, "drift", "division", part),
-                         "d division", 22.0f, 10.0f),
+                         "d division", 34.0f, 10.0f),
           driftSync_(editor.state(),
                      params::opPhaseClock(op, "drift", "sync", part), "d sync")
     {
@@ -366,15 +284,14 @@ public:
         P1Card::resized();
         auto area = contentArea();
         area.removeFromTop(4);
-        auto row = area.removeFromTop(60);
+        auto row = area.removeFromTop(84);
         const int cell = row.getWidth() / 4;
         bp_.setBounds(row.removeFromLeft(cell));
         segments_.setBounds(row.removeFromLeft(cell));
         drift_.setBounds(row.removeFromLeft(cell));
         driftRate_.setBounds(row);
         driftDivision_.setBounds(driftRate_.getBounds());
-        area.removeFromTop(3);
-        auto syncRow = area.removeFromTop(18);
+        auto syncRow = area.removeFromBottom(18);
         driftSync_.setBounds(syncRow.removeFromLeft(86));
         const auto copy = headerCopyBounds();
         wipe_.setBounds(copy.getX() - 4 - 34, copy.getY(), 34,
@@ -414,21 +331,21 @@ public:
                  }),
           on_(editor.state(), params::opPhase(op, "random_on", part), "on"),
           flip_(editor.state(), params::opPhase(op, "flip", part), "flip",
-                22.0f, 10.0f),
+                36.0f, 10.0f),
           reorder_(editor.state(), params::opPhase(op, "reorder", part),
-                   "reorder", 22.0f, 10.0f),
+                   "reorder", 36.0f, 10.0f),
           jump_(editor.state(), params::opPhase(op, "jump", part),
-                "reord jump", 22.0f, 10.0f),
+                "reord jump", 36.0f, 10.0f),
           flipRate_(editor.state(), params::opPhase(op, "flip_rate", part),
-                    "flip rate", 22.0f, 10.0f),
+                    "flip rate", 36.0f, 10.0f),
           reorderRate_(editor.state(), params::opPhase(op, "reorder_rate", part),
-                       "reord rate", 22.0f, 10.0f),
+                       "reord rate", 36.0f, 10.0f),
           flipDivision_(editor.state(),
                         params::opPhaseClock(op, "flip", "division", part),
-                        "f division", 22.0f, 10.0f),
+                        "f division", 36.0f, 10.0f),
           reorderDivision_(editor.state(),
                            params::opPhaseClock(op, "reorder", "division", part),
-                           "r division", 22.0f, 10.0f),
+                           "r division", 36.0f, 10.0f),
           flipSync_(editor.state(),
                     params::opPhaseClock(op, "flip", "sync", part), "f sync"),
           reorderSync_(editor.state(),
@@ -457,23 +374,20 @@ public:
         P1Card::resized();
         auto area = contentArea();
         area.removeFromTop(4);
-        const int toggleWidth = 86;
-        auto toggles = area.removeFromRight(toggleWidth);
         const int cell = area.getWidth() / 3;
-        auto rows = area;
-        auto row1 = rows.removeFromTop(58);
+        auto row1 = area.removeFromTop(78);
         flip_.setBounds(row1.removeFromLeft(cell));
         reorder_.setBounds(row1.removeFromLeft(cell));
         jump_.setBounds(row1);
-        auto row2 = rows.removeFromTop(58);
+        auto row2 = area.removeFromTop(78);
         flipRate_.setBounds(row2.removeFromLeft(cell));
         reorderRate_.setBounds(row2.removeFromLeft(cell));
         flipDivision_.setBounds(flipRate_.getBounds());
         reorderDivision_.setBounds(reorderRate_.getBounds());
-        toggles.removeFromTop(10);
-        flipSync_.setBounds(toggles.removeFromTop(18));
-        toggles.removeFromTop(6);
-        reorderSync_.setBounds(toggles.removeFromTop(18));
+        auto syncRow = area.removeFromBottom(20);
+        const int half = syncRow.getWidth() / 2;
+        flipSync_.setBounds(syncRow.removeFromLeft(half));
+        reorderSync_.setBounds(syncRow.removeFromLeft(half));
         const auto copy = headerCopyBounds();
         wipe_.setBounds(copy.getX() - 4 - 34, copy.getY(), 34,
                         copy.getHeight());
@@ -542,22 +456,22 @@ public:
                 editor.state(), params::opPhaseEnv(
                                     op, i == 0 ? "r1" : i == 1 ? "r2" : "r3",
                                     part),
-                "r" + juce::String(i + 1), 18.0f);
+                "r" + juce::String(i + 1), 38.0f);
             addAndMakeVisible(*rates_[static_cast<std::size_t>(i)]);
         }
         rates_[3] = std::make_unique<ParamKnob>(
-            editor.state(), params::opPhaseEnv(op, "relr", part), "rr", 18.0f);
+            editor.state(), params::opPhaseEnv(op, "relr", part), "rr", 38.0f);
         addAndMakeVisible(*rates_[3]);
         for (int i = 0; i < 3; ++i) {
             levels_[static_cast<std::size_t>(i)] = std::make_unique<ParamKnob>(
                 editor.state(), params::opPhaseEnv(
                                     op, i == 0 ? "l1" : i == 1 ? "l2" : "l3",
                                     part),
-                "l" + juce::String(i + 1), 18.0f);
+                "l" + juce::String(i + 1), 38.0f);
             addAndMakeVisible(*levels_[static_cast<std::size_t>(i)]);
         }
         levels_[3] = std::make_unique<ParamKnob>(
-            editor.state(), params::opPhaseEnv(op, "rell", part), "rl", 18.0f);
+            editor.state(), params::opPhaseEnv(op, "rell", part), "rl", 38.0f);
         addAndMakeVisible(*levels_[3]);
         setHeaderTrailingWidth(48);
     }
@@ -566,14 +480,14 @@ public:
     {
         P1Card::resized();
         auto area = contentArea();
-        envView_.setBounds(area.removeFromTop(46));
+        envView_.setBounds(area.removeFromTop(120));
         area.removeFromTop(2);
-        auto rates = area.removeFromTop(54);
+        auto rates = area.removeFromTop(92);
         const int rateCell = rates.getWidth() / 4;
         for (auto& knob : rates_)
             knob->setBounds(rates.removeFromLeft(rateCell));
         area.removeFromTop(2);
-        auto levels = area.removeFromTop(54);
+        auto levels = area.removeFromTop(92);
         const int levelCell = levels.getWidth() / 4;
         for (auto& knob : levels_)
             knob->setBounds(levels.removeFromLeft(levelCell));
@@ -714,14 +628,14 @@ public:
     {
         P1Card::resized();
         auto area = contentArea();
-        envView_.setBounds(area.removeFromTop(46));
+        envView_.setBounds(area.removeFromTop(40));
         area.removeFromTop(2);
-        auto rates = area.removeFromTop(54);
+        auto rates = area.removeFromTop(50);
         const int rateCell = rates.getWidth() / 4;
         for (auto& knob : rates_)
             knob->setBounds(rates.removeFromLeft(rateCell));
         area.removeFromTop(2);
-        auto levels = area.removeFromTop(54);
+        auto levels = area.removeFromTop(50);
         const int levelCell = levels.getWidth() / 4;
         for (auto& knob : levels_)
             knob->setBounds(levels.removeFromLeft(levelCell));
@@ -776,9 +690,9 @@ public:
         auto area = getLocalBounds().reduced(8);
         top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
         area.removeFromTop(5);
-        map_.setBounds(area.removeFromTop(80));
+        map_.setBounds(area.removeFromTop(90));
         area.removeFromTop(5);
-        shape_.setBounds(area.removeFromTop(140));
+        shape_.setBounds(area.removeFromTop(150));
         area.removeFromTop(5);
         random_.setBounds(area);
     }
@@ -819,7 +733,7 @@ public:
         auto area = getLocalBounds().reduced(8);
         top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
         area.removeFromTop(5);
-        map_.setBounds(area.removeFromTop(80));
+        map_.setBounds(area.removeFromTop(90));
         area.removeFromTop(5);
         env_.setBounds(area);
     }
@@ -854,7 +768,7 @@ public:
                params::opPhaseLfo(op, "rate_fade", editor.activePart()),
                params::opPhaseLfo(op, "depth_fade", editor.activePart()), op,
                editor.activePart(), PluginEditor::OperatorSection::phaseLfo, {},
-               true, "bipolar")
+               false, "bipolar")
     {
         (void)onCopy;
         (void)onPaste;
@@ -868,9 +782,9 @@ public:
         auto area = getLocalBounds().reduced(8);
         top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
         area.removeFromTop(5);
-        map_.setBounds(area.removeFromTop(80));
+        map_.setBounds(area.removeFromTop(90));
         area.removeFromTop(5);
-        lfo_.setBounds(area.removeFromTop(200));
+        lfo_.setBounds(area.removeFromTop(300));
     }
 
     void tick()
@@ -924,11 +838,11 @@ public:
         auto area = getLocalBounds().reduced(8);
         top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
         area.removeFromTop(5);
-        sync_.setBounds(area.removeFromTop(96));
+        sync_.setBounds(area.removeFromTop(104));
         area.removeFromTop(5);
-        freqLfo_.setBounds(area.removeFromTop(130));
+        freqLfo_.setBounds(area.removeFromTop(150));
         area.removeFromTop(5);
-        freqEnv_.setBounds(area.removeFromTop(200));
+        freqEnv_.setBounds(area.removeFromTop(188));
     }
 
     void tick()

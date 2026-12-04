@@ -80,7 +80,8 @@ public:
     void reportLibrarySave(const LibrarySaveResult& result);
     void showAlgorithmPicker();
     void applyAlgorithm(int algorithm);
-    void showRenameDialog(bool part, int index);
+    void showRenameDialog(bool part, int index,
+                      std::function<void()> returnTo = {});
     void showRenameMacro(int index);
     void showSinglePartsBrowser();
     void exportLibrary();

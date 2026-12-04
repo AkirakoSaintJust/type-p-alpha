@@ -98,9 +98,12 @@ public:
         area.removeFromTop(2);
         pan_->setBounds(area.removeFromTop(30).reduced(4, 0));
         area.removeFromTop(4);
-        const int visualWidth = (area.getWidth() - 8) / 2;
-        scope_.setBounds(area.removeFromLeft(visualWidth));
-        area.removeFromLeft(8);
+        /* The scope takes two thirds of the remaining column and the
+         * spectrogram the bottom third, with a gap between them and the
+         * existing side and pan margins. */
+        const int scopeHeight = (area.getHeight() * 2) / 3;
+        scope_.setBounds(area.removeFromTop(scopeHeight));
+        area.removeFromTop(4);
         spectro_.setBounds(area);
     }
 
@@ -144,8 +147,8 @@ private:
 
 class VoiceMode : public juce::Component {
 public:
-    explicit VoiceMode(PluginEditor& editor)
-        : editor_(editor), part_(editor.activePart())
+    explicit VoiceMode(PluginEditor& editor, int part)
+        : editor_(editor), part_(part)
     {
         for (int i = 0; i < 4; ++i) {
             modes_[static_cast<size_t>(i)] =
@@ -193,7 +196,7 @@ public:
         g.fillAll(colour(tokens::bg));
         g.setFont(displayFont(tokens::textSectionTitle));
         g.setColour(colour(tokens::pink));
-        g.drawText("voice mode", 10, 4, 160, 18,
+        g.drawText("part " + juce::String(part_ + 1) + " voice mode", 10, 4, 220, 18,
                    juce::Justification::centredLeft, false);
     }
 
@@ -236,33 +239,38 @@ public:
             parts_[static_cast<size_t>(i)] = std::make_unique<PartCard>(
                 editor, i, editor.activePart() == i);
             addAndMakeVisible(*parts_[static_cast<size_t>(i)]);
+            voices_[static_cast<size_t>(i)] =
+                std::make_unique<VoiceMode>(editor, i);
+            addAndMakeVisible(*voices_[static_cast<size_t>(i)]);
         }
-        voice_ = std::make_unique<VoiceMode>(editor);
-        addAndMakeVisible(*voice_);
     }
 
     void resized() override
     {
         auto area = getLocalBounds();
-        auto parts = area.removeFromTop(550);
-        const int width = (parts.getWidth() - 10) / 2;
-        parts_[0]->setBounds(parts.removeFromLeft(width));
-        parts.removeFromLeft(10);
-        parts_[1]->setBounds(parts);
-        area.removeFromTop(10);
-        voice_->setBounds(area);
+        const int width = (area.getWidth() - 10) / 2;
+        auto left = area.removeFromLeft(width);
+        area.removeFromLeft(10);
+        auto right = area;
+        parts_[0]->setBounds(left.removeFromTop(545));
+        left.removeFromTop(8);
+        voices_[0]->setBounds(left);
+        parts_[1]->setBounds(right.removeFromTop(545));
+        right.removeFromTop(8);
+        voices_[1]->setBounds(right);
     }
 
     void tick() override
     {
         for (auto& part : parts_)
             part->tick();
-        voice_->tick();
+        for (auto& voice : voices_)
+            voice->tick();
     }
 
 private:
     std::array<std::unique_ptr<PartCard>, 2> parts_{};
-    std::unique_ptr<VoiceMode> voice_;
+    std::array<std::unique_ptr<VoiceMode>, 2> voices_{};
 };
 
 } // namespace

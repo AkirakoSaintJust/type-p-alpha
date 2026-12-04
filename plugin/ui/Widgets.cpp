@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <bit>
 #include <cmath>
+#include <utility>
 #include <vector>
 
 #include "CutoffLaw.h"
@@ -812,7 +813,7 @@ void P1TabBar::Tab::paintButton(juce::Graphics& g, bool highlighted, bool)
         /* The first tab keeps the original tail. Later tabs run 10px further
            left so the pink shape reads as one continuous tab, not a detached
            label. */
-        const float shift = index_ == 0 ? 0.0f : -10.0f;
+        const float shift = index_ == 0 ? 0.0f : -4.0f;
         juce::Path cut;
         cut.startNewSubPath(5.0f + shift, 0.0f);
         cut.lineTo(bounds.getWidth() - 12.0f, 0.0f);
@@ -983,10 +984,14 @@ P1Spectro::P1Spectro()
             0.5f - 0.5f * std::cos(juce::MathConstants<float>::twoPi *
                                   static_cast<float>(i) / 511.0f);
     }
+    /* A logarithmic frequency axis gives the low end more bars and reaches
+     * 20 kHz at the right edge. The FFT bin is 48 kHz / 512. */
+    const double ratio = kMaxHz / kMinHz;
     for (int i = 0; i < kBars; ++i) {
-        barBin_[static_cast<size_t>(i)] =
-            juce::jlimit(1, 220, 2 + static_cast<int>(
-                std::pow(static_cast<double>(i) / kBars, 2.0) * 210.0));
+        const double f =
+            kMinHz * std::pow(ratio, static_cast<double>(i) / (kBars - 1));
+        barBin_[static_cast<size_t>(i)] = juce::jlimit(
+            1, 255, static_cast<int>(std::lround(f / (48000.0 / 512.0))));
     }
 }
 
@@ -1009,6 +1014,9 @@ void P1Spectro::paint(juce::Graphics& g)
         fftData_[static_cast<size_t>(i)] =
             samples_[static_cast<size_t>(i)] * window_[static_cast<size_t>(i)];
     fft_.performFrequencyOnlyForwardTransform(fftData_.data());
+    const int labelHeight = getHeight() >= 28 ? 10 : 0;
+    const float barHeight =
+        static_cast<float>(getHeight() - labelHeight);
     const float barWidth = static_cast<float>(getWidth()) / kBars;
     for (int i = 0; i < kBars; ++i) {
         const int bin = barBin_[static_cast<size_t>(i)];
@@ -1017,16 +1025,31 @@ void P1Spectro::paint(juce::Graphics& g)
             magnitude = juce::jmax(magnitude, fftData_[static_cast<size_t>(k)]);
         magnitude = magnitude / 512.0f;
         /* The same 4x as the scope, because the operator level curve leaves
-           normal patches well below full scale. Lift the log argument to keep
-           the bars readable. The clamp keeps a loud spectrum at full height. */
+         * normal patches well below full scale. Lift the log argument to keep
+         * the bars readable. The clamp keeps a loud spectrum at full height. */
         const float level = juce::jlimit(
             0.04f, 1.0f, std::log10(1.0f + magnitude * 360.0f));
-        const float height =
-            level * (static_cast<float>(getHeight()) - 2.0f);
+        const float height = level * (barHeight - 1.0f);
         g.setColour(colour(i % 5 == 0 ? tokens::purple : tokens::pink));
-        g.fillRect(static_cast<float>(i) * barWidth + 1.0f,
-                   static_cast<float>(getHeight()) - height, barWidth - 2.0f,
+        g.fillRect(static_cast<float>(i) * barWidth + 0.5f,
+                   barHeight - height, juce::jmax(1.0f, barWidth - 1.0f),
                    height);
+    }
+    if (labelHeight > 0) {
+        g.setFont(uiFont(tokens::textLegend));
+        g.setColour(colour(tokens::dim));
+        const double logSpan = std::log(kMaxHz / kMinHz);
+        const auto xFor = [&](double hz) {
+            return static_cast<float>(
+                std::log(hz / kMinHz) / logSpan * getWidth());
+        };
+        const std::array<std::pair<double, const char*>, 3> labels{{
+            {100.0, "100"}, {1000.0, "1k"}, {10000.0, "10k"}}};
+        for (const auto& [hz, text] : labels) {
+            const float x = xFor(hz);
+            g.drawText(text, juce::roundToInt(x) - 16, getHeight() - labelHeight,
+                       32, labelHeight, juce::Justification::centred, false);
+        }
     }
 }
 
