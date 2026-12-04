@@ -23,11 +23,12 @@ where `the-path-to-the-plugin` is (at the risk of sounding redundant lol) the pa
 - Bipolar phase modulation feedback, with a dedicated LFO and envelope.
 - A set of 14 waveforms: the full OPL3 and OPZ/TX81z/DX11/V50 set, plus `rect tri` and `half square`, with the tables generated from formulas rather than copied from the chips.
 - An amplitude LFO over an amplitude envelope with attack warm-up, attack surge, two decay stages, a release stage, and eight modes (sustain off, sustain after decay2, three loop modes and the same loops through the release).
-- A pitch LFO for evolving PM timbres.
+- A pitch LFO and a pitch envelope for evolving PM timbres.
 - An additive spectral mode with two 64-harmonic tables, an LFO and envelope for morphing between them, and spectral controls inspired by the Kawai K5.
 - A rate fade and a depth fade on every LFO, so a tremolo, vibrato or morph can arrive after the note starts.
 - Phaseshaping for PWM and phase distortion.
 - Stochastic phaseshaping inspired by Xenakis.
+- Yamaha CSM-style oscillator sync.
 
 Parts contain:
 
@@ -73,6 +74,9 @@ Results so far seem to be fit for intent. I've been able to easily make rudiment
 13. Tempo sync for all 21 LFOs and the 12 stochastic phase clocks, with a per-item switch and 27 straight, dotted and triplet divisions. The tempo comes from the host, a MIDI clock or the manual BPM in the header.
 14. A ±48 st frequency LFO per operator, with a green absolute ratio or fixed-Hz readout under the depth knob.
 15. An on/off switch on every LFO, a fixed toggle under each compact wave selector, and action-grid footers for the part and multi-patch library popups. The phase map gathers its shape and event controls in one two-row `shape` card. The factory init patch leaves every envelope and LFO off and starts from operator 1's sine; operator 1's amplitude envelope stays active, and records saved before the LFO switches load with their LFOs on.
+16. Operator sync with a formant width shaper, inspired by Yamaha's CSM mode, plus a per-op frequency envelope for, for instance, formant shifts.
+17. Redefining the stochastic phaseshaping semantics.
+18. More envelope loop modes, and refining the rate behaviour so that flat stages aren't skipped.
 
 ## Empyrical stuff I'd like to try
 
