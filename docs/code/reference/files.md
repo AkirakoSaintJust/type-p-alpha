@@ -39,11 +39,11 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/CMakeLists.txt` | 215 | CMake | JUCE host, editor, pages and processor |
 | `plugin/juce/MacroLaw.h` | 61 | C/C++ header | macro source and destination laws and the target table view |
 | `plugin/juce/Pages.cpp` | 283 | C++ | patch settings page, part cards and voice mode |
-| `plugin/juce/Pages.h` | 737 | C/C++ header | shared page base, card frame and page factory declarations |
+| `plugin/juce/Pages.h` | 746 | C/C++ header | shared page base, card frame and page factory declarations |
 | `plugin/juce/PagesFxMod.cpp` | 871 | C++ | part filter, envelopes, follow and ring-modulation cards |
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
 | `plugin/juce/PagesOperators.cpp` | 249 | C++ | operator oscillator, envelope and LFO columns |
-| `plugin/juce/PagesPhase.cpp` | 923 | C++ | phase-map page, transfer-curve view and phase controls |
+| `plugin/juce/PagesPhase.cpp` | 924 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 1009 | C++ | spectral a/b editors, spectral modulation page and displays |
 | `plugin/juce/PluginEditor.cpp` | 2002 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
 | `plugin/juce/PluginEditor.h` | 157 | C/C++ header | JUCE editor declaration and page state |

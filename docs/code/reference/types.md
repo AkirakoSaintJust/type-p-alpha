@@ -28,12 +28,12 @@ field index in `state-fields.md`.
 | `InlineMuteSwitch` | class | `plugin/juce/Pages.h:55` | 2 |  |
 | `CardHeader` | class | `plugin/juce/Pages.h:96` | 7 |  |
 | `OscillatorCard` | class | `plugin/juce/Pages.h:154` | 12 |  |
-| `OperatorTop` | class | `plugin/juce/Pages.h:259` | 8 | The operator heading, scope, spectrogram and full oscillator card shared by the phase, phase-envelope, phase-LFO, sync and LFO pages. |
-| `OscillatorStrip` | class | `plugin/juce/Pages.h:333` | 11 |  |
-| `OscillatorMiniCard` | class | `plugin/juce/Pages.h:419` | 1 | The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab. |
-| `AmplitudeEnvelopeCard` | class | `plugin/juce/Pages.h:448` | 3 |  |
-| `FeedbackEnvelopeCard` | class | `plugin/juce/Pages.h:521` | 5 |  |
-| `LfoCard` | class | `plugin/juce/Pages.h:608` | 12 |  |
+| `OperatorTop` | class | `plugin/juce/Pages.h:259` | 9 | The operator heading, scope, spectrogram and full oscillator card shared by the phase, phase-envelope, phase-LFO, sync and LFO pages. |
+| `OscillatorStrip` | class | `plugin/juce/Pages.h:336` | 11 |  |
+| `OscillatorMiniCard` | class | `plugin/juce/Pages.h:422` | 1 | The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab. |
+| `AmplitudeEnvelopeCard` | class | `plugin/juce/Pages.h:451` | 3 |  |
+| `FeedbackEnvelopeCard` | class | `plugin/juce/Pages.h:524` | 5 |  |
+| `LfoCard` | class | `plugin/juce/Pages.h:611` | 13 |  |
 | `FilterCard` | class | `plugin/juce/PagesFxMod.cpp:12` | 5 |  |
 | `FilterEnvelopeCard` | class | `plugin/juce/PagesFxMod.cpp:63` | 7 |  |
 | `PitchLfoCard` | class | `plugin/juce/PagesFxMod.cpp:144` | 12 |  |
@@ -61,7 +61,7 @@ field index in `state-fields.md`.
 | `PhaseEnvelopeColumn` | class | `plugin/juce/PagesPhase.cpp:715` | 3 |  |
 | `PhaseLfoColumn` | class | `plugin/juce/PagesPhase.cpp:754` | 3 |  |
 | `SyncColumn` | class | `plugin/juce/PagesPhase.cpp:803` | 4 |  |
-| `OperatorColumnPage` | class | `plugin/juce/PagesPhase.cpp:864` | 2 |  |
+| `OperatorColumnPage` | class | `plugin/juce/PagesPhase.cpp:865` | 2 |  |
 | `SpringSlider` | class | `plugin/juce/PagesSpectral.cpp:83` | 7 |  |
 | `MaskRow` | class | `plugin/juce/PagesSpectral.cpp:179` | 2 |  |
 | `MorphEnvelopeCard` | class | `plugin/juce/PagesSpectral.cpp:231` | 5 |  |
@@ -489,7 +489,7 @@ Methods:
 
 ### `OperatorTop`
 
-`class` at `plugin/juce/Pages.h:259` through line 331.
+`class` at `plugin/juce/Pages.h:259` through line 334.
 
 The operator heading, scope, spectrogram and full oscillator card shared by the phase, phase-envelope, phase-LFO, sync and LFO pages.
 
@@ -498,6 +498,7 @@ Fields and enumerators:
 - `PluginEditor& editor_;`
 - `int op_ = 0;`
 - `int part_ = 0;`
+- `int oscHeight_ = 136;`
 - `CardHeader header_;`
 - `P1Scope scope_;`
 - `P1Spectro spectro_;`
@@ -506,15 +507,16 @@ Fields and enumerators:
 
 Methods:
 
-- `OperatorTop(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), header_(false, false, {}, [this, op, &editor] { editor.copyOperator(op); }, [this, op, &editor] { editor...`
+- `OperatorTop(PluginEditor& editor, int op, int part, int oscHeight = 136) : editor_(editor), op_(op), part_(part), oscHeight_(oscHeight), header_(false, false, {}, [this, op, &editor] { editor.copyO...`
 - `static int preferredHeight()`
+- `int height() const`
 - `void resized() override`
 - `void paint(juce::Graphics& g) override`
 - `void tick()`
 
 ### `OscillatorStrip`
 
-`class` at `plugin/juce/Pages.h:333` through line 415.
+`class` at `plugin/juce/Pages.h:336` through line 418.
 
 Fields and enumerators:
 
@@ -540,7 +542,7 @@ Methods:
 
 ### `OscillatorMiniCard`
 
-`class` at `plugin/juce/Pages.h:419` through line 446.
+`class` at `plugin/juce/Pages.h:422` through line 449.
 
 The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab.
 
@@ -556,7 +558,7 @@ Methods:
 
 ### `AmplitudeEnvelopeCard`
 
-`class` at `plugin/juce/Pages.h:448` through line 519.
+`class` at `plugin/juce/Pages.h:451` through line 522.
 
 Fields and enumerators:
 
@@ -572,7 +574,7 @@ Methods:
 
 ### `FeedbackEnvelopeCard`
 
-`class` at `plugin/juce/Pages.h:521` through line 606.
+`class` at `plugin/juce/Pages.h:524` through line 609.
 
 Fields and enumerators:
 
@@ -590,7 +592,7 @@ Methods:
 
 ### `LfoCard`
 
-`class` at `plugin/juce/Pages.h:608` through line 723.
+`class` at `plugin/juce/Pages.h:611` through line 732.
 
 Fields and enumerators:
 
@@ -606,6 +608,7 @@ Fields and enumerators:
 - `juce::Label absolute_;`
 - `std::function<juce::String()> absoluteReadout_;`
 - `bool compact_ = false;`
+- `float knobSize_ = 44.0f;`
 
 Methods:
 
@@ -1148,7 +1151,7 @@ Methods:
 
 ### `SyncColumn`
 
-`class` at `plugin/juce/PagesPhase.cpp:803` through line 861.
+`class` at `plugin/juce/PagesPhase.cpp:803` through line 862.
 
 Fields and enumerators:
 
@@ -1159,13 +1162,13 @@ Fields and enumerators:
 
 Methods:
 
-- `SyncColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : top_(editor, op, editor.activePart()), sync_(editor, op, editor.activePart()), freqLfo_...`
+- `SyncColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : top_(editor, op, editor.activePart(), 116), sync_(editor, op, editor.activePart()), fre...`
 - `void resized() override`
 - `void tick()`
 
 ### `OperatorColumnPage`
 
-`class` at `plugin/juce/PagesPhase.cpp:864` through line 899.
+`class` at `plugin/juce/PagesPhase.cpp:865` through line 900.
 
 Fields and enumerators:
 

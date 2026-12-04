@@ -234,40 +234,41 @@ paths in depth.
 | `resized` | OscillatorCard | `plugin/juce/Pages.h:204` | `void resized() override` | Lays out the child components. |
 | `updateFixedMode` | OscillatorCard | `plugin/juce/Pages.h:227` | `void updateFixedMode()` | Updates the fixed mode. |
 | `isCarrierOperator` |  | `plugin/juce/Pages.h:250` | `inline bool isCarrierOperator(int algorithm, int op)` | Tests whether the the carrier operator. |
-| `OperatorTop` | OperatorTop | `plugin/juce/Pages.h:261` | `OperatorTop(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), header_(false, false, {}, [this, op, &editor] { editor.copyOperator(op); }, [this, o...` | Constructs the object. |
-| `preferredHeight` | OperatorTop | `plugin/juce/Pages.h:283` | `static int preferredHeight()` | Returns the preferred height value. |
-| `resized` | OperatorTop | `plugin/juce/Pages.h:285` | `void resized() override` | Lays out the child components. |
-| `paint` | OperatorTop | `plugin/juce/Pages.h:298` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `tick` | OperatorTop | `plugin/juce/Pages.h:311` | `void tick()` | Refreshes the live display state. |
-| `OscillatorStrip` | OscillatorStrip | `plugin/juce/Pages.h:335` | `OscillatorStrip(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f, 9.0f), fixedHz...` | Constructs the object. |
-| `tick` | OscillatorStrip | `plugin/juce/Pages.h:363` | `void tick()` | Refreshes the live display state. |
-| `resized` | OscillatorStrip | `plugin/juce/Pages.h:370` | `void resized() override` | Lays out the child components. |
-| `paint` | OscillatorStrip | `plugin/juce/Pages.h:389` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `updateFixedMode` | OscillatorStrip | `plugin/juce/Pages.h:395` | `void updateFixedMode()` | Updates the fixed mode. |
-| `OscillatorMiniCard` | OscillatorMiniCard | `plugin/juce/Pages.h:421` | `OscillatorMiniCard(PluginEditor& editor, int op, int part) : P1Card("oscillator", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::osc...` | Constructs the object. |
-| `tick` | OscillatorMiniCard | `plugin/juce/Pages.h:436` | `void tick()` | Refreshes the live display state. |
-| `resized` | OscillatorMiniCard | `plugin/juce/Pages.h:438` | `void resized() override` | Lays out the child components. |
-| `AmplitudeEnvelopeCard` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:449` | `AmplitudeEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("amp env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::amp...` | Constructs the object. |
-| `resized` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:490` | `void resized() override` | Lays out the child components. |
-| `tick` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:513` | `void tick()` | Refreshes the live display state. |
-| `FeedbackEnvelopeCard` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:523` | `FeedbackEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("fb env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::feedb...` | Constructs the object. |
-| `resized` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:576` | `void resized() override` | Lays out the child components. |
-| `tick` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:598` | `void tick()` | Refreshes the live display state. |
-| `LfoCard` | LfoCard | `plugin/juce/Pages.h:610` | `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String onID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID...` | Constructs the object. |
-| `setAbsoluteReadout` | LfoCard | `plugin/juce/Pages.h:659` | `void setAbsoluteReadout(std::function<juce::String()> readout)` | The frequency LFO exposes the absolute ratio or fixed Hz at the depth extreme. The label sits under the depth knob, so that card is taller than the other LFO cards. |
-| `tick` | LfoCard | `plugin/juce/Pages.h:667` | `void tick()` | Refreshes the live display state. |
-| `resized` | LfoCard | `plugin/juce/Pages.h:676` | `void resized() override` | Lays out the child components. |
-| `makePatchPage` |  | `plugin/juce/Pages.h:725` | `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)` | Creates the patch page. |
-| `makeMacrosPage` |  | `plugin/juce/Pages.h:726` | `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)` | Creates the macros page. |
-| `makeOperatorsPage` |  | `plugin/juce/Pages.h:727` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
-| `makeFxModPage` |  | `plugin/juce/Pages.h:728` | `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)` | Creates the FX mod page. |
-| `makeOperatorLfosPage` |  | `plugin/juce/Pages.h:729` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
-| `makePhaseMapPage` |  | `plugin/juce/Pages.h:730` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
-| `makePhaseEnvelopePage` |  | `plugin/juce/Pages.h:731` | `std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor)` | Creates the phase envelope page. |
-| `makePhaseLfoPage` |  | `plugin/juce/Pages.h:732` | `std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor)` | Creates the phase LFO page. |
-| `makeSyncPage` |  | `plugin/juce/Pages.h:733` | `std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor)` | Creates the sync page. |
-| `makeOperatorSpectraPage` |  | `plugin/juce/Pages.h:734` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
-| `makeOperatorSpectraModPage` |  | `plugin/juce/Pages.h:735` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
+| `OperatorTop` | OperatorTop | `plugin/juce/Pages.h:261` | `OperatorTop(PluginEditor& editor, int op, int part, int oscHeight = 136) : editor_(editor), op_(op), part_(part), oscHeight_(oscHeight), header_(false, false, {}, [this, op, &ed...` | Constructs the object. |
+| `preferredHeight` | OperatorTop | `plugin/juce/Pages.h:284` | `static int preferredHeight()` | Returns the preferred height value. |
+| `height` | OperatorTop | `plugin/juce/Pages.h:285` | `int height() const` | Returns the height value. |
+| `resized` | OperatorTop | `plugin/juce/Pages.h:287` | `void resized() override` | Lays out the child components. |
+| `paint` | OperatorTop | `plugin/juce/Pages.h:300` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `tick` | OperatorTop | `plugin/juce/Pages.h:313` | `void tick()` | Refreshes the live display state. |
+| `OscillatorStrip` | OscillatorStrip | `plugin/juce/Pages.h:338` | `OscillatorStrip(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f, 9.0f), fixedHz...` | Constructs the object. |
+| `tick` | OscillatorStrip | `plugin/juce/Pages.h:366` | `void tick()` | Refreshes the live display state. |
+| `resized` | OscillatorStrip | `plugin/juce/Pages.h:373` | `void resized() override` | Lays out the child components. |
+| `paint` | OscillatorStrip | `plugin/juce/Pages.h:392` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `updateFixedMode` | OscillatorStrip | `plugin/juce/Pages.h:398` | `void updateFixedMode()` | Updates the fixed mode. |
+| `OscillatorMiniCard` | OscillatorMiniCard | `plugin/juce/Pages.h:424` | `OscillatorMiniCard(PluginEditor& editor, int op, int part) : P1Card("oscillator", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::osc...` | Constructs the object. |
+| `tick` | OscillatorMiniCard | `plugin/juce/Pages.h:439` | `void tick()` | Refreshes the live display state. |
+| `resized` | OscillatorMiniCard | `plugin/juce/Pages.h:441` | `void resized() override` | Lays out the child components. |
+| `AmplitudeEnvelopeCard` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:452` | `AmplitudeEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("amp env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::amp...` | Constructs the object. |
+| `resized` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:493` | `void resized() override` | Lays out the child components. |
+| `tick` | AmplitudeEnvelopeCard | `plugin/juce/Pages.h:516` | `void tick()` | Refreshes the live display state. |
+| `FeedbackEnvelopeCard` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:526` | `FeedbackEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("fb env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::feedb...` | Constructs the object. |
+| `resized` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:579` | `void resized() override` | Lays out the child components. |
+| `tick` | FeedbackEnvelopeCard | `plugin/juce/Pages.h:601` | `void tick()` | Refreshes the live display state. |
+| `LfoCard` | LfoCard | `plugin/juce/Pages.h:613` | `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String onID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID...` | Constructs the object. |
+| `setAbsoluteReadout` | LfoCard | `plugin/juce/Pages.h:665` | `void setAbsoluteReadout(std::function<juce::String()> readout)` | The frequency LFO exposes the absolute ratio or fixed Hz at the depth extreme. The label sits under the depth knob, so that card is taller than the other LFO cards. |
+| `tick` | LfoCard | `plugin/juce/Pages.h:673` | `void tick()` | Refreshes the live display state. |
+| `resized` | LfoCard | `plugin/juce/Pages.h:682` | `void resized() override` | Lays out the child components. |
+| `makePatchPage` |  | `plugin/juce/Pages.h:734` | `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)` | Creates the patch page. |
+| `makeMacrosPage` |  | `plugin/juce/Pages.h:735` | `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)` | Creates the macros page. |
+| `makeOperatorsPage` |  | `plugin/juce/Pages.h:736` | `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)` | Creates the operators page. |
+| `makeFxModPage` |  | `plugin/juce/Pages.h:737` | `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)` | Creates the FX mod page. |
+| `makeOperatorLfosPage` |  | `plugin/juce/Pages.h:738` | `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)` | Creates the operator LFOs page. |
+| `makePhaseMapPage` |  | `plugin/juce/Pages.h:739` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
+| `makePhaseEnvelopePage` |  | `plugin/juce/Pages.h:740` | `std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor)` | Creates the phase envelope page. |
+| `makePhaseLfoPage` |  | `plugin/juce/Pages.h:741` | `std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor)` | Creates the phase LFO page. |
+| `makeSyncPage` |  | `plugin/juce/Pages.h:742` | `std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor)` | Creates the sync page. |
+| `makeOperatorSpectraPage` |  | `plugin/juce/Pages.h:743` | `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)` | Creates the operator spectra page. |
+| `makeOperatorSpectraModPage` |  | `plugin/juce/Pages.h:744` | `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)` | Creates the operator spectra mod page. |
 | `FilterCard` | FilterCard | `plugin/juce/PagesFxMod.cpp:14` | `FilterCard(PluginEditor& editor, juce::String title, juce::String cutoffID, juce::String resID, juce::String typeID, juce::String onID, std::function<void()> onToPart = {}, juce...` | Constructs the object. |
 | `resized` | FilterCard | `plugin/juce/PagesFxMod.cpp:34` | `void resized() override` | Lays out the child components. |
 | `paint` | FilterCard | `plugin/juce/PagesFxMod.cpp:47` | `void paint(juce::Graphics& g) override` | Draws the component. |
@@ -371,16 +372,16 @@ paths in depth.
 | `PhaseLfoColumn` | PhaseLfoColumn | `plugin/juce/PagesPhase.cpp:756` | `PhaseLfoColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : top_(editor, op, editor.activePart()), map_(editor, op, editor....` | Constructs the object. |
 | `resized` | PhaseLfoColumn | `plugin/juce/PagesPhase.cpp:780` | `void resized() override` | Lays out the child components. |
 | `tick` | PhaseLfoColumn | `plugin/juce/PagesPhase.cpp:790` | `void tick()` | Refreshes the live display state. |
-| `SyncColumn` | SyncColumn | `plugin/juce/PagesPhase.cpp:805` | `SyncColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : top_(editor, op, editor.activePart()), sync_(editor, op, editor.act...` | Constructs the object. |
-| `resized` | SyncColumn | `plugin/juce/PagesPhase.cpp:836` | `void resized() override` | Lays out the child components. |
-| `tick` | SyncColumn | `plugin/juce/PagesPhase.cpp:848` | `void tick()` | Refreshes the live display state. |
-| `OperatorColumnPage` | OperatorColumnPage | `plugin/juce/PagesPhase.cpp:866` | `explicit OperatorColumnPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | OperatorColumnPage | `plugin/juce/PagesPhase.cpp:877` | `void resized() override` | Lays out the child components. |
-| `tick` | OperatorColumnPage | `plugin/juce/PagesPhase.cpp:890` | `void tick() override` | Refreshes the live display state. |
-| `makePhaseMapPage` |  | `plugin/juce/PagesPhase.cpp:903` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
-| `makePhaseEnvelopePage` |  | `plugin/juce/PagesPhase.cpp:908` | `std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor)` | Creates the phase envelope page. |
-| `makePhaseLfoPage` |  | `plugin/juce/PagesPhase.cpp:913` | `std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor)` | Creates the phase LFO page. |
-| `makeSyncPage` |  | `plugin/juce/PagesPhase.cpp:918` | `std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor)` | Creates the sync page. |
+| `SyncColumn` | SyncColumn | `plugin/juce/PagesPhase.cpp:805` | `SyncColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : top_(editor, op, editor.activePart(), 116), sync_(editor, op, edito...` | Constructs the object. |
+| `resized` | SyncColumn | `plugin/juce/PagesPhase.cpp:837` | `void resized() override` | Lays out the child components. |
+| `tick` | SyncColumn | `plugin/juce/PagesPhase.cpp:849` | `void tick()` | Refreshes the live display state. |
+| `OperatorColumnPage` | OperatorColumnPage | `plugin/juce/PagesPhase.cpp:867` | `explicit OperatorColumnPage(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
+| `resized` | OperatorColumnPage | `plugin/juce/PagesPhase.cpp:878` | `void resized() override` | Lays out the child components. |
+| `tick` | OperatorColumnPage | `plugin/juce/PagesPhase.cpp:891` | `void tick() override` | Refreshes the live display state. |
+| `makePhaseMapPage` |  | `plugin/juce/PagesPhase.cpp:904` | `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)` | Creates the phase map page. |
+| `makePhaseEnvelopePage` |  | `plugin/juce/PagesPhase.cpp:909` | `std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor)` | Creates the phase envelope page. |
+| `makePhaseLfoPage` |  | `plugin/juce/PagesPhase.cpp:914` | `std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor)` | Creates the phase LFO page. |
+| `makeSyncPage` |  | `plugin/juce/PagesPhase.cpp:919` | `std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor)` | Creates the sync page. |
 | `isCarrier` |  | `plugin/juce/PagesSpectral.cpp:16` | `bool isCarrier(int algorithm, int op)` | Tests whether the the carrier. |
 | `spectrumIDs` |  | `plugin/juce/PagesSpectral.cpp:23` | `juce::StringArray spectrumIDs(int op, int part, bool a)` | Returns the spectrum i ds value. |
 | `rangeNames` |  | `plugin/juce/PagesSpectral.cpp:32` | `juce::StringArray rangeNames()` | Returns the range names value. |
@@ -2035,73 +2036,75 @@ paths in depth.
   Updates the fixed mode.
 - `isCarrierOperator` at line 250 through 255: `inline bool isCarrierOperator(int algorithm, int op)`
   Tests whether the the carrier operator.
-- `OperatorTop` at line 261 through 281: `OperatorTop(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), header_(false, false, {}, [this, op, &editor] { editor.copyOperator(op); }, [this, op, &editor] { editor.pasteOperator(op); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part)`
+- `OperatorTop` at line 261 through 282: `OperatorTop(PluginEditor& editor, int op, int part, int oscHeight = 136) : editor_(editor), op_(op), part_(part), oscHeight_(oscHeight), header_(false, false, {}, [this, op, &editor] { editor.copyOperator(op); }, [this, op, &editor] { editor.pasteOperator(op); }, [this] { return getParam(editor_, params::opMute(op_, part_)) > 0.5; }, [this](bool muted) { setParam(editor_, params::opMute(op_, part_), muted ? 1 : 0); }), osc_(editor, op, part)`
   Constructs the object.
-- `preferredHeight` at line 283 through 283: `static int preferredHeight()`
+- `preferredHeight` at line 284 through 284: `static int preferredHeight()`
   Returns the preferred height value.
-- `resized` at line 285 through 296: `void resized() override`
+- `height` at line 285 through 285: `int height() const`
+  Returns the height value.
+- `resized` at line 287 through 298: `void resized() override`
   Lays out the child components.
-- `paint` at line 298 through 309: `void paint(juce::Graphics& g) override`
+- `paint` at line 300 through 311: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `tick` at line 311 through 320: `void tick()`
+- `tick` at line 313 through 322: `void tick()`
   Refreshes the live display state.
-- `OscillatorStrip` at line 335 through 361: `OscillatorStrip(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f, 9.0f), fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 22.0f, 9.0f), detune_(editor.state(), params::opDetune(op, part), "detune", 22.0f, 9.0f), level_(editor.state(), params::opLevel(op, part), "level", 22.0f, 9.0f), feedback_(editor.state(), params::opFeedback(op, part), "feedback", 22.0f, 9.0f), fixed_(editor.state(), params::opFixed(op, part), "fixed", false), wave_(editor.state(), params::opWaveform(op, part), params::waveNames())`
+- `OscillatorStrip` at line 338 through 364: `OscillatorStrip(PluginEditor& editor, int op, int part) : editor_(editor), op_(op), part_(part), ratio_(editor.state(), params::opRatio(op, part), "ratio", 22.0f, 9.0f), fixedHz_(editor.state(), params::opFixedHz(op, part), "freq", 22.0f, 9.0f), detune_(editor.state(), params::opDetune(op, part), "detune", 22.0f, 9.0f), level_(editor.state(), params::opLevel(op, part), "level", 22.0f, 9.0f), feedback_(editor.state(), params::opFeedback(op, part), "feedback", 22.0f, 9.0f), fixed_(editor.state(), params::opFixed(op, part), "fixed", false), wave_(editor.state(), params::opWaveform(op, part), params::waveNames())`
   Constructs the object.
-- `tick` at line 363 through 368: `void tick()`
+- `tick` at line 366 through 371: `void tick()`
   Refreshes the live display state.
-- `resized` at line 370 through 387: `void resized() override`
+- `resized` at line 373 through 390: `void resized() override`
   Lays out the child components.
-- `paint` at line 389 through 392: `void paint(juce::Graphics& g) override`
+- `paint` at line 392 through 395: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `updateFixedMode` at line 395 through 402: `void updateFixedMode()`
+- `updateFixedMode` at line 398 through 405: `void updateFixedMode()`
   Updates the fixed mode.
-- `OscillatorMiniCard` at line 421 through 434: `OscillatorMiniCard(PluginEditor& editor, int op, int part) : P1Card("oscillator", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::oscillator); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::oscillator); }), strip_(editor, op, part)`
+- `OscillatorMiniCard` at line 424 through 437: `OscillatorMiniCard(PluginEditor& editor, int op, int part) : P1Card("oscillator", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::oscillator); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::oscillator); }), strip_(editor, op, part)`
   Constructs the object.
-- `tick` at line 436 through 436: `void tick()`
+- `tick` at line 439 through 439: `void tick()`
   Refreshes the live display state.
-- `resized` at line 438 through 442: `void resized() override`
+- `resized` at line 441 through 445: `void resized() override`
   Lays out the child components.
-- `AmplitudeEnvelopeCard` at line 449 through 488: `AmplitudeEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("amp env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::amplitudeEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::amplitudeEnvelope); }), envView_(editor.state(), {params::opEnv(op, "warm", part), params::opEnv(op, "surge", part), params::opEnv(op, "d1r", part), params::opEnv(op, "d2r", part), params::opEnv(op, "rel", part)}, {params::opEnv(op, "d1l", part), params::opEnv(op, "d2l", part)}, colour(tokens::purple), 0.0, 99.0, false, EnvelopeShape::operatorAmp, params::opEnv(op, "mode", part)), mode_(editor.state(), params::opEnv(op, "mode", part), envelopeModes(true))`
+- `AmplitudeEnvelopeCard` at line 452 through 491: `AmplitudeEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("amp env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::amplitudeEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::amplitudeEnvelope); }), envView_(editor.state(), {params::opEnv(op, "warm", part), params::opEnv(op, "surge", part), params::opEnv(op, "d1r", part), params::opEnv(op, "d2r", part), params::opEnv(op, "rel", part)}, {params::opEnv(op, "d1l", part), params::opEnv(op, "d2l", part)}, colour(tokens::purple), 0.0, 99.0, false, EnvelopeShape::operatorAmp, params::opEnv(op, "mode", part)), mode_(editor.state(), params::opEnv(op, "mode", part), envelopeModes(true))`
   Constructs the object.
-- `resized` at line 490 through 511: `void resized() override`
+- `resized` at line 493 through 514: `void resized() override`
   Lays out the child components.
-- `tick` at line 513 through 513: `void tick()`
+- `tick` at line 516 through 516: `void tick()`
   Refreshes the live display state.
-- `FeedbackEnvelopeCard` at line 523 through 574: `FeedbackEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("fb env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::feedbackEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::feedbackEnvelope); }), envView_(editor.state(), {params::opFeedbackRate(op, 0, part), params::opFeedbackRate(op, 1, part), params::opFeedbackRate(op, 2, part), params::opFeedbackRelRate(op, part)}, {params::opFeedbackLevel(op, 0, part), params::opFeedbackLevel(op, 1, part), params::opFeedbackLevel(op, 2, part), params::opFeedbackRelLevel(op, part)}, colour(tokens::purple), -32768.0, 32767.0, true, EnvelopeShape::bipolar, params::opFeedbackMode(op, part)), on_(editor.state(), params::opFeedbackOn(op, part), "on"), mode_(editor.state(), params::opFeedbackMode(op, part), envelopeModes(false))`
+- `FeedbackEnvelopeCard` at line 526 through 577: `FeedbackEnvelopeCard(PluginEditor& editor, int op, int part) : P1Card("fb env", [&ed = editor, op, part] { ed.copyOperatorSection( op, part, PluginEditor::OperatorSection::feedbackEnvelope); }, [&ed = editor, op, part] { ed.pasteOperatorSection( op, part, PluginEditor::OperatorSection::feedbackEnvelope); }), envView_(editor.state(), {params::opFeedbackRate(op, 0, part), params::opFeedbackRate(op, 1, part), params::opFeedbackRate(op, 2, part), params::opFeedbackRelRate(op, part)}, {params::opFeedbackLevel(op, 0, part), params::opFeedbackLevel(op, 1, part), params::opFeedbackLevel(op, 2, part), params::opFeedbackRelLevel(op, part)}, colour(tokens::purple), -32768.0, 32767.0, true, EnvelopeShape::bipolar, params::opFeedbackMode(op, part)), on_(editor.state(), params::opFeedbackOn(op, part), "on"), mode_(editor.state(), params::opFeedbackMode(op, part), envelopeModes(false))`
   Constructs the object.
-- `resized` at line 576 through 596: `void resized() override`
+- `resized` at line 579 through 599: `void resized() override`
   Lays out the child components.
-- `tick` at line 598 through 598: `void tick()`
+- `tick` at line 601 through 601: `void tick()`
   Refreshes the live display state.
-- `LfoCard` at line 610 through 654: `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String onID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID, juce::String modeID, juce::String rateFadeID, juce::String depthFadeID, int op, int part, PluginEditor::OperatorSection section, std::function<void()> onDepthEdit = {}, bool compact = false, juce::String modeLabel = "bipolar") : P1Card(std::move(title), [&ed = editor, op, part, section] { ed.copyOperatorSection(op, part, section); }, [&ed = editor, op, part, section] { ed.pasteOperatorSection(op, part, section); }), rate_(editor.state(), rateID, "rate", compact ? 22.0f : 44.0f), division_(editor.state(), std::move(divisionID), "division", compact ? 22.0f : 44.0f), depth_(editor.state(), depthID, "depth", compact ? 22.0f : 44.0f), rateFade_(editor.state(), rateFadeID, "rate fade", compact ? 22.0f : 44.0f), depthFade_(editor.state(), depthFadeID, "depth fade", compact ? 22.0f : 44.0f), wave_(editor.state(), std::move(waveID), params::lfoWaveNames()), mode_(editor.state(), std::move(modeID), std::move(modeLabel)), sync_(editor.state(), std::move(syncID), "sync"), on_(editor.state(), std::move(onID), "on")`
+- `LfoCard` at line 613 through 660: `LfoCard(PluginEditor& editor, juce::String title, juce::String rateID, juce::String onID, juce::String syncID, juce::String divisionID, juce::String depthID, juce::String waveID, juce::String modeID, juce::String rateFadeID, juce::String depthFadeID, int op, int part, PluginEditor::OperatorSection section, std::function<void()> onDepthEdit = {}, bool compact = false, juce::String modeLabel = "bipolar", float knobSize = 0.0f) : P1Card(std::move(title), [&ed = editor, op, part, section] { ed.copyOperatorSection(op, part, section); }, [&ed = editor, op, part, section] { ed.pasteOperatorSection(op, part, section); }), rate_(editor.state(), rateID, "rate", knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)), division_(editor.state(), std::move(divisionID), "division", knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)), depth_(editor.state(), depthID, "depth", knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)), rateFade_(editor.state(), rateFadeID, "rate fade", knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)), depthFade_(editor.state(), depthFadeID, "depth fade", knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)), wave_(editor.state(), std::move(waveID), params::lfoWaveNames()), mode_(editor.state(), std::move(modeID), std::move(modeLabel)), sync_(editor.state(), std::move(syncID), "sync"), on_(editor.state(), std::move(onID), "on")`
   Constructs the object.
-- `setAbsoluteReadout` at line 659 through 665: `void setAbsoluteReadout(std::function<juce::String()> readout)`
+- `setAbsoluteReadout` at line 665 through 671: `void setAbsoluteReadout(std::function<juce::String()> readout)`
   The frequency LFO exposes the absolute ratio or fixed Hz at the depth extreme. The label sits under the depth knob, so that card is taller than the other LFO cards.
-- `tick` at line 667 through 674: `void tick()`
+- `tick` at line 673 through 680: `void tick()`
   Refreshes the live display state.
-- `resized` at line 676 through 708: `void resized() override`
+- `resized` at line 682 through 716: `void resized() override`
   Lays out the child components.
-- `makePatchPage` at line 725 through 725: `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)`
+- `makePatchPage` at line 734 through 734: `std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor)`
   Creates the patch page.
-- `makeMacrosPage` at line 726 through 726: `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)`
+- `makeMacrosPage` at line 735 through 735: `std::unique_ptr<PageBase> makeMacrosPage(PluginEditor& editor)`
   Creates the macros page.
-- `makeOperatorsPage` at line 727 through 727: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
+- `makeOperatorsPage` at line 736 through 736: `std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor)`
   Creates the operators page.
-- `makeFxModPage` at line 728 through 728: `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)`
+- `makeFxModPage` at line 737 through 737: `std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor)`
   Creates the FX mod page.
-- `makeOperatorLfosPage` at line 729 through 729: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
+- `makeOperatorLfosPage` at line 738 through 738: `std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor)`
   Creates the operator LFOs page.
-- `makePhaseMapPage` at line 730 through 730: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
+- `makePhaseMapPage` at line 739 through 739: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
   Creates the phase map page.
-- `makePhaseEnvelopePage` at line 731 through 731: `std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor)`
+- `makePhaseEnvelopePage` at line 740 through 740: `std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor)`
   Creates the phase envelope page.
-- `makePhaseLfoPage` at line 732 through 732: `std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor)`
+- `makePhaseLfoPage` at line 741 through 741: `std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor)`
   Creates the phase LFO page.
-- `makeSyncPage` at line 733 through 733: `std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor)`
+- `makeSyncPage` at line 742 through 742: `std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor)`
   Creates the sync page.
-- `makeOperatorSpectraPage` at line 734 through 734: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
+- `makeOperatorSpectraPage` at line 743 through 743: `std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a)`
   Creates the operator spectra page.
-- `makeOperatorSpectraModPage` at line 735 through 735: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
+- `makeOperatorSpectraModPage` at line 744 through 744: `std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor)`
   Creates the operator spectra mod page.
 
 ### `plugin/juce/PagesFxMod.cpp`
@@ -2321,25 +2324,25 @@ paths in depth.
   Lays out the child components.
 - `tick` at line 790 through 795: `void tick()`
   Refreshes the live display state.
-- `SyncColumn` at line 805 through 834: `SyncColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : top_(editor, op, editor.activePart()), sync_(editor, op, editor.activePart()), freqLfo_(editor, "freq lfo", params::opDetuneLfoRate(op, editor.activePart()), params::opLfoField(op, "dlfo", "on", editor.activePart()), params::opLfoField(op, "dlfo", "sync", editor.activePart()), params::opLfoField(op, "dlfo", "division", editor.activePart()), params::opDetuneLfoDepth(op, editor.activePart()), params::opDetuneLfoWave(op, editor.activePart()), params::opDetuneLfoMode(op, editor.activePart()), params::opDetuneLfoRateFade(op, editor.activePart()), params::opDetuneLfoDepthFade(op, editor.activePart()), op, editor.activePart(), PluginEditor::OperatorSection::detuneLfo, {}, true, "bipolar"), freqEnv_(editor, op, editor.activePart())`
+- `SyncColumn` at line 805 through 835: `SyncColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy, std::function<void(int)> onPaste) : top_(editor, op, editor.activePart(), 116), sync_(editor, op, editor.activePart()), freqLfo_(editor, "freq lfo", params::opDetuneLfoRate(op, editor.activePart()), params::opLfoField(op, "dlfo", "on", editor.activePart()), params::opLfoField(op, "dlfo", "sync", editor.activePart()), params::opLfoField(op, "dlfo", "division", editor.activePart()), params::opDetuneLfoDepth(op, editor.activePart()), params::opDetuneLfoWave(op, editor.activePart()), params::opDetuneLfoMode(op, editor.activePart()), params::opDetuneLfoRateFade(op, editor.activePart()), params::opDetuneLfoDepthFade(op, editor.activePart()), op, editor.activePart(), PluginEditor::OperatorSection::detuneLfo, {}, false, "bipolar", 52.0f), freqEnv_(editor, op, editor.activePart())`
   Constructs the object.
-- `resized` at line 836 through 846: `void resized() override`
+- `resized` at line 837 through 847: `void resized() override`
   Lays out the child components.
-- `tick` at line 848 through 854: `void tick()`
+- `tick` at line 849 through 855: `void tick()`
   Refreshes the live display state.
-- `OperatorColumnPage` at line 866 through 875: `explicit OperatorColumnPage(PluginEditor& editor) : editor_(editor)`
+- `OperatorColumnPage` at line 867 through 876: `explicit OperatorColumnPage(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 877 through 888: `void resized() override`
+- `resized` at line 878 through 889: `void resized() override`
   Lays out the child components.
-- `tick` at line 890 through 894: `void tick() override`
+- `tick` at line 891 through 895: `void tick() override`
   Refreshes the live display state.
-- `makePhaseMapPage` at line 903 through 906: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
+- `makePhaseMapPage` at line 904 through 907: `std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)`
   Creates the phase map page.
-- `makePhaseEnvelopePage` at line 908 through 911: `std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor)`
+- `makePhaseEnvelopePage` at line 909 through 912: `std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor)`
   Creates the phase envelope page.
-- `makePhaseLfoPage` at line 913 through 916: `std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor)`
+- `makePhaseLfoPage` at line 914 through 917: `std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor)`
   Creates the phase LFO page.
-- `makeSyncPage` at line 918 through 921: `std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor)`
+- `makeSyncPage` at line 919 through 922: `std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor)`
   Creates the sync page.
 
 ### `plugin/juce/PagesSpectral.cpp`

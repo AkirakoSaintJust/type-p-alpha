@@ -596,18 +596,18 @@ public:
                 editor.state(), params::opFreqEnv(
                                     op, i == 0 ? "r1" : i == 1 ? "r2" : "r3",
                                     part),
-                "r" + juce::String(i + 1), 18.0f);
+                "r" + juce::String(i + 1), 26.0f);
             addAndMakeVisible(*rates_[static_cast<std::size_t>(i)]);
         }
         rates_[3] = std::make_unique<ParamKnob>(
-            editor.state(), params::opFreqEnv(op, "relr", part), "rr", 18.0f);
+            editor.state(), params::opFreqEnv(op, "relr", part), "rr", 26.0f);
         addAndMakeVisible(*rates_[3]);
         for (int i = 0; i < 3; ++i) {
             levels_[static_cast<std::size_t>(i)] = std::make_unique<ParamKnob>(
                 editor.state(), params::opFreqEnv(
                                     op, i == 0 ? "l1" : i == 1 ? "l2" : "l3",
                                     part),
-                "l" + juce::String(i + 1), 18.0f);
+                "l" + juce::String(i + 1), 26.0f);
             levels_[static_cast<std::size_t>(i)]->setValueFormatter(
                 [&ed = editor, op, part](double value) {
                     return freqEnvLevelText(ed, op, part, value);
@@ -615,7 +615,7 @@ public:
             addAndMakeVisible(*levels_[static_cast<std::size_t>(i)]);
         }
         levels_[3] = std::make_unique<ParamKnob>(
-            editor.state(), params::opFreqEnv(op, "rell", part), "rl", 18.0f);
+            editor.state(), params::opFreqEnv(op, "rell", part), "rl", 26.0f);
         levels_[3]->setValueFormatter(
             [&ed = editor, op, part](double value) {
                 return freqEnvLevelText(ed, op, part, value);
@@ -628,14 +628,14 @@ public:
     {
         P1Card::resized();
         auto area = contentArea();
-        envView_.setBounds(area.removeFromTop(40));
+        envView_.setBounds(area.removeFromTop(50));
         area.removeFromTop(2);
-        auto rates = area.removeFromTop(50);
+        auto rates = area.removeFromTop(58);
         const int rateCell = rates.getWidth() / 4;
         for (auto& knob : rates_)
             knob->setBounds(rates.removeFromLeft(rateCell));
         area.removeFromTop(2);
-        auto levels = area.removeFromTop(50);
+        auto levels = area.removeFromTop(58);
         const int levelCell = levels.getWidth() / 4;
         for (auto& knob : levels_)
             knob->setBounds(levels.removeFromLeft(levelCell));
@@ -804,7 +804,7 @@ class SyncColumn : public juce::Component {
 public:
     SyncColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy,
                std::function<void(int)> onPaste)
-        : top_(editor, op, editor.activePart()),
+        : top_(editor, op, editor.activePart(), 116),
           sync_(editor, op, editor.activePart()),
           freqLfo_(editor, "freq lfo",
                    params::opDetuneLfoRate(op, editor.activePart()),
@@ -818,7 +818,8 @@ public:
                    params::opDetuneLfoRateFade(op, editor.activePart()),
                    params::opDetuneLfoDepthFade(op, editor.activePart()), op,
                    editor.activePart(),
-                   PluginEditor::OperatorSection::detuneLfo, {}, true, "bipolar"),
+                   PluginEditor::OperatorSection::detuneLfo, {}, false,
+                   "bipolar", 52.0f),
           freqEnv_(editor, op, editor.activePart())
     {
         (void)onCopy;
@@ -836,13 +837,13 @@ public:
     void resized() override
     {
         auto area = getLocalBounds().reduced(8);
-        top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
+        top_.setBounds(area.removeFromTop(top_.height()));
         area.removeFromTop(5);
         sync_.setBounds(area.removeFromTop(104));
         area.removeFromTop(5);
-        freqLfo_.setBounds(area.removeFromTop(150));
+        freqLfo_.setBounds(area.removeFromTop(140));
         area.removeFromTop(5);
-        freqEnv_.setBounds(area.removeFromTop(188));
+        freqEnv_.setBounds(area);
     }
 
     void tick()

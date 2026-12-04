@@ -258,10 +258,11 @@ inline bool isCarrierOperator(int algorithm, int op)
  * the phase, phase-envelope, phase-LFO, sync and LFO pages. */
 class OperatorTop : public juce::Component {
 public:
-    OperatorTop(PluginEditor& editor, int op, int part)
+    OperatorTop(PluginEditor& editor, int op, int part, int oscHeight = 136)
         : editor_(editor),
           op_(op),
           part_(part),
+          oscHeight_(oscHeight),
           header_(false, false, {},
                   [this, op, &editor] { editor.copyOperator(op); },
                   [this, op, &editor] { editor.pasteOperator(op); },
@@ -281,6 +282,7 @@ public:
     }
 
     static int preferredHeight() { return 212; }
+    int height() const { return 76 + oscHeight_; }
 
     void resized() override
     {
@@ -292,7 +294,7 @@ public:
         visual.removeFromLeft(6);
         spectro_.setBounds(visual);
         area.removeFromTop(6);
-        osc_.setBounds(area.removeFromTop(136));
+        osc_.setBounds(area.removeFromTop(oscHeight_));
     }
 
     void paint(juce::Graphics& g) override
@@ -323,6 +325,7 @@ private:
     PluginEditor& editor_;
     int op_ = 0;
     int part_ = 0;
+    int oscHeight_ = 136;
     CardHeader header_;
     P1Scope scope_;
     P1Spectro spectro_;
@@ -613,7 +616,7 @@ public:
             juce::String rateFadeID, juce::String depthFadeID, int op, int part,
             PluginEditor::OperatorSection section,
             std::function<void()> onDepthEdit = {}, bool compact = false,
-            juce::String modeLabel = "bipolar")
+            juce::String modeLabel = "bipolar", float knobSize = 0.0f)
         : P1Card(std::move(title),
                  [&ed = editor, op, part, section] {
                      ed.copyOperatorSection(op, part, section);
@@ -621,19 +624,22 @@ public:
                  [&ed = editor, op, part, section] {
                      ed.pasteOperatorSection(op, part, section);
                  }),
-          rate_(editor.state(), rateID, "rate", compact ? 22.0f : 44.0f),
+          rate_(editor.state(), rateID, "rate",
+                knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)),
           division_(editor.state(), std::move(divisionID), "division",
-                    compact ? 22.0f : 44.0f),
-          depth_(editor.state(), depthID, "depth", compact ? 22.0f : 44.0f),
+                    knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)),
+          depth_(editor.state(), depthID, "depth",
+                 knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)),
           rateFade_(editor.state(), rateFadeID, "rate fade",
-                    compact ? 22.0f : 44.0f),
+                    knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)),
           depthFade_(editor.state(), depthFadeID, "depth fade",
-                     compact ? 22.0f : 44.0f),
+                     knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f)),
           wave_(editor.state(), std::move(waveID), params::lfoWaveNames()),
           mode_(editor.state(), std::move(modeID), std::move(modeLabel)),
           sync_(editor.state(), std::move(syncID), "sync"),
           on_(editor.state(), std::move(onID), "on")
     {
+        knobSize_ = knobSize > 0.0f ? knobSize : (compact ? 22.0f : 44.0f);
         addAndMakeVisible(rate_);
         addAndMakeVisible(division_);
         addAndMakeVisible(depth_);
@@ -678,8 +684,10 @@ public:
         P1Card::resized();
         auto area = contentArea();
         auto bottom = area.removeFromBottom(tokens::choiceHeight);
-        const int rowHeight =
-            (compact_ ? 60 : 84) + (absoluteReadout_ ? 12 : 0);
+        const int knobPixels = static_cast<int>(std::round(knobSize_));
+        const int rowHeight = juce::jmax(
+            compact_ ? 60 : 84,
+            knobPixels + 36 + (absoluteReadout_ ? 12 : 0));
         juce::Rectangle<int> row;
         if (absoluteReadout_)
             row = area.removeFromTop(juce::jmin(rowHeight, area.getHeight()));
@@ -694,8 +702,8 @@ public:
         rateFade_.setBounds(row.removeFromLeft(cell));
         depthFade_.setBounds(row);
         if (absoluteReadout_)
-            absolute_.setBounds(depthCell.getX(), depthCell.getBottom() + 1,
-                                cell, 12);
+            absolute_.setBounds(depthCell.getX(),
+                                depthCell.getY() + knobPixels + 36, cell, 12);
         const int syncWidth = 84;
         const int modeWidth = juce::jlimit(70, 92, bottom.getWidth() / 3);
         const int waveWidth = bottom.getWidth() - syncWidth - modeWidth - 12;
@@ -720,6 +728,7 @@ private:
     juce::Label absolute_;
     std::function<juce::String()> absoluteReadout_;
     bool compact_ = false;
+    float knobSize_ = 44.0f;
 };
 
 std::unique_ptr<PageBase> makePatchPage(PluginEditor& editor);

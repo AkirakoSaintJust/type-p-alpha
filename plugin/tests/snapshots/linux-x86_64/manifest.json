@@ -62,22 +62,22 @@
     },
     "editor-op-spectra-mod-levels.png": {
       "height": 985,
-      "sha256": "294636df266fd76ca87b45921f871bedcbe55881aaf6f05b195eef86ce1f1551",
+      "sha256": "cb84e0df145bb424794403211922447241f59fd319893802d0791e1aa816682e",
       "width": 1240
     },
     "editor-op-spectra-mod-ranges.png": {
       "height": 985,
-      "sha256": "294636df266fd76ca87b45921f871bedcbe55881aaf6f05b195eef86ce1f1551",
+      "sha256": "cb84e0df145bb424794403211922447241f59fd319893802d0791e1aa816682e",
       "width": 1240
     },
     "editor-op-spectra-mod.png": {
       "height": 985,
-      "sha256": "03d8e39f69ea4e8bdd0e8f4321f24a94b71704cb2aa32e1ba97a16a9826190d5",
+      "sha256": "28e7039bd8d59780d3e6355146022fd54a22fe79692280ef004a122567a4a127",
       "width": 1240
     },
     "editor-op-sync.png": {
       "height": 985,
-      "sha256": "c8cfb91570fe1a5a1fae06ba6cf55755b2daf60dcd2ed36fc24e0e122c891118",
+      "sha256": "42571392c10088b4e209ae976ef911b1226796056af685a0bacdd88f818bd6b1",
       "width": 1240
     },
     "editor-operator-envs.png": {
@@ -102,17 +102,17 @@
     },
     "editor-operator-spectra-b.png": {
       "height": 985,
-      "sha256": "294636df266fd76ca87b45921f871bedcbe55881aaf6f05b195eef86ce1f1551",
+      "sha256": "cb84e0df145bb424794403211922447241f59fd319893802d0791e1aa816682e",
       "width": 1240
     },
     "editor-operator-spectra-levels.png": {
       "height": 985,
-      "sha256": "294636df266fd76ca87b45921f871bedcbe55881aaf6f05b195eef86ce1f1551",
+      "sha256": "cb84e0df145bb424794403211922447241f59fd319893802d0791e1aa816682e",
       "width": 1240
     },
     "editor-operator-spectra.png": {
       "height": 985,
-      "sha256": "d9b4f5010cb161e5d944ccacd143fc980af22945884a2a1851951b5b48e9794c",
+      "sha256": "f0be6910e166cb801d75ace80d89f68caaee5937ed7ea96578461ecb8b57212a",
       "width": 1240
     },
     "editor-part-params-loops.png": {
