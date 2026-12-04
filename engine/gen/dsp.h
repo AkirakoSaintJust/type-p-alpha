@@ -499,6 +499,9 @@ typedef struct type_p_alpha_state {
     uint32_t voice_inc[NVOICE];
     uint32_t voice_target_inc[NVOICE];
     int32_t voice_detune[NVOICE];
+    uint32_t voice_fade[NVOICE];
+    int32_t voice_pending_velocity[NVOICE];
+    int32_t voice_pending_detune[NVOICE];
     uint32_t mono_order[N_PART][128];
     uint32_t mono_serial[N_PART];
     int32_t part_bend_q16[N_PART];
@@ -1795,6 +1798,10 @@ typedef struct type_p_alpha_state {
     uint8_t voice_note[NVOICE];
     uint8_t voice_trig[NVOICE];
     uint8_t voice_part[NVOICE];
+    uint8_t voice_pending[NVOICE];
+    uint8_t voice_pending_note[NVOICE];
+    uint8_t voice_pending_part[NVOICE];
+    uint8_t voice_hard_trig[NVOICE];
     uint8_t mono_held[N_PART][128];
     uint8_t part_mono_voice[N_PART][8];
     uint8_t part_mono_count[N_PART];

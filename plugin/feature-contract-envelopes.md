@@ -32,10 +32,10 @@ Eight controls per operator:
 
 Both attack rates off means the attack is instant to full level.
 
-A retrigger keeps the level the envelope already has. Mono re-articulation and a
-stolen poly voice restart the attack from there, so the output never jumps to
-silence between two notes; a fresh voice still starts at zero. This is the
-compromise that keeps the articulation without the low-end thump. If the level is
+A mono retrigger keeps the level the envelope already has. The same voice carries
+the phrase, so the attack restarts from the current level and the output never
+jumps to silence between two notes; a fresh voice still starts at zero. This is
+the compromise that keeps the articulation without the low-end thump. If the level is
 already past the warm-up target, the warm-up is skipped and the surge takes over,
 so a retrigger never eases down to half level first. With the warm-up at 99 the
 instant step only raises the level, so it cannot drop a sounding envelope.
@@ -150,6 +150,8 @@ Old libraries are remapped, not rejected.
 - `envelope_stages` checks that an equal decay pair holds the decay1 stage, that a
   flat morph attack holds, that the morph attack and release rates change the
   level, and that note-off enters the release stage.
+- `voice_alloc` checks that a stolen poly voice fades the old note for 64 samples
+  and then takes the new note with an attack from zero.
 - `preset_smoke` migrates a fabricated version 10 record, a version 12 record, a
   version 13 record and the intermediate version 14 record, covering the operator,
   pan, offset, filter and spectral envelope blocks in one chain. The version 13

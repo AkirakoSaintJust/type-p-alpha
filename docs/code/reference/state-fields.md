@@ -493,6 +493,9 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `voice_inc` | `uint32_t voice_inc[NVOICE];` |
 | `voice_target_inc` | `uint32_t voice_target_inc[NVOICE];` |
 | `voice_detune` | `int32_t voice_detune[NVOICE];` |
+| `voice_fade` | `uint32_t voice_fade[NVOICE];` |
+| `voice_pending_velocity` | `int32_t voice_pending_velocity[NVOICE];` |
+| `voice_pending_detune` | `int32_t voice_pending_detune[NVOICE];` |
 | `mono_serial` | `uint32_t mono_serial[N_PART];` |
 | `part_bend_q16` | `int32_t part_bend_q16[N_PART];` |
 | `pan_l_q16` | `int32_t pan_l_q16[N_PART];` |
@@ -1786,6 +1789,10 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `voice_note` | `uint8_t voice_note[NVOICE];` |
 | `voice_trig` | `uint8_t voice_trig[NVOICE];` |
 | `voice_part` | `uint8_t voice_part[NVOICE];` |
+| `voice_pending` | `uint8_t voice_pending[NVOICE];` |
+| `voice_pending_note` | `uint8_t voice_pending_note[NVOICE];` |
+| `voice_pending_part` | `uint8_t voice_pending_part[NVOICE];` |
+| `voice_hard_trig` | `uint8_t voice_hard_trig[NVOICE];` |
 | `part_mono_count` | `uint8_t part_mono_count[N_PART];` |
 | `pan_env_stage` | `uint8_t pan_env_stage[N_PART];` |
 | `pan_env_trig` | `uint8_t pan_env_trig[N_PART];` |

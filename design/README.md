@@ -311,6 +311,8 @@ seven knobs are `midi channel`, `keyzone start`, `keyzone end`, `tune`,
 sit next to the mode buttons with a 32px gap rather than at the card edge. A
 retrigger, mono or a stolen poly voice, attacks from the level the amplitude
 envelope already has, so repeated notes keep their articulation without a thump.
+A stolen poly voice is the exception: it fades the old note for 64 samples and
+starts the new attack from zero.
 
 The seven knobs sit 6px below the card header, so the dials clear the part name and
 the rename, copy and paste row.

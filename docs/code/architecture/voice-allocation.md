@@ -80,7 +80,8 @@ The poly path allocates one voice per matching part. The pick loop is:
 uint32_t best = 0xFFFFFFFFu, bp = 0;
 for (uint32_t v = 0; v < NVOICE; v++) {
     if (chosen[v]) continue;
-    uint32_t score = (voice_gate[v] || voice_delay[v] > 0u)
+    uint32_t score = (voice_gate[v] || voice_delay[v] > 0u ||
+                      voice_pending[v])
         ? 0x80000000u + voice_age[v]
         : voice_age[v] + 1u;
     if (score < best) { best = score; bp = v; }
@@ -89,10 +90,10 @@ chosen[bp] = 1;
 ```
 
 The score has two ranges. A free voice has score `age + 1`, which is small. An
-active or delayed voice has score `0x80000000 + age`, which is always larger. The
-allocator therefore prefers any free voice, and when none is free it steals the
-oldest active voice. `chosen` is shared across the two parts in the same note-on,
-so a layered note cannot pick the same voice twice.
+active, delayed or pending voice has score `0x80000000 + age`, which is always
+larger. The allocator therefore prefers any free voice, and when none is free it
+steals the oldest active voice. `chosen` is shared across the two parts in the
+same note-on, so a layered note cannot pick the same voice twice.
 
 The selected voice gets the part, the note, the velocity, the age and the
 detune. In poly the detune is `p1_tune_q16(transpose, detune)` applied to a
@@ -103,12 +104,17 @@ multiplies that base by its own unison offset. The note increment is
 voice_target_inc = (note_to_inc(note) * voice_detune) >> 16;
 ```
 
-Poly always snaps the current increment to the target. The `voice_trig` flag is
-set to 1, so the envelopes restart. The amplitude envelope keeps its current
-level on that restart: the attack begins where the stolen voice left off, so a
-loud held note does not collapse to silence and thump. A fresh voice starts at
-zero anyway. The operator phases keep running; only the envelope articulates the
-new note.
+A fully released voice starts the new note at once. When the picked voice is
+still gated or inside its release tail, the allocator keeps the old note for 64
+samples, stores the new note in the pending fields and ramps the voice gain to
+zero. At the end of the fade the pending note takes the voice with
+`voice_hard_trig`, so the new attack starts from zero. The old note fades out
+instead of being cut, and the new slow attack is not skipped. The operator
+phases keep running; only the envelope articulates the new note.
+
+Mono retriggers are different: the same voice carries the phrase, so the
+amplitude envelope keeps its current level and starts the attack from there.
+That is the legato/no-thump path, not the steal path.
 
 A delayed note stores the gate closed and lets the pre-block open it when the
 delay expires. That path recomputes the note increment, sets `voice_trig` and

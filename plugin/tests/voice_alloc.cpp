@@ -47,6 +47,10 @@ bool chord(p1::Engine& engine, uint32_t channel, int& gated, bool* notes)
     engine.noteOn(60, 100, channel);
     engine.noteOn(64, 100, channel);
     engine.noteOn(67, 100, channel);
+    /* A stolen voice fades for two control blocks before its new note takes
+     * over, so let the allocation settle before counting. */
+    std::vector<int32_t> out(2u * 128u, 0);
+    engine.render(out.data(), 128);
     gated = 0;
     for (int i = 0; i < 3; ++i)
         notes[i] = false;
@@ -204,22 +208,60 @@ int main()
               "a mono retrigger attacks from the current level");
     }
     {
+        /* A stolen poly voice fades out first and its new note then attacks
+         * from zero, instead of starting at the old voice's level. */
         engine.reset();
         check(set_param(engine, "mode.p0", 0), "poly mode sets");
+        set_param(engine, "attack.p0", 20);
+        set_param(engine, "op1.eg.warm.p0", 0);
+        set_param(engine, "op1.eg.d1l.p0", 99);
+        set_param(engine, "op1.eg.d2l.p0", 99);
         std::vector<int32_t> out(2u * 4096u, 0);
         for (int i = 0; i < kVoices; ++i)
             engine.noteOn(static_cast<uint32_t>(40 + i), 100, 0);
         engine.render(out.data(), 4096);
         engine.noteOn(70, 100, 0);
         engine.render(out.data(), 32);
-        int minLevel = 1 << 30;
+        int pending = -1;
         for (int v = 0; v < kVoices; ++v) {
             const auto* state = engine.state();
-            if (state->voice_gate[v] && state->op1_eg_level[v] < minLevel)
-                minLevel = state->op1_eg_level[v];
+            if (state->voice_pending[v]) {
+                pending = v;
+                break;
+            }
         }
-        check(minLevel > 1000,
-              "a stolen poly voice attacks from the current level");
+        check(pending >= 0 && engine.state()->voice_fade[pending] > 0,
+              "a stolen poly voice fades the old note first");
+        engine.render(out.data(), 128);
+        int stolen = -1;
+        for (int v = 0; v < kVoices; ++v) {
+            const auto* state = engine.state();
+            if (state->voice_note[v] == 70 && state->voice_gate[v]) {
+                stolen = v;
+                break;
+            }
+        }
+        check(stolen >= 0 && engine.state()->op1_eg_level[stolen] < 5000,
+              "the stolen poly voice then attacks from zero");
+    }
+    {
+        /* A note released inside its steal fade never applies. */
+        engine.reset();
+        set_param(engine, "mode.p0", 0);
+        std::vector<int32_t> out(2u * 4096u, 0);
+        for (int i = 0; i < kVoices; ++i)
+            engine.noteOn(static_cast<uint32_t>(40 + i), 100, 0);
+        engine.render(out.data(), 4096);
+        engine.noteOn(70, 100, 0);
+        engine.noteOff(70);
+        engine.render(out.data(), 128);
+        bool sounds = false;
+        for (int v = 0; v < kVoices; ++v) {
+            const auto* state = engine.state();
+            sounds = sounds ||
+                     (state->voice_note[v] == 70 && state->voice_gate[v]);
+        }
+        check(!sounds, "a note released inside its steal fade does not sound");
     }
 
     {

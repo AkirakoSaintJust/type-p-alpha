@@ -197,10 +197,11 @@ The amplitude envelope is a composite attack and two decays. The attack has a
 convex warm-up from 0 to half level and a concave surge from half to full. The
 warm-up uses `p1_ease_in`, whose squared progress starts slowly and accelerates.
 The surge uses the one-pole. The two decays and the release use the one-pole in
-the opposite direction. A retrigger does not reset the level to zero: the warm-up
-and surge start from the level the voice already has, so mono re-articulation and
-a stolen poly voice stay continuous. A fresh voice starts at zero, and a level
-already past the warm-up target skips the warm-up.
+the opposite direction. A mono retrigger does not reset the level to zero: the
+warm-up and surge start from the level the voice already has. A stolen poly voice
+is different: the old note fades out for 64 samples and the new note takes the
+voice with a hard trigger, so its attack starts from zero. A fresh voice starts
+at zero, and a level already past the warm-up target skips the warm-up.
 
 The rates are 0 to 99. A rate is converted through `p1_rate_coeff`, then scaled
 by the key and velocity factors and the macro rate offset. A rate of 0 on the

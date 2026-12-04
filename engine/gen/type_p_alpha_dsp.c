@@ -499,6 +499,9 @@ typedef struct type_p_alpha_state {
     uint32_t voice_inc[NVOICE];
     uint32_t voice_target_inc[NVOICE];
     int32_t voice_detune[NVOICE];
+    uint32_t voice_fade[NVOICE];
+    int32_t voice_pending_velocity[NVOICE];
+    int32_t voice_pending_detune[NVOICE];
     uint32_t mono_order[N_PART][128];
     uint32_t mono_serial[N_PART];
     int32_t part_bend_q16[N_PART];
@@ -1795,6 +1798,10 @@ typedef struct type_p_alpha_state {
     uint8_t voice_note[NVOICE];
     uint8_t voice_trig[NVOICE];
     uint8_t voice_part[NVOICE];
+    uint8_t voice_pending[NVOICE];
+    uint8_t voice_pending_note[NVOICE];
+    uint8_t voice_pending_part[NVOICE];
+    uint8_t voice_hard_trig[NVOICE];
     uint8_t mono_held[N_PART][128];
     uint8_t part_mono_voice[N_PART][8];
     uint8_t part_mono_count[N_PART];
@@ -6877,6 +6884,9 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define voice_inc (S->voice_inc)
 #define voice_target_inc (S->voice_target_inc)
 #define voice_detune (S->voice_detune)
+#define voice_fade (S->voice_fade)
+#define voice_pending_velocity (S->voice_pending_velocity)
+#define voice_pending_detune (S->voice_pending_detune)
 #define mono_order (S->mono_order)
 #define mono_serial (S->mono_serial)
 #define part_bend_q16 (S->part_bend_q16)
@@ -8173,6 +8183,10 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define voice_note (S->voice_note)
 #define voice_trig (S->voice_trig)
 #define voice_part (S->voice_part)
+#define voice_pending (S->voice_pending)
+#define voice_pending_note (S->voice_pending_note)
+#define voice_pending_part (S->voice_pending_part)
+#define voice_hard_trig (S->voice_hard_trig)
 #define mono_held (S->mono_held)
 #define part_mono_voice (S->part_mono_voice)
 #define part_mono_count (S->part_mono_count)
@@ -8239,6 +8253,24 @@ P1_DSP_API void type_p_alpha_render_pre_block(void) {
         voice_delay[v] = 0u;
         voice_gate[v] = 1;
         voice_trig[v] = 1;
+        voice_target_inc[v] = (uint32_t)(((uint64_t)note_to_inc(voice_note[v]) * 
+(uint32_t)voice_detune[v]) >> 16);
+        voice_inc[v] = voice_target_inc[v];
+        type_p_alpha_note_derived(v);
+    }
+    for (uint32_t v = 0; v < NVOICE; v++) {
+        if (!voice_pending[v] || voice_fade[v] != 0u) continue;
+        voice_pending[v] = 0u;
+        voice_part[v] = voice_pending_part[v];
+        voice_note[v] = voice_pending_note[v];
+        voice_age[v] = ++ages;
+        voice_velocity[v] = voice_pending_velocity[v];
+        voice_detune[v] = voice_pending_detune[v];
+        voice_delay[v] = 0u;
+        voice_rel[v] = 0u;
+        voice_gate[v] = 1u;
+        voice_trig[v] = 1u;
+        voice_hard_trig[v] = 1u;
         voice_target_inc[v] = (uint32_t)(((uint64_t)note_to_inc(voice_note[v]) * 
 (uint32_t)voice_detune[v]) >> 16);
         voice_inc[v] = voice_target_inc[v];
@@ -9159,10 +9191,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             const int32_t d2 = p1_level_gain[op4_eg_d2l[voice_part[v]]];
             if (voice_trig[v]) {
                 op4_eg_stage[v] = 0u;
-                /* Keep the current level. A mono re-articulation or a stolen poly voice
-                   restarts the attack from where the envelope already is, so the level
-                   never collapses to silence between two notes and the low end does not
-                   thump. A fresh voice starts at zero anyway. */
+                if (voice_hard_trig[v]) op4_eg_level[v] = 0;
+                /* Keep the current level on a mono re-articulation so the phrase does
+                   not collapse to silence and thump. A stolen poly voice is the hard
+                   trigger: it has already faded out and starts from zero. A fresh
+                   voice starts at zero anyway. */
                 op4_eg_warm_start[v] = op4_eg_level[v]; op4_eg_warm_progress[v] = 0u;
                 op4_eg_progress[v] = 0u; op4_eg_flat[v] = 0u;
             }
@@ -10123,10 +10156,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             const int32_t d2 = p1_level_gain[op3_eg_d2l[voice_part[v]]];
             if (voice_trig[v]) {
                 op3_eg_stage[v] = 0u;
-                /* Keep the current level. A mono re-articulation or a stolen poly voice
-                   restarts the attack from where the envelope already is, so the level
-                   never collapses to silence between two notes and the low end does not
-                   thump. A fresh voice starts at zero anyway. */
+                if (voice_hard_trig[v]) op3_eg_level[v] = 0;
+                /* Keep the current level on a mono re-articulation so the phrase does
+                   not collapse to silence and thump. A stolen poly voice is the hard
+                   trigger: it has already faded out and starts from zero. A fresh
+                   voice starts at zero anyway. */
                 op3_eg_warm_start[v] = op3_eg_level[v]; op3_eg_warm_progress[v] = 0u;
                 op3_eg_progress[v] = 0u; op3_eg_flat[v] = 0u;
             }
@@ -11087,10 +11121,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             const int32_t d2 = p1_level_gain[op2_eg_d2l[voice_part[v]]];
             if (voice_trig[v]) {
                 op2_eg_stage[v] = 0u;
-                /* Keep the current level. A mono re-articulation or a stolen poly voice
-                   restarts the attack from where the envelope already is, so the level
-                   never collapses to silence between two notes and the low end does not
-                   thump. A fresh voice starts at zero anyway. */
+                if (voice_hard_trig[v]) op2_eg_level[v] = 0;
+                /* Keep the current level on a mono re-articulation so the phrase does
+                   not collapse to silence and thump. A stolen poly voice is the hard
+                   trigger: it has already faded out and starts from zero. A fresh
+                   voice starts at zero anyway. */
                 op2_eg_warm_start[v] = op2_eg_level[v]; op2_eg_warm_progress[v] = 0u;
                 op2_eg_progress[v] = 0u; op2_eg_flat[v] = 0u;
             }
@@ -12051,10 +12086,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             const int32_t d2 = p1_level_gain[op1_eg_d2l[voice_part[v]]];
             if (voice_trig[v]) {
                 op1_eg_stage[v] = 0u;
-                /* Keep the current level. A mono re-articulation or a stolen poly voice
-                   restarts the attack from where the envelope already is, so the level
-                   never collapses to silence between two notes and the low end does not
-                   thump. A fresh voice starts at zero anyway. */
+                if (voice_hard_trig[v]) op1_eg_level[v] = 0;
+                /* Keep the current level on a mono re-articulation so the phrase does
+                   not collapse to silence and thump. A stolen poly voice is the hard
+                   trigger: it has already faded out and starts from zero. A fresh
+                   voice starts at zero anyway. */
                 op1_eg_warm_start[v] = op1_eg_level[v]; op1_eg_warm_progress[v] = 0u;
                 op1_eg_progress[v] = 0u; op1_eg_flat[v] = 0u;
             }
@@ -12675,6 +12711,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_specenv_cv_x[v] = op1_specenv_on[voice_part[v]] ? op1_specenv_level[v] / (1 > 0 ? 1 : 1) : op1_morphbase_out_x[v];
         op1_specenv_active_x[v] = op1_specenv_on[voice_part[v]] ? 1 : 0;
         voice_trig[v] = 0; /* one-shot note-on edge, consumed above */
+        voice_hard_trig[v] = 0;
     }
     for (uint32_t v = v0; v < v1; v++) {
         if (!voice_gate[v] && !voice_rel[v]) continue;
@@ -12987,6 +13024,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
     for (uint32_t v = v0; v < v1; v++) {
         if (!voice_gate[v] && !voice_rel[v]) continue;
         for (uint32_t f = b; f < b + 32u && f < frames; f++) {
+            uint32_t _fade = voice_fade[v];
+            int32_t _voice_gain = 32768;
+            if (_fade > 0u) { voice_fade[v] = _fade - 1u; _voice_gain = (int32_t)(((uint64_t)(_fade - 1u) * 32768u) / 64u); }
+            else if (voice_pending[v]) _voice_gain = 0;
             /* 1-sample delay: the read (source) is ordered first, the write (sink) last. */
             int32_t d4_out_x = d4_prev[v];
             /* 1-sample delay: the read (source) is ordered first, the write (sink) last. */
@@ -16514,6 +16555,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             /* Output gate: 0 when `mute` is set, else the input passes through. */
             int32_t op1_mute_audio_x = op1_mute_mute[voice_part[v]] ? 0 : op1_dcbias_audio_x;
             int32_t _mix = p1_q15_mul(lp_out_x, p1_level_gain[part_level[voice_part[v]]]);
+            _mix = p1_q15_mul(_mix, _voice_gain);
             bus[f - b] = p1_sat_add32(bus[f - b], (int32_t)(((int64_t)_mix * pan_l_q16[voice_part[v]]) >> 16));
             bus_r[f - b] = p1_sat_add32(bus_r[f - b], (int32_t)(((int64_t)_mix * pan_r_q16[voice_part[v]]) >> 16));
             if (f < DSP_TAP_FRAMES) {
@@ -16568,6 +16610,7 @@ P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state) {
     S = state;
     for (uint32_t v = 0; v < NVOICE; v++) { voice_gate[v] = 0; voice_rel[v] = 0; }
     for (uint32_t v = 0; v < NVOICE; v++) voice_delay[v] = 0;
+    for (uint32_t v = 0; v < NVOICE; v++) { voice_pending[v] = 0; voice_fade[v] = 0; voice_hard_trig[v] = 0; }
     for (uint32_t p = 0; p < N_PART; p++)
         for (uint32_t n = 0; n < 128u; n++) mono_held[p][n] = 0;
     for (uint32_t p = 0; p < N_PART; p++) mono_serial[p] = 0;
@@ -16606,7 +16649,7 @@ P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_
                         uint32_t best = 0xFFFFFFFFu, bp = 0;
                         for (uint32_t v = 0; v < NVOICE; v++) {
                             if (chosen[v]) continue;
-                            uint32_t score = voice_gate[v] ? 0x80000000u + voice_age[v]
+                            uint32_t score = (voice_gate[v] || voice_pending[v]) ? 0x80000000u + voice_age[v]
                                              : voice_age[v] + 1u;
                             if (score < best) { best = score; bp = v; }
                         }
@@ -16658,15 +16701,28 @@ P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_
             uint32_t best = 0xFFFFFFFFu, bp = 0;
             for (uint32_t v = 0; v < NVOICE; v++) {
                 if (chosen[v]) continue;
-                uint32_t score = (voice_gate[v] || voice_delay[v] > 0u)
+                uint32_t score = (voice_gate[v] || voice_delay[v] > 0u || voice_pending[v])
                                  ? 0x80000000u + voice_age[v] : voice_age[v] + 1u;
                 if (score < best) { best = score; bp = v; }
             }
             chosen[bp] = 1;
-            voice_part[bp] = (uint8_t)p;
-            voice_detune[bp] = p1_q16_mul(65536, p1_tune_q16(vm_transpose[p] / 12, vm_transpose[p] % 12, vm_detune[p]));
-            voice_delay[bp] = (uint32_t)(part_delay[p] > 0 ? part_delay[p] * 48 : 0);
-            picked[npicked++] = bp;
+            const int32_t bp_detune = p1_q16_mul(65536, p1_tune_q16(vm_transpose[p] / 12, vm_transpose[p] % 12, vm_detune[p]));
+            if (voice_gate[bp] || voice_rel[bp] > 0u) {
+                /* Fade the old voice over 64 samples and apply the new
+                 * note from zero after it. The old note keeps its
+                 * oscillator and envelope during the fade. */
+                voice_pending[bp] = 1u;
+                voice_pending_note[bp] = (uint8_t)note;
+                voice_pending_velocity[bp] = (int32_t)(velocity * 258u);
+                voice_pending_part[bp] = (uint8_t)p;
+                voice_pending_detune[bp] = bp_detune;
+                voice_fade[bp] = 64u;
+            } else {
+                voice_part[bp] = (uint8_t)p;
+                voice_detune[bp] = bp_detune;
+                voice_delay[bp] = (uint32_t)(part_delay[p] > 0 ? part_delay[p] * 48 : 0);
+                picked[npicked++] = bp;
+            }
         }
     }
     uint8_t trig = 1;
@@ -16729,6 +16785,14 @@ P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32
             }
         }
     }
+    for (uint32_t v = 0; v < NVOICE; v++)
+        if (voice_pending[v] && voice_pending_note[v] == note &&
+            part_match[voice_pending_part[v]]) {
+            /* The note ended before its steal fade did: drop the
+             * pending note and release the old voice. */
+            voice_pending[v] = 0u; voice_fade[v] = 0u;
+            if (voice_gate[v]) { voice_gate[v] = 0; voice_rel[v] = 8916u; }
+        }
     for (uint32_t v = 0; v < NVOICE; v++)
         if (voice_note[v] == note && part_match[voice_part[v]])
             { voice_gate[v] = 0; voice_rel[v] = 8916u; voice_delay[v] = 0; }
