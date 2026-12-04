@@ -56,11 +56,11 @@ public:
         visual.removeFromLeft(6);
         spectro_.setBounds(visual);
         area.removeFromTop(6);
-        osc_.setBounds(area.removeFromTop(140));
+        osc_.setBounds(area.removeFromTop(124));
         area.removeFromTop(6);
         amp_.setBounds(area.removeFromTop(222));
         area.removeFromTop(6);
-        fb_.setBounds(area.removeFromTop(222));
+        fb_.setBounds(area.removeFromTop(238));
     }
 
     void paint(juce::Graphics& g) override

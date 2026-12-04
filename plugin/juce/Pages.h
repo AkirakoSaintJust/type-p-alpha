@@ -557,21 +557,21 @@ public:
         for (int i = 0; i < 3; ++i) {
             rates_[static_cast<std::size_t>(i)] = std::make_unique<ParamKnob>(
                 editor.state(), params::opFeedbackRate(op, i, part),
-                "r" + juce::String(i + 1), 20.0f);
+                "r" + juce::String(i + 1), 24.0f);
             addAndMakeVisible(*rates_[static_cast<std::size_t>(i)]);
         }
         rates_[3] = std::make_unique<ParamKnob>(
             editor.state(), params::opFeedbackRelRate(op, part), "rel rate",
-            20.0f);
+            24.0f);
         addAndMakeVisible(*rates_[3]);
         for (int i = 0; i < 3; ++i) {
             levels_[static_cast<std::size_t>(i)] = std::make_unique<ParamKnob>(
                 editor.state(), params::opFeedbackLevel(op, i, part),
-                "l" + juce::String(i + 1), 20.0f);
+                "l" + juce::String(i + 1), 24.0f);
             addAndMakeVisible(*levels_[static_cast<std::size_t>(i)]);
         }
         levels_[3] = std::make_unique<ParamKnob>(
-            editor.state(), params::opFeedbackRelLevel(op, part), "rl", 20.0f);
+            editor.state(), params::opFeedbackRelLevel(op, part), "rl", 24.0f);
         addAndMakeVisible(*levels_[3]);
         setHeaderTrailingWidth(48);
     }
@@ -581,14 +581,14 @@ public:
         P1Card::resized();
         auto area = contentArea();
         area.removeFromTop(8);
-        envView_.setBounds(area.removeFromTop(32));
+        envView_.setBounds(area.removeFromTop(36));
         area.removeFromTop(2);
-        auto rates = area.removeFromTop(56);
+        auto rates = area.removeFromTop(62);
         const int rateCell = rates.getWidth() / 4;
         for (auto& knob : rates_)
             knob->setBounds(rates.removeFromLeft(rateCell));
         area.removeFromTop(2);
-        auto levels = area.removeFromTop(56);
+        auto levels = area.removeFromTop(62);
         const int levelCell = levels.getWidth() / 4;
         for (auto& knob : levels_)
             knob->setBounds(levels.removeFromLeft(levelCell));
