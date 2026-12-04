@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example 0.1.0-beta.2"
+        description: "Release version, for example 0.1.0-beta.3"
         required: true
-        default: "0.1.0-beta.2"
+        default: "0.1.0-beta.3"
       prerelease:
         description: "Mark the release as a pre-release"
         type: boolean
@@ -445,14 +445,28 @@ jobs:
             artifacts/*
             SHA256SUMS.txt
           body: |
-            **Beta 2.** This is an early build, shared for testing. Presets, the
+            **Beta 3.** This is an early build, shared for testing. Presets, the
             parameter layout and the preset file format can still change before
             1.0.
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
             synthesizer with 24 voices at a fixed 48 kHz core.
 
-            ## What's new
+            ## Since beta 2
+
+            - envelope stages whose target equals their starting level now hold
+              for that stage's rate, so equal levels make real flat stages instead
+              of finishing instantly.
+            - the morph envelope rates and its gated release work properly now;
+              note-off enters the release stage.
+            - the spectrum tilt ramps across the selected group, mask and window,
+              and the group mask now gates freehand editing and the formant spring.
+            - a stolen poly voice fades the old note for about 1 ms and then
+              restarts the new note from zero, so slow attacks are no longer
+              skipped. a silent part also no longer takes a voice from the audible
+              part, so the init patch keeps the full pool for part 1.
+
+            ## Since beta 1
 
             - notes now retrigger properly in mono mode and when stealing voices
             - a lot of GUI adjustments and small renames. it's not perfect, but
