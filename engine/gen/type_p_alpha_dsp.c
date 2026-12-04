@@ -8253,8 +8253,8 @@ P1_DSP_API void type_p_alpha_render_pre_block(void) {
         voice_delay[v] = 0u;
         voice_gate[v] = 1;
         voice_trig[v] = 1;
-        voice_target_inc[v] = (uint32_t)(((uint64_t)note_to_inc(voice_note[v]) * 
-(uint32_t)voice_detune[v]) >> 16);
+        voice_target_inc[v] = (uint32_t)(((uint64_t)note_to_inc(voice_note[v]) *
+ (uint32_t)voice_detune[v]) >> 16);
         voice_inc[v] = voice_target_inc[v];
         type_p_alpha_note_derived(v);
     }
@@ -8271,8 +8271,8 @@ P1_DSP_API void type_p_alpha_render_pre_block(void) {
         voice_gate[v] = 1u;
         voice_trig[v] = 1u;
         voice_hard_trig[v] = 1u;
-        voice_target_inc[v] = (uint32_t)(((uint64_t)note_to_inc(voice_note[v]) * 
-(uint32_t)voice_detune[v]) >> 16);
+        voice_target_inc[v] = (uint32_t)(((uint64_t)note_to_inc(voice_note[v]) *
+ (uint32_t)voice_detune[v]) >> 16);
         voice_inc[v] = voice_target_inc[v];
         type_p_alpha_note_derived(v);
     }
