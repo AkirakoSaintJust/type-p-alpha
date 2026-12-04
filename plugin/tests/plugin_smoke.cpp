@@ -689,6 +689,25 @@ int main()
           "the state restores every parameter");
 
     {
+        /* Random bytes are not a state blob. The loader must ignore them and
+         * leave the current patch untouched. The CLAP wrapper still reports a
+         * successful stream read, but the processor is the safety boundary. */
+        std::array<uint8_t, 4096> junk{};
+        uint32_t rng = 0x9E3779B9u;
+        for (auto& byte : junk) {
+            rng ^= rng << 13;
+            rng ^= rng >> 17;
+            rng ^= rng << 5;
+            byte = static_cast<uint8_t>(rng >> 24);
+        }
+        const double before = algorithm->load();
+        processor.setStateInformation(junk.data(),
+                                      static_cast<int>(junk.size()));
+        check(algorithm->load() == before,
+              "invalid random state is ignored without a crash");
+    }
+
+    {
         std::unique_ptr<juce::XmlElement> oldXml(processor.getXmlFromBinary(
             state.getData(), static_cast<int>(state.getSize())));
         check(oldXml != nullptr, "the saved state decodes as XML");

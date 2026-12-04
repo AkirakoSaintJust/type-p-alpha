@@ -1171,6 +1171,10 @@ void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)
 
 void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInBytes)
 {
+    /* Random or truncated data is not a state blob. Ignore it and keep the
+     * current patch; a stale stream must never half-apply. The CLAP wrapper
+     * cannot report this rejection because JUCE's setStateInformation is void,
+     * so the validator's state-invalid-random warning is expected here. */
     std::unique_ptr<juce::XmlElement> xml(getXmlFromBinary(data, sizeInBytes));
     if (xml == nullptr)
         return;
