@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example 0.1.0-beta.3"
+        description: "Release version, for example 0.1.0-beta.4"
         required: true
-        default: "0.1.0-beta.3"
+        default: "0.1.0-beta.4"
       prerelease:
         description: "Mark the release as a pre-release"
         type: boolean
@@ -445,12 +445,39 @@ jobs:
             artifacts/*
             SHA256SUMS.txt
           body: |
-            **Beta 3.** This is an early build, shared for testing. Presets, the
+            **Beta 4.** This is an early build, shared for testing. Presets, the
             parameter layout and the preset file format can still change before
             1.0.
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
             synthesizer with 24 voices at a fixed 48 kHz core.
+
+            ## Since beta 3
+
+            - per-operator CSM sync: a timer follows the played pitch and resets
+              the operator phase, with a sync ratio and a formant-width decay that
+              runs before the amplitude envelope and the feedback path. each
+              operator has its own on/off switch, and a ratio of 0 stops the timer.
+            - a new per-operator frequency envelope. it starts at the operator's
+              ratio, or its fixed frequency, and its three levels and release are
+              absolute: ratio when fixed is off, Hz when fixed is on. it has the
+              same eight envelope modes as the other envelopes.
+            - the envelope modes are now sustain off, sustain on, loop1, loop2,
+              loop3, and loop1/2/3 through the release. loop3 also visits the
+              maximum level, and the through-release modes finish the current
+              stage before fading. all envelope cards show the loop paths and the
+              release shape, and the release controls read `rr`/`rl`.
+            - the stochastic phase map now chooses an exact count of spans to flip
+              or reorder: the rounded-up percentage of the unlocked spans. flip is
+              a state, not a toggle, and reorder uses the jump as a maximum random
+              distance with reflection. a separate random on/off freezes the
+              events, and the shape and random wipes are separate.
+            - new tabs: `multi` (was patch settings), `part mod` (was part params),
+              `op phase` (was op phasemap), then `op phase envs`, `op phase lfos`
+              and `op sync`; the freq LFO moved to `op sync` and the op lfos page
+              keeps the amp and feedback LFOs.
+            - preset version 23, state version 17 and UI layout 6; older projects
+              and libraries load with the new defaults.
 
             ## Since beta 2
 

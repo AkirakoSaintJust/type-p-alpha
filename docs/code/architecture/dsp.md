@@ -107,6 +107,46 @@ accumulator, so feedback biases the operator's own static phase offset. The
 result wraps modulo one cycle, so the feedback level sweeps the offset through
 the cycle; the negative feedback family walks it the other way.
 
+## The CSM sync timer
+
+Each operator has a CSM sync timer and formant decay, both per voice. The timer
+follows the voice's fundamental note path: the note increment, bend, portamento
+and part transpose, plus the shared part pitch envelope and pitch LFO, scaled by
+the sync ratio. It deliberately ignores the operator frequency envelope and the
+operator frequency LFO, so those stay local to the operator.
+
+The timer runs at a Q32 step. When it wraps, it resets the operator phasor to
+phase zero. A note-on that retriggers the voice also resets both the timer and
+the phasor; a legato note that keeps the voice running does not. A ratio of 0
+stops the timer, so the phasor keeps its normal free-running phase. The reset is
+audio-rate, so there is no smoothing between the timer and the oscillator.
+
+The formant width is a one-pole gain that runs over one timer period. Its
+coefficient is proportional to the timer step, so the shape is the same at every
+pitch. The gain resets to unity at every wrap and decays towards zero inside the
+period; higher width means a faster decay and a wider formant. The gain is
+audio-rate and multiplies the oscillator output before the amplitude envelope
+and the feedback tap, so the feedback path sees the same formant shape. Width 0
+leaves the gain at unity. In fixed mode the fixed frequency becomes the formant
+and the timer remains the voice fundamental.
+
+## The frequency envelope
+
+Each operator also has a frequency envelope, per voice. It stores its three
+levels and release level as normalized absolute positions. In ratio mode the
+position is a ratio from 0 to 16; in fixed mode it is an absolute frequency from
+0 to 20 kHz. The same stored position is reinterpreted when the fixed switch
+changes, so the knob keeps its place in the range. At note-on the envelope starts
+at the operator's current ratio or fixed frequency, then moves through the three
+levels and releases to the stored release level.
+
+The output is the absolute Q32 increment for the phasor. The phasor then applies
+the shared part pitch, the operator frequency LFO and the operator detune on top
+of it, exactly as it does for a note-derived increment. When the envelope is off,
+its output is zero and the phasor takes the normal note/fixed path bit-exactly.
+The rates use the same macro, key and velocity rate targets as the operator
+envelopes, and the envelope has the same eight modes as the modulation envelope.
+
 The phase-map node sits after the accumulator and before the FM offset. It reads
 the pre-FM `acc` phase and returns a warped phase in the same Q32 domain. The
 `phase_add` node then forms `padd_phase = mapped + (sum << 20)`, and the
@@ -215,8 +255,12 @@ warm or surge stage means the stage is off. The envelope stage numbers are:
 | 3 | decay 2 |
 | 4 | sustain hold |
 | 5 | release |
-| 6 | loop up |
-| 7 | loop down |
+| 6 | loop down |
+| 7 | loop up |
+| 8 | loop3: decay2 to decay1 |
+| 9 | loop3: decay1 to full |
+| 10 | loop3: full to decay1 |
+| 11 | loop3: decay1 to decay2 |
 
 The exact generated stage logic is in the block comments at the operator
 envelope. The envelope level is a 0 to 99 panel level converted through
@@ -225,8 +269,16 @@ slow envelope always reaches its target rather than stalling.
 
 A decay, loop or release stage whose target equals its starting level is a flat
 stage: it holds for four one-pole time constants of that stage's rate. The attack
-stages are exempt, so a retrigger at full level still decays. The modulation and
-phase envelopes use the same flat rule for every level stage.
+stages are exempt, so a retrigger at full level still decays. The modulation,
+phase and frequency envelopes use the same flat rule for every level stage.
+
+The eight modes are sustain off, sustain on, loop1, loop2, loop3, and the same
+three loops with a through-release. Loop1 cycles decay1 and decay2 at the decay1
+and decay2 rates, loop2 uses the decay2 rate in both directions, and loop3 runs
+decay2 to decay1 to full back to decay1 and decay2. The through-release variants
+finish the current stage after note-off and then fade to the final level at the
+release rate. The modulation, phase and frequency envelopes use the same mode
+numbers with level2/level3 (and level1 for loop3) in place of the decay pair.
 
 The modulation envelope's levels are target positions rather than Q15 gains, and
 some run over 0 to 99 (the morph envelope). It uses `p1_onepole_frac`, which

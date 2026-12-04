@@ -256,7 +256,7 @@ public:
                params::opSpecMorph(op, part)),
           on_(editor.state(), params::opSpecEnvOn(op, part), "on"),
           mode_(editor.state(), params::opSpecEnvMode(op, part),
-                {"sustain off", "sustain on", "loop 1", "loop 2"})
+                envelopeModes(false))
     {
         addAndMakeVisible(env_);
         addAndMakeVisible(on_);

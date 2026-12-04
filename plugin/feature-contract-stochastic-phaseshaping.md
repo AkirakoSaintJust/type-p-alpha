@@ -6,9 +6,9 @@
   map that warps its own accumulator before the FM and feedback offsets are
   added. The map is a breakpoint pre-map, a segmented map whose slopes drift and
   whose segments can flip and change order, plus a dedicated LFO and a signed
-  envelope on the new `op phasemap` tab.
+  envelope on the new `op phase` tab.
 - **Brief section:** the research line in [`../README.md`](../README.md), the
-  `op phasemap` tab in [`../design/mockup.html`](../design/mockup.html), and the
+  `op phase` tab in [`../design/mockup.html`](../design/mockup.html), and the
   research note in
   [`../docs/research/stochastic-phaseshaping.md`](../docs/research/stochastic-phaseshaping.md).
   This contract carries the measured evidence.
@@ -21,8 +21,8 @@
   the 16-sample alignment delay are not built. The measured cost and the join
   aliasing are recorded in the Evidence and Limits sections below.
 
-> **Current state (2026-11-25).** The manifest is 2,243 parameters with a
-> 1,089-value part block and preset version 22. The phase-map read is mode 11, the
+> **Current state (2026-11-25).** The manifest is 2,355 parameters with a
+> 1,145-value part block and preset version 23. The phase-map read is mode 11, the
 > exact 1024-entry post-F table. The earlier phase-map slice below records the
 > original 1× F/segment read and the v16 migration. The **post-F direct table**
 > section near the end is the current read. Current minima on the 24-voice,
@@ -32,11 +32,13 @@
 
 ## Player outcome
 
-- **New player action:** open `op phasemap` (after `op lfos`). The active part's
-  four operators sit in four columns. Each column has a live composed transfer
-  preview, a `shape` card with the breakpoint, segment count, drift, drift rate,
-  flip and reorder controls and the `on` switch, a `bp x lfo` card with the
-  shared rate and depth fades, and a signed `bp x env` card.
+- **New player action:** `op phase` sits after `op lfos`, then `op phase envs`,
+  `op phase lfos` and `op sync`. The active part's four operators sit in four
+  columns on every page. `op phase` has the scope/spectro, the full oscillator
+  card, the live composed transfer preview, a `shape` card for the breakpoint,
+  segment count, drift and drift rate, and a `random` card for `random_on`,
+  flip, reorder, jump and their rates. `op phase envs` has the map and the signed
+  `bp x env` card; `op phase lfos` has the map and the `bp x lfo` card.
   `copy` and `paste` work per card and for the whole operator.
 - **Sound and behaviour:** the map reshapes the operator's own phase, then the
   FM and feedback offsets are added. A low breakpoint gives a sweepable
@@ -94,6 +96,7 @@ block-rate and host-automatable, and none joins the default CC map.
 | 6 | `opN_phase_reorder` | `opN.phase.reorder` | 0..100 | 0 | `pct` |
 | 7 | `opN_phase_reorder_rate` | `opN.phase.reorder_rate` | 0..20,000,000 | 0 | `hz` |
 | 8 | `opN_phase_jump` | `opN.phase.jump` | 1..32 | 1 | `raw` |
+| 8a | `opN_phase_random_on` | `opN.phase.random_on` | 0..1 | 0 | `onoff` |
 | 9 | `opN_phase_drift` | `opN.phase.drift` | 0..100 | 0 | `pct` |
 | 10 | `opN_phase_drift_rate` | `opN.phase.drift_rate` | 0..20,000,000 | 107,374 | `hz` |
 | 11 | `opN_phase_lfo_rate` | `opN.phase.lfo.rate` | 0..20,000,000 | 44,739 | `hz` |
@@ -111,7 +114,7 @@ block-rate and host-automatable, and none joins the default CC map.
 | 23 | `opN_phase_env_l3` | `opN.phase.env.l3` | -100..100 | 0 | `pct_bip` |
 | 24 | `opN_phase_env_relr` | `opN.phase.env.relr` | 0..99 | 80 | `raw` |
 | 25 | `opN_phase_env_rell` | `opN.phase.env.rell` | -100..100 | 0 | `pct_bip` |
-| 26 | `opN_phase_env_mode` | `opN.phase.env.mode` | 0..3 | 1 | `raw` |
+| 26 | `opN_phase_env_mode` | `opN.phase.env.mode` | 0..7 | 1 | `raw` |
 | 27 | `opN_phase_ks_lo` | `opN.phase_ks.lo` | -100..100 | 0 | `pct_bip` |
 | 28 | `opN_phase_ks_hi` | `opN.phase_ks.hi` | -100..100 | 0 | `pct_bip` |
 | 29 | `opN_phase_vs` | `opN.phase_vs.amount` | -100..100 | 0 | `pct_bip` |
@@ -126,11 +129,11 @@ for flips, 0 Hz for reorder, 1.2 Hz for drift and 0.5 Hz for the phase LFO.
 `frac3` is `value / 1000` to three decimals, so the breakpoint knob reads
 `0.500`. `lfo_wave` names the six entries of `lfoWaveNames`, not the 14
 oscillator waves. `phase_env_mode` is stored as `raw` 0..3 and drawn as the
-four-value dropdown `sustain off`, `sustain on`, `loop 1` and `loop 2`. Mode 1
-holds, and that is the default.
+eight-value dropdown `sustain off`, `sustain on`, the three loops and the three
+loops through the release. Mode 1 holds, and that is the default.
 
-The 35 phase parameters are the seven shape values, the nine event values, the
-nine LFO parameters and the ten envelope parameters.
+The 36 phase parameters are the seven shape values, the ten event values
+(including `random_on`), the nine LFO parameters and the ten envelope parameters.
 The three follow amounts are added
 to `followTargets()`, which grows from 15 to 19 entries. Each operator's phase
 target follows its level, feedback and amp-env targets, and `wipe all` clears
@@ -307,30 +310,33 @@ pull toward 1. The OU option in the research note is not in v1.
 
 ### Flips and reorder
 
-At each flip event every unlocked segment rerolls its orientation against the
-`flip` probability. A flip reverses the segment's own y span and slope, so the
-join at either end stays where it was and only the slope changes sign, and a
-second flip restores it. `flip = 0` leaves every eligible segment forward, and
-`flip = 100` flips every eligible segment on every event. Events run on the
-control tick, not per sample.
+`random_on` gates both stochastic clocks, so the shape can run while the
+random geometry is frozen. Events run on the control tick, not per sample.
 
-At each reorder event, with `reorder` probability, one swap is attempted. A
-local swap is less dramatic than a full permutation, and that is the point: the
-join changes one at a time, which is audible as an event rather than a new map.
+A flip event chooses exactly `N = ceil(flip% * unlocked_spans)` unlocked spans
+and sets those to flipped, clearing every other unlocked span. A percentage that
+rounds to zero makes no change; 100% flips every unlocked span on every event.
+The event is a state write, not a toggle, so two 100% events leave every span
+flipped rather than restoring it. A flip reverses the segment's own y span and
+slope, so the join at either end stays where it was.
 
-1. Draw `i` uniformly from the active positions and `d` uniformly from
-   `1..min(jump, active - 1)`.
-2. `j = i + d`. If `j >= active`, `j = 2 * (active - 1) - j`, so the jump
+A reorder event chooses the same rounded count of distinct unlocked source spans
+and performs one swap for each source:
+
+1. Draw a source span uniformly from the unlocked spans.
+2. Draw `d` uniformly from `1..min(jump, active - 1)`.
+3. `j = i + d`. If `j >= active`, `j = 2 * (active - 1) - j`, so the jump
    reflects at the last position instead of wrapping to the first.
-3. If either position is locked, redraw both up to three times. If all three
-   draws touch a lock, the event makes no change.
-4. Swap `order[i]` and `order[j]`.
+4. If either position is locked, retry with a new distance and target. If no
+   unlocked target is found, that source keeps its position.
+5. Swap `order[i]` and `order[j]`.
 
-With fewer than two active segments the event does nothing. `jump = 1` is the
-adjacent swap. A jump past the last position reflects back, so the
-last-to-first wrap is gone. Larger values widen the swap
-without returning to a full permutation. A swap is discontinuous at the join,
-which is the inharmonicity, and the display draws it as a pink dashed vertical.
+With fewer than two active segments the event does nothing. `jump` is the
+maximum distance, not a fixed step, so `jump = 1` is always an adjacent swap and
+larger values allow any distance up to the bound. A swap is discontinuous at the
+join, which is the inharmonicity, and the display draws it as a pink dashed
+vertical. The random wipe sets flip 0, reorder 0, jump 1 and both rates 0; the
+shape wipe resets the breakpoint, segments and drift separately.
 
 ### The dedicated LFO
 
@@ -481,24 +487,28 @@ rejected candidates.
 
 ### Tab and page
 
-The strip has nine labels:
+The strip has twelve labels:
 
-0. `patch settings`
+0. `multi`
 1. `macros`
-2. `part params`
+2. `part mod`
 3. `op envs`
 4. `op lfos`
-5. `op phasemap`
-6. `op spectra a`
-7. `op spectra b`
-8. `op spectra mod`
+5. `op phase`
+6. `op phase envs`
+7. `op phase lfos`
+8. `op sync`
+9. `op spectra a`
+10. `op spectra b`
+11. `op spectra mod`
 
 `buildUi`, `buildPage`, `showTab` and the processor's `getUiPage`/`setUiPage`
-use the nine-page range. `kUiPageLayout` is 5. `buildPage` case 5 is the phase
-page, and cases 6, 7 and 8 call the three spectra pages. The stored `uiPage`
-migration for layout 3 and older keeps pages 0..3, maps 4→5, 5→6 and 6→7. Layout 5
-inserts `macros` at 1 and moves every later page up one. The phase-map layout
-constant is 4.
+use the twelve-page range. `kUiPageLayout` is 6. `buildPage` case 5 is `op phase`,
+cases 6, 7 and 8 are the phase envelope, phase LFO and sync pages, and cases 9,
+10 and 11 call the three spectra pages. The stored `uiPage` migration for layout
+3 and older keeps pages 0..3 and then follows the layout 4, 5 and 6 steps. Layout
+5 inserts `macros` at 1; layout 6 inserts the three phase pages at 6/7/8, so the
+spectral pages move to 9/10/11. The phase-map layout constant is 4.
 
 The page is one row of four 294 px columns, the same rhythm as `op lfos`:
 
@@ -537,7 +547,7 @@ It leaves the clocks, the `on` switch, the LFO and the envelope alone. The
 22 px dials, with the wave select and `bipolar` below. The `bp x env` card uses a
 46 px purple graph, `r1..r3`, `l1..l3`, `rel rate`/`rl`/`mode` in compact rows,
 and `on` in the header. The mode is a dropdown with `sustain off`, `sustain on`,
-`loop 1` and `loop 2`.
+the three loops and the three loops through the release.
 
 ### Map display
 
@@ -607,7 +617,7 @@ the audio change and were re-accepted in the same pass.
 ## Persistence
 
 > **This section records the phase-map slice (version 16).** The current preset
-> version is 22 and the current manifest/part counts are 2,243/1,089. See the
+> version is 23 and the current manifest/part counts are 2,355/1,145. See the
 > current-state box at the top. The counts and version below are the values at
 > this slice, kept as history.
 
@@ -692,9 +702,9 @@ render, and the aliasing limit is recorded below.
 
 | Other evidence | Result |
 | --- | --- |
-| `preset_smoke` | old versions load through the current version 22 remap; the part block is 1,089 values |
+| `preset_smoke` | old versions load through the current version 23 remap; the part block is 1,145 values |
 | snapshots | 31 PNGs and the manifest; the two phase pages are new |
-| manifest | 2,243 parameters and a 1,089-value part block |
+| manifest | 2,355 parameters and a 1,145-value part block |
 | suite | 18/18 on Linux and 17/17 on Windows; the feature run also passed macOS, TSan and CodeQL |
 
 ### Existing checks
@@ -702,7 +712,7 @@ render, and the aliasing limit is recorded below.
 - `engine_parity`: the phase-off reference is unchanged and the new parameter
   defaults do not move existing renders.
 - `preset_smoke`: versions 13, 14 and 15 load with the phase block appended. The
-  current part count is 1,089 and the defaults are in place.
+  current part count is 1,145 and the defaults are in place.
 - `editor_snapshot`: the copy/paste checks, the two new goldens and the follow
   target count changing from 15 to 19.
 - `plugin_smoke`, `rate_bridge`, `lfo_fades`, `spectral_bench`: unchanged, run
@@ -772,7 +782,7 @@ render, and the aliasing limit is recorded below.
   uses the current target count. Set `v15Count` and `v14Count` as above and test
   v15 before v14/v13. Otherwise the fade slots land in the wrong place.
 - **Rollback.** Remove the tab and the 232 phase parameters. A rollback after the
-  current version must keep preset version 22 and add a removal migration. Do not
+  current version must keep preset version 23 and add a removal migration. Do not
   return the version byte to 15.
 
 ## Files

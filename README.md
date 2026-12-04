@@ -22,7 +22,7 @@ where `the-path-to-the-plugin` is (at the risk of sounding redundant lol) the pa
 - The usual output level, frequency ratio and detune controls.
 - Bipolar phase modulation feedback, with a dedicated LFO and envelope.
 - A set of 14 waveforms: the full OPL3 and OPZ/TX81z/DX11/V50 set, plus `rect tri` and `half square`, with the tables generated from formulas rather than copied from the chips.
-- An amplitude LFO over an amplitude envelope with attack warm-up, attack surge, two decay stages, a release stage, and four modes (sustain off, sustain after decay2, and two loop modes).
+- An amplitude LFO over an amplitude envelope with attack warm-up, attack surge, two decay stages, a release stage, and eight modes (sustain off, sustain after decay2, three loop modes and the same loops through the release).
 - A pitch LFO for evolving PM timbres.
 - An additive spectral mode with two 64-harmonic tables, an LFO and envelope for morphing between them, and spectral controls inspired by the Kawai K5.
 - A rate fade and a depth fade on every LFO, so a tremolo, vibrato or morph can arrive after the note starts.
@@ -66,7 +66,7 @@ Results so far seem to be fit for intent. I've been able to easily make rudiment
 6. Per-part stereo panning.
 7. Library synchronisation across running instances.
 8. Rate and depth fades on every LFO, with the envelope rate table's time scale and a two-line graph.
-9. Per-operator stochastic phaseshaping, with a live composed map, zero-crossing locks, drift, flips, a local reorder, and a dedicated LFO and signed envelope on the `op phasemap` tab (see [the stochastic phaseshaping contract](plugin/feature-contract-stochastic-phaseshaping.md)). The shipped read runs at 1× and uses the exact 1024-entry post-F table (`P1_PHASE_READ=11`), which is bit-exact against the F/segment read. The 2× half-band was designed but not built: the current 1× worst case is about 1.5× the phase-off baseline, and the aliasing would need a fresh CPU budget.
+9. Per-operator stochastic phaseshaping, with a live composed map, zero-crossing locks, drift, flips, a local reorder, and a dedicated LFO and signed envelope on the `op phase` tab (see [the stochastic phaseshaping contract](plugin/feature-contract-stochastic-phaseshaping.md)). The shipped read runs at 1× and uses the exact 1024-entry post-F table (`P1_PHASE_READ=11`), which is bit-exact against the F/segment read. The 2× half-band was designed but not built: the current 1× worst case is about 1.5× the phase-off baseline, and the aliasing would need a fresh CPU budget.
 10. Six macros with relative CC, wheel and velocity sources, per-voice operator levels, feedbacks, morphs, envelope rates and LFO rates and depths, and a macros page (see [the macro contract](plugin/feature-contract-macros.md)). The per-voice breakpoints and pan note policy are planned after the first beta.
 11. Ring modulation between consecutive carriers, with three pairs, a per-pair level and one original-output gate per carrier (see [the ringmod contract](plugin/feature-contract-ringmod.md)).
 12. Fixed-frequency operators with a 0 to 20 kHz knob, where 0 Hz turns the amplitude envelope into the emitted phase signal and feedback biases that offset.
@@ -104,7 +104,7 @@ References:
 
 The build fetches JUCE 9.0.5 and the pinned `clap-juce-extensions` commit at
 configure time. It also needs CMake 3.22, Ninja, clang, and the platform JUCE
-dependencies. The current manifest is 2,243 parameters (1,089 per part) and the
+dependencies. The current manifest is 2,355 parameters (1,145 per part) and the
 preset record is version 22.
 
 ```sh

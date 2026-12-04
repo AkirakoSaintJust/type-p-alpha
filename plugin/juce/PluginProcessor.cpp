@@ -18,9 +18,10 @@ namespace {
 
 constexpr double kCoreRate = 48000.0;
 constexpr int kControlBlock = 32;
-constexpr int kStateVersion = 16;
-/* Layout 5 inserts the macros page at 1, so every later page moves up one. */
-constexpr int kUiPageLayout = 5;
+constexpr int kStateVersion = 17;
+/* Layout 6 inserts the phase envs, phase lfos and sync pages after op phase,
+ * so the three spectral pages move from 6/7/8 to 9/10/11. */
+constexpr int kUiPageLayout = 6;
 /* Layout 4 inserted op phasemap at 4, which moved the three spectral pages. */
 constexpr int kPhaseMapPageLayout = 4;
 constexpr float kIntToFloat = 1.0f / 32768.0f;
@@ -1267,7 +1268,12 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
          * params onward moves up one. */
         ++page;
     }
-    uiPage_ = juce::jlimit(0, 8, page);
+    if (pageLayout < kUiPageLayout && page >= 6) {
+        /* Layout 6 inserts the phase envs, phase lfos and sync pages at 6/7/8,
+         * so the three spectral pages move to 9/10/11. */
+        page += 3;
+    }
+    uiPage_ = juce::jlimit(0, 11, page);
     presets_.setCurrentMulti(static_cast<int>(state.getProperty("currentMulti", -1)));
     for (int part = 0; part < kP1PartCount; ++part) {
         presets_.setPartSource(

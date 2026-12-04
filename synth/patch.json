@@ -400,7 +400,63 @@
     "op4_spec_env_on": 0,
     "op4_phase_lfo_on": 0,
     "op4_phase_env_on": 0,
-    "pitch_on": 0
+    "pitch_on": 0,
+    "op1_sync_on": 0,
+    "op1_sync_ratio": 65536,
+    "op1_sync_width": 0,
+    "op1_freq_env_on": 0,
+    "op1_freq_env_r1": 80,
+    "op1_freq_env_r2": 60,
+    "op1_freq_env_r3": 50,
+    "op1_freq_env_l1": 4096,
+    "op1_freq_env_l2": 8192,
+    "op1_freq_env_l3": 2048,
+    "op1_freq_env_relr": 80,
+    "op1_freq_env_rell": 0,
+    "op1_freq_env_mode": 1,
+    "op1_phase_random_on": 0,
+    "op2_sync_on": 0,
+    "op2_sync_ratio": 65536,
+    "op2_sync_width": 0,
+    "op2_freq_env_on": 0,
+    "op2_freq_env_r1": 80,
+    "op2_freq_env_r2": 60,
+    "op2_freq_env_r3": 50,
+    "op2_freq_env_l1": 4096,
+    "op2_freq_env_l2": 8192,
+    "op2_freq_env_l3": 2048,
+    "op2_freq_env_relr": 80,
+    "op2_freq_env_rell": 0,
+    "op2_freq_env_mode": 1,
+    "op2_phase_random_on": 0,
+    "op3_sync_on": 0,
+    "op3_sync_ratio": 65536,
+    "op3_sync_width": 0,
+    "op3_freq_env_on": 0,
+    "op3_freq_env_r1": 80,
+    "op3_freq_env_r2": 60,
+    "op3_freq_env_r3": 50,
+    "op3_freq_env_l1": 4096,
+    "op3_freq_env_l2": 8192,
+    "op3_freq_env_l3": 2048,
+    "op3_freq_env_relr": 80,
+    "op3_freq_env_rell": 0,
+    "op3_freq_env_mode": 1,
+    "op3_phase_random_on": 0,
+    "op4_sync_on": 0,
+    "op4_sync_ratio": 65536,
+    "op4_sync_width": 0,
+    "op4_freq_env_on": 0,
+    "op4_freq_env_r1": 80,
+    "op4_freq_env_r2": 60,
+    "op4_freq_env_r3": 50,
+    "op4_freq_env_l1": 4096,
+    "op4_freq_env_l2": 8192,
+    "op4_freq_env_l3": 2048,
+    "op4_freq_env_relr": 80,
+    "op4_freq_env_rell": 0,
+    "op4_freq_env_mode": 1,
+    "op4_phase_random_on": 0
   },
   "tables": {
     "routing": {
@@ -539,7 +595,7 @@
     "fenv_mode": {
       "target": "fenv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op1_fbenv_on": {
@@ -604,7 +660,7 @@
     "op1_fbenv_mode": {
       "target": "op1.fbenv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op1_fblfo_rate": {
@@ -781,7 +837,7 @@
     "op2_fbenv_mode": {
       "target": "op2.fbenv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op2_fblfo_rate": {
@@ -958,7 +1014,7 @@
     "op3_fbenv_mode": {
       "target": "op3.fbenv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op3_fblfo_rate": {
@@ -1135,7 +1191,7 @@
     "op4_fbenv_mode": {
       "target": "op4.fbenv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op4_fblfo_rate": {
@@ -1600,7 +1656,7 @@
     "penv_mode": {
       "target": "penv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op1_trem_rate": {
@@ -3494,7 +3550,7 @@
     "op1_spec_env_mode": {
       "target": "op1.specenv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op1_spec_lfo_rate": {
@@ -4398,7 +4454,7 @@
     "op2_spec_env_mode": {
       "target": "op2.specenv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op2_spec_lfo_rate": {
@@ -5302,7 +5358,7 @@
     "op3_spec_env_mode": {
       "target": "op3.specenv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op3_spec_lfo_rate": {
@@ -6206,7 +6262,7 @@
     "op4_spec_env_mode": {
       "target": "op4.specenv.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear"
     },
     "op4_spec_lfo_rate": {
@@ -6512,7 +6568,7 @@
     "op1_phase_env_mode": {
       "target": "op1.phase_env.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear",
       "display": "raw"
     },
@@ -6771,7 +6827,7 @@
     "op2_phase_env_mode": {
       "target": "op2.phase_env.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear",
       "display": "raw"
     },
@@ -7030,7 +7086,7 @@
     "op3_phase_env_mode": {
       "target": "op3.phase_env.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear",
       "display": "raw"
     },
@@ -7289,7 +7345,7 @@
     "op4_phase_env_mode": {
       "target": "op4.phase_env.mode",
       "min": 0,
-      "max": 3,
+      "max": 7,
       "curve": "linear",
       "display": "raw"
     },
@@ -7456,6 +7512,398 @@
     },
     "pitch_on": {
       "target": "plfo.on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_sync_on": {
+      "target": "op1.sync.on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_sync_ratio": {
+      "target": "op1.sync.ratio",
+      "min": 0,
+      "max": 1048576,
+      "curve": "linear",
+      "display": "ratio"
+    },
+    "op1_sync_width": {
+      "target": "op1.sync.width",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_freq_env_on": {
+      "target": "op1.freqenv.on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op1_freq_env_r1": {
+      "target": "op1.freqenv.r1",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_freq_env_r2": {
+      "target": "op1.freqenv.r2",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_freq_env_r3": {
+      "target": "op1.freqenv.r3",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_freq_env_l1": {
+      "target": "op1.freqenv.l1",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_freq_env_l2": {
+      "target": "op1.freqenv.l2",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_freq_env_l3": {
+      "target": "op1.freqenv.l3",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_freq_env_relr": {
+      "target": "op1.freqenv.relr",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_freq_env_rell": {
+      "target": "op1.freqenv.rell",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_freq_env_mode": {
+      "target": "op1.freqenv.mode",
+      "min": 0,
+      "max": 7,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op1_phase_random_on": {
+      "target": "op1.phase.random_on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_sync_on": {
+      "target": "op2.sync.on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_sync_ratio": {
+      "target": "op2.sync.ratio",
+      "min": 0,
+      "max": 1048576,
+      "curve": "linear",
+      "display": "ratio"
+    },
+    "op2_sync_width": {
+      "target": "op2.sync.width",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_freq_env_on": {
+      "target": "op2.freqenv.on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op2_freq_env_r1": {
+      "target": "op2.freqenv.r1",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_freq_env_r2": {
+      "target": "op2.freqenv.r2",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_freq_env_r3": {
+      "target": "op2.freqenv.r3",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_freq_env_l1": {
+      "target": "op2.freqenv.l1",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_freq_env_l2": {
+      "target": "op2.freqenv.l2",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_freq_env_l3": {
+      "target": "op2.freqenv.l3",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_freq_env_relr": {
+      "target": "op2.freqenv.relr",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_freq_env_rell": {
+      "target": "op2.freqenv.rell",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_freq_env_mode": {
+      "target": "op2.freqenv.mode",
+      "min": 0,
+      "max": 7,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op2_phase_random_on": {
+      "target": "op2.phase.random_on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_sync_on": {
+      "target": "op3.sync.on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_sync_ratio": {
+      "target": "op3.sync.ratio",
+      "min": 0,
+      "max": 1048576,
+      "curve": "linear",
+      "display": "ratio"
+    },
+    "op3_sync_width": {
+      "target": "op3.sync.width",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_freq_env_on": {
+      "target": "op3.freqenv.on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op3_freq_env_r1": {
+      "target": "op3.freqenv.r1",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_freq_env_r2": {
+      "target": "op3.freqenv.r2",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_freq_env_r3": {
+      "target": "op3.freqenv.r3",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_freq_env_l1": {
+      "target": "op3.freqenv.l1",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_freq_env_l2": {
+      "target": "op3.freqenv.l2",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_freq_env_l3": {
+      "target": "op3.freqenv.l3",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_freq_env_relr": {
+      "target": "op3.freqenv.relr",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_freq_env_rell": {
+      "target": "op3.freqenv.rell",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_freq_env_mode": {
+      "target": "op3.freqenv.mode",
+      "min": 0,
+      "max": 7,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op3_phase_random_on": {
+      "target": "op3.phase.random_on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_sync_on": {
+      "target": "op4.sync.on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_sync_ratio": {
+      "target": "op4.sync.ratio",
+      "min": 0,
+      "max": 1048576,
+      "curve": "linear",
+      "display": "ratio"
+    },
+    "op4_sync_width": {
+      "target": "op4.sync.width",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_freq_env_on": {
+      "target": "op4.freqenv.on",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "display": "onoff"
+    },
+    "op4_freq_env_r1": {
+      "target": "op4.freqenv.r1",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_freq_env_r2": {
+      "target": "op4.freqenv.r2",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_freq_env_r3": {
+      "target": "op4.freqenv.r3",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_freq_env_l1": {
+      "target": "op4.freqenv.l1",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_freq_env_l2": {
+      "target": "op4.freqenv.l2",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_freq_env_l3": {
+      "target": "op4.freqenv.l3",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_freq_env_relr": {
+      "target": "op4.freqenv.relr",
+      "min": 0,
+      "max": 99,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_freq_env_rell": {
+      "target": "op4.freqenv.rell",
+      "min": 0,
+      "max": 65535,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_freq_env_mode": {
+      "target": "op4.freqenv.mode",
+      "min": 0,
+      "max": 7,
+      "curve": "linear",
+      "display": "raw"
+    },
+    "op4_phase_random_on": {
+      "target": "op4.phase.random_on",
       "min": 0,
       "max": 1,
       "curve": "linear",

@@ -31,6 +31,8 @@ Further research:
 - [Macros in the Prophecy, Vital and Pigments](macros.md): the five performance
   knobs with a destination window and curve, the two modulation-source designs,
   and the smallest macro layer that fits this engine's parameter set.
+- [Composite sine modelling](composite-sine-modelling/README.md): the OPN2 CSM
+  oscilloscope captures that set the sync timer and formant-width behaviour.
 
 The note answers two questions:
 

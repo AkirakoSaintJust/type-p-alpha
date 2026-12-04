@@ -4,6 +4,8 @@
 #include <array>
 #include <bit>
 #include <cmath>
+#include <functional>
+#include <memory>
 
 #include "MacroTargets.h"
 #include "ParamIDs.h"
@@ -24,6 +26,115 @@ bool isCarrier(int algorithm, int op)
         juce::jlimit(0, 11, algorithm))];
     return mask[static_cast<std::size_t>(juce::jlimit(0, 3, op))] != 0;
 }
+
+juce::String frequencyText(double hz)
+{
+    if (hz <= 0.0)
+        return "0Hz";
+    if (hz < 100.0)
+        return juce::String(hz, 1) + "Hz";
+    if (hz < 1000.0)
+        return juce::String(juce::roundToInt(hz)) + "Hz";
+    return juce::String(hz / 1000.0, 2) + "kHz";
+}
+
+/* The absolute ratio or fixed frequency at the frequency LFO's depth extreme. */
+juce::String frequencyLfoAbsolute(PluginEditor& editor, int op, int part)
+{
+    const double semitones =
+        getParam(editor, params::opDetuneLfoDepth(op, part)) * 12.0 / 32768.0;
+    const double scale = std::pow(2.0, semitones / 12.0);
+    if (getParam(editor, params::opFixed(op, part)) > 0.5)
+        return frequencyText(
+            getParam(editor, params::opFixedHz(op, part)) * scale);
+    const double detune = getParam(editor, params::opDetune(op, part));
+    const double tuned = scale * std::pow(2.0, detune / 1200.0);
+    const double ratio =
+        getParam(editor, params::opRatio(op, part)) / 65536.0 * tuned;
+    return "x" + juce::String(ratio, ratio < 1.0 ? 3 : 2);
+}
+
+juce::String freqEnvLevelText(PluginEditor& editor, int op, int part,
+                              double value)
+{
+    if (getParam(editor, params::opFixed(op, part)) > 0.5)
+        return frequencyText(value / 65535.0 * 20000.0);
+    return "x" + juce::String(value / 4096.0, 2);
+}
+
+/* The operator heading, scope, spectrogram and full oscillator card shared by
+ * the phase, phase-envelope, phase-LFO and sync pages. */
+class OperatorTop : public juce::Component {
+public:
+    OperatorTop(PluginEditor& editor, int op, int part)
+        : editor_(editor),
+          op_(op),
+          part_(part),
+          header_(false, false, {},
+                  [this, op, &editor] { editor.copyOperator(op); },
+                  [this, op, &editor] { editor.pasteOperator(op); },
+                  [this] {
+                      return getParam(editor_, params::opMute(op_, part_)) > 0.5;
+                  },
+                  [this](bool muted) {
+                      setParam(editor_, params::opMute(op_, part_),
+                               muted ? 1 : 0);
+                  }),
+          osc_(editor, op, part)
+    {
+        addAndMakeVisible(header_);
+        addAndMakeVisible(scope_);
+        addAndMakeVisible(spectro_);
+        addAndMakeVisible(osc_);
+    }
+
+    static int preferredHeight() { return 216; }
+
+    void resized() override
+    {
+        auto area = getLocalBounds();
+        header_.setBounds(area.removeFromTop(24));
+        auto visual = area.removeFromTop(40);
+        const int half = (visual.getWidth() - 6) / 2;
+        scope_.setBounds(visual.removeFromLeft(half));
+        visual.removeFromLeft(6);
+        spectro_.setBounds(visual);
+        area.removeFromTop(6);
+        osc_.setBounds(area.removeFromTop(140));
+    }
+
+    void paint(juce::Graphics& g) override
+    {
+        const int algorithm = static_cast<int>(
+            std::lround(getParam(editor_, params::algorithm(part_))));
+        g.setFont(displayFont(tokens::textOperatorName));
+        g.setColour(colour(isCarrier(algorithm, op_) ? tokens::pink
+                                                      : tokens::white));
+        g.drawText("op" + juce::String(op_ + 1), 8, 10, 64, 20,
+                   juce::Justification::centredLeft, false);
+    }
+
+    void tick()
+    {
+        editor_.processor().readTapScope(
+            op_ * 2 + part_, scratch_.data(), static_cast<int>(scratch_.size()));
+        scope_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
+        spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
+        header_.tick();
+        osc_.tick();
+        repaint();
+    }
+
+private:
+    PluginEditor& editor_;
+    int op_ = 0;
+    int part_ = 0;
+    CardHeader header_;
+    P1Scope scope_;
+    P1Spectro spectro_;
+    OscillatorCard osc_;
+    std::array<float, 512> scratch_{};
+};
 
 /* The static parameter preview is the fallback until the part's map has been
  * seeded. Once the engine publishes one, the same plot uses the real composed
@@ -243,32 +354,6 @@ public:
         addAndMakeVisible(driftRate_);
         addAndMakeVisible(driftDivision_);
         addAndMakeVisible(driftSync_);
-
-        static constexpr const char* fields[5] = {
-            "flip", "flip_rate", "reorder", "reorder_rate", "jump"};
-        static constexpr const char* labels[5] = {
-            "flip", "flip rate", "reorder", "reord rate", "reord jump"};
-        for (std::size_t i = 0; i < knobs_.size(); ++i) {
-            knobs_[i] = std::make_unique<ParamKnob>(
-                editor.state(), params::opPhase(op, fields[i], part), labels[i],
-                22.0f, 10.0f);
-            addAndMakeVisible(*knobs_[i]);
-        }
-        static constexpr const char* clocks[2] = {"flip", "reorder"};
-        for (int i = 0; i < 2; ++i) {
-            divisions_[static_cast<std::size_t>(i)] =
-                std::make_unique<ParamKnob>(
-                    editor.state(),
-                    params::opPhaseClock(op, clocks[i], "division", part),
-                    clocks[i][0] == 'f' ? "f division" : "r division",
-                    22.0f, 10.0f);
-            addAndMakeVisible(*divisions_[static_cast<std::size_t>(i)]);
-            syncs_[static_cast<std::size_t>(i)] = std::make_unique<P1Toggle>(
-                editor.state(),
-                params::opPhaseClock(op, clocks[i], "sync", part),
-                clocks[i][0] == 'f' ? "f sync" : "r sync");
-            addAndMakeVisible(*syncs_[static_cast<std::size_t>(i)]);
-        }
         wipe_.onClick = [&ed = editor, op, part] { ed.resetPhaseShape(op, part); };
         addAndMakeVisible(wipe_);
         setHeaderActionWidth(44);
@@ -280,29 +365,17 @@ public:
     {
         P1Card::resized();
         auto area = contentArea();
-        area.removeFromTop(2);
-        auto shapeRow = area.removeFromTop(60);
-        const int shapeCell = shapeRow.getWidth() / 4;
-        bp_.setBounds(shapeRow.removeFromLeft(shapeCell));
-        segments_.setBounds(shapeRow.removeFromLeft(shapeCell));
-        drift_.setBounds(shapeRow.removeFromLeft(shapeCell));
-        driftRate_.setBounds(shapeRow);
+        area.removeFromTop(4);
+        auto row = area.removeFromTop(60);
+        const int cell = row.getWidth() / 4;
+        bp_.setBounds(row.removeFromLeft(cell));
+        segments_.setBounds(row.removeFromLeft(cell));
+        drift_.setBounds(row.removeFromLeft(cell));
+        driftRate_.setBounds(row);
         driftDivision_.setBounds(driftRate_.getBounds());
-        area.removeFromTop(3);
-        auto eventRow = area.removeFromTop(60);
-        const int eventCell = eventRow.getWidth() / 5;
-        for (int i = 0; i < 5; ++i)
-            knobs_[static_cast<std::size_t>(i)]->setBounds(
-                eventRow.removeFromLeft(eventCell));
-        static const int kRateIndex[2] = {1, 3};
-        for (int i = 0; i < 2; ++i)
-            divisions_[static_cast<std::size_t>(i)]->setBounds(
-                knobs_[static_cast<std::size_t>(kRateIndex[i])]->getBounds());
         area.removeFromTop(3);
         auto syncRow = area.removeFromTop(18);
         driftSync_.setBounds(syncRow.removeFromLeft(86));
-        syncs_[0]->setBounds(syncRow.removeFromLeft(88));
-        syncs_[1]->setBounds(syncRow);
         const auto copy = headerCopyBounds();
         wipe_.setBounds(copy.getX() - 4 - 34, copy.getY(), 34,
                         copy.getHeight());
@@ -311,16 +384,9 @@ public:
 
     void tick()
     {
-        const bool driftSynced = driftSync_.getToggleState();
-        driftRate_.setVisible(!driftSynced);
-        driftDivision_.setVisible(driftSynced);
-        static const int kRateIndex[2] = {1, 3};
-        for (int i = 0; i < 2; ++i) {
-            const bool synced =
-                syncs_[static_cast<std::size_t>(i)]->getToggleState();
-            knobs_[static_cast<std::size_t>(kRateIndex[i])]->setVisible(!synced);
-            divisions_[static_cast<std::size_t>(i)]->setVisible(synced);
-        }
+        const bool synced = driftSync_.getToggleState();
+        driftRate_.setVisible(!synced);
+        driftDivision_.setVisible(synced);
     }
 
 private:
@@ -332,9 +398,110 @@ private:
     ParamKnob driftRate_;
     ParamKnob driftDivision_;
     P1Toggle driftSync_;
-    std::array<std::unique_ptr<ParamKnob>, 5> knobs_{};
-    std::array<std::unique_ptr<ParamKnob>, 2> divisions_{};
-    std::array<std::unique_ptr<P1Toggle>, 2> syncs_{};
+};
+
+class PhaseRandomCard : public P1Card {
+public:
+    PhaseRandomCard(PluginEditor& editor, int op, int part)
+        : P1Card("random",
+                 [&ed = editor, op, part] {
+                     ed.copyOperatorSection(
+                         op, part, PluginEditor::OperatorSection::phaseRandom);
+                 },
+                 [&ed = editor, op, part] {
+                     ed.pasteOperatorSection(
+                         op, part, PluginEditor::OperatorSection::phaseRandom);
+                 }),
+          on_(editor.state(), params::opPhase(op, "random_on", part), "on"),
+          flip_(editor.state(), params::opPhase(op, "flip", part), "flip",
+                22.0f, 10.0f),
+          reorder_(editor.state(), params::opPhase(op, "reorder", part),
+                   "reorder", 22.0f, 10.0f),
+          jump_(editor.state(), params::opPhase(op, "jump", part),
+                "reord jump", 22.0f, 10.0f),
+          flipRate_(editor.state(), params::opPhase(op, "flip_rate", part),
+                    "flip rate", 22.0f, 10.0f),
+          reorderRate_(editor.state(), params::opPhase(op, "reorder_rate", part),
+                       "reord rate", 22.0f, 10.0f),
+          flipDivision_(editor.state(),
+                        params::opPhaseClock(op, "flip", "division", part),
+                        "f division", 22.0f, 10.0f),
+          reorderDivision_(editor.state(),
+                           params::opPhaseClock(op, "reorder", "division", part),
+                           "r division", 22.0f, 10.0f),
+          flipSync_(editor.state(),
+                    params::opPhaseClock(op, "flip", "sync", part), "f sync"),
+          reorderSync_(editor.state(),
+                       params::opPhaseClock(op, "reorder", "sync", part),
+                       "r sync")
+    {
+        addAndMakeVisible(on_);
+        addAndMakeVisible(flip_);
+        addAndMakeVisible(reorder_);
+        addAndMakeVisible(jump_);
+        addAndMakeVisible(flipRate_);
+        addAndMakeVisible(reorderRate_);
+        addAndMakeVisible(flipDivision_);
+        addAndMakeVisible(reorderDivision_);
+        addAndMakeVisible(flipSync_);
+        addAndMakeVisible(reorderSync_);
+        wipe_.onClick = [&ed = editor, op, part] { ed.resetPhaseRandom(op, part); };
+        addAndMakeVisible(wipe_);
+        setHeaderActionWidth(44);
+        setHeaderTrailingWidth(48);
+        tick();
+    }
+
+    void resized() override
+    {
+        P1Card::resized();
+        auto area = contentArea();
+        area.removeFromTop(4);
+        const int toggleWidth = 86;
+        auto toggles = area.removeFromRight(toggleWidth);
+        const int cell = area.getWidth() / 3;
+        auto rows = area;
+        auto row1 = rows.removeFromTop(58);
+        flip_.setBounds(row1.removeFromLeft(cell));
+        reorder_.setBounds(row1.removeFromLeft(cell));
+        jump_.setBounds(row1);
+        auto row2 = rows.removeFromTop(58);
+        flipRate_.setBounds(row2.removeFromLeft(cell));
+        reorderRate_.setBounds(row2.removeFromLeft(cell));
+        flipDivision_.setBounds(flipRate_.getBounds());
+        reorderDivision_.setBounds(reorderRate_.getBounds());
+        toggles.removeFromTop(10);
+        flipSync_.setBounds(toggles.removeFromTop(18));
+        toggles.removeFromTop(6);
+        reorderSync_.setBounds(toggles.removeFromTop(18));
+        const auto copy = headerCopyBounds();
+        wipe_.setBounds(copy.getX() - 4 - 34, copy.getY(), 34,
+                        copy.getHeight());
+        on_.setBounds(headerTrailingBounds());
+    }
+
+    void tick()
+    {
+        const bool flipSynced = flipSync_.getToggleState();
+        flipRate_.setVisible(!flipSynced);
+        flipDivision_.setVisible(flipSynced);
+        const bool reorderSynced = reorderSync_.getToggleState();
+        reorderRate_.setVisible(!reorderSynced);
+        reorderDivision_.setVisible(reorderSynced);
+    }
+
+private:
+    P1Toggle on_;
+    P1Button wipe_{"wipe", true};
+    ParamKnob flip_;
+    ParamKnob reorder_;
+    ParamKnob jump_;
+    ParamKnob flipRate_;
+    ParamKnob reorderRate_;
+    ParamKnob flipDivision_;
+    ParamKnob reorderDivision_;
+    P1Toggle flipSync_;
+    P1Toggle reorderSync_;
 };
 
 class PhaseEnvelopeCard : public P1Card {
@@ -365,7 +532,7 @@ public:
                    params::opPhaseEnv(op, "mode", part)),
           on_(editor.state(), params::opPhaseEnv(op, "on", part), "on"),
           mode_(editor.state(), params::opPhaseEnv(op, "mode", part),
-                {"sustain off", "sustain on", "loop 1", "loop 2"})
+                envelopeModes(false))
     {
         addAndMakeVisible(envView_);
         addAndMakeVisible(on_);
@@ -379,8 +546,7 @@ public:
             addAndMakeVisible(*rates_[static_cast<std::size_t>(i)]);
         }
         rates_[3] = std::make_unique<ParamKnob>(
-            editor.state(), params::opPhaseEnv(op, "relr", part), "rel rate",
-            18.0f);
+            editor.state(), params::opPhaseEnv(op, "relr", part), "rr", 18.0f);
         addAndMakeVisible(*rates_[3]);
         for (int i = 0; i < 3; ++i) {
             levels_[static_cast<std::size_t>(i)] = std::make_unique<ParamKnob>(
@@ -427,104 +593,367 @@ private:
     std::array<std::unique_ptr<ParamKnob>, 4> levels_{};
 };
 
-class PhaseColumn : public juce::Component {
+class SyncCard : public P1Card {
 public:
-    PhaseColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy,
-                std::function<void(int)> onPaste)
-        : editor_(editor),
-          op_(op),
-          part_(editor.activePart()),
-          header_(false, false, {},
-                  [this, onCopy] { onCopy(op_); },
-                  [this, onPaste] { onPaste(op_); },
-                  [this] {
-                      return getParam(editor_, params::opMute(op_, part_)) > 0.5;
-                  },
-                  [this](bool muted) {
-                      setParam(editor_, params::opMute(op_, part_),
-                               muted ? 1 : 0);
-                  }),
-          osc_(editor, op, part_),
-          map_(editor, op, part_),
-          shape_(editor, op, part_),
-          lfo_(editor, "bp x lfo",
-               params::opPhaseLfo(op, "rate", part_),
-               params::opPhaseLfo(op, "on", part_),
-               params::opPhaseLfo(op, "sync", part_),
-               params::opPhaseLfo(op, "division", part_),
-               params::opPhaseLfo(op, "depth", part_),
-               params::opPhaseLfo(op, "wave", part_),
-               params::opPhaseLfo(op, "mode", part_),
-               params::opPhaseLfo(op, "rate_fade", part_),
-               params::opPhaseLfo(op, "depth_fade", part_), op, part_,
-               PluginEditor::OperatorSection::phaseLfo, {}, true, "bipolar"),
-          env_(editor, op, part_)
+    SyncCard(PluginEditor& editor, int op, int part)
+        : P1Card("sync",
+                 [&ed = editor, op, part] {
+                     ed.copyOperatorSection(
+                         op, part, PluginEditor::OperatorSection::sync);
+                 },
+                 [&ed = editor, op, part] {
+                     ed.pasteOperatorSection(
+                         op, part, PluginEditor::OperatorSection::sync);
+                 }),
+          on_(editor.state(), params::opSync(op, "on", part), "on"),
+          ratio_(editor.state(), params::opSync(op, "ratio", part), "sync ratio",
+                 40.0f),
+          width_(editor.state(), params::opSync(op, "width", part),
+                 "formant width", 40.0f)
     {
-        addAndMakeVisible(header_);
-        addAndMakeVisible(osc_);
-        addAndMakeVisible(map_);
-        addAndMakeVisible(shape_);
-        addAndMakeVisible(lfo_);
-        addAndMakeVisible(env_);
+        addAndMakeVisible(on_);
+        addAndMakeVisible(ratio_);
+        addAndMakeVisible(width_);
+        width_.setValueFormatter([](double value) {
+            return std::lround(value) == 0
+                ? juce::String("off")
+                : juce::String(std::lround(value));
+        });
+        setHeaderTrailingWidth(48);
     }
 
     void resized() override
     {
-        auto area = getLocalBounds().reduced(8);
-        area.setBottom(area.getBottom() + 4);
-        header_.setBounds(area.removeFromTop(26));
-        osc_.setBounds(area.removeFromTop(60));
-        area.removeFromTop(3);
-        map_.setBounds(area.removeFromTop(80));
-        area.removeFromTop(5);
-        shape_.setBounds(area.removeFromTop(172));
-        area.removeFromTop(5);
-        lfo_.setBounds(area.removeFromTop(112));
-        area.removeFromTop(5);
-        env_.setBounds(area);
+        P1Card::resized();
+        auto area = contentArea();
+        area.removeFromTop(4);
+        const int cell = area.getWidth() / 2;
+        ratio_.setBounds(area.removeFromLeft(cell));
+        width_.setBounds(area.removeFromLeft(cell));
+        on_.setBounds(headerTrailingBounds());
     }
 
-    void paint(juce::Graphics& g) override
+    void tick() {}
+
+private:
+    P1Toggle on_;
+    ParamKnob ratio_;
+    ParamKnob width_;
+};
+
+class FreqEnvelopeCard : public P1Card {
+public:
+    FreqEnvelopeCard(PluginEditor& editor, int op, int part)
+        : P1Card("freq env",
+                 [&ed = editor, op, part] {
+                     ed.copyOperatorSection(
+                         op, part,
+                         PluginEditor::OperatorSection::freqEnvelope);
+                 },
+                 [&ed = editor, op, part] {
+                     ed.pasteOperatorSection(
+                         op, part,
+                         PluginEditor::OperatorSection::freqEnvelope);
+                 }),
+          editor_(editor),
+          op_(op),
+          part_(part),
+          envView_(editor.state(),
+                   {params::opFreqEnv(op, "r1", part),
+                    params::opFreqEnv(op, "r2", part),
+                    params::opFreqEnv(op, "r3", part),
+                    params::opFreqEnv(op, "relr", part)},
+                   {params::opFreqEnv(op, "l1", part),
+                    params::opFreqEnv(op, "l2", part),
+                    params::opFreqEnv(op, "l3", part),
+                    params::opFreqEnv(op, "rell", part)},
+                   colour(tokens::green), 0.0, 65535.0, false,
+                   EnvelopeShape::bipolar,
+                   params::opFreqEnv(op, "mode", part)),
+          on_(editor.state(), params::opFreqEnv(op, "on", part), "on"),
+          mode_(editor.state(), params::opFreqEnv(op, "mode", part),
+                envelopeModes(false))
     {
-        g.fillAll(colour(tokens::bg));
-        const int algorithm = static_cast<int>(
-            std::lround(getParam(editor_, params::algorithm(part_))));
-        g.setFont(displayFont(tokens::textOperatorName));
-        g.setColour(colour(isCarrier(algorithm, op_) ? tokens::pink
-                                                      : tokens::white));
-        g.drawText("op" + juce::String(op_ + 1), 8, 11, 64, 20,
-                   juce::Justification::centredLeft, false);
+        addAndMakeVisible(envView_);
+        addAndMakeVisible(on_);
+        addAndMakeVisible(mode_);
+        for (int i = 0; i < 3; ++i) {
+            rates_[static_cast<std::size_t>(i)] = std::make_unique<ParamKnob>(
+                editor.state(), params::opFreqEnv(
+                                    op, i == 0 ? "r1" : i == 1 ? "r2" : "r3",
+                                    part),
+                "r" + juce::String(i + 1), 18.0f);
+            addAndMakeVisible(*rates_[static_cast<std::size_t>(i)]);
+        }
+        rates_[3] = std::make_unique<ParamKnob>(
+            editor.state(), params::opFreqEnv(op, "relr", part), "rr", 18.0f);
+        addAndMakeVisible(*rates_[3]);
+        for (int i = 0; i < 3; ++i) {
+            levels_[static_cast<std::size_t>(i)] = std::make_unique<ParamKnob>(
+                editor.state(), params::opFreqEnv(
+                                    op, i == 0 ? "l1" : i == 1 ? "l2" : "l3",
+                                    part),
+                "l" + juce::String(i + 1), 18.0f);
+            levels_[static_cast<std::size_t>(i)]->setValueFormatter(
+                [&ed = editor, op, part](double value) {
+                    return freqEnvLevelText(ed, op, part, value);
+                });
+            addAndMakeVisible(*levels_[static_cast<std::size_t>(i)]);
+        }
+        levels_[3] = std::make_unique<ParamKnob>(
+            editor.state(), params::opFreqEnv(op, "rell", part), "rl", 18.0f);
+        levels_[3]->setValueFormatter(
+            [&ed = editor, op, part](double value) {
+                return freqEnvLevelText(ed, op, part, value);
+            });
+        addAndMakeVisible(*levels_[3]);
+        setHeaderTrailingWidth(48);
+    }
+
+    void resized() override
+    {
+        P1Card::resized();
+        auto area = contentArea();
+        envView_.setBounds(area.removeFromTop(46));
+        area.removeFromTop(2);
+        auto rates = area.removeFromTop(54);
+        const int rateCell = rates.getWidth() / 4;
+        for (auto& knob : rates_)
+            knob->setBounds(rates.removeFromLeft(rateCell));
+        area.removeFromTop(2);
+        auto levels = area.removeFromTop(54);
+        const int levelCell = levels.getWidth() / 4;
+        for (auto& knob : levels_)
+            knob->setBounds(levels.removeFromLeft(levelCell));
+        area.removeFromTop(2);
+        auto modeRow = area.removeFromTop(tokens::choiceHeight);
+        mode_.setBounds(modeRow.removeFromLeft(levelCell * 2));
+        on_.setBounds(headerTrailingBounds());
     }
 
     void tick()
     {
-        header_.tick();
-        osc_.tick();
-        map_.tick();
-        shape_.tick();
-        lfo_.tick();
-        env_.tick();
+        const bool fixed = getParam(editor_, params::opFixed(op_, part_)) > 0.5;
+        if (fixed != fixed_) {
+            fixed_ = fixed;
+            for (auto& knob : levels_)
+                knob->refreshValueText();
+        }
+        envView_.tick();
     }
 
 private:
     PluginEditor& editor_;
     int op_ = 0;
     int part_ = 0;
-    CardHeader header_;
-    OscillatorStrip osc_;
+    P1Envelope envView_;
+    P1Toggle on_;
+    ParamChoice mode_;
+    std::array<std::unique_ptr<ParamKnob>, 4> rates_{};
+    std::array<std::unique_ptr<ParamKnob>, 4> levels_{};
+    bool fixed_ = false;
+};
+
+class PhaseShapeColumn : public juce::Component {
+public:
+    PhaseShapeColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy,
+                     std::function<void(int)> onPaste)
+        : top_(editor, op, editor.activePart()),
+          map_(editor, op, editor.activePart()),
+          shape_(editor, op, editor.activePart()),
+          random_(editor, op, editor.activePart())
+    {
+        (void)onCopy;
+        (void)onPaste;
+        addAndMakeVisible(top_);
+        addAndMakeVisible(map_);
+        addAndMakeVisible(shape_);
+        addAndMakeVisible(random_);
+    }
+
+    void resized() override
+    {
+        auto area = getLocalBounds().reduced(8);
+        top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
+        area.removeFromTop(5);
+        map_.setBounds(area.removeFromTop(80));
+        area.removeFromTop(5);
+        shape_.setBounds(area.removeFromTop(140));
+        area.removeFromTop(5);
+        random_.setBounds(area);
+    }
+
+    void tick()
+    {
+        top_.tick();
+        map_.tick();
+        shape_.tick();
+        random_.tick();
+    }
+
+private:
+    OperatorTop top_;
     PhaseMapView map_;
     PhaseShapeCard shape_;
-    LfoCard lfo_;
+    PhaseRandomCard random_;
+};
+
+class PhaseEnvelopeColumn : public juce::Component {
+public:
+    PhaseEnvelopeColumn(PluginEditor& editor, int op,
+                        std::function<void(int)> onCopy,
+                        std::function<void(int)> onPaste)
+        : top_(editor, op, editor.activePart()),
+          map_(editor, op, editor.activePart()),
+          env_(editor, op, editor.activePart())
+    {
+        (void)onCopy;
+        (void)onPaste;
+        addAndMakeVisible(top_);
+        addAndMakeVisible(map_);
+        addAndMakeVisible(env_);
+    }
+
+    void resized() override
+    {
+        auto area = getLocalBounds().reduced(8);
+        top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
+        area.removeFromTop(5);
+        map_.setBounds(area.removeFromTop(80));
+        area.removeFromTop(5);
+        env_.setBounds(area);
+    }
+
+    void tick()
+    {
+        top_.tick();
+        map_.tick();
+        env_.tick();
+    }
+
+private:
+    OperatorTop top_;
+    PhaseMapView map_;
     PhaseEnvelopeCard env_;
 };
 
-class PhaseMapPage : public PageBase {
+class PhaseLfoColumn : public juce::Component {
 public:
-    explicit PhaseMapPage(PluginEditor& editor) : editor_(editor)
+    PhaseLfoColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy,
+                   std::function<void(int)> onPaste)
+        : top_(editor, op, editor.activePart()),
+          map_(editor, op, editor.activePart()),
+          lfo_(editor, "bp x lfo",
+               params::opPhaseLfo(op, "rate", editor.activePart()),
+               params::opPhaseLfo(op, "on", editor.activePart()),
+               params::opPhaseLfo(op, "sync", editor.activePart()),
+               params::opPhaseLfo(op, "division", editor.activePart()),
+               params::opPhaseLfo(op, "depth", editor.activePart()),
+               params::opPhaseLfo(op, "wave", editor.activePart()),
+               params::opPhaseLfo(op, "mode", editor.activePart()),
+               params::opPhaseLfo(op, "rate_fade", editor.activePart()),
+               params::opPhaseLfo(op, "depth_fade", editor.activePart()), op,
+               editor.activePart(), PluginEditor::OperatorSection::phaseLfo, {},
+               true, "bipolar")
+    {
+        (void)onCopy;
+        (void)onPaste;
+        addAndMakeVisible(top_);
+        addAndMakeVisible(map_);
+        addAndMakeVisible(lfo_);
+    }
+
+    void resized() override
+    {
+        auto area = getLocalBounds().reduced(8);
+        top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
+        area.removeFromTop(5);
+        map_.setBounds(area.removeFromTop(80));
+        area.removeFromTop(5);
+        lfo_.setBounds(area.removeFromTop(200));
+    }
+
+    void tick()
+    {
+        top_.tick();
+        map_.tick();
+        lfo_.tick();
+    }
+
+private:
+    OperatorTop top_;
+    PhaseMapView map_;
+    LfoCard lfo_;
+};
+
+class SyncColumn : public juce::Component {
+public:
+    SyncColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy,
+               std::function<void(int)> onPaste)
+        : top_(editor, op, editor.activePart()),
+          sync_(editor, op, editor.activePart()),
+          freqLfo_(editor, "freq lfo",
+                   params::opDetuneLfoRate(op, editor.activePart()),
+                   params::opLfoField(op, "dlfo", "on", editor.activePart()),
+                   params::opLfoField(op, "dlfo", "sync", editor.activePart()),
+                   params::opLfoField(op, "dlfo", "division",
+                                      editor.activePart()),
+                   params::opDetuneLfoDepth(op, editor.activePart()),
+                   params::opDetuneLfoWave(op, editor.activePart()),
+                   params::opDetuneLfoMode(op, editor.activePart()),
+                   params::opDetuneLfoRateFade(op, editor.activePart()),
+                   params::opDetuneLfoDepthFade(op, editor.activePart()), op,
+                   editor.activePart(),
+                   PluginEditor::OperatorSection::detuneLfo, {}, true, "bipolar"),
+          freqEnv_(editor, op, editor.activePart())
+    {
+        (void)onCopy;
+        (void)onPaste;
+        addAndMakeVisible(top_);
+        addAndMakeVisible(sync_);
+        addAndMakeVisible(freqLfo_);
+        addAndMakeVisible(freqEnv_);
+        freqLfo_.setAbsoluteReadout([&ed = editor, op,
+                                     part = editor.activePart()] {
+            return frequencyLfoAbsolute(ed, op, part);
+        });
+    }
+
+    void resized() override
+    {
+        auto area = getLocalBounds().reduced(8);
+        top_.setBounds(area.removeFromTop(OperatorTop::preferredHeight()));
+        area.removeFromTop(5);
+        sync_.setBounds(area.removeFromTop(96));
+        area.removeFromTop(5);
+        freqLfo_.setBounds(area.removeFromTop(130));
+        area.removeFromTop(5);
+        freqEnv_.setBounds(area.removeFromTop(200));
+    }
+
+    void tick()
+    {
+        top_.tick();
+        sync_.tick();
+        freqLfo_.tick();
+        freqEnv_.tick();
+    }
+
+private:
+    OperatorTop top_;
+    SyncCard sync_;
+    LfoCard freqLfo_;
+    FreqEnvelopeCard freqEnv_;
+};
+
+template <typename Column>
+class OperatorColumnPage : public PageBase {
+public:
+    explicit OperatorColumnPage(PluginEditor& editor) : editor_(editor)
     {
         for (int i = 0; i < 4; ++i) {
             columns_[static_cast<std::size_t>(i)] =
-                std::make_unique<PhaseColumn>(
+                std::make_unique<Column>(
                     editor, i, [this](int op) { editor_.copyOperator(op); },
                     [this](int op) { editor_.pasteOperator(op); });
             addAndMakeVisible(*columns_[static_cast<std::size_t>(i)]);
@@ -552,14 +981,29 @@ public:
 
 private:
     PluginEditor& editor_;
-    std::array<std::unique_ptr<PhaseColumn>, 4> columns_{};
+    std::array<std::unique_ptr<Column>, 4> columns_{};
 };
 
 } // namespace
 
 std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor)
 {
-    return std::make_unique<PhaseMapPage>(editor);
+    return std::make_unique<OperatorColumnPage<PhaseShapeColumn>>(editor);
+}
+
+std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor)
+{
+    return std::make_unique<OperatorColumnPage<PhaseEnvelopeColumn>>(editor);
+}
+
+std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor)
+{
+    return std::make_unique<OperatorColumnPage<PhaseLfoColumn>>(editor);
+}
+
+std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor)
+{
+    return std::make_unique<OperatorColumnPage<SyncColumn>>(editor);
 }
 
 } // namespace p1::ui

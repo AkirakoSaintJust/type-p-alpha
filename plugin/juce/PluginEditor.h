@@ -51,8 +51,11 @@ public:
         feedbackLfo,
         detuneLfo,
         phaseShape,
+        phaseRandom,
         phaseLfo,
         phaseEnvelope,
+        sync,
+        freqEnvelope,
         spectrumA,
         spectrumB,
         spectrumEnvelope,
@@ -91,8 +94,11 @@ public:
     void copyOperatorSection(int op, int part, OperatorSection section);
     void pasteOperatorSection(int op, int part, OperatorSection section);
     /* Set the phase shape back to the clean transfer: breakpoint 0.5, one
-     * segment, jump 1, and the drift and event values at 0. */
+     * segment, and the drift values at 0. */
     void resetPhaseShape(int op, int part);
+    /* Clear the random event settings: flip and reorder at 0, jump at 1, and
+     * both event rates at 0. */
+    void resetPhaseRandom(int op, int part);
     /* Copy one part fx/mod card from the active part to the other part. */
     void copyPartFxSection(PartFxSection section);
     void initPart(int part);

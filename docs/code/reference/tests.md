@@ -5,6 +5,7 @@ explains what each layer proves and how to run it.
 
 | CTest name | Executable | Source |
 | --- | --- | --- |
+| `beta4_engine` | `beta4_engine` | `plugin/tests/beta4_engine.cpp` |
 | `engine_parity` | `engine_parity` | `plugin/tests/engine_parity.cpp` |
 | `envelope_stages` | `envelope_stages` | `plugin/tests/envelope_stages.cpp` |
 | `feedback_bipolar` | `feedback_bipolar` | `plugin/tests/feedback_bipolar.cpp` |

@@ -64,6 +64,10 @@ public:
 
     void setParamID(const juce::String& paramID);
     void setModArc(double fraction);
+    /* Optional per-card value text for parameters whose unit depends on another
+     * control, such as a frequency envelope level that reads as a ratio or Hz. */
+    void setValueFormatter(std::function<juce::String(double)> formatter);
+    void refreshValueText() { updateValueText(); }
     int macroParamIndex() const override { return specIndex_; }
     void setMacroFeedback(bool targeted, bool hasEffective,
                           double effective) override;
@@ -113,6 +117,7 @@ private:
     ParamValueLabel value_;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> attach_;
     float dialSize_ = 42.0f;
+    std::function<juce::String(double)> valueFormatter_;
     float labelSize_ = 0.0f;
     bool hasName_ = true;
     bool snapping_ = false;

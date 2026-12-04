@@ -89,20 +89,31 @@ reading a voice's live morph.
 The map has three clocks:
 
 - **Drift** bends the segment slopes around their natural values.
-- **Flip** reverses a span's output direction.
-- **Reorder** swaps a span with a later span in the order.
+- **Flip** sets a span's output direction.
+- **Reorder** swaps spans in the order.
 
-Each clock has a rate from 0 to 20,000,000 raw, which is about 0.01 to 223 Hz. The
-event amount is a percentage. The clocks use a per-part deterministic PRNG seeded
-with `0x9E3779B9 + part*4`, so a fixed seed and a fixed event sequence give the
-same geometry on every build.
+Each clock has a rate from 0 to 20,000,000 raw, which is about 0.01 to 223 Hz.
+`random_on` gates the flip and reorder clocks separately from the map `on`
+switch, so the shape can stay live while the random events are frozen. The
+clocks use a per-part deterministic PRNG seeded with `0x9E3779B9 + part*4`, so a
+fixed seed and a fixed event sequence give the same geometry on every build.
 
-A flip is equivalent to changing the slope sign and rotating the output around
-the span. A reorder is a local reflected swap: the code swaps `order[i]` and
-`order[j]` and reflects the intervening order. A jump of 1 is an adjacent swap.
-A jump past the last active position reflects back, so the wrap from last to
-first is gone. A larger jump widens the swap without returning to a full
-permutation.
+A flip event chooses `N = ceil(flip% * non_locked_spans)` of the unlocked spans
+and sets exactly those to flipped, clearing every other unlocked span. A value
+below half a percent rounds to zero, so a complete wipe (flip 0, reorder 0,
+jump 1, both rates 0) is a stable, empty random state. At 100% every unlocked
+span is flipped again on each event; the event is not a toggle.
+
+A reorder event chooses the same rounded count of distinct unlocked source
+spans. Each source picks a random distance from 1 to `jump` and swaps with the
+target at that distance; a target past the last active position reflects back.
+Locked targets are retried, so a locked span never moves and a span that cannot
+find an unlocked target keeps its position. `jump` is the maximum distance, not
+a fixed step. A jump of 1 therefore swaps neighbours.
+
+The shape and random wipes are separate. The shape wipe resets the breakpoint,
+segment count and drift; the random wipe resets flip and reorder to 0, jump to
+1, and both event rates to 0, leaving the random on/off switch alone.
 
 ## The read modes
 
@@ -175,11 +186,15 @@ the breakpoint and the newest voice's dot. The forward segments are green and th
 flipped segments are purple. Locked spans are 35% opacity. Order jumps are pink
 dashed verticals. The view repaints only when the snapshot signature changes.
 
-The phase page also has the four operator columns with the compact oscillator,
-the phase controls, the phase LFO and the phase envelope. The phase controls are
-`bp`, `segments`, `flip`, `flip rate`, `reorder`, `reorder rate`, `jump`, `drift`,
-`drift rate`, `on` and the mode. The LFO and envelope are the same `lfo` and
-`mod_env` blocks with per-part pools.
+The phase page is now four tabs. `op phase` shows the operator scope and
+spectrogram, the full oscillator card, the map, the shape card and the random
+card. The shape card owns `on`, `bp`, `segments`, `drift` and `drift rate` with
+the drift sync clock. The random card owns `random_on`, `flip`, `reorder`,
+`jump`, `flip rate`, `reorder rate` and the flip/reorder sync clocks. `op phase envs`
+shows the map above the `bp x env` card, and `op phase lfos` shows the map above
+the `bp x lfo` card; both keep the same four columns and the same oscillator
+card. The graph and the cards use the same `phase_map`, `phase_env` and
+`phase_lfo` blocks.
 
 ## CPU and limits
 

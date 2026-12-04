@@ -97,8 +97,10 @@ to 50, decay 2's level to 50, and decay 1's rate to 80. The note falls to a lowe
 sustain and the sound becomes plucked rather than sustained. Set the mode to off and
 the same envelope becomes a one-shot.
 
-The four modes are off, sustain, loop1 and loop2, and the loop modes repeat the two
-decay stages. The graph shows the shape the engine is running, so
+The eight modes are off, sustain, loop1, loop2, loop3 and the three loops
+through the release. The loop modes repeat the decay stages; loop3 also visits
+the full level, and the through-release versions finish the current stage after
+note-off before fading out. The graph shows the shape the engine is running, so
 it's worth reading, and the warm-up and surge are drawn with the same bends the
 engine uses whilst the decays and release stay straight in the display, which is
 why the graph is a check on your ears rather than a decoration. The shape tells you which stage you're editing.
@@ -120,6 +122,16 @@ operators, so the loop only sounds while they do, and with the levels at zero th
 filter is silent. That's the gate. I chose that behaviour because a filter
 after an amplitude envelope should stop when the envelope stops, and it's why a
 held note with a high resonance doesn't leave a tone behind.
+
+## Sync and the frequency envelope
+
+`op sync` adds two per-operator timbre tools. The sync timer follows the played
+note and resets the operator phase every timer period; the ratio sets the timer
+and the formant width sets how fast the loop decays. A width of 0 leaves the
+formant off. The frequency envelope on the same page is an absolute pitch shape:
+it starts at the operator's ratio (or fixed frequency), moves through three
+levels and releases to its final level. In fixed mode the levels read as Hz, so
+the same shape becomes a formant sweep.
 
 ## The shape you made
 

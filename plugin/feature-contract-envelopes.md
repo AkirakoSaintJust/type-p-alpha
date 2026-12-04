@@ -4,8 +4,8 @@
 
 - **Feature:** Replace the four-rate/four-level envelope with two explicit
   families: an operator amplitude envelope with a composite attack, and a bipolar
-  modulation envelope with three stages, a release, and four modes.
-- **Brief section:** the operator envelope page, the part params cards and the
+  modulation envelope with three stages, a release, and eight modes.
+- **Brief section:** the operator envelope page, the part mod cards and the
   research note on envelopes.
 - **Owner / date:** P1Onken, 2026-11-20.
 - **Disposition:** implemented. The operator amplitude envelope and the pitch,
@@ -28,7 +28,7 @@ Eight controls per operator:
 | decay2 rate | 0 to 99 | Moves to decay2 level. Falling is convex, rising is concave. 99 is instant. |
 | decay2 level | 0 to 99 | 99 is the operator level, 0 is silence. |
 | release rate | 0 to 99 | Falls to silence. Concave falling. 99 is instant, 0 is the slowest. |
-| mode | 0 to 3 | `sustain off`, `sustain on`, `loop 1`, `loop 2`. Default 0. |
+| mode | 0 to 7 | `sustain off`, `sustain on`, the three loops, and the three loops through the release. Default 0. |
 
 Both attack rates off means the attack is instant to full level.
 
@@ -54,6 +54,11 @@ Modes:
 - **Loop1:** at the decay2 level, return to the decay1 level at the decay1 rate,
   then back to the decay2 level at the decay2 rate, repeating until note-off.
 - **Loop2:** the same cycle with both directions at the decay2 rate.
+- **Loop3:** decay2 to decay1 at decay2 rate, decay1 to full at decay1 rate, back
+  to decay1 at decay1 rate, then decay2 at decay2 rate, repeating.
+- **Loop1/2/3 through rel:** the same loop, but on note-off the envelope finishes
+  the stage it is in and then fades to silence at the release rate, so there is no
+  jump at the key edge.
 
 ## Bipolar modulation envelope
 
@@ -69,7 +74,7 @@ Nine controls per envelope plus its on switch:
 | level3 | the current level range | Third target, and the sustain point. |
 | release rate | 0 to 99 | Falls to the release level. Concave falling. 99 is instant, 0 is the slowest. |
 | release level | the current level range | The level the release ends at. |
-| mode | 0 to 3 | Same four modes; `sustain on` holds level3 and the loops cycle level2 and level3. |
+| mode | 0 to 7 | The same eight modes; `sustain on` holds level3 and the loops cycle level2 and level3. |
 
 The envelope starts from the target parameter's value at note-on for an absolute
 envelope, and from a zero offset for the pitch and feedback envelopes. The filter,
@@ -85,12 +90,17 @@ the feedback amount.
 - **Sustain on:** hold level3 until note-off, then release to the release level.
 - **Loop1:** level2 to level3 at rate2, back at rate3.
 - **Loop2:** the same cycle with both directions at rate3.
+- **Loop3:** level3 to level2 at rate3, level2 to level1 at rate2, back to level2
+  at rate2, then level3 at rate3, repeating.
+- **Loop1/2/3 through rel:** the same loop, but on note-off the envelope finishes
+  the stage it is in and then fades to the release level at the release rate. The
+  fade is one-pole-shaped and ends exactly on the release level.
 
 A stage whose target equals its starting level is a flat stage. It holds for four
 one-pole time constants of that stage's rate instead of finishing on the first
 control block, so equal levels make a rate-controlled flat segment. This applies
-to every level stage of the modulation and phase envelopes. The modulation
-envelope keeps a fractional one-pole remainder, so a 0..99 morph target moves at
+to every level stage of the modulation and phase envelopes. The modulation, phase and frequency
+envelopes keep a fractional one-pole remainder, so a 0..99 morph target moves at
 the rate's real speed instead of every slow rate collapsing to one unit per
 block.
 
@@ -163,7 +173,8 @@ Old libraries are remapped, not rejected.
   filter envelope off.
 - The Linux snapshot set shows the operator, pitch, feedback, filter, spectral and
   pan cards with the new controls. Every envelope's mode is a dropdown with
-  `sustain off`, `sustain on`, `loop 1` and `loop 2`. `editor-envelope-loops.png`
+  `sustain off`, `sustain on`, the three loops and the three through-release
+variants. `editor-envelope-loops.png`
   and `editor-part-params-loops.png` show the dotted pink boundary lines at the sustain and
   loop boundaries and the left arrow under the loop.
 - The operator graph draws the warm-up convex, the surge concave and the decays and
@@ -180,8 +191,8 @@ remainder, which removes that floor, but the scale stays because the cutoff inpu
 and the historical tests are written in those units. The parameter values and the
 preset block are unchanged. The scale is an input on the `fenv` instance rather
 than a parameter, so the part record keeps its 981 parameters and the historical
-counts in `migratePartBank` still line up. (The current part block is 1,089 and
-preset version 22.) `filter_envelope` checks that the
+counts in `migratePartBank` still line up. (The current part block is 1,145 and
+preset version 23.) `filter_envelope` checks that the
 slowest rate is still moving after 100 blocks, that it has not snapped to the
 target after 1,000, that a fast rate is well advanced, and that 99 is instant.
 

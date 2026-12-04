@@ -700,8 +700,8 @@ int main()
             processor.copyXmlToBinary(*tree.createXml(), older);
             processor.setStateInformation(older.getData(),
                                           static_cast<int>(older.getSize()));
-            check(processor.getUiPage() == 8,
-                  "the six-tab mod page moves to 8 on restore");
+            check(processor.getUiPage() == 11,
+                  "the six-tab mod page moves to 11 on restore");
 
             tree.setProperty("uiPage", 5, nullptr);
             tree.setProperty("uiPageLayout", 3, nullptr);
@@ -709,8 +709,8 @@ int main()
             processor.copyXmlToBinary(*tree.createXml(), previous);
             processor.setStateInformation(previous.getData(),
                                           static_cast<int>(previous.getSize()));
-            check(processor.getUiPage() == 7,
-                  "the layout-3 spectra b page moves to 7 on restore");
+            check(processor.getUiPage() == 10,
+                  "the layout-3 spectra b page moves to 10 on restore");
 
             tree.setProperty("uiPage", 5, nullptr);
             tree.setProperty("uiPageLayout", 4, nullptr);
@@ -718,8 +718,8 @@ int main()
             processor.copyXmlToBinary(*tree.createXml(), phaseLayout);
             processor.setStateInformation(
                 phaseLayout.getData(), static_cast<int>(phaseLayout.getSize()));
-            check(processor.getUiPage() == 6,
-                  "the layout-4 spectra b page moves to 6 on restore");
+            check(processor.getUiPage() == 9,
+                  "the layout-4 spectra b page moves to 9 on restore");
 
             tree.setProperty("uiPage", 3, nullptr);
             tree.removeProperty("uiPageLayout", nullptr);

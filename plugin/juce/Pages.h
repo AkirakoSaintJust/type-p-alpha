@@ -22,6 +22,21 @@ inline double getParam(PluginEditor& editor, const juce::String& id)
     return 0.0;
 }
 
+/* The eight envelope modes. The amp card names its decay pair d1/d2; the
+ * modulation, phase and frequency cards name their levels l1/l2/l3. The
+ * through-release variants finish the current loop stage before fading. */
+inline juce::StringArray envelopeModes(bool amp)
+{
+    if (amp)
+        return {"sustain off", "sustain on", "loop1: d1,d2@d1r,d2r",
+                "loop2: d1,d2@d2r", "loop3: max,d1,d2@d1r,d2r",
+                "loop1 through rel", "loop2 through rel",
+                "loop3 through rel"};
+    return {"sustain off", "sustain on", "loop1: l2,l3@r2,r3",
+            "loop2: l2,l3@r3", "loop3: l1,l2,l3@r2,r3",
+            "loop1 through rel", "loop2 through rel", "loop3 through rel"};
+}
+
 /* A depth edit or an envelope switch that ends away from zero puts the operator
  * in spectrum mode, so the envelope or LFO the player just set has something to
  * move. */
@@ -371,7 +386,7 @@ class AmplitudeEnvelopeCard : public P1Card {public:
                    EnvelopeShape::operatorAmp,
                    params::opEnv(op, "mode", part)),
           mode_(editor.state(), params::opEnv(op, "mode", part),
-                {"sustain off", "sustain on", "loop 1", "loop 2"})
+                envelopeModes(true))
     {
         addAndMakeVisible(envView_);
         addAndMakeVisible(mode_);
@@ -447,7 +462,7 @@ public:
                    params::opFeedbackMode(op, part)),
           on_(editor.state(), params::opFeedbackOn(op, part), "on"),
           mode_(editor.state(), params::opFeedbackMode(op, part),
-                {"sustain off", "sustain on", "loop 1", "loop 2"})
+                envelopeModes(false))
     {
         addAndMakeVisible(envView_);
         addAndMakeVisible(on_);
@@ -624,6 +639,9 @@ std::unique_ptr<PageBase> makeOperatorsPage(PluginEditor& editor);
 std::unique_ptr<PageBase> makeFxModPage(PluginEditor& editor);
 std::unique_ptr<PageBase> makeOperatorLfosPage(PluginEditor& editor);
 std::unique_ptr<PageBase> makePhaseMapPage(PluginEditor& editor);
+std::unique_ptr<PageBase> makePhaseEnvelopePage(PluginEditor& editor);
+std::unique_ptr<PageBase> makePhaseLfoPage(PluginEditor& editor);
+std::unique_ptr<PageBase> makeSyncPage(PluginEditor& editor);
 std::unique_ptr<PageBase> makeOperatorSpectraPage(PluginEditor& editor, bool a);
 std::unique_ptr<PageBase> makeOperatorSpectraModPage(PluginEditor& editor);
 

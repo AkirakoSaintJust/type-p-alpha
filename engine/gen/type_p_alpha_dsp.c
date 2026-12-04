@@ -15,6 +15,25 @@ typedef struct type_p_alpha_state {
     uint32_t op1_ph_phase[NVOICE];
     uint32_t op1_ph_step[NVOICE];
     uint32_t op1_ph_mip[NVOICE];
+    uint32_t op1_sync_phase[NVOICE];
+    uint32_t op1_sync_step[NVOICE];
+    int32_t op1_sync_gain[NVOICE];
+    uint32_t op1_sync_coeff[NVOICE];
+    uint32_t op1_freqenv_stage[NVOICE];
+    int32_t op1_freqenv_level[NVOICE];
+    int32_t op1_freqenv_frac[NVOICE];
+    uint32_t op1_freqenv_progress[NVOICE];
+    uint32_t op1_freqenv_flat[NVOICE];
+    uint32_t op1_freqenv_pending[NVOICE];
+    uint32_t op1_freqenv_r1_eff[NVOICE];
+    uint32_t op1_freqenv_r2_eff[NVOICE];
+    uint32_t op1_freqenv_r3_eff[NVOICE];
+    uint32_t op1_freqenv_r4_eff[NVOICE];
+    int32_t op1_freqenv_rate_macro[NVOICE];
+    int32_t op1_freqenv_r1_base[NVOICE];
+    int32_t op1_freqenv_r2_base[NVOICE];
+    int32_t op1_freqenv_r3_base[NVOICE];
+    int32_t op1_freqenv_relr_base[NVOICE];
     uint32_t op1_osc_wave[NVOICE];
     uint32_t op1_osc_base[NVOICE];
     uint32_t op1_osc_bl[NVOICE];
@@ -27,6 +46,7 @@ typedef struct type_p_alpha_state {
     uint32_t op1_eg_warm_progress[NVOICE];
     uint32_t op1_eg_progress[NVOICE];
     uint32_t op1_eg_flat[NVOICE];
+    uint32_t op1_eg_pending[NVOICE];
     uint32_t op1_eg_warm_eff[NVOICE];
     uint32_t op1_eg_surge_eff[NVOICE];
     uint32_t op1_eg_d1_eff[NVOICE];
@@ -52,6 +72,7 @@ typedef struct type_p_alpha_state {
     int32_t op1_fbenv_frac[NVOICE];
     uint32_t op1_fbenv_progress[NVOICE];
     uint32_t op1_fbenv_flat[NVOICE];
+    uint32_t op1_fbenv_pending[NVOICE];
     uint32_t op1_fbenv_r1_eff[NVOICE];
     uint32_t op1_fbenv_r2_eff[NVOICE];
     uint32_t op1_fbenv_r3_eff[NVOICE];
@@ -99,6 +120,7 @@ typedef struct type_p_alpha_state {
     int32_t op1_specenv_frac[NVOICE];
     uint32_t op1_specenv_progress[NVOICE];
     uint32_t op1_specenv_flat[NVOICE];
+    uint32_t op1_specenv_pending[NVOICE];
     uint32_t op1_specenv_r1_eff[NVOICE];
     uint32_t op1_specenv_r2_eff[NVOICE];
     uint32_t op1_specenv_r3_eff[NVOICE];
@@ -121,6 +143,25 @@ typedef struct type_p_alpha_state {
     uint32_t op2_ph_phase[NVOICE];
     uint32_t op2_ph_step[NVOICE];
     uint32_t op2_ph_mip[NVOICE];
+    uint32_t op2_sync_phase[NVOICE];
+    uint32_t op2_sync_step[NVOICE];
+    int32_t op2_sync_gain[NVOICE];
+    uint32_t op2_sync_coeff[NVOICE];
+    uint32_t op2_freqenv_stage[NVOICE];
+    int32_t op2_freqenv_level[NVOICE];
+    int32_t op2_freqenv_frac[NVOICE];
+    uint32_t op2_freqenv_progress[NVOICE];
+    uint32_t op2_freqenv_flat[NVOICE];
+    uint32_t op2_freqenv_pending[NVOICE];
+    uint32_t op2_freqenv_r1_eff[NVOICE];
+    uint32_t op2_freqenv_r2_eff[NVOICE];
+    uint32_t op2_freqenv_r3_eff[NVOICE];
+    uint32_t op2_freqenv_r4_eff[NVOICE];
+    int32_t op2_freqenv_rate_macro[NVOICE];
+    int32_t op2_freqenv_r1_base[NVOICE];
+    int32_t op2_freqenv_r2_base[NVOICE];
+    int32_t op2_freqenv_r3_base[NVOICE];
+    int32_t op2_freqenv_relr_base[NVOICE];
     uint32_t op2_osc_wave[NVOICE];
     uint32_t op2_osc_base[NVOICE];
     uint32_t op2_osc_bl[NVOICE];
@@ -133,6 +174,7 @@ typedef struct type_p_alpha_state {
     uint32_t op2_eg_warm_progress[NVOICE];
     uint32_t op2_eg_progress[NVOICE];
     uint32_t op2_eg_flat[NVOICE];
+    uint32_t op2_eg_pending[NVOICE];
     uint32_t op2_eg_warm_eff[NVOICE];
     uint32_t op2_eg_surge_eff[NVOICE];
     uint32_t op2_eg_d1_eff[NVOICE];
@@ -158,6 +200,7 @@ typedef struct type_p_alpha_state {
     int32_t op2_fbenv_frac[NVOICE];
     uint32_t op2_fbenv_progress[NVOICE];
     uint32_t op2_fbenv_flat[NVOICE];
+    uint32_t op2_fbenv_pending[NVOICE];
     uint32_t op2_fbenv_r1_eff[NVOICE];
     uint32_t op2_fbenv_r2_eff[NVOICE];
     uint32_t op2_fbenv_r3_eff[NVOICE];
@@ -205,6 +248,7 @@ typedef struct type_p_alpha_state {
     int32_t op2_specenv_frac[NVOICE];
     uint32_t op2_specenv_progress[NVOICE];
     uint32_t op2_specenv_flat[NVOICE];
+    uint32_t op2_specenv_pending[NVOICE];
     uint32_t op2_specenv_r1_eff[NVOICE];
     uint32_t op2_specenv_r2_eff[NVOICE];
     uint32_t op2_specenv_r3_eff[NVOICE];
@@ -227,6 +271,25 @@ typedef struct type_p_alpha_state {
     uint32_t op3_ph_phase[NVOICE];
     uint32_t op3_ph_step[NVOICE];
     uint32_t op3_ph_mip[NVOICE];
+    uint32_t op3_sync_phase[NVOICE];
+    uint32_t op3_sync_step[NVOICE];
+    int32_t op3_sync_gain[NVOICE];
+    uint32_t op3_sync_coeff[NVOICE];
+    uint32_t op3_freqenv_stage[NVOICE];
+    int32_t op3_freqenv_level[NVOICE];
+    int32_t op3_freqenv_frac[NVOICE];
+    uint32_t op3_freqenv_progress[NVOICE];
+    uint32_t op3_freqenv_flat[NVOICE];
+    uint32_t op3_freqenv_pending[NVOICE];
+    uint32_t op3_freqenv_r1_eff[NVOICE];
+    uint32_t op3_freqenv_r2_eff[NVOICE];
+    uint32_t op3_freqenv_r3_eff[NVOICE];
+    uint32_t op3_freqenv_r4_eff[NVOICE];
+    int32_t op3_freqenv_rate_macro[NVOICE];
+    int32_t op3_freqenv_r1_base[NVOICE];
+    int32_t op3_freqenv_r2_base[NVOICE];
+    int32_t op3_freqenv_r3_base[NVOICE];
+    int32_t op3_freqenv_relr_base[NVOICE];
     uint32_t op3_osc_wave[NVOICE];
     uint32_t op3_osc_base[NVOICE];
     uint32_t op3_osc_bl[NVOICE];
@@ -239,6 +302,7 @@ typedef struct type_p_alpha_state {
     uint32_t op3_eg_warm_progress[NVOICE];
     uint32_t op3_eg_progress[NVOICE];
     uint32_t op3_eg_flat[NVOICE];
+    uint32_t op3_eg_pending[NVOICE];
     uint32_t op3_eg_warm_eff[NVOICE];
     uint32_t op3_eg_surge_eff[NVOICE];
     uint32_t op3_eg_d1_eff[NVOICE];
@@ -264,6 +328,7 @@ typedef struct type_p_alpha_state {
     int32_t op3_fbenv_frac[NVOICE];
     uint32_t op3_fbenv_progress[NVOICE];
     uint32_t op3_fbenv_flat[NVOICE];
+    uint32_t op3_fbenv_pending[NVOICE];
     uint32_t op3_fbenv_r1_eff[NVOICE];
     uint32_t op3_fbenv_r2_eff[NVOICE];
     uint32_t op3_fbenv_r3_eff[NVOICE];
@@ -311,6 +376,7 @@ typedef struct type_p_alpha_state {
     int32_t op3_specenv_frac[NVOICE];
     uint32_t op3_specenv_progress[NVOICE];
     uint32_t op3_specenv_flat[NVOICE];
+    uint32_t op3_specenv_pending[NVOICE];
     uint32_t op3_specenv_r1_eff[NVOICE];
     uint32_t op3_specenv_r2_eff[NVOICE];
     uint32_t op3_specenv_r3_eff[NVOICE];
@@ -333,6 +399,25 @@ typedef struct type_p_alpha_state {
     uint32_t op4_ph_phase[NVOICE];
     uint32_t op4_ph_step[NVOICE];
     uint32_t op4_ph_mip[NVOICE];
+    uint32_t op4_sync_phase[NVOICE];
+    uint32_t op4_sync_step[NVOICE];
+    int32_t op4_sync_gain[NVOICE];
+    uint32_t op4_sync_coeff[NVOICE];
+    uint32_t op4_freqenv_stage[NVOICE];
+    int32_t op4_freqenv_level[NVOICE];
+    int32_t op4_freqenv_frac[NVOICE];
+    uint32_t op4_freqenv_progress[NVOICE];
+    uint32_t op4_freqenv_flat[NVOICE];
+    uint32_t op4_freqenv_pending[NVOICE];
+    uint32_t op4_freqenv_r1_eff[NVOICE];
+    uint32_t op4_freqenv_r2_eff[NVOICE];
+    uint32_t op4_freqenv_r3_eff[NVOICE];
+    uint32_t op4_freqenv_r4_eff[NVOICE];
+    int32_t op4_freqenv_rate_macro[NVOICE];
+    int32_t op4_freqenv_r1_base[NVOICE];
+    int32_t op4_freqenv_r2_base[NVOICE];
+    int32_t op4_freqenv_r3_base[NVOICE];
+    int32_t op4_freqenv_relr_base[NVOICE];
     uint32_t op4_osc_wave[NVOICE];
     uint32_t op4_osc_base[NVOICE];
     uint32_t op4_osc_bl[NVOICE];
@@ -345,6 +430,7 @@ typedef struct type_p_alpha_state {
     uint32_t op4_eg_warm_progress[NVOICE];
     uint32_t op4_eg_progress[NVOICE];
     uint32_t op4_eg_flat[NVOICE];
+    uint32_t op4_eg_pending[NVOICE];
     uint32_t op4_eg_warm_eff[NVOICE];
     uint32_t op4_eg_surge_eff[NVOICE];
     uint32_t op4_eg_d1_eff[NVOICE];
@@ -370,6 +456,7 @@ typedef struct type_p_alpha_state {
     int32_t op4_fbenv_frac[NVOICE];
     uint32_t op4_fbenv_progress[NVOICE];
     uint32_t op4_fbenv_flat[NVOICE];
+    uint32_t op4_fbenv_pending[NVOICE];
     uint32_t op4_fbenv_r1_eff[NVOICE];
     uint32_t op4_fbenv_r2_eff[NVOICE];
     uint32_t op4_fbenv_r3_eff[NVOICE];
@@ -417,6 +504,7 @@ typedef struct type_p_alpha_state {
     int32_t op4_specenv_frac[NVOICE];
     uint32_t op4_specenv_progress[NVOICE];
     uint32_t op4_specenv_flat[NVOICE];
+    uint32_t op4_specenv_pending[NVOICE];
     uint32_t op4_specenv_r1_eff[NVOICE];
     uint32_t op4_specenv_r2_eff[NVOICE];
     uint32_t op4_specenv_r3_eff[NVOICE];
@@ -444,6 +532,7 @@ typedef struct type_p_alpha_state {
     int32_t penv_frac[NVOICE];
     uint32_t penv_progress[NVOICE];
     uint32_t penv_flat[NVOICE];
+    uint32_t penv_pending[NVOICE];
     uint32_t penv_r1_eff[NVOICE];
     uint32_t penv_r2_eff[NVOICE];
     uint32_t penv_r3_eff[NVOICE];
@@ -481,6 +570,7 @@ typedef struct type_p_alpha_state {
     int32_t fenv_frac[NVOICE];
     uint32_t fenv_progress[NVOICE];
     uint32_t fenv_flat[NVOICE];
+    uint32_t fenv_pending[NVOICE];
     uint32_t fenv_r1_eff[NVOICE];
     uint32_t fenv_r2_eff[NVOICE];
     uint32_t fenv_r3_eff[NVOICE];
@@ -538,6 +628,19 @@ typedef struct type_p_alpha_state {
     int32_t op1_ph_detune[2];
     int32_t op1_ph_fixed[2];
     int32_t op1_ph_fixed_hz[2];
+    int32_t op1_sync_on[2];
+    int32_t op1_sync_ratio[2];
+    int32_t op1_sync_width[2];
+    int32_t op1_freqenv_on[2];
+    int32_t op1_freqenv_r1[2];
+    int32_t op1_freqenv_r2[2];
+    int32_t op1_freqenv_r3[2];
+    int32_t op1_freqenv_l1[2];
+    int32_t op1_freqenv_l2[2];
+    int32_t op1_freqenv_l3[2];
+    int32_t op1_freqenv_relr[2];
+    int32_t op1_freqenv_rell[2];
+    int32_t op1_freqenv_mode[2];
     int32_t op1_osc_waveform[2];
     int32_t op1_osc_spec_range_a[2];
     int32_t op1_osc_spec_range_b[2];
@@ -761,6 +864,7 @@ typedef struct type_p_alpha_state {
     int32_t op1_phase_reorder_sync[2];
     int32_t op1_phase_reorder_division[2];
     int32_t op1_phase_jump[2];
+    int32_t op1_phase_random_on[2];
     int32_t op1_phase_drift[2];
     int32_t op1_phase_drift_rate[2];
     int32_t op1_phase_drift_sync[2];
@@ -791,6 +895,19 @@ typedef struct type_p_alpha_state {
     int32_t op2_ph_detune[2];
     int32_t op2_ph_fixed[2];
     int32_t op2_ph_fixed_hz[2];
+    int32_t op2_sync_on[2];
+    int32_t op2_sync_ratio[2];
+    int32_t op2_sync_width[2];
+    int32_t op2_freqenv_on[2];
+    int32_t op2_freqenv_r1[2];
+    int32_t op2_freqenv_r2[2];
+    int32_t op2_freqenv_r3[2];
+    int32_t op2_freqenv_l1[2];
+    int32_t op2_freqenv_l2[2];
+    int32_t op2_freqenv_l3[2];
+    int32_t op2_freqenv_relr[2];
+    int32_t op2_freqenv_rell[2];
+    int32_t op2_freqenv_mode[2];
     int32_t op2_osc_waveform[2];
     int32_t op2_osc_spec_range_a[2];
     int32_t op2_osc_spec_range_b[2];
@@ -1014,6 +1131,7 @@ typedef struct type_p_alpha_state {
     int32_t op2_phase_reorder_sync[2];
     int32_t op2_phase_reorder_division[2];
     int32_t op2_phase_jump[2];
+    int32_t op2_phase_random_on[2];
     int32_t op2_phase_drift[2];
     int32_t op2_phase_drift_rate[2];
     int32_t op2_phase_drift_sync[2];
@@ -1044,6 +1162,19 @@ typedef struct type_p_alpha_state {
     int32_t op3_ph_detune[2];
     int32_t op3_ph_fixed[2];
     int32_t op3_ph_fixed_hz[2];
+    int32_t op3_sync_on[2];
+    int32_t op3_sync_ratio[2];
+    int32_t op3_sync_width[2];
+    int32_t op3_freqenv_on[2];
+    int32_t op3_freqenv_r1[2];
+    int32_t op3_freqenv_r2[2];
+    int32_t op3_freqenv_r3[2];
+    int32_t op3_freqenv_l1[2];
+    int32_t op3_freqenv_l2[2];
+    int32_t op3_freqenv_l3[2];
+    int32_t op3_freqenv_relr[2];
+    int32_t op3_freqenv_rell[2];
+    int32_t op3_freqenv_mode[2];
     int32_t op3_osc_waveform[2];
     int32_t op3_osc_spec_range_a[2];
     int32_t op3_osc_spec_range_b[2];
@@ -1267,6 +1398,7 @@ typedef struct type_p_alpha_state {
     int32_t op3_phase_reorder_sync[2];
     int32_t op3_phase_reorder_division[2];
     int32_t op3_phase_jump[2];
+    int32_t op3_phase_random_on[2];
     int32_t op3_phase_drift[2];
     int32_t op3_phase_drift_rate[2];
     int32_t op3_phase_drift_sync[2];
@@ -1297,6 +1429,19 @@ typedef struct type_p_alpha_state {
     int32_t op4_ph_detune[2];
     int32_t op4_ph_fixed[2];
     int32_t op4_ph_fixed_hz[2];
+    int32_t op4_sync_on[2];
+    int32_t op4_sync_ratio[2];
+    int32_t op4_sync_width[2];
+    int32_t op4_freqenv_on[2];
+    int32_t op4_freqenv_r1[2];
+    int32_t op4_freqenv_r2[2];
+    int32_t op4_freqenv_r3[2];
+    int32_t op4_freqenv_l1[2];
+    int32_t op4_freqenv_l2[2];
+    int32_t op4_freqenv_l3[2];
+    int32_t op4_freqenv_relr[2];
+    int32_t op4_freqenv_rell[2];
+    int32_t op4_freqenv_mode[2];
     int32_t op4_osc_waveform[2];
     int32_t op4_osc_spec_range_a[2];
     int32_t op4_osc_spec_range_b[2];
@@ -1520,6 +1665,7 @@ typedef struct type_p_alpha_state {
     int32_t op4_phase_reorder_sync[2];
     int32_t op4_phase_reorder_division[2];
     int32_t op4_phase_jump[2];
+    int32_t op4_phase_random_on[2];
     int32_t op4_phase_drift[2];
     int32_t op4_phase_drift_rate[2];
     int32_t op4_phase_drift_sync[2];
@@ -1687,15 +1833,23 @@ typedef struct type_p_alpha_state {
     int32_t op4_level_ks_k_x[NVOICE];
     int32_t op4_fb_ks_k_x[NVOICE];
     int32_t op4_eg_ks_k_x[NVOICE];
+    int32_t op4_freqenv_cv_x[NVOICE];
+    int32_t op4_freqenv_active_x[NVOICE];
     int32_t op3_level_ks_k_x[NVOICE];
     int32_t op3_fb_ks_k_x[NVOICE];
     int32_t op3_eg_ks_k_x[NVOICE];
+    int32_t op3_freqenv_cv_x[NVOICE];
+    int32_t op3_freqenv_active_x[NVOICE];
     int32_t op2_level_ks_k_x[NVOICE];
     int32_t op2_fb_ks_k_x[NVOICE];
     int32_t op2_eg_ks_k_x[NVOICE];
+    int32_t op2_freqenv_cv_x[NVOICE];
+    int32_t op2_freqenv_active_x[NVOICE];
     int32_t op1_level_ks_k_x[NVOICE];
     int32_t op1_fb_ks_k_x[NVOICE];
     int32_t op1_eg_ks_k_x[NVOICE];
+    int32_t op1_freqenv_cv_x[NVOICE];
+    int32_t op1_freqenv_active_x[NVOICE];
     int32_t fenv_ks_k_x[NVOICE];
     int32_t f1_ks_k_x[NVOICE];
     int32_t cutoff_pos_f_x[NVOICE];
@@ -1876,2261 +2030,2386 @@ static const int32_t pan_r_table[201] = {
     92682,
 };
 
-#define PARAM_COUNT 2243
+#define PARAM_COUNT 2355
 
 typedef struct { uint32_t id; const char *name; int32_t min, max, def;
                  uint8_t curve; uint8_t rate; const char *unit; } dsp_param;
-const dsp_param type_p_alpha_dsp_params[2243] = {
+const dsp_param type_p_alpha_dsp_params[2355] = {
     { 0u, "op1_ratio.p0", 32768, 1048576, 65536, 0u, 0u, "" },
     { 1u, "op1_detune.p0", -50, 50, 0, 0u, 0u, "" },
     { 2u, "op1_fixed.p0", 0, 1, 0, 0u, 0u, "" },
     { 3u, "op1_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
-    { 4u, "op1_waveform.p0", 0, 14, 0, 0u, 0u, "" },
-    { 5u, "op1_spec_range_a.p0", 0, 1, 0, 0u, 0u, "" },
-    { 6u, "op1_spec_range_b.p0", 0, 1, 0, 0u, 0u, "" },
-    { 7u, "op1_spec_a1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 8u, "op1_spec_a2.p0", 0, 99, 0, 0u, 0u, "" },
-    { 9u, "op1_spec_a3.p0", 0, 99, 0, 0u, 0u, "" },
-    { 10u, "op1_spec_a4.p0", 0, 99, 0, 0u, 0u, "" },
-    { 11u, "op1_spec_a5.p0", 0, 99, 0, 0u, 0u, "" },
-    { 12u, "op1_spec_a6.p0", 0, 99, 0, 0u, 0u, "" },
-    { 13u, "op1_spec_a7.p0", 0, 99, 0, 0u, 0u, "" },
-    { 14u, "op1_spec_a8.p0", 0, 99, 0, 0u, 0u, "" },
-    { 15u, "op1_spec_a9.p0", 0, 99, 0, 0u, 0u, "" },
-    { 16u, "op1_spec_a10.p0", 0, 99, 0, 0u, 0u, "" },
-    { 17u, "op1_spec_a11.p0", 0, 99, 0, 0u, 0u, "" },
-    { 18u, "op1_spec_a12.p0", 0, 99, 0, 0u, 0u, "" },
-    { 19u, "op1_spec_a13.p0", 0, 99, 0, 0u, 0u, "" },
-    { 20u, "op1_spec_a14.p0", 0, 99, 0, 0u, 0u, "" },
-    { 21u, "op1_spec_a15.p0", 0, 99, 0, 0u, 0u, "" },
-    { 22u, "op1_spec_a16.p0", 0, 99, 0, 0u, 0u, "" },
-    { 23u, "op1_spec_a17.p0", 0, 99, 0, 0u, 0u, "" },
-    { 24u, "op1_spec_a18.p0", 0, 99, 0, 0u, 0u, "" },
-    { 25u, "op1_spec_a19.p0", 0, 99, 0, 0u, 0u, "" },
-    { 26u, "op1_spec_a20.p0", 0, 99, 0, 0u, 0u, "" },
-    { 27u, "op1_spec_a21.p0", 0, 99, 0, 0u, 0u, "" },
-    { 28u, "op1_spec_a22.p0", 0, 99, 0, 0u, 0u, "" },
-    { 29u, "op1_spec_a23.p0", 0, 99, 0, 0u, 0u, "" },
-    { 30u, "op1_spec_a24.p0", 0, 99, 0, 0u, 0u, "" },
-    { 31u, "op1_spec_a25.p0", 0, 99, 0, 0u, 0u, "" },
-    { 32u, "op1_spec_a26.p0", 0, 99, 0, 0u, 0u, "" },
-    { 33u, "op1_spec_a27.p0", 0, 99, 0, 0u, 0u, "" },
-    { 34u, "op1_spec_a28.p0", 0, 99, 0, 0u, 0u, "" },
-    { 35u, "op1_spec_a29.p0", 0, 99, 0, 0u, 0u, "" },
-    { 36u, "op1_spec_a30.p0", 0, 99, 0, 0u, 0u, "" },
-    { 37u, "op1_spec_a31.p0", 0, 99, 0, 0u, 0u, "" },
-    { 38u, "op1_spec_a32.p0", 0, 99, 0, 0u, 0u, "" },
-    { 39u, "op1_spec_a33.p0", 0, 99, 0, 0u, 0u, "" },
-    { 40u, "op1_spec_a34.p0", 0, 99, 0, 0u, 0u, "" },
-    { 41u, "op1_spec_a35.p0", 0, 99, 0, 0u, 0u, "" },
-    { 42u, "op1_spec_a36.p0", 0, 99, 0, 0u, 0u, "" },
-    { 43u, "op1_spec_a37.p0", 0, 99, 0, 0u, 0u, "" },
-    { 44u, "op1_spec_a38.p0", 0, 99, 0, 0u, 0u, "" },
-    { 45u, "op1_spec_a39.p0", 0, 99, 0, 0u, 0u, "" },
-    { 46u, "op1_spec_a40.p0", 0, 99, 0, 0u, 0u, "" },
-    { 47u, "op1_spec_a41.p0", 0, 99, 0, 0u, 0u, "" },
-    { 48u, "op1_spec_a42.p0", 0, 99, 0, 0u, 0u, "" },
-    { 49u, "op1_spec_a43.p0", 0, 99, 0, 0u, 0u, "" },
-    { 50u, "op1_spec_a44.p0", 0, 99, 0, 0u, 0u, "" },
-    { 51u, "op1_spec_a45.p0", 0, 99, 0, 0u, 0u, "" },
-    { 52u, "op1_spec_a46.p0", 0, 99, 0, 0u, 0u, "" },
-    { 53u, "op1_spec_a47.p0", 0, 99, 0, 0u, 0u, "" },
-    { 54u, "op1_spec_a48.p0", 0, 99, 0, 0u, 0u, "" },
-    { 55u, "op1_spec_a49.p0", 0, 99, 0, 0u, 0u, "" },
-    { 56u, "op1_spec_a50.p0", 0, 99, 0, 0u, 0u, "" },
-    { 57u, "op1_spec_a51.p0", 0, 99, 0, 0u, 0u, "" },
-    { 58u, "op1_spec_a52.p0", 0, 99, 0, 0u, 0u, "" },
-    { 59u, "op1_spec_a53.p0", 0, 99, 0, 0u, 0u, "" },
-    { 60u, "op1_spec_a54.p0", 0, 99, 0, 0u, 0u, "" },
-    { 61u, "op1_spec_a55.p0", 0, 99, 0, 0u, 0u, "" },
-    { 62u, "op1_spec_a56.p0", 0, 99, 0, 0u, 0u, "" },
-    { 63u, "op1_spec_a57.p0", 0, 99, 0, 0u, 0u, "" },
-    { 64u, "op1_spec_a58.p0", 0, 99, 0, 0u, 0u, "" },
-    { 65u, "op1_spec_a59.p0", 0, 99, 0, 0u, 0u, "" },
-    { 66u, "op1_spec_a60.p0", 0, 99, 0, 0u, 0u, "" },
-    { 67u, "op1_spec_a61.p0", 0, 99, 0, 0u, 0u, "" },
-    { 68u, "op1_spec_a62.p0", 0, 99, 0, 0u, 0u, "" },
-    { 69u, "op1_spec_a63.p0", 0, 99, 0, 0u, 0u, "" },
-    { 70u, "op1_spec_a64.p0", 0, 99, 0, 0u, 0u, "" },
-    { 71u, "op1_spec_b1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 72u, "op1_spec_b2.p0", 0, 99, 45, 0u, 0u, "" },
-    { 73u, "op1_spec_b3.p0", 0, 99, 30, 0u, 0u, "" },
-    { 74u, "op1_spec_b4.p0", 0, 99, 15, 0u, 0u, "" },
-    { 75u, "op1_spec_b5.p0", 0, 99, 55, 0u, 0u, "" },
-    { 76u, "op1_spec_b6.p0", 0, 99, 40, 0u, 0u, "" },
-    { 77u, "op1_spec_b7.p0", 0, 99, 25, 0u, 0u, "" },
-    { 78u, "op1_spec_b8.p0", 0, 99, 12, 0u, 0u, "" },
-    { 79u, "op1_spec_b9.p0", 0, 99, 8, 0u, 0u, "" },
-    { 80u, "op1_spec_b10.p0", 0, 99, 5, 0u, 0u, "" },
-    { 81u, "op1_spec_b11.p0", 0, 99, 3, 0u, 0u, "" },
-    { 82u, "op1_spec_b12.p0", 0, 99, 2, 0u, 0u, "" },
-    { 83u, "op1_spec_b13.p0", 0, 99, 1, 0u, 0u, "" },
-    { 84u, "op1_spec_b14.p0", 0, 99, 0, 0u, 0u, "" },
-    { 85u, "op1_spec_b15.p0", 0, 99, 0, 0u, 0u, "" },
-    { 86u, "op1_spec_b16.p0", 0, 99, 0, 0u, 0u, "" },
-    { 87u, "op1_spec_b17.p0", 0, 99, 0, 0u, 0u, "" },
-    { 88u, "op1_spec_b18.p0", 0, 99, 0, 0u, 0u, "" },
-    { 89u, "op1_spec_b19.p0", 0, 99, 0, 0u, 0u, "" },
-    { 90u, "op1_spec_b20.p0", 0, 99, 0, 0u, 0u, "" },
-    { 91u, "op1_spec_b21.p0", 0, 99, 0, 0u, 0u, "" },
-    { 92u, "op1_spec_b22.p0", 0, 99, 0, 0u, 0u, "" },
-    { 93u, "op1_spec_b23.p0", 0, 99, 0, 0u, 0u, "" },
-    { 94u, "op1_spec_b24.p0", 0, 99, 0, 0u, 0u, "" },
-    { 95u, "op1_spec_b25.p0", 0, 99, 0, 0u, 0u, "" },
-    { 96u, "op1_spec_b26.p0", 0, 99, 0, 0u, 0u, "" },
-    { 97u, "op1_spec_b27.p0", 0, 99, 0, 0u, 0u, "" },
-    { 98u, "op1_spec_b28.p0", 0, 99, 0, 0u, 0u, "" },
-    { 99u, "op1_spec_b29.p0", 0, 99, 0, 0u, 0u, "" },
-    { 100u, "op1_spec_b30.p0", 0, 99, 0, 0u, 0u, "" },
-    { 101u, "op1_spec_b31.p0", 0, 99, 0, 0u, 0u, "" },
-    { 102u, "op1_spec_b32.p0", 0, 99, 0, 0u, 0u, "" },
-    { 103u, "op1_spec_b33.p0", 0, 99, 0, 0u, 0u, "" },
-    { 104u, "op1_spec_b34.p0", 0, 99, 0, 0u, 0u, "" },
-    { 105u, "op1_spec_b35.p0", 0, 99, 0, 0u, 0u, "" },
-    { 106u, "op1_spec_b36.p0", 0, 99, 0, 0u, 0u, "" },
-    { 107u, "op1_spec_b37.p0", 0, 99, 0, 0u, 0u, "" },
-    { 108u, "op1_spec_b38.p0", 0, 99, 0, 0u, 0u, "" },
-    { 109u, "op1_spec_b39.p0", 0, 99, 0, 0u, 0u, "" },
-    { 110u, "op1_spec_b40.p0", 0, 99, 0, 0u, 0u, "" },
-    { 111u, "op1_spec_b41.p0", 0, 99, 0, 0u, 0u, "" },
-    { 112u, "op1_spec_b42.p0", 0, 99, 0, 0u, 0u, "" },
-    { 113u, "op1_spec_b43.p0", 0, 99, 0, 0u, 0u, "" },
-    { 114u, "op1_spec_b44.p0", 0, 99, 0, 0u, 0u, "" },
-    { 115u, "op1_spec_b45.p0", 0, 99, 0, 0u, 0u, "" },
-    { 116u, "op1_spec_b46.p0", 0, 99, 0, 0u, 0u, "" },
-    { 117u, "op1_spec_b47.p0", 0, 99, 0, 0u, 0u, "" },
-    { 118u, "op1_spec_b48.p0", 0, 99, 0, 0u, 0u, "" },
-    { 119u, "op1_spec_b49.p0", 0, 99, 0, 0u, 0u, "" },
-    { 120u, "op1_spec_b50.p0", 0, 99, 0, 0u, 0u, "" },
-    { 121u, "op1_spec_b51.p0", 0, 99, 0, 0u, 0u, "" },
-    { 122u, "op1_spec_b52.p0", 0, 99, 0, 0u, 0u, "" },
-    { 123u, "op1_spec_b53.p0", 0, 99, 0, 0u, 0u, "" },
-    { 124u, "op1_spec_b54.p0", 0, 99, 0, 0u, 0u, "" },
-    { 125u, "op1_spec_b55.p0", 0, 99, 0, 0u, 0u, "" },
-    { 126u, "op1_spec_b56.p0", 0, 99, 0, 0u, 0u, "" },
-    { 127u, "op1_spec_b57.p0", 0, 99, 0, 0u, 0u, "" },
-    { 128u, "op1_spec_b58.p0", 0, 99, 0, 0u, 0u, "" },
-    { 129u, "op1_spec_b59.p0", 0, 99, 0, 0u, 0u, "" },
-    { 130u, "op1_spec_b60.p0", 0, 99, 0, 0u, 0u, "" },
-    { 131u, "op1_spec_b61.p0", 0, 99, 0, 0u, 0u, "" },
-    { 132u, "op1_spec_b62.p0", 0, 99, 0, 0u, 0u, "" },
-    { 133u, "op1_spec_b63.p0", 0, 99, 0, 0u, 0u, "" },
-    { 134u, "op1_spec_b64.p0", 0, 99, 0, 0u, 0u, "" },
-    { 135u, "op1_spec_morph.p0", 0, 99, 0, 0u, 0u, "" },
-    { 136u, "op1.eg.warm.p0", 0, 99, 0, 0u, 0u, "" },
-    { 137u, "attack.p0", 0, 99, 80, 0u, 0u, "" },
-    { 138u, "op1.eg.d1r.p0", 0, 99, 60, 0u, 0u, "" },
-    { 139u, "op1.eg.d1l.p0", 0, 99, 93, 0u, 0u, "" },
-    { 140u, "op1.eg.d2r.p0", 0, 99, 50, 0u, 0u, "" },
-    { 141u, "op1.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
-    { 142u, "release.p0", 0, 99, 80, 0u, 0u, "" },
-    { 143u, "op1.eg.mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 144u, "op1_trem_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 145u, "op1_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 146u, "op1_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 147u, "op1_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
-    { 148u, "op1_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 149u, "op1_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 150u, "op1_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 151u, "op1_trem_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 152u, "op1_trem_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 153u, "op1_fbenv_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 154u, "op1_fbenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 155u, "op1_fbenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 156u, "op1_fbenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 157u, "op1_fbenv_l1.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 158u, "op1_fbenv_l2.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 159u, "op1_fbenv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 160u, "op1_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 161u, "op1_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 162u, "op1_fbenv_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 163u, "op1_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 164u, "op1_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 165u, "op1_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 166u, "op1_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
-    { 167u, "op1_fblfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 168u, "op1_fblfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 169u, "op1_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 170u, "op1_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 171u, "op1_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 172u, "op1_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 173u, "op1_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 174u, "op1_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 175u, "op1_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
-    { 176u, "op1_dlfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 177u, "op1_dlfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 178u, "op1_dlfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 179u, "op1_dlfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 180u, "op1_dlfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 181u, "op1.velamp.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 182u, "op1.velfm.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 183u, "op1.velrate.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 184u, "op1_level.p0", 0, 99, 75, 0u, 0u, "" },
-    { 185u, "op1_feedback.p0", -32767, 32767, 0, 0u, 0u, "" },
-    { 186u, "op1_level_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 187u, "op1_level_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 188u, "op1_fb_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 189u, "op1_fb_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 190u, "op1_aenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 191u, "op1_aenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 192u, "op1_level_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 193u, "op1_fb_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 194u, "op1_aenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 195u, "op1_mute.p0", 0, 1, 0, 0u, 0u, "" },
-    { 196u, "op1_spec_env_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 197u, "op1_spec_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 198u, "op1_spec_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 199u, "op1_spec_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 200u, "op1_spec_env_l1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 201u, "op1_spec_env_l2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 202u, "op1_spec_env_l3.p0", 0, 99, 0, 0u, 0u, "" },
-    { 203u, "op1_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 204u, "op1_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
-    { 205u, "op1_spec_env_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 206u, "op1_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 207u, "op1_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 208u, "op1_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 209u, "op1_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
-    { 210u, "op1_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 211u, "op1_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 212u, "op1_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 213u, "op1_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 214u, "op1_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 215u, "op2_ratio.p0", 32768, 1048576, 65536, 0u, 0u, "" },
-    { 216u, "op2_detune.p0", -50, 50, 0, 0u, 0u, "" },
-    { 217u, "op2_fixed.p0", 0, 1, 0, 0u, 0u, "" },
-    { 218u, "op2_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
-    { 219u, "op2_waveform.p0", 0, 14, 0, 0u, 0u, "" },
-    { 220u, "op2_spec_range_a.p0", 0, 1, 0, 0u, 0u, "" },
-    { 221u, "op2_spec_range_b.p0", 0, 1, 0, 0u, 0u, "" },
-    { 222u, "op2_spec_a1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 223u, "op2_spec_a2.p0", 0, 99, 0, 0u, 0u, "" },
-    { 224u, "op2_spec_a3.p0", 0, 99, 0, 0u, 0u, "" },
-    { 225u, "op2_spec_a4.p0", 0, 99, 0, 0u, 0u, "" },
-    { 226u, "op2_spec_a5.p0", 0, 99, 0, 0u, 0u, "" },
-    { 227u, "op2_spec_a6.p0", 0, 99, 0, 0u, 0u, "" },
-    { 228u, "op2_spec_a7.p0", 0, 99, 0, 0u, 0u, "" },
-    { 229u, "op2_spec_a8.p0", 0, 99, 0, 0u, 0u, "" },
-    { 230u, "op2_spec_a9.p0", 0, 99, 0, 0u, 0u, "" },
-    { 231u, "op2_spec_a10.p0", 0, 99, 0, 0u, 0u, "" },
-    { 232u, "op2_spec_a11.p0", 0, 99, 0, 0u, 0u, "" },
-    { 233u, "op2_spec_a12.p0", 0, 99, 0, 0u, 0u, "" },
-    { 234u, "op2_spec_a13.p0", 0, 99, 0, 0u, 0u, "" },
-    { 235u, "op2_spec_a14.p0", 0, 99, 0, 0u, 0u, "" },
-    { 236u, "op2_spec_a15.p0", 0, 99, 0, 0u, 0u, "" },
-    { 237u, "op2_spec_a16.p0", 0, 99, 0, 0u, 0u, "" },
-    { 238u, "op2_spec_a17.p0", 0, 99, 0, 0u, 0u, "" },
-    { 239u, "op2_spec_a18.p0", 0, 99, 0, 0u, 0u, "" },
-    { 240u, "op2_spec_a19.p0", 0, 99, 0, 0u, 0u, "" },
-    { 241u, "op2_spec_a20.p0", 0, 99, 0, 0u, 0u, "" },
-    { 242u, "op2_spec_a21.p0", 0, 99, 0, 0u, 0u, "" },
-    { 243u, "op2_spec_a22.p0", 0, 99, 0, 0u, 0u, "" },
-    { 244u, "op2_spec_a23.p0", 0, 99, 0, 0u, 0u, "" },
-    { 245u, "op2_spec_a24.p0", 0, 99, 0, 0u, 0u, "" },
-    { 246u, "op2_spec_a25.p0", 0, 99, 0, 0u, 0u, "" },
-    { 247u, "op2_spec_a26.p0", 0, 99, 0, 0u, 0u, "" },
-    { 248u, "op2_spec_a27.p0", 0, 99, 0, 0u, 0u, "" },
-    { 249u, "op2_spec_a28.p0", 0, 99, 0, 0u, 0u, "" },
-    { 250u, "op2_spec_a29.p0", 0, 99, 0, 0u, 0u, "" },
-    { 251u, "op2_spec_a30.p0", 0, 99, 0, 0u, 0u, "" },
-    { 252u, "op2_spec_a31.p0", 0, 99, 0, 0u, 0u, "" },
-    { 253u, "op2_spec_a32.p0", 0, 99, 0, 0u, 0u, "" },
-    { 254u, "op2_spec_a33.p0", 0, 99, 0, 0u, 0u, "" },
-    { 255u, "op2_spec_a34.p0", 0, 99, 0, 0u, 0u, "" },
-    { 256u, "op2_spec_a35.p0", 0, 99, 0, 0u, 0u, "" },
-    { 257u, "op2_spec_a36.p0", 0, 99, 0, 0u, 0u, "" },
-    { 258u, "op2_spec_a37.p0", 0, 99, 0, 0u, 0u, "" },
-    { 259u, "op2_spec_a38.p0", 0, 99, 0, 0u, 0u, "" },
-    { 260u, "op2_spec_a39.p0", 0, 99, 0, 0u, 0u, "" },
-    { 261u, "op2_spec_a40.p0", 0, 99, 0, 0u, 0u, "" },
-    { 262u, "op2_spec_a41.p0", 0, 99, 0, 0u, 0u, "" },
-    { 263u, "op2_spec_a42.p0", 0, 99, 0, 0u, 0u, "" },
-    { 264u, "op2_spec_a43.p0", 0, 99, 0, 0u, 0u, "" },
-    { 265u, "op2_spec_a44.p0", 0, 99, 0, 0u, 0u, "" },
-    { 266u, "op2_spec_a45.p0", 0, 99, 0, 0u, 0u, "" },
-    { 267u, "op2_spec_a46.p0", 0, 99, 0, 0u, 0u, "" },
-    { 268u, "op2_spec_a47.p0", 0, 99, 0, 0u, 0u, "" },
-    { 269u, "op2_spec_a48.p0", 0, 99, 0, 0u, 0u, "" },
-    { 270u, "op2_spec_a49.p0", 0, 99, 0, 0u, 0u, "" },
-    { 271u, "op2_spec_a50.p0", 0, 99, 0, 0u, 0u, "" },
-    { 272u, "op2_spec_a51.p0", 0, 99, 0, 0u, 0u, "" },
-    { 273u, "op2_spec_a52.p0", 0, 99, 0, 0u, 0u, "" },
-    { 274u, "op2_spec_a53.p0", 0, 99, 0, 0u, 0u, "" },
-    { 275u, "op2_spec_a54.p0", 0, 99, 0, 0u, 0u, "" },
-    { 276u, "op2_spec_a55.p0", 0, 99, 0, 0u, 0u, "" },
-    { 277u, "op2_spec_a56.p0", 0, 99, 0, 0u, 0u, "" },
-    { 278u, "op2_spec_a57.p0", 0, 99, 0, 0u, 0u, "" },
-    { 279u, "op2_spec_a58.p0", 0, 99, 0, 0u, 0u, "" },
-    { 280u, "op2_spec_a59.p0", 0, 99, 0, 0u, 0u, "" },
-    { 281u, "op2_spec_a60.p0", 0, 99, 0, 0u, 0u, "" },
-    { 282u, "op2_spec_a61.p0", 0, 99, 0, 0u, 0u, "" },
-    { 283u, "op2_spec_a62.p0", 0, 99, 0, 0u, 0u, "" },
-    { 284u, "op2_spec_a63.p0", 0, 99, 0, 0u, 0u, "" },
-    { 285u, "op2_spec_a64.p0", 0, 99, 0, 0u, 0u, "" },
-    { 286u, "op2_spec_b1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 287u, "op2_spec_b2.p0", 0, 99, 45, 0u, 0u, "" },
-    { 288u, "op2_spec_b3.p0", 0, 99, 30, 0u, 0u, "" },
-    { 289u, "op2_spec_b4.p0", 0, 99, 15, 0u, 0u, "" },
-    { 290u, "op2_spec_b5.p0", 0, 99, 55, 0u, 0u, "" },
-    { 291u, "op2_spec_b6.p0", 0, 99, 40, 0u, 0u, "" },
-    { 292u, "op2_spec_b7.p0", 0, 99, 25, 0u, 0u, "" },
-    { 293u, "op2_spec_b8.p0", 0, 99, 12, 0u, 0u, "" },
-    { 294u, "op2_spec_b9.p0", 0, 99, 8, 0u, 0u, "" },
-    { 295u, "op2_spec_b10.p0", 0, 99, 5, 0u, 0u, "" },
-    { 296u, "op2_spec_b11.p0", 0, 99, 3, 0u, 0u, "" },
-    { 297u, "op2_spec_b12.p0", 0, 99, 2, 0u, 0u, "" },
-    { 298u, "op2_spec_b13.p0", 0, 99, 1, 0u, 0u, "" },
-    { 299u, "op2_spec_b14.p0", 0, 99, 0, 0u, 0u, "" },
-    { 300u, "op2_spec_b15.p0", 0, 99, 0, 0u, 0u, "" },
-    { 301u, "op2_spec_b16.p0", 0, 99, 0, 0u, 0u, "" },
-    { 302u, "op2_spec_b17.p0", 0, 99, 0, 0u, 0u, "" },
-    { 303u, "op2_spec_b18.p0", 0, 99, 0, 0u, 0u, "" },
-    { 304u, "op2_spec_b19.p0", 0, 99, 0, 0u, 0u, "" },
-    { 305u, "op2_spec_b20.p0", 0, 99, 0, 0u, 0u, "" },
-    { 306u, "op2_spec_b21.p0", 0, 99, 0, 0u, 0u, "" },
-    { 307u, "op2_spec_b22.p0", 0, 99, 0, 0u, 0u, "" },
-    { 308u, "op2_spec_b23.p0", 0, 99, 0, 0u, 0u, "" },
-    { 309u, "op2_spec_b24.p0", 0, 99, 0, 0u, 0u, "" },
-    { 310u, "op2_spec_b25.p0", 0, 99, 0, 0u, 0u, "" },
-    { 311u, "op2_spec_b26.p0", 0, 99, 0, 0u, 0u, "" },
-    { 312u, "op2_spec_b27.p0", 0, 99, 0, 0u, 0u, "" },
-    { 313u, "op2_spec_b28.p0", 0, 99, 0, 0u, 0u, "" },
-    { 314u, "op2_spec_b29.p0", 0, 99, 0, 0u, 0u, "" },
-    { 315u, "op2_spec_b30.p0", 0, 99, 0, 0u, 0u, "" },
-    { 316u, "op2_spec_b31.p0", 0, 99, 0, 0u, 0u, "" },
-    { 317u, "op2_spec_b32.p0", 0, 99, 0, 0u, 0u, "" },
-    { 318u, "op2_spec_b33.p0", 0, 99, 0, 0u, 0u, "" },
-    { 319u, "op2_spec_b34.p0", 0, 99, 0, 0u, 0u, "" },
-    { 320u, "op2_spec_b35.p0", 0, 99, 0, 0u, 0u, "" },
-    { 321u, "op2_spec_b36.p0", 0, 99, 0, 0u, 0u, "" },
-    { 322u, "op2_spec_b37.p0", 0, 99, 0, 0u, 0u, "" },
-    { 323u, "op2_spec_b38.p0", 0, 99, 0, 0u, 0u, "" },
-    { 324u, "op2_spec_b39.p0", 0, 99, 0, 0u, 0u, "" },
-    { 325u, "op2_spec_b40.p0", 0, 99, 0, 0u, 0u, "" },
-    { 326u, "op2_spec_b41.p0", 0, 99, 0, 0u, 0u, "" },
-    { 327u, "op2_spec_b42.p0", 0, 99, 0, 0u, 0u, "" },
-    { 328u, "op2_spec_b43.p0", 0, 99, 0, 0u, 0u, "" },
-    { 329u, "op2_spec_b44.p0", 0, 99, 0, 0u, 0u, "" },
-    { 330u, "op2_spec_b45.p0", 0, 99, 0, 0u, 0u, "" },
-    { 331u, "op2_spec_b46.p0", 0, 99, 0, 0u, 0u, "" },
-    { 332u, "op2_spec_b47.p0", 0, 99, 0, 0u, 0u, "" },
-    { 333u, "op2_spec_b48.p0", 0, 99, 0, 0u, 0u, "" },
-    { 334u, "op2_spec_b49.p0", 0, 99, 0, 0u, 0u, "" },
-    { 335u, "op2_spec_b50.p0", 0, 99, 0, 0u, 0u, "" },
-    { 336u, "op2_spec_b51.p0", 0, 99, 0, 0u, 0u, "" },
-    { 337u, "op2_spec_b52.p0", 0, 99, 0, 0u, 0u, "" },
-    { 338u, "op2_spec_b53.p0", 0, 99, 0, 0u, 0u, "" },
-    { 339u, "op2_spec_b54.p0", 0, 99, 0, 0u, 0u, "" },
-    { 340u, "op2_spec_b55.p0", 0, 99, 0, 0u, 0u, "" },
-    { 341u, "op2_spec_b56.p0", 0, 99, 0, 0u, 0u, "" },
-    { 342u, "op2_spec_b57.p0", 0, 99, 0, 0u, 0u, "" },
-    { 343u, "op2_spec_b58.p0", 0, 99, 0, 0u, 0u, "" },
-    { 344u, "op2_spec_b59.p0", 0, 99, 0, 0u, 0u, "" },
-    { 345u, "op2_spec_b60.p0", 0, 99, 0, 0u, 0u, "" },
-    { 346u, "op2_spec_b61.p0", 0, 99, 0, 0u, 0u, "" },
-    { 347u, "op2_spec_b62.p0", 0, 99, 0, 0u, 0u, "" },
-    { 348u, "op2_spec_b63.p0", 0, 99, 0, 0u, 0u, "" },
-    { 349u, "op2_spec_b64.p0", 0, 99, 0, 0u, 0u, "" },
-    { 350u, "op2_spec_morph.p0", 0, 99, 0, 0u, 0u, "" },
-    { 351u, "op2.eg.warm.p0", 0, 99, 0, 0u, 0u, "" },
-    { 352u, "op2.eg.surge.p0", 0, 99, 80, 0u, 0u, "" },
-    { 353u, "op2.eg.d1r.p0", 0, 99, 60, 0u, 0u, "" },
-    { 354u, "op2.eg.d1l.p0", 0, 99, 93, 0u, 0u, "" },
-    { 355u, "op2.eg.d2r.p0", 0, 99, 50, 0u, 0u, "" },
-    { 356u, "op2.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
-    { 357u, "op2.eg.rel.p0", 0, 99, 80, 0u, 0u, "" },
-    { 358u, "op2.eg.mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 359u, "op2_trem_rate.p0", 0, 20000000, 447392, 1u, 0u, "" },
-    { 360u, "op2_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 361u, "op2_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 362u, "op2_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
-    { 363u, "op2_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 364u, "op2_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 365u, "op2_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 366u, "op2_trem_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 367u, "op2_trem_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 368u, "op2_fbenv_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 369u, "op2_fbenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 370u, "op2_fbenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 371u, "op2_fbenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 372u, "op2_fbenv_l1.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 373u, "op2_fbenv_l2.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 374u, "op2_fbenv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 375u, "op2_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 376u, "op2_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 377u, "op2_fbenv_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 378u, "op2_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 379u, "op2_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 380u, "op2_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 381u, "op2_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
-    { 382u, "op2_fblfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 383u, "op2_fblfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 384u, "op2_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 385u, "op2_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 386u, "op2_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 387u, "op2_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 388u, "op2_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 389u, "op2_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 390u, "op2_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
-    { 391u, "op2_dlfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 392u, "op2_dlfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 393u, "op2_dlfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 394u, "op2_dlfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 395u, "op2_dlfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 396u, "op2.velamp.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 397u, "op2.velfm.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 398u, "op2.velrate.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 399u, "op2_level.p0", 0, 99, 85, 0u, 0u, "" },
-    { 400u, "op2_feedback.p0", -32767, 32767, 0, 0u, 0u, "" },
-    { 401u, "op2_level_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 402u, "op2_level_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 403u, "op2_fb_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 404u, "op2_fb_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 405u, "op2_aenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 406u, "op2_aenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 407u, "op2_level_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 408u, "op2_fb_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 409u, "op2_aenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 410u, "op2_mute.p0", 0, 1, 0, 0u, 0u, "" },
-    { 411u, "op2_spec_env_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 412u, "op2_spec_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 413u, "op2_spec_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 414u, "op2_spec_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 415u, "op2_spec_env_l1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 416u, "op2_spec_env_l2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 417u, "op2_spec_env_l3.p0", 0, 99, 0, 0u, 0u, "" },
-    { 418u, "op2_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 419u, "op2_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
-    { 420u, "op2_spec_env_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 421u, "op2_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 422u, "op2_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 423u, "op2_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 424u, "op2_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
-    { 425u, "op2_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 426u, "op2_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 427u, "op2_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 428u, "op2_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 429u, "op2_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 430u, "op3_ratio.p0", 32768, 1048576, 196608, 0u, 0u, "" },
-    { 431u, "op3_detune.p0", -50, 50, 0, 0u, 0u, "" },
-    { 432u, "op3_fixed.p0", 0, 1, 0, 0u, 0u, "" },
-    { 433u, "op3_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
-    { 434u, "op3_waveform.p0", 0, 14, 0, 0u, 0u, "" },
-    { 435u, "op3_spec_range_a.p0", 0, 1, 0, 0u, 0u, "" },
-    { 436u, "op3_spec_range_b.p0", 0, 1, 0, 0u, 0u, "" },
-    { 437u, "op3_spec_a1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 438u, "op3_spec_a2.p0", 0, 99, 0, 0u, 0u, "" },
-    { 439u, "op3_spec_a3.p0", 0, 99, 0, 0u, 0u, "" },
-    { 440u, "op3_spec_a4.p0", 0, 99, 0, 0u, 0u, "" },
-    { 441u, "op3_spec_a5.p0", 0, 99, 0, 0u, 0u, "" },
-    { 442u, "op3_spec_a6.p0", 0, 99, 0, 0u, 0u, "" },
-    { 443u, "op3_spec_a7.p0", 0, 99, 0, 0u, 0u, "" },
-    { 444u, "op3_spec_a8.p0", 0, 99, 0, 0u, 0u, "" },
-    { 445u, "op3_spec_a9.p0", 0, 99, 0, 0u, 0u, "" },
-    { 446u, "op3_spec_a10.p0", 0, 99, 0, 0u, 0u, "" },
-    { 447u, "op3_spec_a11.p0", 0, 99, 0, 0u, 0u, "" },
-    { 448u, "op3_spec_a12.p0", 0, 99, 0, 0u, 0u, "" },
-    { 449u, "op3_spec_a13.p0", 0, 99, 0, 0u, 0u, "" },
-    { 450u, "op3_spec_a14.p0", 0, 99, 0, 0u, 0u, "" },
-    { 451u, "op3_spec_a15.p0", 0, 99, 0, 0u, 0u, "" },
-    { 452u, "op3_spec_a16.p0", 0, 99, 0, 0u, 0u, "" },
-    { 453u, "op3_spec_a17.p0", 0, 99, 0, 0u, 0u, "" },
-    { 454u, "op3_spec_a18.p0", 0, 99, 0, 0u, 0u, "" },
-    { 455u, "op3_spec_a19.p0", 0, 99, 0, 0u, 0u, "" },
-    { 456u, "op3_spec_a20.p0", 0, 99, 0, 0u, 0u, "" },
-    { 457u, "op3_spec_a21.p0", 0, 99, 0, 0u, 0u, "" },
-    { 458u, "op3_spec_a22.p0", 0, 99, 0, 0u, 0u, "" },
-    { 459u, "op3_spec_a23.p0", 0, 99, 0, 0u, 0u, "" },
-    { 460u, "op3_spec_a24.p0", 0, 99, 0, 0u, 0u, "" },
-    { 461u, "op3_spec_a25.p0", 0, 99, 0, 0u, 0u, "" },
-    { 462u, "op3_spec_a26.p0", 0, 99, 0, 0u, 0u, "" },
-    { 463u, "op3_spec_a27.p0", 0, 99, 0, 0u, 0u, "" },
-    { 464u, "op3_spec_a28.p0", 0, 99, 0, 0u, 0u, "" },
-    { 465u, "op3_spec_a29.p0", 0, 99, 0, 0u, 0u, "" },
-    { 466u, "op3_spec_a30.p0", 0, 99, 0, 0u, 0u, "" },
-    { 467u, "op3_spec_a31.p0", 0, 99, 0, 0u, 0u, "" },
-    { 468u, "op3_spec_a32.p0", 0, 99, 0, 0u, 0u, "" },
-    { 469u, "op3_spec_a33.p0", 0, 99, 0, 0u, 0u, "" },
-    { 470u, "op3_spec_a34.p0", 0, 99, 0, 0u, 0u, "" },
-    { 471u, "op3_spec_a35.p0", 0, 99, 0, 0u, 0u, "" },
-    { 472u, "op3_spec_a36.p0", 0, 99, 0, 0u, 0u, "" },
-    { 473u, "op3_spec_a37.p0", 0, 99, 0, 0u, 0u, "" },
-    { 474u, "op3_spec_a38.p0", 0, 99, 0, 0u, 0u, "" },
-    { 475u, "op3_spec_a39.p0", 0, 99, 0, 0u, 0u, "" },
-    { 476u, "op3_spec_a40.p0", 0, 99, 0, 0u, 0u, "" },
-    { 477u, "op3_spec_a41.p0", 0, 99, 0, 0u, 0u, "" },
-    { 478u, "op3_spec_a42.p0", 0, 99, 0, 0u, 0u, "" },
-    { 479u, "op3_spec_a43.p0", 0, 99, 0, 0u, 0u, "" },
-    { 480u, "op3_spec_a44.p0", 0, 99, 0, 0u, 0u, "" },
-    { 481u, "op3_spec_a45.p0", 0, 99, 0, 0u, 0u, "" },
-    { 482u, "op3_spec_a46.p0", 0, 99, 0, 0u, 0u, "" },
-    { 483u, "op3_spec_a47.p0", 0, 99, 0, 0u, 0u, "" },
-    { 484u, "op3_spec_a48.p0", 0, 99, 0, 0u, 0u, "" },
-    { 485u, "op3_spec_a49.p0", 0, 99, 0, 0u, 0u, "" },
-    { 486u, "op3_spec_a50.p0", 0, 99, 0, 0u, 0u, "" },
-    { 487u, "op3_spec_a51.p0", 0, 99, 0, 0u, 0u, "" },
-    { 488u, "op3_spec_a52.p0", 0, 99, 0, 0u, 0u, "" },
-    { 489u, "op3_spec_a53.p0", 0, 99, 0, 0u, 0u, "" },
-    { 490u, "op3_spec_a54.p0", 0, 99, 0, 0u, 0u, "" },
-    { 491u, "op3_spec_a55.p0", 0, 99, 0, 0u, 0u, "" },
-    { 492u, "op3_spec_a56.p0", 0, 99, 0, 0u, 0u, "" },
-    { 493u, "op3_spec_a57.p0", 0, 99, 0, 0u, 0u, "" },
-    { 494u, "op3_spec_a58.p0", 0, 99, 0, 0u, 0u, "" },
-    { 495u, "op3_spec_a59.p0", 0, 99, 0, 0u, 0u, "" },
-    { 496u, "op3_spec_a60.p0", 0, 99, 0, 0u, 0u, "" },
-    { 497u, "op3_spec_a61.p0", 0, 99, 0, 0u, 0u, "" },
-    { 498u, "op3_spec_a62.p0", 0, 99, 0, 0u, 0u, "" },
-    { 499u, "op3_spec_a63.p0", 0, 99, 0, 0u, 0u, "" },
-    { 500u, "op3_spec_a64.p0", 0, 99, 0, 0u, 0u, "" },
-    { 501u, "op3_spec_b1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 502u, "op3_spec_b2.p0", 0, 99, 45, 0u, 0u, "" },
-    { 503u, "op3_spec_b3.p0", 0, 99, 30, 0u, 0u, "" },
-    { 504u, "op3_spec_b4.p0", 0, 99, 15, 0u, 0u, "" },
-    { 505u, "op3_spec_b5.p0", 0, 99, 55, 0u, 0u, "" },
-    { 506u, "op3_spec_b6.p0", 0, 99, 40, 0u, 0u, "" },
-    { 507u, "op3_spec_b7.p0", 0, 99, 25, 0u, 0u, "" },
-    { 508u, "op3_spec_b8.p0", 0, 99, 12, 0u, 0u, "" },
-    { 509u, "op3_spec_b9.p0", 0, 99, 8, 0u, 0u, "" },
-    { 510u, "op3_spec_b10.p0", 0, 99, 5, 0u, 0u, "" },
-    { 511u, "op3_spec_b11.p0", 0, 99, 3, 0u, 0u, "" },
-    { 512u, "op3_spec_b12.p0", 0, 99, 2, 0u, 0u, "" },
-    { 513u, "op3_spec_b13.p0", 0, 99, 1, 0u, 0u, "" },
-    { 514u, "op3_spec_b14.p0", 0, 99, 0, 0u, 0u, "" },
-    { 515u, "op3_spec_b15.p0", 0, 99, 0, 0u, 0u, "" },
-    { 516u, "op3_spec_b16.p0", 0, 99, 0, 0u, 0u, "" },
-    { 517u, "op3_spec_b17.p0", 0, 99, 0, 0u, 0u, "" },
-    { 518u, "op3_spec_b18.p0", 0, 99, 0, 0u, 0u, "" },
-    { 519u, "op3_spec_b19.p0", 0, 99, 0, 0u, 0u, "" },
-    { 520u, "op3_spec_b20.p0", 0, 99, 0, 0u, 0u, "" },
-    { 521u, "op3_spec_b21.p0", 0, 99, 0, 0u, 0u, "" },
-    { 522u, "op3_spec_b22.p0", 0, 99, 0, 0u, 0u, "" },
-    { 523u, "op3_spec_b23.p0", 0, 99, 0, 0u, 0u, "" },
-    { 524u, "op3_spec_b24.p0", 0, 99, 0, 0u, 0u, "" },
-    { 525u, "op3_spec_b25.p0", 0, 99, 0, 0u, 0u, "" },
-    { 526u, "op3_spec_b26.p0", 0, 99, 0, 0u, 0u, "" },
-    { 527u, "op3_spec_b27.p0", 0, 99, 0, 0u, 0u, "" },
-    { 528u, "op3_spec_b28.p0", 0, 99, 0, 0u, 0u, "" },
-    { 529u, "op3_spec_b29.p0", 0, 99, 0, 0u, 0u, "" },
-    { 530u, "op3_spec_b30.p0", 0, 99, 0, 0u, 0u, "" },
-    { 531u, "op3_spec_b31.p0", 0, 99, 0, 0u, 0u, "" },
-    { 532u, "op3_spec_b32.p0", 0, 99, 0, 0u, 0u, "" },
-    { 533u, "op3_spec_b33.p0", 0, 99, 0, 0u, 0u, "" },
-    { 534u, "op3_spec_b34.p0", 0, 99, 0, 0u, 0u, "" },
-    { 535u, "op3_spec_b35.p0", 0, 99, 0, 0u, 0u, "" },
-    { 536u, "op3_spec_b36.p0", 0, 99, 0, 0u, 0u, "" },
-    { 537u, "op3_spec_b37.p0", 0, 99, 0, 0u, 0u, "" },
-    { 538u, "op3_spec_b38.p0", 0, 99, 0, 0u, 0u, "" },
-    { 539u, "op3_spec_b39.p0", 0, 99, 0, 0u, 0u, "" },
-    { 540u, "op3_spec_b40.p0", 0, 99, 0, 0u, 0u, "" },
-    { 541u, "op3_spec_b41.p0", 0, 99, 0, 0u, 0u, "" },
-    { 542u, "op3_spec_b42.p0", 0, 99, 0, 0u, 0u, "" },
-    { 543u, "op3_spec_b43.p0", 0, 99, 0, 0u, 0u, "" },
-    { 544u, "op3_spec_b44.p0", 0, 99, 0, 0u, 0u, "" },
-    { 545u, "op3_spec_b45.p0", 0, 99, 0, 0u, 0u, "" },
-    { 546u, "op3_spec_b46.p0", 0, 99, 0, 0u, 0u, "" },
-    { 547u, "op3_spec_b47.p0", 0, 99, 0, 0u, 0u, "" },
-    { 548u, "op3_spec_b48.p0", 0, 99, 0, 0u, 0u, "" },
-    { 549u, "op3_spec_b49.p0", 0, 99, 0, 0u, 0u, "" },
-    { 550u, "op3_spec_b50.p0", 0, 99, 0, 0u, 0u, "" },
-    { 551u, "op3_spec_b51.p0", 0, 99, 0, 0u, 0u, "" },
-    { 552u, "op3_spec_b52.p0", 0, 99, 0, 0u, 0u, "" },
-    { 553u, "op3_spec_b53.p0", 0, 99, 0, 0u, 0u, "" },
-    { 554u, "op3_spec_b54.p0", 0, 99, 0, 0u, 0u, "" },
-    { 555u, "op3_spec_b55.p0", 0, 99, 0, 0u, 0u, "" },
-    { 556u, "op3_spec_b56.p0", 0, 99, 0, 0u, 0u, "" },
-    { 557u, "op3_spec_b57.p0", 0, 99, 0, 0u, 0u, "" },
-    { 558u, "op3_spec_b58.p0", 0, 99, 0, 0u, 0u, "" },
-    { 559u, "op3_spec_b59.p0", 0, 99, 0, 0u, 0u, "" },
-    { 560u, "op3_spec_b60.p0", 0, 99, 0, 0u, 0u, "" },
-    { 561u, "op3_spec_b61.p0", 0, 99, 0, 0u, 0u, "" },
-    { 562u, "op3_spec_b62.p0", 0, 99, 0, 0u, 0u, "" },
-    { 563u, "op3_spec_b63.p0", 0, 99, 0, 0u, 0u, "" },
-    { 564u, "op3_spec_b64.p0", 0, 99, 0, 0u, 0u, "" },
-    { 565u, "op3_spec_morph.p0", 0, 99, 0, 0u, 0u, "" },
-    { 566u, "op3.eg.warm.p0", 0, 99, 0, 0u, 0u, "" },
-    { 567u, "op3.eg.surge.p0", 0, 99, 80, 0u, 0u, "" },
-    { 568u, "op3.eg.d1r.p0", 0, 99, 60, 0u, 0u, "" },
-    { 569u, "op3.eg.d1l.p0", 0, 99, 93, 0u, 0u, "" },
-    { 570u, "op3.eg.d2r.p0", 0, 99, 50, 0u, 0u, "" },
-    { 571u, "op3.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
-    { 572u, "op3.eg.rel.p0", 0, 99, 80, 0u, 0u, "" },
-    { 573u, "op3.eg.mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 574u, "op3_trem_rate.p0", 0, 20000000, 292174, 1u, 0u, "" },
-    { 575u, "op3_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 576u, "op3_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 577u, "op3_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
-    { 578u, "op3_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 579u, "op3_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 580u, "op3_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 581u, "op3_trem_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 582u, "op3_trem_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 583u, "op3_fbenv_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 584u, "op3_fbenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 585u, "op3_fbenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 586u, "op3_fbenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 587u, "op3_fbenv_l1.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 588u, "op3_fbenv_l2.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 589u, "op3_fbenv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 590u, "op3_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 591u, "op3_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 592u, "op3_fbenv_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 593u, "op3_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 594u, "op3_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 595u, "op3_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 596u, "op3_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
-    { 597u, "op3_fblfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 598u, "op3_fblfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 599u, "op3_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 600u, "op3_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 601u, "op3_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 602u, "op3_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 603u, "op3_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 604u, "op3_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 605u, "op3_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
-    { 606u, "op3_dlfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 607u, "op3_dlfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 608u, "op3_dlfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 609u, "op3_dlfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 610u, "op3_dlfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 611u, "op3.velamp.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 612u, "op3.velfm.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 613u, "op3.velrate.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 614u, "op3_level.p0", 0, 99, 70, 0u, 0u, "" },
-    { 615u, "op3_feedback.p0", -32767, 32767, 0, 0u, 0u, "" },
-    { 616u, "op3_level_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 617u, "op3_level_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 618u, "op3_fb_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 619u, "op3_fb_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 620u, "op3_aenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 621u, "op3_aenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 622u, "op3_level_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 623u, "op3_fb_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 624u, "op3_aenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 625u, "op3_mute.p0", 0, 1, 0, 0u, 0u, "" },
-    { 626u, "op3_spec_env_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 627u, "op3_spec_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 628u, "op3_spec_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 629u, "op3_spec_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 630u, "op3_spec_env_l1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 631u, "op3_spec_env_l2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 632u, "op3_spec_env_l3.p0", 0, 99, 0, 0u, 0u, "" },
-    { 633u, "op3_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 634u, "op3_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
-    { 635u, "op3_spec_env_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 636u, "op3_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 637u, "op3_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 638u, "op3_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 639u, "op3_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
-    { 640u, "op3_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 641u, "op3_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 642u, "op3_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 643u, "op3_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 644u, "op3_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 645u, "op4_ratio.p0", 32768, 1048576, 131072, 0u, 0u, "" },
-    { 646u, "op4_detune.p0", -50, 50, 0, 0u, 0u, "" },
-    { 647u, "op4_fixed.p0", 0, 1, 0, 0u, 0u, "" },
-    { 648u, "op4_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
-    { 649u, "op4_waveform.p0", 0, 14, 0, 0u, 0u, "" },
-    { 650u, "op4_spec_range_a.p0", 0, 1, 0, 0u, 0u, "" },
-    { 651u, "op4_spec_range_b.p0", 0, 1, 0, 0u, 0u, "" },
-    { 652u, "op4_spec_a1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 653u, "op4_spec_a2.p0", 0, 99, 0, 0u, 0u, "" },
-    { 654u, "op4_spec_a3.p0", 0, 99, 0, 0u, 0u, "" },
-    { 655u, "op4_spec_a4.p0", 0, 99, 0, 0u, 0u, "" },
-    { 656u, "op4_spec_a5.p0", 0, 99, 0, 0u, 0u, "" },
-    { 657u, "op4_spec_a6.p0", 0, 99, 0, 0u, 0u, "" },
-    { 658u, "op4_spec_a7.p0", 0, 99, 0, 0u, 0u, "" },
-    { 659u, "op4_spec_a8.p0", 0, 99, 0, 0u, 0u, "" },
-    { 660u, "op4_spec_a9.p0", 0, 99, 0, 0u, 0u, "" },
-    { 661u, "op4_spec_a10.p0", 0, 99, 0, 0u, 0u, "" },
-    { 662u, "op4_spec_a11.p0", 0, 99, 0, 0u, 0u, "" },
-    { 663u, "op4_spec_a12.p0", 0, 99, 0, 0u, 0u, "" },
-    { 664u, "op4_spec_a13.p0", 0, 99, 0, 0u, 0u, "" },
-    { 665u, "op4_spec_a14.p0", 0, 99, 0, 0u, 0u, "" },
-    { 666u, "op4_spec_a15.p0", 0, 99, 0, 0u, 0u, "" },
-    { 667u, "op4_spec_a16.p0", 0, 99, 0, 0u, 0u, "" },
-    { 668u, "op4_spec_a17.p0", 0, 99, 0, 0u, 0u, "" },
-    { 669u, "op4_spec_a18.p0", 0, 99, 0, 0u, 0u, "" },
-    { 670u, "op4_spec_a19.p0", 0, 99, 0, 0u, 0u, "" },
-    { 671u, "op4_spec_a20.p0", 0, 99, 0, 0u, 0u, "" },
-    { 672u, "op4_spec_a21.p0", 0, 99, 0, 0u, 0u, "" },
-    { 673u, "op4_spec_a22.p0", 0, 99, 0, 0u, 0u, "" },
-    { 674u, "op4_spec_a23.p0", 0, 99, 0, 0u, 0u, "" },
-    { 675u, "op4_spec_a24.p0", 0, 99, 0, 0u, 0u, "" },
-    { 676u, "op4_spec_a25.p0", 0, 99, 0, 0u, 0u, "" },
-    { 677u, "op4_spec_a26.p0", 0, 99, 0, 0u, 0u, "" },
-    { 678u, "op4_spec_a27.p0", 0, 99, 0, 0u, 0u, "" },
-    { 679u, "op4_spec_a28.p0", 0, 99, 0, 0u, 0u, "" },
-    { 680u, "op4_spec_a29.p0", 0, 99, 0, 0u, 0u, "" },
-    { 681u, "op4_spec_a30.p0", 0, 99, 0, 0u, 0u, "" },
-    { 682u, "op4_spec_a31.p0", 0, 99, 0, 0u, 0u, "" },
-    { 683u, "op4_spec_a32.p0", 0, 99, 0, 0u, 0u, "" },
-    { 684u, "op4_spec_a33.p0", 0, 99, 0, 0u, 0u, "" },
-    { 685u, "op4_spec_a34.p0", 0, 99, 0, 0u, 0u, "" },
-    { 686u, "op4_spec_a35.p0", 0, 99, 0, 0u, 0u, "" },
-    { 687u, "op4_spec_a36.p0", 0, 99, 0, 0u, 0u, "" },
-    { 688u, "op4_spec_a37.p0", 0, 99, 0, 0u, 0u, "" },
-    { 689u, "op4_spec_a38.p0", 0, 99, 0, 0u, 0u, "" },
-    { 690u, "op4_spec_a39.p0", 0, 99, 0, 0u, 0u, "" },
-    { 691u, "op4_spec_a40.p0", 0, 99, 0, 0u, 0u, "" },
-    { 692u, "op4_spec_a41.p0", 0, 99, 0, 0u, 0u, "" },
-    { 693u, "op4_spec_a42.p0", 0, 99, 0, 0u, 0u, "" },
-    { 694u, "op4_spec_a43.p0", 0, 99, 0, 0u, 0u, "" },
-    { 695u, "op4_spec_a44.p0", 0, 99, 0, 0u, 0u, "" },
-    { 696u, "op4_spec_a45.p0", 0, 99, 0, 0u, 0u, "" },
-    { 697u, "op4_spec_a46.p0", 0, 99, 0, 0u, 0u, "" },
-    { 698u, "op4_spec_a47.p0", 0, 99, 0, 0u, 0u, "" },
-    { 699u, "op4_spec_a48.p0", 0, 99, 0, 0u, 0u, "" },
-    { 700u, "op4_spec_a49.p0", 0, 99, 0, 0u, 0u, "" },
-    { 701u, "op4_spec_a50.p0", 0, 99, 0, 0u, 0u, "" },
-    { 702u, "op4_spec_a51.p0", 0, 99, 0, 0u, 0u, "" },
-    { 703u, "op4_spec_a52.p0", 0, 99, 0, 0u, 0u, "" },
-    { 704u, "op4_spec_a53.p0", 0, 99, 0, 0u, 0u, "" },
-    { 705u, "op4_spec_a54.p0", 0, 99, 0, 0u, 0u, "" },
-    { 706u, "op4_spec_a55.p0", 0, 99, 0, 0u, 0u, "" },
-    { 707u, "op4_spec_a56.p0", 0, 99, 0, 0u, 0u, "" },
-    { 708u, "op4_spec_a57.p0", 0, 99, 0, 0u, 0u, "" },
-    { 709u, "op4_spec_a58.p0", 0, 99, 0, 0u, 0u, "" },
-    { 710u, "op4_spec_a59.p0", 0, 99, 0, 0u, 0u, "" },
-    { 711u, "op4_spec_a60.p0", 0, 99, 0, 0u, 0u, "" },
-    { 712u, "op4_spec_a61.p0", 0, 99, 0, 0u, 0u, "" },
-    { 713u, "op4_spec_a62.p0", 0, 99, 0, 0u, 0u, "" },
-    { 714u, "op4_spec_a63.p0", 0, 99, 0, 0u, 0u, "" },
-    { 715u, "op4_spec_a64.p0", 0, 99, 0, 0u, 0u, "" },
-    { 716u, "op4_spec_b1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 717u, "op4_spec_b2.p0", 0, 99, 45, 0u, 0u, "" },
-    { 718u, "op4_spec_b3.p0", 0, 99, 30, 0u, 0u, "" },
-    { 719u, "op4_spec_b4.p0", 0, 99, 15, 0u, 0u, "" },
-    { 720u, "op4_spec_b5.p0", 0, 99, 55, 0u, 0u, "" },
-    { 721u, "op4_spec_b6.p0", 0, 99, 40, 0u, 0u, "" },
-    { 722u, "op4_spec_b7.p0", 0, 99, 25, 0u, 0u, "" },
-    { 723u, "op4_spec_b8.p0", 0, 99, 12, 0u, 0u, "" },
-    { 724u, "op4_spec_b9.p0", 0, 99, 8, 0u, 0u, "" },
-    { 725u, "op4_spec_b10.p0", 0, 99, 5, 0u, 0u, "" },
-    { 726u, "op4_spec_b11.p0", 0, 99, 3, 0u, 0u, "" },
-    { 727u, "op4_spec_b12.p0", 0, 99, 2, 0u, 0u, "" },
-    { 728u, "op4_spec_b13.p0", 0, 99, 1, 0u, 0u, "" },
-    { 729u, "op4_spec_b14.p0", 0, 99, 0, 0u, 0u, "" },
-    { 730u, "op4_spec_b15.p0", 0, 99, 0, 0u, 0u, "" },
-    { 731u, "op4_spec_b16.p0", 0, 99, 0, 0u, 0u, "" },
-    { 732u, "op4_spec_b17.p0", 0, 99, 0, 0u, 0u, "" },
-    { 733u, "op4_spec_b18.p0", 0, 99, 0, 0u, 0u, "" },
-    { 734u, "op4_spec_b19.p0", 0, 99, 0, 0u, 0u, "" },
-    { 735u, "op4_spec_b20.p0", 0, 99, 0, 0u, 0u, "" },
-    { 736u, "op4_spec_b21.p0", 0, 99, 0, 0u, 0u, "" },
-    { 737u, "op4_spec_b22.p0", 0, 99, 0, 0u, 0u, "" },
-    { 738u, "op4_spec_b23.p0", 0, 99, 0, 0u, 0u, "" },
-    { 739u, "op4_spec_b24.p0", 0, 99, 0, 0u, 0u, "" },
-    { 740u, "op4_spec_b25.p0", 0, 99, 0, 0u, 0u, "" },
-    { 741u, "op4_spec_b26.p0", 0, 99, 0, 0u, 0u, "" },
-    { 742u, "op4_spec_b27.p0", 0, 99, 0, 0u, 0u, "" },
-    { 743u, "op4_spec_b28.p0", 0, 99, 0, 0u, 0u, "" },
-    { 744u, "op4_spec_b29.p0", 0, 99, 0, 0u, 0u, "" },
-    { 745u, "op4_spec_b30.p0", 0, 99, 0, 0u, 0u, "" },
-    { 746u, "op4_spec_b31.p0", 0, 99, 0, 0u, 0u, "" },
-    { 747u, "op4_spec_b32.p0", 0, 99, 0, 0u, 0u, "" },
-    { 748u, "op4_spec_b33.p0", 0, 99, 0, 0u, 0u, "" },
-    { 749u, "op4_spec_b34.p0", 0, 99, 0, 0u, 0u, "" },
-    { 750u, "op4_spec_b35.p0", 0, 99, 0, 0u, 0u, "" },
-    { 751u, "op4_spec_b36.p0", 0, 99, 0, 0u, 0u, "" },
-    { 752u, "op4_spec_b37.p0", 0, 99, 0, 0u, 0u, "" },
-    { 753u, "op4_spec_b38.p0", 0, 99, 0, 0u, 0u, "" },
-    { 754u, "op4_spec_b39.p0", 0, 99, 0, 0u, 0u, "" },
-    { 755u, "op4_spec_b40.p0", 0, 99, 0, 0u, 0u, "" },
-    { 756u, "op4_spec_b41.p0", 0, 99, 0, 0u, 0u, "" },
-    { 757u, "op4_spec_b42.p0", 0, 99, 0, 0u, 0u, "" },
-    { 758u, "op4_spec_b43.p0", 0, 99, 0, 0u, 0u, "" },
-    { 759u, "op4_spec_b44.p0", 0, 99, 0, 0u, 0u, "" },
-    { 760u, "op4_spec_b45.p0", 0, 99, 0, 0u, 0u, "" },
-    { 761u, "op4_spec_b46.p0", 0, 99, 0, 0u, 0u, "" },
-    { 762u, "op4_spec_b47.p0", 0, 99, 0, 0u, 0u, "" },
-    { 763u, "op4_spec_b48.p0", 0, 99, 0, 0u, 0u, "" },
-    { 764u, "op4_spec_b49.p0", 0, 99, 0, 0u, 0u, "" },
-    { 765u, "op4_spec_b50.p0", 0, 99, 0, 0u, 0u, "" },
-    { 766u, "op4_spec_b51.p0", 0, 99, 0, 0u, 0u, "" },
-    { 767u, "op4_spec_b52.p0", 0, 99, 0, 0u, 0u, "" },
-    { 768u, "op4_spec_b53.p0", 0, 99, 0, 0u, 0u, "" },
-    { 769u, "op4_spec_b54.p0", 0, 99, 0, 0u, 0u, "" },
-    { 770u, "op4_spec_b55.p0", 0, 99, 0, 0u, 0u, "" },
-    { 771u, "op4_spec_b56.p0", 0, 99, 0, 0u, 0u, "" },
-    { 772u, "op4_spec_b57.p0", 0, 99, 0, 0u, 0u, "" },
-    { 773u, "op4_spec_b58.p0", 0, 99, 0, 0u, 0u, "" },
-    { 774u, "op4_spec_b59.p0", 0, 99, 0, 0u, 0u, "" },
-    { 775u, "op4_spec_b60.p0", 0, 99, 0, 0u, 0u, "" },
-    { 776u, "op4_spec_b61.p0", 0, 99, 0, 0u, 0u, "" },
-    { 777u, "op4_spec_b62.p0", 0, 99, 0, 0u, 0u, "" },
-    { 778u, "op4_spec_b63.p0", 0, 99, 0, 0u, 0u, "" },
-    { 779u, "op4_spec_b64.p0", 0, 99, 0, 0u, 0u, "" },
-    { 780u, "op4_spec_morph.p0", 0, 99, 0, 0u, 0u, "" },
-    { 781u, "op4.eg.warm.p0", 0, 99, 0, 0u, 0u, "" },
-    { 782u, "op4.eg.surge.p0", 0, 99, 80, 0u, 0u, "" },
-    { 783u, "op4.eg.d1r.p0", 0, 99, 60, 0u, 0u, "" },
-    { 784u, "op4.eg.d1l.p0", 0, 99, 93, 0u, 0u, "" },
-    { 785u, "op4.eg.d2r.p0", 0, 99, 50, 0u, 0u, "" },
-    { 786u, "op4.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
-    { 787u, "op4.eg.rel.p0", 0, 99, 80, 0u, 0u, "" },
-    { 788u, "op4.eg.mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 789u, "op4_trem_rate.p0", 0, 20000000, 340870, 1u, 0u, "" },
-    { 790u, "op4_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 791u, "op4_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 792u, "op4_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
-    { 793u, "op4_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 794u, "op4_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 795u, "op4_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 796u, "op4_trem_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 797u, "op4_trem_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 798u, "op4_fbenv_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 799u, "op4_fbenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 800u, "op4_fbenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 801u, "op4_fbenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 802u, "op4_fbenv_l1.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 803u, "op4_fbenv_l2.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 804u, "op4_fbenv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 805u, "op4_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 806u, "op4_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 807u, "op4_fbenv_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 808u, "op4_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 809u, "op4_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 810u, "op4_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 811u, "op4_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
-    { 812u, "op4_fblfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 813u, "op4_fblfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 814u, "op4_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 815u, "op4_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 816u, "op4_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 817u, "op4_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 818u, "op4_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 819u, "op4_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 820u, "op4_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
-    { 821u, "op4_dlfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 822u, "op4_dlfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 823u, "op4_dlfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 824u, "op4_dlfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 825u, "op4_dlfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 826u, "op4.velamp.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 827u, "op4.velfm.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 828u, "op4.velrate.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 829u, "op4_level.p0", 0, 99, 85, 0u, 0u, "" },
-    { 830u, "op4_feedback.p0", -32767, 32767, 0, 0u, 0u, "" },
-    { 831u, "op4_level_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 832u, "op4_level_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 833u, "op4_fb_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 834u, "op4_fb_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 835u, "op4_aenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 836u, "op4_aenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 837u, "op4_level_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 838u, "op4_fb_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 839u, "op4_aenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 840u, "op4_mute.p0", 0, 1, 0, 0u, 0u, "" },
-    { 841u, "op4_spec_env_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 842u, "op4_spec_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 843u, "op4_spec_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 844u, "op4_spec_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 845u, "op4_spec_env_l1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 846u, "op4_spec_env_l2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 847u, "op4_spec_env_l3.p0", 0, 99, 0, 0u, 0u, "" },
-    { 848u, "op4_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 849u, "op4_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
-    { 850u, "op4_spec_env_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 851u, "op4_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
-    { 852u, "op4_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 853u, "op4_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 854u, "op4_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
-    { 855u, "op4_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 856u, "op4_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 857u, "op4_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 858u, "op4_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 859u, "op4_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 860u, "algorithm.p0", 0, 11, 5, 0u, 0u, "" },
-    { 861u, "ring1_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 862u, "ring1_level.p0", 0, 99, 99, 0u, 0u, "" },
-    { 863u, "ring2_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 864u, "ring2_level.p0", 0, 99, 99, 0u, 0u, "" },
-    { 865u, "ring3_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 866u, "ring3_level.p0", 0, 99, 99, 0u, 0u, "" },
-    { 867u, "car1_out.p0", 0, 1, 1, 0u, 0u, "" },
-    { 868u, "car2_out.p0", 0, 1, 1, 0u, 0u, "" },
-    { 869u, "car3_out.p0", 0, 1, 1, 0u, 0u, "" },
-    { 870u, "car4_out.p0", 0, 1, 1, 0u, 0u, "" },
-    { 871u, "penv_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 872u, "penv_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 873u, "penv_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 874u, "penv_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 875u, "penv_l1.p0", -32768, 32767, 5461, 0u, 0u, "" },
-    { 876u, "penv_l2.p0", -32768, 32767, 2731, 0u, 0u, "" },
-    { 877u, "penv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 878u, "penv_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 879u, "penv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
-    { 880u, "penv_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 881u, "penv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 882u, "penv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 883u, "penv_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 884u, "pitch_rate.p0", 0, 20000000, 447392, 1u, 0u, "" },
-    { 885u, "pitch_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 886u, "pitch_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 887u, "pitch_depth.p0", -32768, 32768, 273, 0u, 0u, "" },
-    { 888u, "pitch_wave.p0", 0, 11, 0, 0u, 0u, "" },
-    { 889u, "pitch_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 890u, "pitch_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 891u, "pitch_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 892u, "pitch_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 893u, "f1_cutoff_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 894u, "f1_cutoff_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 895u, "fenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 896u, "fenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 897u, "f1_cutoff_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 898u, "fenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 899u, "cutoff.p0", 0, 55296, 36958, 0u, 0u, "" },
-    { 900u, "res.p0", 0, 41942, 16000, 0u, 0u, "" },
-    { 901u, "lp.comp.p0", -32768, 32767, 7209, 0u, 0u, "" },
-    { 902u, "filter_type.p0", 0, 2, 0, 0u, 0u, "" },
-    { 903u, "filter_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 904u, "fenv_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 905u, "fenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 906u, "fenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 907u, "fenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 908u, "fenv_l1.p0", 0, 99, 99, 0u, 0u, "" },
-    { 909u, "fenv_l2.p0", 0, 99, 93, 0u, 0u, "" },
-    { 910u, "fenv_l3.p0", 0, 99, 87, 0u, 0u, "" },
-    { 911u, "fenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 912u, "fenv_rell.p0", 0, 99, 0, 0u, 0u, "" },
-    { 913u, "fenv_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 914u, "breakpoint.p0", 0, 127, 60, 0u, 0u, "" },
-    { 915u, "key_sens_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 916u, "vel_sens_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 917u, "mode.p0", 0, 1, 0, 0u, 0u, "" },
-    { 918u, "unison_count.p0", 1, 8, 1, 0u, 0u, "" },
-    { 919u, "unison_detune.p0", 0, 200, 0, 0u, 0u, "cents" },
-    { 920u, "detune.p0", -50, 50, 0, 0u, 0u, "cents" },
-    { 921u, "transpose.p0", -24, 24, 0, 0u, 0u, "st" },
-    { 922u, "legato.p0", 0, 1, 0, 0u, 0u, "" },
-    { 923u, "portamento.p0", 0, 5000, 0, 1u, 0u, "" },
-    { 924u, "note_priority.p0", 0, 2, 0, 0u, 0u, "" },
-    { 925u, "bend_range.p0", 0, 24, 2, 0u, 0u, "st" },
-    { 926u, "pan.p0", -100, 100, 0, 0u, 0u, "%" },
-    { 927u, "pan_env_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 928u, "pan_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 929u, "pan_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 930u, "pan_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 931u, "pan_env_l1.p0", -99, 99, 0, 0u, 0u, "" },
-    { 932u, "pan_env_l2.p0", -99, 99, 0, 0u, 0u, "" },
-    { 933u, "pan_env_l3.p0", -99, 99, 0, 0u, 0u, "" },
-    { 934u, "pan_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 935u, "pan_env_rell.p0", -99, 99, 0, 0u, 0u, "" },
-    { 936u, "pan_env_mode.p0", 0, 3, 0, 0u, 0u, "" },
-    { 937u, "op1_phase_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 938u, "op1_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
-    { 939u, "op1_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
-    { 940u, "op1_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
-    { 941u, "op1_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
-    { 942u, "op1_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 943u, "op1_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 944u, "op1_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
-    { 945u, "op1_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
-    { 946u, "op1_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 947u, "op1_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 948u, "op1_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
-    { 949u, "op1_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
-    { 950u, "op1_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
-    { 951u, "op1_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 952u, "op1_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 953u, "op1_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 954u, "op1_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 955u, "op1_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 956u, "op1_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
-    { 957u, "op1_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 958u, "op1_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 959u, "op1_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
-    { 960u, "op1_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
-    { 961u, "op1_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 962u, "op1_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 963u, "op1_phase_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 964u, "op1_phase_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 965u, "op1_phase_env_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 966u, "op1_phase_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 967u, "op1_phase_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 968u, "op1_phase_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 969u, "op1_phase_env_l1.p0", -100, 100, 0, 0u, 0u, "" },
-    { 970u, "op1_phase_env_l2.p0", -100, 100, 0, 0u, 0u, "" },
-    { 971u, "op1_phase_env_l3.p0", -100, 100, 0, 0u, 0u, "" },
-    { 972u, "op1_phase_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 973u, "op1_phase_env_rell.p0", -100, 100, 0, 0u, 0u, "" },
-    { 974u, "op1_phase_env_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 975u, "op2_phase_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 976u, "op2_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
-    { 977u, "op2_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
-    { 978u, "op2_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
-    { 979u, "op2_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
-    { 980u, "op2_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 981u, "op2_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 982u, "op2_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
-    { 983u, "op2_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
-    { 984u, "op2_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 985u, "op2_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 986u, "op2_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
-    { 987u, "op2_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
-    { 988u, "op2_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
-    { 989u, "op2_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 990u, "op2_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 991u, "op2_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 992u, "op2_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 993u, "op2_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 994u, "op2_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
-    { 995u, "op2_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 996u, "op2_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 997u, "op2_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
-    { 998u, "op2_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
-    { 999u, "op2_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 1000u, "op2_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 1001u, "op2_phase_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 1002u, "op2_phase_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 1003u, "op2_phase_env_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 1004u, "op2_phase_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 1005u, "op2_phase_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 1006u, "op2_phase_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 1007u, "op2_phase_env_l1.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1008u, "op2_phase_env_l2.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1009u, "op2_phase_env_l3.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1010u, "op2_phase_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 1011u, "op2_phase_env_rell.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1012u, "op2_phase_env_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 1013u, "op3_phase_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1014u, "op3_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
-    { 1015u, "op3_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
-    { 1016u, "op3_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1017u, "op3_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
-    { 1018u, "op3_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1019u, "op3_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1020u, "op3_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1021u, "op3_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
-    { 1022u, "op3_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1023u, "op3_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1024u, "op3_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
-    { 1025u, "op3_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1026u, "op3_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
-    { 1027u, "op3_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1028u, "op3_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1029u, "op3_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1030u, "op3_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1031u, "op3_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1032u, "op3_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
-    { 1033u, "op3_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1034u, "op3_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1035u, "op3_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1036u, "op3_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
-    { 1037u, "op3_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 1038u, "op3_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 1039u, "op3_phase_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 1040u, "op3_phase_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 1041u, "op3_phase_env_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 1042u, "op3_phase_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 1043u, "op3_phase_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 1044u, "op3_phase_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 1045u, "op3_phase_env_l1.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1046u, "op3_phase_env_l2.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1047u, "op3_phase_env_l3.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1048u, "op3_phase_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 1049u, "op3_phase_env_rell.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1050u, "op3_phase_env_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 1051u, "op4_phase_on.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1052u, "op4_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
-    { 1053u, "op4_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
-    { 1054u, "op4_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1055u, "op4_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
-    { 1056u, "op4_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1057u, "op4_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1058u, "op4_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1059u, "op4_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
-    { 1060u, "op4_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1061u, "op4_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1062u, "op4_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
-    { 1063u, "op4_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1064u, "op4_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
-    { 1065u, "op4_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1066u, "op4_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1067u, "op4_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1068u, "op4_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1069u, "op4_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1070u, "op4_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
-    { 1071u, "op4_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
-    { 1072u, "op4_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1073u, "op4_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1074u, "op4_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
-    { 1075u, "op4_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
-    { 1076u, "op4_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 1077u, "op4_phase_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
-    { 1078u, "op4_phase_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 1079u, "op4_phase_env_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 1080u, "op4_phase_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
-    { 1081u, "op4_phase_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
-    { 1082u, "op4_phase_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
-    { 1083u, "op4_phase_env_l1.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1084u, "op4_phase_env_l2.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1085u, "op4_phase_env_l3.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1086u, "op4_phase_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
-    { 1087u, "op4_phase_env_rell.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1088u, "op4_phase_env_mode.p0", 0, 3, 1, 0u, 0u, "" },
-    { 1089u, "op1_ratio.p1", 32768, 1048576, 65536, 0u, 0u, "" },
-    { 1090u, "op1_detune.p1", -50, 50, 0, 0u, 0u, "" },
-    { 1091u, "op1_fixed.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1092u, "op1_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
-    { 1093u, "op1_waveform.p1", 0, 14, 0, 0u, 0u, "" },
-    { 1094u, "op1_spec_range_a.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1095u, "op1_spec_range_b.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1096u, "op1_spec_a1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1097u, "op1_spec_a2.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1098u, "op1_spec_a3.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1099u, "op1_spec_a4.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1100u, "op1_spec_a5.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1101u, "op1_spec_a6.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1102u, "op1_spec_a7.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1103u, "op1_spec_a8.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1104u, "op1_spec_a9.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1105u, "op1_spec_a10.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1106u, "op1_spec_a11.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1107u, "op1_spec_a12.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1108u, "op1_spec_a13.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1109u, "op1_spec_a14.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1110u, "op1_spec_a15.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1111u, "op1_spec_a16.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1112u, "op1_spec_a17.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1113u, "op1_spec_a18.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1114u, "op1_spec_a19.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1115u, "op1_spec_a20.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1116u, "op1_spec_a21.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1117u, "op1_spec_a22.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1118u, "op1_spec_a23.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1119u, "op1_spec_a24.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1120u, "op1_spec_a25.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1121u, "op1_spec_a26.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1122u, "op1_spec_a27.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1123u, "op1_spec_a28.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1124u, "op1_spec_a29.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1125u, "op1_spec_a30.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1126u, "op1_spec_a31.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1127u, "op1_spec_a32.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1128u, "op1_spec_a33.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1129u, "op1_spec_a34.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1130u, "op1_spec_a35.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1131u, "op1_spec_a36.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1132u, "op1_spec_a37.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1133u, "op1_spec_a38.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1134u, "op1_spec_a39.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1135u, "op1_spec_a40.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1136u, "op1_spec_a41.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1137u, "op1_spec_a42.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1138u, "op1_spec_a43.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1139u, "op1_spec_a44.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1140u, "op1_spec_a45.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1141u, "op1_spec_a46.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1142u, "op1_spec_a47.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1143u, "op1_spec_a48.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1144u, "op1_spec_a49.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1145u, "op1_spec_a50.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1146u, "op1_spec_a51.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1147u, "op1_spec_a52.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1148u, "op1_spec_a53.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1149u, "op1_spec_a54.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1150u, "op1_spec_a55.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1151u, "op1_spec_a56.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1152u, "op1_spec_a57.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1153u, "op1_spec_a58.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1154u, "op1_spec_a59.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1155u, "op1_spec_a60.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1156u, "op1_spec_a61.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1157u, "op1_spec_a62.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1158u, "op1_spec_a63.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1159u, "op1_spec_a64.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1160u, "op1_spec_b1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1161u, "op1_spec_b2.p1", 0, 99, 45, 0u, 0u, "" },
-    { 1162u, "op1_spec_b3.p1", 0, 99, 30, 0u, 0u, "" },
-    { 1163u, "op1_spec_b4.p1", 0, 99, 15, 0u, 0u, "" },
-    { 1164u, "op1_spec_b5.p1", 0, 99, 55, 0u, 0u, "" },
-    { 1165u, "op1_spec_b6.p1", 0, 99, 40, 0u, 0u, "" },
-    { 1166u, "op1_spec_b7.p1", 0, 99, 25, 0u, 0u, "" },
-    { 1167u, "op1_spec_b8.p1", 0, 99, 12, 0u, 0u, "" },
-    { 1168u, "op1_spec_b9.p1", 0, 99, 8, 0u, 0u, "" },
-    { 1169u, "op1_spec_b10.p1", 0, 99, 5, 0u, 0u, "" },
-    { 1170u, "op1_spec_b11.p1", 0, 99, 3, 0u, 0u, "" },
-    { 1171u, "op1_spec_b12.p1", 0, 99, 2, 0u, 0u, "" },
-    { 1172u, "op1_spec_b13.p1", 0, 99, 1, 0u, 0u, "" },
-    { 1173u, "op1_spec_b14.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1174u, "op1_spec_b15.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1175u, "op1_spec_b16.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1176u, "op1_spec_b17.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1177u, "op1_spec_b18.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1178u, "op1_spec_b19.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1179u, "op1_spec_b20.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1180u, "op1_spec_b21.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1181u, "op1_spec_b22.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1182u, "op1_spec_b23.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1183u, "op1_spec_b24.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1184u, "op1_spec_b25.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1185u, "op1_spec_b26.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1186u, "op1_spec_b27.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1187u, "op1_spec_b28.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1188u, "op1_spec_b29.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1189u, "op1_spec_b30.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1190u, "op1_spec_b31.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1191u, "op1_spec_b32.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1192u, "op1_spec_b33.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1193u, "op1_spec_b34.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1194u, "op1_spec_b35.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1195u, "op1_spec_b36.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1196u, "op1_spec_b37.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1197u, "op1_spec_b38.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1198u, "op1_spec_b39.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1199u, "op1_spec_b40.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1200u, "op1_spec_b41.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1201u, "op1_spec_b42.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1202u, "op1_spec_b43.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1203u, "op1_spec_b44.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1204u, "op1_spec_b45.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1205u, "op1_spec_b46.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1206u, "op1_spec_b47.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1207u, "op1_spec_b48.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1208u, "op1_spec_b49.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1209u, "op1_spec_b50.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1210u, "op1_spec_b51.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1211u, "op1_spec_b52.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1212u, "op1_spec_b53.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1213u, "op1_spec_b54.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1214u, "op1_spec_b55.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1215u, "op1_spec_b56.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1216u, "op1_spec_b57.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1217u, "op1_spec_b58.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1218u, "op1_spec_b59.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1219u, "op1_spec_b60.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1220u, "op1_spec_b61.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1221u, "op1_spec_b62.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1222u, "op1_spec_b63.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1223u, "op1_spec_b64.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1224u, "op1_spec_morph.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1225u, "op1.eg.warm.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1226u, "attack.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1227u, "op1.eg.d1r.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1228u, "op1.eg.d1l.p1", 0, 99, 93, 0u, 0u, "" },
-    { 1229u, "op1.eg.d2r.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1230u, "op1.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
-    { 1231u, "release.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1232u, "op1.eg.mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1233u, "op1_trem_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1234u, "op1_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1235u, "op1_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1236u, "op1_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
-    { 1237u, "op1_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1238u, "op1_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1239u, "op1_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1240u, "op1_trem_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1241u, "op1_trem_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1242u, "op1_fbenv_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1243u, "op1_fbenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1244u, "op1_fbenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1245u, "op1_fbenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1246u, "op1_fbenv_l1.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1247u, "op1_fbenv_l2.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1248u, "op1_fbenv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1249u, "op1_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1250u, "op1_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1251u, "op1_fbenv_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1252u, "op1_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1253u, "op1_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1254u, "op1_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1255u, "op1_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
-    { 1256u, "op1_fblfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1257u, "op1_fblfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1258u, "op1_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1259u, "op1_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1260u, "op1_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1261u, "op1_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1262u, "op1_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1263u, "op1_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1264u, "op1_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
-    { 1265u, "op1_dlfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1266u, "op1_dlfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1267u, "op1_dlfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1268u, "op1_dlfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1269u, "op1_dlfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1270u, "op1.velamp.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1271u, "op1.velfm.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1272u, "op1.velrate.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1273u, "op1_level.p1", 0, 99, 75, 0u, 0u, "" },
-    { 1274u, "op1_feedback.p1", -32767, 32767, 0, 0u, 0u, "" },
-    { 1275u, "op1_level_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1276u, "op1_level_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1277u, "op1_fb_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1278u, "op1_fb_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1279u, "op1_aenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1280u, "op1_aenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1281u, "op1_level_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1282u, "op1_fb_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1283u, "op1_aenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1284u, "op1_mute.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1285u, "op1_spec_env_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1286u, "op1_spec_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1287u, "op1_spec_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1288u, "op1_spec_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1289u, "op1_spec_env_l1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1290u, "op1_spec_env_l2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1291u, "op1_spec_env_l3.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1292u, "op1_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1293u, "op1_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1294u, "op1_spec_env_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1295u, "op1_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1296u, "op1_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1297u, "op1_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1298u, "op1_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
-    { 1299u, "op1_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1300u, "op1_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1301u, "op1_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1302u, "op1_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1303u, "op1_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1304u, "op2_ratio.p1", 32768, 1048576, 65536, 0u, 0u, "" },
-    { 1305u, "op2_detune.p1", -50, 50, 0, 0u, 0u, "" },
-    { 1306u, "op2_fixed.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1307u, "op2_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
-    { 1308u, "op2_waveform.p1", 0, 14, 0, 0u, 0u, "" },
-    { 1309u, "op2_spec_range_a.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1310u, "op2_spec_range_b.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1311u, "op2_spec_a1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1312u, "op2_spec_a2.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1313u, "op2_spec_a3.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1314u, "op2_spec_a4.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1315u, "op2_spec_a5.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1316u, "op2_spec_a6.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1317u, "op2_spec_a7.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1318u, "op2_spec_a8.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1319u, "op2_spec_a9.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1320u, "op2_spec_a10.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1321u, "op2_spec_a11.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1322u, "op2_spec_a12.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1323u, "op2_spec_a13.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1324u, "op2_spec_a14.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1325u, "op2_spec_a15.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1326u, "op2_spec_a16.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1327u, "op2_spec_a17.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1328u, "op2_spec_a18.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1329u, "op2_spec_a19.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1330u, "op2_spec_a20.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1331u, "op2_spec_a21.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1332u, "op2_spec_a22.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1333u, "op2_spec_a23.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1334u, "op2_spec_a24.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1335u, "op2_spec_a25.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1336u, "op2_spec_a26.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1337u, "op2_spec_a27.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1338u, "op2_spec_a28.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1339u, "op2_spec_a29.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1340u, "op2_spec_a30.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1341u, "op2_spec_a31.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1342u, "op2_spec_a32.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1343u, "op2_spec_a33.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1344u, "op2_spec_a34.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1345u, "op2_spec_a35.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1346u, "op2_spec_a36.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1347u, "op2_spec_a37.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1348u, "op2_spec_a38.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1349u, "op2_spec_a39.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1350u, "op2_spec_a40.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1351u, "op2_spec_a41.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1352u, "op2_spec_a42.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1353u, "op2_spec_a43.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1354u, "op2_spec_a44.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1355u, "op2_spec_a45.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1356u, "op2_spec_a46.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1357u, "op2_spec_a47.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1358u, "op2_spec_a48.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1359u, "op2_spec_a49.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1360u, "op2_spec_a50.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1361u, "op2_spec_a51.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1362u, "op2_spec_a52.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1363u, "op2_spec_a53.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1364u, "op2_spec_a54.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1365u, "op2_spec_a55.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1366u, "op2_spec_a56.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1367u, "op2_spec_a57.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1368u, "op2_spec_a58.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1369u, "op2_spec_a59.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1370u, "op2_spec_a60.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1371u, "op2_spec_a61.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1372u, "op2_spec_a62.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1373u, "op2_spec_a63.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1374u, "op2_spec_a64.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1375u, "op2_spec_b1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1376u, "op2_spec_b2.p1", 0, 99, 45, 0u, 0u, "" },
-    { 1377u, "op2_spec_b3.p1", 0, 99, 30, 0u, 0u, "" },
-    { 1378u, "op2_spec_b4.p1", 0, 99, 15, 0u, 0u, "" },
-    { 1379u, "op2_spec_b5.p1", 0, 99, 55, 0u, 0u, "" },
-    { 1380u, "op2_spec_b6.p1", 0, 99, 40, 0u, 0u, "" },
-    { 1381u, "op2_spec_b7.p1", 0, 99, 25, 0u, 0u, "" },
-    { 1382u, "op2_spec_b8.p1", 0, 99, 12, 0u, 0u, "" },
-    { 1383u, "op2_spec_b9.p1", 0, 99, 8, 0u, 0u, "" },
-    { 1384u, "op2_spec_b10.p1", 0, 99, 5, 0u, 0u, "" },
-    { 1385u, "op2_spec_b11.p1", 0, 99, 3, 0u, 0u, "" },
-    { 1386u, "op2_spec_b12.p1", 0, 99, 2, 0u, 0u, "" },
-    { 1387u, "op2_spec_b13.p1", 0, 99, 1, 0u, 0u, "" },
-    { 1388u, "op2_spec_b14.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1389u, "op2_spec_b15.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1390u, "op2_spec_b16.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1391u, "op2_spec_b17.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1392u, "op2_spec_b18.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1393u, "op2_spec_b19.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1394u, "op2_spec_b20.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1395u, "op2_spec_b21.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1396u, "op2_spec_b22.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1397u, "op2_spec_b23.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1398u, "op2_spec_b24.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1399u, "op2_spec_b25.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1400u, "op2_spec_b26.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1401u, "op2_spec_b27.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1402u, "op2_spec_b28.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1403u, "op2_spec_b29.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1404u, "op2_spec_b30.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1405u, "op2_spec_b31.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1406u, "op2_spec_b32.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1407u, "op2_spec_b33.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1408u, "op2_spec_b34.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1409u, "op2_spec_b35.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1410u, "op2_spec_b36.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1411u, "op2_spec_b37.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1412u, "op2_spec_b38.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1413u, "op2_spec_b39.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1414u, "op2_spec_b40.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1415u, "op2_spec_b41.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1416u, "op2_spec_b42.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1417u, "op2_spec_b43.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1418u, "op2_spec_b44.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1419u, "op2_spec_b45.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1420u, "op2_spec_b46.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1421u, "op2_spec_b47.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1422u, "op2_spec_b48.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1423u, "op2_spec_b49.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1424u, "op2_spec_b50.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1425u, "op2_spec_b51.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1426u, "op2_spec_b52.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1427u, "op2_spec_b53.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1428u, "op2_spec_b54.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1429u, "op2_spec_b55.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1430u, "op2_spec_b56.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1431u, "op2_spec_b57.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1432u, "op2_spec_b58.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1433u, "op2_spec_b59.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1434u, "op2_spec_b60.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1435u, "op2_spec_b61.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1436u, "op2_spec_b62.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1437u, "op2_spec_b63.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1438u, "op2_spec_b64.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1439u, "op2_spec_morph.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1440u, "op2.eg.warm.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1441u, "op2.eg.surge.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1442u, "op2.eg.d1r.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1443u, "op2.eg.d1l.p1", 0, 99, 93, 0u, 0u, "" },
-    { 1444u, "op2.eg.d2r.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1445u, "op2.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
-    { 1446u, "op2.eg.rel.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1447u, "op2.eg.mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1448u, "op2_trem_rate.p1", 0, 20000000, 447392, 1u, 0u, "" },
-    { 1449u, "op2_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1450u, "op2_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1451u, "op2_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
-    { 1452u, "op2_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1453u, "op2_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1454u, "op2_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1455u, "op2_trem_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1456u, "op2_trem_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1457u, "op2_fbenv_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1458u, "op2_fbenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1459u, "op2_fbenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1460u, "op2_fbenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1461u, "op2_fbenv_l1.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1462u, "op2_fbenv_l2.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1463u, "op2_fbenv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1464u, "op2_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1465u, "op2_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1466u, "op2_fbenv_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1467u, "op2_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1468u, "op2_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1469u, "op2_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1470u, "op2_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
-    { 1471u, "op2_fblfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1472u, "op2_fblfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1473u, "op2_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1474u, "op2_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1475u, "op2_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1476u, "op2_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1477u, "op2_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1478u, "op2_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1479u, "op2_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
-    { 1480u, "op2_dlfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1481u, "op2_dlfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1482u, "op2_dlfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1483u, "op2_dlfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1484u, "op2_dlfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1485u, "op2.velamp.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1486u, "op2.velfm.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1487u, "op2.velrate.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1488u, "op2_level.p1", 0, 99, 85, 0u, 0u, "" },
-    { 1489u, "op2_feedback.p1", -32767, 32767, 0, 0u, 0u, "" },
-    { 1490u, "op2_level_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1491u, "op2_level_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1492u, "op2_fb_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1493u, "op2_fb_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1494u, "op2_aenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1495u, "op2_aenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1496u, "op2_level_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1497u, "op2_fb_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1498u, "op2_aenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1499u, "op2_mute.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1500u, "op2_spec_env_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1501u, "op2_spec_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1502u, "op2_spec_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1503u, "op2_spec_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1504u, "op2_spec_env_l1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1505u, "op2_spec_env_l2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1506u, "op2_spec_env_l3.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1507u, "op2_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1508u, "op2_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1509u, "op2_spec_env_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1510u, "op2_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1511u, "op2_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1512u, "op2_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1513u, "op2_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
-    { 1514u, "op2_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1515u, "op2_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1516u, "op2_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1517u, "op2_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1518u, "op2_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1519u, "op3_ratio.p1", 32768, 1048576, 196608, 0u, 0u, "" },
-    { 1520u, "op3_detune.p1", -50, 50, 0, 0u, 0u, "" },
-    { 1521u, "op3_fixed.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1522u, "op3_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
-    { 1523u, "op3_waveform.p1", 0, 14, 0, 0u, 0u, "" },
-    { 1524u, "op3_spec_range_a.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1525u, "op3_spec_range_b.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1526u, "op3_spec_a1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1527u, "op3_spec_a2.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1528u, "op3_spec_a3.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1529u, "op3_spec_a4.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1530u, "op3_spec_a5.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1531u, "op3_spec_a6.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1532u, "op3_spec_a7.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1533u, "op3_spec_a8.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1534u, "op3_spec_a9.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1535u, "op3_spec_a10.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1536u, "op3_spec_a11.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1537u, "op3_spec_a12.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1538u, "op3_spec_a13.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1539u, "op3_spec_a14.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1540u, "op3_spec_a15.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1541u, "op3_spec_a16.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1542u, "op3_spec_a17.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1543u, "op3_spec_a18.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1544u, "op3_spec_a19.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1545u, "op3_spec_a20.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1546u, "op3_spec_a21.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1547u, "op3_spec_a22.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1548u, "op3_spec_a23.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1549u, "op3_spec_a24.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1550u, "op3_spec_a25.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1551u, "op3_spec_a26.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1552u, "op3_spec_a27.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1553u, "op3_spec_a28.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1554u, "op3_spec_a29.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1555u, "op3_spec_a30.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1556u, "op3_spec_a31.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1557u, "op3_spec_a32.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1558u, "op3_spec_a33.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1559u, "op3_spec_a34.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1560u, "op3_spec_a35.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1561u, "op3_spec_a36.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1562u, "op3_spec_a37.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1563u, "op3_spec_a38.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1564u, "op3_spec_a39.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1565u, "op3_spec_a40.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1566u, "op3_spec_a41.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1567u, "op3_spec_a42.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1568u, "op3_spec_a43.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1569u, "op3_spec_a44.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1570u, "op3_spec_a45.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1571u, "op3_spec_a46.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1572u, "op3_spec_a47.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1573u, "op3_spec_a48.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1574u, "op3_spec_a49.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1575u, "op3_spec_a50.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1576u, "op3_spec_a51.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1577u, "op3_spec_a52.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1578u, "op3_spec_a53.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1579u, "op3_spec_a54.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1580u, "op3_spec_a55.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1581u, "op3_spec_a56.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1582u, "op3_spec_a57.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1583u, "op3_spec_a58.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1584u, "op3_spec_a59.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1585u, "op3_spec_a60.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1586u, "op3_spec_a61.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1587u, "op3_spec_a62.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1588u, "op3_spec_a63.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1589u, "op3_spec_a64.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1590u, "op3_spec_b1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1591u, "op3_spec_b2.p1", 0, 99, 45, 0u, 0u, "" },
-    { 1592u, "op3_spec_b3.p1", 0, 99, 30, 0u, 0u, "" },
-    { 1593u, "op3_spec_b4.p1", 0, 99, 15, 0u, 0u, "" },
-    { 1594u, "op3_spec_b5.p1", 0, 99, 55, 0u, 0u, "" },
-    { 1595u, "op3_spec_b6.p1", 0, 99, 40, 0u, 0u, "" },
-    { 1596u, "op3_spec_b7.p1", 0, 99, 25, 0u, 0u, "" },
-    { 1597u, "op3_spec_b8.p1", 0, 99, 12, 0u, 0u, "" },
-    { 1598u, "op3_spec_b9.p1", 0, 99, 8, 0u, 0u, "" },
-    { 1599u, "op3_spec_b10.p1", 0, 99, 5, 0u, 0u, "" },
-    { 1600u, "op3_spec_b11.p1", 0, 99, 3, 0u, 0u, "" },
-    { 1601u, "op3_spec_b12.p1", 0, 99, 2, 0u, 0u, "" },
-    { 1602u, "op3_spec_b13.p1", 0, 99, 1, 0u, 0u, "" },
-    { 1603u, "op3_spec_b14.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1604u, "op3_spec_b15.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1605u, "op3_spec_b16.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1606u, "op3_spec_b17.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1607u, "op3_spec_b18.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1608u, "op3_spec_b19.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1609u, "op3_spec_b20.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1610u, "op3_spec_b21.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1611u, "op3_spec_b22.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1612u, "op3_spec_b23.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1613u, "op3_spec_b24.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1614u, "op3_spec_b25.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1615u, "op3_spec_b26.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1616u, "op3_spec_b27.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1617u, "op3_spec_b28.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1618u, "op3_spec_b29.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1619u, "op3_spec_b30.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1620u, "op3_spec_b31.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1621u, "op3_spec_b32.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1622u, "op3_spec_b33.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1623u, "op3_spec_b34.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1624u, "op3_spec_b35.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1625u, "op3_spec_b36.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1626u, "op3_spec_b37.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1627u, "op3_spec_b38.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1628u, "op3_spec_b39.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1629u, "op3_spec_b40.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1630u, "op3_spec_b41.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1631u, "op3_spec_b42.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1632u, "op3_spec_b43.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1633u, "op3_spec_b44.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1634u, "op3_spec_b45.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1635u, "op3_spec_b46.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1636u, "op3_spec_b47.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1637u, "op3_spec_b48.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1638u, "op3_spec_b49.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1639u, "op3_spec_b50.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1640u, "op3_spec_b51.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1641u, "op3_spec_b52.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1642u, "op3_spec_b53.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1643u, "op3_spec_b54.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1644u, "op3_spec_b55.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1645u, "op3_spec_b56.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1646u, "op3_spec_b57.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1647u, "op3_spec_b58.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1648u, "op3_spec_b59.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1649u, "op3_spec_b60.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1650u, "op3_spec_b61.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1651u, "op3_spec_b62.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1652u, "op3_spec_b63.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1653u, "op3_spec_b64.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1654u, "op3_spec_morph.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1655u, "op3.eg.warm.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1656u, "op3.eg.surge.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1657u, "op3.eg.d1r.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1658u, "op3.eg.d1l.p1", 0, 99, 93, 0u, 0u, "" },
-    { 1659u, "op3.eg.d2r.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1660u, "op3.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
-    { 1661u, "op3.eg.rel.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1662u, "op3.eg.mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1663u, "op3_trem_rate.p1", 0, 20000000, 292174, 1u, 0u, "" },
-    { 1664u, "op3_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1665u, "op3_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1666u, "op3_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
-    { 1667u, "op3_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1668u, "op3_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1669u, "op3_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1670u, "op3_trem_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1671u, "op3_trem_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1672u, "op3_fbenv_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1673u, "op3_fbenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1674u, "op3_fbenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1675u, "op3_fbenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1676u, "op3_fbenv_l1.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1677u, "op3_fbenv_l2.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1678u, "op3_fbenv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1679u, "op3_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1680u, "op3_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1681u, "op3_fbenv_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1682u, "op3_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1683u, "op3_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1684u, "op3_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1685u, "op3_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
-    { 1686u, "op3_fblfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1687u, "op3_fblfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1688u, "op3_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1689u, "op3_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1690u, "op3_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1691u, "op3_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1692u, "op3_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1693u, "op3_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1694u, "op3_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
-    { 1695u, "op3_dlfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1696u, "op3_dlfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1697u, "op3_dlfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1698u, "op3_dlfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1699u, "op3_dlfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1700u, "op3.velamp.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1701u, "op3.velfm.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1702u, "op3.velrate.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1703u, "op3_level.p1", 0, 99, 70, 0u, 0u, "" },
-    { 1704u, "op3_feedback.p1", -32767, 32767, 0, 0u, 0u, "" },
-    { 1705u, "op3_level_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1706u, "op3_level_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1707u, "op3_fb_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1708u, "op3_fb_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1709u, "op3_aenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1710u, "op3_aenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1711u, "op3_level_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1712u, "op3_fb_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1713u, "op3_aenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1714u, "op3_mute.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1715u, "op3_spec_env_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1716u, "op3_spec_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1717u, "op3_spec_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1718u, "op3_spec_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1719u, "op3_spec_env_l1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1720u, "op3_spec_env_l2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1721u, "op3_spec_env_l3.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1722u, "op3_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1723u, "op3_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1724u, "op3_spec_env_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1725u, "op3_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1726u, "op3_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1727u, "op3_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1728u, "op3_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
-    { 1729u, "op3_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1730u, "op3_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1731u, "op3_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1732u, "op3_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1733u, "op3_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1734u, "op4_ratio.p1", 32768, 1048576, 131072, 0u, 0u, "" },
-    { 1735u, "op4_detune.p1", -50, 50, 0, 0u, 0u, "" },
-    { 1736u, "op4_fixed.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1737u, "op4_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
-    { 1738u, "op4_waveform.p1", 0, 14, 0, 0u, 0u, "" },
-    { 1739u, "op4_spec_range_a.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1740u, "op4_spec_range_b.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1741u, "op4_spec_a1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1742u, "op4_spec_a2.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1743u, "op4_spec_a3.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1744u, "op4_spec_a4.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1745u, "op4_spec_a5.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1746u, "op4_spec_a6.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1747u, "op4_spec_a7.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1748u, "op4_spec_a8.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1749u, "op4_spec_a9.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1750u, "op4_spec_a10.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1751u, "op4_spec_a11.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1752u, "op4_spec_a12.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1753u, "op4_spec_a13.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1754u, "op4_spec_a14.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1755u, "op4_spec_a15.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1756u, "op4_spec_a16.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1757u, "op4_spec_a17.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1758u, "op4_spec_a18.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1759u, "op4_spec_a19.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1760u, "op4_spec_a20.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1761u, "op4_spec_a21.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1762u, "op4_spec_a22.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1763u, "op4_spec_a23.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1764u, "op4_spec_a24.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1765u, "op4_spec_a25.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1766u, "op4_spec_a26.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1767u, "op4_spec_a27.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1768u, "op4_spec_a28.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1769u, "op4_spec_a29.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1770u, "op4_spec_a30.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1771u, "op4_spec_a31.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1772u, "op4_spec_a32.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1773u, "op4_spec_a33.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1774u, "op4_spec_a34.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1775u, "op4_spec_a35.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1776u, "op4_spec_a36.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1777u, "op4_spec_a37.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1778u, "op4_spec_a38.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1779u, "op4_spec_a39.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1780u, "op4_spec_a40.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1781u, "op4_spec_a41.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1782u, "op4_spec_a42.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1783u, "op4_spec_a43.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1784u, "op4_spec_a44.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1785u, "op4_spec_a45.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1786u, "op4_spec_a46.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1787u, "op4_spec_a47.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1788u, "op4_spec_a48.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1789u, "op4_spec_a49.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1790u, "op4_spec_a50.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1791u, "op4_spec_a51.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1792u, "op4_spec_a52.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1793u, "op4_spec_a53.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1794u, "op4_spec_a54.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1795u, "op4_spec_a55.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1796u, "op4_spec_a56.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1797u, "op4_spec_a57.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1798u, "op4_spec_a58.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1799u, "op4_spec_a59.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1800u, "op4_spec_a60.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1801u, "op4_spec_a61.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1802u, "op4_spec_a62.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1803u, "op4_spec_a63.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1804u, "op4_spec_a64.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1805u, "op4_spec_b1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1806u, "op4_spec_b2.p1", 0, 99, 45, 0u, 0u, "" },
-    { 1807u, "op4_spec_b3.p1", 0, 99, 30, 0u, 0u, "" },
-    { 1808u, "op4_spec_b4.p1", 0, 99, 15, 0u, 0u, "" },
-    { 1809u, "op4_spec_b5.p1", 0, 99, 55, 0u, 0u, "" },
-    { 1810u, "op4_spec_b6.p1", 0, 99, 40, 0u, 0u, "" },
-    { 1811u, "op4_spec_b7.p1", 0, 99, 25, 0u, 0u, "" },
-    { 1812u, "op4_spec_b8.p1", 0, 99, 12, 0u, 0u, "" },
-    { 1813u, "op4_spec_b9.p1", 0, 99, 8, 0u, 0u, "" },
-    { 1814u, "op4_spec_b10.p1", 0, 99, 5, 0u, 0u, "" },
-    { 1815u, "op4_spec_b11.p1", 0, 99, 3, 0u, 0u, "" },
-    { 1816u, "op4_spec_b12.p1", 0, 99, 2, 0u, 0u, "" },
-    { 1817u, "op4_spec_b13.p1", 0, 99, 1, 0u, 0u, "" },
-    { 1818u, "op4_spec_b14.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1819u, "op4_spec_b15.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1820u, "op4_spec_b16.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1821u, "op4_spec_b17.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1822u, "op4_spec_b18.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1823u, "op4_spec_b19.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1824u, "op4_spec_b20.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1825u, "op4_spec_b21.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1826u, "op4_spec_b22.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1827u, "op4_spec_b23.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1828u, "op4_spec_b24.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1829u, "op4_spec_b25.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1830u, "op4_spec_b26.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1831u, "op4_spec_b27.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1832u, "op4_spec_b28.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1833u, "op4_spec_b29.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1834u, "op4_spec_b30.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1835u, "op4_spec_b31.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1836u, "op4_spec_b32.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1837u, "op4_spec_b33.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1838u, "op4_spec_b34.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1839u, "op4_spec_b35.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1840u, "op4_spec_b36.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1841u, "op4_spec_b37.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1842u, "op4_spec_b38.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1843u, "op4_spec_b39.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1844u, "op4_spec_b40.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1845u, "op4_spec_b41.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1846u, "op4_spec_b42.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1847u, "op4_spec_b43.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1848u, "op4_spec_b44.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1849u, "op4_spec_b45.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1850u, "op4_spec_b46.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1851u, "op4_spec_b47.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1852u, "op4_spec_b48.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1853u, "op4_spec_b49.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1854u, "op4_spec_b50.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1855u, "op4_spec_b51.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1856u, "op4_spec_b52.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1857u, "op4_spec_b53.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1858u, "op4_spec_b54.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1859u, "op4_spec_b55.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1860u, "op4_spec_b56.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1861u, "op4_spec_b57.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1862u, "op4_spec_b58.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1863u, "op4_spec_b59.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1864u, "op4_spec_b60.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1865u, "op4_spec_b61.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1866u, "op4_spec_b62.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1867u, "op4_spec_b63.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1868u, "op4_spec_b64.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1869u, "op4_spec_morph.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1870u, "op4.eg.warm.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1871u, "op4.eg.surge.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1872u, "op4.eg.d1r.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1873u, "op4.eg.d1l.p1", 0, 99, 93, 0u, 0u, "" },
-    { 1874u, "op4.eg.d2r.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1875u, "op4.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
-    { 1876u, "op4.eg.rel.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1877u, "op4.eg.mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1878u, "op4_trem_rate.p1", 0, 20000000, 340870, 1u, 0u, "" },
-    { 1879u, "op4_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1880u, "op4_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1881u, "op4_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
-    { 1882u, "op4_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1883u, "op4_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1884u, "op4_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1885u, "op4_trem_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1886u, "op4_trem_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1887u, "op4_fbenv_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1888u, "op4_fbenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1889u, "op4_fbenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1890u, "op4_fbenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1891u, "op4_fbenv_l1.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1892u, "op4_fbenv_l2.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1893u, "op4_fbenv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1894u, "op4_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1895u, "op4_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1896u, "op4_fbenv_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1897u, "op4_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1898u, "op4_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1899u, "op4_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1900u, "op4_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
-    { 1901u, "op4_fblfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1902u, "op4_fblfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1903u, "op4_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1904u, "op4_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1905u, "op4_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1906u, "op4_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1907u, "op4_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1908u, "op4_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1909u, "op4_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
-    { 1910u, "op4_dlfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1911u, "op4_dlfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1912u, "op4_dlfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1913u, "op4_dlfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1914u, "op4_dlfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1915u, "op4.velamp.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1916u, "op4.velfm.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1917u, "op4.velrate.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1918u, "op4_level.p1", 0, 99, 85, 0u, 0u, "" },
-    { 1919u, "op4_feedback.p1", -32767, 32767, 0, 0u, 0u, "" },
-    { 1920u, "op4_level_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1921u, "op4_level_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1922u, "op4_fb_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1923u, "op4_fb_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1924u, "op4_aenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1925u, "op4_aenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1926u, "op4_level_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1927u, "op4_fb_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1928u, "op4_aenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1929u, "op4_mute.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1930u, "op4_spec_env_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1931u, "op4_spec_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1932u, "op4_spec_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1933u, "op4_spec_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1934u, "op4_spec_env_l1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1935u, "op4_spec_env_l2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1936u, "op4_spec_env_l3.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1937u, "op4_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1938u, "op4_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1939u, "op4_spec_env_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1940u, "op4_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
-    { 1941u, "op4_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1942u, "op4_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1943u, "op4_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
-    { 1944u, "op4_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1945u, "op4_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1946u, "op4_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1947u, "op4_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1948u, "op4_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1949u, "algorithm.p1", 0, 11, 5, 0u, 0u, "" },
-    { 1950u, "ring1_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1951u, "ring1_level.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1952u, "ring2_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1953u, "ring2_level.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1954u, "ring3_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1955u, "ring3_level.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1956u, "car1_out.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1957u, "car2_out.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1958u, "car3_out.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1959u, "car4_out.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1960u, "penv_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1961u, "penv_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1962u, "penv_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1963u, "penv_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1964u, "penv_l1.p1", -32768, 32767, 5461, 0u, 0u, "" },
-    { 1965u, "penv_l2.p1", -32768, 32767, 2731, 0u, 0u, "" },
-    { 1966u, "penv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1967u, "penv_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1968u, "penv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
-    { 1969u, "penv_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 1970u, "penv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1971u, "penv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1972u, "penv_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1973u, "pitch_rate.p1", 0, 20000000, 447392, 1u, 0u, "" },
-    { 1974u, "pitch_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1975u, "pitch_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1976u, "pitch_depth.p1", -32768, 32768, 273, 0u, 0u, "" },
-    { 1977u, "pitch_wave.p1", 0, 11, 0, 0u, 0u, "" },
-    { 1978u, "pitch_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1979u, "pitch_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1980u, "pitch_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 1981u, "pitch_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1982u, "f1_cutoff_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1983u, "f1_cutoff_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1984u, "fenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1985u, "fenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1986u, "f1_cutoff_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1987u, "fenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 1988u, "cutoff.p1", 0, 55296, 36958, 0u, 0u, "" },
-    { 1989u, "res.p1", 0, 41942, 16000, 0u, 0u, "" },
-    { 1990u, "lp.comp.p1", -32768, 32767, 7209, 0u, 0u, "" },
-    { 1991u, "filter_type.p1", 0, 2, 0, 0u, 0u, "" },
-    { 1992u, "filter_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1993u, "fenv_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 1994u, "fenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 1995u, "fenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 1996u, "fenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 1997u, "fenv_l1.p1", 0, 99, 99, 0u, 0u, "" },
-    { 1998u, "fenv_l2.p1", 0, 99, 93, 0u, 0u, "" },
-    { 1999u, "fenv_l3.p1", 0, 99, 87, 0u, 0u, "" },
-    { 2000u, "fenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2001u, "fenv_rell.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2002u, "fenv_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 2003u, "breakpoint.p1", 0, 127, 60, 0u, 0u, "" },
-    { 2004u, "key_sens_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2005u, "vel_sens_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2006u, "mode.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2007u, "unison_count.p1", 1, 8, 1, 0u, 0u, "" },
-    { 2008u, "unison_detune.p1", 0, 200, 0, 0u, 0u, "cents" },
-    { 2009u, "detune.p1", -50, 50, 0, 0u, 0u, "cents" },
-    { 2010u, "transpose.p1", -24, 24, 0, 0u, 0u, "st" },
-    { 2011u, "legato.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2012u, "portamento.p1", 0, 5000, 0, 1u, 0u, "" },
-    { 2013u, "note_priority.p1", 0, 2, 0, 0u, 0u, "" },
-    { 2014u, "bend_range.p1", 0, 24, 2, 0u, 0u, "st" },
-    { 2015u, "pan.p1", -100, 100, 0, 0u, 0u, "%" },
-    { 2016u, "pan_env_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2017u, "pan_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2018u, "pan_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 2019u, "pan_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 2020u, "pan_env_l1.p1", -99, 99, 0, 0u, 0u, "" },
-    { 2021u, "pan_env_l2.p1", -99, 99, 0, 0u, 0u, "" },
-    { 2022u, "pan_env_l3.p1", -99, 99, 0, 0u, 0u, "" },
-    { 2023u, "pan_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2024u, "pan_env_rell.p1", -99, 99, 0, 0u, 0u, "" },
-    { 2025u, "pan_env_mode.p1", 0, 3, 0, 0u, 0u, "" },
-    { 2026u, "op1_phase_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2027u, "op1_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
-    { 2028u, "op1_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
-    { 2029u, "op1_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2030u, "op1_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
-    { 2031u, "op1_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2032u, "op1_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2033u, "op1_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2034u, "op1_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
-    { 2035u, "op1_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2036u, "op1_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2037u, "op1_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
-    { 2038u, "op1_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2039u, "op1_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
-    { 2040u, "op1_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2041u, "op1_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2042u, "op1_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2043u, "op1_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2044u, "op1_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2045u, "op1_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
-    { 2046u, "op1_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2047u, "op1_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2048u, "op1_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2049u, "op1_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
-    { 2050u, "op1_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2051u, "op1_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2052u, "op1_phase_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2053u, "op1_phase_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2054u, "op1_phase_env_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2055u, "op1_phase_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2056u, "op1_phase_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 2057u, "op1_phase_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 2058u, "op1_phase_env_l1.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2059u, "op1_phase_env_l2.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2060u, "op1_phase_env_l3.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2061u, "op1_phase_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2062u, "op1_phase_env_rell.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2063u, "op1_phase_env_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 2064u, "op2_phase_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2065u, "op2_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
-    { 2066u, "op2_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
-    { 2067u, "op2_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2068u, "op2_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
-    { 2069u, "op2_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2070u, "op2_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2071u, "op2_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2072u, "op2_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
-    { 2073u, "op2_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2074u, "op2_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2075u, "op2_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
-    { 2076u, "op2_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2077u, "op2_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
-    { 2078u, "op2_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2079u, "op2_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2080u, "op2_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2081u, "op2_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2082u, "op2_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2083u, "op2_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
-    { 2084u, "op2_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2085u, "op2_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2086u, "op2_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2087u, "op2_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
-    { 2088u, "op2_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2089u, "op2_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2090u, "op2_phase_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2091u, "op2_phase_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2092u, "op2_phase_env_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2093u, "op2_phase_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2094u, "op2_phase_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 2095u, "op2_phase_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 2096u, "op2_phase_env_l1.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2097u, "op2_phase_env_l2.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2098u, "op2_phase_env_l3.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2099u, "op2_phase_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2100u, "op2_phase_env_rell.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2101u, "op2_phase_env_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 2102u, "op3_phase_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2103u, "op3_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
-    { 2104u, "op3_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
-    { 2105u, "op3_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2106u, "op3_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
-    { 2107u, "op3_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2108u, "op3_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2109u, "op3_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2110u, "op3_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
-    { 2111u, "op3_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2112u, "op3_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2113u, "op3_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
-    { 2114u, "op3_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2115u, "op3_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
-    { 2116u, "op3_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2117u, "op3_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2118u, "op3_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2119u, "op3_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2120u, "op3_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2121u, "op3_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
-    { 2122u, "op3_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2123u, "op3_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2124u, "op3_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2125u, "op3_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
-    { 2126u, "op3_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2127u, "op3_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2128u, "op3_phase_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2129u, "op3_phase_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2130u, "op3_phase_env_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2131u, "op3_phase_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2132u, "op3_phase_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 2133u, "op3_phase_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 2134u, "op3_phase_env_l1.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2135u, "op3_phase_env_l2.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2136u, "op3_phase_env_l3.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2137u, "op3_phase_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2138u, "op3_phase_env_rell.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2139u, "op3_phase_env_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 2140u, "op4_phase_on.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2141u, "op4_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
-    { 2142u, "op4_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
-    { 2143u, "op4_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2144u, "op4_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
-    { 2145u, "op4_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2146u, "op4_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2147u, "op4_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2148u, "op4_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
-    { 2149u, "op4_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2150u, "op4_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2151u, "op4_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
-    { 2152u, "op4_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2153u, "op4_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
-    { 2154u, "op4_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2155u, "op4_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2156u, "op4_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2157u, "op4_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2158u, "op4_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2159u, "op4_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
-    { 2160u, "op4_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
-    { 2161u, "op4_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2162u, "op4_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2163u, "op4_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
-    { 2164u, "op4_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2165u, "op4_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2166u, "op4_phase_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2167u, "op4_phase_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2168u, "op4_phase_env_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2169u, "op4_phase_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2170u, "op4_phase_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
-    { 2171u, "op4_phase_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
-    { 2172u, "op4_phase_env_l1.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2173u, "op4_phase_env_l2.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2174u, "op4_phase_env_l3.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2175u, "op4_phase_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
-    { 2176u, "op4_phase_env_rell.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2177u, "op4_phase_env_mode.p1", 0, 3, 1, 0u, 0u, "" },
-    { 2178u, "dc.r", -32768, 32767, 32738, 0u, 0u, "" },
-    { 2179u, "macro1", -100, 100, 0, 0u, 0u, "" },
-    { 2180u, "macro2", -100, 100, 0, 0u, 0u, "" },
-    { 2181u, "macro3", -100, 100, 0, 0u, 0u, "" },
-    { 2182u, "macro4", -100, 100, 0, 0u, 0u, "" },
-    { 2183u, "macro5", -100, 100, 0, 0u, 0u, "" },
-    { 2184u, "macro6", -100, 100, 0, 0u, 0u, "" },
-    { 2185u, "macro1_midi", 0, 3, 1, 0u, 0u, "" },
-    { 2186u, "macro2_midi", 0, 3, 1, 0u, 0u, "" },
-    { 2187u, "macro3_midi", 0, 3, 1, 0u, 0u, "" },
-    { 2188u, "macro4_midi", 0, 3, 1, 0u, 0u, "" },
-    { 2189u, "macro5_midi", 0, 3, 1, 0u, 0u, "" },
-    { 2190u, "macro6_midi", 0, 3, 1, 0u, 0u, "" },
-    { 2191u, "macro1_midi_range", -100, 100, 0, 0u, 0u, "" },
-    { 2192u, "macro2_midi_range", -100, 100, 0, 0u, 0u, "" },
-    { 2193u, "macro3_midi_range", -100, 100, 0, 0u, 0u, "" },
-    { 2194u, "macro4_midi_range", -100, 100, 0, 0u, 0u, "" },
-    { 2195u, "macro5_midi_range", -100, 100, 0, 0u, 0u, "" },
-    { 2196u, "macro6_midi_range", -100, 100, 0, 0u, 0u, "" },
-    { 2197u, "macro1_target1", 0, 58, 0, 0u, 0u, "" },
-    { 2198u, "macro1_target2", 0, 58, 0, 0u, 0u, "" },
-    { 2199u, "macro1_target3", 0, 58, 0, 0u, 0u, "" },
-    { 2200u, "macro2_target1", 0, 58, 0, 0u, 0u, "" },
-    { 2201u, "macro2_target2", 0, 58, 0, 0u, 0u, "" },
-    { 2202u, "macro2_target3", 0, 58, 0, 0u, 0u, "" },
-    { 2203u, "macro3_target1", 0, 58, 0, 0u, 0u, "" },
-    { 2204u, "macro3_target2", 0, 58, 0, 0u, 0u, "" },
-    { 2205u, "macro3_target3", 0, 58, 0, 0u, 0u, "" },
-    { 2206u, "macro4_target1", 0, 58, 0, 0u, 0u, "" },
-    { 2207u, "macro4_target2", 0, 58, 0, 0u, 0u, "" },
-    { 2208u, "macro4_target3", 0, 58, 0, 0u, 0u, "" },
-    { 2209u, "macro5_target1", 0, 58, 0, 0u, 0u, "" },
-    { 2210u, "macro5_target2", 0, 58, 0, 0u, 0u, "" },
-    { 2211u, "macro5_target3", 0, 58, 0, 0u, 0u, "" },
-    { 2212u, "macro6_target1", 0, 58, 0, 0u, 0u, "" },
-    { 2213u, "macro6_target2", 0, 58, 0, 0u, 0u, "" },
-    { 2214u, "macro6_target3", 0, 58, 0, 0u, 0u, "" },
-    { 2215u, "macro1_range1", -100, 100, 0, 0u, 0u, "" },
-    { 2216u, "macro1_range2", -100, 100, 0, 0u, 0u, "" },
-    { 2217u, "macro1_range3", -100, 100, 0, 0u, 0u, "" },
-    { 2218u, "macro2_range1", -100, 100, 0, 0u, 0u, "" },
-    { 2219u, "macro2_range2", -100, 100, 0, 0u, 0u, "" },
-    { 2220u, "macro2_range3", -100, 100, 0, 0u, 0u, "" },
-    { 2221u, "macro3_range1", -100, 100, 0, 0u, 0u, "" },
-    { 2222u, "macro3_range2", -100, 100, 0, 0u, 0u, "" },
-    { 2223u, "macro3_range3", -100, 100, 0, 0u, 0u, "" },
-    { 2224u, "macro4_range1", -100, 100, 0, 0u, 0u, "" },
-    { 2225u, "macro4_range2", -100, 100, 0, 0u, 0u, "" },
-    { 2226u, "macro4_range3", -100, 100, 0, 0u, 0u, "" },
-    { 2227u, "macro5_range1", -100, 100, 0, 0u, 0u, "" },
-    { 2228u, "macro5_range2", -100, 100, 0, 0u, 0u, "" },
-    { 2229u, "macro5_range3", -100, 100, 0, 0u, 0u, "" },
-    { 2230u, "macro6_range1", -100, 100, 0, 0u, 0u, "" },
-    { 2231u, "macro6_range2", -100, 100, 0, 0u, 0u, "" },
-    { 2232u, "macro6_range3", -100, 100, 0, 0u, 0u, "" },
-    { 2233u, "channel.p0", -1, 15, 0, 0u, 0u, "" },
-    { 2234u, "channel.p1", -1, 15, 0, 0u, 0u, "" },
-    { 2235u, "low.p0", 0, 127, 0, 0u, 0u, "" },
-    { 2236u, "low.p1", 0, 127, 0, 0u, 0u, "" },
-    { 2237u, "high.p0", 0, 127, 127, 0u, 0u, "" },
-    { 2238u, "high.p1", 0, 127, 127, 0u, 0u, "" },
-    { 2239u, "level.p0", 0, 99, 99, 0u, 0u, "" },
-    { 2240u, "level.p1", 0, 99, 0, 0u, 0u, "" },
-    { 2241u, "delay.p0", 0, 1000, 0, 0u, 0u, "ms" },
-    { 2242u, "delay.p1", 0, 1000, 0, 0u, 0u, "ms" },
+    { 4u, "op1_sync_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 5u, "op1_sync_ratio.p0", 0, 1048576, 65536, 0u, 0u, "" },
+    { 6u, "op1_sync_width.p0", 0, 99, 0, 0u, 0u, "" },
+    { 7u, "op1_freq_env_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 8u, "op1_freq_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 9u, "op1_freq_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 10u, "op1_freq_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 11u, "op1_freq_env_l1.p0", 0, 65535, 4096, 0u, 0u, "" },
+    { 12u, "op1_freq_env_l2.p0", 0, 65535, 8192, 0u, 0u, "" },
+    { 13u, "op1_freq_env_l3.p0", 0, 65535, 2048, 0u, 0u, "" },
+    { 14u, "op1_freq_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 15u, "op1_freq_env_rell.p0", 0, 65535, 0, 0u, 0u, "" },
+    { 16u, "op1_freq_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 17u, "op1_waveform.p0", 0, 14, 0, 0u, 0u, "" },
+    { 18u, "op1_spec_range_a.p0", 0, 1, 0, 0u, 0u, "" },
+    { 19u, "op1_spec_range_b.p0", 0, 1, 0, 0u, 0u, "" },
+    { 20u, "op1_spec_a1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 21u, "op1_spec_a2.p0", 0, 99, 0, 0u, 0u, "" },
+    { 22u, "op1_spec_a3.p0", 0, 99, 0, 0u, 0u, "" },
+    { 23u, "op1_spec_a4.p0", 0, 99, 0, 0u, 0u, "" },
+    { 24u, "op1_spec_a5.p0", 0, 99, 0, 0u, 0u, "" },
+    { 25u, "op1_spec_a6.p0", 0, 99, 0, 0u, 0u, "" },
+    { 26u, "op1_spec_a7.p0", 0, 99, 0, 0u, 0u, "" },
+    { 27u, "op1_spec_a8.p0", 0, 99, 0, 0u, 0u, "" },
+    { 28u, "op1_spec_a9.p0", 0, 99, 0, 0u, 0u, "" },
+    { 29u, "op1_spec_a10.p0", 0, 99, 0, 0u, 0u, "" },
+    { 30u, "op1_spec_a11.p0", 0, 99, 0, 0u, 0u, "" },
+    { 31u, "op1_spec_a12.p0", 0, 99, 0, 0u, 0u, "" },
+    { 32u, "op1_spec_a13.p0", 0, 99, 0, 0u, 0u, "" },
+    { 33u, "op1_spec_a14.p0", 0, 99, 0, 0u, 0u, "" },
+    { 34u, "op1_spec_a15.p0", 0, 99, 0, 0u, 0u, "" },
+    { 35u, "op1_spec_a16.p0", 0, 99, 0, 0u, 0u, "" },
+    { 36u, "op1_spec_a17.p0", 0, 99, 0, 0u, 0u, "" },
+    { 37u, "op1_spec_a18.p0", 0, 99, 0, 0u, 0u, "" },
+    { 38u, "op1_spec_a19.p0", 0, 99, 0, 0u, 0u, "" },
+    { 39u, "op1_spec_a20.p0", 0, 99, 0, 0u, 0u, "" },
+    { 40u, "op1_spec_a21.p0", 0, 99, 0, 0u, 0u, "" },
+    { 41u, "op1_spec_a22.p0", 0, 99, 0, 0u, 0u, "" },
+    { 42u, "op1_spec_a23.p0", 0, 99, 0, 0u, 0u, "" },
+    { 43u, "op1_spec_a24.p0", 0, 99, 0, 0u, 0u, "" },
+    { 44u, "op1_spec_a25.p0", 0, 99, 0, 0u, 0u, "" },
+    { 45u, "op1_spec_a26.p0", 0, 99, 0, 0u, 0u, "" },
+    { 46u, "op1_spec_a27.p0", 0, 99, 0, 0u, 0u, "" },
+    { 47u, "op1_spec_a28.p0", 0, 99, 0, 0u, 0u, "" },
+    { 48u, "op1_spec_a29.p0", 0, 99, 0, 0u, 0u, "" },
+    { 49u, "op1_spec_a30.p0", 0, 99, 0, 0u, 0u, "" },
+    { 50u, "op1_spec_a31.p0", 0, 99, 0, 0u, 0u, "" },
+    { 51u, "op1_spec_a32.p0", 0, 99, 0, 0u, 0u, "" },
+    { 52u, "op1_spec_a33.p0", 0, 99, 0, 0u, 0u, "" },
+    { 53u, "op1_spec_a34.p0", 0, 99, 0, 0u, 0u, "" },
+    { 54u, "op1_spec_a35.p0", 0, 99, 0, 0u, 0u, "" },
+    { 55u, "op1_spec_a36.p0", 0, 99, 0, 0u, 0u, "" },
+    { 56u, "op1_spec_a37.p0", 0, 99, 0, 0u, 0u, "" },
+    { 57u, "op1_spec_a38.p0", 0, 99, 0, 0u, 0u, "" },
+    { 58u, "op1_spec_a39.p0", 0, 99, 0, 0u, 0u, "" },
+    { 59u, "op1_spec_a40.p0", 0, 99, 0, 0u, 0u, "" },
+    { 60u, "op1_spec_a41.p0", 0, 99, 0, 0u, 0u, "" },
+    { 61u, "op1_spec_a42.p0", 0, 99, 0, 0u, 0u, "" },
+    { 62u, "op1_spec_a43.p0", 0, 99, 0, 0u, 0u, "" },
+    { 63u, "op1_spec_a44.p0", 0, 99, 0, 0u, 0u, "" },
+    { 64u, "op1_spec_a45.p0", 0, 99, 0, 0u, 0u, "" },
+    { 65u, "op1_spec_a46.p0", 0, 99, 0, 0u, 0u, "" },
+    { 66u, "op1_spec_a47.p0", 0, 99, 0, 0u, 0u, "" },
+    { 67u, "op1_spec_a48.p0", 0, 99, 0, 0u, 0u, "" },
+    { 68u, "op1_spec_a49.p0", 0, 99, 0, 0u, 0u, "" },
+    { 69u, "op1_spec_a50.p0", 0, 99, 0, 0u, 0u, "" },
+    { 70u, "op1_spec_a51.p0", 0, 99, 0, 0u, 0u, "" },
+    { 71u, "op1_spec_a52.p0", 0, 99, 0, 0u, 0u, "" },
+    { 72u, "op1_spec_a53.p0", 0, 99, 0, 0u, 0u, "" },
+    { 73u, "op1_spec_a54.p0", 0, 99, 0, 0u, 0u, "" },
+    { 74u, "op1_spec_a55.p0", 0, 99, 0, 0u, 0u, "" },
+    { 75u, "op1_spec_a56.p0", 0, 99, 0, 0u, 0u, "" },
+    { 76u, "op1_spec_a57.p0", 0, 99, 0, 0u, 0u, "" },
+    { 77u, "op1_spec_a58.p0", 0, 99, 0, 0u, 0u, "" },
+    { 78u, "op1_spec_a59.p0", 0, 99, 0, 0u, 0u, "" },
+    { 79u, "op1_spec_a60.p0", 0, 99, 0, 0u, 0u, "" },
+    { 80u, "op1_spec_a61.p0", 0, 99, 0, 0u, 0u, "" },
+    { 81u, "op1_spec_a62.p0", 0, 99, 0, 0u, 0u, "" },
+    { 82u, "op1_spec_a63.p0", 0, 99, 0, 0u, 0u, "" },
+    { 83u, "op1_spec_a64.p0", 0, 99, 0, 0u, 0u, "" },
+    { 84u, "op1_spec_b1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 85u, "op1_spec_b2.p0", 0, 99, 45, 0u, 0u, "" },
+    { 86u, "op1_spec_b3.p0", 0, 99, 30, 0u, 0u, "" },
+    { 87u, "op1_spec_b4.p0", 0, 99, 15, 0u, 0u, "" },
+    { 88u, "op1_spec_b5.p0", 0, 99, 55, 0u, 0u, "" },
+    { 89u, "op1_spec_b6.p0", 0, 99, 40, 0u, 0u, "" },
+    { 90u, "op1_spec_b7.p0", 0, 99, 25, 0u, 0u, "" },
+    { 91u, "op1_spec_b8.p0", 0, 99, 12, 0u, 0u, "" },
+    { 92u, "op1_spec_b9.p0", 0, 99, 8, 0u, 0u, "" },
+    { 93u, "op1_spec_b10.p0", 0, 99, 5, 0u, 0u, "" },
+    { 94u, "op1_spec_b11.p0", 0, 99, 3, 0u, 0u, "" },
+    { 95u, "op1_spec_b12.p0", 0, 99, 2, 0u, 0u, "" },
+    { 96u, "op1_spec_b13.p0", 0, 99, 1, 0u, 0u, "" },
+    { 97u, "op1_spec_b14.p0", 0, 99, 0, 0u, 0u, "" },
+    { 98u, "op1_spec_b15.p0", 0, 99, 0, 0u, 0u, "" },
+    { 99u, "op1_spec_b16.p0", 0, 99, 0, 0u, 0u, "" },
+    { 100u, "op1_spec_b17.p0", 0, 99, 0, 0u, 0u, "" },
+    { 101u, "op1_spec_b18.p0", 0, 99, 0, 0u, 0u, "" },
+    { 102u, "op1_spec_b19.p0", 0, 99, 0, 0u, 0u, "" },
+    { 103u, "op1_spec_b20.p0", 0, 99, 0, 0u, 0u, "" },
+    { 104u, "op1_spec_b21.p0", 0, 99, 0, 0u, 0u, "" },
+    { 105u, "op1_spec_b22.p0", 0, 99, 0, 0u, 0u, "" },
+    { 106u, "op1_spec_b23.p0", 0, 99, 0, 0u, 0u, "" },
+    { 107u, "op1_spec_b24.p0", 0, 99, 0, 0u, 0u, "" },
+    { 108u, "op1_spec_b25.p0", 0, 99, 0, 0u, 0u, "" },
+    { 109u, "op1_spec_b26.p0", 0, 99, 0, 0u, 0u, "" },
+    { 110u, "op1_spec_b27.p0", 0, 99, 0, 0u, 0u, "" },
+    { 111u, "op1_spec_b28.p0", 0, 99, 0, 0u, 0u, "" },
+    { 112u, "op1_spec_b29.p0", 0, 99, 0, 0u, 0u, "" },
+    { 113u, "op1_spec_b30.p0", 0, 99, 0, 0u, 0u, "" },
+    { 114u, "op1_spec_b31.p0", 0, 99, 0, 0u, 0u, "" },
+    { 115u, "op1_spec_b32.p0", 0, 99, 0, 0u, 0u, "" },
+    { 116u, "op1_spec_b33.p0", 0, 99, 0, 0u, 0u, "" },
+    { 117u, "op1_spec_b34.p0", 0, 99, 0, 0u, 0u, "" },
+    { 118u, "op1_spec_b35.p0", 0, 99, 0, 0u, 0u, "" },
+    { 119u, "op1_spec_b36.p0", 0, 99, 0, 0u, 0u, "" },
+    { 120u, "op1_spec_b37.p0", 0, 99, 0, 0u, 0u, "" },
+    { 121u, "op1_spec_b38.p0", 0, 99, 0, 0u, 0u, "" },
+    { 122u, "op1_spec_b39.p0", 0, 99, 0, 0u, 0u, "" },
+    { 123u, "op1_spec_b40.p0", 0, 99, 0, 0u, 0u, "" },
+    { 124u, "op1_spec_b41.p0", 0, 99, 0, 0u, 0u, "" },
+    { 125u, "op1_spec_b42.p0", 0, 99, 0, 0u, 0u, "" },
+    { 126u, "op1_spec_b43.p0", 0, 99, 0, 0u, 0u, "" },
+    { 127u, "op1_spec_b44.p0", 0, 99, 0, 0u, 0u, "" },
+    { 128u, "op1_spec_b45.p0", 0, 99, 0, 0u, 0u, "" },
+    { 129u, "op1_spec_b46.p0", 0, 99, 0, 0u, 0u, "" },
+    { 130u, "op1_spec_b47.p0", 0, 99, 0, 0u, 0u, "" },
+    { 131u, "op1_spec_b48.p0", 0, 99, 0, 0u, 0u, "" },
+    { 132u, "op1_spec_b49.p0", 0, 99, 0, 0u, 0u, "" },
+    { 133u, "op1_spec_b50.p0", 0, 99, 0, 0u, 0u, "" },
+    { 134u, "op1_spec_b51.p0", 0, 99, 0, 0u, 0u, "" },
+    { 135u, "op1_spec_b52.p0", 0, 99, 0, 0u, 0u, "" },
+    { 136u, "op1_spec_b53.p0", 0, 99, 0, 0u, 0u, "" },
+    { 137u, "op1_spec_b54.p0", 0, 99, 0, 0u, 0u, "" },
+    { 138u, "op1_spec_b55.p0", 0, 99, 0, 0u, 0u, "" },
+    { 139u, "op1_spec_b56.p0", 0, 99, 0, 0u, 0u, "" },
+    { 140u, "op1_spec_b57.p0", 0, 99, 0, 0u, 0u, "" },
+    { 141u, "op1_spec_b58.p0", 0, 99, 0, 0u, 0u, "" },
+    { 142u, "op1_spec_b59.p0", 0, 99, 0, 0u, 0u, "" },
+    { 143u, "op1_spec_b60.p0", 0, 99, 0, 0u, 0u, "" },
+    { 144u, "op1_spec_b61.p0", 0, 99, 0, 0u, 0u, "" },
+    { 145u, "op1_spec_b62.p0", 0, 99, 0, 0u, 0u, "" },
+    { 146u, "op1_spec_b63.p0", 0, 99, 0, 0u, 0u, "" },
+    { 147u, "op1_spec_b64.p0", 0, 99, 0, 0u, 0u, "" },
+    { 148u, "op1_spec_morph.p0", 0, 99, 0, 0u, 0u, "" },
+    { 149u, "op1.eg.warm.p0", 0, 99, 0, 0u, 0u, "" },
+    { 150u, "attack.p0", 0, 99, 80, 0u, 0u, "" },
+    { 151u, "op1.eg.d1r.p0", 0, 99, 60, 0u, 0u, "" },
+    { 152u, "op1.eg.d1l.p0", 0, 99, 93, 0u, 0u, "" },
+    { 153u, "op1.eg.d2r.p0", 0, 99, 50, 0u, 0u, "" },
+    { 154u, "op1.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
+    { 155u, "release.p0", 0, 99, 80, 0u, 0u, "" },
+    { 156u, "op1.eg.mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 157u, "op1_trem_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 158u, "op1_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 159u, "op1_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 160u, "op1_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 161u, "op1_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 162u, "op1_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 163u, "op1_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 164u, "op1_trem_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 165u, "op1_trem_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 166u, "op1_fbenv_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 167u, "op1_fbenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 168u, "op1_fbenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 169u, "op1_fbenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 170u, "op1_fbenv_l1.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 171u, "op1_fbenv_l2.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 172u, "op1_fbenv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 173u, "op1_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 174u, "op1_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 175u, "op1_fbenv_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 176u, "op1_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 177u, "op1_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 178u, "op1_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 179u, "op1_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
+    { 180u, "op1_fblfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 181u, "op1_fblfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 182u, "op1_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 183u, "op1_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 184u, "op1_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 185u, "op1_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 186u, "op1_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 187u, "op1_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 188u, "op1_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
+    { 189u, "op1_dlfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 190u, "op1_dlfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 191u, "op1_dlfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 192u, "op1_dlfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 193u, "op1_dlfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 194u, "op1.velamp.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 195u, "op1.velfm.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 196u, "op1.velrate.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 197u, "op1_level.p0", 0, 99, 75, 0u, 0u, "" },
+    { 198u, "op1_feedback.p0", -32767, 32767, 0, 0u, 0u, "" },
+    { 199u, "op1_level_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 200u, "op1_level_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 201u, "op1_fb_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 202u, "op1_fb_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 203u, "op1_aenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 204u, "op1_aenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 205u, "op1_level_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 206u, "op1_fb_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 207u, "op1_aenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 208u, "op1_mute.p0", 0, 1, 0, 0u, 0u, "" },
+    { 209u, "op1_spec_env_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 210u, "op1_spec_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 211u, "op1_spec_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 212u, "op1_spec_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 213u, "op1_spec_env_l1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 214u, "op1_spec_env_l2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 215u, "op1_spec_env_l3.p0", 0, 99, 0, 0u, 0u, "" },
+    { 216u, "op1_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 217u, "op1_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
+    { 218u, "op1_spec_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 219u, "op1_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 220u, "op1_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 221u, "op1_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 222u, "op1_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 223u, "op1_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 224u, "op1_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 225u, "op1_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 226u, "op1_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 227u, "op1_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 228u, "op2_ratio.p0", 32768, 1048576, 65536, 0u, 0u, "" },
+    { 229u, "op2_detune.p0", -50, 50, 0, 0u, 0u, "" },
+    { 230u, "op2_fixed.p0", 0, 1, 0, 0u, 0u, "" },
+    { 231u, "op2_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
+    { 232u, "op2_sync_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 233u, "op2_sync_ratio.p0", 0, 1048576, 65536, 0u, 0u, "" },
+    { 234u, "op2_sync_width.p0", 0, 99, 0, 0u, 0u, "" },
+    { 235u, "op2_freq_env_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 236u, "op2_freq_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 237u, "op2_freq_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 238u, "op2_freq_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 239u, "op2_freq_env_l1.p0", 0, 65535, 4096, 0u, 0u, "" },
+    { 240u, "op2_freq_env_l2.p0", 0, 65535, 8192, 0u, 0u, "" },
+    { 241u, "op2_freq_env_l3.p0", 0, 65535, 2048, 0u, 0u, "" },
+    { 242u, "op2_freq_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 243u, "op2_freq_env_rell.p0", 0, 65535, 0, 0u, 0u, "" },
+    { 244u, "op2_freq_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 245u, "op2_waveform.p0", 0, 14, 0, 0u, 0u, "" },
+    { 246u, "op2_spec_range_a.p0", 0, 1, 0, 0u, 0u, "" },
+    { 247u, "op2_spec_range_b.p0", 0, 1, 0, 0u, 0u, "" },
+    { 248u, "op2_spec_a1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 249u, "op2_spec_a2.p0", 0, 99, 0, 0u, 0u, "" },
+    { 250u, "op2_spec_a3.p0", 0, 99, 0, 0u, 0u, "" },
+    { 251u, "op2_spec_a4.p0", 0, 99, 0, 0u, 0u, "" },
+    { 252u, "op2_spec_a5.p0", 0, 99, 0, 0u, 0u, "" },
+    { 253u, "op2_spec_a6.p0", 0, 99, 0, 0u, 0u, "" },
+    { 254u, "op2_spec_a7.p0", 0, 99, 0, 0u, 0u, "" },
+    { 255u, "op2_spec_a8.p0", 0, 99, 0, 0u, 0u, "" },
+    { 256u, "op2_spec_a9.p0", 0, 99, 0, 0u, 0u, "" },
+    { 257u, "op2_spec_a10.p0", 0, 99, 0, 0u, 0u, "" },
+    { 258u, "op2_spec_a11.p0", 0, 99, 0, 0u, 0u, "" },
+    { 259u, "op2_spec_a12.p0", 0, 99, 0, 0u, 0u, "" },
+    { 260u, "op2_spec_a13.p0", 0, 99, 0, 0u, 0u, "" },
+    { 261u, "op2_spec_a14.p0", 0, 99, 0, 0u, 0u, "" },
+    { 262u, "op2_spec_a15.p0", 0, 99, 0, 0u, 0u, "" },
+    { 263u, "op2_spec_a16.p0", 0, 99, 0, 0u, 0u, "" },
+    { 264u, "op2_spec_a17.p0", 0, 99, 0, 0u, 0u, "" },
+    { 265u, "op2_spec_a18.p0", 0, 99, 0, 0u, 0u, "" },
+    { 266u, "op2_spec_a19.p0", 0, 99, 0, 0u, 0u, "" },
+    { 267u, "op2_spec_a20.p0", 0, 99, 0, 0u, 0u, "" },
+    { 268u, "op2_spec_a21.p0", 0, 99, 0, 0u, 0u, "" },
+    { 269u, "op2_spec_a22.p0", 0, 99, 0, 0u, 0u, "" },
+    { 270u, "op2_spec_a23.p0", 0, 99, 0, 0u, 0u, "" },
+    { 271u, "op2_spec_a24.p0", 0, 99, 0, 0u, 0u, "" },
+    { 272u, "op2_spec_a25.p0", 0, 99, 0, 0u, 0u, "" },
+    { 273u, "op2_spec_a26.p0", 0, 99, 0, 0u, 0u, "" },
+    { 274u, "op2_spec_a27.p0", 0, 99, 0, 0u, 0u, "" },
+    { 275u, "op2_spec_a28.p0", 0, 99, 0, 0u, 0u, "" },
+    { 276u, "op2_spec_a29.p0", 0, 99, 0, 0u, 0u, "" },
+    { 277u, "op2_spec_a30.p0", 0, 99, 0, 0u, 0u, "" },
+    { 278u, "op2_spec_a31.p0", 0, 99, 0, 0u, 0u, "" },
+    { 279u, "op2_spec_a32.p0", 0, 99, 0, 0u, 0u, "" },
+    { 280u, "op2_spec_a33.p0", 0, 99, 0, 0u, 0u, "" },
+    { 281u, "op2_spec_a34.p0", 0, 99, 0, 0u, 0u, "" },
+    { 282u, "op2_spec_a35.p0", 0, 99, 0, 0u, 0u, "" },
+    { 283u, "op2_spec_a36.p0", 0, 99, 0, 0u, 0u, "" },
+    { 284u, "op2_spec_a37.p0", 0, 99, 0, 0u, 0u, "" },
+    { 285u, "op2_spec_a38.p0", 0, 99, 0, 0u, 0u, "" },
+    { 286u, "op2_spec_a39.p0", 0, 99, 0, 0u, 0u, "" },
+    { 287u, "op2_spec_a40.p0", 0, 99, 0, 0u, 0u, "" },
+    { 288u, "op2_spec_a41.p0", 0, 99, 0, 0u, 0u, "" },
+    { 289u, "op2_spec_a42.p0", 0, 99, 0, 0u, 0u, "" },
+    { 290u, "op2_spec_a43.p0", 0, 99, 0, 0u, 0u, "" },
+    { 291u, "op2_spec_a44.p0", 0, 99, 0, 0u, 0u, "" },
+    { 292u, "op2_spec_a45.p0", 0, 99, 0, 0u, 0u, "" },
+    { 293u, "op2_spec_a46.p0", 0, 99, 0, 0u, 0u, "" },
+    { 294u, "op2_spec_a47.p0", 0, 99, 0, 0u, 0u, "" },
+    { 295u, "op2_spec_a48.p0", 0, 99, 0, 0u, 0u, "" },
+    { 296u, "op2_spec_a49.p0", 0, 99, 0, 0u, 0u, "" },
+    { 297u, "op2_spec_a50.p0", 0, 99, 0, 0u, 0u, "" },
+    { 298u, "op2_spec_a51.p0", 0, 99, 0, 0u, 0u, "" },
+    { 299u, "op2_spec_a52.p0", 0, 99, 0, 0u, 0u, "" },
+    { 300u, "op2_spec_a53.p0", 0, 99, 0, 0u, 0u, "" },
+    { 301u, "op2_spec_a54.p0", 0, 99, 0, 0u, 0u, "" },
+    { 302u, "op2_spec_a55.p0", 0, 99, 0, 0u, 0u, "" },
+    { 303u, "op2_spec_a56.p0", 0, 99, 0, 0u, 0u, "" },
+    { 304u, "op2_spec_a57.p0", 0, 99, 0, 0u, 0u, "" },
+    { 305u, "op2_spec_a58.p0", 0, 99, 0, 0u, 0u, "" },
+    { 306u, "op2_spec_a59.p0", 0, 99, 0, 0u, 0u, "" },
+    { 307u, "op2_spec_a60.p0", 0, 99, 0, 0u, 0u, "" },
+    { 308u, "op2_spec_a61.p0", 0, 99, 0, 0u, 0u, "" },
+    { 309u, "op2_spec_a62.p0", 0, 99, 0, 0u, 0u, "" },
+    { 310u, "op2_spec_a63.p0", 0, 99, 0, 0u, 0u, "" },
+    { 311u, "op2_spec_a64.p0", 0, 99, 0, 0u, 0u, "" },
+    { 312u, "op2_spec_b1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 313u, "op2_spec_b2.p0", 0, 99, 45, 0u, 0u, "" },
+    { 314u, "op2_spec_b3.p0", 0, 99, 30, 0u, 0u, "" },
+    { 315u, "op2_spec_b4.p0", 0, 99, 15, 0u, 0u, "" },
+    { 316u, "op2_spec_b5.p0", 0, 99, 55, 0u, 0u, "" },
+    { 317u, "op2_spec_b6.p0", 0, 99, 40, 0u, 0u, "" },
+    { 318u, "op2_spec_b7.p0", 0, 99, 25, 0u, 0u, "" },
+    { 319u, "op2_spec_b8.p0", 0, 99, 12, 0u, 0u, "" },
+    { 320u, "op2_spec_b9.p0", 0, 99, 8, 0u, 0u, "" },
+    { 321u, "op2_spec_b10.p0", 0, 99, 5, 0u, 0u, "" },
+    { 322u, "op2_spec_b11.p0", 0, 99, 3, 0u, 0u, "" },
+    { 323u, "op2_spec_b12.p0", 0, 99, 2, 0u, 0u, "" },
+    { 324u, "op2_spec_b13.p0", 0, 99, 1, 0u, 0u, "" },
+    { 325u, "op2_spec_b14.p0", 0, 99, 0, 0u, 0u, "" },
+    { 326u, "op2_spec_b15.p0", 0, 99, 0, 0u, 0u, "" },
+    { 327u, "op2_spec_b16.p0", 0, 99, 0, 0u, 0u, "" },
+    { 328u, "op2_spec_b17.p0", 0, 99, 0, 0u, 0u, "" },
+    { 329u, "op2_spec_b18.p0", 0, 99, 0, 0u, 0u, "" },
+    { 330u, "op2_spec_b19.p0", 0, 99, 0, 0u, 0u, "" },
+    { 331u, "op2_spec_b20.p0", 0, 99, 0, 0u, 0u, "" },
+    { 332u, "op2_spec_b21.p0", 0, 99, 0, 0u, 0u, "" },
+    { 333u, "op2_spec_b22.p0", 0, 99, 0, 0u, 0u, "" },
+    { 334u, "op2_spec_b23.p0", 0, 99, 0, 0u, 0u, "" },
+    { 335u, "op2_spec_b24.p0", 0, 99, 0, 0u, 0u, "" },
+    { 336u, "op2_spec_b25.p0", 0, 99, 0, 0u, 0u, "" },
+    { 337u, "op2_spec_b26.p0", 0, 99, 0, 0u, 0u, "" },
+    { 338u, "op2_spec_b27.p0", 0, 99, 0, 0u, 0u, "" },
+    { 339u, "op2_spec_b28.p0", 0, 99, 0, 0u, 0u, "" },
+    { 340u, "op2_spec_b29.p0", 0, 99, 0, 0u, 0u, "" },
+    { 341u, "op2_spec_b30.p0", 0, 99, 0, 0u, 0u, "" },
+    { 342u, "op2_spec_b31.p0", 0, 99, 0, 0u, 0u, "" },
+    { 343u, "op2_spec_b32.p0", 0, 99, 0, 0u, 0u, "" },
+    { 344u, "op2_spec_b33.p0", 0, 99, 0, 0u, 0u, "" },
+    { 345u, "op2_spec_b34.p0", 0, 99, 0, 0u, 0u, "" },
+    { 346u, "op2_spec_b35.p0", 0, 99, 0, 0u, 0u, "" },
+    { 347u, "op2_spec_b36.p0", 0, 99, 0, 0u, 0u, "" },
+    { 348u, "op2_spec_b37.p0", 0, 99, 0, 0u, 0u, "" },
+    { 349u, "op2_spec_b38.p0", 0, 99, 0, 0u, 0u, "" },
+    { 350u, "op2_spec_b39.p0", 0, 99, 0, 0u, 0u, "" },
+    { 351u, "op2_spec_b40.p0", 0, 99, 0, 0u, 0u, "" },
+    { 352u, "op2_spec_b41.p0", 0, 99, 0, 0u, 0u, "" },
+    { 353u, "op2_spec_b42.p0", 0, 99, 0, 0u, 0u, "" },
+    { 354u, "op2_spec_b43.p0", 0, 99, 0, 0u, 0u, "" },
+    { 355u, "op2_spec_b44.p0", 0, 99, 0, 0u, 0u, "" },
+    { 356u, "op2_spec_b45.p0", 0, 99, 0, 0u, 0u, "" },
+    { 357u, "op2_spec_b46.p0", 0, 99, 0, 0u, 0u, "" },
+    { 358u, "op2_spec_b47.p0", 0, 99, 0, 0u, 0u, "" },
+    { 359u, "op2_spec_b48.p0", 0, 99, 0, 0u, 0u, "" },
+    { 360u, "op2_spec_b49.p0", 0, 99, 0, 0u, 0u, "" },
+    { 361u, "op2_spec_b50.p0", 0, 99, 0, 0u, 0u, "" },
+    { 362u, "op2_spec_b51.p0", 0, 99, 0, 0u, 0u, "" },
+    { 363u, "op2_spec_b52.p0", 0, 99, 0, 0u, 0u, "" },
+    { 364u, "op2_spec_b53.p0", 0, 99, 0, 0u, 0u, "" },
+    { 365u, "op2_spec_b54.p0", 0, 99, 0, 0u, 0u, "" },
+    { 366u, "op2_spec_b55.p0", 0, 99, 0, 0u, 0u, "" },
+    { 367u, "op2_spec_b56.p0", 0, 99, 0, 0u, 0u, "" },
+    { 368u, "op2_spec_b57.p0", 0, 99, 0, 0u, 0u, "" },
+    { 369u, "op2_spec_b58.p0", 0, 99, 0, 0u, 0u, "" },
+    { 370u, "op2_spec_b59.p0", 0, 99, 0, 0u, 0u, "" },
+    { 371u, "op2_spec_b60.p0", 0, 99, 0, 0u, 0u, "" },
+    { 372u, "op2_spec_b61.p0", 0, 99, 0, 0u, 0u, "" },
+    { 373u, "op2_spec_b62.p0", 0, 99, 0, 0u, 0u, "" },
+    { 374u, "op2_spec_b63.p0", 0, 99, 0, 0u, 0u, "" },
+    { 375u, "op2_spec_b64.p0", 0, 99, 0, 0u, 0u, "" },
+    { 376u, "op2_spec_morph.p0", 0, 99, 0, 0u, 0u, "" },
+    { 377u, "op2.eg.warm.p0", 0, 99, 0, 0u, 0u, "" },
+    { 378u, "op2.eg.surge.p0", 0, 99, 80, 0u, 0u, "" },
+    { 379u, "op2.eg.d1r.p0", 0, 99, 60, 0u, 0u, "" },
+    { 380u, "op2.eg.d1l.p0", 0, 99, 93, 0u, 0u, "" },
+    { 381u, "op2.eg.d2r.p0", 0, 99, 50, 0u, 0u, "" },
+    { 382u, "op2.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
+    { 383u, "op2.eg.rel.p0", 0, 99, 80, 0u, 0u, "" },
+    { 384u, "op2.eg.mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 385u, "op2_trem_rate.p0", 0, 20000000, 447392, 1u, 0u, "" },
+    { 386u, "op2_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 387u, "op2_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 388u, "op2_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 389u, "op2_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 390u, "op2_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 391u, "op2_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 392u, "op2_trem_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 393u, "op2_trem_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 394u, "op2_fbenv_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 395u, "op2_fbenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 396u, "op2_fbenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 397u, "op2_fbenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 398u, "op2_fbenv_l1.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 399u, "op2_fbenv_l2.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 400u, "op2_fbenv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 401u, "op2_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 402u, "op2_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 403u, "op2_fbenv_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 404u, "op2_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 405u, "op2_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 406u, "op2_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 407u, "op2_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
+    { 408u, "op2_fblfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 409u, "op2_fblfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 410u, "op2_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 411u, "op2_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 412u, "op2_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 413u, "op2_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 414u, "op2_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 415u, "op2_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 416u, "op2_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
+    { 417u, "op2_dlfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 418u, "op2_dlfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 419u, "op2_dlfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 420u, "op2_dlfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 421u, "op2_dlfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 422u, "op2.velamp.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 423u, "op2.velfm.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 424u, "op2.velrate.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 425u, "op2_level.p0", 0, 99, 85, 0u, 0u, "" },
+    { 426u, "op2_feedback.p0", -32767, 32767, 0, 0u, 0u, "" },
+    { 427u, "op2_level_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 428u, "op2_level_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 429u, "op2_fb_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 430u, "op2_fb_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 431u, "op2_aenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 432u, "op2_aenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 433u, "op2_level_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 434u, "op2_fb_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 435u, "op2_aenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 436u, "op2_mute.p0", 0, 1, 0, 0u, 0u, "" },
+    { 437u, "op2_spec_env_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 438u, "op2_spec_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 439u, "op2_spec_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 440u, "op2_spec_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 441u, "op2_spec_env_l1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 442u, "op2_spec_env_l2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 443u, "op2_spec_env_l3.p0", 0, 99, 0, 0u, 0u, "" },
+    { 444u, "op2_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 445u, "op2_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
+    { 446u, "op2_spec_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 447u, "op2_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 448u, "op2_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 449u, "op2_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 450u, "op2_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 451u, "op2_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 452u, "op2_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 453u, "op2_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 454u, "op2_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 455u, "op2_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 456u, "op3_ratio.p0", 32768, 1048576, 196608, 0u, 0u, "" },
+    { 457u, "op3_detune.p0", -50, 50, 0, 0u, 0u, "" },
+    { 458u, "op3_fixed.p0", 0, 1, 0, 0u, 0u, "" },
+    { 459u, "op3_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
+    { 460u, "op3_sync_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 461u, "op3_sync_ratio.p0", 0, 1048576, 65536, 0u, 0u, "" },
+    { 462u, "op3_sync_width.p0", 0, 99, 0, 0u, 0u, "" },
+    { 463u, "op3_freq_env_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 464u, "op3_freq_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 465u, "op3_freq_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 466u, "op3_freq_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 467u, "op3_freq_env_l1.p0", 0, 65535, 4096, 0u, 0u, "" },
+    { 468u, "op3_freq_env_l2.p0", 0, 65535, 8192, 0u, 0u, "" },
+    { 469u, "op3_freq_env_l3.p0", 0, 65535, 2048, 0u, 0u, "" },
+    { 470u, "op3_freq_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 471u, "op3_freq_env_rell.p0", 0, 65535, 0, 0u, 0u, "" },
+    { 472u, "op3_freq_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 473u, "op3_waveform.p0", 0, 14, 0, 0u, 0u, "" },
+    { 474u, "op3_spec_range_a.p0", 0, 1, 0, 0u, 0u, "" },
+    { 475u, "op3_spec_range_b.p0", 0, 1, 0, 0u, 0u, "" },
+    { 476u, "op3_spec_a1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 477u, "op3_spec_a2.p0", 0, 99, 0, 0u, 0u, "" },
+    { 478u, "op3_spec_a3.p0", 0, 99, 0, 0u, 0u, "" },
+    { 479u, "op3_spec_a4.p0", 0, 99, 0, 0u, 0u, "" },
+    { 480u, "op3_spec_a5.p0", 0, 99, 0, 0u, 0u, "" },
+    { 481u, "op3_spec_a6.p0", 0, 99, 0, 0u, 0u, "" },
+    { 482u, "op3_spec_a7.p0", 0, 99, 0, 0u, 0u, "" },
+    { 483u, "op3_spec_a8.p0", 0, 99, 0, 0u, 0u, "" },
+    { 484u, "op3_spec_a9.p0", 0, 99, 0, 0u, 0u, "" },
+    { 485u, "op3_spec_a10.p0", 0, 99, 0, 0u, 0u, "" },
+    { 486u, "op3_spec_a11.p0", 0, 99, 0, 0u, 0u, "" },
+    { 487u, "op3_spec_a12.p0", 0, 99, 0, 0u, 0u, "" },
+    { 488u, "op3_spec_a13.p0", 0, 99, 0, 0u, 0u, "" },
+    { 489u, "op3_spec_a14.p0", 0, 99, 0, 0u, 0u, "" },
+    { 490u, "op3_spec_a15.p0", 0, 99, 0, 0u, 0u, "" },
+    { 491u, "op3_spec_a16.p0", 0, 99, 0, 0u, 0u, "" },
+    { 492u, "op3_spec_a17.p0", 0, 99, 0, 0u, 0u, "" },
+    { 493u, "op3_spec_a18.p0", 0, 99, 0, 0u, 0u, "" },
+    { 494u, "op3_spec_a19.p0", 0, 99, 0, 0u, 0u, "" },
+    { 495u, "op3_spec_a20.p0", 0, 99, 0, 0u, 0u, "" },
+    { 496u, "op3_spec_a21.p0", 0, 99, 0, 0u, 0u, "" },
+    { 497u, "op3_spec_a22.p0", 0, 99, 0, 0u, 0u, "" },
+    { 498u, "op3_spec_a23.p0", 0, 99, 0, 0u, 0u, "" },
+    { 499u, "op3_spec_a24.p0", 0, 99, 0, 0u, 0u, "" },
+    { 500u, "op3_spec_a25.p0", 0, 99, 0, 0u, 0u, "" },
+    { 501u, "op3_spec_a26.p0", 0, 99, 0, 0u, 0u, "" },
+    { 502u, "op3_spec_a27.p0", 0, 99, 0, 0u, 0u, "" },
+    { 503u, "op3_spec_a28.p0", 0, 99, 0, 0u, 0u, "" },
+    { 504u, "op3_spec_a29.p0", 0, 99, 0, 0u, 0u, "" },
+    { 505u, "op3_spec_a30.p0", 0, 99, 0, 0u, 0u, "" },
+    { 506u, "op3_spec_a31.p0", 0, 99, 0, 0u, 0u, "" },
+    { 507u, "op3_spec_a32.p0", 0, 99, 0, 0u, 0u, "" },
+    { 508u, "op3_spec_a33.p0", 0, 99, 0, 0u, 0u, "" },
+    { 509u, "op3_spec_a34.p0", 0, 99, 0, 0u, 0u, "" },
+    { 510u, "op3_spec_a35.p0", 0, 99, 0, 0u, 0u, "" },
+    { 511u, "op3_spec_a36.p0", 0, 99, 0, 0u, 0u, "" },
+    { 512u, "op3_spec_a37.p0", 0, 99, 0, 0u, 0u, "" },
+    { 513u, "op3_spec_a38.p0", 0, 99, 0, 0u, 0u, "" },
+    { 514u, "op3_spec_a39.p0", 0, 99, 0, 0u, 0u, "" },
+    { 515u, "op3_spec_a40.p0", 0, 99, 0, 0u, 0u, "" },
+    { 516u, "op3_spec_a41.p0", 0, 99, 0, 0u, 0u, "" },
+    { 517u, "op3_spec_a42.p0", 0, 99, 0, 0u, 0u, "" },
+    { 518u, "op3_spec_a43.p0", 0, 99, 0, 0u, 0u, "" },
+    { 519u, "op3_spec_a44.p0", 0, 99, 0, 0u, 0u, "" },
+    { 520u, "op3_spec_a45.p0", 0, 99, 0, 0u, 0u, "" },
+    { 521u, "op3_spec_a46.p0", 0, 99, 0, 0u, 0u, "" },
+    { 522u, "op3_spec_a47.p0", 0, 99, 0, 0u, 0u, "" },
+    { 523u, "op3_spec_a48.p0", 0, 99, 0, 0u, 0u, "" },
+    { 524u, "op3_spec_a49.p0", 0, 99, 0, 0u, 0u, "" },
+    { 525u, "op3_spec_a50.p0", 0, 99, 0, 0u, 0u, "" },
+    { 526u, "op3_spec_a51.p0", 0, 99, 0, 0u, 0u, "" },
+    { 527u, "op3_spec_a52.p0", 0, 99, 0, 0u, 0u, "" },
+    { 528u, "op3_spec_a53.p0", 0, 99, 0, 0u, 0u, "" },
+    { 529u, "op3_spec_a54.p0", 0, 99, 0, 0u, 0u, "" },
+    { 530u, "op3_spec_a55.p0", 0, 99, 0, 0u, 0u, "" },
+    { 531u, "op3_spec_a56.p0", 0, 99, 0, 0u, 0u, "" },
+    { 532u, "op3_spec_a57.p0", 0, 99, 0, 0u, 0u, "" },
+    { 533u, "op3_spec_a58.p0", 0, 99, 0, 0u, 0u, "" },
+    { 534u, "op3_spec_a59.p0", 0, 99, 0, 0u, 0u, "" },
+    { 535u, "op3_spec_a60.p0", 0, 99, 0, 0u, 0u, "" },
+    { 536u, "op3_spec_a61.p0", 0, 99, 0, 0u, 0u, "" },
+    { 537u, "op3_spec_a62.p0", 0, 99, 0, 0u, 0u, "" },
+    { 538u, "op3_spec_a63.p0", 0, 99, 0, 0u, 0u, "" },
+    { 539u, "op3_spec_a64.p0", 0, 99, 0, 0u, 0u, "" },
+    { 540u, "op3_spec_b1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 541u, "op3_spec_b2.p0", 0, 99, 45, 0u, 0u, "" },
+    { 542u, "op3_spec_b3.p0", 0, 99, 30, 0u, 0u, "" },
+    { 543u, "op3_spec_b4.p0", 0, 99, 15, 0u, 0u, "" },
+    { 544u, "op3_spec_b5.p0", 0, 99, 55, 0u, 0u, "" },
+    { 545u, "op3_spec_b6.p0", 0, 99, 40, 0u, 0u, "" },
+    { 546u, "op3_spec_b7.p0", 0, 99, 25, 0u, 0u, "" },
+    { 547u, "op3_spec_b8.p0", 0, 99, 12, 0u, 0u, "" },
+    { 548u, "op3_spec_b9.p0", 0, 99, 8, 0u, 0u, "" },
+    { 549u, "op3_spec_b10.p0", 0, 99, 5, 0u, 0u, "" },
+    { 550u, "op3_spec_b11.p0", 0, 99, 3, 0u, 0u, "" },
+    { 551u, "op3_spec_b12.p0", 0, 99, 2, 0u, 0u, "" },
+    { 552u, "op3_spec_b13.p0", 0, 99, 1, 0u, 0u, "" },
+    { 553u, "op3_spec_b14.p0", 0, 99, 0, 0u, 0u, "" },
+    { 554u, "op3_spec_b15.p0", 0, 99, 0, 0u, 0u, "" },
+    { 555u, "op3_spec_b16.p0", 0, 99, 0, 0u, 0u, "" },
+    { 556u, "op3_spec_b17.p0", 0, 99, 0, 0u, 0u, "" },
+    { 557u, "op3_spec_b18.p0", 0, 99, 0, 0u, 0u, "" },
+    { 558u, "op3_spec_b19.p0", 0, 99, 0, 0u, 0u, "" },
+    { 559u, "op3_spec_b20.p0", 0, 99, 0, 0u, 0u, "" },
+    { 560u, "op3_spec_b21.p0", 0, 99, 0, 0u, 0u, "" },
+    { 561u, "op3_spec_b22.p0", 0, 99, 0, 0u, 0u, "" },
+    { 562u, "op3_spec_b23.p0", 0, 99, 0, 0u, 0u, "" },
+    { 563u, "op3_spec_b24.p0", 0, 99, 0, 0u, 0u, "" },
+    { 564u, "op3_spec_b25.p0", 0, 99, 0, 0u, 0u, "" },
+    { 565u, "op3_spec_b26.p0", 0, 99, 0, 0u, 0u, "" },
+    { 566u, "op3_spec_b27.p0", 0, 99, 0, 0u, 0u, "" },
+    { 567u, "op3_spec_b28.p0", 0, 99, 0, 0u, 0u, "" },
+    { 568u, "op3_spec_b29.p0", 0, 99, 0, 0u, 0u, "" },
+    { 569u, "op3_spec_b30.p0", 0, 99, 0, 0u, 0u, "" },
+    { 570u, "op3_spec_b31.p0", 0, 99, 0, 0u, 0u, "" },
+    { 571u, "op3_spec_b32.p0", 0, 99, 0, 0u, 0u, "" },
+    { 572u, "op3_spec_b33.p0", 0, 99, 0, 0u, 0u, "" },
+    { 573u, "op3_spec_b34.p0", 0, 99, 0, 0u, 0u, "" },
+    { 574u, "op3_spec_b35.p0", 0, 99, 0, 0u, 0u, "" },
+    { 575u, "op3_spec_b36.p0", 0, 99, 0, 0u, 0u, "" },
+    { 576u, "op3_spec_b37.p0", 0, 99, 0, 0u, 0u, "" },
+    { 577u, "op3_spec_b38.p0", 0, 99, 0, 0u, 0u, "" },
+    { 578u, "op3_spec_b39.p0", 0, 99, 0, 0u, 0u, "" },
+    { 579u, "op3_spec_b40.p0", 0, 99, 0, 0u, 0u, "" },
+    { 580u, "op3_spec_b41.p0", 0, 99, 0, 0u, 0u, "" },
+    { 581u, "op3_spec_b42.p0", 0, 99, 0, 0u, 0u, "" },
+    { 582u, "op3_spec_b43.p0", 0, 99, 0, 0u, 0u, "" },
+    { 583u, "op3_spec_b44.p0", 0, 99, 0, 0u, 0u, "" },
+    { 584u, "op3_spec_b45.p0", 0, 99, 0, 0u, 0u, "" },
+    { 585u, "op3_spec_b46.p0", 0, 99, 0, 0u, 0u, "" },
+    { 586u, "op3_spec_b47.p0", 0, 99, 0, 0u, 0u, "" },
+    { 587u, "op3_spec_b48.p0", 0, 99, 0, 0u, 0u, "" },
+    { 588u, "op3_spec_b49.p0", 0, 99, 0, 0u, 0u, "" },
+    { 589u, "op3_spec_b50.p0", 0, 99, 0, 0u, 0u, "" },
+    { 590u, "op3_spec_b51.p0", 0, 99, 0, 0u, 0u, "" },
+    { 591u, "op3_spec_b52.p0", 0, 99, 0, 0u, 0u, "" },
+    { 592u, "op3_spec_b53.p0", 0, 99, 0, 0u, 0u, "" },
+    { 593u, "op3_spec_b54.p0", 0, 99, 0, 0u, 0u, "" },
+    { 594u, "op3_spec_b55.p0", 0, 99, 0, 0u, 0u, "" },
+    { 595u, "op3_spec_b56.p0", 0, 99, 0, 0u, 0u, "" },
+    { 596u, "op3_spec_b57.p0", 0, 99, 0, 0u, 0u, "" },
+    { 597u, "op3_spec_b58.p0", 0, 99, 0, 0u, 0u, "" },
+    { 598u, "op3_spec_b59.p0", 0, 99, 0, 0u, 0u, "" },
+    { 599u, "op3_spec_b60.p0", 0, 99, 0, 0u, 0u, "" },
+    { 600u, "op3_spec_b61.p0", 0, 99, 0, 0u, 0u, "" },
+    { 601u, "op3_spec_b62.p0", 0, 99, 0, 0u, 0u, "" },
+    { 602u, "op3_spec_b63.p0", 0, 99, 0, 0u, 0u, "" },
+    { 603u, "op3_spec_b64.p0", 0, 99, 0, 0u, 0u, "" },
+    { 604u, "op3_spec_morph.p0", 0, 99, 0, 0u, 0u, "" },
+    { 605u, "op3.eg.warm.p0", 0, 99, 0, 0u, 0u, "" },
+    { 606u, "op3.eg.surge.p0", 0, 99, 80, 0u, 0u, "" },
+    { 607u, "op3.eg.d1r.p0", 0, 99, 60, 0u, 0u, "" },
+    { 608u, "op3.eg.d1l.p0", 0, 99, 93, 0u, 0u, "" },
+    { 609u, "op3.eg.d2r.p0", 0, 99, 50, 0u, 0u, "" },
+    { 610u, "op3.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
+    { 611u, "op3.eg.rel.p0", 0, 99, 80, 0u, 0u, "" },
+    { 612u, "op3.eg.mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 613u, "op3_trem_rate.p0", 0, 20000000, 292174, 1u, 0u, "" },
+    { 614u, "op3_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 615u, "op3_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 616u, "op3_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 617u, "op3_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 618u, "op3_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 619u, "op3_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 620u, "op3_trem_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 621u, "op3_trem_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 622u, "op3_fbenv_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 623u, "op3_fbenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 624u, "op3_fbenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 625u, "op3_fbenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 626u, "op3_fbenv_l1.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 627u, "op3_fbenv_l2.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 628u, "op3_fbenv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 629u, "op3_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 630u, "op3_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 631u, "op3_fbenv_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 632u, "op3_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 633u, "op3_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 634u, "op3_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 635u, "op3_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
+    { 636u, "op3_fblfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 637u, "op3_fblfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 638u, "op3_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 639u, "op3_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 640u, "op3_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 641u, "op3_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 642u, "op3_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 643u, "op3_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 644u, "op3_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
+    { 645u, "op3_dlfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 646u, "op3_dlfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 647u, "op3_dlfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 648u, "op3_dlfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 649u, "op3_dlfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 650u, "op3.velamp.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 651u, "op3.velfm.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 652u, "op3.velrate.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 653u, "op3_level.p0", 0, 99, 70, 0u, 0u, "" },
+    { 654u, "op3_feedback.p0", -32767, 32767, 0, 0u, 0u, "" },
+    { 655u, "op3_level_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 656u, "op3_level_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 657u, "op3_fb_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 658u, "op3_fb_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 659u, "op3_aenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 660u, "op3_aenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 661u, "op3_level_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 662u, "op3_fb_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 663u, "op3_aenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 664u, "op3_mute.p0", 0, 1, 0, 0u, 0u, "" },
+    { 665u, "op3_spec_env_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 666u, "op3_spec_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 667u, "op3_spec_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 668u, "op3_spec_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 669u, "op3_spec_env_l1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 670u, "op3_spec_env_l2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 671u, "op3_spec_env_l3.p0", 0, 99, 0, 0u, 0u, "" },
+    { 672u, "op3_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 673u, "op3_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
+    { 674u, "op3_spec_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 675u, "op3_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 676u, "op3_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 677u, "op3_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 678u, "op3_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 679u, "op3_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 680u, "op3_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 681u, "op3_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 682u, "op3_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 683u, "op3_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 684u, "op4_ratio.p0", 32768, 1048576, 131072, 0u, 0u, "" },
+    { 685u, "op4_detune.p0", -50, 50, 0, 0u, 0u, "" },
+    { 686u, "op4_fixed.p0", 0, 1, 0, 0u, 0u, "" },
+    { 687u, "op4_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
+    { 688u, "op4_sync_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 689u, "op4_sync_ratio.p0", 0, 1048576, 65536, 0u, 0u, "" },
+    { 690u, "op4_sync_width.p0", 0, 99, 0, 0u, 0u, "" },
+    { 691u, "op4_freq_env_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 692u, "op4_freq_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 693u, "op4_freq_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 694u, "op4_freq_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 695u, "op4_freq_env_l1.p0", 0, 65535, 4096, 0u, 0u, "" },
+    { 696u, "op4_freq_env_l2.p0", 0, 65535, 8192, 0u, 0u, "" },
+    { 697u, "op4_freq_env_l3.p0", 0, 65535, 2048, 0u, 0u, "" },
+    { 698u, "op4_freq_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 699u, "op4_freq_env_rell.p0", 0, 65535, 0, 0u, 0u, "" },
+    { 700u, "op4_freq_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 701u, "op4_waveform.p0", 0, 14, 0, 0u, 0u, "" },
+    { 702u, "op4_spec_range_a.p0", 0, 1, 0, 0u, 0u, "" },
+    { 703u, "op4_spec_range_b.p0", 0, 1, 0, 0u, 0u, "" },
+    { 704u, "op4_spec_a1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 705u, "op4_spec_a2.p0", 0, 99, 0, 0u, 0u, "" },
+    { 706u, "op4_spec_a3.p0", 0, 99, 0, 0u, 0u, "" },
+    { 707u, "op4_spec_a4.p0", 0, 99, 0, 0u, 0u, "" },
+    { 708u, "op4_spec_a5.p0", 0, 99, 0, 0u, 0u, "" },
+    { 709u, "op4_spec_a6.p0", 0, 99, 0, 0u, 0u, "" },
+    { 710u, "op4_spec_a7.p0", 0, 99, 0, 0u, 0u, "" },
+    { 711u, "op4_spec_a8.p0", 0, 99, 0, 0u, 0u, "" },
+    { 712u, "op4_spec_a9.p0", 0, 99, 0, 0u, 0u, "" },
+    { 713u, "op4_spec_a10.p0", 0, 99, 0, 0u, 0u, "" },
+    { 714u, "op4_spec_a11.p0", 0, 99, 0, 0u, 0u, "" },
+    { 715u, "op4_spec_a12.p0", 0, 99, 0, 0u, 0u, "" },
+    { 716u, "op4_spec_a13.p0", 0, 99, 0, 0u, 0u, "" },
+    { 717u, "op4_spec_a14.p0", 0, 99, 0, 0u, 0u, "" },
+    { 718u, "op4_spec_a15.p0", 0, 99, 0, 0u, 0u, "" },
+    { 719u, "op4_spec_a16.p0", 0, 99, 0, 0u, 0u, "" },
+    { 720u, "op4_spec_a17.p0", 0, 99, 0, 0u, 0u, "" },
+    { 721u, "op4_spec_a18.p0", 0, 99, 0, 0u, 0u, "" },
+    { 722u, "op4_spec_a19.p0", 0, 99, 0, 0u, 0u, "" },
+    { 723u, "op4_spec_a20.p0", 0, 99, 0, 0u, 0u, "" },
+    { 724u, "op4_spec_a21.p0", 0, 99, 0, 0u, 0u, "" },
+    { 725u, "op4_spec_a22.p0", 0, 99, 0, 0u, 0u, "" },
+    { 726u, "op4_spec_a23.p0", 0, 99, 0, 0u, 0u, "" },
+    { 727u, "op4_spec_a24.p0", 0, 99, 0, 0u, 0u, "" },
+    { 728u, "op4_spec_a25.p0", 0, 99, 0, 0u, 0u, "" },
+    { 729u, "op4_spec_a26.p0", 0, 99, 0, 0u, 0u, "" },
+    { 730u, "op4_spec_a27.p0", 0, 99, 0, 0u, 0u, "" },
+    { 731u, "op4_spec_a28.p0", 0, 99, 0, 0u, 0u, "" },
+    { 732u, "op4_spec_a29.p0", 0, 99, 0, 0u, 0u, "" },
+    { 733u, "op4_spec_a30.p0", 0, 99, 0, 0u, 0u, "" },
+    { 734u, "op4_spec_a31.p0", 0, 99, 0, 0u, 0u, "" },
+    { 735u, "op4_spec_a32.p0", 0, 99, 0, 0u, 0u, "" },
+    { 736u, "op4_spec_a33.p0", 0, 99, 0, 0u, 0u, "" },
+    { 737u, "op4_spec_a34.p0", 0, 99, 0, 0u, 0u, "" },
+    { 738u, "op4_spec_a35.p0", 0, 99, 0, 0u, 0u, "" },
+    { 739u, "op4_spec_a36.p0", 0, 99, 0, 0u, 0u, "" },
+    { 740u, "op4_spec_a37.p0", 0, 99, 0, 0u, 0u, "" },
+    { 741u, "op4_spec_a38.p0", 0, 99, 0, 0u, 0u, "" },
+    { 742u, "op4_spec_a39.p0", 0, 99, 0, 0u, 0u, "" },
+    { 743u, "op4_spec_a40.p0", 0, 99, 0, 0u, 0u, "" },
+    { 744u, "op4_spec_a41.p0", 0, 99, 0, 0u, 0u, "" },
+    { 745u, "op4_spec_a42.p0", 0, 99, 0, 0u, 0u, "" },
+    { 746u, "op4_spec_a43.p0", 0, 99, 0, 0u, 0u, "" },
+    { 747u, "op4_spec_a44.p0", 0, 99, 0, 0u, 0u, "" },
+    { 748u, "op4_spec_a45.p0", 0, 99, 0, 0u, 0u, "" },
+    { 749u, "op4_spec_a46.p0", 0, 99, 0, 0u, 0u, "" },
+    { 750u, "op4_spec_a47.p0", 0, 99, 0, 0u, 0u, "" },
+    { 751u, "op4_spec_a48.p0", 0, 99, 0, 0u, 0u, "" },
+    { 752u, "op4_spec_a49.p0", 0, 99, 0, 0u, 0u, "" },
+    { 753u, "op4_spec_a50.p0", 0, 99, 0, 0u, 0u, "" },
+    { 754u, "op4_spec_a51.p0", 0, 99, 0, 0u, 0u, "" },
+    { 755u, "op4_spec_a52.p0", 0, 99, 0, 0u, 0u, "" },
+    { 756u, "op4_spec_a53.p0", 0, 99, 0, 0u, 0u, "" },
+    { 757u, "op4_spec_a54.p0", 0, 99, 0, 0u, 0u, "" },
+    { 758u, "op4_spec_a55.p0", 0, 99, 0, 0u, 0u, "" },
+    { 759u, "op4_spec_a56.p0", 0, 99, 0, 0u, 0u, "" },
+    { 760u, "op4_spec_a57.p0", 0, 99, 0, 0u, 0u, "" },
+    { 761u, "op4_spec_a58.p0", 0, 99, 0, 0u, 0u, "" },
+    { 762u, "op4_spec_a59.p0", 0, 99, 0, 0u, 0u, "" },
+    { 763u, "op4_spec_a60.p0", 0, 99, 0, 0u, 0u, "" },
+    { 764u, "op4_spec_a61.p0", 0, 99, 0, 0u, 0u, "" },
+    { 765u, "op4_spec_a62.p0", 0, 99, 0, 0u, 0u, "" },
+    { 766u, "op4_spec_a63.p0", 0, 99, 0, 0u, 0u, "" },
+    { 767u, "op4_spec_a64.p0", 0, 99, 0, 0u, 0u, "" },
+    { 768u, "op4_spec_b1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 769u, "op4_spec_b2.p0", 0, 99, 45, 0u, 0u, "" },
+    { 770u, "op4_spec_b3.p0", 0, 99, 30, 0u, 0u, "" },
+    { 771u, "op4_spec_b4.p0", 0, 99, 15, 0u, 0u, "" },
+    { 772u, "op4_spec_b5.p0", 0, 99, 55, 0u, 0u, "" },
+    { 773u, "op4_spec_b6.p0", 0, 99, 40, 0u, 0u, "" },
+    { 774u, "op4_spec_b7.p0", 0, 99, 25, 0u, 0u, "" },
+    { 775u, "op4_spec_b8.p0", 0, 99, 12, 0u, 0u, "" },
+    { 776u, "op4_spec_b9.p0", 0, 99, 8, 0u, 0u, "" },
+    { 777u, "op4_spec_b10.p0", 0, 99, 5, 0u, 0u, "" },
+    { 778u, "op4_spec_b11.p0", 0, 99, 3, 0u, 0u, "" },
+    { 779u, "op4_spec_b12.p0", 0, 99, 2, 0u, 0u, "" },
+    { 780u, "op4_spec_b13.p0", 0, 99, 1, 0u, 0u, "" },
+    { 781u, "op4_spec_b14.p0", 0, 99, 0, 0u, 0u, "" },
+    { 782u, "op4_spec_b15.p0", 0, 99, 0, 0u, 0u, "" },
+    { 783u, "op4_spec_b16.p0", 0, 99, 0, 0u, 0u, "" },
+    { 784u, "op4_spec_b17.p0", 0, 99, 0, 0u, 0u, "" },
+    { 785u, "op4_spec_b18.p0", 0, 99, 0, 0u, 0u, "" },
+    { 786u, "op4_spec_b19.p0", 0, 99, 0, 0u, 0u, "" },
+    { 787u, "op4_spec_b20.p0", 0, 99, 0, 0u, 0u, "" },
+    { 788u, "op4_spec_b21.p0", 0, 99, 0, 0u, 0u, "" },
+    { 789u, "op4_spec_b22.p0", 0, 99, 0, 0u, 0u, "" },
+    { 790u, "op4_spec_b23.p0", 0, 99, 0, 0u, 0u, "" },
+    { 791u, "op4_spec_b24.p0", 0, 99, 0, 0u, 0u, "" },
+    { 792u, "op4_spec_b25.p0", 0, 99, 0, 0u, 0u, "" },
+    { 793u, "op4_spec_b26.p0", 0, 99, 0, 0u, 0u, "" },
+    { 794u, "op4_spec_b27.p0", 0, 99, 0, 0u, 0u, "" },
+    { 795u, "op4_spec_b28.p0", 0, 99, 0, 0u, 0u, "" },
+    { 796u, "op4_spec_b29.p0", 0, 99, 0, 0u, 0u, "" },
+    { 797u, "op4_spec_b30.p0", 0, 99, 0, 0u, 0u, "" },
+    { 798u, "op4_spec_b31.p0", 0, 99, 0, 0u, 0u, "" },
+    { 799u, "op4_spec_b32.p0", 0, 99, 0, 0u, 0u, "" },
+    { 800u, "op4_spec_b33.p0", 0, 99, 0, 0u, 0u, "" },
+    { 801u, "op4_spec_b34.p0", 0, 99, 0, 0u, 0u, "" },
+    { 802u, "op4_spec_b35.p0", 0, 99, 0, 0u, 0u, "" },
+    { 803u, "op4_spec_b36.p0", 0, 99, 0, 0u, 0u, "" },
+    { 804u, "op4_spec_b37.p0", 0, 99, 0, 0u, 0u, "" },
+    { 805u, "op4_spec_b38.p0", 0, 99, 0, 0u, 0u, "" },
+    { 806u, "op4_spec_b39.p0", 0, 99, 0, 0u, 0u, "" },
+    { 807u, "op4_spec_b40.p0", 0, 99, 0, 0u, 0u, "" },
+    { 808u, "op4_spec_b41.p0", 0, 99, 0, 0u, 0u, "" },
+    { 809u, "op4_spec_b42.p0", 0, 99, 0, 0u, 0u, "" },
+    { 810u, "op4_spec_b43.p0", 0, 99, 0, 0u, 0u, "" },
+    { 811u, "op4_spec_b44.p0", 0, 99, 0, 0u, 0u, "" },
+    { 812u, "op4_spec_b45.p0", 0, 99, 0, 0u, 0u, "" },
+    { 813u, "op4_spec_b46.p0", 0, 99, 0, 0u, 0u, "" },
+    { 814u, "op4_spec_b47.p0", 0, 99, 0, 0u, 0u, "" },
+    { 815u, "op4_spec_b48.p0", 0, 99, 0, 0u, 0u, "" },
+    { 816u, "op4_spec_b49.p0", 0, 99, 0, 0u, 0u, "" },
+    { 817u, "op4_spec_b50.p0", 0, 99, 0, 0u, 0u, "" },
+    { 818u, "op4_spec_b51.p0", 0, 99, 0, 0u, 0u, "" },
+    { 819u, "op4_spec_b52.p0", 0, 99, 0, 0u, 0u, "" },
+    { 820u, "op4_spec_b53.p0", 0, 99, 0, 0u, 0u, "" },
+    { 821u, "op4_spec_b54.p0", 0, 99, 0, 0u, 0u, "" },
+    { 822u, "op4_spec_b55.p0", 0, 99, 0, 0u, 0u, "" },
+    { 823u, "op4_spec_b56.p0", 0, 99, 0, 0u, 0u, "" },
+    { 824u, "op4_spec_b57.p0", 0, 99, 0, 0u, 0u, "" },
+    { 825u, "op4_spec_b58.p0", 0, 99, 0, 0u, 0u, "" },
+    { 826u, "op4_spec_b59.p0", 0, 99, 0, 0u, 0u, "" },
+    { 827u, "op4_spec_b60.p0", 0, 99, 0, 0u, 0u, "" },
+    { 828u, "op4_spec_b61.p0", 0, 99, 0, 0u, 0u, "" },
+    { 829u, "op4_spec_b62.p0", 0, 99, 0, 0u, 0u, "" },
+    { 830u, "op4_spec_b63.p0", 0, 99, 0, 0u, 0u, "" },
+    { 831u, "op4_spec_b64.p0", 0, 99, 0, 0u, 0u, "" },
+    { 832u, "op4_spec_morph.p0", 0, 99, 0, 0u, 0u, "" },
+    { 833u, "op4.eg.warm.p0", 0, 99, 0, 0u, 0u, "" },
+    { 834u, "op4.eg.surge.p0", 0, 99, 80, 0u, 0u, "" },
+    { 835u, "op4.eg.d1r.p0", 0, 99, 60, 0u, 0u, "" },
+    { 836u, "op4.eg.d1l.p0", 0, 99, 93, 0u, 0u, "" },
+    { 837u, "op4.eg.d2r.p0", 0, 99, 50, 0u, 0u, "" },
+    { 838u, "op4.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
+    { 839u, "op4.eg.rel.p0", 0, 99, 80, 0u, 0u, "" },
+    { 840u, "op4.eg.mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 841u, "op4_trem_rate.p0", 0, 20000000, 340870, 1u, 0u, "" },
+    { 842u, "op4_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 843u, "op4_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 844u, "op4_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 845u, "op4_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 846u, "op4_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 847u, "op4_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 848u, "op4_trem_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 849u, "op4_trem_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 850u, "op4_fbenv_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 851u, "op4_fbenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 852u, "op4_fbenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 853u, "op4_fbenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 854u, "op4_fbenv_l1.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 855u, "op4_fbenv_l2.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 856u, "op4_fbenv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 857u, "op4_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 858u, "op4_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 859u, "op4_fbenv_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 860u, "op4_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 861u, "op4_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 862u, "op4_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 863u, "op4_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
+    { 864u, "op4_fblfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 865u, "op4_fblfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 866u, "op4_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 867u, "op4_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 868u, "op4_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 869u, "op4_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 870u, "op4_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 871u, "op4_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 872u, "op4_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
+    { 873u, "op4_dlfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 874u, "op4_dlfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 875u, "op4_dlfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 876u, "op4_dlfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 877u, "op4_dlfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 878u, "op4.velamp.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 879u, "op4.velfm.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 880u, "op4.velrate.depth.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 881u, "op4_level.p0", 0, 99, 85, 0u, 0u, "" },
+    { 882u, "op4_feedback.p0", -32767, 32767, 0, 0u, 0u, "" },
+    { 883u, "op4_level_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 884u, "op4_level_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 885u, "op4_fb_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 886u, "op4_fb_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 887u, "op4_aenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 888u, "op4_aenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 889u, "op4_level_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 890u, "op4_fb_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 891u, "op4_aenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 892u, "op4_mute.p0", 0, 1, 0, 0u, 0u, "" },
+    { 893u, "op4_spec_env_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 894u, "op4_spec_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 895u, "op4_spec_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 896u, "op4_spec_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 897u, "op4_spec_env_l1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 898u, "op4_spec_env_l2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 899u, "op4_spec_env_l3.p0", 0, 99, 0, 0u, 0u, "" },
+    { 900u, "op4_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 901u, "op4_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
+    { 902u, "op4_spec_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 903u, "op4_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 904u, "op4_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 905u, "op4_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 906u, "op4_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 907u, "op4_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 908u, "op4_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 909u, "op4_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 910u, "op4_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 911u, "op4_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 912u, "algorithm.p0", 0, 11, 5, 0u, 0u, "" },
+    { 913u, "ring1_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 914u, "ring1_level.p0", 0, 99, 99, 0u, 0u, "" },
+    { 915u, "ring2_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 916u, "ring2_level.p0", 0, 99, 99, 0u, 0u, "" },
+    { 917u, "ring3_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 918u, "ring3_level.p0", 0, 99, 99, 0u, 0u, "" },
+    { 919u, "car1_out.p0", 0, 1, 1, 0u, 0u, "" },
+    { 920u, "car2_out.p0", 0, 1, 1, 0u, 0u, "" },
+    { 921u, "car3_out.p0", 0, 1, 1, 0u, 0u, "" },
+    { 922u, "car4_out.p0", 0, 1, 1, 0u, 0u, "" },
+    { 923u, "penv_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 924u, "penv_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 925u, "penv_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 926u, "penv_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 927u, "penv_l1.p0", -32768, 32767, 5461, 0u, 0u, "" },
+    { 928u, "penv_l2.p0", -32768, 32767, 2731, 0u, 0u, "" },
+    { 929u, "penv_l3.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 930u, "penv_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 931u, "penv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
+    { 932u, "penv_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 933u, "penv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 934u, "penv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 935u, "penv_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 936u, "pitch_rate.p0", 0, 20000000, 447392, 1u, 0u, "" },
+    { 937u, "pitch_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 938u, "pitch_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 939u, "pitch_depth.p0", -32768, 32768, 273, 0u, 0u, "" },
+    { 940u, "pitch_wave.p0", 0, 11, 0, 0u, 0u, "" },
+    { 941u, "pitch_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 942u, "pitch_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 943u, "pitch_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 944u, "pitch_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 945u, "f1_cutoff_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 946u, "f1_cutoff_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 947u, "fenv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 948u, "fenv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 949u, "f1_cutoff_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 950u, "fenv_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 951u, "cutoff.p0", 0, 55296, 36958, 0u, 0u, "" },
+    { 952u, "res.p0", 0, 41942, 16000, 0u, 0u, "" },
+    { 953u, "lp.comp.p0", -32768, 32767, 7209, 0u, 0u, "" },
+    { 954u, "filter_type.p0", 0, 2, 0, 0u, 0u, "" },
+    { 955u, "filter_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 956u, "fenv_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 957u, "fenv_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 958u, "fenv_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 959u, "fenv_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 960u, "fenv_l1.p0", 0, 99, 99, 0u, 0u, "" },
+    { 961u, "fenv_l2.p0", 0, 99, 93, 0u, 0u, "" },
+    { 962u, "fenv_l3.p0", 0, 99, 87, 0u, 0u, "" },
+    { 963u, "fenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 964u, "fenv_rell.p0", 0, 99, 0, 0u, 0u, "" },
+    { 965u, "fenv_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 966u, "breakpoint.p0", 0, 127, 60, 0u, 0u, "" },
+    { 967u, "key_sens_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 968u, "vel_sens_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 969u, "mode.p0", 0, 1, 0, 0u, 0u, "" },
+    { 970u, "unison_count.p0", 1, 8, 1, 0u, 0u, "" },
+    { 971u, "unison_detune.p0", 0, 200, 0, 0u, 0u, "cents" },
+    { 972u, "detune.p0", -50, 50, 0, 0u, 0u, "cents" },
+    { 973u, "transpose.p0", -24, 24, 0, 0u, 0u, "st" },
+    { 974u, "legato.p0", 0, 1, 0, 0u, 0u, "" },
+    { 975u, "portamento.p0", 0, 5000, 0, 1u, 0u, "" },
+    { 976u, "note_priority.p0", 0, 2, 0, 0u, 0u, "" },
+    { 977u, "bend_range.p0", 0, 24, 2, 0u, 0u, "st" },
+    { 978u, "pan.p0", -100, 100, 0, 0u, 0u, "%" },
+    { 979u, "pan_env_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 980u, "pan_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 981u, "pan_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 982u, "pan_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 983u, "pan_env_l1.p0", -99, 99, 0, 0u, 0u, "" },
+    { 984u, "pan_env_l2.p0", -99, 99, 0, 0u, 0u, "" },
+    { 985u, "pan_env_l3.p0", -99, 99, 0, 0u, 0u, "" },
+    { 986u, "pan_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 987u, "pan_env_rell.p0", -99, 99, 0, 0u, 0u, "" },
+    { 988u, "pan_env_mode.p0", 0, 3, 0, 0u, 0u, "" },
+    { 989u, "op1_phase_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 990u, "op1_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
+    { 991u, "op1_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
+    { 992u, "op1_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
+    { 993u, "op1_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
+    { 994u, "op1_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 995u, "op1_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 996u, "op1_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
+    { 997u, "op1_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
+    { 998u, "op1_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 999u, "op1_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1000u, "op1_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
+    { 1001u, "op1_phase_random_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1002u, "op1_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1003u, "op1_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
+    { 1004u, "op1_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1005u, "op1_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1006u, "op1_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1007u, "op1_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1008u, "op1_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1009u, "op1_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
+    { 1010u, "op1_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1011u, "op1_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1012u, "op1_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1013u, "op1_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
+    { 1014u, "op1_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1015u, "op1_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 1016u, "op1_phase_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 1017u, "op1_phase_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1018u, "op1_phase_env_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1019u, "op1_phase_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 1020u, "op1_phase_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 1021u, "op1_phase_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 1022u, "op1_phase_env_l1.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1023u, "op1_phase_env_l2.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1024u, "op1_phase_env_l3.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1025u, "op1_phase_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 1026u, "op1_phase_env_rell.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1027u, "op1_phase_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 1028u, "op2_phase_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1029u, "op2_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
+    { 1030u, "op2_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
+    { 1031u, "op2_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1032u, "op2_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
+    { 1033u, "op2_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1034u, "op2_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1035u, "op2_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1036u, "op2_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
+    { 1037u, "op2_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1038u, "op2_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1039u, "op2_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
+    { 1040u, "op2_phase_random_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1041u, "op2_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1042u, "op2_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
+    { 1043u, "op2_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1044u, "op2_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1045u, "op2_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1046u, "op2_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1047u, "op2_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1048u, "op2_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
+    { 1049u, "op2_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1050u, "op2_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1051u, "op2_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1052u, "op2_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
+    { 1053u, "op2_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1054u, "op2_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 1055u, "op2_phase_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 1056u, "op2_phase_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1057u, "op2_phase_env_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1058u, "op2_phase_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 1059u, "op2_phase_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 1060u, "op2_phase_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 1061u, "op2_phase_env_l1.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1062u, "op2_phase_env_l2.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1063u, "op2_phase_env_l3.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1064u, "op2_phase_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 1065u, "op2_phase_env_rell.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1066u, "op2_phase_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 1067u, "op3_phase_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1068u, "op3_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
+    { 1069u, "op3_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
+    { 1070u, "op3_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1071u, "op3_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
+    { 1072u, "op3_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1073u, "op3_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1074u, "op3_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1075u, "op3_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
+    { 1076u, "op3_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1077u, "op3_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1078u, "op3_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
+    { 1079u, "op3_phase_random_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1080u, "op3_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1081u, "op3_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
+    { 1082u, "op3_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1083u, "op3_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1084u, "op3_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1085u, "op3_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1086u, "op3_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1087u, "op3_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
+    { 1088u, "op3_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1089u, "op3_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1090u, "op3_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1091u, "op3_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
+    { 1092u, "op3_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1093u, "op3_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 1094u, "op3_phase_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 1095u, "op3_phase_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1096u, "op3_phase_env_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1097u, "op3_phase_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 1098u, "op3_phase_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 1099u, "op3_phase_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 1100u, "op3_phase_env_l1.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1101u, "op3_phase_env_l2.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1102u, "op3_phase_env_l3.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1103u, "op3_phase_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 1104u, "op3_phase_env_rell.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1105u, "op3_phase_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 1106u, "op4_phase_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1107u, "op4_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
+    { 1108u, "op4_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
+    { 1109u, "op4_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1110u, "op4_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
+    { 1111u, "op4_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1112u, "op4_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1113u, "op4_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1114u, "op4_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
+    { 1115u, "op4_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1116u, "op4_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1117u, "op4_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
+    { 1118u, "op4_phase_random_on.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1119u, "op4_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
+    { 1120u, "op4_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
+    { 1121u, "op4_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1122u, "op4_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1123u, "op4_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1124u, "op4_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1125u, "op4_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1126u, "op4_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
+    { 1127u, "op4_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
+    { 1128u, "op4_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
+    { 1129u, "op4_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1130u, "op4_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
+    { 1131u, "op4_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1132u, "op4_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 1133u, "op4_phase_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
+    { 1134u, "op4_phase_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1135u, "op4_phase_env_on.p0", 0, 1, 1, 0u, 0u, "" },
+    { 1136u, "op4_phase_env_r1.p0", 0, 99, 80, 0u, 0u, "" },
+    { 1137u, "op4_phase_env_r2.p0", 0, 99, 60, 0u, 0u, "" },
+    { 1138u, "op4_phase_env_r3.p0", 0, 99, 50, 0u, 0u, "" },
+    { 1139u, "op4_phase_env_l1.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1140u, "op4_phase_env_l2.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1141u, "op4_phase_env_l3.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1142u, "op4_phase_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
+    { 1143u, "op4_phase_env_rell.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1144u, "op4_phase_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
+    { 1145u, "op1_ratio.p1", 32768, 1048576, 65536, 0u, 0u, "" },
+    { 1146u, "op1_detune.p1", -50, 50, 0, 0u, 0u, "" },
+    { 1147u, "op1_fixed.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1148u, "op1_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
+    { 1149u, "op1_sync_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1150u, "op1_sync_ratio.p1", 0, 1048576, 65536, 0u, 0u, "" },
+    { 1151u, "op1_sync_width.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1152u, "op1_freq_env_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1153u, "op1_freq_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1154u, "op1_freq_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1155u, "op1_freq_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1156u, "op1_freq_env_l1.p1", 0, 65535, 4096, 0u, 0u, "" },
+    { 1157u, "op1_freq_env_l2.p1", 0, 65535, 8192, 0u, 0u, "" },
+    { 1158u, "op1_freq_env_l3.p1", 0, 65535, 2048, 0u, 0u, "" },
+    { 1159u, "op1_freq_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1160u, "op1_freq_env_rell.p1", 0, 65535, 0, 0u, 0u, "" },
+    { 1161u, "op1_freq_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1162u, "op1_waveform.p1", 0, 14, 0, 0u, 0u, "" },
+    { 1163u, "op1_spec_range_a.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1164u, "op1_spec_range_b.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1165u, "op1_spec_a1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1166u, "op1_spec_a2.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1167u, "op1_spec_a3.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1168u, "op1_spec_a4.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1169u, "op1_spec_a5.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1170u, "op1_spec_a6.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1171u, "op1_spec_a7.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1172u, "op1_spec_a8.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1173u, "op1_spec_a9.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1174u, "op1_spec_a10.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1175u, "op1_spec_a11.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1176u, "op1_spec_a12.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1177u, "op1_spec_a13.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1178u, "op1_spec_a14.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1179u, "op1_spec_a15.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1180u, "op1_spec_a16.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1181u, "op1_spec_a17.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1182u, "op1_spec_a18.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1183u, "op1_spec_a19.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1184u, "op1_spec_a20.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1185u, "op1_spec_a21.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1186u, "op1_spec_a22.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1187u, "op1_spec_a23.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1188u, "op1_spec_a24.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1189u, "op1_spec_a25.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1190u, "op1_spec_a26.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1191u, "op1_spec_a27.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1192u, "op1_spec_a28.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1193u, "op1_spec_a29.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1194u, "op1_spec_a30.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1195u, "op1_spec_a31.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1196u, "op1_spec_a32.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1197u, "op1_spec_a33.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1198u, "op1_spec_a34.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1199u, "op1_spec_a35.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1200u, "op1_spec_a36.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1201u, "op1_spec_a37.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1202u, "op1_spec_a38.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1203u, "op1_spec_a39.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1204u, "op1_spec_a40.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1205u, "op1_spec_a41.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1206u, "op1_spec_a42.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1207u, "op1_spec_a43.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1208u, "op1_spec_a44.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1209u, "op1_spec_a45.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1210u, "op1_spec_a46.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1211u, "op1_spec_a47.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1212u, "op1_spec_a48.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1213u, "op1_spec_a49.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1214u, "op1_spec_a50.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1215u, "op1_spec_a51.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1216u, "op1_spec_a52.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1217u, "op1_spec_a53.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1218u, "op1_spec_a54.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1219u, "op1_spec_a55.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1220u, "op1_spec_a56.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1221u, "op1_spec_a57.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1222u, "op1_spec_a58.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1223u, "op1_spec_a59.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1224u, "op1_spec_a60.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1225u, "op1_spec_a61.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1226u, "op1_spec_a62.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1227u, "op1_spec_a63.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1228u, "op1_spec_a64.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1229u, "op1_spec_b1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1230u, "op1_spec_b2.p1", 0, 99, 45, 0u, 0u, "" },
+    { 1231u, "op1_spec_b3.p1", 0, 99, 30, 0u, 0u, "" },
+    { 1232u, "op1_spec_b4.p1", 0, 99, 15, 0u, 0u, "" },
+    { 1233u, "op1_spec_b5.p1", 0, 99, 55, 0u, 0u, "" },
+    { 1234u, "op1_spec_b6.p1", 0, 99, 40, 0u, 0u, "" },
+    { 1235u, "op1_spec_b7.p1", 0, 99, 25, 0u, 0u, "" },
+    { 1236u, "op1_spec_b8.p1", 0, 99, 12, 0u, 0u, "" },
+    { 1237u, "op1_spec_b9.p1", 0, 99, 8, 0u, 0u, "" },
+    { 1238u, "op1_spec_b10.p1", 0, 99, 5, 0u, 0u, "" },
+    { 1239u, "op1_spec_b11.p1", 0, 99, 3, 0u, 0u, "" },
+    { 1240u, "op1_spec_b12.p1", 0, 99, 2, 0u, 0u, "" },
+    { 1241u, "op1_spec_b13.p1", 0, 99, 1, 0u, 0u, "" },
+    { 1242u, "op1_spec_b14.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1243u, "op1_spec_b15.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1244u, "op1_spec_b16.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1245u, "op1_spec_b17.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1246u, "op1_spec_b18.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1247u, "op1_spec_b19.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1248u, "op1_spec_b20.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1249u, "op1_spec_b21.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1250u, "op1_spec_b22.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1251u, "op1_spec_b23.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1252u, "op1_spec_b24.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1253u, "op1_spec_b25.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1254u, "op1_spec_b26.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1255u, "op1_spec_b27.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1256u, "op1_spec_b28.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1257u, "op1_spec_b29.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1258u, "op1_spec_b30.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1259u, "op1_spec_b31.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1260u, "op1_spec_b32.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1261u, "op1_spec_b33.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1262u, "op1_spec_b34.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1263u, "op1_spec_b35.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1264u, "op1_spec_b36.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1265u, "op1_spec_b37.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1266u, "op1_spec_b38.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1267u, "op1_spec_b39.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1268u, "op1_spec_b40.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1269u, "op1_spec_b41.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1270u, "op1_spec_b42.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1271u, "op1_spec_b43.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1272u, "op1_spec_b44.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1273u, "op1_spec_b45.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1274u, "op1_spec_b46.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1275u, "op1_spec_b47.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1276u, "op1_spec_b48.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1277u, "op1_spec_b49.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1278u, "op1_spec_b50.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1279u, "op1_spec_b51.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1280u, "op1_spec_b52.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1281u, "op1_spec_b53.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1282u, "op1_spec_b54.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1283u, "op1_spec_b55.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1284u, "op1_spec_b56.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1285u, "op1_spec_b57.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1286u, "op1_spec_b58.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1287u, "op1_spec_b59.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1288u, "op1_spec_b60.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1289u, "op1_spec_b61.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1290u, "op1_spec_b62.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1291u, "op1_spec_b63.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1292u, "op1_spec_b64.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1293u, "op1_spec_morph.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1294u, "op1.eg.warm.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1295u, "attack.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1296u, "op1.eg.d1r.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1297u, "op1.eg.d1l.p1", 0, 99, 93, 0u, 0u, "" },
+    { 1298u, "op1.eg.d2r.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1299u, "op1.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
+    { 1300u, "release.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1301u, "op1.eg.mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1302u, "op1_trem_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1303u, "op1_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1304u, "op1_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1305u, "op1_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1306u, "op1_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1307u, "op1_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1308u, "op1_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1309u, "op1_trem_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1310u, "op1_trem_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1311u, "op1_fbenv_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1312u, "op1_fbenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1313u, "op1_fbenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1314u, "op1_fbenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1315u, "op1_fbenv_l1.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1316u, "op1_fbenv_l2.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1317u, "op1_fbenv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1318u, "op1_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1319u, "op1_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1320u, "op1_fbenv_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1321u, "op1_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1322u, "op1_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1323u, "op1_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1324u, "op1_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
+    { 1325u, "op1_fblfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1326u, "op1_fblfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1327u, "op1_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1328u, "op1_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1329u, "op1_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1330u, "op1_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1331u, "op1_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1332u, "op1_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1333u, "op1_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
+    { 1334u, "op1_dlfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1335u, "op1_dlfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1336u, "op1_dlfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1337u, "op1_dlfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1338u, "op1_dlfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1339u, "op1.velamp.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1340u, "op1.velfm.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1341u, "op1.velrate.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1342u, "op1_level.p1", 0, 99, 75, 0u, 0u, "" },
+    { 1343u, "op1_feedback.p1", -32767, 32767, 0, 0u, 0u, "" },
+    { 1344u, "op1_level_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1345u, "op1_level_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1346u, "op1_fb_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1347u, "op1_fb_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1348u, "op1_aenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1349u, "op1_aenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1350u, "op1_level_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1351u, "op1_fb_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1352u, "op1_aenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1353u, "op1_mute.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1354u, "op1_spec_env_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1355u, "op1_spec_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1356u, "op1_spec_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1357u, "op1_spec_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1358u, "op1_spec_env_l1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1359u, "op1_spec_env_l2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1360u, "op1_spec_env_l3.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1361u, "op1_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1362u, "op1_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1363u, "op1_spec_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1364u, "op1_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1365u, "op1_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1366u, "op1_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1367u, "op1_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1368u, "op1_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1369u, "op1_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1370u, "op1_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1371u, "op1_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1372u, "op1_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1373u, "op2_ratio.p1", 32768, 1048576, 65536, 0u, 0u, "" },
+    { 1374u, "op2_detune.p1", -50, 50, 0, 0u, 0u, "" },
+    { 1375u, "op2_fixed.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1376u, "op2_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
+    { 1377u, "op2_sync_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1378u, "op2_sync_ratio.p1", 0, 1048576, 65536, 0u, 0u, "" },
+    { 1379u, "op2_sync_width.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1380u, "op2_freq_env_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1381u, "op2_freq_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1382u, "op2_freq_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1383u, "op2_freq_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1384u, "op2_freq_env_l1.p1", 0, 65535, 4096, 0u, 0u, "" },
+    { 1385u, "op2_freq_env_l2.p1", 0, 65535, 8192, 0u, 0u, "" },
+    { 1386u, "op2_freq_env_l3.p1", 0, 65535, 2048, 0u, 0u, "" },
+    { 1387u, "op2_freq_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1388u, "op2_freq_env_rell.p1", 0, 65535, 0, 0u, 0u, "" },
+    { 1389u, "op2_freq_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1390u, "op2_waveform.p1", 0, 14, 0, 0u, 0u, "" },
+    { 1391u, "op2_spec_range_a.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1392u, "op2_spec_range_b.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1393u, "op2_spec_a1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1394u, "op2_spec_a2.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1395u, "op2_spec_a3.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1396u, "op2_spec_a4.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1397u, "op2_spec_a5.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1398u, "op2_spec_a6.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1399u, "op2_spec_a7.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1400u, "op2_spec_a8.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1401u, "op2_spec_a9.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1402u, "op2_spec_a10.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1403u, "op2_spec_a11.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1404u, "op2_spec_a12.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1405u, "op2_spec_a13.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1406u, "op2_spec_a14.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1407u, "op2_spec_a15.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1408u, "op2_spec_a16.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1409u, "op2_spec_a17.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1410u, "op2_spec_a18.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1411u, "op2_spec_a19.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1412u, "op2_spec_a20.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1413u, "op2_spec_a21.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1414u, "op2_spec_a22.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1415u, "op2_spec_a23.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1416u, "op2_spec_a24.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1417u, "op2_spec_a25.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1418u, "op2_spec_a26.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1419u, "op2_spec_a27.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1420u, "op2_spec_a28.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1421u, "op2_spec_a29.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1422u, "op2_spec_a30.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1423u, "op2_spec_a31.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1424u, "op2_spec_a32.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1425u, "op2_spec_a33.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1426u, "op2_spec_a34.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1427u, "op2_spec_a35.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1428u, "op2_spec_a36.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1429u, "op2_spec_a37.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1430u, "op2_spec_a38.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1431u, "op2_spec_a39.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1432u, "op2_spec_a40.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1433u, "op2_spec_a41.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1434u, "op2_spec_a42.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1435u, "op2_spec_a43.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1436u, "op2_spec_a44.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1437u, "op2_spec_a45.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1438u, "op2_spec_a46.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1439u, "op2_spec_a47.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1440u, "op2_spec_a48.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1441u, "op2_spec_a49.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1442u, "op2_spec_a50.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1443u, "op2_spec_a51.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1444u, "op2_spec_a52.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1445u, "op2_spec_a53.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1446u, "op2_spec_a54.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1447u, "op2_spec_a55.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1448u, "op2_spec_a56.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1449u, "op2_spec_a57.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1450u, "op2_spec_a58.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1451u, "op2_spec_a59.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1452u, "op2_spec_a60.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1453u, "op2_spec_a61.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1454u, "op2_spec_a62.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1455u, "op2_spec_a63.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1456u, "op2_spec_a64.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1457u, "op2_spec_b1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1458u, "op2_spec_b2.p1", 0, 99, 45, 0u, 0u, "" },
+    { 1459u, "op2_spec_b3.p1", 0, 99, 30, 0u, 0u, "" },
+    { 1460u, "op2_spec_b4.p1", 0, 99, 15, 0u, 0u, "" },
+    { 1461u, "op2_spec_b5.p1", 0, 99, 55, 0u, 0u, "" },
+    { 1462u, "op2_spec_b6.p1", 0, 99, 40, 0u, 0u, "" },
+    { 1463u, "op2_spec_b7.p1", 0, 99, 25, 0u, 0u, "" },
+    { 1464u, "op2_spec_b8.p1", 0, 99, 12, 0u, 0u, "" },
+    { 1465u, "op2_spec_b9.p1", 0, 99, 8, 0u, 0u, "" },
+    { 1466u, "op2_spec_b10.p1", 0, 99, 5, 0u, 0u, "" },
+    { 1467u, "op2_spec_b11.p1", 0, 99, 3, 0u, 0u, "" },
+    { 1468u, "op2_spec_b12.p1", 0, 99, 2, 0u, 0u, "" },
+    { 1469u, "op2_spec_b13.p1", 0, 99, 1, 0u, 0u, "" },
+    { 1470u, "op2_spec_b14.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1471u, "op2_spec_b15.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1472u, "op2_spec_b16.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1473u, "op2_spec_b17.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1474u, "op2_spec_b18.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1475u, "op2_spec_b19.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1476u, "op2_spec_b20.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1477u, "op2_spec_b21.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1478u, "op2_spec_b22.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1479u, "op2_spec_b23.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1480u, "op2_spec_b24.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1481u, "op2_spec_b25.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1482u, "op2_spec_b26.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1483u, "op2_spec_b27.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1484u, "op2_spec_b28.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1485u, "op2_spec_b29.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1486u, "op2_spec_b30.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1487u, "op2_spec_b31.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1488u, "op2_spec_b32.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1489u, "op2_spec_b33.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1490u, "op2_spec_b34.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1491u, "op2_spec_b35.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1492u, "op2_spec_b36.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1493u, "op2_spec_b37.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1494u, "op2_spec_b38.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1495u, "op2_spec_b39.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1496u, "op2_spec_b40.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1497u, "op2_spec_b41.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1498u, "op2_spec_b42.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1499u, "op2_spec_b43.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1500u, "op2_spec_b44.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1501u, "op2_spec_b45.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1502u, "op2_spec_b46.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1503u, "op2_spec_b47.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1504u, "op2_spec_b48.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1505u, "op2_spec_b49.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1506u, "op2_spec_b50.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1507u, "op2_spec_b51.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1508u, "op2_spec_b52.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1509u, "op2_spec_b53.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1510u, "op2_spec_b54.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1511u, "op2_spec_b55.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1512u, "op2_spec_b56.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1513u, "op2_spec_b57.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1514u, "op2_spec_b58.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1515u, "op2_spec_b59.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1516u, "op2_spec_b60.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1517u, "op2_spec_b61.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1518u, "op2_spec_b62.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1519u, "op2_spec_b63.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1520u, "op2_spec_b64.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1521u, "op2_spec_morph.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1522u, "op2.eg.warm.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1523u, "op2.eg.surge.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1524u, "op2.eg.d1r.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1525u, "op2.eg.d1l.p1", 0, 99, 93, 0u, 0u, "" },
+    { 1526u, "op2.eg.d2r.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1527u, "op2.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
+    { 1528u, "op2.eg.rel.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1529u, "op2.eg.mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1530u, "op2_trem_rate.p1", 0, 20000000, 447392, 1u, 0u, "" },
+    { 1531u, "op2_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1532u, "op2_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1533u, "op2_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1534u, "op2_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1535u, "op2_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1536u, "op2_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1537u, "op2_trem_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1538u, "op2_trem_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1539u, "op2_fbenv_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1540u, "op2_fbenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1541u, "op2_fbenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1542u, "op2_fbenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1543u, "op2_fbenv_l1.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1544u, "op2_fbenv_l2.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1545u, "op2_fbenv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1546u, "op2_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1547u, "op2_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1548u, "op2_fbenv_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1549u, "op2_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1550u, "op2_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1551u, "op2_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1552u, "op2_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
+    { 1553u, "op2_fblfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1554u, "op2_fblfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1555u, "op2_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1556u, "op2_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1557u, "op2_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1558u, "op2_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1559u, "op2_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1560u, "op2_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1561u, "op2_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
+    { 1562u, "op2_dlfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1563u, "op2_dlfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1564u, "op2_dlfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1565u, "op2_dlfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1566u, "op2_dlfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1567u, "op2.velamp.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1568u, "op2.velfm.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1569u, "op2.velrate.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1570u, "op2_level.p1", 0, 99, 85, 0u, 0u, "" },
+    { 1571u, "op2_feedback.p1", -32767, 32767, 0, 0u, 0u, "" },
+    { 1572u, "op2_level_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1573u, "op2_level_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1574u, "op2_fb_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1575u, "op2_fb_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1576u, "op2_aenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1577u, "op2_aenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1578u, "op2_level_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1579u, "op2_fb_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1580u, "op2_aenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1581u, "op2_mute.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1582u, "op2_spec_env_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1583u, "op2_spec_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1584u, "op2_spec_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1585u, "op2_spec_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1586u, "op2_spec_env_l1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1587u, "op2_spec_env_l2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1588u, "op2_spec_env_l3.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1589u, "op2_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1590u, "op2_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1591u, "op2_spec_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1592u, "op2_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1593u, "op2_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1594u, "op2_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1595u, "op2_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1596u, "op2_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1597u, "op2_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1598u, "op2_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1599u, "op2_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1600u, "op2_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1601u, "op3_ratio.p1", 32768, 1048576, 196608, 0u, 0u, "" },
+    { 1602u, "op3_detune.p1", -50, 50, 0, 0u, 0u, "" },
+    { 1603u, "op3_fixed.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1604u, "op3_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
+    { 1605u, "op3_sync_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1606u, "op3_sync_ratio.p1", 0, 1048576, 65536, 0u, 0u, "" },
+    { 1607u, "op3_sync_width.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1608u, "op3_freq_env_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1609u, "op3_freq_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1610u, "op3_freq_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1611u, "op3_freq_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1612u, "op3_freq_env_l1.p1", 0, 65535, 4096, 0u, 0u, "" },
+    { 1613u, "op3_freq_env_l2.p1", 0, 65535, 8192, 0u, 0u, "" },
+    { 1614u, "op3_freq_env_l3.p1", 0, 65535, 2048, 0u, 0u, "" },
+    { 1615u, "op3_freq_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1616u, "op3_freq_env_rell.p1", 0, 65535, 0, 0u, 0u, "" },
+    { 1617u, "op3_freq_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1618u, "op3_waveform.p1", 0, 14, 0, 0u, 0u, "" },
+    { 1619u, "op3_spec_range_a.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1620u, "op3_spec_range_b.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1621u, "op3_spec_a1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1622u, "op3_spec_a2.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1623u, "op3_spec_a3.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1624u, "op3_spec_a4.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1625u, "op3_spec_a5.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1626u, "op3_spec_a6.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1627u, "op3_spec_a7.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1628u, "op3_spec_a8.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1629u, "op3_spec_a9.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1630u, "op3_spec_a10.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1631u, "op3_spec_a11.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1632u, "op3_spec_a12.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1633u, "op3_spec_a13.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1634u, "op3_spec_a14.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1635u, "op3_spec_a15.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1636u, "op3_spec_a16.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1637u, "op3_spec_a17.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1638u, "op3_spec_a18.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1639u, "op3_spec_a19.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1640u, "op3_spec_a20.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1641u, "op3_spec_a21.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1642u, "op3_spec_a22.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1643u, "op3_spec_a23.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1644u, "op3_spec_a24.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1645u, "op3_spec_a25.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1646u, "op3_spec_a26.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1647u, "op3_spec_a27.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1648u, "op3_spec_a28.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1649u, "op3_spec_a29.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1650u, "op3_spec_a30.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1651u, "op3_spec_a31.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1652u, "op3_spec_a32.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1653u, "op3_spec_a33.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1654u, "op3_spec_a34.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1655u, "op3_spec_a35.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1656u, "op3_spec_a36.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1657u, "op3_spec_a37.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1658u, "op3_spec_a38.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1659u, "op3_spec_a39.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1660u, "op3_spec_a40.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1661u, "op3_spec_a41.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1662u, "op3_spec_a42.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1663u, "op3_spec_a43.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1664u, "op3_spec_a44.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1665u, "op3_spec_a45.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1666u, "op3_spec_a46.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1667u, "op3_spec_a47.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1668u, "op3_spec_a48.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1669u, "op3_spec_a49.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1670u, "op3_spec_a50.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1671u, "op3_spec_a51.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1672u, "op3_spec_a52.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1673u, "op3_spec_a53.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1674u, "op3_spec_a54.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1675u, "op3_spec_a55.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1676u, "op3_spec_a56.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1677u, "op3_spec_a57.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1678u, "op3_spec_a58.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1679u, "op3_spec_a59.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1680u, "op3_spec_a60.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1681u, "op3_spec_a61.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1682u, "op3_spec_a62.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1683u, "op3_spec_a63.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1684u, "op3_spec_a64.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1685u, "op3_spec_b1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1686u, "op3_spec_b2.p1", 0, 99, 45, 0u, 0u, "" },
+    { 1687u, "op3_spec_b3.p1", 0, 99, 30, 0u, 0u, "" },
+    { 1688u, "op3_spec_b4.p1", 0, 99, 15, 0u, 0u, "" },
+    { 1689u, "op3_spec_b5.p1", 0, 99, 55, 0u, 0u, "" },
+    { 1690u, "op3_spec_b6.p1", 0, 99, 40, 0u, 0u, "" },
+    { 1691u, "op3_spec_b7.p1", 0, 99, 25, 0u, 0u, "" },
+    { 1692u, "op3_spec_b8.p1", 0, 99, 12, 0u, 0u, "" },
+    { 1693u, "op3_spec_b9.p1", 0, 99, 8, 0u, 0u, "" },
+    { 1694u, "op3_spec_b10.p1", 0, 99, 5, 0u, 0u, "" },
+    { 1695u, "op3_spec_b11.p1", 0, 99, 3, 0u, 0u, "" },
+    { 1696u, "op3_spec_b12.p1", 0, 99, 2, 0u, 0u, "" },
+    { 1697u, "op3_spec_b13.p1", 0, 99, 1, 0u, 0u, "" },
+    { 1698u, "op3_spec_b14.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1699u, "op3_spec_b15.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1700u, "op3_spec_b16.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1701u, "op3_spec_b17.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1702u, "op3_spec_b18.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1703u, "op3_spec_b19.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1704u, "op3_spec_b20.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1705u, "op3_spec_b21.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1706u, "op3_spec_b22.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1707u, "op3_spec_b23.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1708u, "op3_spec_b24.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1709u, "op3_spec_b25.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1710u, "op3_spec_b26.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1711u, "op3_spec_b27.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1712u, "op3_spec_b28.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1713u, "op3_spec_b29.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1714u, "op3_spec_b30.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1715u, "op3_spec_b31.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1716u, "op3_spec_b32.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1717u, "op3_spec_b33.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1718u, "op3_spec_b34.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1719u, "op3_spec_b35.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1720u, "op3_spec_b36.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1721u, "op3_spec_b37.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1722u, "op3_spec_b38.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1723u, "op3_spec_b39.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1724u, "op3_spec_b40.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1725u, "op3_spec_b41.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1726u, "op3_spec_b42.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1727u, "op3_spec_b43.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1728u, "op3_spec_b44.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1729u, "op3_spec_b45.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1730u, "op3_spec_b46.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1731u, "op3_spec_b47.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1732u, "op3_spec_b48.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1733u, "op3_spec_b49.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1734u, "op3_spec_b50.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1735u, "op3_spec_b51.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1736u, "op3_spec_b52.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1737u, "op3_spec_b53.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1738u, "op3_spec_b54.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1739u, "op3_spec_b55.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1740u, "op3_spec_b56.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1741u, "op3_spec_b57.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1742u, "op3_spec_b58.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1743u, "op3_spec_b59.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1744u, "op3_spec_b60.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1745u, "op3_spec_b61.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1746u, "op3_spec_b62.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1747u, "op3_spec_b63.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1748u, "op3_spec_b64.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1749u, "op3_spec_morph.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1750u, "op3.eg.warm.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1751u, "op3.eg.surge.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1752u, "op3.eg.d1r.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1753u, "op3.eg.d1l.p1", 0, 99, 93, 0u, 0u, "" },
+    { 1754u, "op3.eg.d2r.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1755u, "op3.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
+    { 1756u, "op3.eg.rel.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1757u, "op3.eg.mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1758u, "op3_trem_rate.p1", 0, 20000000, 292174, 1u, 0u, "" },
+    { 1759u, "op3_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1760u, "op3_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1761u, "op3_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1762u, "op3_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1763u, "op3_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1764u, "op3_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1765u, "op3_trem_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1766u, "op3_trem_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1767u, "op3_fbenv_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1768u, "op3_fbenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1769u, "op3_fbenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1770u, "op3_fbenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1771u, "op3_fbenv_l1.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1772u, "op3_fbenv_l2.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1773u, "op3_fbenv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1774u, "op3_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1775u, "op3_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1776u, "op3_fbenv_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1777u, "op3_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1778u, "op3_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1779u, "op3_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1780u, "op3_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
+    { 1781u, "op3_fblfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1782u, "op3_fblfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1783u, "op3_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1784u, "op3_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1785u, "op3_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1786u, "op3_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1787u, "op3_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1788u, "op3_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1789u, "op3_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
+    { 1790u, "op3_dlfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1791u, "op3_dlfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1792u, "op3_dlfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1793u, "op3_dlfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1794u, "op3_dlfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1795u, "op3.velamp.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1796u, "op3.velfm.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1797u, "op3.velrate.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 1798u, "op3_level.p1", 0, 99, 70, 0u, 0u, "" },
+    { 1799u, "op3_feedback.p1", -32767, 32767, 0, 0u, 0u, "" },
+    { 1800u, "op3_level_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1801u, "op3_level_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1802u, "op3_fb_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1803u, "op3_fb_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1804u, "op3_aenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1805u, "op3_aenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1806u, "op3_level_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1807u, "op3_fb_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1808u, "op3_aenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 1809u, "op3_mute.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1810u, "op3_spec_env_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1811u, "op3_spec_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1812u, "op3_spec_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1813u, "op3_spec_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1814u, "op3_spec_env_l1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1815u, "op3_spec_env_l2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1816u, "op3_spec_env_l3.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1817u, "op3_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1818u, "op3_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1819u, "op3_spec_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1820u, "op3_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1821u, "op3_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1822u, "op3_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1823u, "op3_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1824u, "op3_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1825u, "op3_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1826u, "op3_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1827u, "op3_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1828u, "op3_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1829u, "op4_ratio.p1", 32768, 1048576, 131072, 0u, 0u, "" },
+    { 1830u, "op4_detune.p1", -50, 50, 0, 0u, 0u, "" },
+    { 1831u, "op4_fixed.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1832u, "op4_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
+    { 1833u, "op4_sync_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1834u, "op4_sync_ratio.p1", 0, 1048576, 65536, 0u, 0u, "" },
+    { 1835u, "op4_sync_width.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1836u, "op4_freq_env_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1837u, "op4_freq_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1838u, "op4_freq_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1839u, "op4_freq_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1840u, "op4_freq_env_l1.p1", 0, 65535, 4096, 0u, 0u, "" },
+    { 1841u, "op4_freq_env_l2.p1", 0, 65535, 8192, 0u, 0u, "" },
+    { 1842u, "op4_freq_env_l3.p1", 0, 65535, 2048, 0u, 0u, "" },
+    { 1843u, "op4_freq_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1844u, "op4_freq_env_rell.p1", 0, 65535, 0, 0u, 0u, "" },
+    { 1845u, "op4_freq_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1846u, "op4_waveform.p1", 0, 14, 0, 0u, 0u, "" },
+    { 1847u, "op4_spec_range_a.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1848u, "op4_spec_range_b.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1849u, "op4_spec_a1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1850u, "op4_spec_a2.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1851u, "op4_spec_a3.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1852u, "op4_spec_a4.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1853u, "op4_spec_a5.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1854u, "op4_spec_a6.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1855u, "op4_spec_a7.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1856u, "op4_spec_a8.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1857u, "op4_spec_a9.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1858u, "op4_spec_a10.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1859u, "op4_spec_a11.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1860u, "op4_spec_a12.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1861u, "op4_spec_a13.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1862u, "op4_spec_a14.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1863u, "op4_spec_a15.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1864u, "op4_spec_a16.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1865u, "op4_spec_a17.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1866u, "op4_spec_a18.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1867u, "op4_spec_a19.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1868u, "op4_spec_a20.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1869u, "op4_spec_a21.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1870u, "op4_spec_a22.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1871u, "op4_spec_a23.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1872u, "op4_spec_a24.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1873u, "op4_spec_a25.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1874u, "op4_spec_a26.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1875u, "op4_spec_a27.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1876u, "op4_spec_a28.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1877u, "op4_spec_a29.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1878u, "op4_spec_a30.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1879u, "op4_spec_a31.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1880u, "op4_spec_a32.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1881u, "op4_spec_a33.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1882u, "op4_spec_a34.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1883u, "op4_spec_a35.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1884u, "op4_spec_a36.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1885u, "op4_spec_a37.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1886u, "op4_spec_a38.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1887u, "op4_spec_a39.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1888u, "op4_spec_a40.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1889u, "op4_spec_a41.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1890u, "op4_spec_a42.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1891u, "op4_spec_a43.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1892u, "op4_spec_a44.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1893u, "op4_spec_a45.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1894u, "op4_spec_a46.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1895u, "op4_spec_a47.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1896u, "op4_spec_a48.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1897u, "op4_spec_a49.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1898u, "op4_spec_a50.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1899u, "op4_spec_a51.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1900u, "op4_spec_a52.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1901u, "op4_spec_a53.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1902u, "op4_spec_a54.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1903u, "op4_spec_a55.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1904u, "op4_spec_a56.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1905u, "op4_spec_a57.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1906u, "op4_spec_a58.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1907u, "op4_spec_a59.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1908u, "op4_spec_a60.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1909u, "op4_spec_a61.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1910u, "op4_spec_a62.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1911u, "op4_spec_a63.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1912u, "op4_spec_a64.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1913u, "op4_spec_b1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 1914u, "op4_spec_b2.p1", 0, 99, 45, 0u, 0u, "" },
+    { 1915u, "op4_spec_b3.p1", 0, 99, 30, 0u, 0u, "" },
+    { 1916u, "op4_spec_b4.p1", 0, 99, 15, 0u, 0u, "" },
+    { 1917u, "op4_spec_b5.p1", 0, 99, 55, 0u, 0u, "" },
+    { 1918u, "op4_spec_b6.p1", 0, 99, 40, 0u, 0u, "" },
+    { 1919u, "op4_spec_b7.p1", 0, 99, 25, 0u, 0u, "" },
+    { 1920u, "op4_spec_b8.p1", 0, 99, 12, 0u, 0u, "" },
+    { 1921u, "op4_spec_b9.p1", 0, 99, 8, 0u, 0u, "" },
+    { 1922u, "op4_spec_b10.p1", 0, 99, 5, 0u, 0u, "" },
+    { 1923u, "op4_spec_b11.p1", 0, 99, 3, 0u, 0u, "" },
+    { 1924u, "op4_spec_b12.p1", 0, 99, 2, 0u, 0u, "" },
+    { 1925u, "op4_spec_b13.p1", 0, 99, 1, 0u, 0u, "" },
+    { 1926u, "op4_spec_b14.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1927u, "op4_spec_b15.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1928u, "op4_spec_b16.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1929u, "op4_spec_b17.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1930u, "op4_spec_b18.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1931u, "op4_spec_b19.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1932u, "op4_spec_b20.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1933u, "op4_spec_b21.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1934u, "op4_spec_b22.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1935u, "op4_spec_b23.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1936u, "op4_spec_b24.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1937u, "op4_spec_b25.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1938u, "op4_spec_b26.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1939u, "op4_spec_b27.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1940u, "op4_spec_b28.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1941u, "op4_spec_b29.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1942u, "op4_spec_b30.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1943u, "op4_spec_b31.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1944u, "op4_spec_b32.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1945u, "op4_spec_b33.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1946u, "op4_spec_b34.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1947u, "op4_spec_b35.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1948u, "op4_spec_b36.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1949u, "op4_spec_b37.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1950u, "op4_spec_b38.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1951u, "op4_spec_b39.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1952u, "op4_spec_b40.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1953u, "op4_spec_b41.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1954u, "op4_spec_b42.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1955u, "op4_spec_b43.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1956u, "op4_spec_b44.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1957u, "op4_spec_b45.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1958u, "op4_spec_b46.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1959u, "op4_spec_b47.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1960u, "op4_spec_b48.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1961u, "op4_spec_b49.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1962u, "op4_spec_b50.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1963u, "op4_spec_b51.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1964u, "op4_spec_b52.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1965u, "op4_spec_b53.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1966u, "op4_spec_b54.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1967u, "op4_spec_b55.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1968u, "op4_spec_b56.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1969u, "op4_spec_b57.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1970u, "op4_spec_b58.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1971u, "op4_spec_b59.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1972u, "op4_spec_b60.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1973u, "op4_spec_b61.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1974u, "op4_spec_b62.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1975u, "op4_spec_b63.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1976u, "op4_spec_b64.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1977u, "op4_spec_morph.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1978u, "op4.eg.warm.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1979u, "op4.eg.surge.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1980u, "op4.eg.d1r.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1981u, "op4.eg.d1l.p1", 0, 99, 93, 0u, 0u, "" },
+    { 1982u, "op4.eg.d2r.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1983u, "op4.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
+    { 1984u, "op4.eg.rel.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1985u, "op4.eg.mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 1986u, "op4_trem_rate.p1", 0, 20000000, 340870, 1u, 0u, "" },
+    { 1987u, "op4_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 1988u, "op4_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 1989u, "op4_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1990u, "op4_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 1991u, "op4_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1992u, "op4_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1993u, "op4_trem_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 1994u, "op4_trem_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1995u, "op4_fbenv_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 1996u, "op4_fbenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 1997u, "op4_fbenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 1998u, "op4_fbenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 1999u, "op4_fbenv_l1.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 2000u, "op4_fbenv_l2.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 2001u, "op4_fbenv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 2002u, "op4_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2003u, "op4_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 2004u, "op4_fbenv_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 2005u, "op4_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 2006u, "op4_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2007u, "op4_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2008u, "op4_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
+    { 2009u, "op4_fblfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 2010u, "op4_fblfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2011u, "op4_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2012u, "op4_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2013u, "op4_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2014u, "op4_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 2015u, "op4_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2016u, "op4_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2017u, "op4_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
+    { 2018u, "op4_dlfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 2019u, "op4_dlfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2020u, "op4_dlfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2021u, "op4_dlfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2022u, "op4_dlfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2023u, "op4.velamp.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 2024u, "op4.velfm.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 2025u, "op4.velrate.depth.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 2026u, "op4_level.p1", 0, 99, 85, 0u, 0u, "" },
+    { 2027u, "op4_feedback.p1", -32767, 32767, 0, 0u, 0u, "" },
+    { 2028u, "op4_level_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2029u, "op4_level_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2030u, "op4_fb_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2031u, "op4_fb_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2032u, "op4_aenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2033u, "op4_aenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2034u, "op4_level_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2035u, "op4_fb_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2036u, "op4_aenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2037u, "op4_mute.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2038u, "op4_spec_env_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2039u, "op4_spec_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2040u, "op4_spec_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 2041u, "op4_spec_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 2042u, "op4_spec_env_l1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 2043u, "op4_spec_env_l2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 2044u, "op4_spec_env_l3.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2045u, "op4_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2046u, "op4_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2047u, "op4_spec_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 2048u, "op4_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 2049u, "op4_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2050u, "op4_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2051u, "op4_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 2052u, "op4_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 2053u, "op4_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2054u, "op4_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2055u, "op4_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2056u, "op4_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2057u, "algorithm.p1", 0, 11, 5, 0u, 0u, "" },
+    { 2058u, "ring1_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2059u, "ring1_level.p1", 0, 99, 99, 0u, 0u, "" },
+    { 2060u, "ring2_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2061u, "ring2_level.p1", 0, 99, 99, 0u, 0u, "" },
+    { 2062u, "ring3_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2063u, "ring3_level.p1", 0, 99, 99, 0u, 0u, "" },
+    { 2064u, "car1_out.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2065u, "car2_out.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2066u, "car3_out.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2067u, "car4_out.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2068u, "penv_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2069u, "penv_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2070u, "penv_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 2071u, "penv_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 2072u, "penv_l1.p1", -32768, 32767, 5461, 0u, 0u, "" },
+    { 2073u, "penv_l2.p1", -32768, 32767, 2731, 0u, 0u, "" },
+    { 2074u, "penv_l3.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 2075u, "penv_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2076u, "penv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
+    { 2077u, "penv_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 2078u, "penv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2079u, "penv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2080u, "penv_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2081u, "pitch_rate.p1", 0, 20000000, 447392, 1u, 0u, "" },
+    { 2082u, "pitch_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2083u, "pitch_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2084u, "pitch_depth.p1", -32768, 32768, 273, 0u, 0u, "" },
+    { 2085u, "pitch_wave.p1", 0, 11, 0, 0u, 0u, "" },
+    { 2086u, "pitch_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2087u, "pitch_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2088u, "pitch_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2089u, "pitch_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2090u, "f1_cutoff_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2091u, "f1_cutoff_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2092u, "fenv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2093u, "fenv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2094u, "f1_cutoff_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2095u, "fenv_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2096u, "cutoff.p1", 0, 55296, 36958, 0u, 0u, "" },
+    { 2097u, "res.p1", 0, 41942, 16000, 0u, 0u, "" },
+    { 2098u, "lp.comp.p1", -32768, 32767, 7209, 0u, 0u, "" },
+    { 2099u, "filter_type.p1", 0, 2, 0, 0u, 0u, "" },
+    { 2100u, "filter_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2101u, "fenv_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2102u, "fenv_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2103u, "fenv_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 2104u, "fenv_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 2105u, "fenv_l1.p1", 0, 99, 99, 0u, 0u, "" },
+    { 2106u, "fenv_l2.p1", 0, 99, 93, 0u, 0u, "" },
+    { 2107u, "fenv_l3.p1", 0, 99, 87, 0u, 0u, "" },
+    { 2108u, "fenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2109u, "fenv_rell.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2110u, "fenv_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 2111u, "breakpoint.p1", 0, 127, 60, 0u, 0u, "" },
+    { 2112u, "key_sens_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2113u, "vel_sens_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2114u, "mode.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2115u, "unison_count.p1", 1, 8, 1, 0u, 0u, "" },
+    { 2116u, "unison_detune.p1", 0, 200, 0, 0u, 0u, "cents" },
+    { 2117u, "detune.p1", -50, 50, 0, 0u, 0u, "cents" },
+    { 2118u, "transpose.p1", -24, 24, 0, 0u, 0u, "st" },
+    { 2119u, "legato.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2120u, "portamento.p1", 0, 5000, 0, 1u, 0u, "" },
+    { 2121u, "note_priority.p1", 0, 2, 0, 0u, 0u, "" },
+    { 2122u, "bend_range.p1", 0, 24, 2, 0u, 0u, "st" },
+    { 2123u, "pan.p1", -100, 100, 0, 0u, 0u, "%" },
+    { 2124u, "pan_env_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2125u, "pan_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2126u, "pan_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 2127u, "pan_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 2128u, "pan_env_l1.p1", -99, 99, 0, 0u, 0u, "" },
+    { 2129u, "pan_env_l2.p1", -99, 99, 0, 0u, 0u, "" },
+    { 2130u, "pan_env_l3.p1", -99, 99, 0, 0u, 0u, "" },
+    { 2131u, "pan_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2132u, "pan_env_rell.p1", -99, 99, 0, 0u, 0u, "" },
+    { 2133u, "pan_env_mode.p1", 0, 3, 0, 0u, 0u, "" },
+    { 2134u, "op1_phase_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2135u, "op1_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
+    { 2136u, "op1_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
+    { 2137u, "op1_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2138u, "op1_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
+    { 2139u, "op1_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2140u, "op1_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2141u, "op1_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2142u, "op1_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
+    { 2143u, "op1_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2144u, "op1_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2145u, "op1_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
+    { 2146u, "op1_phase_random_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2147u, "op1_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2148u, "op1_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
+    { 2149u, "op1_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2150u, "op1_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2151u, "op1_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2152u, "op1_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2153u, "op1_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2154u, "op1_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
+    { 2155u, "op1_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2156u, "op1_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2157u, "op1_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2158u, "op1_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
+    { 2159u, "op1_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2160u, "op1_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2161u, "op1_phase_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2162u, "op1_phase_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2163u, "op1_phase_env_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2164u, "op1_phase_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2165u, "op1_phase_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 2166u, "op1_phase_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 2167u, "op1_phase_env_l1.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2168u, "op1_phase_env_l2.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2169u, "op1_phase_env_l3.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2170u, "op1_phase_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2171u, "op1_phase_env_rell.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2172u, "op1_phase_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 2173u, "op2_phase_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2174u, "op2_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
+    { 2175u, "op2_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
+    { 2176u, "op2_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2177u, "op2_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
+    { 2178u, "op2_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2179u, "op2_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2180u, "op2_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2181u, "op2_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
+    { 2182u, "op2_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2183u, "op2_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2184u, "op2_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
+    { 2185u, "op2_phase_random_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2186u, "op2_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2187u, "op2_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
+    { 2188u, "op2_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2189u, "op2_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2190u, "op2_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2191u, "op2_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2192u, "op2_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2193u, "op2_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
+    { 2194u, "op2_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2195u, "op2_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2196u, "op2_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2197u, "op2_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
+    { 2198u, "op2_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2199u, "op2_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2200u, "op2_phase_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2201u, "op2_phase_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2202u, "op2_phase_env_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2203u, "op2_phase_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2204u, "op2_phase_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 2205u, "op2_phase_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 2206u, "op2_phase_env_l1.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2207u, "op2_phase_env_l2.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2208u, "op2_phase_env_l3.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2209u, "op2_phase_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2210u, "op2_phase_env_rell.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2211u, "op2_phase_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 2212u, "op3_phase_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2213u, "op3_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
+    { 2214u, "op3_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
+    { 2215u, "op3_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2216u, "op3_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
+    { 2217u, "op3_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2218u, "op3_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2219u, "op3_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2220u, "op3_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
+    { 2221u, "op3_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2222u, "op3_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2223u, "op3_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
+    { 2224u, "op3_phase_random_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2225u, "op3_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2226u, "op3_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
+    { 2227u, "op3_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2228u, "op3_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2229u, "op3_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2230u, "op3_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2231u, "op3_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2232u, "op3_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
+    { 2233u, "op3_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2234u, "op3_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2235u, "op3_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2236u, "op3_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
+    { 2237u, "op3_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2238u, "op3_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2239u, "op3_phase_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2240u, "op3_phase_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2241u, "op3_phase_env_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2242u, "op3_phase_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2243u, "op3_phase_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 2244u, "op3_phase_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 2245u, "op3_phase_env_l1.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2246u, "op3_phase_env_l2.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2247u, "op3_phase_env_l3.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2248u, "op3_phase_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2249u, "op3_phase_env_rell.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2250u, "op3_phase_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 2251u, "op4_phase_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2252u, "op4_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
+    { 2253u, "op4_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
+    { 2254u, "op4_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2255u, "op4_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
+    { 2256u, "op4_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2257u, "op4_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2258u, "op4_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2259u, "op4_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
+    { 2260u, "op4_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2261u, "op4_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2262u, "op4_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
+    { 2263u, "op4_phase_random_on.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2264u, "op4_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
+    { 2265u, "op4_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
+    { 2266u, "op4_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2267u, "op4_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2268u, "op4_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2269u, "op4_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2270u, "op4_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2271u, "op4_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
+    { 2272u, "op4_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
+    { 2273u, "op4_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
+    { 2274u, "op4_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2275u, "op4_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
+    { 2276u, "op4_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2277u, "op4_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2278u, "op4_phase_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2279u, "op4_phase_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2280u, "op4_phase_env_on.p1", 0, 1, 1, 0u, 0u, "" },
+    { 2281u, "op4_phase_env_r1.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2282u, "op4_phase_env_r2.p1", 0, 99, 60, 0u, 0u, "" },
+    { 2283u, "op4_phase_env_r3.p1", 0, 99, 50, 0u, 0u, "" },
+    { 2284u, "op4_phase_env_l1.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2285u, "op4_phase_env_l2.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2286u, "op4_phase_env_l3.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2287u, "op4_phase_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
+    { 2288u, "op4_phase_env_rell.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2289u, "op4_phase_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
+    { 2290u, "dc.r", -32768, 32767, 32738, 0u, 0u, "" },
+    { 2291u, "macro1", -100, 100, 0, 0u, 0u, "" },
+    { 2292u, "macro2", -100, 100, 0, 0u, 0u, "" },
+    { 2293u, "macro3", -100, 100, 0, 0u, 0u, "" },
+    { 2294u, "macro4", -100, 100, 0, 0u, 0u, "" },
+    { 2295u, "macro5", -100, 100, 0, 0u, 0u, "" },
+    { 2296u, "macro6", -100, 100, 0, 0u, 0u, "" },
+    { 2297u, "macro1_midi", 0, 3, 1, 0u, 0u, "" },
+    { 2298u, "macro2_midi", 0, 3, 1, 0u, 0u, "" },
+    { 2299u, "macro3_midi", 0, 3, 1, 0u, 0u, "" },
+    { 2300u, "macro4_midi", 0, 3, 1, 0u, 0u, "" },
+    { 2301u, "macro5_midi", 0, 3, 1, 0u, 0u, "" },
+    { 2302u, "macro6_midi", 0, 3, 1, 0u, 0u, "" },
+    { 2303u, "macro1_midi_range", -100, 100, 0, 0u, 0u, "" },
+    { 2304u, "macro2_midi_range", -100, 100, 0, 0u, 0u, "" },
+    { 2305u, "macro3_midi_range", -100, 100, 0, 0u, 0u, "" },
+    { 2306u, "macro4_midi_range", -100, 100, 0, 0u, 0u, "" },
+    { 2307u, "macro5_midi_range", -100, 100, 0, 0u, 0u, "" },
+    { 2308u, "macro6_midi_range", -100, 100, 0, 0u, 0u, "" },
+    { 2309u, "macro1_target1", 0, 58, 0, 0u, 0u, "" },
+    { 2310u, "macro1_target2", 0, 58, 0, 0u, 0u, "" },
+    { 2311u, "macro1_target3", 0, 58, 0, 0u, 0u, "" },
+    { 2312u, "macro2_target1", 0, 58, 0, 0u, 0u, "" },
+    { 2313u, "macro2_target2", 0, 58, 0, 0u, 0u, "" },
+    { 2314u, "macro2_target3", 0, 58, 0, 0u, 0u, "" },
+    { 2315u, "macro3_target1", 0, 58, 0, 0u, 0u, "" },
+    { 2316u, "macro3_target2", 0, 58, 0, 0u, 0u, "" },
+    { 2317u, "macro3_target3", 0, 58, 0, 0u, 0u, "" },
+    { 2318u, "macro4_target1", 0, 58, 0, 0u, 0u, "" },
+    { 2319u, "macro4_target2", 0, 58, 0, 0u, 0u, "" },
+    { 2320u, "macro4_target3", 0, 58, 0, 0u, 0u, "" },
+    { 2321u, "macro5_target1", 0, 58, 0, 0u, 0u, "" },
+    { 2322u, "macro5_target2", 0, 58, 0, 0u, 0u, "" },
+    { 2323u, "macro5_target3", 0, 58, 0, 0u, 0u, "" },
+    { 2324u, "macro6_target1", 0, 58, 0, 0u, 0u, "" },
+    { 2325u, "macro6_target2", 0, 58, 0, 0u, 0u, "" },
+    { 2326u, "macro6_target3", 0, 58, 0, 0u, 0u, "" },
+    { 2327u, "macro1_range1", -100, 100, 0, 0u, 0u, "" },
+    { 2328u, "macro1_range2", -100, 100, 0, 0u, 0u, "" },
+    { 2329u, "macro1_range3", -100, 100, 0, 0u, 0u, "" },
+    { 2330u, "macro2_range1", -100, 100, 0, 0u, 0u, "" },
+    { 2331u, "macro2_range2", -100, 100, 0, 0u, 0u, "" },
+    { 2332u, "macro2_range3", -100, 100, 0, 0u, 0u, "" },
+    { 2333u, "macro3_range1", -100, 100, 0, 0u, 0u, "" },
+    { 2334u, "macro3_range2", -100, 100, 0, 0u, 0u, "" },
+    { 2335u, "macro3_range3", -100, 100, 0, 0u, 0u, "" },
+    { 2336u, "macro4_range1", -100, 100, 0, 0u, 0u, "" },
+    { 2337u, "macro4_range2", -100, 100, 0, 0u, 0u, "" },
+    { 2338u, "macro4_range3", -100, 100, 0, 0u, 0u, "" },
+    { 2339u, "macro5_range1", -100, 100, 0, 0u, 0u, "" },
+    { 2340u, "macro5_range2", -100, 100, 0, 0u, 0u, "" },
+    { 2341u, "macro5_range3", -100, 100, 0, 0u, 0u, "" },
+    { 2342u, "macro6_range1", -100, 100, 0, 0u, 0u, "" },
+    { 2343u, "macro6_range2", -100, 100, 0, 0u, 0u, "" },
+    { 2344u, "macro6_range3", -100, 100, 0, 0u, 0u, "" },
+    { 2345u, "channel.p0", -1, 15, 0, 0u, 0u, "" },
+    { 2346u, "channel.p1", -1, 15, 0, 0u, 0u, "" },
+    { 2347u, "low.p0", 0, 127, 0, 0u, 0u, "" },
+    { 2348u, "low.p1", 0, 127, 0, 0u, 0u, "" },
+    { 2349u, "high.p0", 0, 127, 127, 0u, 0u, "" },
+    { 2350u, "high.p1", 0, 127, 127, 0u, 0u, "" },
+    { 2351u, "level.p0", 0, 99, 99, 0u, 0u, "" },
+    { 2352u, "level.p1", 0, 99, 0, 0u, 0u, "" },
+    { 2353u, "delay.p0", 0, 1000, 0, 0u, 0u, "ms" },
+    { 2354u, "delay.p1", 0, 1000, 0, 0u, 0u, "ms" },
 };
 typedef struct { uint32_t off; uint8_t part; } type_p_alpha_slot_t;
-static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
+static const type_p_alpha_slot_t type_p_alpha_slots[2355] = {
     { (uint32_t)offsetof(type_p_alpha_state, op1_ph_inc_ratio), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_ph_detune), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_ph_fixed), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_ph_fixed_hz), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_sync_on), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_sync_ratio), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_sync_width), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_on), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_r1), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_r2), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_r3), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_l1), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_l2), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_l3), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_relr), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_rell), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_mode), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_osc_waveform), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_osc_spec_range_a), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_osc_spec_range_b), 0u },
@@ -4346,6 +4625,19 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op2_ph_detune), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_ph_fixed), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_ph_fixed_hz), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_sync_on), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_sync_ratio), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_sync_width), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_on), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_r1), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_r2), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_r3), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_l1), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_l2), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_l3), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_relr), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_rell), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_mode), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_osc_waveform), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_osc_spec_range_a), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_osc_spec_range_b), 0u },
@@ -4561,6 +4853,19 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op3_ph_detune), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_ph_fixed), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_ph_fixed_hz), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_sync_on), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_sync_ratio), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_sync_width), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_on), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_r1), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_r2), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_r3), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_l1), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_l2), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_l3), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_relr), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_rell), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_mode), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_osc_waveform), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_osc_spec_range_a), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_osc_spec_range_b), 0u },
@@ -4776,6 +5081,19 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op4_ph_detune), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_ph_fixed), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_ph_fixed_hz), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_sync_on), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_sync_ratio), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_sync_width), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_on), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_r1), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_r2), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_r3), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_l1), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_l2), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_l3), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_relr), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_rell), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_mode), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_osc_waveform), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_osc_spec_range_a), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_osc_spec_range_b), 0u },
@@ -5076,6 +5394,7 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_reorder_sync), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_reorder_division), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_jump), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_phase_random_on), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_drift), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_drift_rate), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_drift_sync), 0u },
@@ -5114,6 +5433,7 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_reorder_sync), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_reorder_division), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_jump), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_phase_random_on), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_drift), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_drift_rate), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_drift_sync), 0u },
@@ -5152,6 +5472,7 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_reorder_sync), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_reorder_division), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_jump), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_phase_random_on), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_drift), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_drift_rate), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_drift_sync), 0u },
@@ -5190,6 +5511,7 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_reorder_sync), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_reorder_division), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_jump), 0u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_phase_random_on), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_drift), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_drift_rate), 0u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_drift_sync), 0u },
@@ -5220,6 +5542,19 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op1_ph_detune), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_ph_fixed), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_ph_fixed_hz), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_sync_on), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_sync_ratio), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_sync_width), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_on), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_r1), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_r2), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_r3), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_l1), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_l2), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_l3), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_relr), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_rell), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_freqenv_mode), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_osc_waveform), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_osc_spec_range_a), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_osc_spec_range_b), 1u },
@@ -5435,6 +5770,19 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op2_ph_detune), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_ph_fixed), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_ph_fixed_hz), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_sync_on), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_sync_ratio), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_sync_width), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_on), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_r1), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_r2), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_r3), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_l1), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_l2), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_l3), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_relr), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_rell), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_freqenv_mode), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_osc_waveform), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_osc_spec_range_a), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_osc_spec_range_b), 1u },
@@ -5650,6 +5998,19 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op3_ph_detune), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_ph_fixed), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_ph_fixed_hz), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_sync_on), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_sync_ratio), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_sync_width), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_on), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_r1), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_r2), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_r3), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_l1), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_l2), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_l3), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_relr), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_rell), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_freqenv_mode), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_osc_waveform), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_osc_spec_range_a), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_osc_spec_range_b), 1u },
@@ -5865,6 +6226,19 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op4_ph_detune), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_ph_fixed), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_ph_fixed_hz), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_sync_on), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_sync_ratio), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_sync_width), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_on), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_r1), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_r2), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_r3), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_l1), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_l2), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_l3), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_relr), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_rell), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_freqenv_mode), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_osc_waveform), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_osc_spec_range_a), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_osc_spec_range_b), 1u },
@@ -6165,6 +6539,7 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_reorder_sync), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_reorder_division), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_jump), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op1_phase_random_on), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_drift), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_drift_rate), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op1_phase_drift_sync), 1u },
@@ -6203,6 +6578,7 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_reorder_sync), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_reorder_division), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_jump), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op2_phase_random_on), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_drift), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_drift_rate), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op2_phase_drift_sync), 1u },
@@ -6241,6 +6617,7 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_reorder_sync), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_reorder_division), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_jump), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op3_phase_random_on), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_drift), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_drift_rate), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op3_phase_drift_sync), 1u },
@@ -6279,6 +6656,7 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2243] = {
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_reorder_sync), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_reorder_division), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_jump), 1u },
+    { (uint32_t)offsetof(type_p_alpha_state, op4_phase_random_on), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_drift), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_drift_rate), 1u },
     { (uint32_t)offsetof(type_p_alpha_state, op4_phase_drift_sync), 1u },
@@ -6400,6 +6778,25 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_ph_phase (S->op1_ph_phase)
 #define op1_ph_step (S->op1_ph_step)
 #define op1_ph_mip (S->op1_ph_mip)
+#define op1_sync_phase (S->op1_sync_phase)
+#define op1_sync_step (S->op1_sync_step)
+#define op1_sync_gain (S->op1_sync_gain)
+#define op1_sync_coeff (S->op1_sync_coeff)
+#define op1_freqenv_stage (S->op1_freqenv_stage)
+#define op1_freqenv_level (S->op1_freqenv_level)
+#define op1_freqenv_frac (S->op1_freqenv_frac)
+#define op1_freqenv_progress (S->op1_freqenv_progress)
+#define op1_freqenv_flat (S->op1_freqenv_flat)
+#define op1_freqenv_pending (S->op1_freqenv_pending)
+#define op1_freqenv_r1_eff (S->op1_freqenv_r1_eff)
+#define op1_freqenv_r2_eff (S->op1_freqenv_r2_eff)
+#define op1_freqenv_r3_eff (S->op1_freqenv_r3_eff)
+#define op1_freqenv_r4_eff (S->op1_freqenv_r4_eff)
+#define op1_freqenv_rate_macro (S->op1_freqenv_rate_macro)
+#define op1_freqenv_r1_base (S->op1_freqenv_r1_base)
+#define op1_freqenv_r2_base (S->op1_freqenv_r2_base)
+#define op1_freqenv_r3_base (S->op1_freqenv_r3_base)
+#define op1_freqenv_relr_base (S->op1_freqenv_relr_base)
 #define op1_osc_wave (S->op1_osc_wave)
 #define op1_osc_base (S->op1_osc_base)
 #define op1_osc_bl (S->op1_osc_bl)
@@ -6412,6 +6809,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_eg_warm_progress (S->op1_eg_warm_progress)
 #define op1_eg_progress (S->op1_eg_progress)
 #define op1_eg_flat (S->op1_eg_flat)
+#define op1_eg_pending (S->op1_eg_pending)
 #define op1_eg_warm_eff (S->op1_eg_warm_eff)
 #define op1_eg_surge_eff (S->op1_eg_surge_eff)
 #define op1_eg_d1_eff (S->op1_eg_d1_eff)
@@ -6437,6 +6835,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_fbenv_frac (S->op1_fbenv_frac)
 #define op1_fbenv_progress (S->op1_fbenv_progress)
 #define op1_fbenv_flat (S->op1_fbenv_flat)
+#define op1_fbenv_pending (S->op1_fbenv_pending)
 #define op1_fbenv_r1_eff (S->op1_fbenv_r1_eff)
 #define op1_fbenv_r2_eff (S->op1_fbenv_r2_eff)
 #define op1_fbenv_r3_eff (S->op1_fbenv_r3_eff)
@@ -6484,6 +6883,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_specenv_frac (S->op1_specenv_frac)
 #define op1_specenv_progress (S->op1_specenv_progress)
 #define op1_specenv_flat (S->op1_specenv_flat)
+#define op1_specenv_pending (S->op1_specenv_pending)
 #define op1_specenv_r1_eff (S->op1_specenv_r1_eff)
 #define op1_specenv_r2_eff (S->op1_specenv_r2_eff)
 #define op1_specenv_r3_eff (S->op1_specenv_r3_eff)
@@ -6506,6 +6906,25 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_ph_phase (S->op2_ph_phase)
 #define op2_ph_step (S->op2_ph_step)
 #define op2_ph_mip (S->op2_ph_mip)
+#define op2_sync_phase (S->op2_sync_phase)
+#define op2_sync_step (S->op2_sync_step)
+#define op2_sync_gain (S->op2_sync_gain)
+#define op2_sync_coeff (S->op2_sync_coeff)
+#define op2_freqenv_stage (S->op2_freqenv_stage)
+#define op2_freqenv_level (S->op2_freqenv_level)
+#define op2_freqenv_frac (S->op2_freqenv_frac)
+#define op2_freqenv_progress (S->op2_freqenv_progress)
+#define op2_freqenv_flat (S->op2_freqenv_flat)
+#define op2_freqenv_pending (S->op2_freqenv_pending)
+#define op2_freqenv_r1_eff (S->op2_freqenv_r1_eff)
+#define op2_freqenv_r2_eff (S->op2_freqenv_r2_eff)
+#define op2_freqenv_r3_eff (S->op2_freqenv_r3_eff)
+#define op2_freqenv_r4_eff (S->op2_freqenv_r4_eff)
+#define op2_freqenv_rate_macro (S->op2_freqenv_rate_macro)
+#define op2_freqenv_r1_base (S->op2_freqenv_r1_base)
+#define op2_freqenv_r2_base (S->op2_freqenv_r2_base)
+#define op2_freqenv_r3_base (S->op2_freqenv_r3_base)
+#define op2_freqenv_relr_base (S->op2_freqenv_relr_base)
 #define op2_osc_wave (S->op2_osc_wave)
 #define op2_osc_base (S->op2_osc_base)
 #define op2_osc_bl (S->op2_osc_bl)
@@ -6518,6 +6937,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_eg_warm_progress (S->op2_eg_warm_progress)
 #define op2_eg_progress (S->op2_eg_progress)
 #define op2_eg_flat (S->op2_eg_flat)
+#define op2_eg_pending (S->op2_eg_pending)
 #define op2_eg_warm_eff (S->op2_eg_warm_eff)
 #define op2_eg_surge_eff (S->op2_eg_surge_eff)
 #define op2_eg_d1_eff (S->op2_eg_d1_eff)
@@ -6543,6 +6963,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_fbenv_frac (S->op2_fbenv_frac)
 #define op2_fbenv_progress (S->op2_fbenv_progress)
 #define op2_fbenv_flat (S->op2_fbenv_flat)
+#define op2_fbenv_pending (S->op2_fbenv_pending)
 #define op2_fbenv_r1_eff (S->op2_fbenv_r1_eff)
 #define op2_fbenv_r2_eff (S->op2_fbenv_r2_eff)
 #define op2_fbenv_r3_eff (S->op2_fbenv_r3_eff)
@@ -6590,6 +7011,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_specenv_frac (S->op2_specenv_frac)
 #define op2_specenv_progress (S->op2_specenv_progress)
 #define op2_specenv_flat (S->op2_specenv_flat)
+#define op2_specenv_pending (S->op2_specenv_pending)
 #define op2_specenv_r1_eff (S->op2_specenv_r1_eff)
 #define op2_specenv_r2_eff (S->op2_specenv_r2_eff)
 #define op2_specenv_r3_eff (S->op2_specenv_r3_eff)
@@ -6612,6 +7034,25 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_ph_phase (S->op3_ph_phase)
 #define op3_ph_step (S->op3_ph_step)
 #define op3_ph_mip (S->op3_ph_mip)
+#define op3_sync_phase (S->op3_sync_phase)
+#define op3_sync_step (S->op3_sync_step)
+#define op3_sync_gain (S->op3_sync_gain)
+#define op3_sync_coeff (S->op3_sync_coeff)
+#define op3_freqenv_stage (S->op3_freqenv_stage)
+#define op3_freqenv_level (S->op3_freqenv_level)
+#define op3_freqenv_frac (S->op3_freqenv_frac)
+#define op3_freqenv_progress (S->op3_freqenv_progress)
+#define op3_freqenv_flat (S->op3_freqenv_flat)
+#define op3_freqenv_pending (S->op3_freqenv_pending)
+#define op3_freqenv_r1_eff (S->op3_freqenv_r1_eff)
+#define op3_freqenv_r2_eff (S->op3_freqenv_r2_eff)
+#define op3_freqenv_r3_eff (S->op3_freqenv_r3_eff)
+#define op3_freqenv_r4_eff (S->op3_freqenv_r4_eff)
+#define op3_freqenv_rate_macro (S->op3_freqenv_rate_macro)
+#define op3_freqenv_r1_base (S->op3_freqenv_r1_base)
+#define op3_freqenv_r2_base (S->op3_freqenv_r2_base)
+#define op3_freqenv_r3_base (S->op3_freqenv_r3_base)
+#define op3_freqenv_relr_base (S->op3_freqenv_relr_base)
 #define op3_osc_wave (S->op3_osc_wave)
 #define op3_osc_base (S->op3_osc_base)
 #define op3_osc_bl (S->op3_osc_bl)
@@ -6624,6 +7065,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_eg_warm_progress (S->op3_eg_warm_progress)
 #define op3_eg_progress (S->op3_eg_progress)
 #define op3_eg_flat (S->op3_eg_flat)
+#define op3_eg_pending (S->op3_eg_pending)
 #define op3_eg_warm_eff (S->op3_eg_warm_eff)
 #define op3_eg_surge_eff (S->op3_eg_surge_eff)
 #define op3_eg_d1_eff (S->op3_eg_d1_eff)
@@ -6649,6 +7091,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_fbenv_frac (S->op3_fbenv_frac)
 #define op3_fbenv_progress (S->op3_fbenv_progress)
 #define op3_fbenv_flat (S->op3_fbenv_flat)
+#define op3_fbenv_pending (S->op3_fbenv_pending)
 #define op3_fbenv_r1_eff (S->op3_fbenv_r1_eff)
 #define op3_fbenv_r2_eff (S->op3_fbenv_r2_eff)
 #define op3_fbenv_r3_eff (S->op3_fbenv_r3_eff)
@@ -6696,6 +7139,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_specenv_frac (S->op3_specenv_frac)
 #define op3_specenv_progress (S->op3_specenv_progress)
 #define op3_specenv_flat (S->op3_specenv_flat)
+#define op3_specenv_pending (S->op3_specenv_pending)
 #define op3_specenv_r1_eff (S->op3_specenv_r1_eff)
 #define op3_specenv_r2_eff (S->op3_specenv_r2_eff)
 #define op3_specenv_r3_eff (S->op3_specenv_r3_eff)
@@ -6718,6 +7162,25 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_ph_phase (S->op4_ph_phase)
 #define op4_ph_step (S->op4_ph_step)
 #define op4_ph_mip (S->op4_ph_mip)
+#define op4_sync_phase (S->op4_sync_phase)
+#define op4_sync_step (S->op4_sync_step)
+#define op4_sync_gain (S->op4_sync_gain)
+#define op4_sync_coeff (S->op4_sync_coeff)
+#define op4_freqenv_stage (S->op4_freqenv_stage)
+#define op4_freqenv_level (S->op4_freqenv_level)
+#define op4_freqenv_frac (S->op4_freqenv_frac)
+#define op4_freqenv_progress (S->op4_freqenv_progress)
+#define op4_freqenv_flat (S->op4_freqenv_flat)
+#define op4_freqenv_pending (S->op4_freqenv_pending)
+#define op4_freqenv_r1_eff (S->op4_freqenv_r1_eff)
+#define op4_freqenv_r2_eff (S->op4_freqenv_r2_eff)
+#define op4_freqenv_r3_eff (S->op4_freqenv_r3_eff)
+#define op4_freqenv_r4_eff (S->op4_freqenv_r4_eff)
+#define op4_freqenv_rate_macro (S->op4_freqenv_rate_macro)
+#define op4_freqenv_r1_base (S->op4_freqenv_r1_base)
+#define op4_freqenv_r2_base (S->op4_freqenv_r2_base)
+#define op4_freqenv_r3_base (S->op4_freqenv_r3_base)
+#define op4_freqenv_relr_base (S->op4_freqenv_relr_base)
 #define op4_osc_wave (S->op4_osc_wave)
 #define op4_osc_base (S->op4_osc_base)
 #define op4_osc_bl (S->op4_osc_bl)
@@ -6730,6 +7193,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_eg_warm_progress (S->op4_eg_warm_progress)
 #define op4_eg_progress (S->op4_eg_progress)
 #define op4_eg_flat (S->op4_eg_flat)
+#define op4_eg_pending (S->op4_eg_pending)
 #define op4_eg_warm_eff (S->op4_eg_warm_eff)
 #define op4_eg_surge_eff (S->op4_eg_surge_eff)
 #define op4_eg_d1_eff (S->op4_eg_d1_eff)
@@ -6755,6 +7219,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_fbenv_frac (S->op4_fbenv_frac)
 #define op4_fbenv_progress (S->op4_fbenv_progress)
 #define op4_fbenv_flat (S->op4_fbenv_flat)
+#define op4_fbenv_pending (S->op4_fbenv_pending)
 #define op4_fbenv_r1_eff (S->op4_fbenv_r1_eff)
 #define op4_fbenv_r2_eff (S->op4_fbenv_r2_eff)
 #define op4_fbenv_r3_eff (S->op4_fbenv_r3_eff)
@@ -6802,6 +7267,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_specenv_frac (S->op4_specenv_frac)
 #define op4_specenv_progress (S->op4_specenv_progress)
 #define op4_specenv_flat (S->op4_specenv_flat)
+#define op4_specenv_pending (S->op4_specenv_pending)
 #define op4_specenv_r1_eff (S->op4_specenv_r1_eff)
 #define op4_specenv_r2_eff (S->op4_specenv_r2_eff)
 #define op4_specenv_r3_eff (S->op4_specenv_r3_eff)
@@ -6829,6 +7295,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define penv_frac (S->penv_frac)
 #define penv_progress (S->penv_progress)
 #define penv_flat (S->penv_flat)
+#define penv_pending (S->penv_pending)
 #define penv_r1_eff (S->penv_r1_eff)
 #define penv_r2_eff (S->penv_r2_eff)
 #define penv_r3_eff (S->penv_r3_eff)
@@ -6866,6 +7333,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define fenv_frac (S->fenv_frac)
 #define fenv_progress (S->fenv_progress)
 #define fenv_flat (S->fenv_flat)
+#define fenv_pending (S->fenv_pending)
 #define fenv_r1_eff (S->fenv_r1_eff)
 #define fenv_r2_eff (S->fenv_r2_eff)
 #define fenv_r3_eff (S->fenv_r3_eff)
@@ -6923,6 +7391,19 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_ph_detune (S->op1_ph_detune)
 #define op1_ph_fixed (S->op1_ph_fixed)
 #define op1_ph_fixed_hz (S->op1_ph_fixed_hz)
+#define op1_sync_on (S->op1_sync_on)
+#define op1_sync_ratio (S->op1_sync_ratio)
+#define op1_sync_width (S->op1_sync_width)
+#define op1_freqenv_on (S->op1_freqenv_on)
+#define op1_freqenv_r1 (S->op1_freqenv_r1)
+#define op1_freqenv_r2 (S->op1_freqenv_r2)
+#define op1_freqenv_r3 (S->op1_freqenv_r3)
+#define op1_freqenv_l1 (S->op1_freqenv_l1)
+#define op1_freqenv_l2 (S->op1_freqenv_l2)
+#define op1_freqenv_l3 (S->op1_freqenv_l3)
+#define op1_freqenv_relr (S->op1_freqenv_relr)
+#define op1_freqenv_rell (S->op1_freqenv_rell)
+#define op1_freqenv_mode (S->op1_freqenv_mode)
 #define op1_osc_waveform (S->op1_osc_waveform)
 #define op1_osc_spec_range_a (S->op1_osc_spec_range_a)
 #define op1_osc_spec_range_b (S->op1_osc_spec_range_b)
@@ -7146,6 +7627,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_phase_reorder_sync (S->op1_phase_reorder_sync)
 #define op1_phase_reorder_division (S->op1_phase_reorder_division)
 #define op1_phase_jump (S->op1_phase_jump)
+#define op1_phase_random_on (S->op1_phase_random_on)
 #define op1_phase_drift (S->op1_phase_drift)
 #define op1_phase_drift_rate (S->op1_phase_drift_rate)
 #define op1_phase_drift_sync (S->op1_phase_drift_sync)
@@ -7176,6 +7658,19 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_ph_detune (S->op2_ph_detune)
 #define op2_ph_fixed (S->op2_ph_fixed)
 #define op2_ph_fixed_hz (S->op2_ph_fixed_hz)
+#define op2_sync_on (S->op2_sync_on)
+#define op2_sync_ratio (S->op2_sync_ratio)
+#define op2_sync_width (S->op2_sync_width)
+#define op2_freqenv_on (S->op2_freqenv_on)
+#define op2_freqenv_r1 (S->op2_freqenv_r1)
+#define op2_freqenv_r2 (S->op2_freqenv_r2)
+#define op2_freqenv_r3 (S->op2_freqenv_r3)
+#define op2_freqenv_l1 (S->op2_freqenv_l1)
+#define op2_freqenv_l2 (S->op2_freqenv_l2)
+#define op2_freqenv_l3 (S->op2_freqenv_l3)
+#define op2_freqenv_relr (S->op2_freqenv_relr)
+#define op2_freqenv_rell (S->op2_freqenv_rell)
+#define op2_freqenv_mode (S->op2_freqenv_mode)
 #define op2_osc_waveform (S->op2_osc_waveform)
 #define op2_osc_spec_range_a (S->op2_osc_spec_range_a)
 #define op2_osc_spec_range_b (S->op2_osc_spec_range_b)
@@ -7399,6 +7894,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_phase_reorder_sync (S->op2_phase_reorder_sync)
 #define op2_phase_reorder_division (S->op2_phase_reorder_division)
 #define op2_phase_jump (S->op2_phase_jump)
+#define op2_phase_random_on (S->op2_phase_random_on)
 #define op2_phase_drift (S->op2_phase_drift)
 #define op2_phase_drift_rate (S->op2_phase_drift_rate)
 #define op2_phase_drift_sync (S->op2_phase_drift_sync)
@@ -7429,6 +7925,19 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_ph_detune (S->op3_ph_detune)
 #define op3_ph_fixed (S->op3_ph_fixed)
 #define op3_ph_fixed_hz (S->op3_ph_fixed_hz)
+#define op3_sync_on (S->op3_sync_on)
+#define op3_sync_ratio (S->op3_sync_ratio)
+#define op3_sync_width (S->op3_sync_width)
+#define op3_freqenv_on (S->op3_freqenv_on)
+#define op3_freqenv_r1 (S->op3_freqenv_r1)
+#define op3_freqenv_r2 (S->op3_freqenv_r2)
+#define op3_freqenv_r3 (S->op3_freqenv_r3)
+#define op3_freqenv_l1 (S->op3_freqenv_l1)
+#define op3_freqenv_l2 (S->op3_freqenv_l2)
+#define op3_freqenv_l3 (S->op3_freqenv_l3)
+#define op3_freqenv_relr (S->op3_freqenv_relr)
+#define op3_freqenv_rell (S->op3_freqenv_rell)
+#define op3_freqenv_mode (S->op3_freqenv_mode)
 #define op3_osc_waveform (S->op3_osc_waveform)
 #define op3_osc_spec_range_a (S->op3_osc_spec_range_a)
 #define op3_osc_spec_range_b (S->op3_osc_spec_range_b)
@@ -7652,6 +8161,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_phase_reorder_sync (S->op3_phase_reorder_sync)
 #define op3_phase_reorder_division (S->op3_phase_reorder_division)
 #define op3_phase_jump (S->op3_phase_jump)
+#define op3_phase_random_on (S->op3_phase_random_on)
 #define op3_phase_drift (S->op3_phase_drift)
 #define op3_phase_drift_rate (S->op3_phase_drift_rate)
 #define op3_phase_drift_sync (S->op3_phase_drift_sync)
@@ -7682,6 +8192,19 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_ph_detune (S->op4_ph_detune)
 #define op4_ph_fixed (S->op4_ph_fixed)
 #define op4_ph_fixed_hz (S->op4_ph_fixed_hz)
+#define op4_sync_on (S->op4_sync_on)
+#define op4_sync_ratio (S->op4_sync_ratio)
+#define op4_sync_width (S->op4_sync_width)
+#define op4_freqenv_on (S->op4_freqenv_on)
+#define op4_freqenv_r1 (S->op4_freqenv_r1)
+#define op4_freqenv_r2 (S->op4_freqenv_r2)
+#define op4_freqenv_r3 (S->op4_freqenv_r3)
+#define op4_freqenv_l1 (S->op4_freqenv_l1)
+#define op4_freqenv_l2 (S->op4_freqenv_l2)
+#define op4_freqenv_l3 (S->op4_freqenv_l3)
+#define op4_freqenv_relr (S->op4_freqenv_relr)
+#define op4_freqenv_rell (S->op4_freqenv_rell)
+#define op4_freqenv_mode (S->op4_freqenv_mode)
 #define op4_osc_waveform (S->op4_osc_waveform)
 #define op4_osc_spec_range_a (S->op4_osc_spec_range_a)
 #define op4_osc_spec_range_b (S->op4_osc_spec_range_b)
@@ -7905,6 +8428,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_phase_reorder_sync (S->op4_phase_reorder_sync)
 #define op4_phase_reorder_division (S->op4_phase_reorder_division)
 #define op4_phase_jump (S->op4_phase_jump)
+#define op4_phase_random_on (S->op4_phase_random_on)
 #define op4_phase_drift (S->op4_phase_drift)
 #define op4_phase_drift_rate (S->op4_phase_drift_rate)
 #define op4_phase_drift_sync (S->op4_phase_drift_sync)
@@ -8072,15 +8596,23 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_level_ks_k_x (S->op4_level_ks_k_x)
 #define op4_fb_ks_k_x (S->op4_fb_ks_k_x)
 #define op4_eg_ks_k_x (S->op4_eg_ks_k_x)
+#define op4_freqenv_cv_x (S->op4_freqenv_cv_x)
+#define op4_freqenv_active_x (S->op4_freqenv_active_x)
 #define op3_level_ks_k_x (S->op3_level_ks_k_x)
 #define op3_fb_ks_k_x (S->op3_fb_ks_k_x)
 #define op3_eg_ks_k_x (S->op3_eg_ks_k_x)
+#define op3_freqenv_cv_x (S->op3_freqenv_cv_x)
+#define op3_freqenv_active_x (S->op3_freqenv_active_x)
 #define op2_level_ks_k_x (S->op2_level_ks_k_x)
 #define op2_fb_ks_k_x (S->op2_fb_ks_k_x)
 #define op2_eg_ks_k_x (S->op2_eg_ks_k_x)
+#define op2_freqenv_cv_x (S->op2_freqenv_cv_x)
+#define op2_freqenv_active_x (S->op2_freqenv_active_x)
 #define op1_level_ks_k_x (S->op1_level_ks_k_x)
 #define op1_fb_ks_k_x (S->op1_fb_ks_k_x)
 #define op1_eg_ks_k_x (S->op1_eg_ks_k_x)
+#define op1_freqenv_cv_x (S->op1_freqenv_cv_x)
+#define op1_freqenv_active_x (S->op1_freqenv_active_x)
 #define fenv_ks_k_x (S->fenv_ks_k_x)
 #define f1_ks_k_x (S->f1_ks_k_x)
 #define cutoff_pos_f_x (S->cutoff_pos_f_x)
@@ -8440,10 +8972,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 1 > 0 ? 1 : 1;
             const int32_t t1 = (int32_t)penv_l1[voice_part[v]] * scale;
@@ -8458,6 +8996,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 penv_frac[v] = 0;
                 penv_progress[v] = 0u;
                 penv_flat[v] = penv_level[v] == t1 ? 1u : 0u;
+                penv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -8467,7 +9006,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     penv_stage[v] = 0u; penv_level[v] = 0;
                     penv_frac[v] = 0; penv_progress[v] = 0u;
                     penv_flat[v] = t1 == 0 ? 1u : 0u;
+                    penv_pending[v] = 0u;
+                } else {
+                    penv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (penv_stage[v] != 4u)
+                    penv_pending[v] = 1u;
             } else if (penv_stage[v] != 4u) {
                 penv_stage[v] = 4u;
                 penv_frac[v] = 0; penv_progress[v] = 0u;
@@ -8480,13 +9026,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!penv_flat[v] && (t1 >= penv_level[v]
                          ? penv_level[v] >= t1 - 8 * scale
                          : penv_level[v] <= t1 + 8 * scale))) {
-                    penv_level[v] = t1; penv_stage[v] = 1u;
-                    penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
-                } else if (penv_flat[v] && (penv_progress[v] += (uint32_t)coeff) >= hold) {
-                    penv_level[v] = t1; penv_stage[v] = 1u;
-                    penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                    penv_level[v] = t1; penv_progress[v] = 0u;
+                    if (penv_pending[v]) {
+                        penv_stage[v] = 4u; penv_frac[v] = 0;
+                        penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        penv_stage[v] = 1u; penv_frac[v] = 0;
+                        penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (penv_flat[v] &&
+                           (penv_progress[v] += (uint32_t)coeff) >= hold) {
+                    penv_level[v] = t1; penv_progress[v] = 0u;
+                    if (penv_pending[v]) {
+                        penv_stage[v] = 4u; penv_frac[v] = 0;
+                        penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        penv_stage[v] = 1u; penv_frac[v] = 0;
+                        penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (penv_stage[v] == 1u) {
@@ -8496,13 +9053,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!penv_flat[v] && (t2 >= penv_level[v]
                          ? penv_level[v] >= t2 - 8 * scale
                          : penv_level[v] <= t2 + 8 * scale))) {
-                    penv_level[v] = t2; penv_stage[v] = 2u;
-                    penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
-                } else if (penv_flat[v] && (penv_progress[v] += (uint32_t)coeff) >= hold) {
-                    penv_level[v] = t2; penv_stage[v] = 2u;
-                    penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
+                    penv_level[v] = t2; penv_progress[v] = 0u;
+                    if (penv_pending[v]) {
+                        penv_stage[v] = 4u; penv_frac[v] = 0;
+                        penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        penv_stage[v] = 2u; penv_frac[v] = 0;
+                        penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (penv_flat[v] &&
+                           (penv_progress[v] += (uint32_t)coeff) >= hold) {
+                    penv_level[v] = t2; penv_progress[v] = 0u;
+                    if (penv_pending[v]) {
+                        penv_stage[v] = 4u; penv_frac[v] = 0;
+                        penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        penv_stage[v] = 2u; penv_frac[v] = 0;
+                        penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (penv_stage[v] == 2u) {
@@ -8520,13 +9088,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     penv_level[v] = t3;
                     penv_frac[v] = 0; penv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (penv_pending[v] || mode == 0u) {
                         penv_stage[v] = 4u;
-                        penv_flat[v] = t3 == rl ? 1u : 0u;
+                        penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         penv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         penv_stage[v] = 5u;
+                        penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        penv_stage[v] = 7u;
+                        penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        penv_stage[v] = 9u;
                         penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -8534,36 +9108,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (penv_stage[v] == 3u)
                 penv_level[v] = t3;
             if (penv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? penv_r2_eff[v]
-                                                                 : penv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[penv_r2_eff[v]];
                 penv_level[v] = p1_onepole_frac(penv_level[v], t2, coeff,
                                                  &penv_frac[v]);
-                if ((!penv_flat[v] && (t2 >= penv_level[v]
-                         ? penv_level[v] >= t2 - 8 * scale
-                         : penv_level[v] <= t2 + 8 * scale))) {
-                    penv_level[v] = t2; penv_stage[v] = 6u;
-                    penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
-                } else if (penv_flat[v] && (penv_progress[v] += (uint32_t)coeff) >= hold) {
-                    penv_level[v] = t2; penv_stage[v] = 6u;
-                    penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!penv_flat[v] && (t2 >= penv_level[v]
+                        ? penv_level[v] >= t2 - 8 * scale
+                        : penv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (penv_flat[v] &&
+                         (penv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    penv_level[v] = t2; penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_stage[v] = penv_pending[v] ? 4u : 6u;
+                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[penv_r3_eff[v]];
                 penv_level[v] = p1_onepole_frac(penv_level[v], t3, coeff,
                                                  &penv_frac[v]);
-                if ((!penv_flat[v] && (t3 >= penv_level[v]
-                         ? penv_level[v] >= t3 - 8 * scale
-                         : penv_level[v] <= t3 + 8 * scale))) {
-                    penv_level[v] = t3; penv_stage[v] = 5u;
-                    penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
-                } else if (penv_flat[v] && (penv_progress[v] += (uint32_t)coeff) >= hold) {
-                    penv_level[v] = t3; penv_stage[v] = 5u;
-                    penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!penv_flat[v] && (t3 >= penv_level[v]
+                        ? penv_level[v] >= t3 - 8 * scale
+                        : penv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (penv_flat[v] &&
+                         (penv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    penv_level[v] = t3; penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_stage[v] = penv_pending[v] ? 4u : 5u;
+                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (penv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[penv_r3_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t2, coeff,
+                                                 &penv_frac[v]);
+                uint32_t done = 0u;
+                if (!penv_flat[v] && (t2 >= penv_level[v]
+                        ? penv_level[v] >= t2 - 8 * scale
+                        : penv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (penv_flat[v] &&
+                         (penv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    penv_level[v] = t2; penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_stage[v] = penv_pending[v] ? 4u : 8u;
+                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (penv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[penv_r3_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t3, coeff,
+                                                 &penv_frac[v]);
+                uint32_t done = 0u;
+                if (!penv_flat[v] && (t3 >= penv_level[v]
+                        ? penv_level[v] >= t3 - 8 * scale
+                        : penv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (penv_flat[v] &&
+                         (penv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    penv_level[v] = t3; penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_stage[v] = penv_pending[v] ? 4u : 7u;
+                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (penv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[penv_r3_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t2, coeff,
+                                                 &penv_frac[v]);
+                uint32_t done = 0u;
+                if (!penv_flat[v] && (t2 >= penv_level[v]
+                        ? penv_level[v] >= t2 - 8 * scale
+                        : penv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (penv_flat[v] &&
+                         (penv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    penv_level[v] = t2; penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_stage[v] = penv_pending[v] ? 4u : 10u;
+                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (penv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[penv_r2_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t1, coeff,
+                                                 &penv_frac[v]);
+                uint32_t done = 0u;
+                if (!penv_flat[v] && (t1 >= penv_level[v]
+                        ? penv_level[v] >= t1 - 8 * scale
+                        : penv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (penv_flat[v] &&
+                         (penv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    penv_level[v] = t1; penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_stage[v] = penv_pending[v] ? 4u : 11u;
+                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (penv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[penv_r2_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t2, coeff,
+                                                 &penv_frac[v]);
+                uint32_t done = 0u;
+                if (!penv_flat[v] && (t2 >= penv_level[v]
+                        ? penv_level[v] >= t2 - 8 * scale
+                        : penv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (penv_flat[v] &&
+                         (penv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    penv_level[v] = t2; penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_stage[v] = penv_pending[v] ? 4u : 12u;
+                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (penv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[penv_r3_eff[v]];
+                penv_level[v] = p1_onepole_frac(penv_level[v], t3, coeff,
+                                                 &penv_frac[v]);
+                uint32_t done = 0u;
+                if (!penv_flat[v] && (t3 >= penv_level[v]
+                        ? penv_level[v] >= t3 - 8 * scale
+                        : penv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (penv_flat[v] &&
+                         (penv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    penv_level[v] = t3; penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_stage[v] = penv_pending[v] ? 4u : 9u;
+                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 4u) {
@@ -8595,6 +9288,318 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            the breakpoint, and LO/HI. The output copies it. That is one block of ~0.7 ms
            latency, which is inaudible for a timbre-shaping parameter. */
         op4_eg_ks_k_x[v] = op4_eg_ks_k[v];
+        /* Per-operator, per-voice frequency envelope (control rate). The envelope runs
+           in a normalized absolute position (0..65535); the position is a ratio when
+           the operator's fixed switch is off and a frequency in Hz when it is on, so
+           the same stored shape follows the switch. At note-on it starts at the
+           operator's knob position, moves through l1, l2 and l3, holds or loops by
+           mode, and releases to the release level. The eight modes match `mod_env`;
+           the through modes finish the current stage on key off before fading to the
+           release level.
+           The output is the absolute Q32 increment for the phasor. Off outputs zero, so
+           the phasor keeps its normal note-derived or fixed increment bit-exactly. The
+           rate macro, key and velocity factors push the effective rates. A stage whose
+           target equals its starting level holds for four one-pole time constants, so
+           equal levels make a rate-controlled flat stage. */
+        {
+            const int32_t hold = 262144u; /* four one-pole time constants */
+            const uint32_t mode = (uint32_t)op4_freqenv_mode[voice_part[v]];
+            const int32_t fixed = (int32_t)op4_ph_fixed[voice_part[v]];
+            const int32_t ratio_start =
+                (int32_t)((uint32_t)op4_ph_inc_ratio[voice_part[v]] >> 4);
+            const int32_t fixed_start = (int32_t)(
+                ((uint64_t)(uint32_t)op4_ph_fixed_hz[voice_part[v]] * 65535u) /
+                20000u);
+            const int32_t start = fixed ? fixed_start : ratio_start;
+            if (voice_trig[v]) {
+                op4_freqenv_stage[v] = 0u;
+                op4_freqenv_level[v] = start;
+                op4_freqenv_frac[v] = 0;
+                op4_freqenv_progress[v] = 0u;
+                op4_freqenv_flat[v] = op4_freqenv_level[v] == (int32_t)op4_freqenv_l1[voice_part[v]] ? 1u : 0u;
+                op4_freqenv_pending[v] = 0u;
+            }
+            if (voice_gate[v]) {
+                if (op4_freqenv_stage[v] == 4u && mode != 0u) {
+                    op4_freqenv_stage[v] = 0u; op4_freqenv_level[v] = start;
+                    op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    op4_freqenv_flat[v] = (int32_t)op4_freqenv_l1[voice_part[v]] == start ? 1u : 0u;
+                }
+                op4_freqenv_pending[v] = 0u;
+            } else if (mode >= 5u) {
+                if (op4_freqenv_stage[v] != 4u)
+                    op4_freqenv_pending[v] = 1u;
+            } else if (op4_freqenv_stage[v] != 4u) {
+                op4_freqenv_stage[v] = 4u;
+                op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                op4_freqenv_flat[v] = op4_freqenv_level[v] == (int32_t)op4_freqenv_rell[voice_part[v]] ? 1u : 0u;
+            }
+            const int32_t t1 = (int32_t)op4_freqenv_l1[voice_part[v]];
+            const int32_t t2 = (int32_t)op4_freqenv_l2[voice_part[v]];
+            const int32_t t3 = (int32_t)op4_freqenv_l3[voice_part[v]];
+            const int32_t rl = (int32_t)op4_freqenv_rell[voice_part[v]];
+            if (op4_freqenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r1_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t1, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t1 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t1 - 8
+                        : op4_freqenv_level[v] <= t1 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t1; op4_freqenv_progress[v] = 0u;
+                    if (op4_freqenv_pending[v]) {
+                        op4_freqenv_stage[v] = 4u; op4_freqenv_frac[v] = 0;
+                        op4_freqenv_flat[v] = op4_freqenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_freqenv_stage[v] = 1u; op4_freqenv_frac[v] = 0;
+                        op4_freqenv_flat[v] = op4_freqenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op4_freqenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r2_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t2, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t2 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t2 - 8
+                        : op4_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t2; op4_freqenv_progress[v] = 0u;
+                    if (op4_freqenv_pending[v]) {
+                        op4_freqenv_stage[v] = 4u; op4_freqenv_frac[v] = 0;
+                        op4_freqenv_flat[v] = op4_freqenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_freqenv_stage[v] = 2u; op4_freqenv_frac[v] = 0;
+                        op4_freqenv_flat[v] = op4_freqenv_level[v] == t3 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op4_freqenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r3_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t3, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t3 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t3 - 8
+                        : op4_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t3; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    if (op4_freqenv_pending[v] || mode == 0u) {
+                        op4_freqenv_stage[v] = 4u;
+                        op4_freqenv_flat[v] = op4_freqenv_level[v] == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op4_freqenv_stage[v] = 3u;
+                    } else if (mode == 2u || mode == 5u) {
+                        op4_freqenv_stage[v] = 5u;
+                        op4_freqenv_flat[v] = op4_freqenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op4_freqenv_stage[v] = 7u;
+                        op4_freqenv_flat[v] = op4_freqenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op4_freqenv_stage[v] = 9u;
+                        op4_freqenv_flat[v] = op4_freqenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op4_freqenv_stage[v] == 3u)
+                op4_freqenv_level[v] = t3;
+            if (op4_freqenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r2_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t2, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t2 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t2 - 8
+                        : op4_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t2; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 6u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_freqenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r3_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t3, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t3 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t3 - 8
+                        : op4_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t3; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 5u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_freqenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r3_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t2, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t2 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t2 - 8
+                        : op4_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t2; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 8u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_freqenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r3_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t3, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t3 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t3 - 8
+                        : op4_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t3; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 7u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_freqenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r3_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t2, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t2 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t2 - 8
+                        : op4_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t2; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 10u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_freqenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r2_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t1, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t1 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t1 - 8
+                        : op4_freqenv_level[v] <= t1 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t1; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 11u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_freqenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r2_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t2, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t2 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t2 - 8
+                        : op4_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t2; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 12u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_freqenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r3_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], t3, coeff,
+                                                 &op4_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_freqenv_flat[v] && (t3 >= op4_freqenv_level[v]
+                        ? op4_freqenv_level[v] >= t3 - 8
+                        : op4_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op4_freqenv_flat[v] &&
+                         (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_freqenv_level[v] = t3; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
+                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 9u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_freqenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op4_freqenv_r4_eff[v]];
+                op4_freqenv_level[v] = p1_onepole_frac(op4_freqenv_level[v], rl, coeff,
+                                                 &op4_freqenv_frac[v]);
+                if ((!op4_freqenv_flat[v] && (rl >= op4_freqenv_level[v]
+                         ? op4_freqenv_level[v] >= rl - 8
+                         : op4_freqenv_level[v] <= rl + 8))) {
+                    op4_freqenv_level[v] = rl;
+                } else if (op4_freqenv_flat[v] &&
+                           (op4_freqenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_freqenv_level[v] = rl;
+                }
+            }
+        }
+        {
+            const int32_t fixed = (int32_t)op4_ph_fixed[voice_part[v]];
+            uint32_t pos = (uint32_t)op4_freqenv_level[v];
+            if (pos > 65535u) pos = 65535u;
+            uint32_t inc = 0u;
+            if (fixed) {
+                const uint32_t hz = (uint32_t)(((uint64_t)pos * 20000u) / 65535u);
+                inc = p1_hz_to_inc((int32_t)hz);
+            } else {
+                const uint32_t note_inc = (uint32_t)(
+                    ((uint64_t)voice_inc[v] * (uint32_t)part_bend_q16[voice_part[v]]) >>
+                    16);
+                inc = (uint32_t)(((uint64_t)note_inc * pos) >> 12);
+            }
+            op4_freqenv_cv_x[v] = op4_freqenv_on[voice_part[v]] ? (int32_t)inc : 0;
+            op4_freqenv_active_x[v] = op4_freqenv_on[voice_part[v]] ? 1 : 0;
+        }
         /* Key-follow factor: recomputed each block (block_derived) from the voice's note,
            the breakpoint, and LO/HI. The output copies it. That is one block of ~0.7 ms
            latency, which is inaudible for a timbre-shaping parameter. */
@@ -8607,6 +9612,318 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            the breakpoint, and LO/HI. The output copies it. That is one block of ~0.7 ms
            latency, which is inaudible for a timbre-shaping parameter. */
         op3_eg_ks_k_x[v] = op3_eg_ks_k[v];
+        /* Per-operator, per-voice frequency envelope (control rate). The envelope runs
+           in a normalized absolute position (0..65535); the position is a ratio when
+           the operator's fixed switch is off and a frequency in Hz when it is on, so
+           the same stored shape follows the switch. At note-on it starts at the
+           operator's knob position, moves through l1, l2 and l3, holds or loops by
+           mode, and releases to the release level. The eight modes match `mod_env`;
+           the through modes finish the current stage on key off before fading to the
+           release level.
+           The output is the absolute Q32 increment for the phasor. Off outputs zero, so
+           the phasor keeps its normal note-derived or fixed increment bit-exactly. The
+           rate macro, key and velocity factors push the effective rates. A stage whose
+           target equals its starting level holds for four one-pole time constants, so
+           equal levels make a rate-controlled flat stage. */
+        {
+            const int32_t hold = 262144u; /* four one-pole time constants */
+            const uint32_t mode = (uint32_t)op3_freqenv_mode[voice_part[v]];
+            const int32_t fixed = (int32_t)op3_ph_fixed[voice_part[v]];
+            const int32_t ratio_start =
+                (int32_t)((uint32_t)op3_ph_inc_ratio[voice_part[v]] >> 4);
+            const int32_t fixed_start = (int32_t)(
+                ((uint64_t)(uint32_t)op3_ph_fixed_hz[voice_part[v]] * 65535u) /
+                20000u);
+            const int32_t start = fixed ? fixed_start : ratio_start;
+            if (voice_trig[v]) {
+                op3_freqenv_stage[v] = 0u;
+                op3_freqenv_level[v] = start;
+                op3_freqenv_frac[v] = 0;
+                op3_freqenv_progress[v] = 0u;
+                op3_freqenv_flat[v] = op3_freqenv_level[v] == (int32_t)op3_freqenv_l1[voice_part[v]] ? 1u : 0u;
+                op3_freqenv_pending[v] = 0u;
+            }
+            if (voice_gate[v]) {
+                if (op3_freqenv_stage[v] == 4u && mode != 0u) {
+                    op3_freqenv_stage[v] = 0u; op3_freqenv_level[v] = start;
+                    op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    op3_freqenv_flat[v] = (int32_t)op3_freqenv_l1[voice_part[v]] == start ? 1u : 0u;
+                }
+                op3_freqenv_pending[v] = 0u;
+            } else if (mode >= 5u) {
+                if (op3_freqenv_stage[v] != 4u)
+                    op3_freqenv_pending[v] = 1u;
+            } else if (op3_freqenv_stage[v] != 4u) {
+                op3_freqenv_stage[v] = 4u;
+                op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                op3_freqenv_flat[v] = op3_freqenv_level[v] == (int32_t)op3_freqenv_rell[voice_part[v]] ? 1u : 0u;
+            }
+            const int32_t t1 = (int32_t)op3_freqenv_l1[voice_part[v]];
+            const int32_t t2 = (int32_t)op3_freqenv_l2[voice_part[v]];
+            const int32_t t3 = (int32_t)op3_freqenv_l3[voice_part[v]];
+            const int32_t rl = (int32_t)op3_freqenv_rell[voice_part[v]];
+            if (op3_freqenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r1_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t1, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t1 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t1 - 8
+                        : op3_freqenv_level[v] <= t1 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t1; op3_freqenv_progress[v] = 0u;
+                    if (op3_freqenv_pending[v]) {
+                        op3_freqenv_stage[v] = 4u; op3_freqenv_frac[v] = 0;
+                        op3_freqenv_flat[v] = op3_freqenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_freqenv_stage[v] = 1u; op3_freqenv_frac[v] = 0;
+                        op3_freqenv_flat[v] = op3_freqenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op3_freqenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r2_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t2, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t2 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t2 - 8
+                        : op3_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t2; op3_freqenv_progress[v] = 0u;
+                    if (op3_freqenv_pending[v]) {
+                        op3_freqenv_stage[v] = 4u; op3_freqenv_frac[v] = 0;
+                        op3_freqenv_flat[v] = op3_freqenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_freqenv_stage[v] = 2u; op3_freqenv_frac[v] = 0;
+                        op3_freqenv_flat[v] = op3_freqenv_level[v] == t3 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op3_freqenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r3_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t3, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t3 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t3 - 8
+                        : op3_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t3; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    if (op3_freqenv_pending[v] || mode == 0u) {
+                        op3_freqenv_stage[v] = 4u;
+                        op3_freqenv_flat[v] = op3_freqenv_level[v] == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op3_freqenv_stage[v] = 3u;
+                    } else if (mode == 2u || mode == 5u) {
+                        op3_freqenv_stage[v] = 5u;
+                        op3_freqenv_flat[v] = op3_freqenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op3_freqenv_stage[v] = 7u;
+                        op3_freqenv_flat[v] = op3_freqenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op3_freqenv_stage[v] = 9u;
+                        op3_freqenv_flat[v] = op3_freqenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op3_freqenv_stage[v] == 3u)
+                op3_freqenv_level[v] = t3;
+            if (op3_freqenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r2_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t2, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t2 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t2 - 8
+                        : op3_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t2; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 6u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_freqenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r3_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t3, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t3 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t3 - 8
+                        : op3_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t3; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 5u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_freqenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r3_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t2, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t2 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t2 - 8
+                        : op3_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t2; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 8u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_freqenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r3_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t3, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t3 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t3 - 8
+                        : op3_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t3; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 7u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_freqenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r3_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t2, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t2 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t2 - 8
+                        : op3_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t2; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 10u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_freqenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r2_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t1, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t1 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t1 - 8
+                        : op3_freqenv_level[v] <= t1 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t1; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 11u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_freqenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r2_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t2, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t2 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t2 - 8
+                        : op3_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t2; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 12u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_freqenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r3_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], t3, coeff,
+                                                 &op3_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_freqenv_flat[v] && (t3 >= op3_freqenv_level[v]
+                        ? op3_freqenv_level[v] >= t3 - 8
+                        : op3_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op3_freqenv_flat[v] &&
+                         (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_freqenv_level[v] = t3; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
+                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 9u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_freqenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op3_freqenv_r4_eff[v]];
+                op3_freqenv_level[v] = p1_onepole_frac(op3_freqenv_level[v], rl, coeff,
+                                                 &op3_freqenv_frac[v]);
+                if ((!op3_freqenv_flat[v] && (rl >= op3_freqenv_level[v]
+                         ? op3_freqenv_level[v] >= rl - 8
+                         : op3_freqenv_level[v] <= rl + 8))) {
+                    op3_freqenv_level[v] = rl;
+                } else if (op3_freqenv_flat[v] &&
+                           (op3_freqenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_freqenv_level[v] = rl;
+                }
+            }
+        }
+        {
+            const int32_t fixed = (int32_t)op3_ph_fixed[voice_part[v]];
+            uint32_t pos = (uint32_t)op3_freqenv_level[v];
+            if (pos > 65535u) pos = 65535u;
+            uint32_t inc = 0u;
+            if (fixed) {
+                const uint32_t hz = (uint32_t)(((uint64_t)pos * 20000u) / 65535u);
+                inc = p1_hz_to_inc((int32_t)hz);
+            } else {
+                const uint32_t note_inc = (uint32_t)(
+                    ((uint64_t)voice_inc[v] * (uint32_t)part_bend_q16[voice_part[v]]) >>
+                    16);
+                inc = (uint32_t)(((uint64_t)note_inc * pos) >> 12);
+            }
+            op3_freqenv_cv_x[v] = op3_freqenv_on[voice_part[v]] ? (int32_t)inc : 0;
+            op3_freqenv_active_x[v] = op3_freqenv_on[voice_part[v]] ? 1 : 0;
+        }
         /* Key-follow factor: recomputed each block (block_derived) from the voice's note,
            the breakpoint, and LO/HI. The output copies it. That is one block of ~0.7 ms
            latency, which is inaudible for a timbre-shaping parameter. */
@@ -8619,6 +9936,318 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            the breakpoint, and LO/HI. The output copies it. That is one block of ~0.7 ms
            latency, which is inaudible for a timbre-shaping parameter. */
         op2_eg_ks_k_x[v] = op2_eg_ks_k[v];
+        /* Per-operator, per-voice frequency envelope (control rate). The envelope runs
+           in a normalized absolute position (0..65535); the position is a ratio when
+           the operator's fixed switch is off and a frequency in Hz when it is on, so
+           the same stored shape follows the switch. At note-on it starts at the
+           operator's knob position, moves through l1, l2 and l3, holds or loops by
+           mode, and releases to the release level. The eight modes match `mod_env`;
+           the through modes finish the current stage on key off before fading to the
+           release level.
+           The output is the absolute Q32 increment for the phasor. Off outputs zero, so
+           the phasor keeps its normal note-derived or fixed increment bit-exactly. The
+           rate macro, key and velocity factors push the effective rates. A stage whose
+           target equals its starting level holds for four one-pole time constants, so
+           equal levels make a rate-controlled flat stage. */
+        {
+            const int32_t hold = 262144u; /* four one-pole time constants */
+            const uint32_t mode = (uint32_t)op2_freqenv_mode[voice_part[v]];
+            const int32_t fixed = (int32_t)op2_ph_fixed[voice_part[v]];
+            const int32_t ratio_start =
+                (int32_t)((uint32_t)op2_ph_inc_ratio[voice_part[v]] >> 4);
+            const int32_t fixed_start = (int32_t)(
+                ((uint64_t)(uint32_t)op2_ph_fixed_hz[voice_part[v]] * 65535u) /
+                20000u);
+            const int32_t start = fixed ? fixed_start : ratio_start;
+            if (voice_trig[v]) {
+                op2_freqenv_stage[v] = 0u;
+                op2_freqenv_level[v] = start;
+                op2_freqenv_frac[v] = 0;
+                op2_freqenv_progress[v] = 0u;
+                op2_freqenv_flat[v] = op2_freqenv_level[v] == (int32_t)op2_freqenv_l1[voice_part[v]] ? 1u : 0u;
+                op2_freqenv_pending[v] = 0u;
+            }
+            if (voice_gate[v]) {
+                if (op2_freqenv_stage[v] == 4u && mode != 0u) {
+                    op2_freqenv_stage[v] = 0u; op2_freqenv_level[v] = start;
+                    op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    op2_freqenv_flat[v] = (int32_t)op2_freqenv_l1[voice_part[v]] == start ? 1u : 0u;
+                }
+                op2_freqenv_pending[v] = 0u;
+            } else if (mode >= 5u) {
+                if (op2_freqenv_stage[v] != 4u)
+                    op2_freqenv_pending[v] = 1u;
+            } else if (op2_freqenv_stage[v] != 4u) {
+                op2_freqenv_stage[v] = 4u;
+                op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                op2_freqenv_flat[v] = op2_freqenv_level[v] == (int32_t)op2_freqenv_rell[voice_part[v]] ? 1u : 0u;
+            }
+            const int32_t t1 = (int32_t)op2_freqenv_l1[voice_part[v]];
+            const int32_t t2 = (int32_t)op2_freqenv_l2[voice_part[v]];
+            const int32_t t3 = (int32_t)op2_freqenv_l3[voice_part[v]];
+            const int32_t rl = (int32_t)op2_freqenv_rell[voice_part[v]];
+            if (op2_freqenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r1_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t1, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t1 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t1 - 8
+                        : op2_freqenv_level[v] <= t1 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t1; op2_freqenv_progress[v] = 0u;
+                    if (op2_freqenv_pending[v]) {
+                        op2_freqenv_stage[v] = 4u; op2_freqenv_frac[v] = 0;
+                        op2_freqenv_flat[v] = op2_freqenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_freqenv_stage[v] = 1u; op2_freqenv_frac[v] = 0;
+                        op2_freqenv_flat[v] = op2_freqenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op2_freqenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r2_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t2, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t2 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t2 - 8
+                        : op2_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t2; op2_freqenv_progress[v] = 0u;
+                    if (op2_freqenv_pending[v]) {
+                        op2_freqenv_stage[v] = 4u; op2_freqenv_frac[v] = 0;
+                        op2_freqenv_flat[v] = op2_freqenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_freqenv_stage[v] = 2u; op2_freqenv_frac[v] = 0;
+                        op2_freqenv_flat[v] = op2_freqenv_level[v] == t3 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op2_freqenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r3_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t3, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t3 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t3 - 8
+                        : op2_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t3; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    if (op2_freqenv_pending[v] || mode == 0u) {
+                        op2_freqenv_stage[v] = 4u;
+                        op2_freqenv_flat[v] = op2_freqenv_level[v] == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op2_freqenv_stage[v] = 3u;
+                    } else if (mode == 2u || mode == 5u) {
+                        op2_freqenv_stage[v] = 5u;
+                        op2_freqenv_flat[v] = op2_freqenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op2_freqenv_stage[v] = 7u;
+                        op2_freqenv_flat[v] = op2_freqenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op2_freqenv_stage[v] = 9u;
+                        op2_freqenv_flat[v] = op2_freqenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op2_freqenv_stage[v] == 3u)
+                op2_freqenv_level[v] = t3;
+            if (op2_freqenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r2_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t2, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t2 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t2 - 8
+                        : op2_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t2; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 6u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_freqenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r3_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t3, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t3 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t3 - 8
+                        : op2_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t3; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 5u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_freqenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r3_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t2, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t2 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t2 - 8
+                        : op2_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t2; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 8u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_freqenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r3_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t3, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t3 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t3 - 8
+                        : op2_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t3; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 7u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_freqenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r3_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t2, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t2 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t2 - 8
+                        : op2_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t2; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 10u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_freqenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r2_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t1, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t1 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t1 - 8
+                        : op2_freqenv_level[v] <= t1 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t1; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 11u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_freqenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r2_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t2, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t2 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t2 - 8
+                        : op2_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t2; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 12u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_freqenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r3_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], t3, coeff,
+                                                 &op2_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_freqenv_flat[v] && (t3 >= op2_freqenv_level[v]
+                        ? op2_freqenv_level[v] >= t3 - 8
+                        : op2_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op2_freqenv_flat[v] &&
+                         (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_freqenv_level[v] = t3; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
+                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 9u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_freqenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op2_freqenv_r4_eff[v]];
+                op2_freqenv_level[v] = p1_onepole_frac(op2_freqenv_level[v], rl, coeff,
+                                                 &op2_freqenv_frac[v]);
+                if ((!op2_freqenv_flat[v] && (rl >= op2_freqenv_level[v]
+                         ? op2_freqenv_level[v] >= rl - 8
+                         : op2_freqenv_level[v] <= rl + 8))) {
+                    op2_freqenv_level[v] = rl;
+                } else if (op2_freqenv_flat[v] &&
+                           (op2_freqenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_freqenv_level[v] = rl;
+                }
+            }
+        }
+        {
+            const int32_t fixed = (int32_t)op2_ph_fixed[voice_part[v]];
+            uint32_t pos = (uint32_t)op2_freqenv_level[v];
+            if (pos > 65535u) pos = 65535u;
+            uint32_t inc = 0u;
+            if (fixed) {
+                const uint32_t hz = (uint32_t)(((uint64_t)pos * 20000u) / 65535u);
+                inc = p1_hz_to_inc((int32_t)hz);
+            } else {
+                const uint32_t note_inc = (uint32_t)(
+                    ((uint64_t)voice_inc[v] * (uint32_t)part_bend_q16[voice_part[v]]) >>
+                    16);
+                inc = (uint32_t)(((uint64_t)note_inc * pos) >> 12);
+            }
+            op2_freqenv_cv_x[v] = op2_freqenv_on[voice_part[v]] ? (int32_t)inc : 0;
+            op2_freqenv_active_x[v] = op2_freqenv_on[voice_part[v]] ? 1 : 0;
+        }
         /* Key-follow factor: recomputed each block (block_derived) from the voice's note,
            the breakpoint, and LO/HI. The output copies it. That is one block of ~0.7 ms
            latency, which is inaudible for a timbre-shaping parameter. */
@@ -8631,6 +10260,318 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            the breakpoint, and LO/HI. The output copies it. That is one block of ~0.7 ms
            latency, which is inaudible for a timbre-shaping parameter. */
         op1_eg_ks_k_x[v] = op1_eg_ks_k[v];
+        /* Per-operator, per-voice frequency envelope (control rate). The envelope runs
+           in a normalized absolute position (0..65535); the position is a ratio when
+           the operator's fixed switch is off and a frequency in Hz when it is on, so
+           the same stored shape follows the switch. At note-on it starts at the
+           operator's knob position, moves through l1, l2 and l3, holds or loops by
+           mode, and releases to the release level. The eight modes match `mod_env`;
+           the through modes finish the current stage on key off before fading to the
+           release level.
+           The output is the absolute Q32 increment for the phasor. Off outputs zero, so
+           the phasor keeps its normal note-derived or fixed increment bit-exactly. The
+           rate macro, key and velocity factors push the effective rates. A stage whose
+           target equals its starting level holds for four one-pole time constants, so
+           equal levels make a rate-controlled flat stage. */
+        {
+            const int32_t hold = 262144u; /* four one-pole time constants */
+            const uint32_t mode = (uint32_t)op1_freqenv_mode[voice_part[v]];
+            const int32_t fixed = (int32_t)op1_ph_fixed[voice_part[v]];
+            const int32_t ratio_start =
+                (int32_t)((uint32_t)op1_ph_inc_ratio[voice_part[v]] >> 4);
+            const int32_t fixed_start = (int32_t)(
+                ((uint64_t)(uint32_t)op1_ph_fixed_hz[voice_part[v]] * 65535u) /
+                20000u);
+            const int32_t start = fixed ? fixed_start : ratio_start;
+            if (voice_trig[v]) {
+                op1_freqenv_stage[v] = 0u;
+                op1_freqenv_level[v] = start;
+                op1_freqenv_frac[v] = 0;
+                op1_freqenv_progress[v] = 0u;
+                op1_freqenv_flat[v] = op1_freqenv_level[v] == (int32_t)op1_freqenv_l1[voice_part[v]] ? 1u : 0u;
+                op1_freqenv_pending[v] = 0u;
+            }
+            if (voice_gate[v]) {
+                if (op1_freqenv_stage[v] == 4u && mode != 0u) {
+                    op1_freqenv_stage[v] = 0u; op1_freqenv_level[v] = start;
+                    op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    op1_freqenv_flat[v] = (int32_t)op1_freqenv_l1[voice_part[v]] == start ? 1u : 0u;
+                }
+                op1_freqenv_pending[v] = 0u;
+            } else if (mode >= 5u) {
+                if (op1_freqenv_stage[v] != 4u)
+                    op1_freqenv_pending[v] = 1u;
+            } else if (op1_freqenv_stage[v] != 4u) {
+                op1_freqenv_stage[v] = 4u;
+                op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                op1_freqenv_flat[v] = op1_freqenv_level[v] == (int32_t)op1_freqenv_rell[voice_part[v]] ? 1u : 0u;
+            }
+            const int32_t t1 = (int32_t)op1_freqenv_l1[voice_part[v]];
+            const int32_t t2 = (int32_t)op1_freqenv_l2[voice_part[v]];
+            const int32_t t3 = (int32_t)op1_freqenv_l3[voice_part[v]];
+            const int32_t rl = (int32_t)op1_freqenv_rell[voice_part[v]];
+            if (op1_freqenv_stage[v] == 0u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r1_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t1, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t1 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t1 - 8
+                        : op1_freqenv_level[v] <= t1 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t1; op1_freqenv_progress[v] = 0u;
+                    if (op1_freqenv_pending[v]) {
+                        op1_freqenv_stage[v] = 4u; op1_freqenv_frac[v] = 0;
+                        op1_freqenv_flat[v] = op1_freqenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_freqenv_stage[v] = 1u; op1_freqenv_frac[v] = 0;
+                        op1_freqenv_flat[v] = op1_freqenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op1_freqenv_stage[v] == 1u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r2_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t2, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t2 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t2 - 8
+                        : op1_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t2; op1_freqenv_progress[v] = 0u;
+                    if (op1_freqenv_pending[v]) {
+                        op1_freqenv_stage[v] = 4u; op1_freqenv_frac[v] = 0;
+                        op1_freqenv_flat[v] = op1_freqenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_freqenv_stage[v] = 2u; op1_freqenv_frac[v] = 0;
+                        op1_freqenv_flat[v] = op1_freqenv_level[v] == t3 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op1_freqenv_stage[v] == 2u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r3_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t3, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t3 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t3 - 8
+                        : op1_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t3; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    if (op1_freqenv_pending[v] || mode == 0u) {
+                        op1_freqenv_stage[v] = 4u;
+                        op1_freqenv_flat[v] = op1_freqenv_level[v] == rl ? 1u : 0u;
+                    } else if (mode == 1u) {
+                        op1_freqenv_stage[v] = 3u;
+                    } else if (mode == 2u || mode == 5u) {
+                        op1_freqenv_stage[v] = 5u;
+                        op1_freqenv_flat[v] = op1_freqenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op1_freqenv_stage[v] = 7u;
+                        op1_freqenv_flat[v] = op1_freqenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op1_freqenv_stage[v] = 9u;
+                        op1_freqenv_flat[v] = op1_freqenv_level[v] == t2 ? 1u : 0u;
+                    }
+                }
+            }
+            if (op1_freqenv_stage[v] == 3u)
+                op1_freqenv_level[v] = t3;
+            if (op1_freqenv_stage[v] == 5u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r2_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t2, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t2 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t2 - 8
+                        : op1_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t2; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 6u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_freqenv_stage[v] == 6u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r3_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t3, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t3 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t3 - 8
+                        : op1_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t3; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 5u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_freqenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r3_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t2, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t2 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t2 - 8
+                        : op1_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t2; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 8u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_freqenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r3_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t3, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t3 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t3 - 8
+                        : op1_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t3; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 7u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_freqenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r3_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t2, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t2 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t2 - 8
+                        : op1_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t2; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 10u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_freqenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r2_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t1, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t1 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t1 - 8
+                        : op1_freqenv_level[v] <= t1 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t1; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 11u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_freqenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r2_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t2, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t2 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t2 - 8
+                        : op1_freqenv_level[v] <= t2 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t2; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 12u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_freqenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r3_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], t3, coeff,
+                                                 &op1_freqenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_freqenv_flat[v] && (t3 >= op1_freqenv_level[v]
+                        ? op1_freqenv_level[v] >= t3 - 8
+                        : op1_freqenv_level[v] <= t3 + 8))
+                    done = 1u;
+                else if (op1_freqenv_flat[v] &&
+                         (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_freqenv_level[v] = t3; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
+                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 9u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_freqenv_stage[v] == 4u) {
+                const int32_t coeff = p1_rate_coeff[op1_freqenv_r4_eff[v]];
+                op1_freqenv_level[v] = p1_onepole_frac(op1_freqenv_level[v], rl, coeff,
+                                                 &op1_freqenv_frac[v]);
+                if ((!op1_freqenv_flat[v] && (rl >= op1_freqenv_level[v]
+                         ? op1_freqenv_level[v] >= rl - 8
+                         : op1_freqenv_level[v] <= rl + 8))) {
+                    op1_freqenv_level[v] = rl;
+                } else if (op1_freqenv_flat[v] &&
+                           (op1_freqenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_freqenv_level[v] = rl;
+                }
+            }
+        }
+        {
+            const int32_t fixed = (int32_t)op1_ph_fixed[voice_part[v]];
+            uint32_t pos = (uint32_t)op1_freqenv_level[v];
+            if (pos > 65535u) pos = 65535u;
+            uint32_t inc = 0u;
+            if (fixed) {
+                const uint32_t hz = (uint32_t)(((uint64_t)pos * 20000u) / 65535u);
+                inc = p1_hz_to_inc((int32_t)hz);
+            } else {
+                const uint32_t note_inc = (uint32_t)(
+                    ((uint64_t)voice_inc[v] * (uint32_t)part_bend_q16[voice_part[v]]) >>
+                    16);
+                inc = (uint32_t)(((uint64_t)note_inc * pos) >> 12);
+            }
+            op1_freqenv_cv_x[v] = op1_freqenv_on[voice_part[v]] ? (int32_t)inc : 0;
+            op1_freqenv_active_x[v] = op1_freqenv_on[voice_part[v]] ? 1 : 0;
+        }
         /* Key-follow factor: recomputed each block (block_derived) from the voice's note,
            the breakpoint, and LO/HI. The output copies it. That is one block of ~0.7 ms
            latency, which is inaudible for a timbre-shaping parameter. */
@@ -8650,10 +10591,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 256 > 0 ? 256 : 1;
             const int32_t t1 = (int32_t)fenv_l1[voice_part[v]] * scale;
@@ -8668,6 +10615,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 fenv_frac[v] = 0;
                 fenv_progress[v] = 0u;
                 fenv_flat[v] = fenv_level[v] == t1 ? 1u : 0u;
+                fenv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -8677,7 +10625,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     fenv_stage[v] = 0u; fenv_level[v] = 0;
                     fenv_frac[v] = 0; fenv_progress[v] = 0u;
                     fenv_flat[v] = t1 == 0 ? 1u : 0u;
+                    fenv_pending[v] = 0u;
+                } else {
+                    fenv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (fenv_stage[v] != 4u)
+                    fenv_pending[v] = 1u;
             } else if (fenv_stage[v] != 4u) {
                 fenv_stage[v] = 4u;
                 fenv_frac[v] = 0; fenv_progress[v] = 0u;
@@ -8690,13 +10645,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!fenv_flat[v] && (t1 >= fenv_level[v]
                          ? fenv_level[v] >= t1 - 8 * scale
                          : fenv_level[v] <= t1 + 8 * scale))) {
-                    fenv_level[v] = t1; fenv_stage[v] = 1u;
-                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
-                } else if (fenv_flat[v] && (fenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    fenv_level[v] = t1; fenv_stage[v] = 1u;
-                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                    fenv_level[v] = t1; fenv_progress[v] = 0u;
+                    if (fenv_pending[v]) {
+                        fenv_stage[v] = 4u; fenv_frac[v] = 0;
+                        fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        fenv_stage[v] = 1u; fenv_frac[v] = 0;
+                        fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (fenv_flat[v] &&
+                           (fenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    fenv_level[v] = t1; fenv_progress[v] = 0u;
+                    if (fenv_pending[v]) {
+                        fenv_stage[v] = 4u; fenv_frac[v] = 0;
+                        fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        fenv_stage[v] = 1u; fenv_frac[v] = 0;
+                        fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (fenv_stage[v] == 1u) {
@@ -8706,13 +10672,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!fenv_flat[v] && (t2 >= fenv_level[v]
                          ? fenv_level[v] >= t2 - 8 * scale
                          : fenv_level[v] <= t2 + 8 * scale))) {
-                    fenv_level[v] = t2; fenv_stage[v] = 2u;
-                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
-                } else if (fenv_flat[v] && (fenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    fenv_level[v] = t2; fenv_stage[v] = 2u;
-                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
+                    fenv_level[v] = t2; fenv_progress[v] = 0u;
+                    if (fenv_pending[v]) {
+                        fenv_stage[v] = 4u; fenv_frac[v] = 0;
+                        fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        fenv_stage[v] = 2u; fenv_frac[v] = 0;
+                        fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (fenv_flat[v] &&
+                           (fenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    fenv_level[v] = t2; fenv_progress[v] = 0u;
+                    if (fenv_pending[v]) {
+                        fenv_stage[v] = 4u; fenv_frac[v] = 0;
+                        fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        fenv_stage[v] = 2u; fenv_frac[v] = 0;
+                        fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (fenv_stage[v] == 2u) {
@@ -8730,13 +10707,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     fenv_level[v] = t3;
                     fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (fenv_pending[v] || mode == 0u) {
                         fenv_stage[v] = 4u;
-                        fenv_flat[v] = t3 == rl ? 1u : 0u;
+                        fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         fenv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         fenv_stage[v] = 5u;
+                        fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        fenv_stage[v] = 7u;
+                        fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        fenv_stage[v] = 9u;
                         fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -8744,36 +10727,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (fenv_stage[v] == 3u)
                 fenv_level[v] = t3;
             if (fenv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? fenv_r2_eff[v]
-                                                                 : fenv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[fenv_r2_eff[v]];
                 fenv_level[v] = p1_onepole_frac(fenv_level[v], t2, coeff,
                                                  &fenv_frac[v]);
-                if ((!fenv_flat[v] && (t2 >= fenv_level[v]
-                         ? fenv_level[v] >= t2 - 8 * scale
-                         : fenv_level[v] <= t2 + 8 * scale))) {
-                    fenv_level[v] = t2; fenv_stage[v] = 6u;
-                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
-                } else if (fenv_flat[v] && (fenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    fenv_level[v] = t2; fenv_stage[v] = 6u;
-                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!fenv_flat[v] && (t2 >= fenv_level[v]
+                        ? fenv_level[v] >= t2 - 8 * scale
+                        : fenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (fenv_flat[v] &&
+                         (fenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    fenv_level[v] = t2; fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_stage[v] = fenv_pending[v] ? 4u : 6u;
+                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[fenv_r3_eff[v]];
                 fenv_level[v] = p1_onepole_frac(fenv_level[v], t3, coeff,
                                                  &fenv_frac[v]);
-                if ((!fenv_flat[v] && (t3 >= fenv_level[v]
-                         ? fenv_level[v] >= t3 - 8 * scale
-                         : fenv_level[v] <= t3 + 8 * scale))) {
-                    fenv_level[v] = t3; fenv_stage[v] = 5u;
-                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
-                } else if (fenv_flat[v] && (fenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    fenv_level[v] = t3; fenv_stage[v] = 5u;
-                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!fenv_flat[v] && (t3 >= fenv_level[v]
+                        ? fenv_level[v] >= t3 - 8 * scale
+                        : fenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (fenv_flat[v] &&
+                         (fenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    fenv_level[v] = t3; fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_stage[v] = fenv_pending[v] ? 4u : 5u;
+                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (fenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r3_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t2, coeff,
+                                                 &fenv_frac[v]);
+                uint32_t done = 0u;
+                if (!fenv_flat[v] && (t2 >= fenv_level[v]
+                        ? fenv_level[v] >= t2 - 8 * scale
+                        : fenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (fenv_flat[v] &&
+                         (fenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    fenv_level[v] = t2; fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_stage[v] = fenv_pending[v] ? 4u : 8u;
+                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (fenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r3_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t3, coeff,
+                                                 &fenv_frac[v]);
+                uint32_t done = 0u;
+                if (!fenv_flat[v] && (t3 >= fenv_level[v]
+                        ? fenv_level[v] >= t3 - 8 * scale
+                        : fenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (fenv_flat[v] &&
+                         (fenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    fenv_level[v] = t3; fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_stage[v] = fenv_pending[v] ? 4u : 7u;
+                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (fenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r3_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t2, coeff,
+                                                 &fenv_frac[v]);
+                uint32_t done = 0u;
+                if (!fenv_flat[v] && (t2 >= fenv_level[v]
+                        ? fenv_level[v] >= t2 - 8 * scale
+                        : fenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (fenv_flat[v] &&
+                         (fenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    fenv_level[v] = t2; fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_stage[v] = fenv_pending[v] ? 4u : 10u;
+                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (fenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r2_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t1, coeff,
+                                                 &fenv_frac[v]);
+                uint32_t done = 0u;
+                if (!fenv_flat[v] && (t1 >= fenv_level[v]
+                        ? fenv_level[v] >= t1 - 8 * scale
+                        : fenv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (fenv_flat[v] &&
+                         (fenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    fenv_level[v] = t1; fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_stage[v] = fenv_pending[v] ? 4u : 11u;
+                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (fenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r2_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t2, coeff,
+                                                 &fenv_frac[v]);
+                uint32_t done = 0u;
+                if (!fenv_flat[v] && (t2 >= fenv_level[v]
+                        ? fenv_level[v] >= t2 - 8 * scale
+                        : fenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (fenv_flat[v] &&
+                         (fenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    fenv_level[v] = t2; fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_stage[v] = fenv_pending[v] ? 4u : 12u;
+                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (fenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[fenv_r3_eff[v]];
+                fenv_level[v] = p1_onepole_frac(fenv_level[v], t3, coeff,
+                                                 &fenv_frac[v]);
+                uint32_t done = 0u;
+                if (!fenv_flat[v] && (t3 >= fenv_level[v]
+                        ? fenv_level[v] >= t3 - 8 * scale
+                        : fenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (fenv_flat[v] &&
+                         (fenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    fenv_level[v] = t3; fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_stage[v] = fenv_pending[v] ? 4u : 9u;
+                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 4u) {
@@ -8853,10 +10955,15 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
            any voice of the part restarts the attack. The levels are absolute percent of
-           the breakpoint field. A stage whose target equals its starting level holds for
-           four one-pole time constants, so equal levels make a rate-controlled flat
-           stage. */
-        #define P1_PE_WORDS 66u
+           the breakpoint field.
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On the
+           part's last gate off the through modes keep the current stage running, then
+           fade to the release level at the release rate, so there is no jump. A stage
+           whose target equals its starting level holds for four one-pole time
+           constants, so equal levels make a rate-controlled flat stage. */
+        #define P1_PE_WORDS 67u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
@@ -8864,6 +10971,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         #define P1_PE_HADGATE 4u
         #define P1_PE_PROGRESS 5u
         #define P1_PE_FLAT 6u
+        #define P1_PE_PENDING 7u
         op4_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -8879,6 +10987,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_HADGATE] = 0u;
                     pm[P1_PE_PROGRESS] = 0u;
                     pm[P1_PE_FLAT] = 0u;
+                    pm[P1_PE_PENDING] = 0u;
                 }
                 int32_t l1 = (int32_t)op4_phase_env_l1[voice_part[v]];
                 int32_t l2 = (int32_t)op4_phase_env_l2[voice_part[v]];
@@ -8904,6 +11013,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (r3 > 99) r3 = 99;
                 if (r4 < 0) r4 = 0;
                 if (r4 > 99) r4 = 99;
+                const uint32_t env_mode = (uint32_t)op4_phase_env_mode[voice_part[v]];
                 if (pm[P1_PE_LASTB] != ctrl_serial) {
                     pm[P1_PE_LASTB] = ctrl_serial;
                     uint32_t trig = 0u;
@@ -8917,6 +11027,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     int32_t level = (int32_t)pm[P1_PE_LEVEL];
                     uint32_t progress = pm[P1_PE_PROGRESS];
                     uint32_t flat = pm[P1_PE_FLAT];
+                    uint32_t pending = pm[P1_PE_PENDING];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -8926,14 +11037,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         level = 0;
                         progress = 0u;
                         flat = l1 == 0 ? 1u : 0u;
+                        pending = 0u;
                     }
                     if (gate) {
-                        if (stage == 4u && op4_phase_env_mode[voice_part[v]] != 0) {
+                        if (stage == 4u && env_mode != 0u) {
                             stage = 0u;
                             level = 0;
                             progress = 0u;
                             flat = l1 == 0 ? 1u : 0u;
                         }
+                        pending = 0u;
+                    } else if (env_mode >= 5u) {
+                        if (stage != 4u)
+                            pending = 1u;
                     } else if (stage != 4u) {
                         stage = 4u;
                         progress = 0u;
@@ -8946,9 +11062,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                                    : level <= l1 + 8)) ||
                             (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
-                            stage = 1u;
                             progress = 0u;
-                            flat = level == l2 ? 1u : 0u;
+                            if (pending) {
+                                stage = 4u;
+                                flat = level == rl ? 1u : 0u;
+                            } else {
+                                stage = 1u;
+                                flat = level == l2 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 1u) {
@@ -8957,9 +11078,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                                    : level <= l2 + 8)) ||
                             (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
-                            stage = 2u;
                             progress = 0u;
-                            flat = level == l3 ? 1u : 0u;
+                            if (pending) {
+                                stage = 4u;
+                                flat = level == rl ? 1u : 0u;
+                            } else {
+                                stage = 2u;
+                                flat = level == l3 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 2u) {
@@ -8969,13 +11095,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             progress = 0u;
-                            if (op4_phase_env_mode[voice_part[v]] == 0u) {
+                            if (pending || env_mode == 0u) {
                                 stage = 4u;
                                 flat = level == rl ? 1u : 0u;
-                            } else if (op4_phase_env_mode[voice_part[v]] == 1u) {
+                            } else if (env_mode == 1u) {
                                 stage = 3u;
-                            } else {
+                            } else if (env_mode == 2u || env_mode == 5u) {
                                 stage = 5u;
+                                flat = level == l2 ? 1u : 0u;
+                            } else if (env_mode == 3u || env_mode == 6u) {
+                                stage = 7u;
+                                flat = level == l2 ? 1u : 0u;
+                            } else {
+                                stage = 9u;
                                 flat = level == l2 ? 1u : 0u;
                             }
                         }
@@ -8983,31 +11115,135 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (stage == 3u)
                         level = l3;
                     if (stage == 5u) {
-                        level = p1_onepole(level, l2,
-                            p1_rate_coeff[(op4_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3]);
-                        const uint32_t coeff =
-                            (uint32_t)p1_rate_coeff[(op4_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3];
-                        if ((!flat && (l2 >= level ? level >= l2 - 8
-                                                   : level <= l2 + 8)) ||
-                            (flat && (progress += coeff) >= 262144u)) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
                             level = l2;
-                            stage = 6u;
                             progress = 0u;
-                            flat = level == l3 ? 1u : 0u;
+                            stage = pending ? 4u : 6u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
-                        level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if ((!flat && (l3 >= level ? level >= l3 - 8
-                                                   : level <= l3 + 8)) ||
-                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
                             level = l3;
-                            stage = 5u;
                             progress = 0u;
-                            flat = level == l2 ? 1u : 0u;
+                            stage = pending ? 4u : 5u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 7u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 8u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 8u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l3;
+                            progress = 0u;
+                            stage = pending ? 4u : 7u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 9u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 10u;
+                            flat = level == (pending ? rl : l1) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 10u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l1, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l1 >= level ? level >= l1 - 8
+                                                  : level <= l1 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l1;
+                            progress = 0u;
+                            stage = pending ? 4u : 11u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 11u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 12u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 12u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l3;
+                            progress = 0u;
+                            stage = pending ? 4u : 9u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
+                        pending = 0u;
                         level = p1_onepole(level, rl, p1_rate_coeff[r4]);
                         if ((!flat && (rl >= level ? level >= rl - 8
                                                    : level <= rl + 8)) ||
@@ -9019,6 +11255,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_LEVEL] = (uint32_t)level;
                     pm[P1_PE_PROGRESS] = progress;
                     pm[P1_PE_FLAT] = flat;
+                    pm[P1_PE_PENDING] = pending;
                 }
                 op4_phase_env_cv_x[v] = op4_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
             }
@@ -9180,15 +11417,23 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Operator amplitude envelope (control rate). The attack is a composite: a
            convex warm-up to half level using `p1_ease_in`, then a concave one-pole surge
            to full level. The two decays bend with their direction (the one-pole), the
-           release falls to silence, and the mode holds or loops at the decay2 level.
-           Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop up,
-           7 loop down. A decay or release stage whose target equals its starting level
-           holds for four one-pole time constants, so equal levels make a rate-controlled
-           flat stage; the attack is exempt, so a retrigger at full level still decays. */
+           release falls to silence, and the mode holds or loops.
+           Modes: 0 releases after decay2, 1 holds decay2, 2 loops d1/d2 at d1r/d2r,
+           3 loops d1/d2 at d2r/d2r, 4 loops d2->d1->max->d1->d2 at d2r/d1r/d1r/d2r,
+           and 5/6/7 are the same three loops with the release after the current stage
+           finishes. On key off the through modes keep the current stage running, then
+           fade to silence at the release rate, so there is no jump.
+           Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop
+           down, 7 loop up, 8 loop3 d2->d1, 9 loop3 d1->max, 10 loop3 max->d1,
+           11 loop3 d1->d2. A decay or release stage whose target equals its starting
+           level holds for four one-pole time constants, so equal levels make a
+           rate-controlled flat stage; the attack is exempt, so a retrigger at full
+           level still decays. */
         {
             const uint32_t hold = 262144u; /* four one-pole time constants */
             const int32_t d1 = p1_level_gain[op4_eg_d1l[voice_part[v]]];
             const int32_t d2 = p1_level_gain[op4_eg_d2l[voice_part[v]]];
+            const uint32_t mode = (uint32_t)op4_eg_mode[voice_part[v]];
             if (voice_trig[v]) {
                 op4_eg_stage[v] = 0u;
                 if (voice_hard_trig[v]) op4_eg_level[v] = 0;
@@ -9198,11 +11443,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                    voice starts at zero anyway. */
                 op4_eg_warm_start[v] = op4_eg_level[v]; op4_eg_warm_progress[v] = 0u;
                 op4_eg_progress[v] = 0u; op4_eg_flat[v] = 0u;
+                op4_eg_pending[v] = 0u;
             }
             if (!voice_gate[v] && op4_eg_stage[v] != 5u) {
-                op4_eg_stage[v] = 5u;
-                op4_eg_progress[v] = 0u;
-                op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
+                if (mode >= 5u) {
+                    op4_eg_pending[v] = 1u;
+                } else {
+                    op4_eg_stage[v] = 5u;
+                    op4_eg_progress[v] = 0u;
+                    op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
+                }
+            }
+            if (voice_gate[v]) {
+                op4_eg_pending[v] = 0u;
             }
             if (op4_eg_stage[v] == 0u) {
                 if (op4_eg_warm[voice_part[v]] == 0u) {
@@ -9259,48 +11512,51 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_d1_eff[v]],
                                                  op4_velrate_cv_x[v] << 1);
                 op4_eg_level[v] = p1_onepole(op4_eg_level[v], d1, coeff);
-                if ((!op4_eg_flat[v] && (d1 >= op4_eg_level[v]
-                         ? op4_eg_level[v] >= d1 - 8
-                         : op4_eg_level[v] <= d1 + 8))) {
-                    op4_eg_level[v] = d1; op4_eg_stage[v] = 3u;
-                    op4_eg_progress[v] = 0u;
-                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                } else if (op4_eg_flat[v] &&
-                           (op4_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_eg_level[v] = d1; op4_eg_stage[v] = 3u;
-                    op4_eg_progress[v] = 0u;
-                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op4_eg_flat[v] && (d1 >= op4_eg_level[v]
+                        ? op4_eg_level[v] >= d1 - 8
+                        : op4_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op4_eg_flat[v] &&
+                         (op4_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_eg_level[v] = d1; op4_eg_progress[v] = 0u;
+                    if (op4_eg_pending[v]) {
+                        op4_eg_stage[v] = 5u;
+                        op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
+                    } else {
+                        op4_eg_stage[v] = 3u;
+                        op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                    }
                 }
             }
             if (op4_eg_stage[v] == 3u) {
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op4_eg_d2_eff[v]],
                                                  op4_velrate_cv_x[v] << 1);
                 op4_eg_level[v] = p1_onepole(op4_eg_level[v], d2, coeff);
-                if ((!op4_eg_flat[v] && (d2 >= op4_eg_level[v]
-                         ? op4_eg_level[v] >= d2 - 8
-                         : op4_eg_level[v] <= d2 + 8))) {
+                uint32_t done = 0u;
+                if (!op4_eg_flat[v] && (d2 >= op4_eg_level[v]
+                        ? op4_eg_level[v] >= d2 - 8
+                        : op4_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op4_eg_flat[v] &&
+                         (op4_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
                     op4_eg_level[v] = d2;
                     op4_eg_progress[v] = 0u;
-                    if (op4_eg_mode[voice_part[v]] == 0u || (op4_eg_mode[voice_part[v]] == 1u && op4_eg_d2l[voice_part[v]] == 0u)) {
+                    if (op4_eg_pending[v] || mode == 0u ||
+                        (mode == 1u && op4_eg_d2l[voice_part[v]] == 0u)) {
                         op4_eg_stage[v] = 5u;
                         op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
-                    } else if (op4_eg_mode[voice_part[v]] == 1u) {
+                    } else if (mode == 1u) {
                         op4_eg_stage[v] = 4u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u || mode == 3u || mode == 6u) {
                         op4_eg_stage[v] = 6u;
                         op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
-                    }
-                } else if (op4_eg_flat[v] &&
-                           (op4_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_eg_level[v] = d2;
-                    op4_eg_progress[v] = 0u;
-                    if (op4_eg_mode[voice_part[v]] == 0u || (op4_eg_mode[voice_part[v]] == 1u && op4_eg_d2l[voice_part[v]] == 0u)) {
-                        op4_eg_stage[v] = 5u;
-                        op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
-                    } else if (op4_eg_mode[voice_part[v]] == 1u) {
-                        op4_eg_stage[v] = 4u;
                     } else {
-                        op4_eg_stage[v] = 6u;
+                        op4_eg_stage[v] = 8u;
                         op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
                     }
                 }
@@ -9308,41 +11564,132 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op4_eg_stage[v] == 4u)
                 op4_eg_level[v] = d2;
             if (op4_eg_stage[v] == 6u) {
+                /* loop1 uses d1r down, loop2 uses d2r down. */
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[
-                    (op4_eg_mode[voice_part[v]] == 2u) ? op4_eg_d1_eff[v] : op4_eg_d2_eff[v]],
+                    (mode == 2u || mode == 5u) ? op4_eg_d1_eff[v] : op4_eg_d2_eff[v]],
                     op4_velrate_cv_x[v] << 1);
                 op4_eg_level[v] = p1_onepole(op4_eg_level[v], d1, coeff);
-                if ((!op4_eg_flat[v] && (d1 >= op4_eg_level[v]
-                         ? op4_eg_level[v] >= d1 - 8
-                         : op4_eg_level[v] <= d1 + 8))) {
-                    op4_eg_level[v] = d1; op4_eg_stage[v] = 7u;
-                    op4_eg_progress[v] = 0u;
-                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                } else if (op4_eg_flat[v] &&
-                           (op4_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_eg_level[v] = d1; op4_eg_stage[v] = 7u;
-                    op4_eg_progress[v] = 0u;
-                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op4_eg_flat[v] && (d1 >= op4_eg_level[v]
+                        ? op4_eg_level[v] >= d1 - 8
+                        : op4_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op4_eg_flat[v] &&
+                         (op4_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_eg_level[v] = d1; op4_eg_progress[v] = 0u;
+                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 7u;
+                    op4_eg_flat[v] = op4_eg_pending[v]
+                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8)
+                            ? 1u : 0u;
                 }
             }
             if (op4_eg_stage[v] == 7u) {
-                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op4_eg_d2_eff[v]],
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_d2_eff[v]],
                                                  op4_velrate_cv_x[v] << 1);
                 op4_eg_level[v] = p1_onepole(op4_eg_level[v], d2, coeff);
-                if ((!op4_eg_flat[v] && (d2 >= op4_eg_level[v]
-                         ? op4_eg_level[v] >= d2 - 8
-                         : op4_eg_level[v] <= d2 + 8))) {
-                    op4_eg_level[v] = d2; op4_eg_stage[v] = 6u;
-                    op4_eg_progress[v] = 0u;
-                    op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
-                } else if (op4_eg_flat[v] &&
-                           (op4_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_eg_level[v] = d2; op4_eg_stage[v] = 6u;
-                    op4_eg_progress[v] = 0u;
-                    op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op4_eg_flat[v] && (d2 >= op4_eg_level[v]
+                        ? op4_eg_level[v] >= d2 - 8
+                        : op4_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op4_eg_flat[v] &&
+                         (op4_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_eg_level[v] = d2; op4_eg_progress[v] = 0u;
+                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 6u;
+                    op4_eg_flat[v] = op4_eg_pending[v]
+                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op4_eg_stage[v] == 8u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_d2_eff[v]],
+                                                 op4_velrate_cv_x[v] << 1);
+                op4_eg_level[v] = p1_onepole(op4_eg_level[v], d1, coeff);
+                uint32_t done = 0u;
+                if (!op4_eg_flat[v] && (d1 >= op4_eg_level[v]
+                        ? op4_eg_level[v] >= d1 - 8
+                        : op4_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op4_eg_flat[v] &&
+                         (op4_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_eg_level[v] = d1; op4_eg_progress[v] = 0u;
+                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 9u;
+                    op4_eg_flat[v] = op4_eg_pending[v]
+                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op4_eg_level[v] >= 32760 ? 1u : 0u);
+                }
+            }
+            if (op4_eg_stage[v] == 9u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_d1_eff[v]],
+                                                 op4_velrate_cv_x[v] << 1);
+                op4_eg_level[v] = p1_onepole(op4_eg_level[v], 32768, coeff);
+                uint32_t done = 0u;
+                if (!op4_eg_flat[v] && op4_eg_level[v] >= 32760)
+                    done = 1u;
+                else if (op4_eg_flat[v] &&
+                         (op4_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_eg_level[v] = 32768; op4_eg_progress[v] = 0u;
+                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 10u;
+                    op4_eg_flat[v] = op4_eg_pending[v]
+                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op4_eg_stage[v] == 10u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_d1_eff[v]],
+                                                 op4_velrate_cv_x[v] << 1);
+                op4_eg_level[v] = p1_onepole(op4_eg_level[v], d1, coeff);
+                uint32_t done = 0u;
+                if (!op4_eg_flat[v] && (d1 >= op4_eg_level[v]
+                        ? op4_eg_level[v] >= d1 - 8
+                        : op4_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op4_eg_flat[v] &&
+                         (op4_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_eg_level[v] = d1; op4_eg_progress[v] = 0u;
+                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 11u;
+                    op4_eg_flat[v] = op4_eg_pending[v]
+                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op4_eg_stage[v] == 11u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_d2_eff[v]],
+                                                 op4_velrate_cv_x[v] << 1);
+                op4_eg_level[v] = p1_onepole(op4_eg_level[v], d2, coeff);
+                uint32_t done = 0u;
+                if (!op4_eg_flat[v] && (d2 >= op4_eg_level[v]
+                        ? op4_eg_level[v] >= d2 - 8
+                        : op4_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op4_eg_flat[v] &&
+                         (op4_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_eg_level[v] = d2; op4_eg_progress[v] = 0u;
+                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 8u;
+                    op4_eg_flat[v] = op4_eg_pending[v]
+                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
                 }
             }
             if (op4_eg_stage[v] == 5u) {
+                op4_eg_pending[v] = 0u;
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_rel_eff[v]],
                                                  op4_velrate_cv_x[v] << 1);
                 op4_eg_level[v] = p1_onepole(op4_eg_level[v], 0, coeff);
@@ -9470,10 +11817,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 1 > 0 ? 1 : 1;
             const int32_t t1 = (int32_t)op4_fbenv_l1[voice_part[v]] * scale;
@@ -9488,6 +11841,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op4_fbenv_frac[v] = 0;
                 op4_fbenv_progress[v] = 0u;
                 op4_fbenv_flat[v] = op4_fbenv_level[v] == t1 ? 1u : 0u;
+                op4_fbenv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -9497,7 +11851,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_fbenv_stage[v] = 0u; op4_fbenv_level[v] = 0;
                     op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
                     op4_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
+                    op4_fbenv_pending[v] = 0u;
+                } else {
+                    op4_fbenv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (op4_fbenv_stage[v] != 4u)
+                    op4_fbenv_pending[v] = 1u;
             } else if (op4_fbenv_stage[v] != 4u) {
                 op4_fbenv_stage[v] = 4u;
                 op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
@@ -9510,13 +11871,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op4_fbenv_flat[v] && (t1 >= op4_fbenv_level[v]
                          ? op4_fbenv_level[v] >= t1 - 8 * scale
                          : op4_fbenv_level[v] <= t1 + 8 * scale))) {
-                    op4_fbenv_level[v] = t1; op4_fbenv_stage[v] = 1u;
-                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
-                } else if (op4_fbenv_flat[v] && (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_fbenv_level[v] = t1; op4_fbenv_stage[v] = 1u;
-                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                    op4_fbenv_level[v] = t1; op4_fbenv_progress[v] = 0u;
+                    if (op4_fbenv_pending[v]) {
+                        op4_fbenv_stage[v] = 4u; op4_fbenv_frac[v] = 0;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_fbenv_stage[v] = 1u; op4_fbenv_frac[v] = 0;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (op4_fbenv_flat[v] &&
+                           (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_fbenv_level[v] = t1; op4_fbenv_progress[v] = 0u;
+                    if (op4_fbenv_pending[v]) {
+                        op4_fbenv_stage[v] = 4u; op4_fbenv_frac[v] = 0;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_fbenv_stage[v] = 1u; op4_fbenv_frac[v] = 0;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (op4_fbenv_stage[v] == 1u) {
@@ -9526,13 +11898,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op4_fbenv_flat[v] && (t2 >= op4_fbenv_level[v]
                          ? op4_fbenv_level[v] >= t2 - 8 * scale
                          : op4_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 2u;
-                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
-                } else if (op4_fbenv_flat[v] && (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 2u;
-                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
+                    op4_fbenv_level[v] = t2; op4_fbenv_progress[v] = 0u;
+                    if (op4_fbenv_pending[v]) {
+                        op4_fbenv_stage[v] = 4u; op4_fbenv_frac[v] = 0;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_fbenv_stage[v] = 2u; op4_fbenv_frac[v] = 0;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (op4_fbenv_flat[v] &&
+                           (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_fbenv_level[v] = t2; op4_fbenv_progress[v] = 0u;
+                    if (op4_fbenv_pending[v]) {
+                        op4_fbenv_stage[v] = 4u; op4_fbenv_frac[v] = 0;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_fbenv_stage[v] = 2u; op4_fbenv_frac[v] = 0;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (op4_fbenv_stage[v] == 2u) {
@@ -9550,13 +11933,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op4_fbenv_level[v] = t3;
                     op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (op4_fbenv_pending[v] || mode == 0u) {
                         op4_fbenv_stage[v] = 4u;
-                        op4_fbenv_flat[v] = t3 == rl ? 1u : 0u;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         op4_fbenv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         op4_fbenv_stage[v] = 5u;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op4_fbenv_stage[v] = 7u;
+                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op4_fbenv_stage[v] = 9u;
                         op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -9564,36 +11953,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op4_fbenv_stage[v] == 3u)
                 op4_fbenv_level[v] = t3;
             if (op4_fbenv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op4_fbenv_r2_eff[v]
-                                                                 : op4_fbenv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r2_eff[v]];
                 op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t2, coeff,
                                                  &op4_fbenv_frac[v]);
-                if ((!op4_fbenv_flat[v] && (t2 >= op4_fbenv_level[v]
-                         ? op4_fbenv_level[v] >= t2 - 8 * scale
-                         : op4_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 6u;
-                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
-                } else if (op4_fbenv_flat[v] && (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 6u;
-                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op4_fbenv_flat[v] && (t2 >= op4_fbenv_level[v]
+                        ? op4_fbenv_level[v] >= t2 - 8 * scale
+                        : op4_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op4_fbenv_flat[v] &&
+                         (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_fbenv_level[v] = t2; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 6u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[op4_fbenv_r3_eff[v]];
                 op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t3, coeff,
                                                  &op4_fbenv_frac[v]);
-                if ((!op4_fbenv_flat[v] && (t3 >= op4_fbenv_level[v]
-                         ? op4_fbenv_level[v] >= t3 - 8 * scale
-                         : op4_fbenv_level[v] <= t3 + 8 * scale))) {
-                    op4_fbenv_level[v] = t3; op4_fbenv_stage[v] = 5u;
-                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
-                } else if (op4_fbenv_flat[v] && (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_fbenv_level[v] = t3; op4_fbenv_stage[v] = 5u;
-                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op4_fbenv_flat[v] && (t3 >= op4_fbenv_level[v]
+                        ? op4_fbenv_level[v] >= t3 - 8 * scale
+                        : op4_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op4_fbenv_flat[v] &&
+                         (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_fbenv_level[v] = t3; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 5u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_fbenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r3_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t2, coeff,
+                                                 &op4_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_fbenv_flat[v] && (t2 >= op4_fbenv_level[v]
+                        ? op4_fbenv_level[v] >= t2 - 8 * scale
+                        : op4_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op4_fbenv_flat[v] &&
+                         (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_fbenv_level[v] = t2; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 8u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_fbenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r3_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t3, coeff,
+                                                 &op4_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_fbenv_flat[v] && (t3 >= op4_fbenv_level[v]
+                        ? op4_fbenv_level[v] >= t3 - 8 * scale
+                        : op4_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op4_fbenv_flat[v] &&
+                         (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_fbenv_level[v] = t3; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 7u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_fbenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r3_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t2, coeff,
+                                                 &op4_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_fbenv_flat[v] && (t2 >= op4_fbenv_level[v]
+                        ? op4_fbenv_level[v] >= t2 - 8 * scale
+                        : op4_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op4_fbenv_flat[v] &&
+                         (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_fbenv_level[v] = t2; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 10u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_fbenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r2_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t1, coeff,
+                                                 &op4_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_fbenv_flat[v] && (t1 >= op4_fbenv_level[v]
+                        ? op4_fbenv_level[v] >= t1 - 8 * scale
+                        : op4_fbenv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (op4_fbenv_flat[v] &&
+                         (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_fbenv_level[v] = t1; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 11u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_fbenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r2_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t2, coeff,
+                                                 &op4_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_fbenv_flat[v] && (t2 >= op4_fbenv_level[v]
+                        ? op4_fbenv_level[v] >= t2 - 8 * scale
+                        : op4_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op4_fbenv_flat[v] &&
+                         (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_fbenv_level[v] = t2; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 12u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_fbenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op4_fbenv_r3_eff[v]];
+                op4_fbenv_level[v] = p1_onepole_frac(op4_fbenv_level[v], t3, coeff,
+                                                 &op4_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_fbenv_flat[v] && (t3 >= op4_fbenv_level[v]
+                        ? op4_fbenv_level[v] >= t3 - 8 * scale
+                        : op4_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op4_fbenv_flat[v] &&
+                         (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_fbenv_level[v] = t3; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 9u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 4u) {
@@ -9673,10 +12181,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 1 > 0 ? 1 : 1;
             const int32_t t1 = (int32_t)op4_specenv_l1[voice_part[v]] * scale;
@@ -9691,6 +12205,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op4_specenv_frac[v] = 0;
                 op4_specenv_progress[v] = 0u;
                 op4_specenv_flat[v] = op4_specenv_level[v] == t1 ? 1u : 0u;
+                op4_specenv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -9700,7 +12215,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_specenv_stage[v] = 0u; op4_specenv_level[v] = 0;
                     op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
                     op4_specenv_flat[v] = t1 == 0 ? 1u : 0u;
+                    op4_specenv_pending[v] = 0u;
+                } else {
+                    op4_specenv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (op4_specenv_stage[v] != 4u)
+                    op4_specenv_pending[v] = 1u;
             } else if (op4_specenv_stage[v] != 4u) {
                 op4_specenv_stage[v] = 4u;
                 op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
@@ -9713,13 +12235,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op4_specenv_flat[v] && (t1 >= op4_specenv_level[v]
                          ? op4_specenv_level[v] >= t1 - 8 * scale
                          : op4_specenv_level[v] <= t1 + 8 * scale))) {
-                    op4_specenv_level[v] = t1; op4_specenv_stage[v] = 1u;
-                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
-                } else if (op4_specenv_flat[v] && (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_specenv_level[v] = t1; op4_specenv_stage[v] = 1u;
-                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                    op4_specenv_level[v] = t1; op4_specenv_progress[v] = 0u;
+                    if (op4_specenv_pending[v]) {
+                        op4_specenv_stage[v] = 4u; op4_specenv_frac[v] = 0;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_specenv_stage[v] = 1u; op4_specenv_frac[v] = 0;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (op4_specenv_flat[v] &&
+                           (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_specenv_level[v] = t1; op4_specenv_progress[v] = 0u;
+                    if (op4_specenv_pending[v]) {
+                        op4_specenv_stage[v] = 4u; op4_specenv_frac[v] = 0;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_specenv_stage[v] = 1u; op4_specenv_frac[v] = 0;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (op4_specenv_stage[v] == 1u) {
@@ -9729,13 +12262,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op4_specenv_flat[v] && (t2 >= op4_specenv_level[v]
                          ? op4_specenv_level[v] >= t2 - 8 * scale
                          : op4_specenv_level[v] <= t2 + 8 * scale))) {
-                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 2u;
-                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
-                } else if (op4_specenv_flat[v] && (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 2u;
-                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
+                    op4_specenv_level[v] = t2; op4_specenv_progress[v] = 0u;
+                    if (op4_specenv_pending[v]) {
+                        op4_specenv_stage[v] = 4u; op4_specenv_frac[v] = 0;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_specenv_stage[v] = 2u; op4_specenv_frac[v] = 0;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (op4_specenv_flat[v] &&
+                           (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op4_specenv_level[v] = t2; op4_specenv_progress[v] = 0u;
+                    if (op4_specenv_pending[v]) {
+                        op4_specenv_stage[v] = 4u; op4_specenv_frac[v] = 0;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op4_specenv_stage[v] = 2u; op4_specenv_frac[v] = 0;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (op4_specenv_stage[v] == 2u) {
@@ -9753,13 +12297,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op4_specenv_level[v] = t3;
                     op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (op4_specenv_pending[v] || mode == 0u) {
                         op4_specenv_stage[v] = 4u;
-                        op4_specenv_flat[v] = t3 == rl ? 1u : 0u;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         op4_specenv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         op4_specenv_stage[v] = 5u;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op4_specenv_stage[v] = 7u;
+                        op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op4_specenv_stage[v] = 9u;
                         op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -9767,36 +12317,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op4_specenv_stage[v] == 3u)
                 op4_specenv_level[v] = t3;
             if (op4_specenv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op4_specenv_r2_eff[v]
-                                                                 : op4_specenv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r2_eff[v]];
                 op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t2, coeff,
                                                  &op4_specenv_frac[v]);
-                if ((!op4_specenv_flat[v] && (t2 >= op4_specenv_level[v]
-                         ? op4_specenv_level[v] >= t2 - 8 * scale
-                         : op4_specenv_level[v] <= t2 + 8 * scale))) {
-                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 6u;
-                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
-                } else if (op4_specenv_flat[v] && (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 6u;
-                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op4_specenv_flat[v] && (t2 >= op4_specenv_level[v]
+                        ? op4_specenv_level[v] >= t2 - 8 * scale
+                        : op4_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op4_specenv_flat[v] &&
+                         (op4_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_specenv_level[v] = t2; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 6u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[op4_specenv_r3_eff[v]];
                 op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t3, coeff,
                                                  &op4_specenv_frac[v]);
-                if ((!op4_specenv_flat[v] && (t3 >= op4_specenv_level[v]
-                         ? op4_specenv_level[v] >= t3 - 8 * scale
-                         : op4_specenv_level[v] <= t3 + 8 * scale))) {
-                    op4_specenv_level[v] = t3; op4_specenv_stage[v] = 5u;
-                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
-                } else if (op4_specenv_flat[v] && (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_specenv_level[v] = t3; op4_specenv_stage[v] = 5u;
-                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op4_specenv_flat[v] && (t3 >= op4_specenv_level[v]
+                        ? op4_specenv_level[v] >= t3 - 8 * scale
+                        : op4_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op4_specenv_flat[v] &&
+                         (op4_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_specenv_level[v] = t3; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 5u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_specenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r3_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t2, coeff,
+                                                 &op4_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_specenv_flat[v] && (t2 >= op4_specenv_level[v]
+                        ? op4_specenv_level[v] >= t2 - 8 * scale
+                        : op4_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op4_specenv_flat[v] &&
+                         (op4_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_specenv_level[v] = t2; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 8u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_specenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r3_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t3, coeff,
+                                                 &op4_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_specenv_flat[v] && (t3 >= op4_specenv_level[v]
+                        ? op4_specenv_level[v] >= t3 - 8 * scale
+                        : op4_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op4_specenv_flat[v] &&
+                         (op4_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_specenv_level[v] = t3; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 7u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_specenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r3_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t2, coeff,
+                                                 &op4_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_specenv_flat[v] && (t2 >= op4_specenv_level[v]
+                        ? op4_specenv_level[v] >= t2 - 8 * scale
+                        : op4_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op4_specenv_flat[v] &&
+                         (op4_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_specenv_level[v] = t2; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 10u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_specenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r2_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t1, coeff,
+                                                 &op4_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_specenv_flat[v] && (t1 >= op4_specenv_level[v]
+                        ? op4_specenv_level[v] >= t1 - 8 * scale
+                        : op4_specenv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (op4_specenv_flat[v] &&
+                         (op4_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_specenv_level[v] = t1; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 11u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_specenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r2_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t2, coeff,
+                                                 &op4_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_specenv_flat[v] && (t2 >= op4_specenv_level[v]
+                        ? op4_specenv_level[v] >= t2 - 8 * scale
+                        : op4_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op4_specenv_flat[v] &&
+                         (op4_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_specenv_level[v] = t2; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 12u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op4_specenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op4_specenv_r3_eff[v]];
+                op4_specenv_level[v] = p1_onepole_frac(op4_specenv_level[v], t3, coeff,
+                                                 &op4_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op4_specenv_flat[v] && (t3 >= op4_specenv_level[v]
+                        ? op4_specenv_level[v] >= t3 - 8 * scale
+                        : op4_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op4_specenv_flat[v] &&
+                         (op4_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op4_specenv_level[v] = t3; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 9u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 4u) {
@@ -9818,10 +12487,15 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
            any voice of the part restarts the attack. The levels are absolute percent of
-           the breakpoint field. A stage whose target equals its starting level holds for
-           four one-pole time constants, so equal levels make a rate-controlled flat
-           stage. */
-        #define P1_PE_WORDS 66u
+           the breakpoint field.
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On the
+           part's last gate off the through modes keep the current stage running, then
+           fade to the release level at the release rate, so there is no jump. A stage
+           whose target equals its starting level holds for four one-pole time
+           constants, so equal levels make a rate-controlled flat stage. */
+        #define P1_PE_WORDS 67u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
@@ -9829,6 +12503,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         #define P1_PE_HADGATE 4u
         #define P1_PE_PROGRESS 5u
         #define P1_PE_FLAT 6u
+        #define P1_PE_PENDING 7u
         op3_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -9844,6 +12519,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_HADGATE] = 0u;
                     pm[P1_PE_PROGRESS] = 0u;
                     pm[P1_PE_FLAT] = 0u;
+                    pm[P1_PE_PENDING] = 0u;
                 }
                 int32_t l1 = (int32_t)op3_phase_env_l1[voice_part[v]];
                 int32_t l2 = (int32_t)op3_phase_env_l2[voice_part[v]];
@@ -9869,6 +12545,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (r3 > 99) r3 = 99;
                 if (r4 < 0) r4 = 0;
                 if (r4 > 99) r4 = 99;
+                const uint32_t env_mode = (uint32_t)op3_phase_env_mode[voice_part[v]];
                 if (pm[P1_PE_LASTB] != ctrl_serial) {
                     pm[P1_PE_LASTB] = ctrl_serial;
                     uint32_t trig = 0u;
@@ -9882,6 +12559,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     int32_t level = (int32_t)pm[P1_PE_LEVEL];
                     uint32_t progress = pm[P1_PE_PROGRESS];
                     uint32_t flat = pm[P1_PE_FLAT];
+                    uint32_t pending = pm[P1_PE_PENDING];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -9891,14 +12569,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         level = 0;
                         progress = 0u;
                         flat = l1 == 0 ? 1u : 0u;
+                        pending = 0u;
                     }
                     if (gate) {
-                        if (stage == 4u && op3_phase_env_mode[voice_part[v]] != 0) {
+                        if (stage == 4u && env_mode != 0u) {
                             stage = 0u;
                             level = 0;
                             progress = 0u;
                             flat = l1 == 0 ? 1u : 0u;
                         }
+                        pending = 0u;
+                    } else if (env_mode >= 5u) {
+                        if (stage != 4u)
+                            pending = 1u;
                     } else if (stage != 4u) {
                         stage = 4u;
                         progress = 0u;
@@ -9911,9 +12594,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                                    : level <= l1 + 8)) ||
                             (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
-                            stage = 1u;
                             progress = 0u;
-                            flat = level == l2 ? 1u : 0u;
+                            if (pending) {
+                                stage = 4u;
+                                flat = level == rl ? 1u : 0u;
+                            } else {
+                                stage = 1u;
+                                flat = level == l2 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 1u) {
@@ -9922,9 +12610,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                                    : level <= l2 + 8)) ||
                             (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
-                            stage = 2u;
                             progress = 0u;
-                            flat = level == l3 ? 1u : 0u;
+                            if (pending) {
+                                stage = 4u;
+                                flat = level == rl ? 1u : 0u;
+                            } else {
+                                stage = 2u;
+                                flat = level == l3 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 2u) {
@@ -9934,13 +12627,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             progress = 0u;
-                            if (op3_phase_env_mode[voice_part[v]] == 0u) {
+                            if (pending || env_mode == 0u) {
                                 stage = 4u;
                                 flat = level == rl ? 1u : 0u;
-                            } else if (op3_phase_env_mode[voice_part[v]] == 1u) {
+                            } else if (env_mode == 1u) {
                                 stage = 3u;
-                            } else {
+                            } else if (env_mode == 2u || env_mode == 5u) {
                                 stage = 5u;
+                                flat = level == l2 ? 1u : 0u;
+                            } else if (env_mode == 3u || env_mode == 6u) {
+                                stage = 7u;
+                                flat = level == l2 ? 1u : 0u;
+                            } else {
+                                stage = 9u;
                                 flat = level == l2 ? 1u : 0u;
                             }
                         }
@@ -9948,31 +12647,135 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (stage == 3u)
                         level = l3;
                     if (stage == 5u) {
-                        level = p1_onepole(level, l2,
-                            p1_rate_coeff[(op3_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3]);
-                        const uint32_t coeff =
-                            (uint32_t)p1_rate_coeff[(op3_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3];
-                        if ((!flat && (l2 >= level ? level >= l2 - 8
-                                                   : level <= l2 + 8)) ||
-                            (flat && (progress += coeff) >= 262144u)) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
                             level = l2;
-                            stage = 6u;
                             progress = 0u;
-                            flat = level == l3 ? 1u : 0u;
+                            stage = pending ? 4u : 6u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
-                        level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if ((!flat && (l3 >= level ? level >= l3 - 8
-                                                   : level <= l3 + 8)) ||
-                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
                             level = l3;
-                            stage = 5u;
                             progress = 0u;
-                            flat = level == l2 ? 1u : 0u;
+                            stage = pending ? 4u : 5u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 7u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 8u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 8u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l3;
+                            progress = 0u;
+                            stage = pending ? 4u : 7u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 9u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 10u;
+                            flat = level == (pending ? rl : l1) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 10u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l1, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l1 >= level ? level >= l1 - 8
+                                                  : level <= l1 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l1;
+                            progress = 0u;
+                            stage = pending ? 4u : 11u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 11u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 12u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 12u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l3;
+                            progress = 0u;
+                            stage = pending ? 4u : 9u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
+                        pending = 0u;
                         level = p1_onepole(level, rl, p1_rate_coeff[r4]);
                         if ((!flat && (rl >= level ? level >= rl - 8
                                                    : level <= rl + 8)) ||
@@ -9984,6 +12787,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_LEVEL] = (uint32_t)level;
                     pm[P1_PE_PROGRESS] = progress;
                     pm[P1_PE_FLAT] = flat;
+                    pm[P1_PE_PENDING] = pending;
                 }
                 op3_phase_env_cv_x[v] = op3_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
             }
@@ -10145,15 +12949,23 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Operator amplitude envelope (control rate). The attack is a composite: a
            convex warm-up to half level using `p1_ease_in`, then a concave one-pole surge
            to full level. The two decays bend with their direction (the one-pole), the
-           release falls to silence, and the mode holds or loops at the decay2 level.
-           Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop up,
-           7 loop down. A decay or release stage whose target equals its starting level
-           holds for four one-pole time constants, so equal levels make a rate-controlled
-           flat stage; the attack is exempt, so a retrigger at full level still decays. */
+           release falls to silence, and the mode holds or loops.
+           Modes: 0 releases after decay2, 1 holds decay2, 2 loops d1/d2 at d1r/d2r,
+           3 loops d1/d2 at d2r/d2r, 4 loops d2->d1->max->d1->d2 at d2r/d1r/d1r/d2r,
+           and 5/6/7 are the same three loops with the release after the current stage
+           finishes. On key off the through modes keep the current stage running, then
+           fade to silence at the release rate, so there is no jump.
+           Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop
+           down, 7 loop up, 8 loop3 d2->d1, 9 loop3 d1->max, 10 loop3 max->d1,
+           11 loop3 d1->d2. A decay or release stage whose target equals its starting
+           level holds for four one-pole time constants, so equal levels make a
+           rate-controlled flat stage; the attack is exempt, so a retrigger at full
+           level still decays. */
         {
             const uint32_t hold = 262144u; /* four one-pole time constants */
             const int32_t d1 = p1_level_gain[op3_eg_d1l[voice_part[v]]];
             const int32_t d2 = p1_level_gain[op3_eg_d2l[voice_part[v]]];
+            const uint32_t mode = (uint32_t)op3_eg_mode[voice_part[v]];
             if (voice_trig[v]) {
                 op3_eg_stage[v] = 0u;
                 if (voice_hard_trig[v]) op3_eg_level[v] = 0;
@@ -10163,11 +12975,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                    voice starts at zero anyway. */
                 op3_eg_warm_start[v] = op3_eg_level[v]; op3_eg_warm_progress[v] = 0u;
                 op3_eg_progress[v] = 0u; op3_eg_flat[v] = 0u;
+                op3_eg_pending[v] = 0u;
             }
             if (!voice_gate[v] && op3_eg_stage[v] != 5u) {
-                op3_eg_stage[v] = 5u;
-                op3_eg_progress[v] = 0u;
-                op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
+                if (mode >= 5u) {
+                    op3_eg_pending[v] = 1u;
+                } else {
+                    op3_eg_stage[v] = 5u;
+                    op3_eg_progress[v] = 0u;
+                    op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
+                }
+            }
+            if (voice_gate[v]) {
+                op3_eg_pending[v] = 0u;
             }
             if (op3_eg_stage[v] == 0u) {
                 if (op3_eg_warm[voice_part[v]] == 0u) {
@@ -10224,48 +13044,51 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_d1_eff[v]],
                                                  op3_velrate_cv_x[v] << 1);
                 op3_eg_level[v] = p1_onepole(op3_eg_level[v], d1, coeff);
-                if ((!op3_eg_flat[v] && (d1 >= op3_eg_level[v]
-                         ? op3_eg_level[v] >= d1 - 8
-                         : op3_eg_level[v] <= d1 + 8))) {
-                    op3_eg_level[v] = d1; op3_eg_stage[v] = 3u;
-                    op3_eg_progress[v] = 0u;
-                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                } else if (op3_eg_flat[v] &&
-                           (op3_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_eg_level[v] = d1; op3_eg_stage[v] = 3u;
-                    op3_eg_progress[v] = 0u;
-                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op3_eg_flat[v] && (d1 >= op3_eg_level[v]
+                        ? op3_eg_level[v] >= d1 - 8
+                        : op3_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op3_eg_flat[v] &&
+                         (op3_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_eg_level[v] = d1; op3_eg_progress[v] = 0u;
+                    if (op3_eg_pending[v]) {
+                        op3_eg_stage[v] = 5u;
+                        op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
+                    } else {
+                        op3_eg_stage[v] = 3u;
+                        op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                    }
                 }
             }
             if (op3_eg_stage[v] == 3u) {
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op3_eg_d2_eff[v]],
                                                  op3_velrate_cv_x[v] << 1);
                 op3_eg_level[v] = p1_onepole(op3_eg_level[v], d2, coeff);
-                if ((!op3_eg_flat[v] && (d2 >= op3_eg_level[v]
-                         ? op3_eg_level[v] >= d2 - 8
-                         : op3_eg_level[v] <= d2 + 8))) {
+                uint32_t done = 0u;
+                if (!op3_eg_flat[v] && (d2 >= op3_eg_level[v]
+                        ? op3_eg_level[v] >= d2 - 8
+                        : op3_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op3_eg_flat[v] &&
+                         (op3_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
                     op3_eg_level[v] = d2;
                     op3_eg_progress[v] = 0u;
-                    if (op3_eg_mode[voice_part[v]] == 0u || (op3_eg_mode[voice_part[v]] == 1u && op3_eg_d2l[voice_part[v]] == 0u)) {
+                    if (op3_eg_pending[v] || mode == 0u ||
+                        (mode == 1u && op3_eg_d2l[voice_part[v]] == 0u)) {
                         op3_eg_stage[v] = 5u;
                         op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
-                    } else if (op3_eg_mode[voice_part[v]] == 1u) {
+                    } else if (mode == 1u) {
                         op3_eg_stage[v] = 4u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u || mode == 3u || mode == 6u) {
                         op3_eg_stage[v] = 6u;
                         op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
-                    }
-                } else if (op3_eg_flat[v] &&
-                           (op3_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_eg_level[v] = d2;
-                    op3_eg_progress[v] = 0u;
-                    if (op3_eg_mode[voice_part[v]] == 0u || (op3_eg_mode[voice_part[v]] == 1u && op3_eg_d2l[voice_part[v]] == 0u)) {
-                        op3_eg_stage[v] = 5u;
-                        op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
-                    } else if (op3_eg_mode[voice_part[v]] == 1u) {
-                        op3_eg_stage[v] = 4u;
                     } else {
-                        op3_eg_stage[v] = 6u;
+                        op3_eg_stage[v] = 8u;
                         op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
                     }
                 }
@@ -10273,41 +13096,132 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op3_eg_stage[v] == 4u)
                 op3_eg_level[v] = d2;
             if (op3_eg_stage[v] == 6u) {
+                /* loop1 uses d1r down, loop2 uses d2r down. */
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[
-                    (op3_eg_mode[voice_part[v]] == 2u) ? op3_eg_d1_eff[v] : op3_eg_d2_eff[v]],
+                    (mode == 2u || mode == 5u) ? op3_eg_d1_eff[v] : op3_eg_d2_eff[v]],
                     op3_velrate_cv_x[v] << 1);
                 op3_eg_level[v] = p1_onepole(op3_eg_level[v], d1, coeff);
-                if ((!op3_eg_flat[v] && (d1 >= op3_eg_level[v]
-                         ? op3_eg_level[v] >= d1 - 8
-                         : op3_eg_level[v] <= d1 + 8))) {
-                    op3_eg_level[v] = d1; op3_eg_stage[v] = 7u;
-                    op3_eg_progress[v] = 0u;
-                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                } else if (op3_eg_flat[v] &&
-                           (op3_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_eg_level[v] = d1; op3_eg_stage[v] = 7u;
-                    op3_eg_progress[v] = 0u;
-                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op3_eg_flat[v] && (d1 >= op3_eg_level[v]
+                        ? op3_eg_level[v] >= d1 - 8
+                        : op3_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op3_eg_flat[v] &&
+                         (op3_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_eg_level[v] = d1; op3_eg_progress[v] = 0u;
+                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 7u;
+                    op3_eg_flat[v] = op3_eg_pending[v]
+                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8)
+                            ? 1u : 0u;
                 }
             }
             if (op3_eg_stage[v] == 7u) {
-                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op3_eg_d2_eff[v]],
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_d2_eff[v]],
                                                  op3_velrate_cv_x[v] << 1);
                 op3_eg_level[v] = p1_onepole(op3_eg_level[v], d2, coeff);
-                if ((!op3_eg_flat[v] && (d2 >= op3_eg_level[v]
-                         ? op3_eg_level[v] >= d2 - 8
-                         : op3_eg_level[v] <= d2 + 8))) {
-                    op3_eg_level[v] = d2; op3_eg_stage[v] = 6u;
-                    op3_eg_progress[v] = 0u;
-                    op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
-                } else if (op3_eg_flat[v] &&
-                           (op3_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_eg_level[v] = d2; op3_eg_stage[v] = 6u;
-                    op3_eg_progress[v] = 0u;
-                    op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op3_eg_flat[v] && (d2 >= op3_eg_level[v]
+                        ? op3_eg_level[v] >= d2 - 8
+                        : op3_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op3_eg_flat[v] &&
+                         (op3_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_eg_level[v] = d2; op3_eg_progress[v] = 0u;
+                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 6u;
+                    op3_eg_flat[v] = op3_eg_pending[v]
+                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op3_eg_stage[v] == 8u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_d2_eff[v]],
+                                                 op3_velrate_cv_x[v] << 1);
+                op3_eg_level[v] = p1_onepole(op3_eg_level[v], d1, coeff);
+                uint32_t done = 0u;
+                if (!op3_eg_flat[v] && (d1 >= op3_eg_level[v]
+                        ? op3_eg_level[v] >= d1 - 8
+                        : op3_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op3_eg_flat[v] &&
+                         (op3_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_eg_level[v] = d1; op3_eg_progress[v] = 0u;
+                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 9u;
+                    op3_eg_flat[v] = op3_eg_pending[v]
+                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op3_eg_level[v] >= 32760 ? 1u : 0u);
+                }
+            }
+            if (op3_eg_stage[v] == 9u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_d1_eff[v]],
+                                                 op3_velrate_cv_x[v] << 1);
+                op3_eg_level[v] = p1_onepole(op3_eg_level[v], 32768, coeff);
+                uint32_t done = 0u;
+                if (!op3_eg_flat[v] && op3_eg_level[v] >= 32760)
+                    done = 1u;
+                else if (op3_eg_flat[v] &&
+                         (op3_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_eg_level[v] = 32768; op3_eg_progress[v] = 0u;
+                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 10u;
+                    op3_eg_flat[v] = op3_eg_pending[v]
+                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op3_eg_stage[v] == 10u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_d1_eff[v]],
+                                                 op3_velrate_cv_x[v] << 1);
+                op3_eg_level[v] = p1_onepole(op3_eg_level[v], d1, coeff);
+                uint32_t done = 0u;
+                if (!op3_eg_flat[v] && (d1 >= op3_eg_level[v]
+                        ? op3_eg_level[v] >= d1 - 8
+                        : op3_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op3_eg_flat[v] &&
+                         (op3_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_eg_level[v] = d1; op3_eg_progress[v] = 0u;
+                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 11u;
+                    op3_eg_flat[v] = op3_eg_pending[v]
+                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op3_eg_stage[v] == 11u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_d2_eff[v]],
+                                                 op3_velrate_cv_x[v] << 1);
+                op3_eg_level[v] = p1_onepole(op3_eg_level[v], d2, coeff);
+                uint32_t done = 0u;
+                if (!op3_eg_flat[v] && (d2 >= op3_eg_level[v]
+                        ? op3_eg_level[v] >= d2 - 8
+                        : op3_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op3_eg_flat[v] &&
+                         (op3_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_eg_level[v] = d2; op3_eg_progress[v] = 0u;
+                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 8u;
+                    op3_eg_flat[v] = op3_eg_pending[v]
+                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
                 }
             }
             if (op3_eg_stage[v] == 5u) {
+                op3_eg_pending[v] = 0u;
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_rel_eff[v]],
                                                  op3_velrate_cv_x[v] << 1);
                 op3_eg_level[v] = p1_onepole(op3_eg_level[v], 0, coeff);
@@ -10435,10 +13349,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 1 > 0 ? 1 : 1;
             const int32_t t1 = (int32_t)op3_fbenv_l1[voice_part[v]] * scale;
@@ -10453,6 +13373,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op3_fbenv_frac[v] = 0;
                 op3_fbenv_progress[v] = 0u;
                 op3_fbenv_flat[v] = op3_fbenv_level[v] == t1 ? 1u : 0u;
+                op3_fbenv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -10462,7 +13383,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_fbenv_stage[v] = 0u; op3_fbenv_level[v] = 0;
                     op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
                     op3_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
+                    op3_fbenv_pending[v] = 0u;
+                } else {
+                    op3_fbenv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (op3_fbenv_stage[v] != 4u)
+                    op3_fbenv_pending[v] = 1u;
             } else if (op3_fbenv_stage[v] != 4u) {
                 op3_fbenv_stage[v] = 4u;
                 op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
@@ -10475,13 +13403,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op3_fbenv_flat[v] && (t1 >= op3_fbenv_level[v]
                          ? op3_fbenv_level[v] >= t1 - 8 * scale
                          : op3_fbenv_level[v] <= t1 + 8 * scale))) {
-                    op3_fbenv_level[v] = t1; op3_fbenv_stage[v] = 1u;
-                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
-                } else if (op3_fbenv_flat[v] && (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_fbenv_level[v] = t1; op3_fbenv_stage[v] = 1u;
-                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                    op3_fbenv_level[v] = t1; op3_fbenv_progress[v] = 0u;
+                    if (op3_fbenv_pending[v]) {
+                        op3_fbenv_stage[v] = 4u; op3_fbenv_frac[v] = 0;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_fbenv_stage[v] = 1u; op3_fbenv_frac[v] = 0;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (op3_fbenv_flat[v] &&
+                           (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_fbenv_level[v] = t1; op3_fbenv_progress[v] = 0u;
+                    if (op3_fbenv_pending[v]) {
+                        op3_fbenv_stage[v] = 4u; op3_fbenv_frac[v] = 0;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_fbenv_stage[v] = 1u; op3_fbenv_frac[v] = 0;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (op3_fbenv_stage[v] == 1u) {
@@ -10491,13 +13430,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op3_fbenv_flat[v] && (t2 >= op3_fbenv_level[v]
                          ? op3_fbenv_level[v] >= t2 - 8 * scale
                          : op3_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 2u;
-                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
-                } else if (op3_fbenv_flat[v] && (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 2u;
-                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
+                    op3_fbenv_level[v] = t2; op3_fbenv_progress[v] = 0u;
+                    if (op3_fbenv_pending[v]) {
+                        op3_fbenv_stage[v] = 4u; op3_fbenv_frac[v] = 0;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_fbenv_stage[v] = 2u; op3_fbenv_frac[v] = 0;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (op3_fbenv_flat[v] &&
+                           (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_fbenv_level[v] = t2; op3_fbenv_progress[v] = 0u;
+                    if (op3_fbenv_pending[v]) {
+                        op3_fbenv_stage[v] = 4u; op3_fbenv_frac[v] = 0;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_fbenv_stage[v] = 2u; op3_fbenv_frac[v] = 0;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (op3_fbenv_stage[v] == 2u) {
@@ -10515,13 +13465,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op3_fbenv_level[v] = t3;
                     op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (op3_fbenv_pending[v] || mode == 0u) {
                         op3_fbenv_stage[v] = 4u;
-                        op3_fbenv_flat[v] = t3 == rl ? 1u : 0u;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         op3_fbenv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         op3_fbenv_stage[v] = 5u;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op3_fbenv_stage[v] = 7u;
+                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op3_fbenv_stage[v] = 9u;
                         op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -10529,36 +13485,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op3_fbenv_stage[v] == 3u)
                 op3_fbenv_level[v] = t3;
             if (op3_fbenv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op3_fbenv_r2_eff[v]
-                                                                 : op3_fbenv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r2_eff[v]];
                 op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t2, coeff,
                                                  &op3_fbenv_frac[v]);
-                if ((!op3_fbenv_flat[v] && (t2 >= op3_fbenv_level[v]
-                         ? op3_fbenv_level[v] >= t2 - 8 * scale
-                         : op3_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 6u;
-                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
-                } else if (op3_fbenv_flat[v] && (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 6u;
-                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op3_fbenv_flat[v] && (t2 >= op3_fbenv_level[v]
+                        ? op3_fbenv_level[v] >= t2 - 8 * scale
+                        : op3_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op3_fbenv_flat[v] &&
+                         (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_fbenv_level[v] = t2; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 6u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[op3_fbenv_r3_eff[v]];
                 op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t3, coeff,
                                                  &op3_fbenv_frac[v]);
-                if ((!op3_fbenv_flat[v] && (t3 >= op3_fbenv_level[v]
-                         ? op3_fbenv_level[v] >= t3 - 8 * scale
-                         : op3_fbenv_level[v] <= t3 + 8 * scale))) {
-                    op3_fbenv_level[v] = t3; op3_fbenv_stage[v] = 5u;
-                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
-                } else if (op3_fbenv_flat[v] && (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_fbenv_level[v] = t3; op3_fbenv_stage[v] = 5u;
-                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op3_fbenv_flat[v] && (t3 >= op3_fbenv_level[v]
+                        ? op3_fbenv_level[v] >= t3 - 8 * scale
+                        : op3_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op3_fbenv_flat[v] &&
+                         (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_fbenv_level[v] = t3; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 5u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_fbenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r3_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t2, coeff,
+                                                 &op3_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_fbenv_flat[v] && (t2 >= op3_fbenv_level[v]
+                        ? op3_fbenv_level[v] >= t2 - 8 * scale
+                        : op3_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op3_fbenv_flat[v] &&
+                         (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_fbenv_level[v] = t2; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 8u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_fbenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r3_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t3, coeff,
+                                                 &op3_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_fbenv_flat[v] && (t3 >= op3_fbenv_level[v]
+                        ? op3_fbenv_level[v] >= t3 - 8 * scale
+                        : op3_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op3_fbenv_flat[v] &&
+                         (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_fbenv_level[v] = t3; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 7u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_fbenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r3_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t2, coeff,
+                                                 &op3_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_fbenv_flat[v] && (t2 >= op3_fbenv_level[v]
+                        ? op3_fbenv_level[v] >= t2 - 8 * scale
+                        : op3_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op3_fbenv_flat[v] &&
+                         (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_fbenv_level[v] = t2; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 10u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_fbenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r2_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t1, coeff,
+                                                 &op3_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_fbenv_flat[v] && (t1 >= op3_fbenv_level[v]
+                        ? op3_fbenv_level[v] >= t1 - 8 * scale
+                        : op3_fbenv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (op3_fbenv_flat[v] &&
+                         (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_fbenv_level[v] = t1; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 11u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_fbenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r2_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t2, coeff,
+                                                 &op3_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_fbenv_flat[v] && (t2 >= op3_fbenv_level[v]
+                        ? op3_fbenv_level[v] >= t2 - 8 * scale
+                        : op3_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op3_fbenv_flat[v] &&
+                         (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_fbenv_level[v] = t2; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 12u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_fbenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op3_fbenv_r3_eff[v]];
+                op3_fbenv_level[v] = p1_onepole_frac(op3_fbenv_level[v], t3, coeff,
+                                                 &op3_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_fbenv_flat[v] && (t3 >= op3_fbenv_level[v]
+                        ? op3_fbenv_level[v] >= t3 - 8 * scale
+                        : op3_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op3_fbenv_flat[v] &&
+                         (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_fbenv_level[v] = t3; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 9u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 4u) {
@@ -10638,10 +13713,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 1 > 0 ? 1 : 1;
             const int32_t t1 = (int32_t)op3_specenv_l1[voice_part[v]] * scale;
@@ -10656,6 +13737,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op3_specenv_frac[v] = 0;
                 op3_specenv_progress[v] = 0u;
                 op3_specenv_flat[v] = op3_specenv_level[v] == t1 ? 1u : 0u;
+                op3_specenv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -10665,7 +13747,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_specenv_stage[v] = 0u; op3_specenv_level[v] = 0;
                     op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
                     op3_specenv_flat[v] = t1 == 0 ? 1u : 0u;
+                    op3_specenv_pending[v] = 0u;
+                } else {
+                    op3_specenv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (op3_specenv_stage[v] != 4u)
+                    op3_specenv_pending[v] = 1u;
             } else if (op3_specenv_stage[v] != 4u) {
                 op3_specenv_stage[v] = 4u;
                 op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
@@ -10678,13 +13767,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op3_specenv_flat[v] && (t1 >= op3_specenv_level[v]
                          ? op3_specenv_level[v] >= t1 - 8 * scale
                          : op3_specenv_level[v] <= t1 + 8 * scale))) {
-                    op3_specenv_level[v] = t1; op3_specenv_stage[v] = 1u;
-                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
-                } else if (op3_specenv_flat[v] && (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_specenv_level[v] = t1; op3_specenv_stage[v] = 1u;
-                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                    op3_specenv_level[v] = t1; op3_specenv_progress[v] = 0u;
+                    if (op3_specenv_pending[v]) {
+                        op3_specenv_stage[v] = 4u; op3_specenv_frac[v] = 0;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_specenv_stage[v] = 1u; op3_specenv_frac[v] = 0;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (op3_specenv_flat[v] &&
+                           (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_specenv_level[v] = t1; op3_specenv_progress[v] = 0u;
+                    if (op3_specenv_pending[v]) {
+                        op3_specenv_stage[v] = 4u; op3_specenv_frac[v] = 0;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_specenv_stage[v] = 1u; op3_specenv_frac[v] = 0;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (op3_specenv_stage[v] == 1u) {
@@ -10694,13 +13794,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op3_specenv_flat[v] && (t2 >= op3_specenv_level[v]
                          ? op3_specenv_level[v] >= t2 - 8 * scale
                          : op3_specenv_level[v] <= t2 + 8 * scale))) {
-                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 2u;
-                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
-                } else if (op3_specenv_flat[v] && (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 2u;
-                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
+                    op3_specenv_level[v] = t2; op3_specenv_progress[v] = 0u;
+                    if (op3_specenv_pending[v]) {
+                        op3_specenv_stage[v] = 4u; op3_specenv_frac[v] = 0;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_specenv_stage[v] = 2u; op3_specenv_frac[v] = 0;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (op3_specenv_flat[v] &&
+                           (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op3_specenv_level[v] = t2; op3_specenv_progress[v] = 0u;
+                    if (op3_specenv_pending[v]) {
+                        op3_specenv_stage[v] = 4u; op3_specenv_frac[v] = 0;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op3_specenv_stage[v] = 2u; op3_specenv_frac[v] = 0;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (op3_specenv_stage[v] == 2u) {
@@ -10718,13 +13829,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op3_specenv_level[v] = t3;
                     op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (op3_specenv_pending[v] || mode == 0u) {
                         op3_specenv_stage[v] = 4u;
-                        op3_specenv_flat[v] = t3 == rl ? 1u : 0u;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         op3_specenv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         op3_specenv_stage[v] = 5u;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op3_specenv_stage[v] = 7u;
+                        op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op3_specenv_stage[v] = 9u;
                         op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -10732,36 +13849,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op3_specenv_stage[v] == 3u)
                 op3_specenv_level[v] = t3;
             if (op3_specenv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op3_specenv_r2_eff[v]
-                                                                 : op3_specenv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r2_eff[v]];
                 op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t2, coeff,
                                                  &op3_specenv_frac[v]);
-                if ((!op3_specenv_flat[v] && (t2 >= op3_specenv_level[v]
-                         ? op3_specenv_level[v] >= t2 - 8 * scale
-                         : op3_specenv_level[v] <= t2 + 8 * scale))) {
-                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 6u;
-                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
-                } else if (op3_specenv_flat[v] && (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 6u;
-                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op3_specenv_flat[v] && (t2 >= op3_specenv_level[v]
+                        ? op3_specenv_level[v] >= t2 - 8 * scale
+                        : op3_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op3_specenv_flat[v] &&
+                         (op3_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_specenv_level[v] = t2; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 6u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[op3_specenv_r3_eff[v]];
                 op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t3, coeff,
                                                  &op3_specenv_frac[v]);
-                if ((!op3_specenv_flat[v] && (t3 >= op3_specenv_level[v]
-                         ? op3_specenv_level[v] >= t3 - 8 * scale
-                         : op3_specenv_level[v] <= t3 + 8 * scale))) {
-                    op3_specenv_level[v] = t3; op3_specenv_stage[v] = 5u;
-                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
-                } else if (op3_specenv_flat[v] && (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_specenv_level[v] = t3; op3_specenv_stage[v] = 5u;
-                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op3_specenv_flat[v] && (t3 >= op3_specenv_level[v]
+                        ? op3_specenv_level[v] >= t3 - 8 * scale
+                        : op3_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op3_specenv_flat[v] &&
+                         (op3_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_specenv_level[v] = t3; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 5u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_specenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r3_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t2, coeff,
+                                                 &op3_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_specenv_flat[v] && (t2 >= op3_specenv_level[v]
+                        ? op3_specenv_level[v] >= t2 - 8 * scale
+                        : op3_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op3_specenv_flat[v] &&
+                         (op3_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_specenv_level[v] = t2; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 8u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_specenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r3_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t3, coeff,
+                                                 &op3_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_specenv_flat[v] && (t3 >= op3_specenv_level[v]
+                        ? op3_specenv_level[v] >= t3 - 8 * scale
+                        : op3_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op3_specenv_flat[v] &&
+                         (op3_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_specenv_level[v] = t3; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 7u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_specenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r3_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t2, coeff,
+                                                 &op3_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_specenv_flat[v] && (t2 >= op3_specenv_level[v]
+                        ? op3_specenv_level[v] >= t2 - 8 * scale
+                        : op3_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op3_specenv_flat[v] &&
+                         (op3_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_specenv_level[v] = t2; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 10u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_specenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r2_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t1, coeff,
+                                                 &op3_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_specenv_flat[v] && (t1 >= op3_specenv_level[v]
+                        ? op3_specenv_level[v] >= t1 - 8 * scale
+                        : op3_specenv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (op3_specenv_flat[v] &&
+                         (op3_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_specenv_level[v] = t1; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 11u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_specenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r2_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t2, coeff,
+                                                 &op3_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_specenv_flat[v] && (t2 >= op3_specenv_level[v]
+                        ? op3_specenv_level[v] >= t2 - 8 * scale
+                        : op3_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op3_specenv_flat[v] &&
+                         (op3_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_specenv_level[v] = t2; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 12u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op3_specenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op3_specenv_r3_eff[v]];
+                op3_specenv_level[v] = p1_onepole_frac(op3_specenv_level[v], t3, coeff,
+                                                 &op3_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op3_specenv_flat[v] && (t3 >= op3_specenv_level[v]
+                        ? op3_specenv_level[v] >= t3 - 8 * scale
+                        : op3_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op3_specenv_flat[v] &&
+                         (op3_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op3_specenv_level[v] = t3; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 9u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 4u) {
@@ -10783,10 +14019,15 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
            any voice of the part restarts the attack. The levels are absolute percent of
-           the breakpoint field. A stage whose target equals its starting level holds for
-           four one-pole time constants, so equal levels make a rate-controlled flat
-           stage. */
-        #define P1_PE_WORDS 66u
+           the breakpoint field.
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On the
+           part's last gate off the through modes keep the current stage running, then
+           fade to the release level at the release rate, so there is no jump. A stage
+           whose target equals its starting level holds for four one-pole time
+           constants, so equal levels make a rate-controlled flat stage. */
+        #define P1_PE_WORDS 67u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
@@ -10794,6 +14035,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         #define P1_PE_HADGATE 4u
         #define P1_PE_PROGRESS 5u
         #define P1_PE_FLAT 6u
+        #define P1_PE_PENDING 7u
         op2_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -10809,6 +14051,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_HADGATE] = 0u;
                     pm[P1_PE_PROGRESS] = 0u;
                     pm[P1_PE_FLAT] = 0u;
+                    pm[P1_PE_PENDING] = 0u;
                 }
                 int32_t l1 = (int32_t)op2_phase_env_l1[voice_part[v]];
                 int32_t l2 = (int32_t)op2_phase_env_l2[voice_part[v]];
@@ -10834,6 +14077,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (r3 > 99) r3 = 99;
                 if (r4 < 0) r4 = 0;
                 if (r4 > 99) r4 = 99;
+                const uint32_t env_mode = (uint32_t)op2_phase_env_mode[voice_part[v]];
                 if (pm[P1_PE_LASTB] != ctrl_serial) {
                     pm[P1_PE_LASTB] = ctrl_serial;
                     uint32_t trig = 0u;
@@ -10847,6 +14091,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     int32_t level = (int32_t)pm[P1_PE_LEVEL];
                     uint32_t progress = pm[P1_PE_PROGRESS];
                     uint32_t flat = pm[P1_PE_FLAT];
+                    uint32_t pending = pm[P1_PE_PENDING];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -10856,14 +14101,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         level = 0;
                         progress = 0u;
                         flat = l1 == 0 ? 1u : 0u;
+                        pending = 0u;
                     }
                     if (gate) {
-                        if (stage == 4u && op2_phase_env_mode[voice_part[v]] != 0) {
+                        if (stage == 4u && env_mode != 0u) {
                             stage = 0u;
                             level = 0;
                             progress = 0u;
                             flat = l1 == 0 ? 1u : 0u;
                         }
+                        pending = 0u;
+                    } else if (env_mode >= 5u) {
+                        if (stage != 4u)
+                            pending = 1u;
                     } else if (stage != 4u) {
                         stage = 4u;
                         progress = 0u;
@@ -10876,9 +14126,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                                    : level <= l1 + 8)) ||
                             (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
-                            stage = 1u;
                             progress = 0u;
-                            flat = level == l2 ? 1u : 0u;
+                            if (pending) {
+                                stage = 4u;
+                                flat = level == rl ? 1u : 0u;
+                            } else {
+                                stage = 1u;
+                                flat = level == l2 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 1u) {
@@ -10887,9 +14142,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                                    : level <= l2 + 8)) ||
                             (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
-                            stage = 2u;
                             progress = 0u;
-                            flat = level == l3 ? 1u : 0u;
+                            if (pending) {
+                                stage = 4u;
+                                flat = level == rl ? 1u : 0u;
+                            } else {
+                                stage = 2u;
+                                flat = level == l3 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 2u) {
@@ -10899,13 +14159,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             progress = 0u;
-                            if (op2_phase_env_mode[voice_part[v]] == 0u) {
+                            if (pending || env_mode == 0u) {
                                 stage = 4u;
                                 flat = level == rl ? 1u : 0u;
-                            } else if (op2_phase_env_mode[voice_part[v]] == 1u) {
+                            } else if (env_mode == 1u) {
                                 stage = 3u;
-                            } else {
+                            } else if (env_mode == 2u || env_mode == 5u) {
                                 stage = 5u;
+                                flat = level == l2 ? 1u : 0u;
+                            } else if (env_mode == 3u || env_mode == 6u) {
+                                stage = 7u;
+                                flat = level == l2 ? 1u : 0u;
+                            } else {
+                                stage = 9u;
                                 flat = level == l2 ? 1u : 0u;
                             }
                         }
@@ -10913,31 +14179,135 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (stage == 3u)
                         level = l3;
                     if (stage == 5u) {
-                        level = p1_onepole(level, l2,
-                            p1_rate_coeff[(op2_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3]);
-                        const uint32_t coeff =
-                            (uint32_t)p1_rate_coeff[(op2_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3];
-                        if ((!flat && (l2 >= level ? level >= l2 - 8
-                                                   : level <= l2 + 8)) ||
-                            (flat && (progress += coeff) >= 262144u)) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
                             level = l2;
-                            stage = 6u;
                             progress = 0u;
-                            flat = level == l3 ? 1u : 0u;
+                            stage = pending ? 4u : 6u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
-                        level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if ((!flat && (l3 >= level ? level >= l3 - 8
-                                                   : level <= l3 + 8)) ||
-                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
                             level = l3;
-                            stage = 5u;
                             progress = 0u;
-                            flat = level == l2 ? 1u : 0u;
+                            stage = pending ? 4u : 5u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 7u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 8u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 8u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l3;
+                            progress = 0u;
+                            stage = pending ? 4u : 7u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 9u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 10u;
+                            flat = level == (pending ? rl : l1) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 10u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l1, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l1 >= level ? level >= l1 - 8
+                                                  : level <= l1 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l1;
+                            progress = 0u;
+                            stage = pending ? 4u : 11u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 11u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 12u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 12u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l3;
+                            progress = 0u;
+                            stage = pending ? 4u : 9u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
+                        pending = 0u;
                         level = p1_onepole(level, rl, p1_rate_coeff[r4]);
                         if ((!flat && (rl >= level ? level >= rl - 8
                                                    : level <= rl + 8)) ||
@@ -10949,6 +14319,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_LEVEL] = (uint32_t)level;
                     pm[P1_PE_PROGRESS] = progress;
                     pm[P1_PE_FLAT] = flat;
+                    pm[P1_PE_PENDING] = pending;
                 }
                 op2_phase_env_cv_x[v] = op2_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
             }
@@ -11110,15 +14481,23 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Operator amplitude envelope (control rate). The attack is a composite: a
            convex warm-up to half level using `p1_ease_in`, then a concave one-pole surge
            to full level. The two decays bend with their direction (the one-pole), the
-           release falls to silence, and the mode holds or loops at the decay2 level.
-           Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop up,
-           7 loop down. A decay or release stage whose target equals its starting level
-           holds for four one-pole time constants, so equal levels make a rate-controlled
-           flat stage; the attack is exempt, so a retrigger at full level still decays. */
+           release falls to silence, and the mode holds or loops.
+           Modes: 0 releases after decay2, 1 holds decay2, 2 loops d1/d2 at d1r/d2r,
+           3 loops d1/d2 at d2r/d2r, 4 loops d2->d1->max->d1->d2 at d2r/d1r/d1r/d2r,
+           and 5/6/7 are the same three loops with the release after the current stage
+           finishes. On key off the through modes keep the current stage running, then
+           fade to silence at the release rate, so there is no jump.
+           Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop
+           down, 7 loop up, 8 loop3 d2->d1, 9 loop3 d1->max, 10 loop3 max->d1,
+           11 loop3 d1->d2. A decay or release stage whose target equals its starting
+           level holds for four one-pole time constants, so equal levels make a
+           rate-controlled flat stage; the attack is exempt, so a retrigger at full
+           level still decays. */
         {
             const uint32_t hold = 262144u; /* four one-pole time constants */
             const int32_t d1 = p1_level_gain[op2_eg_d1l[voice_part[v]]];
             const int32_t d2 = p1_level_gain[op2_eg_d2l[voice_part[v]]];
+            const uint32_t mode = (uint32_t)op2_eg_mode[voice_part[v]];
             if (voice_trig[v]) {
                 op2_eg_stage[v] = 0u;
                 if (voice_hard_trig[v]) op2_eg_level[v] = 0;
@@ -11128,11 +14507,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                    voice starts at zero anyway. */
                 op2_eg_warm_start[v] = op2_eg_level[v]; op2_eg_warm_progress[v] = 0u;
                 op2_eg_progress[v] = 0u; op2_eg_flat[v] = 0u;
+                op2_eg_pending[v] = 0u;
             }
             if (!voice_gate[v] && op2_eg_stage[v] != 5u) {
-                op2_eg_stage[v] = 5u;
-                op2_eg_progress[v] = 0u;
-                op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
+                if (mode >= 5u) {
+                    op2_eg_pending[v] = 1u;
+                } else {
+                    op2_eg_stage[v] = 5u;
+                    op2_eg_progress[v] = 0u;
+                    op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
+                }
+            }
+            if (voice_gate[v]) {
+                op2_eg_pending[v] = 0u;
             }
             if (op2_eg_stage[v] == 0u) {
                 if (op2_eg_warm[voice_part[v]] == 0u) {
@@ -11189,48 +14576,51 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_d1_eff[v]],
                                                  op2_velrate_cv_x[v] << 1);
                 op2_eg_level[v] = p1_onepole(op2_eg_level[v], d1, coeff);
-                if ((!op2_eg_flat[v] && (d1 >= op2_eg_level[v]
-                         ? op2_eg_level[v] >= d1 - 8
-                         : op2_eg_level[v] <= d1 + 8))) {
-                    op2_eg_level[v] = d1; op2_eg_stage[v] = 3u;
-                    op2_eg_progress[v] = 0u;
-                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                } else if (op2_eg_flat[v] &&
-                           (op2_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_eg_level[v] = d1; op2_eg_stage[v] = 3u;
-                    op2_eg_progress[v] = 0u;
-                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op2_eg_flat[v] && (d1 >= op2_eg_level[v]
+                        ? op2_eg_level[v] >= d1 - 8
+                        : op2_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op2_eg_flat[v] &&
+                         (op2_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_eg_level[v] = d1; op2_eg_progress[v] = 0u;
+                    if (op2_eg_pending[v]) {
+                        op2_eg_stage[v] = 5u;
+                        op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
+                    } else {
+                        op2_eg_stage[v] = 3u;
+                        op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                    }
                 }
             }
             if (op2_eg_stage[v] == 3u) {
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op2_eg_d2_eff[v]],
                                                  op2_velrate_cv_x[v] << 1);
                 op2_eg_level[v] = p1_onepole(op2_eg_level[v], d2, coeff);
-                if ((!op2_eg_flat[v] && (d2 >= op2_eg_level[v]
-                         ? op2_eg_level[v] >= d2 - 8
-                         : op2_eg_level[v] <= d2 + 8))) {
+                uint32_t done = 0u;
+                if (!op2_eg_flat[v] && (d2 >= op2_eg_level[v]
+                        ? op2_eg_level[v] >= d2 - 8
+                        : op2_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op2_eg_flat[v] &&
+                         (op2_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
                     op2_eg_level[v] = d2;
                     op2_eg_progress[v] = 0u;
-                    if (op2_eg_mode[voice_part[v]] == 0u || (op2_eg_mode[voice_part[v]] == 1u && op2_eg_d2l[voice_part[v]] == 0u)) {
+                    if (op2_eg_pending[v] || mode == 0u ||
+                        (mode == 1u && op2_eg_d2l[voice_part[v]] == 0u)) {
                         op2_eg_stage[v] = 5u;
                         op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
-                    } else if (op2_eg_mode[voice_part[v]] == 1u) {
+                    } else if (mode == 1u) {
                         op2_eg_stage[v] = 4u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u || mode == 3u || mode == 6u) {
                         op2_eg_stage[v] = 6u;
                         op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
-                    }
-                } else if (op2_eg_flat[v] &&
-                           (op2_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_eg_level[v] = d2;
-                    op2_eg_progress[v] = 0u;
-                    if (op2_eg_mode[voice_part[v]] == 0u || (op2_eg_mode[voice_part[v]] == 1u && op2_eg_d2l[voice_part[v]] == 0u)) {
-                        op2_eg_stage[v] = 5u;
-                        op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
-                    } else if (op2_eg_mode[voice_part[v]] == 1u) {
-                        op2_eg_stage[v] = 4u;
                     } else {
-                        op2_eg_stage[v] = 6u;
+                        op2_eg_stage[v] = 8u;
                         op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
                     }
                 }
@@ -11238,41 +14628,132 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op2_eg_stage[v] == 4u)
                 op2_eg_level[v] = d2;
             if (op2_eg_stage[v] == 6u) {
+                /* loop1 uses d1r down, loop2 uses d2r down. */
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[
-                    (op2_eg_mode[voice_part[v]] == 2u) ? op2_eg_d1_eff[v] : op2_eg_d2_eff[v]],
+                    (mode == 2u || mode == 5u) ? op2_eg_d1_eff[v] : op2_eg_d2_eff[v]],
                     op2_velrate_cv_x[v] << 1);
                 op2_eg_level[v] = p1_onepole(op2_eg_level[v], d1, coeff);
-                if ((!op2_eg_flat[v] && (d1 >= op2_eg_level[v]
-                         ? op2_eg_level[v] >= d1 - 8
-                         : op2_eg_level[v] <= d1 + 8))) {
-                    op2_eg_level[v] = d1; op2_eg_stage[v] = 7u;
-                    op2_eg_progress[v] = 0u;
-                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                } else if (op2_eg_flat[v] &&
-                           (op2_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_eg_level[v] = d1; op2_eg_stage[v] = 7u;
-                    op2_eg_progress[v] = 0u;
-                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op2_eg_flat[v] && (d1 >= op2_eg_level[v]
+                        ? op2_eg_level[v] >= d1 - 8
+                        : op2_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op2_eg_flat[v] &&
+                         (op2_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_eg_level[v] = d1; op2_eg_progress[v] = 0u;
+                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 7u;
+                    op2_eg_flat[v] = op2_eg_pending[v]
+                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8)
+                            ? 1u : 0u;
                 }
             }
             if (op2_eg_stage[v] == 7u) {
-                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op2_eg_d2_eff[v]],
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_d2_eff[v]],
                                                  op2_velrate_cv_x[v] << 1);
                 op2_eg_level[v] = p1_onepole(op2_eg_level[v], d2, coeff);
-                if ((!op2_eg_flat[v] && (d2 >= op2_eg_level[v]
-                         ? op2_eg_level[v] >= d2 - 8
-                         : op2_eg_level[v] <= d2 + 8))) {
-                    op2_eg_level[v] = d2; op2_eg_stage[v] = 6u;
-                    op2_eg_progress[v] = 0u;
-                    op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
-                } else if (op2_eg_flat[v] &&
-                           (op2_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_eg_level[v] = d2; op2_eg_stage[v] = 6u;
-                    op2_eg_progress[v] = 0u;
-                    op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op2_eg_flat[v] && (d2 >= op2_eg_level[v]
+                        ? op2_eg_level[v] >= d2 - 8
+                        : op2_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op2_eg_flat[v] &&
+                         (op2_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_eg_level[v] = d2; op2_eg_progress[v] = 0u;
+                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 6u;
+                    op2_eg_flat[v] = op2_eg_pending[v]
+                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op2_eg_stage[v] == 8u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_d2_eff[v]],
+                                                 op2_velrate_cv_x[v] << 1);
+                op2_eg_level[v] = p1_onepole(op2_eg_level[v], d1, coeff);
+                uint32_t done = 0u;
+                if (!op2_eg_flat[v] && (d1 >= op2_eg_level[v]
+                        ? op2_eg_level[v] >= d1 - 8
+                        : op2_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op2_eg_flat[v] &&
+                         (op2_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_eg_level[v] = d1; op2_eg_progress[v] = 0u;
+                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 9u;
+                    op2_eg_flat[v] = op2_eg_pending[v]
+                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op2_eg_level[v] >= 32760 ? 1u : 0u);
+                }
+            }
+            if (op2_eg_stage[v] == 9u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_d1_eff[v]],
+                                                 op2_velrate_cv_x[v] << 1);
+                op2_eg_level[v] = p1_onepole(op2_eg_level[v], 32768, coeff);
+                uint32_t done = 0u;
+                if (!op2_eg_flat[v] && op2_eg_level[v] >= 32760)
+                    done = 1u;
+                else if (op2_eg_flat[v] &&
+                         (op2_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_eg_level[v] = 32768; op2_eg_progress[v] = 0u;
+                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 10u;
+                    op2_eg_flat[v] = op2_eg_pending[v]
+                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op2_eg_stage[v] == 10u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_d1_eff[v]],
+                                                 op2_velrate_cv_x[v] << 1);
+                op2_eg_level[v] = p1_onepole(op2_eg_level[v], d1, coeff);
+                uint32_t done = 0u;
+                if (!op2_eg_flat[v] && (d1 >= op2_eg_level[v]
+                        ? op2_eg_level[v] >= d1 - 8
+                        : op2_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op2_eg_flat[v] &&
+                         (op2_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_eg_level[v] = d1; op2_eg_progress[v] = 0u;
+                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 11u;
+                    op2_eg_flat[v] = op2_eg_pending[v]
+                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op2_eg_stage[v] == 11u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_d2_eff[v]],
+                                                 op2_velrate_cv_x[v] << 1);
+                op2_eg_level[v] = p1_onepole(op2_eg_level[v], d2, coeff);
+                uint32_t done = 0u;
+                if (!op2_eg_flat[v] && (d2 >= op2_eg_level[v]
+                        ? op2_eg_level[v] >= d2 - 8
+                        : op2_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op2_eg_flat[v] &&
+                         (op2_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_eg_level[v] = d2; op2_eg_progress[v] = 0u;
+                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 8u;
+                    op2_eg_flat[v] = op2_eg_pending[v]
+                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
                 }
             }
             if (op2_eg_stage[v] == 5u) {
+                op2_eg_pending[v] = 0u;
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_rel_eff[v]],
                                                  op2_velrate_cv_x[v] << 1);
                 op2_eg_level[v] = p1_onepole(op2_eg_level[v], 0, coeff);
@@ -11400,10 +14881,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 1 > 0 ? 1 : 1;
             const int32_t t1 = (int32_t)op2_fbenv_l1[voice_part[v]] * scale;
@@ -11418,6 +14905,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op2_fbenv_frac[v] = 0;
                 op2_fbenv_progress[v] = 0u;
                 op2_fbenv_flat[v] = op2_fbenv_level[v] == t1 ? 1u : 0u;
+                op2_fbenv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -11427,7 +14915,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_fbenv_stage[v] = 0u; op2_fbenv_level[v] = 0;
                     op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
                     op2_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
+                    op2_fbenv_pending[v] = 0u;
+                } else {
+                    op2_fbenv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (op2_fbenv_stage[v] != 4u)
+                    op2_fbenv_pending[v] = 1u;
             } else if (op2_fbenv_stage[v] != 4u) {
                 op2_fbenv_stage[v] = 4u;
                 op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
@@ -11440,13 +14935,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op2_fbenv_flat[v] && (t1 >= op2_fbenv_level[v]
                          ? op2_fbenv_level[v] >= t1 - 8 * scale
                          : op2_fbenv_level[v] <= t1 + 8 * scale))) {
-                    op2_fbenv_level[v] = t1; op2_fbenv_stage[v] = 1u;
-                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
-                } else if (op2_fbenv_flat[v] && (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_fbenv_level[v] = t1; op2_fbenv_stage[v] = 1u;
-                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                    op2_fbenv_level[v] = t1; op2_fbenv_progress[v] = 0u;
+                    if (op2_fbenv_pending[v]) {
+                        op2_fbenv_stage[v] = 4u; op2_fbenv_frac[v] = 0;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_fbenv_stage[v] = 1u; op2_fbenv_frac[v] = 0;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (op2_fbenv_flat[v] &&
+                           (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_fbenv_level[v] = t1; op2_fbenv_progress[v] = 0u;
+                    if (op2_fbenv_pending[v]) {
+                        op2_fbenv_stage[v] = 4u; op2_fbenv_frac[v] = 0;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_fbenv_stage[v] = 1u; op2_fbenv_frac[v] = 0;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (op2_fbenv_stage[v] == 1u) {
@@ -11456,13 +14962,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op2_fbenv_flat[v] && (t2 >= op2_fbenv_level[v]
                          ? op2_fbenv_level[v] >= t2 - 8 * scale
                          : op2_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 2u;
-                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
-                } else if (op2_fbenv_flat[v] && (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 2u;
-                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
+                    op2_fbenv_level[v] = t2; op2_fbenv_progress[v] = 0u;
+                    if (op2_fbenv_pending[v]) {
+                        op2_fbenv_stage[v] = 4u; op2_fbenv_frac[v] = 0;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_fbenv_stage[v] = 2u; op2_fbenv_frac[v] = 0;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (op2_fbenv_flat[v] &&
+                           (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_fbenv_level[v] = t2; op2_fbenv_progress[v] = 0u;
+                    if (op2_fbenv_pending[v]) {
+                        op2_fbenv_stage[v] = 4u; op2_fbenv_frac[v] = 0;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_fbenv_stage[v] = 2u; op2_fbenv_frac[v] = 0;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (op2_fbenv_stage[v] == 2u) {
@@ -11480,13 +14997,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op2_fbenv_level[v] = t3;
                     op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (op2_fbenv_pending[v] || mode == 0u) {
                         op2_fbenv_stage[v] = 4u;
-                        op2_fbenv_flat[v] = t3 == rl ? 1u : 0u;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         op2_fbenv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         op2_fbenv_stage[v] = 5u;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op2_fbenv_stage[v] = 7u;
+                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op2_fbenv_stage[v] = 9u;
                         op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -11494,36 +15017,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op2_fbenv_stage[v] == 3u)
                 op2_fbenv_level[v] = t3;
             if (op2_fbenv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op2_fbenv_r2_eff[v]
-                                                                 : op2_fbenv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r2_eff[v]];
                 op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t2, coeff,
                                                  &op2_fbenv_frac[v]);
-                if ((!op2_fbenv_flat[v] && (t2 >= op2_fbenv_level[v]
-                         ? op2_fbenv_level[v] >= t2 - 8 * scale
-                         : op2_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 6u;
-                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
-                } else if (op2_fbenv_flat[v] && (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 6u;
-                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op2_fbenv_flat[v] && (t2 >= op2_fbenv_level[v]
+                        ? op2_fbenv_level[v] >= t2 - 8 * scale
+                        : op2_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op2_fbenv_flat[v] &&
+                         (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_fbenv_level[v] = t2; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 6u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[op2_fbenv_r3_eff[v]];
                 op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t3, coeff,
                                                  &op2_fbenv_frac[v]);
-                if ((!op2_fbenv_flat[v] && (t3 >= op2_fbenv_level[v]
-                         ? op2_fbenv_level[v] >= t3 - 8 * scale
-                         : op2_fbenv_level[v] <= t3 + 8 * scale))) {
-                    op2_fbenv_level[v] = t3; op2_fbenv_stage[v] = 5u;
-                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
-                } else if (op2_fbenv_flat[v] && (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_fbenv_level[v] = t3; op2_fbenv_stage[v] = 5u;
-                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op2_fbenv_flat[v] && (t3 >= op2_fbenv_level[v]
+                        ? op2_fbenv_level[v] >= t3 - 8 * scale
+                        : op2_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op2_fbenv_flat[v] &&
+                         (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_fbenv_level[v] = t3; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 5u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_fbenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r3_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t2, coeff,
+                                                 &op2_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_fbenv_flat[v] && (t2 >= op2_fbenv_level[v]
+                        ? op2_fbenv_level[v] >= t2 - 8 * scale
+                        : op2_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op2_fbenv_flat[v] &&
+                         (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_fbenv_level[v] = t2; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 8u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_fbenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r3_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t3, coeff,
+                                                 &op2_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_fbenv_flat[v] && (t3 >= op2_fbenv_level[v]
+                        ? op2_fbenv_level[v] >= t3 - 8 * scale
+                        : op2_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op2_fbenv_flat[v] &&
+                         (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_fbenv_level[v] = t3; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 7u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_fbenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r3_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t2, coeff,
+                                                 &op2_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_fbenv_flat[v] && (t2 >= op2_fbenv_level[v]
+                        ? op2_fbenv_level[v] >= t2 - 8 * scale
+                        : op2_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op2_fbenv_flat[v] &&
+                         (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_fbenv_level[v] = t2; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 10u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_fbenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r2_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t1, coeff,
+                                                 &op2_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_fbenv_flat[v] && (t1 >= op2_fbenv_level[v]
+                        ? op2_fbenv_level[v] >= t1 - 8 * scale
+                        : op2_fbenv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (op2_fbenv_flat[v] &&
+                         (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_fbenv_level[v] = t1; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 11u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_fbenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r2_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t2, coeff,
+                                                 &op2_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_fbenv_flat[v] && (t2 >= op2_fbenv_level[v]
+                        ? op2_fbenv_level[v] >= t2 - 8 * scale
+                        : op2_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op2_fbenv_flat[v] &&
+                         (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_fbenv_level[v] = t2; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 12u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_fbenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op2_fbenv_r3_eff[v]];
+                op2_fbenv_level[v] = p1_onepole_frac(op2_fbenv_level[v], t3, coeff,
+                                                 &op2_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_fbenv_flat[v] && (t3 >= op2_fbenv_level[v]
+                        ? op2_fbenv_level[v] >= t3 - 8 * scale
+                        : op2_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op2_fbenv_flat[v] &&
+                         (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_fbenv_level[v] = t3; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 9u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 4u) {
@@ -11603,10 +15245,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 1 > 0 ? 1 : 1;
             const int32_t t1 = (int32_t)op2_specenv_l1[voice_part[v]] * scale;
@@ -11621,6 +15269,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op2_specenv_frac[v] = 0;
                 op2_specenv_progress[v] = 0u;
                 op2_specenv_flat[v] = op2_specenv_level[v] == t1 ? 1u : 0u;
+                op2_specenv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -11630,7 +15279,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_specenv_stage[v] = 0u; op2_specenv_level[v] = 0;
                     op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
                     op2_specenv_flat[v] = t1 == 0 ? 1u : 0u;
+                    op2_specenv_pending[v] = 0u;
+                } else {
+                    op2_specenv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (op2_specenv_stage[v] != 4u)
+                    op2_specenv_pending[v] = 1u;
             } else if (op2_specenv_stage[v] != 4u) {
                 op2_specenv_stage[v] = 4u;
                 op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
@@ -11643,13 +15299,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op2_specenv_flat[v] && (t1 >= op2_specenv_level[v]
                          ? op2_specenv_level[v] >= t1 - 8 * scale
                          : op2_specenv_level[v] <= t1 + 8 * scale))) {
-                    op2_specenv_level[v] = t1; op2_specenv_stage[v] = 1u;
-                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
-                } else if (op2_specenv_flat[v] && (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_specenv_level[v] = t1; op2_specenv_stage[v] = 1u;
-                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                    op2_specenv_level[v] = t1; op2_specenv_progress[v] = 0u;
+                    if (op2_specenv_pending[v]) {
+                        op2_specenv_stage[v] = 4u; op2_specenv_frac[v] = 0;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_specenv_stage[v] = 1u; op2_specenv_frac[v] = 0;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (op2_specenv_flat[v] &&
+                           (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_specenv_level[v] = t1; op2_specenv_progress[v] = 0u;
+                    if (op2_specenv_pending[v]) {
+                        op2_specenv_stage[v] = 4u; op2_specenv_frac[v] = 0;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_specenv_stage[v] = 1u; op2_specenv_frac[v] = 0;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (op2_specenv_stage[v] == 1u) {
@@ -11659,13 +15326,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op2_specenv_flat[v] && (t2 >= op2_specenv_level[v]
                          ? op2_specenv_level[v] >= t2 - 8 * scale
                          : op2_specenv_level[v] <= t2 + 8 * scale))) {
-                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 2u;
-                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
-                } else if (op2_specenv_flat[v] && (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 2u;
-                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
+                    op2_specenv_level[v] = t2; op2_specenv_progress[v] = 0u;
+                    if (op2_specenv_pending[v]) {
+                        op2_specenv_stage[v] = 4u; op2_specenv_frac[v] = 0;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_specenv_stage[v] = 2u; op2_specenv_frac[v] = 0;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (op2_specenv_flat[v] &&
+                           (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op2_specenv_level[v] = t2; op2_specenv_progress[v] = 0u;
+                    if (op2_specenv_pending[v]) {
+                        op2_specenv_stage[v] = 4u; op2_specenv_frac[v] = 0;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op2_specenv_stage[v] = 2u; op2_specenv_frac[v] = 0;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (op2_specenv_stage[v] == 2u) {
@@ -11683,13 +15361,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op2_specenv_level[v] = t3;
                     op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (op2_specenv_pending[v] || mode == 0u) {
                         op2_specenv_stage[v] = 4u;
-                        op2_specenv_flat[v] = t3 == rl ? 1u : 0u;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         op2_specenv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         op2_specenv_stage[v] = 5u;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op2_specenv_stage[v] = 7u;
+                        op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op2_specenv_stage[v] = 9u;
                         op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -11697,36 +15381,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op2_specenv_stage[v] == 3u)
                 op2_specenv_level[v] = t3;
             if (op2_specenv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op2_specenv_r2_eff[v]
-                                                                 : op2_specenv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r2_eff[v]];
                 op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t2, coeff,
                                                  &op2_specenv_frac[v]);
-                if ((!op2_specenv_flat[v] && (t2 >= op2_specenv_level[v]
-                         ? op2_specenv_level[v] >= t2 - 8 * scale
-                         : op2_specenv_level[v] <= t2 + 8 * scale))) {
-                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 6u;
-                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
-                } else if (op2_specenv_flat[v] && (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 6u;
-                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op2_specenv_flat[v] && (t2 >= op2_specenv_level[v]
+                        ? op2_specenv_level[v] >= t2 - 8 * scale
+                        : op2_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op2_specenv_flat[v] &&
+                         (op2_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_specenv_level[v] = t2; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 6u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[op2_specenv_r3_eff[v]];
                 op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t3, coeff,
                                                  &op2_specenv_frac[v]);
-                if ((!op2_specenv_flat[v] && (t3 >= op2_specenv_level[v]
-                         ? op2_specenv_level[v] >= t3 - 8 * scale
-                         : op2_specenv_level[v] <= t3 + 8 * scale))) {
-                    op2_specenv_level[v] = t3; op2_specenv_stage[v] = 5u;
-                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
-                } else if (op2_specenv_flat[v] && (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_specenv_level[v] = t3; op2_specenv_stage[v] = 5u;
-                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op2_specenv_flat[v] && (t3 >= op2_specenv_level[v]
+                        ? op2_specenv_level[v] >= t3 - 8 * scale
+                        : op2_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op2_specenv_flat[v] &&
+                         (op2_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_specenv_level[v] = t3; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 5u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_specenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r3_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t2, coeff,
+                                                 &op2_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_specenv_flat[v] && (t2 >= op2_specenv_level[v]
+                        ? op2_specenv_level[v] >= t2 - 8 * scale
+                        : op2_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op2_specenv_flat[v] &&
+                         (op2_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_specenv_level[v] = t2; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 8u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_specenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r3_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t3, coeff,
+                                                 &op2_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_specenv_flat[v] && (t3 >= op2_specenv_level[v]
+                        ? op2_specenv_level[v] >= t3 - 8 * scale
+                        : op2_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op2_specenv_flat[v] &&
+                         (op2_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_specenv_level[v] = t3; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 7u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_specenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r3_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t2, coeff,
+                                                 &op2_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_specenv_flat[v] && (t2 >= op2_specenv_level[v]
+                        ? op2_specenv_level[v] >= t2 - 8 * scale
+                        : op2_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op2_specenv_flat[v] &&
+                         (op2_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_specenv_level[v] = t2; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 10u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_specenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r2_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t1, coeff,
+                                                 &op2_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_specenv_flat[v] && (t1 >= op2_specenv_level[v]
+                        ? op2_specenv_level[v] >= t1 - 8 * scale
+                        : op2_specenv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (op2_specenv_flat[v] &&
+                         (op2_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_specenv_level[v] = t1; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 11u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_specenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r2_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t2, coeff,
+                                                 &op2_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_specenv_flat[v] && (t2 >= op2_specenv_level[v]
+                        ? op2_specenv_level[v] >= t2 - 8 * scale
+                        : op2_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op2_specenv_flat[v] &&
+                         (op2_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_specenv_level[v] = t2; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 12u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op2_specenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op2_specenv_r3_eff[v]];
+                op2_specenv_level[v] = p1_onepole_frac(op2_specenv_level[v], t3, coeff,
+                                                 &op2_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op2_specenv_flat[v] && (t3 >= op2_specenv_level[v]
+                        ? op2_specenv_level[v] >= t3 - 8 * scale
+                        : op2_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op2_specenv_flat[v] &&
+                         (op2_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op2_specenv_level[v] = t3; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 9u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 4u) {
@@ -11748,10 +15551,15 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
            any voice of the part restarts the attack. The levels are absolute percent of
-           the breakpoint field. A stage whose target equals its starting level holds for
-           four one-pole time constants, so equal levels make a rate-controlled flat
-           stage. */
-        #define P1_PE_WORDS 66u
+           the breakpoint field.
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On the
+           part's last gate off the through modes keep the current stage running, then
+           fade to the release level at the release rate, so there is no jump. A stage
+           whose target equals its starting level holds for four one-pole time
+           constants, so equal levels make a rate-controlled flat stage. */
+        #define P1_PE_WORDS 67u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
@@ -11759,6 +15567,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         #define P1_PE_HADGATE 4u
         #define P1_PE_PROGRESS 5u
         #define P1_PE_FLAT 6u
+        #define P1_PE_PENDING 7u
         op1_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -11774,6 +15583,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_HADGATE] = 0u;
                     pm[P1_PE_PROGRESS] = 0u;
                     pm[P1_PE_FLAT] = 0u;
+                    pm[P1_PE_PENDING] = 0u;
                 }
                 int32_t l1 = (int32_t)op1_phase_env_l1[voice_part[v]];
                 int32_t l2 = (int32_t)op1_phase_env_l2[voice_part[v]];
@@ -11799,6 +15609,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (r3 > 99) r3 = 99;
                 if (r4 < 0) r4 = 0;
                 if (r4 > 99) r4 = 99;
+                const uint32_t env_mode = (uint32_t)op1_phase_env_mode[voice_part[v]];
                 if (pm[P1_PE_LASTB] != ctrl_serial) {
                     pm[P1_PE_LASTB] = ctrl_serial;
                     uint32_t trig = 0u;
@@ -11812,6 +15623,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     int32_t level = (int32_t)pm[P1_PE_LEVEL];
                     uint32_t progress = pm[P1_PE_PROGRESS];
                     uint32_t flat = pm[P1_PE_FLAT];
+                    uint32_t pending = pm[P1_PE_PENDING];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -11821,14 +15633,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         level = 0;
                         progress = 0u;
                         flat = l1 == 0 ? 1u : 0u;
+                        pending = 0u;
                     }
                     if (gate) {
-                        if (stage == 4u && op1_phase_env_mode[voice_part[v]] != 0) {
+                        if (stage == 4u && env_mode != 0u) {
                             stage = 0u;
                             level = 0;
                             progress = 0u;
                             flat = l1 == 0 ? 1u : 0u;
                         }
+                        pending = 0u;
+                    } else if (env_mode >= 5u) {
+                        if (stage != 4u)
+                            pending = 1u;
                     } else if (stage != 4u) {
                         stage = 4u;
                         progress = 0u;
@@ -11841,9 +15658,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                                    : level <= l1 + 8)) ||
                             (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
-                            stage = 1u;
                             progress = 0u;
-                            flat = level == l2 ? 1u : 0u;
+                            if (pending) {
+                                stage = 4u;
+                                flat = level == rl ? 1u : 0u;
+                            } else {
+                                stage = 1u;
+                                flat = level == l2 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 1u) {
@@ -11852,9 +15674,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                                    : level <= l2 + 8)) ||
                             (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
-                            stage = 2u;
                             progress = 0u;
-                            flat = level == l3 ? 1u : 0u;
+                            if (pending) {
+                                stage = 4u;
+                                flat = level == rl ? 1u : 0u;
+                            } else {
+                                stage = 2u;
+                                flat = level == l3 ? 1u : 0u;
+                            }
                         }
                     }
                     if (stage == 2u) {
@@ -11864,13 +15691,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             progress = 0u;
-                            if (op1_phase_env_mode[voice_part[v]] == 0u) {
+                            if (pending || env_mode == 0u) {
                                 stage = 4u;
                                 flat = level == rl ? 1u : 0u;
-                            } else if (op1_phase_env_mode[voice_part[v]] == 1u) {
+                            } else if (env_mode == 1u) {
                                 stage = 3u;
-                            } else {
+                            } else if (env_mode == 2u || env_mode == 5u) {
                                 stage = 5u;
+                                flat = level == l2 ? 1u : 0u;
+                            } else if (env_mode == 3u || env_mode == 6u) {
+                                stage = 7u;
+                                flat = level == l2 ? 1u : 0u;
+                            } else {
+                                stage = 9u;
                                 flat = level == l2 ? 1u : 0u;
                             }
                         }
@@ -11878,31 +15711,135 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     if (stage == 3u)
                         level = l3;
                     if (stage == 5u) {
-                        level = p1_onepole(level, l2,
-                            p1_rate_coeff[(op1_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3]);
-                        const uint32_t coeff =
-                            (uint32_t)p1_rate_coeff[(op1_phase_env_mode[voice_part[v]] == 2u) ? r2 : r3];
-                        if ((!flat && (l2 >= level ? level >= l2 - 8
-                                                   : level <= l2 + 8)) ||
-                            (flat && (progress += coeff) >= 262144u)) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
                             level = l2;
-                            stage = 6u;
                             progress = 0u;
-                            flat = level == l3 ? 1u : 0u;
+                            stage = pending ? 4u : 6u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
-                        level = p1_onepole(level, l3, p1_rate_coeff[r3]);
-                        if ((!flat && (l3 >= level ? level >= l3 - 8
-                                                   : level <= l3 + 8)) ||
-                            (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
                             level = l3;
-                            stage = 5u;
                             progress = 0u;
-                            flat = level == l2 ? 1u : 0u;
+                            stage = pending ? 4u : 5u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 7u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 8u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 8u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l3;
+                            progress = 0u;
+                            stage = pending ? 4u : 7u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 9u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 10u;
+                            flat = level == (pending ? rl : l1) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 10u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l1, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l1 >= level ? level >= l1 - 8
+                                                  : level <= l1 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l1;
+                            progress = 0u;
+                            stage = pending ? 4u : 11u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 11u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r2];
+                        level = p1_onepole(level, l2, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l2 >= level ? level >= l2 - 8
+                                                  : level <= l2 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l2;
+                            progress = 0u;
+                            stage = pending ? 4u : 12u;
+                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                        }
+                    }
+                    if (stage == 12u) {
+                        const uint32_t coeff = (uint32_t)p1_rate_coeff[r3];
+                        level = p1_onepole(level, l3, (int32_t)coeff);
+                        uint32_t done = 0u;
+                        if (!flat && (l3 >= level ? level >= l3 - 8
+                                                  : level <= l3 + 8))
+                            done = 1u;
+                        else if (flat && (progress += coeff) >= 262144u)
+                            done = 1u;
+                        if (done) {
+                            level = l3;
+                            progress = 0u;
+                            stage = pending ? 4u : 9u;
+                            flat = level == (pending ? rl : l2) ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
+                        pending = 0u;
                         level = p1_onepole(level, rl, p1_rate_coeff[r4]);
                         if ((!flat && (rl >= level ? level >= rl - 8
                                                    : level <= rl + 8)) ||
@@ -11914,6 +15851,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_LEVEL] = (uint32_t)level;
                     pm[P1_PE_PROGRESS] = progress;
                     pm[P1_PE_FLAT] = flat;
+                    pm[P1_PE_PENDING] = pending;
                 }
                 op1_phase_env_cv_x[v] = op1_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
             }
@@ -12075,15 +16013,23 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* Operator amplitude envelope (control rate). The attack is a composite: a
            convex warm-up to half level using `p1_ease_in`, then a concave one-pole surge
            to full level. The two decays bend with their direction (the one-pole), the
-           release falls to silence, and the mode holds or loops at the decay2 level.
-           Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop up,
-           7 loop down. A decay or release stage whose target equals its starting level
-           holds for four one-pole time constants, so equal levels make a rate-controlled
-           flat stage; the attack is exempt, so a retrigger at full level still decays. */
+           release falls to silence, and the mode holds or loops.
+           Modes: 0 releases after decay2, 1 holds decay2, 2 loops d1/d2 at d1r/d2r,
+           3 loops d1/d2 at d2r/d2r, 4 loops d2->d1->max->d1->d2 at d2r/d1r/d1r/d2r,
+           and 5/6/7 are the same three loops with the release after the current stage
+           finishes. On key off the through modes keep the current stage running, then
+           fade to silence at the release rate, so there is no jump.
+           Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop
+           down, 7 loop up, 8 loop3 d2->d1, 9 loop3 d1->max, 10 loop3 max->d1,
+           11 loop3 d1->d2. A decay or release stage whose target equals its starting
+           level holds for four one-pole time constants, so equal levels make a
+           rate-controlled flat stage; the attack is exempt, so a retrigger at full
+           level still decays. */
         {
             const uint32_t hold = 262144u; /* four one-pole time constants */
             const int32_t d1 = p1_level_gain[op1_eg_d1l[voice_part[v]]];
             const int32_t d2 = p1_level_gain[op1_eg_d2l[voice_part[v]]];
+            const uint32_t mode = (uint32_t)op1_eg_mode[voice_part[v]];
             if (voice_trig[v]) {
                 op1_eg_stage[v] = 0u;
                 if (voice_hard_trig[v]) op1_eg_level[v] = 0;
@@ -12093,11 +16039,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                    voice starts at zero anyway. */
                 op1_eg_warm_start[v] = op1_eg_level[v]; op1_eg_warm_progress[v] = 0u;
                 op1_eg_progress[v] = 0u; op1_eg_flat[v] = 0u;
+                op1_eg_pending[v] = 0u;
             }
             if (!voice_gate[v] && op1_eg_stage[v] != 5u) {
-                op1_eg_stage[v] = 5u;
-                op1_eg_progress[v] = 0u;
-                op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
+                if (mode >= 5u) {
+                    op1_eg_pending[v] = 1u;
+                } else {
+                    op1_eg_stage[v] = 5u;
+                    op1_eg_progress[v] = 0u;
+                    op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
+                }
+            }
+            if (voice_gate[v]) {
+                op1_eg_pending[v] = 0u;
             }
             if (op1_eg_stage[v] == 0u) {
                 if (op1_eg_warm[voice_part[v]] == 0u) {
@@ -12154,48 +16108,51 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_d1_eff[v]],
                                                  op1_velrate_cv_x[v] << 1);
                 op1_eg_level[v] = p1_onepole(op1_eg_level[v], d1, coeff);
-                if ((!op1_eg_flat[v] && (d1 >= op1_eg_level[v]
-                         ? op1_eg_level[v] >= d1 - 8
-                         : op1_eg_level[v] <= d1 + 8))) {
-                    op1_eg_level[v] = d1; op1_eg_stage[v] = 3u;
-                    op1_eg_progress[v] = 0u;
-                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                } else if (op1_eg_flat[v] &&
-                           (op1_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_eg_level[v] = d1; op1_eg_stage[v] = 3u;
-                    op1_eg_progress[v] = 0u;
-                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op1_eg_flat[v] && (d1 >= op1_eg_level[v]
+                        ? op1_eg_level[v] >= d1 - 8
+                        : op1_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op1_eg_flat[v] &&
+                         (op1_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_eg_level[v] = d1; op1_eg_progress[v] = 0u;
+                    if (op1_eg_pending[v]) {
+                        op1_eg_stage[v] = 5u;
+                        op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
+                    } else {
+                        op1_eg_stage[v] = 3u;
+                        op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                    }
                 }
             }
             if (op1_eg_stage[v] == 3u) {
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op1_eg_d2_eff[v]],
                                                  op1_velrate_cv_x[v] << 1);
                 op1_eg_level[v] = p1_onepole(op1_eg_level[v], d2, coeff);
-                if ((!op1_eg_flat[v] && (d2 >= op1_eg_level[v]
-                         ? op1_eg_level[v] >= d2 - 8
-                         : op1_eg_level[v] <= d2 + 8))) {
+                uint32_t done = 0u;
+                if (!op1_eg_flat[v] && (d2 >= op1_eg_level[v]
+                        ? op1_eg_level[v] >= d2 - 8
+                        : op1_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op1_eg_flat[v] &&
+                         (op1_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
                     op1_eg_level[v] = d2;
                     op1_eg_progress[v] = 0u;
-                    if (op1_eg_mode[voice_part[v]] == 0u || (op1_eg_mode[voice_part[v]] == 1u && op1_eg_d2l[voice_part[v]] == 0u)) {
+                    if (op1_eg_pending[v] || mode == 0u ||
+                        (mode == 1u && op1_eg_d2l[voice_part[v]] == 0u)) {
                         op1_eg_stage[v] = 5u;
                         op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
-                    } else if (op1_eg_mode[voice_part[v]] == 1u) {
+                    } else if (mode == 1u) {
                         op1_eg_stage[v] = 4u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u || mode == 3u || mode == 6u) {
                         op1_eg_stage[v] = 6u;
                         op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
-                    }
-                } else if (op1_eg_flat[v] &&
-                           (op1_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_eg_level[v] = d2;
-                    op1_eg_progress[v] = 0u;
-                    if (op1_eg_mode[voice_part[v]] == 0u || (op1_eg_mode[voice_part[v]] == 1u && op1_eg_d2l[voice_part[v]] == 0u)) {
-                        op1_eg_stage[v] = 5u;
-                        op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
-                    } else if (op1_eg_mode[voice_part[v]] == 1u) {
-                        op1_eg_stage[v] = 4u;
                     } else {
-                        op1_eg_stage[v] = 6u;
+                        op1_eg_stage[v] = 8u;
                         op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
                     }
                 }
@@ -12203,41 +16160,132 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op1_eg_stage[v] == 4u)
                 op1_eg_level[v] = d2;
             if (op1_eg_stage[v] == 6u) {
+                /* loop1 uses d1r down, loop2 uses d2r down. */
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[
-                    (op1_eg_mode[voice_part[v]] == 2u) ? op1_eg_d1_eff[v] : op1_eg_d2_eff[v]],
+                    (mode == 2u || mode == 5u) ? op1_eg_d1_eff[v] : op1_eg_d2_eff[v]],
                     op1_velrate_cv_x[v] << 1);
                 op1_eg_level[v] = p1_onepole(op1_eg_level[v], d1, coeff);
-                if ((!op1_eg_flat[v] && (d1 >= op1_eg_level[v]
-                         ? op1_eg_level[v] >= d1 - 8
-                         : op1_eg_level[v] <= d1 + 8))) {
-                    op1_eg_level[v] = d1; op1_eg_stage[v] = 7u;
-                    op1_eg_progress[v] = 0u;
-                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                } else if (op1_eg_flat[v] &&
-                           (op1_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_eg_level[v] = d1; op1_eg_stage[v] = 7u;
-                    op1_eg_progress[v] = 0u;
-                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op1_eg_flat[v] && (d1 >= op1_eg_level[v]
+                        ? op1_eg_level[v] >= d1 - 8
+                        : op1_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op1_eg_flat[v] &&
+                         (op1_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_eg_level[v] = d1; op1_eg_progress[v] = 0u;
+                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 7u;
+                    op1_eg_flat[v] = op1_eg_pending[v]
+                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8)
+                            ? 1u : 0u;
                 }
             }
             if (op1_eg_stage[v] == 7u) {
-                const int32_t coeff = p1_q16_mul(p1_rate_coeff_r3[op1_eg_d2_eff[v]],
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_d2_eff[v]],
                                                  op1_velrate_cv_x[v] << 1);
                 op1_eg_level[v] = p1_onepole(op1_eg_level[v], d2, coeff);
-                if ((!op1_eg_flat[v] && (d2 >= op1_eg_level[v]
-                         ? op1_eg_level[v] >= d2 - 8
-                         : op1_eg_level[v] <= d2 + 8))) {
-                    op1_eg_level[v] = d2; op1_eg_stage[v] = 6u;
-                    op1_eg_progress[v] = 0u;
-                    op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
-                } else if (op1_eg_flat[v] &&
-                           (op1_eg_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_eg_level[v] = d2; op1_eg_stage[v] = 6u;
-                    op1_eg_progress[v] = 0u;
-                    op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op1_eg_flat[v] && (d2 >= op1_eg_level[v]
+                        ? op1_eg_level[v] >= d2 - 8
+                        : op1_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op1_eg_flat[v] &&
+                         (op1_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_eg_level[v] = d2; op1_eg_progress[v] = 0u;
+                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 6u;
+                    op1_eg_flat[v] = op1_eg_pending[v]
+                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op1_eg_stage[v] == 8u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_d2_eff[v]],
+                                                 op1_velrate_cv_x[v] << 1);
+                op1_eg_level[v] = p1_onepole(op1_eg_level[v], d1, coeff);
+                uint32_t done = 0u;
+                if (!op1_eg_flat[v] && (d1 >= op1_eg_level[v]
+                        ? op1_eg_level[v] >= d1 - 8
+                        : op1_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op1_eg_flat[v] &&
+                         (op1_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_eg_level[v] = d1; op1_eg_progress[v] = 0u;
+                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 9u;
+                    op1_eg_flat[v] = op1_eg_pending[v]
+                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op1_eg_level[v] >= 32760 ? 1u : 0u);
+                }
+            }
+            if (op1_eg_stage[v] == 9u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_d1_eff[v]],
+                                                 op1_velrate_cv_x[v] << 1);
+                op1_eg_level[v] = p1_onepole(op1_eg_level[v], 32768, coeff);
+                uint32_t done = 0u;
+                if (!op1_eg_flat[v] && op1_eg_level[v] >= 32760)
+                    done = 1u;
+                else if (op1_eg_flat[v] &&
+                         (op1_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_eg_level[v] = 32768; op1_eg_progress[v] = 0u;
+                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 10u;
+                    op1_eg_flat[v] = op1_eg_pending[v]
+                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op1_eg_stage[v] == 10u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_d1_eff[v]],
+                                                 op1_velrate_cv_x[v] << 1);
+                op1_eg_level[v] = p1_onepole(op1_eg_level[v], d1, coeff);
+                uint32_t done = 0u;
+                if (!op1_eg_flat[v] && (d1 >= op1_eg_level[v]
+                        ? op1_eg_level[v] >= d1 - 8
+                        : op1_eg_level[v] <= d1 + 8))
+                    done = 1u;
+                else if (op1_eg_flat[v] &&
+                         (op1_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_eg_level[v] = d1; op1_eg_progress[v] = 0u;
+                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 11u;
+                    op1_eg_flat[v] = op1_eg_pending[v]
+                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8)
+                            ? 1u : 0u;
+                }
+            }
+            if (op1_eg_stage[v] == 11u) {
+                const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_d2_eff[v]],
+                                                 op1_velrate_cv_x[v] << 1);
+                op1_eg_level[v] = p1_onepole(op1_eg_level[v], d2, coeff);
+                uint32_t done = 0u;
+                if (!op1_eg_flat[v] && (d2 >= op1_eg_level[v]
+                        ? op1_eg_level[v] >= d2 - 8
+                        : op1_eg_level[v] <= d2 + 8))
+                    done = 1u;
+                else if (op1_eg_flat[v] &&
+                         (op1_eg_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_eg_level[v] = d2; op1_eg_progress[v] = 0u;
+                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 8u;
+                    op1_eg_flat[v] = op1_eg_pending[v]
+                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
+                        : (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8)
+                            ? 1u : 0u;
                 }
             }
             if (op1_eg_stage[v] == 5u) {
+                op1_eg_pending[v] = 0u;
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_rel_eff[v]],
                                                  op1_velrate_cv_x[v] << 1);
                 op1_eg_level[v] = p1_onepole(op1_eg_level[v], 0, coeff);
@@ -12365,10 +16413,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 1 > 0 ? 1 : 1;
             const int32_t t1 = (int32_t)op1_fbenv_l1[voice_part[v]] * scale;
@@ -12383,6 +16437,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op1_fbenv_frac[v] = 0;
                 op1_fbenv_progress[v] = 0u;
                 op1_fbenv_flat[v] = op1_fbenv_level[v] == t1 ? 1u : 0u;
+                op1_fbenv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -12392,7 +16447,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_fbenv_stage[v] = 0u; op1_fbenv_level[v] = 0;
                     op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
                     op1_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
+                    op1_fbenv_pending[v] = 0u;
+                } else {
+                    op1_fbenv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (op1_fbenv_stage[v] != 4u)
+                    op1_fbenv_pending[v] = 1u;
             } else if (op1_fbenv_stage[v] != 4u) {
                 op1_fbenv_stage[v] = 4u;
                 op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
@@ -12405,13 +16467,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op1_fbenv_flat[v] && (t1 >= op1_fbenv_level[v]
                          ? op1_fbenv_level[v] >= t1 - 8 * scale
                          : op1_fbenv_level[v] <= t1 + 8 * scale))) {
-                    op1_fbenv_level[v] = t1; op1_fbenv_stage[v] = 1u;
-                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
-                } else if (op1_fbenv_flat[v] && (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_fbenv_level[v] = t1; op1_fbenv_stage[v] = 1u;
-                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                    op1_fbenv_level[v] = t1; op1_fbenv_progress[v] = 0u;
+                    if (op1_fbenv_pending[v]) {
+                        op1_fbenv_stage[v] = 4u; op1_fbenv_frac[v] = 0;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_fbenv_stage[v] = 1u; op1_fbenv_frac[v] = 0;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (op1_fbenv_flat[v] &&
+                           (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_fbenv_level[v] = t1; op1_fbenv_progress[v] = 0u;
+                    if (op1_fbenv_pending[v]) {
+                        op1_fbenv_stage[v] = 4u; op1_fbenv_frac[v] = 0;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_fbenv_stage[v] = 1u; op1_fbenv_frac[v] = 0;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (op1_fbenv_stage[v] == 1u) {
@@ -12421,13 +16494,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op1_fbenv_flat[v] && (t2 >= op1_fbenv_level[v]
                          ? op1_fbenv_level[v] >= t2 - 8 * scale
                          : op1_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 2u;
-                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
-                } else if (op1_fbenv_flat[v] && (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 2u;
-                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
+                    op1_fbenv_level[v] = t2; op1_fbenv_progress[v] = 0u;
+                    if (op1_fbenv_pending[v]) {
+                        op1_fbenv_stage[v] = 4u; op1_fbenv_frac[v] = 0;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_fbenv_stage[v] = 2u; op1_fbenv_frac[v] = 0;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (op1_fbenv_flat[v] &&
+                           (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_fbenv_level[v] = t2; op1_fbenv_progress[v] = 0u;
+                    if (op1_fbenv_pending[v]) {
+                        op1_fbenv_stage[v] = 4u; op1_fbenv_frac[v] = 0;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_fbenv_stage[v] = 2u; op1_fbenv_frac[v] = 0;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (op1_fbenv_stage[v] == 2u) {
@@ -12445,13 +16529,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op1_fbenv_level[v] = t3;
                     op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (op1_fbenv_pending[v] || mode == 0u) {
                         op1_fbenv_stage[v] = 4u;
-                        op1_fbenv_flat[v] = t3 == rl ? 1u : 0u;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         op1_fbenv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         op1_fbenv_stage[v] = 5u;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op1_fbenv_stage[v] = 7u;
+                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op1_fbenv_stage[v] = 9u;
                         op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -12459,36 +16549,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op1_fbenv_stage[v] == 3u)
                 op1_fbenv_level[v] = t3;
             if (op1_fbenv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op1_fbenv_r2_eff[v]
-                                                                 : op1_fbenv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r2_eff[v]];
                 op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t2, coeff,
                                                  &op1_fbenv_frac[v]);
-                if ((!op1_fbenv_flat[v] && (t2 >= op1_fbenv_level[v]
-                         ? op1_fbenv_level[v] >= t2 - 8 * scale
-                         : op1_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 6u;
-                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
-                } else if (op1_fbenv_flat[v] && (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 6u;
-                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op1_fbenv_flat[v] && (t2 >= op1_fbenv_level[v]
+                        ? op1_fbenv_level[v] >= t2 - 8 * scale
+                        : op1_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op1_fbenv_flat[v] &&
+                         (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_fbenv_level[v] = t2; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 6u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[op1_fbenv_r3_eff[v]];
                 op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t3, coeff,
                                                  &op1_fbenv_frac[v]);
-                if ((!op1_fbenv_flat[v] && (t3 >= op1_fbenv_level[v]
-                         ? op1_fbenv_level[v] >= t3 - 8 * scale
-                         : op1_fbenv_level[v] <= t3 + 8 * scale))) {
-                    op1_fbenv_level[v] = t3; op1_fbenv_stage[v] = 5u;
-                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
-                } else if (op1_fbenv_flat[v] && (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_fbenv_level[v] = t3; op1_fbenv_stage[v] = 5u;
-                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op1_fbenv_flat[v] && (t3 >= op1_fbenv_level[v]
+                        ? op1_fbenv_level[v] >= t3 - 8 * scale
+                        : op1_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op1_fbenv_flat[v] &&
+                         (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_fbenv_level[v] = t3; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 5u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_fbenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r3_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t2, coeff,
+                                                 &op1_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_fbenv_flat[v] && (t2 >= op1_fbenv_level[v]
+                        ? op1_fbenv_level[v] >= t2 - 8 * scale
+                        : op1_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op1_fbenv_flat[v] &&
+                         (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_fbenv_level[v] = t2; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 8u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_fbenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r3_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t3, coeff,
+                                                 &op1_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_fbenv_flat[v] && (t3 >= op1_fbenv_level[v]
+                        ? op1_fbenv_level[v] >= t3 - 8 * scale
+                        : op1_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op1_fbenv_flat[v] &&
+                         (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_fbenv_level[v] = t3; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 7u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_fbenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r3_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t2, coeff,
+                                                 &op1_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_fbenv_flat[v] && (t2 >= op1_fbenv_level[v]
+                        ? op1_fbenv_level[v] >= t2 - 8 * scale
+                        : op1_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op1_fbenv_flat[v] &&
+                         (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_fbenv_level[v] = t2; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 10u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_fbenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r2_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t1, coeff,
+                                                 &op1_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_fbenv_flat[v] && (t1 >= op1_fbenv_level[v]
+                        ? op1_fbenv_level[v] >= t1 - 8 * scale
+                        : op1_fbenv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (op1_fbenv_flat[v] &&
+                         (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_fbenv_level[v] = t1; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 11u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_fbenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r2_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t2, coeff,
+                                                 &op1_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_fbenv_flat[v] && (t2 >= op1_fbenv_level[v]
+                        ? op1_fbenv_level[v] >= t2 - 8 * scale
+                        : op1_fbenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op1_fbenv_flat[v] &&
+                         (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_fbenv_level[v] = t2; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 12u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_fbenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op1_fbenv_r3_eff[v]];
+                op1_fbenv_level[v] = p1_onepole_frac(op1_fbenv_level[v], t3, coeff,
+                                                 &op1_fbenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_fbenv_flat[v] && (t3 >= op1_fbenv_level[v]
+                        ? op1_fbenv_level[v] >= t3 - 8 * scale
+                        : op1_fbenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op1_fbenv_flat[v] &&
+                         (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_fbenv_level[v] = t3; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 9u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 4u) {
@@ -12568,10 +16777,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            moves through l1, l2 and l3, holds or loops by mode, and releases to the
            release level. The one-pole is concave rising and convex falling, and keeps a
            fractional remainder so a 0..99 target moves at the rate's real speed.
-           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop up, 6 loop
-           down. A stage whose target equals its starting level holds for four one-pole
-           time constants instead of finishing on the first block, so equal levels make
-           a rate-controlled flat stage. */
+           Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
+           l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
+           same three loops with the release after the current stage finishes. On key
+           off the through modes keep the current stage running, then fade to the
+           release level at the release rate, so there is no jump.
+           Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
+           6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
+           11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
+           level holds for four one-pole time constants instead of finishing on the
+           first block, so equal levels make a rate-controlled flat stage. */
         {
             const int32_t scale = 1 > 0 ? 1 : 1;
             const int32_t t1 = (int32_t)op1_specenv_l1[voice_part[v]] * scale;
@@ -12586,6 +16801,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op1_specenv_frac[v] = 0;
                 op1_specenv_progress[v] = 0u;
                 op1_specenv_flat[v] = op1_specenv_level[v] == t1 ? 1u : 0u;
+                op1_specenv_pending[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -12595,7 +16811,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_specenv_stage[v] = 0u; op1_specenv_level[v] = 0;
                     op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
                     op1_specenv_flat[v] = t1 == 0 ? 1u : 0u;
+                    op1_specenv_pending[v] = 0u;
+                } else {
+                    op1_specenv_pending[v] = 0u;
                 }
+            } else if (mode >= 5u) {
+                /* The through modes finish the current stage before releasing. */
+                if (op1_specenv_stage[v] != 4u)
+                    op1_specenv_pending[v] = 1u;
             } else if (op1_specenv_stage[v] != 4u) {
                 op1_specenv_stage[v] = 4u;
                 op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
@@ -12608,13 +16831,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op1_specenv_flat[v] && (t1 >= op1_specenv_level[v]
                          ? op1_specenv_level[v] >= t1 - 8 * scale
                          : op1_specenv_level[v] <= t1 + 8 * scale))) {
-                    op1_specenv_level[v] = t1; op1_specenv_stage[v] = 1u;
-                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
-                } else if (op1_specenv_flat[v] && (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_specenv_level[v] = t1; op1_specenv_stage[v] = 1u;
-                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                    op1_specenv_level[v] = t1; op1_specenv_progress[v] = 0u;
+                    if (op1_specenv_pending[v]) {
+                        op1_specenv_stage[v] = 4u; op1_specenv_frac[v] = 0;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_specenv_stage[v] = 1u; op1_specenv_frac[v] = 0;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                    }
+                } else if (op1_specenv_flat[v] &&
+                           (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_specenv_level[v] = t1; op1_specenv_progress[v] = 0u;
+                    if (op1_specenv_pending[v]) {
+                        op1_specenv_stage[v] = 4u; op1_specenv_frac[v] = 0;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_specenv_stage[v] = 1u; op1_specenv_frac[v] = 0;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                    }
                 }
             }
             if (op1_specenv_stage[v] == 1u) {
@@ -12624,13 +16858,24 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op1_specenv_flat[v] && (t2 >= op1_specenv_level[v]
                          ? op1_specenv_level[v] >= t2 - 8 * scale
                          : op1_specenv_level[v] <= t2 + 8 * scale))) {
-                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 2u;
-                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
-                } else if (op1_specenv_flat[v] && (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 2u;
-                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
+                    op1_specenv_level[v] = t2; op1_specenv_progress[v] = 0u;
+                    if (op1_specenv_pending[v]) {
+                        op1_specenv_stage[v] = 4u; op1_specenv_frac[v] = 0;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_specenv_stage[v] = 2u; op1_specenv_frac[v] = 0;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
+                    }
+                } else if (op1_specenv_flat[v] &&
+                           (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
+                    op1_specenv_level[v] = t2; op1_specenv_progress[v] = 0u;
+                    if (op1_specenv_pending[v]) {
+                        op1_specenv_stage[v] = 4u; op1_specenv_frac[v] = 0;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
+                    } else {
+                        op1_specenv_stage[v] = 2u; op1_specenv_frac[v] = 0;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
+                    }
                 }
             }
             if (op1_specenv_stage[v] == 2u) {
@@ -12648,13 +16893,19 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op1_specenv_level[v] = t3;
                     op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    if (mode == 0u) {
+                    if (op1_specenv_pending[v] || mode == 0u) {
                         op1_specenv_stage[v] = 4u;
-                        op1_specenv_flat[v] = t3 == rl ? 1u : 0u;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
                         op1_specenv_stage[v] = 3u;
-                    } else {
+                    } else if (mode == 2u || mode == 5u) {
                         op1_specenv_stage[v] = 5u;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                    } else if (mode == 3u || mode == 6u) {
+                        op1_specenv_stage[v] = 7u;
+                        op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                    } else {
+                        op1_specenv_stage[v] = 9u;
                         op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
                     }
                 }
@@ -12662,36 +16913,155 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             if (op1_specenv_stage[v] == 3u)
                 op1_specenv_level[v] = t3;
             if (op1_specenv_stage[v] == 5u) {
-                const int32_t coeff = p1_rate_coeff[(mode == 2u) ? op1_specenv_r2_eff[v]
-                                                                 : op1_specenv_r3_eff[v]];
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r2_eff[v]];
                 op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t2, coeff,
                                                  &op1_specenv_frac[v]);
-                if ((!op1_specenv_flat[v] && (t2 >= op1_specenv_level[v]
-                         ? op1_specenv_level[v] >= t2 - 8 * scale
-                         : op1_specenv_level[v] <= t2 + 8 * scale))) {
-                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 6u;
-                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
-                } else if (op1_specenv_flat[v] && (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 6u;
-                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op1_specenv_flat[v] && (t2 >= op1_specenv_level[v]
+                        ? op1_specenv_level[v] >= t2 - 8 * scale
+                        : op1_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op1_specenv_flat[v] &&
+                         (op1_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_specenv_level[v] = t2; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 6u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 6u) {
                 const int32_t coeff = p1_rate_coeff[op1_specenv_r3_eff[v]];
                 op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t3, coeff,
                                                  &op1_specenv_frac[v]);
-                if ((!op1_specenv_flat[v] && (t3 >= op1_specenv_level[v]
-                         ? op1_specenv_level[v] >= t3 - 8 * scale
-                         : op1_specenv_level[v] <= t3 + 8 * scale))) {
-                    op1_specenv_level[v] = t3; op1_specenv_stage[v] = 5u;
-                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
-                } else if (op1_specenv_flat[v] && (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_specenv_level[v] = t3; op1_specenv_stage[v] = 5u;
-                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
+                uint32_t done = 0u;
+                if (!op1_specenv_flat[v] && (t3 >= op1_specenv_level[v]
+                        ? op1_specenv_level[v] >= t3 - 8 * scale
+                        : op1_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op1_specenv_flat[v] &&
+                         (op1_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_specenv_level[v] = t3; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 5u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_specenv_stage[v] == 7u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r3_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t2, coeff,
+                                                 &op1_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_specenv_flat[v] && (t2 >= op1_specenv_level[v]
+                        ? op1_specenv_level[v] >= t2 - 8 * scale
+                        : op1_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op1_specenv_flat[v] &&
+                         (op1_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_specenv_level[v] = t2; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 8u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_specenv_stage[v] == 8u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r3_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t3, coeff,
+                                                 &op1_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_specenv_flat[v] && (t3 >= op1_specenv_level[v]
+                        ? op1_specenv_level[v] >= t3 - 8 * scale
+                        : op1_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op1_specenv_flat[v] &&
+                         (op1_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_specenv_level[v] = t3; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 7u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_specenv_stage[v] == 9u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r3_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t2, coeff,
+                                                 &op1_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_specenv_flat[v] && (t2 >= op1_specenv_level[v]
+                        ? op1_specenv_level[v] >= t2 - 8 * scale
+                        : op1_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op1_specenv_flat[v] &&
+                         (op1_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_specenv_level[v] = t2; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 10u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t1)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_specenv_stage[v] == 10u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r2_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t1, coeff,
+                                                 &op1_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_specenv_flat[v] && (t1 >= op1_specenv_level[v]
+                        ? op1_specenv_level[v] >= t1 - 8 * scale
+                        : op1_specenv_level[v] <= t1 + 8 * scale))
+                    done = 1u;
+                else if (op1_specenv_flat[v] &&
+                         (op1_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_specenv_level[v] = t1; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 11u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_specenv_stage[v] == 11u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r2_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t2, coeff,
+                                                 &op1_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_specenv_flat[v] && (t2 >= op1_specenv_level[v]
+                        ? op1_specenv_level[v] >= t2 - 8 * scale
+                        : op1_specenv_level[v] <= t2 + 8 * scale))
+                    done = 1u;
+                else if (op1_specenv_flat[v] &&
+                         (op1_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_specenv_level[v] = t2; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 12u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t3)
+                                        ? 1u : 0u;
+                }
+            }
+            if (op1_specenv_stage[v] == 12u) {
+                const int32_t coeff = p1_rate_coeff[op1_specenv_r3_eff[v]];
+                op1_specenv_level[v] = p1_onepole_frac(op1_specenv_level[v], t3, coeff,
+                                                 &op1_specenv_frac[v]);
+                uint32_t done = 0u;
+                if (!op1_specenv_flat[v] && (t3 >= op1_specenv_level[v]
+                        ? op1_specenv_level[v] >= t3 - 8 * scale
+                        : op1_specenv_level[v] <= t3 + 8 * scale))
+                    done = 1u;
+                else if (op1_specenv_flat[v] &&
+                         (op1_specenv_progress[v] += (uint32_t)coeff) >= hold)
+                    done = 1u;
+                if (done) {
+                    op1_specenv_level[v] = t3; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 9u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t2)
+                                        ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 4u) {
@@ -12743,15 +17113,51 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op4_level_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op4_level_ks_lo[voice_part[v]], op4_level_ks_hi[voice_part[v]]) : 0;
         op4_fb_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op4_fb_ks_lo[voice_part[v]], op4_fb_ks_hi[voice_part[v]]) : 0;
         op4_eg_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op4_eg_ks_lo[voice_part[v]], op4_eg_ks_hi[voice_part[v]]) : 0;
+        op4_freqenv_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 4) : 0);
+        op4_freqenv_r1_base[v] = p1_clamp(op4_freqenv_r1[voice_part[v]] + op4_freqenv_rate_macro[v], 0, 99);
+        op4_freqenv_r2_base[v] = p1_clamp(op4_freqenv_r2[voice_part[v]] + op4_freqenv_rate_macro[v], 0, 99);
+        op4_freqenv_r3_base[v] = p1_clamp(op4_freqenv_r3[voice_part[v]] + op4_freqenv_rate_macro[v], 0, 99);
+        op4_freqenv_relr_base[v] = p1_clamp(op4_freqenv_relr[voice_part[v]] + op4_freqenv_rate_macro[v], 0, 99);
+        op4_freqenv_r1_eff[v] = (uint32_t)p1_key_apply(op4_freqenv_r1_base[v], p1_key_add(op4_eg_ks_k_x[v], op4_eg_vs_k_x[v]), 0, 99);
+        op4_freqenv_r2_eff[v] = (uint32_t)p1_key_apply(op4_freqenv_r2_base[v], p1_key_add(op4_eg_ks_k_x[v], op4_eg_vs_k_x[v]), 0, 99);
+        op4_freqenv_r3_eff[v] = (uint32_t)p1_key_apply(op4_freqenv_r3_base[v], p1_key_add(op4_eg_ks_k_x[v], op4_eg_vs_k_x[v]), 0, 99);
+        op4_freqenv_r4_eff[v] = (uint32_t)p1_key_apply(op4_freqenv_relr_base[v], p1_key_add(op4_eg_ks_k_x[v], op4_eg_vs_k_x[v]), 0, 99);
         op3_level_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op3_level_ks_lo[voice_part[v]], op3_level_ks_hi[voice_part[v]]) : 0;
         op3_fb_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op3_fb_ks_lo[voice_part[v]], op3_fb_ks_hi[voice_part[v]]) : 0;
         op3_eg_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op3_eg_ks_lo[voice_part[v]], op3_eg_ks_hi[voice_part[v]]) : 0;
+        op3_freqenv_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 3) : 0);
+        op3_freqenv_r1_base[v] = p1_clamp(op3_freqenv_r1[voice_part[v]] + op3_freqenv_rate_macro[v], 0, 99);
+        op3_freqenv_r2_base[v] = p1_clamp(op3_freqenv_r2[voice_part[v]] + op3_freqenv_rate_macro[v], 0, 99);
+        op3_freqenv_r3_base[v] = p1_clamp(op3_freqenv_r3[voice_part[v]] + op3_freqenv_rate_macro[v], 0, 99);
+        op3_freqenv_relr_base[v] = p1_clamp(op3_freqenv_relr[voice_part[v]] + op3_freqenv_rate_macro[v], 0, 99);
+        op3_freqenv_r1_eff[v] = (uint32_t)p1_key_apply(op3_freqenv_r1_base[v], p1_key_add(op3_eg_ks_k_x[v], op3_eg_vs_k_x[v]), 0, 99);
+        op3_freqenv_r2_eff[v] = (uint32_t)p1_key_apply(op3_freqenv_r2_base[v], p1_key_add(op3_eg_ks_k_x[v], op3_eg_vs_k_x[v]), 0, 99);
+        op3_freqenv_r3_eff[v] = (uint32_t)p1_key_apply(op3_freqenv_r3_base[v], p1_key_add(op3_eg_ks_k_x[v], op3_eg_vs_k_x[v]), 0, 99);
+        op3_freqenv_r4_eff[v] = (uint32_t)p1_key_apply(op3_freqenv_relr_base[v], p1_key_add(op3_eg_ks_k_x[v], op3_eg_vs_k_x[v]), 0, 99);
         op2_level_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op2_level_ks_lo[voice_part[v]], op2_level_ks_hi[voice_part[v]]) : 0;
         op2_fb_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op2_fb_ks_lo[voice_part[v]], op2_fb_ks_hi[voice_part[v]]) : 0;
         op2_eg_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op2_eg_ks_lo[voice_part[v]], op2_eg_ks_hi[voice_part[v]]) : 0;
+        op2_freqenv_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 2) : 0);
+        op2_freqenv_r1_base[v] = p1_clamp(op2_freqenv_r1[voice_part[v]] + op2_freqenv_rate_macro[v], 0, 99);
+        op2_freqenv_r2_base[v] = p1_clamp(op2_freqenv_r2[voice_part[v]] + op2_freqenv_rate_macro[v], 0, 99);
+        op2_freqenv_r3_base[v] = p1_clamp(op2_freqenv_r3[voice_part[v]] + op2_freqenv_rate_macro[v], 0, 99);
+        op2_freqenv_relr_base[v] = p1_clamp(op2_freqenv_relr[voice_part[v]] + op2_freqenv_rate_macro[v], 0, 99);
+        op2_freqenv_r1_eff[v] = (uint32_t)p1_key_apply(op2_freqenv_r1_base[v], p1_key_add(op2_eg_ks_k_x[v], op2_eg_vs_k_x[v]), 0, 99);
+        op2_freqenv_r2_eff[v] = (uint32_t)p1_key_apply(op2_freqenv_r2_base[v], p1_key_add(op2_eg_ks_k_x[v], op2_eg_vs_k_x[v]), 0, 99);
+        op2_freqenv_r3_eff[v] = (uint32_t)p1_key_apply(op2_freqenv_r3_base[v], p1_key_add(op2_eg_ks_k_x[v], op2_eg_vs_k_x[v]), 0, 99);
+        op2_freqenv_r4_eff[v] = (uint32_t)p1_key_apply(op2_freqenv_relr_base[v], p1_key_add(op2_eg_ks_k_x[v], op2_eg_vs_k_x[v]), 0, 99);
         op1_level_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op1_level_ks_lo[voice_part[v]], op1_level_ks_hi[voice_part[v]]) : 0;
         op1_fb_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op1_fb_ks_lo[voice_part[v]], op1_fb_ks_hi[voice_part[v]]) : 0;
         op1_eg_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], op1_eg_ks_lo[voice_part[v]], op1_eg_ks_hi[voice_part[v]]) : 0;
+        op1_freqenv_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 1) : 0);
+        op1_freqenv_r1_base[v] = p1_clamp(op1_freqenv_r1[voice_part[v]] + op1_freqenv_rate_macro[v], 0, 99);
+        op1_freqenv_r2_base[v] = p1_clamp(op1_freqenv_r2[voice_part[v]] + op1_freqenv_rate_macro[v], 0, 99);
+        op1_freqenv_r3_base[v] = p1_clamp(op1_freqenv_r3[voice_part[v]] + op1_freqenv_rate_macro[v], 0, 99);
+        op1_freqenv_relr_base[v] = p1_clamp(op1_freqenv_relr[voice_part[v]] + op1_freqenv_rate_macro[v], 0, 99);
+        op1_freqenv_r1_eff[v] = (uint32_t)p1_key_apply(op1_freqenv_r1_base[v], p1_key_add(op1_eg_ks_k_x[v], op1_eg_vs_k_x[v]), 0, 99);
+        op1_freqenv_r2_eff[v] = (uint32_t)p1_key_apply(op1_freqenv_r2_base[v], p1_key_add(op1_eg_ks_k_x[v], op1_eg_vs_k_x[v]), 0, 99);
+        op1_freqenv_r3_eff[v] = (uint32_t)p1_key_apply(op1_freqenv_r3_base[v], p1_key_add(op1_eg_ks_k_x[v], op1_eg_vs_k_x[v]), 0, 99);
+        op1_freqenv_r4_eff[v] = (uint32_t)p1_key_apply(op1_freqenv_relr_base[v], p1_key_add(op1_eg_ks_k_x[v], op1_eg_vs_k_x[v]), 0, 99);
         fenv_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], fenv_ks_lo[voice_part[v]], fenv_ks_hi[voice_part[v]]) : 0;
         f1_ks_k[v] = key_on_on_x[v] ? p1_key_scale((uint32_t)voice_note[v], (uint32_t)key_bp_bp_x[v], f1_ks_lo[voice_part[v]], f1_ks_hi[voice_part[v]]) : 0;
         fenv_rate_macro[v] = (0 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 0) : 0);
@@ -12768,6 +17174,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         plfo_depth_step[v] = p1_fade_step(plfo_depth_fade[voice_part[v]]);
         plfo_rate_ratio[v] = (0 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 0) : 65536u);
         plfo_depth_macro[v] = (0 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 0, 0) : 0);
+        op4_sync_step[v] = (uint32_t)(((((uint64_t)((((uint64_t)voice_inc[v] * (uint32_t)part_bend_q16[voice_part[v]]) >> 16)) * (uint32_t)op4_sync_ratio[voice_part[v]]) >> 16) * (uint32_t)(32768 + psum_cv_x[v])) >> 15);
+        op4_sync_coeff[v] = ((uint32_t)op4_sync_width[voice_part[v]] && op4_sync_step[v]) ? (((((uint64_t)op4_sync_width[voice_part[v]] * 5300u * (uint64_t)op4_sync_step[v]) >> 32) > 65536u) ? 65536u : (uint32_t)(((uint64_t)op4_sync_width[voice_part[v]] * 5300u * (uint64_t)op4_sync_step[v]) >> 32)) : 0u;
+        op3_sync_step[v] = (uint32_t)(((((uint64_t)((((uint64_t)voice_inc[v] * (uint32_t)part_bend_q16[voice_part[v]]) >> 16)) * (uint32_t)op3_sync_ratio[voice_part[v]]) >> 16) * (uint32_t)(32768 + psum_cv_x[v])) >> 15);
+        op3_sync_coeff[v] = ((uint32_t)op3_sync_width[voice_part[v]] && op3_sync_step[v]) ? (((((uint64_t)op3_sync_width[voice_part[v]] * 5300u * (uint64_t)op3_sync_step[v]) >> 32) > 65536u) ? 65536u : (uint32_t)(((uint64_t)op3_sync_width[voice_part[v]] * 5300u * (uint64_t)op3_sync_step[v]) >> 32)) : 0u;
+        op2_sync_step[v] = (uint32_t)(((((uint64_t)((((uint64_t)voice_inc[v] * (uint32_t)part_bend_q16[voice_part[v]]) >> 16)) * (uint32_t)op2_sync_ratio[voice_part[v]]) >> 16) * (uint32_t)(32768 + psum_cv_x[v])) >> 15);
+        op2_sync_coeff[v] = ((uint32_t)op2_sync_width[voice_part[v]] && op2_sync_step[v]) ? (((((uint64_t)op2_sync_width[voice_part[v]] * 5300u * (uint64_t)op2_sync_step[v]) >> 32) > 65536u) ? 65536u : (uint32_t)(((uint64_t)op2_sync_width[voice_part[v]] * 5300u * (uint64_t)op2_sync_step[v]) >> 32)) : 0u;
+        op1_sync_step[v] = (uint32_t)(((((uint64_t)((((uint64_t)voice_inc[v] * (uint32_t)part_bend_q16[voice_part[v]]) >> 16)) * (uint32_t)op1_sync_ratio[voice_part[v]]) >> 16) * (uint32_t)(32768 + psum_cv_x[v])) >> 15);
+        op1_sync_coeff[v] = ((uint32_t)op1_sync_width[voice_part[v]] && op1_sync_step[v]) ? (((((uint64_t)op1_sync_width[voice_part[v]] * 5300u * (uint64_t)op1_sync_step[v]) >> 32) > 65536u) ? 65536u : (uint32_t)(((uint64_t)op1_sync_width[voice_part[v]] * 5300u * (uint64_t)op1_sync_step[v]) >> 32)) : 0u;
         lp_res_k[v] = ((int64_t)lp_res[voice_part[v]] * 65536 / 41942) * 25 / 4;
         lp_fc[v] = p1_filter_coeff_q16(fenv_active_x[v] ? p1_clamp16_max((int32_t)(((int64_t)fenv_cv_x[v] * 55296 + 49) / 99), 55296) : cutoff_pos_f_x[v]);
         op4_speclfo_base[v] = ((uint32_t)p1_wave_base[((op4_speclfo_wave[voice_part[v]] > 11u) ? 0u : op4_speclfo_wave[voice_part[v]])] << 10);
@@ -12791,7 +17205,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op4_dlfo_depth_step[v] = p1_fade_step(op4_dlfo_depth_fade[voice_part[v]]);
         op4_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 4) : 65536u);
         op4_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 4, 65536) : 0);
-        op4_ph_step[v] = (uint32_t)(((int64_t)(op4_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op4_ph_fixed_hz[voice_part[v]]) : op4_ph_inc[v]) * (32768 + (op4_ph_fixed[voice_part[v]] ? op4_dlfo_cv_x[v] : psum_cv_x[v] + op4_dlfo_cv_x[v]) + (op4_ph_fixed[voice_part[v]] ? 0 : p1_detune_pitch[op4_ph_detune[voice_part[v]] + 50]))) >> 15);
+        op4_ph_step[v] = (uint32_t)(((int64_t)(op4_freqenv_active_x[v] ? op4_freqenv_cv_x[v] : (op4_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op4_ph_fixed_hz[voice_part[v]]) : op4_ph_inc[v])) * (32768 + (op4_freqenv_active_x[v] ? psum_cv_x[v] + op4_dlfo_cv_x[v] + p1_detune_pitch[op4_ph_detune[voice_part[v]] + 50] : (op4_ph_fixed[voice_part[v]] ? op4_dlfo_cv_x[v] : psum_cv_x[v] + op4_dlfo_cv_x[v] + p1_detune_pitch[op4_ph_detune[voice_part[v]] + 50])))) >> 15);
         op4_ph_mip[v] = p1_wave_mip(op4_ph_step[v]);
         op4_fblfo_base[v] = ((uint32_t)p1_wave_base[((op4_fblfo_wave[voice_part[v]] > 11u) ? 0u : op4_fblfo_wave[voice_part[v]])] << 10);
         op4_fblfo_rate_step[v] = p1_fade_step(op4_fblfo_rate_fade[voice_part[v]]);
@@ -12853,7 +17267,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op3_dlfo_depth_step[v] = p1_fade_step(op3_dlfo_depth_fade[voice_part[v]]);
         op3_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 3) : 65536u);
         op3_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 3, 65536) : 0);
-        op3_ph_step[v] = (uint32_t)(((int64_t)(op3_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op3_ph_fixed_hz[voice_part[v]]) : op3_ph_inc[v]) * (32768 + (op3_ph_fixed[voice_part[v]] ? op3_dlfo_cv_x[v] : psum_cv_x[v] + op3_dlfo_cv_x[v]) + (op3_ph_fixed[voice_part[v]] ? 0 : p1_detune_pitch[op3_ph_detune[voice_part[v]] + 50]))) >> 15);
+        op3_ph_step[v] = (uint32_t)(((int64_t)(op3_freqenv_active_x[v] ? op3_freqenv_cv_x[v] : (op3_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op3_ph_fixed_hz[voice_part[v]]) : op3_ph_inc[v])) * (32768 + (op3_freqenv_active_x[v] ? psum_cv_x[v] + op3_dlfo_cv_x[v] + p1_detune_pitch[op3_ph_detune[voice_part[v]] + 50] : (op3_ph_fixed[voice_part[v]] ? op3_dlfo_cv_x[v] : psum_cv_x[v] + op3_dlfo_cv_x[v] + p1_detune_pitch[op3_ph_detune[voice_part[v]] + 50])))) >> 15);
         op3_ph_mip[v] = p1_wave_mip(op3_ph_step[v]);
         op3_fblfo_base[v] = ((uint32_t)p1_wave_base[((op3_fblfo_wave[voice_part[v]] > 11u) ? 0u : op3_fblfo_wave[voice_part[v]])] << 10);
         op3_fblfo_rate_step[v] = p1_fade_step(op3_fblfo_rate_fade[voice_part[v]]);
@@ -12915,7 +17329,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op2_dlfo_depth_step[v] = p1_fade_step(op2_dlfo_depth_fade[voice_part[v]]);
         op2_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 2) : 65536u);
         op2_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 2, 65536) : 0);
-        op2_ph_step[v] = (uint32_t)(((int64_t)(op2_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op2_ph_fixed_hz[voice_part[v]]) : op2_ph_inc[v]) * (32768 + (op2_ph_fixed[voice_part[v]] ? op2_dlfo_cv_x[v] : psum_cv_x[v] + op2_dlfo_cv_x[v]) + (op2_ph_fixed[voice_part[v]] ? 0 : p1_detune_pitch[op2_ph_detune[voice_part[v]] + 50]))) >> 15);
+        op2_ph_step[v] = (uint32_t)(((int64_t)(op2_freqenv_active_x[v] ? op2_freqenv_cv_x[v] : (op2_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op2_ph_fixed_hz[voice_part[v]]) : op2_ph_inc[v])) * (32768 + (op2_freqenv_active_x[v] ? psum_cv_x[v] + op2_dlfo_cv_x[v] + p1_detune_pitch[op2_ph_detune[voice_part[v]] + 50] : (op2_ph_fixed[voice_part[v]] ? op2_dlfo_cv_x[v] : psum_cv_x[v] + op2_dlfo_cv_x[v] + p1_detune_pitch[op2_ph_detune[voice_part[v]] + 50])))) >> 15);
         op2_ph_mip[v] = p1_wave_mip(op2_ph_step[v]);
         op2_fblfo_base[v] = ((uint32_t)p1_wave_base[((op2_fblfo_wave[voice_part[v]] > 11u) ? 0u : op2_fblfo_wave[voice_part[v]])] << 10);
         op2_fblfo_rate_step[v] = p1_fade_step(op2_fblfo_rate_fade[voice_part[v]]);
@@ -12977,7 +17391,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_dlfo_depth_step[v] = p1_fade_step(op1_dlfo_depth_fade[voice_part[v]]);
         op1_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 1) : 65536u);
         op1_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 1, 65536) : 0);
-        op1_ph_step[v] = (uint32_t)(((int64_t)(op1_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op1_ph_fixed_hz[voice_part[v]]) : op1_ph_inc[v]) * (32768 + (op1_ph_fixed[voice_part[v]] ? op1_dlfo_cv_x[v] : psum_cv_x[v] + op1_dlfo_cv_x[v]) + (op1_ph_fixed[voice_part[v]] ? 0 : p1_detune_pitch[op1_ph_detune[voice_part[v]] + 50]))) >> 15);
+        op1_ph_step[v] = (uint32_t)(((int64_t)(op1_freqenv_active_x[v] ? op1_freqenv_cv_x[v] : (op1_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op1_ph_fixed_hz[voice_part[v]]) : op1_ph_inc[v])) * (32768 + (op1_freqenv_active_x[v] ? psum_cv_x[v] + op1_dlfo_cv_x[v] + p1_detune_pitch[op1_ph_detune[voice_part[v]] + 50] : (op1_ph_fixed[voice_part[v]] ? op1_dlfo_cv_x[v] : psum_cv_x[v] + op1_dlfo_cv_x[v] + p1_detune_pitch[op1_ph_detune[voice_part[v]] + 50])))) >> 15);
         op1_ph_mip[v] = p1_wave_mip(op1_ph_step[v]);
         op1_fblfo_base[v] = ((uint32_t)p1_wave_base[((op1_fblfo_wave[voice_part[v]] > 11u) ? 0u : op1_fblfo_wave[voice_part[v]])] << 10);
         op1_fblfo_rate_step[v] = p1_fade_step(op1_fblfo_rate_fade[voice_part[v]]);
@@ -13044,6 +17458,150 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             int32_t op2_d1_out_x = op2_d1_prev[v];
             /* 1-sample delay: the read (source) is ordered first, the write (sink) last. */
             int32_t op1_d1_out_x = op1_d1_prev[v];
+            /* CSM sync timer and formant decay. The timer follows the voice's fundamental
+               note path and the shared part pitch envelope/LFO; the operator phasor resets
+               at every wrap. `width` is a normalized one-pole decay over the timer period:
+               the coefficient is proportional to the timer step, so the shape is the same
+               at every pitch. The gain resets to unity at the wrap and is audio-rate, so it
+               shapes the oscillator before the amp envelope and feedback. */
+            uint32_t op4_sync_reset_x = 0u;
+            int32_t op4_sync_gain_x = 32768;
+            {
+                uint32_t reset = 0u;
+                if (op4_sync_on[voice_part[v]] && op4_sync_step[v]) {
+                    if (voice_trig[v]) {
+                        op4_sync_phase[v] = 0u;
+                        op4_sync_gain[v] = 32768;
+                        reset = 1u;
+                    } else {
+                        const uint32_t next = op4_sync_phase[v] + op4_sync_step[v];
+                        if (next < op4_sync_phase[v]) {
+                            op4_sync_phase[v] = 0u;
+                            op4_sync_gain[v] = 32768;
+                            reset = 1u;
+                        } else {
+                            op4_sync_phase[v] = next;
+                        }
+                    }
+                    if (op4_sync_width[voice_part[v]] && op4_sync_coeff[v]) {
+                        op4_sync_gain[v] -= (int32_t)(((int64_t)op4_sync_gain[v] * (int64_t)op4_sync_coeff[v]) >> 16);
+                        if (op4_sync_gain[v] < 0)
+                            op4_sync_gain[v] = 0;
+                    }
+                } else {
+                    op4_sync_gain[v] = 32768;
+                }
+                op4_sync_reset_x = reset;
+                op4_sync_gain_x = op4_sync_gain[v];
+            }
+            /* CSM sync timer and formant decay. The timer follows the voice's fundamental
+               note path and the shared part pitch envelope/LFO; the operator phasor resets
+               at every wrap. `width` is a normalized one-pole decay over the timer period:
+               the coefficient is proportional to the timer step, so the shape is the same
+               at every pitch. The gain resets to unity at the wrap and is audio-rate, so it
+               shapes the oscillator before the amp envelope and feedback. */
+            uint32_t op3_sync_reset_x = 0u;
+            int32_t op3_sync_gain_x = 32768;
+            {
+                uint32_t reset = 0u;
+                if (op3_sync_on[voice_part[v]] && op3_sync_step[v]) {
+                    if (voice_trig[v]) {
+                        op3_sync_phase[v] = 0u;
+                        op3_sync_gain[v] = 32768;
+                        reset = 1u;
+                    } else {
+                        const uint32_t next = op3_sync_phase[v] + op3_sync_step[v];
+                        if (next < op3_sync_phase[v]) {
+                            op3_sync_phase[v] = 0u;
+                            op3_sync_gain[v] = 32768;
+                            reset = 1u;
+                        } else {
+                            op3_sync_phase[v] = next;
+                        }
+                    }
+                    if (op3_sync_width[voice_part[v]] && op3_sync_coeff[v]) {
+                        op3_sync_gain[v] -= (int32_t)(((int64_t)op3_sync_gain[v] * (int64_t)op3_sync_coeff[v]) >> 16);
+                        if (op3_sync_gain[v] < 0)
+                            op3_sync_gain[v] = 0;
+                    }
+                } else {
+                    op3_sync_gain[v] = 32768;
+                }
+                op3_sync_reset_x = reset;
+                op3_sync_gain_x = op3_sync_gain[v];
+            }
+            /* CSM sync timer and formant decay. The timer follows the voice's fundamental
+               note path and the shared part pitch envelope/LFO; the operator phasor resets
+               at every wrap. `width` is a normalized one-pole decay over the timer period:
+               the coefficient is proportional to the timer step, so the shape is the same
+               at every pitch. The gain resets to unity at the wrap and is audio-rate, so it
+               shapes the oscillator before the amp envelope and feedback. */
+            uint32_t op2_sync_reset_x = 0u;
+            int32_t op2_sync_gain_x = 32768;
+            {
+                uint32_t reset = 0u;
+                if (op2_sync_on[voice_part[v]] && op2_sync_step[v]) {
+                    if (voice_trig[v]) {
+                        op2_sync_phase[v] = 0u;
+                        op2_sync_gain[v] = 32768;
+                        reset = 1u;
+                    } else {
+                        const uint32_t next = op2_sync_phase[v] + op2_sync_step[v];
+                        if (next < op2_sync_phase[v]) {
+                            op2_sync_phase[v] = 0u;
+                            op2_sync_gain[v] = 32768;
+                            reset = 1u;
+                        } else {
+                            op2_sync_phase[v] = next;
+                        }
+                    }
+                    if (op2_sync_width[voice_part[v]] && op2_sync_coeff[v]) {
+                        op2_sync_gain[v] -= (int32_t)(((int64_t)op2_sync_gain[v] * (int64_t)op2_sync_coeff[v]) >> 16);
+                        if (op2_sync_gain[v] < 0)
+                            op2_sync_gain[v] = 0;
+                    }
+                } else {
+                    op2_sync_gain[v] = 32768;
+                }
+                op2_sync_reset_x = reset;
+                op2_sync_gain_x = op2_sync_gain[v];
+            }
+            /* CSM sync timer and formant decay. The timer follows the voice's fundamental
+               note path and the shared part pitch envelope/LFO; the operator phasor resets
+               at every wrap. `width` is a normalized one-pole decay over the timer period:
+               the coefficient is proportional to the timer step, so the shape is the same
+               at every pitch. The gain resets to unity at the wrap and is audio-rate, so it
+               shapes the oscillator before the amp envelope and feedback. */
+            uint32_t op1_sync_reset_x = 0u;
+            int32_t op1_sync_gain_x = 32768;
+            {
+                uint32_t reset = 0u;
+                if (op1_sync_on[voice_part[v]] && op1_sync_step[v]) {
+                    if (voice_trig[v]) {
+                        op1_sync_phase[v] = 0u;
+                        op1_sync_gain[v] = 32768;
+                        reset = 1u;
+                    } else {
+                        const uint32_t next = op1_sync_phase[v] + op1_sync_step[v];
+                        if (next < op1_sync_phase[v]) {
+                            op1_sync_phase[v] = 0u;
+                            op1_sync_gain[v] = 32768;
+                            reset = 1u;
+                        } else {
+                            op1_sync_phase[v] = next;
+                        }
+                    }
+                    if (op1_sync_width[voice_part[v]] && op1_sync_coeff[v]) {
+                        op1_sync_gain[v] -= (int32_t)(((int64_t)op1_sync_gain[v] * (int64_t)op1_sync_coeff[v]) >> 16);
+                        if (op1_sync_gain[v] < 0)
+                            op1_sync_gain[v] = 0;
+                    }
+                } else {
+                    op1_sync_gain[v] = 32768;
+                }
+                op1_sync_reset_x = reset;
+                op1_sync_gain_x = op1_sync_gain[v];
+            }
             /* 4-op FM algorithm router (audio rate). The patch consumes four routing rows:
                rows 1/2/3 modulate op2/op3/op4, and row 4 is the carrier mask. Each row is a
                weighted sum of the four delayed operator outputs, indexed by the `alg` control
@@ -13312,6 +17870,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                `mip` (the band-limited table level) is block-constant too, so it is copied to
                its output here. The per-sample body stays the accumulator add, the FM offset
                add, and this copy. */
+            if (op4_sync_reset_x) op4_ph_phase[v] = 0u;
             uint32_t op4_ph_acc_x = op4_ph_phase[v] + (uint32_t)0;
             uint32_t op4_ph_phase_x = op4_ph_acc_x + ((uint32_t)op4_sum_audio_x << 20);
             op4_ph_phase[v] += op4_ph_step[v];
@@ -13892,20 +18451,33 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t flip = (uint32_t)op4_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
+                    uint32_t random_on = (uint32_t)op4_phase_random_on[voice_part[v]];
                     old = pm[P1_PM_FACC];
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op4_phase_flip_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
                                 p1_division_q16[op4_phase_flip_division[voice_part[v]]]) / 2880000u
                             : (uint64_t)(uint32_t)op4_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
-                    if (pm[P1_PM_FACC] < old) {
+                    if (random_on && pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
-                        for (uint32_t k = 0u; k < m; k++) {
-                            if (locks & (1u << k))
-                                continue;
-                            if (P1_PHASE_MAP_NEXT(pm) % 100u < flip)
-                                pm[P1_PM_NFLIP + k] ^= 1u;
+                        uint32_t cand[32];
+                        uint32_t nc = 0u;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(locks & (1u << k)))
+                                cand[nc++] = k;
+                        for (uint32_t z = nc; z > 1u; z--) {
+                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
+                            uint32_t tmp = cand[z - 1u];
+                            cand[z - 1u] = cand[r];
+                            cand[r] = tmp;
                         }
+                        uint32_t n = nc ? (flip * nc + 99u) / 100u : 0u;
+                        if (n > nc) n = nc;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(locks & (1u << k)))
+                                pm[P1_PM_NFLIP + k] = 0u;
+                        for (uint32_t z = 0u; z < n; z++)
+                            pm[P1_PM_NFLIP + cand[z]] = 1u;
                         P1_PHASE_MAP_LAYOUT(pm, m);
                         table_dirty = 1;
                     }
@@ -13917,37 +18489,50 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             ? ((uint64_t)tempo_bpm_q16 *
                                 p1_division_q16[op4_phase_reorder_division[voice_part[v]]]) / 2880000u
                             : (uint64_t)(uint32_t)op4_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
-                    if (m > 1u && pm[P1_PM_RACC] < old &&
-                            P1_PHASE_MAP_NEXT(pm) % 100u < reorder) {
+                    if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
+                        uint32_t signs = pm[P1_PM_LOCK];
+                        uint32_t cand[32];
+                        uint32_t nc = 0u;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(signs & (1u << k)))
+                                cand[nc++] = k;
+                        for (uint32_t z = nc; z > 1u; z--) {
+                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
+                            uint32_t tmp = cand[z - 1u];
+                            cand[z - 1u] = cand[r];
+                            cand[r] = tmp;
+                        }
+                        uint32_t n = nc ? (reorder * nc + 99u) / 100u : 0u;
+                        if (n > nc) n = nc;
                         uint32_t maxd = (uint32_t)op4_phase_jump[voice_part[v]];
                         if (maxd < 1u) maxd = 1u;
                         if (maxd > 32u) maxd = 32u;
                         if (maxd >= m) maxd = m - 1u;
-                        uint32_t locks = pm[P1_PM_LOCK];
-                        uint32_t i = 0u;
-                        uint32_t j = 0u;
-                        int placed = 0;
-                        for (uint32_t attempt = 0u; attempt < 3u; attempt++) {
-                            i = P1_PHASE_MAP_NEXT(pm) % m;
-                            uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
-                            j = i + d;
-                            if (j >= m) j = 2u * (m - 1u) - j;
-                            uint32_t oi = pm[P1_PM_ORDER + i];
-                            uint32_t oj = pm[P1_PM_ORDER + j];
-                            if (oi < 1u || oi > m) oi = 1u;
-                            if (oj < 1u || oj > m) oj = 1u;
-                            if ((locks & (1u << (oi - 1u))) ||
-                                (locks & (1u << (oj - 1u))))
-                                continue;
-                            placed = 1;
-                            break;
-                        }
-                        if (placed) {
-                            uint32_t t = pm[P1_PM_ORDER + i];
-                            pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
-                            pm[P1_PM_ORDER + j] = t;
-                            P1_PHASE_MAP_LAYOUT(pm, m);
-                            table_dirty = 1;
+                        for (uint32_t z = 0u; z < n; z++) {
+                            uint32_t i = cand[z];
+                            uint32_t j = i;
+                            int placed = 0;
+                            for (uint32_t attempt = 0u; attempt < 8u; attempt++) {
+                                uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
+                                j = i + d;
+                                if (j >= m) j = 2u * (m - 1u) - j;
+                                uint32_t oi = pm[P1_PM_ORDER + i];
+                                uint32_t oj = pm[P1_PM_ORDER + j];
+                                if (oi < 1u || oi > m) oi = 1u;
+                                if (oj < 1u || oj > m) oj = 1u;
+                                if ((signs & (1u << (oi - 1u))) ||
+                                    (signs & (1u << (oj - 1u))))
+                                    continue;
+                                placed = 1;
+                                break;
+                            }
+                            if (placed) {
+                                uint32_t t = pm[P1_PM_ORDER + i];
+                                pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
+                                pm[P1_PM_ORDER + j] = t;
+                                P1_PHASE_MAP_LAYOUT(pm, m);
+                                table_dirty = 1;
+                            }
                         }
                     }
                     if (table_dirty)
@@ -14058,8 +18643,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op4_osc_audio_x = p1_wave[op4_osc_base[v]
                     + ((op4_osc_bl[v] ? op4_ph_mip_x : 0u) << 10) + (op4_padd_phase_x >> 22)];
             }
+            /* audio-rate multiply: in0 * in1 (Q15). The sync formant gain is per sample. */
+            int32_t op4_syncgain_audio_x = p1_q15_mul(op4_osc_audio_x, op4_sync_gain_x);
             /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
-            int32_t op4_dcsrc_audio_x = (op4_ph_fixed_x && op4_ph_hz_x == 0) ? 32768 : op4_osc_audio_x;
+            int32_t op4_dcsrc_audio_x = (op4_ph_fixed_x && op4_ph_hz_x == 0) ? 32768 : op4_syncgain_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
                block-rate `lfo` input adds a signed level offset in the same units, and the
                sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
@@ -14129,6 +18716,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                `mip` (the band-limited table level) is block-constant too, so it is copied to
                its output here. The per-sample body stays the accumulator add, the FM offset
                add, and this copy. */
+            if (op3_sync_reset_x) op3_ph_phase[v] = 0u;
             uint32_t op3_ph_acc_x = op3_ph_phase[v] + (uint32_t)0;
             uint32_t op3_ph_phase_x = op3_ph_acc_x + ((uint32_t)op3_sum_audio_x << 20);
             op3_ph_phase[v] += op3_ph_step[v];
@@ -14709,20 +19297,33 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t flip = (uint32_t)op3_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
+                    uint32_t random_on = (uint32_t)op3_phase_random_on[voice_part[v]];
                     old = pm[P1_PM_FACC];
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op3_phase_flip_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
                                 p1_division_q16[op3_phase_flip_division[voice_part[v]]]) / 2880000u
                             : (uint64_t)(uint32_t)op3_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
-                    if (pm[P1_PM_FACC] < old) {
+                    if (random_on && pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
-                        for (uint32_t k = 0u; k < m; k++) {
-                            if (locks & (1u << k))
-                                continue;
-                            if (P1_PHASE_MAP_NEXT(pm) % 100u < flip)
-                                pm[P1_PM_NFLIP + k] ^= 1u;
+                        uint32_t cand[32];
+                        uint32_t nc = 0u;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(locks & (1u << k)))
+                                cand[nc++] = k;
+                        for (uint32_t z = nc; z > 1u; z--) {
+                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
+                            uint32_t tmp = cand[z - 1u];
+                            cand[z - 1u] = cand[r];
+                            cand[r] = tmp;
                         }
+                        uint32_t n = nc ? (flip * nc + 99u) / 100u : 0u;
+                        if (n > nc) n = nc;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(locks & (1u << k)))
+                                pm[P1_PM_NFLIP + k] = 0u;
+                        for (uint32_t z = 0u; z < n; z++)
+                            pm[P1_PM_NFLIP + cand[z]] = 1u;
                         P1_PHASE_MAP_LAYOUT(pm, m);
                         table_dirty = 1;
                     }
@@ -14734,37 +19335,50 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             ? ((uint64_t)tempo_bpm_q16 *
                                 p1_division_q16[op3_phase_reorder_division[voice_part[v]]]) / 2880000u
                             : (uint64_t)(uint32_t)op3_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
-                    if (m > 1u && pm[P1_PM_RACC] < old &&
-                            P1_PHASE_MAP_NEXT(pm) % 100u < reorder) {
+                    if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
+                        uint32_t signs = pm[P1_PM_LOCK];
+                        uint32_t cand[32];
+                        uint32_t nc = 0u;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(signs & (1u << k)))
+                                cand[nc++] = k;
+                        for (uint32_t z = nc; z > 1u; z--) {
+                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
+                            uint32_t tmp = cand[z - 1u];
+                            cand[z - 1u] = cand[r];
+                            cand[r] = tmp;
+                        }
+                        uint32_t n = nc ? (reorder * nc + 99u) / 100u : 0u;
+                        if (n > nc) n = nc;
                         uint32_t maxd = (uint32_t)op3_phase_jump[voice_part[v]];
                         if (maxd < 1u) maxd = 1u;
                         if (maxd > 32u) maxd = 32u;
                         if (maxd >= m) maxd = m - 1u;
-                        uint32_t locks = pm[P1_PM_LOCK];
-                        uint32_t i = 0u;
-                        uint32_t j = 0u;
-                        int placed = 0;
-                        for (uint32_t attempt = 0u; attempt < 3u; attempt++) {
-                            i = P1_PHASE_MAP_NEXT(pm) % m;
-                            uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
-                            j = i + d;
-                            if (j >= m) j = 2u * (m - 1u) - j;
-                            uint32_t oi = pm[P1_PM_ORDER + i];
-                            uint32_t oj = pm[P1_PM_ORDER + j];
-                            if (oi < 1u || oi > m) oi = 1u;
-                            if (oj < 1u || oj > m) oj = 1u;
-                            if ((locks & (1u << (oi - 1u))) ||
-                                (locks & (1u << (oj - 1u))))
-                                continue;
-                            placed = 1;
-                            break;
-                        }
-                        if (placed) {
-                            uint32_t t = pm[P1_PM_ORDER + i];
-                            pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
-                            pm[P1_PM_ORDER + j] = t;
-                            P1_PHASE_MAP_LAYOUT(pm, m);
-                            table_dirty = 1;
+                        for (uint32_t z = 0u; z < n; z++) {
+                            uint32_t i = cand[z];
+                            uint32_t j = i;
+                            int placed = 0;
+                            for (uint32_t attempt = 0u; attempt < 8u; attempt++) {
+                                uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
+                                j = i + d;
+                                if (j >= m) j = 2u * (m - 1u) - j;
+                                uint32_t oi = pm[P1_PM_ORDER + i];
+                                uint32_t oj = pm[P1_PM_ORDER + j];
+                                if (oi < 1u || oi > m) oi = 1u;
+                                if (oj < 1u || oj > m) oj = 1u;
+                                if ((signs & (1u << (oi - 1u))) ||
+                                    (signs & (1u << (oj - 1u))))
+                                    continue;
+                                placed = 1;
+                                break;
+                            }
+                            if (placed) {
+                                uint32_t t = pm[P1_PM_ORDER + i];
+                                pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
+                                pm[P1_PM_ORDER + j] = t;
+                                P1_PHASE_MAP_LAYOUT(pm, m);
+                                table_dirty = 1;
+                            }
                         }
                     }
                     if (table_dirty)
@@ -14875,8 +19489,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op3_osc_audio_x = p1_wave[op3_osc_base[v]
                     + ((op3_osc_bl[v] ? op3_ph_mip_x : 0u) << 10) + (op3_padd_phase_x >> 22)];
             }
+            /* audio-rate multiply: in0 * in1 (Q15). The sync formant gain is per sample. */
+            int32_t op3_syncgain_audio_x = p1_q15_mul(op3_osc_audio_x, op3_sync_gain_x);
             /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
-            int32_t op3_dcsrc_audio_x = (op3_ph_fixed_x && op3_ph_hz_x == 0) ? 32768 : op3_osc_audio_x;
+            int32_t op3_dcsrc_audio_x = (op3_ph_fixed_x && op3_ph_hz_x == 0) ? 32768 : op3_syncgain_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
                block-rate `lfo` input adds a signed level offset in the same units, and the
                sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
@@ -14946,6 +19562,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                `mip` (the band-limited table level) is block-constant too, so it is copied to
                its output here. The per-sample body stays the accumulator add, the FM offset
                add, and this copy. */
+            if (op2_sync_reset_x) op2_ph_phase[v] = 0u;
             uint32_t op2_ph_acc_x = op2_ph_phase[v] + (uint32_t)0;
             uint32_t op2_ph_phase_x = op2_ph_acc_x + ((uint32_t)op2_sum_audio_x << 20);
             op2_ph_phase[v] += op2_ph_step[v];
@@ -15526,20 +20143,33 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t flip = (uint32_t)op2_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
+                    uint32_t random_on = (uint32_t)op2_phase_random_on[voice_part[v]];
                     old = pm[P1_PM_FACC];
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op2_phase_flip_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
                                 p1_division_q16[op2_phase_flip_division[voice_part[v]]]) / 2880000u
                             : (uint64_t)(uint32_t)op2_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
-                    if (pm[P1_PM_FACC] < old) {
+                    if (random_on && pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
-                        for (uint32_t k = 0u; k < m; k++) {
-                            if (locks & (1u << k))
-                                continue;
-                            if (P1_PHASE_MAP_NEXT(pm) % 100u < flip)
-                                pm[P1_PM_NFLIP + k] ^= 1u;
+                        uint32_t cand[32];
+                        uint32_t nc = 0u;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(locks & (1u << k)))
+                                cand[nc++] = k;
+                        for (uint32_t z = nc; z > 1u; z--) {
+                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
+                            uint32_t tmp = cand[z - 1u];
+                            cand[z - 1u] = cand[r];
+                            cand[r] = tmp;
                         }
+                        uint32_t n = nc ? (flip * nc + 99u) / 100u : 0u;
+                        if (n > nc) n = nc;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(locks & (1u << k)))
+                                pm[P1_PM_NFLIP + k] = 0u;
+                        for (uint32_t z = 0u; z < n; z++)
+                            pm[P1_PM_NFLIP + cand[z]] = 1u;
                         P1_PHASE_MAP_LAYOUT(pm, m);
                         table_dirty = 1;
                     }
@@ -15551,37 +20181,50 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             ? ((uint64_t)tempo_bpm_q16 *
                                 p1_division_q16[op2_phase_reorder_division[voice_part[v]]]) / 2880000u
                             : (uint64_t)(uint32_t)op2_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
-                    if (m > 1u && pm[P1_PM_RACC] < old &&
-                            P1_PHASE_MAP_NEXT(pm) % 100u < reorder) {
+                    if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
+                        uint32_t signs = pm[P1_PM_LOCK];
+                        uint32_t cand[32];
+                        uint32_t nc = 0u;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(signs & (1u << k)))
+                                cand[nc++] = k;
+                        for (uint32_t z = nc; z > 1u; z--) {
+                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
+                            uint32_t tmp = cand[z - 1u];
+                            cand[z - 1u] = cand[r];
+                            cand[r] = tmp;
+                        }
+                        uint32_t n = nc ? (reorder * nc + 99u) / 100u : 0u;
+                        if (n > nc) n = nc;
                         uint32_t maxd = (uint32_t)op2_phase_jump[voice_part[v]];
                         if (maxd < 1u) maxd = 1u;
                         if (maxd > 32u) maxd = 32u;
                         if (maxd >= m) maxd = m - 1u;
-                        uint32_t locks = pm[P1_PM_LOCK];
-                        uint32_t i = 0u;
-                        uint32_t j = 0u;
-                        int placed = 0;
-                        for (uint32_t attempt = 0u; attempt < 3u; attempt++) {
-                            i = P1_PHASE_MAP_NEXT(pm) % m;
-                            uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
-                            j = i + d;
-                            if (j >= m) j = 2u * (m - 1u) - j;
-                            uint32_t oi = pm[P1_PM_ORDER + i];
-                            uint32_t oj = pm[P1_PM_ORDER + j];
-                            if (oi < 1u || oi > m) oi = 1u;
-                            if (oj < 1u || oj > m) oj = 1u;
-                            if ((locks & (1u << (oi - 1u))) ||
-                                (locks & (1u << (oj - 1u))))
-                                continue;
-                            placed = 1;
-                            break;
-                        }
-                        if (placed) {
-                            uint32_t t = pm[P1_PM_ORDER + i];
-                            pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
-                            pm[P1_PM_ORDER + j] = t;
-                            P1_PHASE_MAP_LAYOUT(pm, m);
-                            table_dirty = 1;
+                        for (uint32_t z = 0u; z < n; z++) {
+                            uint32_t i = cand[z];
+                            uint32_t j = i;
+                            int placed = 0;
+                            for (uint32_t attempt = 0u; attempt < 8u; attempt++) {
+                                uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
+                                j = i + d;
+                                if (j >= m) j = 2u * (m - 1u) - j;
+                                uint32_t oi = pm[P1_PM_ORDER + i];
+                                uint32_t oj = pm[P1_PM_ORDER + j];
+                                if (oi < 1u || oi > m) oi = 1u;
+                                if (oj < 1u || oj > m) oj = 1u;
+                                if ((signs & (1u << (oi - 1u))) ||
+                                    (signs & (1u << (oj - 1u))))
+                                    continue;
+                                placed = 1;
+                                break;
+                            }
+                            if (placed) {
+                                uint32_t t = pm[P1_PM_ORDER + i];
+                                pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
+                                pm[P1_PM_ORDER + j] = t;
+                                P1_PHASE_MAP_LAYOUT(pm, m);
+                                table_dirty = 1;
+                            }
                         }
                     }
                     if (table_dirty)
@@ -15692,8 +20335,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op2_osc_audio_x = p1_wave[op2_osc_base[v]
                     + ((op2_osc_bl[v] ? op2_ph_mip_x : 0u) << 10) + (op2_padd_phase_x >> 22)];
             }
+            /* audio-rate multiply: in0 * in1 (Q15). The sync formant gain is per sample. */
+            int32_t op2_syncgain_audio_x = p1_q15_mul(op2_osc_audio_x, op2_sync_gain_x);
             /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
-            int32_t op2_dcsrc_audio_x = (op2_ph_fixed_x && op2_ph_hz_x == 0) ? 32768 : op2_osc_audio_x;
+            int32_t op2_dcsrc_audio_x = (op2_ph_fixed_x && op2_ph_hz_x == 0) ? 32768 : op2_syncgain_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
                block-rate `lfo` input adds a signed level offset in the same units, and the
                sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
@@ -15763,6 +20408,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                `mip` (the band-limited table level) is block-constant too, so it is copied to
                its output here. The per-sample body stays the accumulator add, the FM offset
                add, and this copy. */
+            if (op1_sync_reset_x) op1_ph_phase[v] = 0u;
             uint32_t op1_ph_acc_x = op1_ph_phase[v] + (uint32_t)0;
             uint32_t op1_ph_phase_x = op1_ph_acc_x + ((uint32_t)op1_sum_audio_x << 20);
             op1_ph_phase[v] += op1_ph_step[v];
@@ -16343,20 +20989,33 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t flip = (uint32_t)op1_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
+                    uint32_t random_on = (uint32_t)op1_phase_random_on[voice_part[v]];
                     old = pm[P1_PM_FACC];
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op1_phase_flip_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
                                 p1_division_q16[op1_phase_flip_division[voice_part[v]]]) / 2880000u
                             : (uint64_t)(uint32_t)op1_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
-                    if (pm[P1_PM_FACC] < old) {
+                    if (random_on && pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
-                        for (uint32_t k = 0u; k < m; k++) {
-                            if (locks & (1u << k))
-                                continue;
-                            if (P1_PHASE_MAP_NEXT(pm) % 100u < flip)
-                                pm[P1_PM_NFLIP + k] ^= 1u;
+                        uint32_t cand[32];
+                        uint32_t nc = 0u;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(locks & (1u << k)))
+                                cand[nc++] = k;
+                        for (uint32_t z = nc; z > 1u; z--) {
+                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
+                            uint32_t tmp = cand[z - 1u];
+                            cand[z - 1u] = cand[r];
+                            cand[r] = tmp;
                         }
+                        uint32_t n = nc ? (flip * nc + 99u) / 100u : 0u;
+                        if (n > nc) n = nc;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(locks & (1u << k)))
+                                pm[P1_PM_NFLIP + k] = 0u;
+                        for (uint32_t z = 0u; z < n; z++)
+                            pm[P1_PM_NFLIP + cand[z]] = 1u;
                         P1_PHASE_MAP_LAYOUT(pm, m);
                         table_dirty = 1;
                     }
@@ -16368,37 +21027,50 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             ? ((uint64_t)tempo_bpm_q16 *
                                 p1_division_q16[op1_phase_reorder_division[voice_part[v]]]) / 2880000u
                             : (uint64_t)(uint32_t)op1_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
-                    if (m > 1u && pm[P1_PM_RACC] < old &&
-                            P1_PHASE_MAP_NEXT(pm) % 100u < reorder) {
+                    if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
+                        uint32_t signs = pm[P1_PM_LOCK];
+                        uint32_t cand[32];
+                        uint32_t nc = 0u;
+                        for (uint32_t k = 0u; k < m; k++)
+                            if (!(signs & (1u << k)))
+                                cand[nc++] = k;
+                        for (uint32_t z = nc; z > 1u; z--) {
+                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
+                            uint32_t tmp = cand[z - 1u];
+                            cand[z - 1u] = cand[r];
+                            cand[r] = tmp;
+                        }
+                        uint32_t n = nc ? (reorder * nc + 99u) / 100u : 0u;
+                        if (n > nc) n = nc;
                         uint32_t maxd = (uint32_t)op1_phase_jump[voice_part[v]];
                         if (maxd < 1u) maxd = 1u;
                         if (maxd > 32u) maxd = 32u;
                         if (maxd >= m) maxd = m - 1u;
-                        uint32_t locks = pm[P1_PM_LOCK];
-                        uint32_t i = 0u;
-                        uint32_t j = 0u;
-                        int placed = 0;
-                        for (uint32_t attempt = 0u; attempt < 3u; attempt++) {
-                            i = P1_PHASE_MAP_NEXT(pm) % m;
-                            uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
-                            j = i + d;
-                            if (j >= m) j = 2u * (m - 1u) - j;
-                            uint32_t oi = pm[P1_PM_ORDER + i];
-                            uint32_t oj = pm[P1_PM_ORDER + j];
-                            if (oi < 1u || oi > m) oi = 1u;
-                            if (oj < 1u || oj > m) oj = 1u;
-                            if ((locks & (1u << (oi - 1u))) ||
-                                (locks & (1u << (oj - 1u))))
-                                continue;
-                            placed = 1;
-                            break;
-                        }
-                        if (placed) {
-                            uint32_t t = pm[P1_PM_ORDER + i];
-                            pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
-                            pm[P1_PM_ORDER + j] = t;
-                            P1_PHASE_MAP_LAYOUT(pm, m);
-                            table_dirty = 1;
+                        for (uint32_t z = 0u; z < n; z++) {
+                            uint32_t i = cand[z];
+                            uint32_t j = i;
+                            int placed = 0;
+                            for (uint32_t attempt = 0u; attempt < 8u; attempt++) {
+                                uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
+                                j = i + d;
+                                if (j >= m) j = 2u * (m - 1u) - j;
+                                uint32_t oi = pm[P1_PM_ORDER + i];
+                                uint32_t oj = pm[P1_PM_ORDER + j];
+                                if (oi < 1u || oi > m) oi = 1u;
+                                if (oj < 1u || oj > m) oj = 1u;
+                                if ((signs & (1u << (oi - 1u))) ||
+                                    (signs & (1u << (oj - 1u))))
+                                    continue;
+                                placed = 1;
+                                break;
+                            }
+                            if (placed) {
+                                uint32_t t = pm[P1_PM_ORDER + i];
+                                pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
+                                pm[P1_PM_ORDER + j] = t;
+                                P1_PHASE_MAP_LAYOUT(pm, m);
+                                table_dirty = 1;
+                            }
                         }
                     }
                     if (table_dirty)
@@ -16509,8 +21181,10 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op1_osc_audio_x = p1_wave[op1_osc_base[v]
                     + ((op1_osc_bl[v] ? op1_ph_mip_x : 0u) << 10) + (op1_padd_phase_x >> 22)];
             }
+            /* audio-rate multiply: in0 * in1 (Q15). The sync formant gain is per sample. */
+            int32_t op1_syncgain_audio_x = p1_q15_mul(op1_osc_audio_x, op1_sync_gain_x);
             /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
-            int32_t op1_dcsrc_audio_x = (op1_ph_fixed_x && op1_ph_hz_x == 0) ? 32768 : op1_osc_audio_x;
+            int32_t op1_dcsrc_audio_x = (op1_ph_fixed_x && op1_ph_hz_x == 0) ? 32768 : op1_syncgain_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
                block-rate `lfo` input adds a signed level offset in the same units, and the
                sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level

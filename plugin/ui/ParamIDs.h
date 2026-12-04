@@ -178,6 +178,14 @@ inline juce::String opPhaseEnv(int op, const char* field, int part)
 {
     return withPart(opBase(op, "_phase_env_") + juce::String(field), part);
 }
+inline juce::String opSync(int op, const char* field, int part)
+{
+    return withPart(opBase(op, "_sync_") + juce::String(field), part);
+}
+inline juce::String opFreqEnv(int op, const char* field, int part)
+{
+    return withPart(opBase(op, "_freq_env_") + juce::String(field), part);
+}
 /* The sync switch and division of one operator LFO. `group` is the parameter
  * stem: trem, fblfo, dlfo, spec_lfo or phase_lfo. */
 inline juce::String opLfoField(int op, const char* group, const char* field,

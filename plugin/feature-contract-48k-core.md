@@ -13,8 +13,8 @@
   two apart here, since the rate change is measured against the engine render and
   the UI pass is measured against the goldens.
 
-> **Current state (2026-11-25).** The manifest is now 2,243 parameters with a
-> 1,089-value part block and preset version 22. The 1,614/800 counts and the
+> **Current state (2026-11-25).** The manifest is now 2,355 parameters with a
+> 1,145-value part block and preset version 23. The 1,614/800 counts and the
 > version 7/state 5 notes below are the 48 kHz/filter-law slice and remain
 > historical. The later ringmod, phase-map, macro, key-follow and half-square
 > slices moved the totals.

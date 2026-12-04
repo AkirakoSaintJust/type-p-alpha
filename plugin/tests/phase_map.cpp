@@ -151,6 +151,7 @@ bool map_on(p1::Engine& engine)
     ok &= set_param(engine, "op1_phase_segments.p0", 8);
     ok &= set_param(engine, "op1_phase_flip.p0", 0);
     ok &= set_param(engine, "op1_phase_reorder.p0", 0);
+    ok &= set_param(engine, "op1_phase_random_on.p0", 1);
     ok &= set_param(engine, "op1_phase_drift.p0", 0);
     return ok;
 }
@@ -455,11 +456,11 @@ int main()
                 allFlipped = false;
         check(allFlipped, "every unlocked span flips at 100 percent");
         wait_event(engine, p, kFacc, 200);
-        bool restored = true;
+        bool stillFlipped = true;
         for (uint32_t k = 0u; k < active; ++k)
-            if (!(locks & (1u << k)) && (p[kNflip + k] & 1u))
-                restored = false;
-        check(restored, "a second event restores every span");
+            if (!(locks & (1u << k)) && !(p[kNflip + k] & 1u))
+                stillFlipped = false;
+        check(stillFlipped, "a second event keeps every span flipped");
     }
 
     /* Reorder stays a local forward swap and never moves a locked span. */
@@ -471,7 +472,7 @@ int main()
             return 1;
         }
         set_param(engine, "op1_phase_segments.p0", 16);
-        set_param(engine, "op1_phase_reorder.p0", 100);
+        set_param(engine, "op1_phase_reorder.p0", 1);
         set_param(engine, "op1_phase_reorder_rate.p0", 2684355);
         set_param(engine, "op1_phase_jump.p0", 1);
         engine.noteOn(60, 100, 0);
@@ -507,8 +508,10 @@ int main()
                 prev[k] = p[kOrder + k];
             }
             if (first >= 0 && second >= 0) {
-                /* jump 1 is an adjacent swap. The old wrap moved the last
-                 * position to the first. The reflected jump must not. */
+                /* jump 1 is an adjacent swap. The 1 percent event moves one
+                 * source span, so exactly one adjacent pair changes. The old
+                 * wrap moved the last position to the first; the reflected jump
+                 * must not. */
                 if (std::abs(first - second) != 1)
                     local = false;
             }

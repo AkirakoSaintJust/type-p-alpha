@@ -899,14 +899,17 @@ void PluginEditor::buildUi()
     canvas_.addAndMakeVisible(*toolbar_);
     toolbar_->setBounds(1, 160, 1238, 44);
     tabs_.setBounds(1, 204, 1238, 37);
-    activeTab_ = juce::jlimit(0, 8, activeTab_);
+    activeTab_ = juce::jlimit(0, 11, activeTab_);
     juce::StringArray labels;
-    labels.add("patch settings");
+    labels.add("multi");
     labels.add("macros");
-    labels.add("part params");
+    labels.add("part mod");
     labels.add("op envs");
     labels.add("op lfos");
-    labels.add("op phasemap");
+    labels.add("op phase");
+    labels.add("op phase envs");
+    labels.add("op phase lfos");
+    labels.add("op sync");
     labels.add("op spectra a");
     labels.add("op spectra b");
     labels.add("op spectra mod");
@@ -948,12 +951,21 @@ void PluginEditor::buildPage()
         page_ = p1::ui::makePhaseMapPage(*this);
         break;
     case 6:
-        page_ = p1::ui::makeOperatorSpectraPage(*this, true);
+        page_ = p1::ui::makePhaseEnvelopePage(*this);
         break;
     case 7:
-        page_ = p1::ui::makeOperatorSpectraPage(*this, false);
+        page_ = p1::ui::makePhaseLfoPage(*this);
         break;
     case 8:
+        page_ = p1::ui::makeSyncPage(*this);
+        break;
+    case 9:
+        page_ = p1::ui::makeOperatorSpectraPage(*this, true);
+        break;
+    case 10:
+        page_ = p1::ui::makeOperatorSpectraPage(*this, false);
+        break;
+    case 11:
         page_ = p1::ui::makeOperatorSpectraModPage(*this);
         break;
     default:
@@ -1439,10 +1451,17 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         for (const char* field : {"on", "bp", "segments", "drift",
                                   "drift_rate"})
             add(p1::params::opPhase(op, field, part));
+        for (const char* clock : {"drift"}) {
+            add(p1::params::opPhaseClock(op, clock, "sync", part));
+            add(p1::params::opPhaseClock(op, clock, "division", part));
+        }
+        break;
+    case PluginEditor::OperatorSection::phaseRandom:
+        add(p1::params::opPhase(op, "random_on", part));
         for (const char* field :
              {"flip", "flip_rate", "reorder", "reorder_rate", "jump"})
             add(p1::params::opPhase(op, field, part));
-        for (const char* clock : {"drift", "flip", "reorder"}) {
+        for (const char* clock : {"flip", "reorder"}) {
             add(p1::params::opPhaseClock(op, clock, "sync", part));
             add(p1::params::opPhaseClock(op, clock, "division", part));
         }
@@ -1457,6 +1476,15 @@ std::vector<juce::String> sectionParamIDs(int op, int part,
         for (const char* field : {"on", "r1", "r2", "r3", "l1", "l2", "l3",
                                   "relr", "rell", "mode"})
             add(p1::params::opPhaseEnv(op, field, part));
+        break;
+    case PluginEditor::OperatorSection::sync:
+        for (const char* field : {"on", "ratio", "width"})
+            add(p1::params::opSync(op, field, part));
+        break;
+    case PluginEditor::OperatorSection::freqEnvelope:
+        for (const char* field : {"on", "r1", "r2", "r3", "l1", "l2", "l3",
+                                  "relr", "rell", "mode"})
+            add(p1::params::opFreqEnv(op, field, part));
         break;
     case PluginEditor::OperatorSection::spectrumA:
         add(p1::params::opSpecRangeA(op, part));
@@ -1547,9 +1575,21 @@ void PluginEditor::resetPhaseShape(int op, int part)
     };
     set("bp", 500);
     set("segments", 1);
+    for (const char* field : {"drift", "drift_rate"})
+        set(field, 0);
+}
+
+void PluginEditor::resetPhaseRandom(int op, int part)
+{
+    const auto set = [this, op, part](const char* field, int value) {
+        if (auto* parameter =
+                state().getParameter(p1::params::opPhase(op, field, part))) {
+            parameter->setValueNotifyingHost(
+                parameter->convertTo0to1(static_cast<float>(value)));
+        }
+    };
     set("jump", 1);
-    for (const char* field : {"drift", "drift_rate", "flip", "flip_rate",
-                              "reorder", "reorder_rate"})
+    for (const char* field : {"flip", "flip_rate", "reorder", "reorder_rate"})
         set(field, 0);
 }
 

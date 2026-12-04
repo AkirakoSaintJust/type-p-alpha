@@ -15,8 +15,10 @@ from typing import TypedDict, cast
 from preset_order import (
     V20_APPEND_COUNT,
     V22_APPEND_COUNT,
+    V23_APPEND_COUNT,
     is_v20_append,
     is_v22_append,
+    is_v23_append,
     reorder_v20,
 )
 
@@ -162,30 +164,41 @@ def main() -> int:
     part_param_count = sum(
         name.endswith(".p0") and not name.startswith(routing_prefixes) for name in names
     )
-    append_total = V20_APPEND_COUNT + V22_APPEND_COUNT
+    append_total = V20_APPEND_COUNT + V22_APPEND_COUNT + V23_APPEND_COUNT
     if part_param_count < append_total:
         raise SystemExit("the part block is shorter than the appended rows")
     tail = params[part_param_count - append_total : part_param_count]
     if not all(
-        is_v20_append(str(entry["name"])) or is_v22_append(str(entry["name"]))
+        is_v20_append(str(entry["name"]))
+        or is_v22_append(str(entry["name"]))
+        or is_v23_append(str(entry["name"]))
         for entry in tail
     ):
         raise SystemExit("the appended parameters are not at the end of the part block")
     if not all(
         is_v22_append(str(entry["name"]))
-        for entry in tail[V20_APPEND_COUNT:]
+        for entry in tail[V20_APPEND_COUNT:V20_APPEND_COUNT + V22_APPEND_COUNT]
     ):
         raise SystemExit("the version 22 rows are not after the version 20 rows")
+    if not all(
+        is_v23_append(str(entry["name"]))
+        for entry in tail[V20_APPEND_COUNT + V22_APPEND_COUNT:]
+    ):
+        raise SystemExit("the version 23 rows are not after the version 22 rows")
     appended20 = sum(
         1 for entry in params[:part_param_count] if is_v20_append(str(entry["name"]))
     )
     appended22 = sum(
         1 for entry in params[:part_param_count] if is_v22_append(str(entry["name"]))
     )
-    if appended20 != V20_APPEND_COUNT or appended22 != V22_APPEND_COUNT:
+    appended23 = sum(
+        1 for entry in params[:part_param_count] if is_v23_append(str(entry["name"]))
+    )
+    if (appended20 != V20_APPEND_COUNT or appended22 != V22_APPEND_COUNT
+            or appended23 != V23_APPEND_COUNT):
         raise SystemExit(
-            f"expected {V20_APPEND_COUNT}+{V22_APPEND_COUNT} appended rows, "
-            f"found {appended20}+{appended22}"
+            f"expected {V20_APPEND_COUNT}+{V22_APPEND_COUNT}+{V23_APPEND_COUNT} "
+            f"appended rows, found {appended20}+{appended22}+{appended23}"
         )
     part_count = len({name[-2:] for name in names if name.endswith((".p0", ".p1"))})
     routing_count = sum(name.startswith(routing_prefixes) for name in names)

@@ -138,6 +138,9 @@ target_link_libraries(p1_stability PRIVATE
     juce::juce_recommended_warning_flags
 )
 target_compile_definitions(p1_stability PRIVATE ${P1_JUCE_DEFINITIONS})
+if(MSVC)
+    target_link_options(p1_stability PRIVATE /STACK:8388608)
+endif()
 add_dependencies(p1_stability p1_params p1_tokens)
 add_test(NAME plugin_stability COMMAND p1_stability)
 

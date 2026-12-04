@@ -12,7 +12,7 @@
 
 ## Player outcome
 
-- **New player action:** a `ringmod` card in the part params tab, in the cell beside
+- **New player action:** a `ringmod` card in the part mod tab, in the cell beside
   velocity. Each current carrier pair has a small routing graph, an on/off and a
   level. An `original` row gates each carrier's direct output.
 - **Sound and behaviour:** a pair multiplies its two carriers, scales the product by
@@ -47,7 +47,7 @@ the plugin spec and at the route node in the engine.
 
 The part record grows from 981 to 991 values. A version 16 record gains the ten
 defaults at the end, and a record from before the phase block gains the phase and
-ringmod blocks in order. (The current part block is 1,089 and preset version 22.
+ringmod blocks in order. (The current part block is 1,145 and preset version 23.
 Version 18 later appended the three key-follow rows, and version 19 remapped the
 algorithm and waveform values.) The macro block, the multi
 record and the project state

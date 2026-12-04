@@ -172,7 +172,7 @@ the manifest at this study.
 At this study the part record was 981 values, so 25 more is a small change to the record and a
 version 17 migration, whilst the 85-value layered form is a different proposition and
 would be the largest single addition to the part block since the spectra. (The
-current record is 1,089 and preset version 22, and version 18 later appended the
+current record is 1,145 and preset version 23, and version 18 later appended the
 three key-follow rows.)
 
 ## Recommendation

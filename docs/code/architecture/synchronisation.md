@@ -183,12 +183,12 @@ The state migration chain is:
   `5→6`, `6→7`, `7→9` and `11→12`, `12→13`, `13→14`.
 - version 16: the two newer algorithms remap `4→5`, `5→6`, `6→8`, `7→10`,
   `8→9` and `9→11`.
-- the UI page layout migrations 2, 3, 4 and 5.
+- the UI page layout migrations 2, 3, 4, 5 and 6.
 
 The `uiPageLayout` property is stored with every project so the editor can map a
-stored page number to the current page order. The layout 5 order is patch
-settings, macros, part params, op envs, op lfos, op phasemap, op spectra a, op
-spectra b and op spectra mod.
+stored page number to the current page order. The layout 6 order is multi,
+macros, part mod, op envs, op lfos, op phase, op phase envs, op phase lfos,
+op sync, op spectra a, op spectra b and op spectra mod.
 
 ## Automation and parameter feedback
 

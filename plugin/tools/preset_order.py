@@ -3,12 +3,12 @@
 """Shared preset-order rules for the parameter generators.
 
 The spec order is the part record order and the macro member id. A parameter
-added in version 20 or 22 is listed next to the control it belongs to in the
+added in version 20, 22 or 23 is listed next to the control it belongs to in the
 manifest, but it must sit at the end of its part group so every pre-existing
 index keeps its position. Version 20 rows come first, then the version 22 LFO
-on/off rows. Both `gen_params.py` and `gen_macro_targets.py` apply these rules,
-in the same order, so the spec array, the part record and the macro member ids
-agree.
+on/off rows and the version 23 sync/frequency-envelope/random rows. Both
+`gen_params.py` and `gen_macro_targets.py` apply these rules, in the same order,
+so the spec array, the part record and the macro member ids agree.
 """
 
 from __future__ import annotations
@@ -38,6 +38,18 @@ V22_PATTERNS = (
 
 V22_APPEND_COUNT = 21
 
+# The parameters introduced by preset version 23: per-operator CSM sync, the
+# frequency envelope and the phase random switch.
+V23_PATTERNS = (
+    re.compile(r"^op[1-4]_sync_(on|ratio|width)$"),
+    re.compile(
+        r"^op[1-4]_freq_env_(on|r1|r2|r3|l1|l2|l3|relr|rell|mode)$"
+    ),
+    re.compile(r"^op[1-4]_phase_random_on$"),
+)
+
+V23_APPEND_COUNT = 56
+
 
 def is_v20_append(name: str) -> bool:
     base = name.rsplit(".", 1)[0]
@@ -47,6 +59,11 @@ def is_v20_append(name: str) -> bool:
 def is_v22_append(name: str) -> bool:
     base = name.rsplit(".", 1)[0]
     return any(pattern.match(base) for pattern in V22_PATTERNS)
+
+
+def is_v23_append(name: str) -> bool:
+    base = name.rsplit(".", 1)[0]
+    return any(pattern.match(base) for pattern in V23_PATTERNS)
 
 
 def _name(entry: object) -> str:
@@ -79,13 +96,15 @@ def reorder_v20(params: list[T]) -> list[T]:
     def move(group: list[T]) -> list[T]:
         appended20 = [entry for entry in group if is_v20_append(_name(entry))]
         appended22 = [entry for entry in group if is_v22_append(_name(entry))]
+        appended23 = [entry for entry in group if is_v23_append(_name(entry))]
         kept = [
             entry
             for entry in group
             if not is_v20_append(_name(entry))
             and not is_v22_append(_name(entry))
+            and not is_v23_append(_name(entry))
         ]
-        return kept + appended20 + appended22
+        return kept + appended20 + appended22 + appended23
 
     return (
         move(params[:p1_start])

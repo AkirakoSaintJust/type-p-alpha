@@ -252,8 +252,8 @@
   .envbox .ezero { stroke: #3a3a3a; stroke-width: 1; stroke-dasharray: 2 3; }
 
   /* ---------------- operators ---------------- */
-  .ops-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .opcol { background: #000; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+  .ops-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .opcol { background: #000; padding: 6px; display: flex; flex-direction: column; gap: 6px; min-width: 0; overflow: hidden; }
   .opcol .card { padding: 5px; }
   .opcol .knobs { gap: 2px 0; }
   .opcol .knob-name { font-size: 11px; }
@@ -267,6 +267,17 @@
   }
   .opcol .env .knob { width: 34px; }
   .opcol .env .knobs { justify-content: space-between; }
+  .shapefoot { display: flex; justify-content: flex-end; margin-top: 4px; }
+  .randombottom { display: flex; gap: 6px; align-items: flex-start; }
+  .randombottom .knobs { flex: 1; }
+  .togglecol { display: flex; flex-direction: column; gap: 3px; padding-top: 2px; }
+  .tabs { overflow-x: auto; }
+  .tabs .tab { font-size: 11px; padding: 11px 8px; }
+  .opcol .phase .knobs { flex-wrap: nowrap; }
+  .opcol .phase .knob { width: 50px; }
+  .opcol .phase .knob-name { font-size: 9px; }
+  .opcol .sync .knob { width: 50%; }
+  .opcol .sync .knob-name { font-size: 9px; }
   .opcol .env .knobs + .knobs { margin-top: 1px; }
   .opcol .dial, .opcol .dial svg { width: 28px; height: 28px; }
   .opcol .envbox { height: 34px; margin-bottom: 3px; }
@@ -801,10 +812,10 @@
 
   /* ---------------- data ---------------- */
   const INIT_OPS = [
-    { name: "op1", role: "car", ratio: 1.0, detune: 0, level: 99, fb: 0, wave: "sine", r: [99, 40, 30, 60], l: [99, 70, 0], lfoRate: 5.0, lfoDepth: 0, lfoWave: "sine", lfoMode: true, fbOn: true, fbenvR: [80, 60, 50, 80], fbenvL: [0, 0, 0, 0], fbLfoRate: 4.0, fbLfoDepth: 0, fbLfoWave: "sine", fbLfoMode: true, detuneLfoRate: 4.0, detuneLfoDepth: 0, detuneLfoWave: "sine", detuneLfoMode: true, mute: false },
-    { name: "op2", role: "mod", ratio: 2.0, detune: 0, level: 0, fb: 0, wave: "sine", r: [99, 45, 35, 60], l: [0, 0, 0], lfoRate: 5.0, lfoDepth: 0, lfoWave: "sine", lfoMode: true, fbOn: true, fbenvR: [80, 60, 50, 80], fbenvL: [0, 0, 0, 0], fbLfoRate: 4.0, fbLfoDepth: 0, fbLfoWave: "sine", fbLfoMode: true, detuneLfoRate: 4.0, detuneLfoDepth: 0, detuneLfoWave: "sine", detuneLfoMode: true, mute: false },
-    { name: "op3", role: "car", ratio: 1.0, detune: 0, level: 0, fb: 0, wave: "sine", r: [99, 40, 30, 60], l: [0, 0, 0], lfoRate: 5.0, lfoDepth: 0, lfoWave: "sine", lfoMode: true, fbOn: true, fbenvR: [80, 60, 50, 80], fbenvL: [0, 0, 0, 0], fbLfoRate: 4.0, fbLfoDepth: 0, fbLfoWave: "sine", fbLfoMode: true, detuneLfoRate: 4.0, detuneLfoDepth: 0, detuneLfoWave: "sine", detuneLfoMode: true, mute: false },
-    { name: "op4", role: "mod", ratio: 3.0, detune: 0, level: 0, fb: 0, wave: "sine", r: [99, 40, 30, 60], l: [0, 0, 0], lfoRate: 5.0, lfoDepth: 0, lfoWave: "sine", lfoMode: true, fbOn: true, fbenvR: [80, 60, 50, 80], fbenvL: [0, 0, 0, 0], fbLfoRate: 4.0, fbLfoDepth: 0, fbLfoWave: "sine", fbLfoMode: true, detuneLfoRate: 4.0, detuneLfoDepth: 0, detuneLfoWave: "sine", detuneLfoMode: true, mute: false }
+    { name: "op1", role: "car", ratio: 1.0, detune: 0, level: 99, fb: 0, wave: "sine", r: [99, 40, 30, 60], l: [99, 70, 0], lfoRate: 5.0, lfoDepth: 0, lfoWave: "sine", lfoMode: true, fbOn: true, fbenvR: [80, 60, 50, 80], fbenvL: [0, 0, 0, 0], fbLfoRate: 4.0, fbLfoDepth: 0, fbLfoWave: "sine", fbLfoMode: true, detuneLfoRate: 4.0, detuneLfoDepth: 0, detuneLfoWave: "sine", detuneLfoMode: true, mute: false, phaseRandomOn: false, phaseDriftSync: true, phaseFlipSync: true, phaseReorderSync: true, syncOn: false, syncRatio: 1.0, syncWidth: 0, fixed: false, freqEnvOn: false, freqEnvR: [80, 60, 50, 80], freqEnvL: [1.0, 2.0, 0.5, 0.0], freqEnvRell: 0.0, freqEnvMode: "hold" },
+    { name: "op2", role: "mod", ratio: 2.0, detune: 0, level: 0, fb: 0, wave: "sine", r: [99, 45, 35, 60], l: [0, 0, 0], lfoRate: 5.0, lfoDepth: 0, lfoWave: "sine", lfoMode: true, fbOn: true, fbenvR: [80, 60, 50, 80], fbenvL: [0, 0, 0, 0], fbLfoRate: 4.0, fbLfoDepth: 0, fbLfoWave: "sine", fbLfoMode: true, detuneLfoRate: 4.0, detuneLfoDepth: 0, detuneLfoWave: "sine", detuneLfoMode: true, mute: false, phaseRandomOn: false, phaseDriftSync: true, phaseFlipSync: true, phaseReorderSync: true, syncOn: false, syncRatio: 1.0, syncWidth: 0, fixed: false, freqEnvOn: false, freqEnvR: [80, 60, 50, 80], freqEnvL: [1.0, 2.0, 0.5, 0.0], freqEnvRell: 0.0, freqEnvMode: "hold" },
+    { name: "op3", role: "car", ratio: 1.0, detune: 0, level: 0, fb: 0, wave: "sine", r: [99, 40, 30, 60], l: [0, 0, 0], lfoRate: 5.0, lfoDepth: 0, lfoWave: "sine", lfoMode: true, fbOn: true, fbenvR: [80, 60, 50, 80], fbenvL: [0, 0, 0, 0], fbLfoRate: 4.0, fbLfoDepth: 0, fbLfoWave: "sine", fbLfoMode: true, detuneLfoRate: 4.0, detuneLfoDepth: 0, detuneLfoWave: "sine", detuneLfoMode: true, mute: false, phaseRandomOn: false, phaseDriftSync: true, phaseFlipSync: true, phaseReorderSync: true, syncOn: false, syncRatio: 1.0, syncWidth: 0, fixed: false, freqEnvOn: false, freqEnvR: [80, 60, 50, 80], freqEnvL: [1.0, 2.0, 0.5, 0.0], freqEnvRell: 0.0, freqEnvMode: "hold" },
+    { name: "op4", role: "mod", ratio: 3.0, detune: 0, level: 0, fb: 0, wave: "sine", r: [99, 40, 30, 60], l: [0, 0, 0], lfoRate: 5.0, lfoDepth: 0, lfoWave: "sine", lfoMode: true, fbOn: true, fbenvR: [80, 60, 50, 80], fbenvL: [0, 0, 0, 0], fbLfoRate: 4.0, fbLfoDepth: 0, fbLfoWave: "sine", fbLfoMode: true, detuneLfoRate: 4.0, detuneLfoDepth: 0, detuneLfoWave: "sine", detuneLfoMode: true, mute: false, phaseRandomOn: false, phaseDriftSync: true, phaseFlipSync: true, phaseReorderSync: true, syncOn: false, syncRatio: 1.0, syncWidth: 0, fixed: false, freqEnvOn: false, freqEnvR: [80, 60, 50, 80], freqEnvL: [1.0, 2.0, 0.5, 0.0], freqEnvRell: 0.0, freqEnvMode: "hold" }
   ];
   const PHASE_DEFAULTS = {
     phaseOn: false, phaseBp: 500, phaseSegments: 8,
@@ -814,7 +825,7 @@
     phaseLfoRate: 0.5, phaseLfoDepth: 0, phaseLfoWave: "sine", phaseLfoMode: true,
     phaseLfoRateFade: 0, phaseLfoDepthFade: 0,
     phaseEnvOn: true, phaseEnvR: [80, 60, 50, 80], phaseEnvL: [0, 0, 0],
-    phaseEnvRell: 0, phaseEnvMode: "hold"
+    phaseEnvRell: 0, phaseEnvMode: "sustain on"
   };
   function withPhaseDefaults(o) {
     Object.keys(PHASE_DEFAULTS).forEach(function (k) {
@@ -862,6 +873,16 @@
     "2x half sine", "2x half tri", "rect sine", "rect tri", "pulse", "square",
     "saw", "spectrum"];
   const LFO_WAVES = ["sine", "triangle", "saw", "inverse saw", "square", "random"];
+const ENV_MODES_AMP = [
+  "sustain off", "sustain on", "loop1: d1,d2@d1r,d2r",
+  "loop2: d1,d2@d2r", "loop3: max,d1,d2@d1r,d2r",
+  "loop1 through rel", "loop2 through rel", "loop3 through rel"
+];
+const ENV_MODES_MOD = [
+  "sustain off", "sustain on", "loop1: l2,l3@r2,r3",
+  "loop2: l2,l3@r3", "loop3: l1,l2,l3@r2,r3",
+  "loop1 through rel", "loop2 through rel", "loop3 through rel"
+];
   const PARTS = [
     { name: "init", midi: 1, low: 0, high: 127, level: 99, tune: 0, delay: 0, mute: false },
     { name: "init", midi: 2, low: 0, high: 127, level: 99, tune: 0, delay: 0, mute: false }
@@ -1147,6 +1168,12 @@
     if (opts.copy !== false) {
       const acts = document.createElement("div");
       acts.className = "sec-actions";
+      if (opts.wipe) {
+        const wipe = document.createElement("button");
+        wipe.className = "mini"; wipe.textContent = "WIPE";
+        wipe.addEventListener("click", function () { opts.wipe(); rerender(); });
+        acts.appendChild(wipe);
+      }
       const cpy = document.createElement("button");
       cpy.className = "mini"; cpy.textContent = "COPY";
       cpy.addEventListener("click", function () {
@@ -1663,6 +1690,10 @@
       rerender();
     });
     waveRow.append(wl, waveSel);
+    waveRow.appendChild(makeToggle("fixed", o.fixed, function (v) {
+      o.fixed = v;
+      rerender();
+    }));
     const rows = [waveRow];
     if (spectral) {
       const morphRow = document.createElement("div");
@@ -1692,7 +1723,7 @@
       ba(o, "r", 0, "R1", 0, 99, function (v) { return v; }, 1),
       ba(o, "r", 1, "R2", 0, 99, function (v) { return v; }, 1),
       ba(o, "r", 2, "R3", 0, 99, function (v) { return v; }, 1),
-      ba(o, "r", 3, "R4", 0, 99, function (v) { return v; }, 1)
+      ba(o, "r", 3, "rr", 0, 99, function (v) { return v; }, 1)
     ];
     const envLevels = [
       ba(o, "l", 0, "L1", 0, 99, function (v) { return v; }, 1),
@@ -1715,13 +1746,13 @@
       ba(o, "fbenvR", 0, "R1", 0, 99, function (v) { return v; }, 1),
       ba(o, "fbenvR", 1, "R2", 0, 99, function (v) { return v; }, 1),
       ba(o, "fbenvR", 2, "R3", 0, 99, function (v) { return v; }, 1),
-      ba(o, "fbenvR", 3, "R4", 0, 99, function (v) { return v; }, 1)
+      ba(o, "fbenvR", 3, "rr", 0, 99, function (v) { return v; }, 1)
     ];
     const levels = [
       ba(o, "fbenvL", 0, "L1", -100, 100, bipFmt, 1),
       ba(o, "fbenvL", 1, "L2", -100, 100, bipFmt, 1),
       ba(o, "fbenvL", 2, "L3", -100, 100, bipFmt, 1),
-      ba(o, "fbenvL", 3, "L4", -100, 100, bipFmt, 1)
+      ba(o, "fbenvL", 3, "rl", -100, 100, bipFmt, 1)
     ];
     return makeSection("FB ENV", "fbenv", rates.concat(levels), {
       before: graph,
@@ -2285,23 +2316,101 @@
     return card;
   }
 
-  function phaseSection(o) {
+  function phaseShapeSection(o) {
     const on = makeToggle("on", o.phaseOn, function (v) { o.phaseOn = v; rerender(); });
     const bindings = [
       b(o, "phaseBp", "BREAKPOINT X", 1, 999, function (v) { return (v / 1000).toFixed(3); }, 1),
       b(o, "phaseSegments", "SEGMENTS", 1, 32, function (v) { return v; }, 1),
-      b(o, "phaseFlip", "FLIP", 0, 100, function (v) { return v + "%"; }, 1),
-      b(o, "phaseFlipRate", "FLIP RATE", 0, 30, function (v) { return v.toFixed(1) + "Hz"; }, 0.1),
-      b(o, "phaseReorder", "REORDER", 0, 100, function (v) { return v + "%"; }, 1),
-      b(o, "phaseReorderRate", "REORDER RATE", 0, 30, function (v) { return v.toFixed(1) + "Hz"; }, 0.1),
-      b(o, "phaseJump", "JUMP", 1, 32, function (v) { return v; }, 1),
       b(o, "phaseDrift", "DRIFT", 0, 100, function (v) { return v + "%"; }, 1),
       b(o, "phaseDriftRate", "DRIFT RATE", 0, 30, function (v) { return v.toFixed(1) + "Hz"; }, 0.1)
     ];
-    return makeSection("SHAPE", "phase", bindings, {
+    const card = makeSection("SHAPE", "phase", bindings, {
       headExtra: on,
-      rows: [bindings.slice(0, 4), bindings.slice(4, 9)]
+      wipe: function () {
+        o.phaseBp = 500; o.phaseSegments = 1;
+        o.phaseDrift = 0; o.phaseDriftRate = 0;
+      }
     });
+    const foot = document.createElement("div");
+    foot.className = "shapefoot";
+    foot.appendChild(makeToggle("drift sync", o.phaseDriftSync,
+      function (v) { o.phaseDriftSync = v; }));
+    card.appendChild(foot);
+    return card;
+  }
+
+  function phaseRandomSection(o) {
+    const on = makeToggle("on", o.phaseRandomOn, function (v) {
+      o.phaseRandomOn = v; rerender();
+    });
+    const flip = b(o, "phaseFlip", "FLIP", 0, 100, function (v) { return v + "%"; }, 1);
+    const reorder = b(o, "phaseReorder", "REORDER", 0, 100, function (v) { return v + "%"; }, 1);
+    const jump = b(o, "phaseJump", "REORD JUMP", 1, 32, function (v) { return v; }, 1);
+    const flipRate = b(o, "phaseFlipRate", "FLIP RATE", 0, 30, function (v) { return v.toFixed(1) + "Hz"; }, 0.1);
+    const reorderRate = b(o, "phaseReorderRate", "REORD RATE", 0, 30, function (v) { return v.toFixed(1) + "Hz"; }, 0.1);
+    const card = makeSection("RANDOM", "phase", [flip, reorder, jump, flipRate, reorderRate], {
+      headExtra: on,
+      rows: [[flip, reorder, jump]],
+      wipe: function () {
+        o.phaseFlip = 0; o.phaseReorder = 0; o.phaseJump = 1;
+        o.phaseFlipRate = 0; o.phaseReorderRate = 0;
+      }
+    });
+    const bottom = document.createElement("div");
+    bottom.className = "randombottom";
+    bottom.appendChild(knobRow([flipRate, reorderRate]));
+    const toggles = document.createElement("div");
+    toggles.className = "togglecol";
+    toggles.appendChild(makeToggle("flip sync", o.phaseFlipSync,
+      function (v) { o.phaseFlipSync = v; }));
+    toggles.appendChild(makeToggle("reord sync", o.phaseReorderSync,
+      function (v) { o.phaseReorderSync = v; }));
+    bottom.appendChild(toggles);
+    card.appendChild(bottom);
+    return card;
+  }
+
+  function syncSection(o) {
+    const on = makeToggle("on", o.syncOn, function (v) { o.syncOn = v; rerender(); });
+    return makeSection("SYNC", "sync", [
+      b(o, "syncRatio", "SYNC RATIO", 0, 16, function (v) { return v.toFixed(2); }, 0.01),
+      b(o, "syncWidth", "FORMANT WIDTH", 0, 99,
+        function (v) { return v === 0 ? "off" : v; }, 1)
+    ], { headExtra: on });
+  }
+
+  function freqEnvSection(o) {
+    const graph = document.createElement("div");
+    graph.className = "envbox";
+    graph.innerHTML = penvSvg(o.freqEnvR, o.freqEnvL.concat([o.freqEnvRell || 0]), 100);
+    const on = makeToggle("on", o.freqEnvOn, function (v) { o.freqEnvOn = v; rerender(); });
+    const rates = [
+      ba(o, "freqEnvR", 0, "R1", 0, 99, function (v) { return v; }, 1),
+      ba(o, "freqEnvR", 1, "R2", 0, 99, function (v) { return v; }, 1),
+      ba(o, "freqEnvR", 2, "R3", 0, 99, function (v) { return v; }, 1),
+      ba(o, "freqEnvR", 3, "rr", 0, 99, function (v) { return v; }, 1)
+    ];
+    const levelFmt = function (v) {
+      return o.fixed ? Math.round((v - 0.5) / 15.5 * 20000) + "Hz"
+                     : v.toFixed(2);
+    };
+    const levels = [
+      ba(o, "freqEnvL", 0, "L1", 0.5, 16, levelFmt, 0.01),
+      ba(o, "freqEnvL", 1, "L2", 0.5, 16, levelFmt, 0.01),
+      ba(o, "freqEnvL", 2, "L3", 0.5, 16, levelFmt, 0.01),
+      ba(o, "freqEnvL", 3, "rl", 0.5, 16, levelFmt, 0.01)
+    ];
+    const card = makeSection("FREQ ENV", "freqenv", rates.concat(levels), {
+      before: graph, headExtra: on, rows: [rates, levels]
+    });
+    const foot = document.createElement("div");
+    foot.className = "inline";
+    const ml = document.createElement("span");
+    ml.className = "lbl"; ml.textContent = "MODE";
+    foot.append(ml, makeSelect(ENV_MODES_MOD, o.freqEnvMode,
+      function (v) { o.freqEnvMode = v; }));
+    card.appendChild(foot);
+    return card;
   }
 
   function fadeFmt(v) {
@@ -2334,8 +2443,8 @@
       ba(o, "phaseEnvL", 1, "L2", -100, 100, bipFmt, 1),
       ba(o, "phaseEnvL", 2, "L3", -100, 100, bipFmt, 1)
     ];
-    const rel = ba(o, "phaseEnvR", 3, "REL", 0, 99, function (v) { return v; }, 1);
-    const rell = b(o, "phaseEnvRell", "REL LEVEL", -100, 100, bipFmt, 1);
+    const rel = ba(o, "phaseEnvR", 3, "rr", 0, 99, function (v) { return v; }, 1);
+    const rell = b(o, "phaseEnvRell", "rl", -100, 100, bipFmt, 1);
     const card = makeSection("PHASE ENV", "phaseenv", rates.concat(levels, [rel, rell]), {
       before: graph, headExtra: on, rows: [rates, levels]
     });
@@ -2347,22 +2456,81 @@
       knobFor(rel),
       knobFor(rell),
       ml,
-      makeSelect(["release", "hold", "loop", "loop 2"], o.phaseEnvMode, function (v) { o.phaseEnvMode = v; })
+      makeSelect(ENV_MODES_MOD, o.phaseEnvMode, function (v) { o.phaseEnvMode = v; })
     );
     card.appendChild(foot);
     return card;
   }
 
-  function viewOpPhaseMap() {
+  function viewOpPhase() {
     const wrap = document.createElement("div");
     wrap.className = "ops-grid phasemap-grid";
     OPS.forEach(function (o) {
-      const col = opShell(o, 0, false);
+      const col = opShell(o, 0);
       col.classList.add("phasecol");
+      col.appendChild(oscSection(o));
       col.appendChild(phaseMapCard(o));
-      col.appendChild(phaseSection(o));
-      col.appendChild(phaseLfoSection(o));
+      col.appendChild(phaseShapeSection(o));
+      col.appendChild(phaseRandomSection(o));
+      wrap.appendChild(col);
+    });
+    return wrap;
+  }
+
+  function viewOpPhaseEnvs() {
+    const wrap = document.createElement("div");
+    wrap.className = "ops-grid";
+    OPS.forEach(function (o) {
+      const col = opShell(o, 0);
+      col.classList.add("phasecol");
+      col.appendChild(oscSection(o));
+      col.appendChild(phaseMapCard(o));
       col.appendChild(phaseEnvSection(o));
+      wrap.appendChild(col);
+    });
+    return wrap;
+  }
+
+  function viewOpPhaseLfos() {
+    const wrap = document.createElement("div");
+    wrap.className = "ops-grid";
+    OPS.forEach(function (o) {
+      const col = opShell(o, 0);
+      col.classList.add("phasecol");
+      col.appendChild(oscSection(o));
+      col.appendChild(phaseMapCard(o));
+      col.appendChild(phaseLfoSection(o));
+      wrap.appendChild(col);
+    });
+    return wrap;
+  }
+
+  function viewOpSync() {
+    const wrap = document.createElement("div");
+    wrap.className = "ops-grid";
+    OPS.forEach(function (o) {
+      const col = opShell(o, 0);
+      col.classList.add("phasecol");
+      col.appendChild(oscSection(o));
+      col.appendChild(syncSection(o));
+      col.appendChild(lfoSection("FREQ LFO", "dlfo", o, "detuneLfoRate",
+        "detuneLfoDepth", "detuneLfoWave", "detuneLfoMode", -12, 12,
+        function (v) { return (v > 0 ? "+" : "") + v.toFixed(2) + "st"; }, 0.01));
+      col.appendChild(freqEnvSection(o));
+      wrap.appendChild(col);
+    });
+    return wrap;
+  }
+
+  function viewOpSpectraPage(a) {
+    const wrap = document.createElement("div");
+    wrap.className = "ops-grid";
+    OPS.forEach(function (o, i) {
+      const col = opShell(o, i);
+      col.classList.add("speccol");
+      col.appendChild(oscSection(o));
+      col.appendChild(specCard(o, a ? "specA" : "specB",
+        a ? "specB" : "specA", a ? "SPECTRUM A" : "SPECTRUM B"));
       wrap.appendChild(col);
     });
     return wrap;
@@ -2392,9 +2560,6 @@
         function (v) { return (v > 0 ? "+" : "") + v; }, 1));
       col.appendChild(lfoSection("FB LFO", "fblfo", o, "fbLfoRate",
         "fbLfoDepth", "fbLfoWave", "fbLfoMode", -100, 100, bipFmt, 1));
-      col.appendChild(lfoSection("DETUNE LFO", "dlfo", o, "detuneLfoRate",
-        "detuneLfoDepth", "detuneLfoWave", "detuneLfoMode", -12, 12,
-        function (v) { return (v > 0 ? "+" : "") + v.toFixed(2) + "st"; }, 0.01));
       wrap.appendChild(col);
     });
     return wrap;
@@ -2406,7 +2571,7 @@
     OPS.forEach(function (o, i) {
       const col = opShell(o, i);
       col.classList.add("speccol");
-      col.appendChild(oscSection(o, true));
+      col.appendChild(oscSection(o));
       col.appendChild(specCard(o, "specA", "specB", "SPECTRUM A"));
       col.appendChild(specCard(o, "specB", "specA", "SPECTRUM B"));
       wrap.appendChild(col);
@@ -2420,7 +2585,7 @@
     OPS.forEach(function (o, i) {
       const col = opShell(o, i, false);
       col.classList.add("speccol");
-      col.appendChild(oscSection(o, true));
+      col.appendChild(oscSection(o));
       col.appendChild(specVisual(o));
       col.appendChild(morphEnvSection(o));
       col.appendChild(morphLfoSection(o));
@@ -2784,14 +2949,18 @@
 
   /* ---------------- tabs ---------------- */
   const TABS = [
-    { id: "patch", label: "patch settings", view: viewPatch },
+    { id: "patch", label: "multi", view: viewPatch },
     { id: "macros", label: "macros", view: viewMacros },
-    { id: "partfx", label: "part params", view: viewFxMod },
+    { id: "partfx", label: "part mod", view: viewFxMod },
     { id: "ops", label: "op envs", view: viewOps },
     { id: "oplfo", label: "op lfos", view: viewOperatorLfos },
-    { id: "phasemap", label: "op phasemap", view: viewOpPhaseMap },
-    { id: "opspec", label: "operator spectra", view: viewOpSpectra },
-    { id: "opspecmod", label: "op spectra mod", view: viewOpSpectraMod }
+    { id: "phase", label: "op phase", view: viewOpPhase },
+    { id: "phaseenv", label: "op phase envs", view: viewOpPhaseEnvs },
+    { id: "phaselfo", label: "op phase lfos", view: viewOpPhaseLfos },
+    { id: "sync", label: "op sync", view: viewOpSync },
+    { id: "speca", label: "op spectra a", view: function () { return viewOpSpectraPage(true); } },
+    { id: "specb", label: "op spectra b", view: function () { return viewOpSpectraPage(false); } },
+    { id: "specmod", label: "op spectra mod", view: viewOpSpectraMod }
   ];
   const body = document.getElementById("body");
   const tabsEl = document.getElementById("tabs");

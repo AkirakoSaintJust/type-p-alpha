@@ -578,7 +578,10 @@ void ParamKnob::paint(juce::Graphics&) {}
 
 void ParamKnob::updateValueText()
 {
-    if (spec_ != nullptr) {
+    if (valueFormatter_) {
+        value_.setText(valueFormatter_(slider_.getValue()),
+                       juce::dontSendNotification);
+    } else if (spec_ != nullptr) {
         value_.setText(formatParamValue(*spec_, slider_.getValue()),
                        juce::dontSendNotification);
     } else if (auto* parameter = state_.getParameter(paramID_)) {
@@ -588,6 +591,12 @@ void ParamKnob::updateValueText()
                        juce::dontSendNotification);
     }
     refreshValueDisplay();
+}
+
+void ParamKnob::setValueFormatter(std::function<juce::String(double)> formatter)
+{
+    valueFormatter_ = std::move(formatter);
+    updateValueText();
 }
 
 void ParamKnob::refreshValueDisplay()
@@ -875,20 +884,20 @@ void P1TabBar::resized()
             continue;
         naturalWidth += static_cast<int>(
             std::ceil(textWidth(displayFont(tokens::textTab), tab->getButtonText()))) +
-            32;
+            18;
     }
 
-    /* The eight-tab editor is wider than a half-size window. Keep the full
+    /* The twelve-tab editor is wider than a half-size window. Keep the full
      * labels when they fit, otherwise use the same tab order with compact
      * labels and equal widths so no label runs into its neighbour. */
-    static constexpr const char* compactLabels[8] = {
-        "patch", "params", "op envs", "op lfos", "phase", "spec a", "spec b",
-        "spec mod"};
+    static constexpr const char* compactLabels[12] = {
+        "multi", "macros", "part mod", "op envs", "op lfos", "op phase",
+        "phase env", "phase lfo", "op sync", "spec a", "spec b", "spec mod"};
     const auto* top = getTopLevelComponent();
     const int visibleWidth =
         top != nullptr && top != this ? top->getWidth() : getWidth();
     const bool compact =
-        count == 8 && (forcedCompact_ || naturalWidth > visibleWidth);
+        count == 12 && (forcedCompact_ || naturalWidth > visibleWidth);
 
     int x = 0;
     for (int i = 0; i < count; ++i) {
@@ -903,7 +912,7 @@ void P1TabBar::resized()
         const int width = compact
             ? (i == count - 1 ? getWidth() - x : getWidth() / count)
             : static_cast<int>(std::ceil(textWidth(
-                  displayFont(tokens::textTab), tab->getButtonText()))) + 32;
+                  displayFont(tokens::textTab), tab->getButtonText()))) + 18;
         tab->setBounds(x, 0, width, getHeight());
         x += width;
     }
@@ -1692,13 +1701,33 @@ void P1Envelope::paint(juce::Graphics& g)
             lineTo(x + weight[4] * scale, levelY(releaseTarget));
         } else if (loop) {
             const float bx = x;
-            lineTo(x + loopWidth * 0.5f, levelY(stageLevels[0]));
+            const bool three = mode == 4 || mode == 7;
+            const float step = three ? loopWidth * 0.25f
+                                     : loopWidth * 0.5f;
+            lineTo(x + step, levelY(stageLevels[0]));
             boundary(bx);
-            boundary(x);
-            lineTo(x + loopWidth * 0.5f, levelY(stageLevels[1]));
+            if (three) {
+                lineTo(x + step, levelY(99.0));
+                lineTo(x + step, levelY(stageLevels[0]));
+            }
+            lineTo(x + step, levelY(stageLevels[1]));
             boundary(x);
             loopArrow(bx, x);
-            lineTo(x + weight[4] * scale, levelY(releaseTarget));
+            if (mode >= 5) {
+                juce::Path fade;
+                fade.startNewSubPath(x, y);
+                fade.lineTo(x + weight[4] * scale, levelY(releaseTarget));
+                const float dashes[] = {3.0f, 2.0f};
+                g.setColour(colour_);
+                juce::Path stroked;
+                juce::PathStrokeType(1.4f).createDashedStroke(
+                    stroked, fade, dashes, 2);
+                g.fillPath(stroked);
+                x += weight[4] * scale;
+                y = levelY(releaseTarget);
+            } else {
+                lineTo(x + weight[4] * scale, levelY(releaseTarget));
+            }
         }
     } else {
         lineTo(x + weight[0] * scale, levelY(stageLevels[0]));
@@ -1714,13 +1743,36 @@ void P1Envelope::paint(juce::Graphics& g)
             lineTo(x + weight[3] * scale, levelY(stageLevels[3]));
         } else if (loop) {
             const float bx = x;
-            lineTo(x + loopWidth * 0.5f, levelY(stageLevels[1]));
-            boundary(bx);
-            boundary(x);
-            lineTo(x + loopWidth * 0.5f, levelY(stageLevels[2]));
+            const bool three = mode == 4 || mode == 7;
+            const float step = three ? loopWidth * 0.25f
+                                     : loopWidth * 0.5f;
+            if (three) {
+                lineTo(x + step, levelY(stageLevels[1]));
+                boundary(bx);
+                lineTo(x + step, levelY(stageLevels[0]));
+                lineTo(x + step, levelY(stageLevels[1]));
+            } else {
+                lineTo(x + step, levelY(stageLevels[1]));
+                boundary(bx);
+            }
+            lineTo(x + step, levelY(stageLevels[2]));
             boundary(x);
             loopArrow(bx, x);
-            lineTo(x + weight[3] * scale, levelY(stageLevels[3]));
+            if (mode >= 5) {
+                juce::Path fade;
+                fade.startNewSubPath(x, y);
+                fade.lineTo(x + weight[3] * scale, levelY(stageLevels[3]));
+                const float dashes[] = {3.0f, 2.0f};
+                g.setColour(colour_);
+                juce::Path stroked;
+                juce::PathStrokeType(1.4f).createDashedStroke(
+                    stroked, fade, dashes, 2);
+                g.fillPath(stroked);
+                x += weight[3] * scale;
+                y = levelY(stageLevels[3]);
+            } else {
+                lineTo(x + weight[3] * scale, levelY(stageLevels[3]));
+            }
         }
     }
 

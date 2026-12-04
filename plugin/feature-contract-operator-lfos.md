@@ -13,8 +13,8 @@ the per-operator split, the three LFO families and their evidence.
 - **Owner / date:** P1Onken, 2026-11-12.
 - **Disposition:** complete, with the engine, the two pages, the tests and the Linux
   goldens in. The oscillator is on the op envs page, and the op lfos page carries
-  a compact oscillator card above the three tall LFO cards, with no scope or
-  spectro pair. Each LFO card has an on/off switch in its header and the tempo
+  a compact oscillator card above the amplitude and feedback LFO cards, with no
+  scope or spectro pair. The frequency LFO now sits on the op sync page. Each LFO card has an on/off switch in its header and the tempo
   sync switch in its bottom row, and it swaps its rate knob for a division knob.
   The factory patch starts every LFO off, so a new instance is silent until a
   card is switched on; records saved before the switches existed load with them
@@ -46,7 +46,7 @@ the per-operator split, the three LFO families and their evidence.
   node is a control-rate body of an existing shape.
 - **Persistence/version impact:** the per-operator split moved the envelope and LFO
   parameters into each operator. At this slice the manifest was 1,744 parameters and
-  the part block was 865. The current totals are 2,243 parameters and a 1,089-value
+  the part block was 865. The current totals are 2,355 parameters and a 1,145-value
   part block. Version 20 appended the fixed, sync and phase-clock rows; version 22
   appended the 21 LFO on/off rows. The preset chain maps older records onto the
   current block, so a pre-change library loads with defaults for the added tail. The fade pairs add an
@@ -105,7 +105,7 @@ pitch = p1_clamp(pitch_shared + dlfo, -32768, 32767)
 
 The `fm_op` macro owns one `mod_env` for the feedback envelope, one `lfo` for each
 new family, and a `csum` for the pitch pair. The feedback envelope uses the `mod_env`
-signed Q15 levels, three rates, a release rate and level, and the four modes, and the `fb_tap` node gains the `lfo` input, sums both control inputs with the
+signed Q15 levels, three rates, a release rate and level, and the eight modes, and the `fb_tap` node gains the `lfo` input, sums both control inputs with the
 signed base, and uses the sign of that sum for the family. The bipolar `lfo` mode uses
 the signed depth, so a negative depth inverts the phase, and at depth 0 each LFO
 outputs 0 whilst a flat envelope outputs 0, so the existing render stays exact.

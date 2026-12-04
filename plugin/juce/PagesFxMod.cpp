@@ -79,7 +79,7 @@ public:
                    params::filterCutoff(part), 99.0 / 55296.0),
           on_(editor.state(), params::filterEnvOn(part), "on"),
           mode_(editor.state(), params::filterEnvMode(part),
-                {"sustain off", "sustain on", "loop 1", "loop 2"}),
+                envelopeModes(false)),
           to_(std::move(toLabel), true)
     {
         addAndMakeVisible(envView_);
@@ -243,7 +243,7 @@ public:
                    EnvelopeShape::bipolar, params::pitchEnvMode(part_)),
           on_(editor.state(), params::pitchEnvOn(part_), "on"),
           mode_(editor.state(), params::pitchEnvMode(part_),
-                {"sustain off", "sustain on", "loop 1", "loop 2"}),
+                envelopeModes(false)),
           to_(std::move(toLabel), true)
     {
         addAndMakeVisible(envView_);
@@ -324,7 +324,7 @@ public:
                    params::pan(part_)),
           on_(editor.state(), params::panEnvOn(part_), "on"),
           mode_(editor.state(), params::panEnvMode(part_),
-                {"sustain off", "sustain on", "loop 1", "loop 2"}),
+                envelopeModes(false)),
           to_(std::move(toLabel), true)
     {
         addAndMakeVisible(envView_);

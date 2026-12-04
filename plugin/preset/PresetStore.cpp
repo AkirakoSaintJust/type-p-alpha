@@ -30,6 +30,10 @@ constexpr int kKeyFollowParamsPerPart = 3;
  * pairs per operator. The block is appended after every earlier part parameter,
  * so a version 19 record only gains default slots at the end. */
 constexpr std::size_t kV20AppendParamsPerPart = 74;
+/* Version 23 appends the per-operator sync block, the frequency envelope block
+ * and the phase random switch after the version 22 rows. A version 22 record is
+ * therefore one block shorter. */
+constexpr std::size_t kV23AppendParamsPerPart = 56;
 /* Version 22 appends one on/off switch for each LFO after the version 20
  * rows. A version 19 record is therefore both blocks shorter. */
 constexpr std::size_t kV22AppendParamsPerPart = 21;
@@ -579,8 +583,9 @@ bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)
         (static_cast<std::size_t>(multiSize) != currentMultiSize &&
          static_cast<std::size_t>(multiSize) != oldMultiSize))
         return false;
-    if (offset + multiSize != size)
+    if (offset + multiSize != size) {
         return false;
+    }
     const auto* multiData = data + offset;
     PresetStore staging(partParamCount_, partCount_, defaults_);
     staging.setOperatorEnvelopeIndices(opEnvWarm_);
@@ -590,8 +595,9 @@ bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)
     staging.setLfoFadeIndices(fadeBases_);
     staging.setInsertionIndices(algorithmIndex_, waveIndices_);
     if (!staging.loadPartBank(partData, partSize) ||
-        !staging.loadMultiBank(multiData, multiSize))
+        !staging.loadMultiBank(multiData, multiSize)) {
         return false;
+    }
     /* A patch must point at two parts that exist in the same file. Reject a
      * library whose multi slots reference an empty part slot rather than loading
      * a patch that cannot make a sound. */
@@ -695,17 +701,19 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
     const auto newRecord = partRecordSize();
     out.assign(newRecord * kPartSlots, 0xFF);
     const auto target = static_cast<std::size_t>(partParamCount_);
-    const auto v22Base = target - kV22AppendParamsPerPart;
+    const auto v23Base = target - kV23AppendParamsPerPart;
+    const auto v22Base = v23Base - kV22AppendParamsPerPart;
     const auto appendedDefault = [&](std::size_t i) {
         /* A record that predates the version 22 switches had every LFO
          * running, so its appended switches start on even though the factory
          * default is now off. */
-        if (i >= v22Base)
+        if (i >= v22Base && i < v23Base)
             return int32_t{1};
         return i < defaults_.size() ? defaults_[i] : int32_t{0};
     };
     constexpr auto kAfterV19Append =
-        kV20AppendParamsPerPart + kV22AppendParamsPerPart;
+        kV20AppendParamsPerPart + kV22AppendParamsPerPart +
+        kV23AppendParamsPerPart;
     const auto v19Count = target >= kAfterV19Append
                               ? target - kAfterV19Append
                               : target;
@@ -797,8 +805,9 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
             continue;
         char name[PRESET_NAME_LEN] = {};
         std::vector<int32_t> params(static_cast<std::size_t>(oldCount));
-        if (!preset_part_unpack(raw, oldCount, name, params.data()))
+        if (!preset_part_unpack(raw, oldCount, name, params.data())) {
             return false;
+        }
         if (remapOperators) {
             grown.assign(v12Count, 0);
             inOperatorEnvelope.assign(v12Count, 0);
@@ -808,8 +817,9 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
                 if (start < 0 ||
                     static_cast<std::size_t>(start) + 8u > v12Count ||
                     oldStart < 0 ||
-                    static_cast<std::size_t>(oldStart) + 7u > params.size())
+                    static_cast<std::size_t>(oldStart) + 7u > params.size()) {
                     return false;
+                }
                 /* warm, surge, d1r, d1l, d2r, d2l, rel, mode from the old
                  * r1, r2, r3, r4, l1, l2, l3 block. */
                 grown[static_cast<std::size_t>(start)] = 0;
@@ -902,8 +912,9 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
                             const int oldBase = i - shift;
                             if (oldBase < 0 ||
                                 static_cast<std::size_t>(oldBase) + 9u >
-                                    grown.size())
+                                    grown.size()) {
                                 return false;
+                            }
                             remapOffsetBlock(grown, oldBase, expanded, i);
                             i += 9;
                             ++shift;
@@ -945,8 +956,9 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
                             static_cast<std::size_t>(block.oldBase) + 7u >
                                 grown.size() ||
                             static_cast<std::size_t>(block.depthBase) >=
-                                grown.size())
+                                grown.size()) {
                             return false;
+                        }
                         remapAbsSpecBlock(grown, block.oldBase, block.depthBase,
                                           expanded, i);
                         i += 10;

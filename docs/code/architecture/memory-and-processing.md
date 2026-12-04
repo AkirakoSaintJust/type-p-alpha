@@ -39,7 +39,7 @@ It never shares memory with the audio callback.
 
 ## The generated state
 
-`engine/gen/dsp.h` declares one struct. Its size is **497,312 bytes** on the
+`engine/gen/dsp.h` declares one struct. Its size is **507,168 bytes** on the
 built Linux target (485.66 KiB). The field order is fixed by the generator and is
 part of the ABI between the generated code and the engine API. The state starts
 with per-voice parameter and node fields, then adds the part-level routing and
@@ -131,7 +131,7 @@ The note-on, note-off and render paths are in
 
 ## Parameter storage
 
-The manifest has 2,243 parameters. The generated `type_p_alpha_dsp_params`
+The manifest has 2,355 parameters. The generated `type_p_alpha_dsp_params`
 table stores `id`, `name`, `min`, `max`, `def`, `curve`, `rate`, `display` and
 the automatable and modulatable flags. The generated `type_p_alpha_slots` table
 stores each parameter's byte offset in the state and an optional part index:
@@ -310,7 +310,7 @@ window before the next chunk overwrites the tap state.
 
 `paramValues_` is an array of atomic pointers into the APVTS, one per manifest
 parameter. `lastParams_` holds the last value sent to the engine. `syncParams`
-walks all 2,243 entries, rounds the atomic float to an integer, clamps to the
+walks all 2,355 entries, rounds the atomic float to an integer, clamps to the
 manifest range, and calls `engine_.setParam` only when the value changed:
 
 ```cpp
@@ -345,7 +345,7 @@ writes the base value exactly, which is why the at-rest tests are bit-exact.
 The audio thread does no allocation in the steady state. The allocations happen
 in the constructor and in `prepareToPlay`:
 
-- `Engine` allocates the 497,312-byte state once.
+- `Engine` allocates the 507,168-byte state once.
 - `RateBridge::prepare` resizes the ring and the 128 by 1,024 kernel.
 - `directBuffer_` is 32 stereo frames.
 - `scheduled_` reserves twice the host block size plus 16.

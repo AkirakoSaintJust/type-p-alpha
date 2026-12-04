@@ -5,7 +5,7 @@
 - **Feature:** Place each part in the stereo field with a constant-power pan and a
   three-stage absolute pan envelope, both per part.
 - **Brief section:** the part card in [`../design/README.md`](../design/README.md)
-  and the part params page.
+  and the part mod page.
 - **Owner / date:** P1Onken, 2026-11-20.
 - **Disposition:** complete. The Linux suite passes 15 of 15 with the slider, the
   card and the version 12 pan remap, and the full CI matrix is green.
@@ -13,7 +13,7 @@
 ## Player outcome
 
 - **New player action:** each part card gains a `pan` slider under the level
-  slider, from -100 to 100 with centre at 0. The part params page gains a pan
+  slider, from -100 to 100 with centre at 0. The part mod page gains a pan
   envelope card with an on switch, three rates, three levels, a release rate and
   level, a mode and the envelope graph.
 - **Sound and behaviour:** the parts are summed into left and right buses rather
@@ -37,7 +37,7 @@
   later changed the fourth level and depth into a release level and a mode, which is
   the version 12 pan remap. At this slice the manifest was 1,744 parameters with an
   865 part block, `PRESET_VERSION` 15 and state version 13. The current totals are
-  2,243 parameters, a 1,089-value part block, `PRESET_VERSION` 19 and state version 15.
+  2,355 parameters, a 1,145-value part block, `PRESET_VERSION` 19 and state version 15.
   Old libraries are remapped, not rejected.
 - **MIDI/clock impact:** none. Pan is a parameter and a control-rate envelope.
 

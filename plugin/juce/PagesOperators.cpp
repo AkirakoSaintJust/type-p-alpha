@@ -17,34 +17,6 @@ bool isCarrier(int algorithm, int op)
     return mask[static_cast<std::size_t>(juce::jlimit(0, 3, op))] != 0;
 }
 
-juce::String frequencyText(double hz)
-{
-    if (hz <= 0.0)
-        return "0Hz";
-    if (hz < 100.0)
-        return juce::String(hz, 1) + "Hz";
-    if (hz < 1000.0)
-        return juce::String(juce::roundToInt(hz)) + "Hz";
-    return juce::String(hz / 1000.0, 2) + "kHz";
-}
-
-/* The absolute ratio or fixed frequency at the frequency LFO's depth extreme.
- * The depth is Q15 semitones, so 32768 is one octave and 131072 is four. */
-juce::String frequencyLfoAbsolute(PluginEditor& editor, int op, int part)
-{
-    const double semitones =
-        getParam(editor, params::opDetuneLfoDepth(op, part)) * 12.0 / 32768.0;
-    const double scale = std::pow(2.0, semitones / 12.0);
-    if (getParam(editor, params::opFixed(op, part)) > 0.5)
-        return frequencyText(
-            getParam(editor, params::opFixedHz(op, part)) * scale);
-    const double detune = getParam(editor, params::opDetune(op, part));
-    const double tuned = scale * std::pow(2.0, detune / 1200.0);
-    const double ratio =
-        getParam(editor, params::opRatio(op, part)) / 65536.0 * tuned;
-    return "x" + juce::String(ratio, ratio < 1.0 ? 3 : 2);
-}
-
 class OpColumn : public juce::Component {
 public:
     OpColumn(PluginEditor& editor, int op, std::function<void(int)> onCopy,
@@ -165,26 +137,12 @@ public:
                        params::opFeedbackLfoMode(op, part_),
                        params::opFeedbackLfoRateFade(op, part_),
                        params::opFeedbackLfoDepthFade(op, part_), op, part_,
-                       PluginEditor::OperatorSection::feedbackLfo),
-          detuneLfo_(editor, "freq lfo", params::opDetuneLfoRate(op, part_),
-                     params::opLfoField(op, "dlfo", "on", part_),
-                     params::opLfoField(op, "dlfo", "sync", part_),
-                     params::opLfoField(op, "dlfo", "division", part_),
-                     params::opDetuneLfoDepth(op, part_),
-                     params::opDetuneLfoWave(op, part_),
-                     params::opDetuneLfoMode(op, part_),
-                     params::opDetuneLfoRateFade(op, part_),
-                     params::opDetuneLfoDepthFade(op, part_), op, part_,
-                     PluginEditor::OperatorSection::detuneLfo)
+                       PluginEditor::OperatorSection::feedbackLfo)
     {
         addAndMakeVisible(header_);
         addAndMakeVisible(osc_);
         addAndMakeVisible(ampLfo_);
         addAndMakeVisible(feedbackLfo_);
-        addAndMakeVisible(detuneLfo_);
-        detuneLfo_.setAbsoluteReadout([&ed = editor, op, part = part_] {
-            return frequencyLfoAbsolute(ed, op, part);
-        });
     }
 
     void resized() override
@@ -193,12 +151,10 @@ public:
         header_.setBounds(area.removeFromTop(24));
         area.removeFromTop(10);
         osc_.setBounds(area.removeFromTop(84));
-        area.removeFromTop(18);
-        ampLfo_.setBounds(area.removeFromTop(165));
-        area.removeFromTop(16);
-        feedbackLfo_.setBounds(area.removeFromTop(165));
-        area.removeFromTop(16);
-        detuneLfo_.setBounds(area.removeFromTop(165));
+        area.removeFromTop(20);
+        ampLfo_.setBounds(area.removeFromTop(200));
+        area.removeFromTop(20);
+        feedbackLfo_.setBounds(area.removeFromTop(200));
     }
 
     void paint(juce::Graphics& g) override
@@ -218,7 +174,6 @@ public:
         header_.tick();
         ampLfo_.tick();
         feedbackLfo_.tick();
-        detuneLfo_.tick();
         repaint();
     }
 
@@ -230,7 +185,6 @@ private:
     OscillatorMiniCard osc_;
     LfoCard ampLfo_;
     LfoCard feedbackLfo_;
-    LfoCard detuneLfo_;
 };
 
 class OperatorsPage : public PageBase {

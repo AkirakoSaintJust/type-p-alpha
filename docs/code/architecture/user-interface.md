@@ -52,15 +52,18 @@ first attaches.
 
 | Index | Page | Factory |
 | ---: | --- | --- |
-| 0 | patch settings | `makePatchPage` |
+| 0 | multi | `makePatchPage` |
 | 1 | macros | `makeMacrosPage` |
-| 2 | part params | `makeFxModPage` |
+| 2 | part mod | `makeFxModPage` |
 | 3 | op envs | `makeOperatorsPage` |
 | 4 | op lfos | `makeOperatorLfosPage` |
-| 5 | op phasemap | `makePhaseMapPage` |
-| 6 | op spectra a | `makeOperatorSpectraPage(editor, true)` |
-| 7 | op spectra b | `makeOperatorSpectraPage(editor, false)` |
-| 8 | op spectra mod | `makeOperatorSpectraModPage` |
+| 5 | op phase | `makePhaseMapPage` |
+| 6 | op phase envs | `makePhaseEnvelopePage` |
+| 7 | op phase lfos | `makePhaseLfoPage` |
+| 8 | op sync | `makeSyncPage` |
+| 9 | op spectra a | `makeOperatorSpectraPage(editor, true)` |
+| 10 | op spectra b | `makeOperatorSpectraPage(editor, false)` |
+| 11 | op spectra mod | `makeOperatorSpectraModPage` |
 
 `buildPage` destroys the old page and creates the new one, then sets it to
 `(17, 255, 1206, 685)`. The header is `(1, 1, 1238, 159)`, the toolbar is
@@ -181,7 +184,7 @@ The stored value is not overwritten.
 
 ## The pages
 
-### Patch settings
+### Multi
 
 `PatchPage` has two `PartCard`s and one `VoiceMode` block. A part card has a
 header with rename, copy, paste and mute, seven knobs (MIDI channel, keyzone
@@ -211,7 +214,7 @@ row names, the member pool, the member offsets, the role and the carrier masks.
 The editor uses the same table as the processor, so a target cannot drift between
 the UI and the audio path.
 
-### Part params
+### Part mod
 
 `FxModPage` has the filter, filter envelope, pitch LFO, pitch envelope, pan
 envelope, key follow, velocity follow and ring modulation. Each card is a
