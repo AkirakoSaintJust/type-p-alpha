@@ -17,6 +17,8 @@ cd "$(dirname "$0")/.."
 
 CC=${CC:-clang}
 CXX=${CXX:-clang++}
+PATCH=${PATCH:-0}
+FORMANT=${FORMANT:-1760}
 BUILD=experiment/build
 GEN=experiment/generated
 
@@ -38,11 +40,12 @@ for cfg in "48000 engine/gen" "96000 experiment/gen96" "192000 experiment/gen192
         -c "$src/type_p_alpha_dsp.c" -o "$BUILD/dsp_$rate.o"
     "$CC" -std=c11 -O3 -I"$src" -I"$GEN" -Iengine/hal -Iengine/runtime \
         -c "$src/tables.c" -o "$BUILD/tables_$rate.o"
-    "$CXX" -std=c++20 -O3 -DP1_BENCH_RATE="$rate" \
+    "$CXX" -std=c++20 -O3 -DP1_BENCH_RATE="$rate" -DP1_BENCH_PATCH="$PATCH" \
+        -DP1_BENCH_STATIC_HZ="$FORMANT" \
         -I"$src" -I"$GEN" -Iengine/hal -Iengine/runtime \
         -c experiment/hires_bench.cpp -o "$BUILD/bench_$rate.o"
     "$CXX" "$BUILD/bench_$rate.o" "$BUILD/dsp_$rate.o" \
         "$BUILD/tables_$rate.o" -o "$BUILD/bench_$rate"
-    echo "=== $rate Hz core ==="
+    echo "=== $rate Hz core (patch $PATCH, formant $FORMANT Hz) ==="
     "$BUILD/bench_$rate"
 done

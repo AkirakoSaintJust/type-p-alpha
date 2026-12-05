@@ -27,8 +27,10 @@ that depend on the sample rate:
 - `P1_SAMPLE_RATE` (96000/192000) and `P1_RATE_MULT` (2/4);
 - `CONTROL_BLOCK` 64/128, so the control-tick *duration* stays `32/48000 s`
   and the envelope-rate table remains valid;
-- `note_inc_c9` returns scaled by `P1_RATE_MULT`, and `p1_hz_to_inc` divides by
-  `P1_SAMPLE_RATE`;
+- `note_inc_c9` returns the 48 kHz increment **divided** by `P1_RATE_MULT`, and
+  `p1_hz_to_inc` divides by `P1_SAMPLE_RATE`. A phase increment is
+  `f / rate * 2^32`, so keeping the period when the rate doubles means halving
+  the increment, not doubling it;
 - the VCF one-pole table is regenerated for the new rate;
 - the tempo-sync divisor becomes `60 * P1_SAMPLE_RATE`;
 - the render loop advances by `CONTROL_BLOCK`, and the per-block accumulator
@@ -72,14 +74,39 @@ Linux/macOS with clang and python3:
 sh experiment/build_hires_bench.sh
 ```
 
-Each line is one core:
+Set `PATCH` to choose the test:
+
+| `PATCH` | Patch |
+| ---: | --- |
+| 0 (default) | Fixed 10 kHz FM pair (the bright, rate-invariant sideband test). |
+| 1 | C4 held note, 1x hard-synced sine, fixed formant swept 1760 → 220 Hz by the frequency envelope. |
+| 2 | Same held hard-synced sine with a static formant; set `FORMANT` to the formant in Hz. |
+
+```sh
+docker run --rm -e PATCH=1 -v "${PWD}:/work" -w /work \
+    type-p-alpha-build:ci sh experiment/build_hires_bench.sh
+
+docker run --rm -e PATCH=2 -e FORMANT=880 -v "${PWD}:/work" -w /work \
+    type-p-alpha-build:ci sh experiment/build_hires_bench.sh
+```
+
+Each line is one core. Patch 0:
 
 ```
 rate=<core rate> ratio=<core / 48k> control=<block> core=<frames> out=<frames>
 engine_s=<render time> filter_s=<decimation time> rtf=<speedup over real time>
-fund=<10 kHz magnitude> alias=<18 kHz magnitude> alias2=<2 kHz magnitude>
+patch=0 fund=<10 kHz magnitude> alias=<18 kHz magnitude> alias2=<2 kHz magnitude>
 rms=<window rms> maxgap=<longest run of exact zero samples>
 ```
+
+Patches 1 and 2 print `harm_db` instead of the fixed alias bins. The held
+hard-sync signal is periodic at C4, so the wanted energy sits on `n * 261.6256
+Hz`; `harm_db` is the off-harmonic power relative to the on-harmonic power.
+Folded partials land between the harmonics, so this is the alias floor. The
+guard band is 30 Hz. For patch 1 the sweep is a slow amplitude modulation and
+slightly broadens each harmonic, so its `harm_db` is a *bound* (it includes
+some legitimate sweep sidebands); patch 2 with a static formant is the clean
+measurement.
 
 `maxgap=0` and `out=96000` mean the 2 s render produced exactly
 `rate * 2` frames and the decimator produced exactly `48000 * 2` frames, with
@@ -130,17 +157,88 @@ Past level ~70 the 96/192 numbers stop improving: the source bandwidth has
 outgrown even the higher Nyquist, and the residual is the filter stopband
 plus numerical noise.
 
+## Sync'd sine with a formant sweep
+
+This is the hard-sync case. One sine operator is held at C4 (MIDI 60,
+261.6256 Hz) with **1x sync** and **fixed** frequency, so the sync timer
+follows the note and the fixed frequency is the formant. The frequency
+envelope sweeps the formant from 1760 Hz down to 220 Hz. The sync reset
+discontinuity is the alias source, and it is much harsher than the FM pair.
+
+### Static formant (clean measurement)
+
+`PATCH=2`, 2 s held note, 0.5 s analysis window, 30 Hz guard band. `harm_db`
+is the off-harmonic floor relative to the on-harmonic energy; for the 96/192
+cores it is a conservative *upper bound*, because the true alias is below the
+measurement floor:
+
+| Formant | 48 kHz | 96 kHz | 192 kHz | 96k improvement |
+| ---: | ---: | ---: | ---: | ---: |
+| 1760 Hz | −27.6 dB | −88.9 dB | −88.9 dB | 61 dB |
+| 880 Hz | −28.5 dB | −83.6 dB | −83.6 dB | 55 dB |
+| 440 Hz | −27.4 dB | −85.5 dB | −85.5 dB | 58 dB |
+| 220 Hz | −28.6 dB | −81.6 dB | −81.6 dB | 53 dB |
+
+The RMS matches across rates to within 0.1% (for example 0.17583 vs 0.17573
+vs 0.17582 at 1760 Hz), so the higher-rate cores are not losing level — the
+48 kHz core is folding the sync harmonics back into the band.
+
+The 96 and 192 kHz columns are identical to the last digit. At 96 kHz the
+first fold starts at 48 kHz, where the 1/f hard-sync harmonic envelope is
+already low; the residual is at the measurement floor (Hann-window leakage
+from nearby harmonics and the FIR stopband), not a real alias. A guard-band
+check confirms it: widening the guard from 30 to 60 Hz drops the 96/192 floor
+from −89 dB to −104 dB while the 48 kHz floor stays around −35 dB. Going to
+192 kHz cannot improve a floor that is already below the measurement.
+
+### Swept formant
+
+`PATCH=1`, the same note but the formant sweeps 1760 → 220 Hz, with windows
+early in the sweep (high formant) and late (low formant):
+
+| Core | RMS | `harm_db` early | `harm_db` late | max gap |
+| --- | ---: | ---: | ---: | ---: |
+| 48 kHz | 0.175866 | −28.9 dB | −28.1 dB | 1 |
+| 96 kHz | 0.175871 | −53.1 dB | −54.2 dB | 0 |
+| 192 kHz | 0.175847 | −53.7 dB | −55.3 dB | 0 |
+
+The swept numbers are a bound, not a pure alias measurement: the sweep is a
+slow amplitude modulation and broadens each harmonic by a few tens of Hz, so
+some legitimate sidebands fall outside the 30 Hz guard. The clean static
+table above shows the true floor. The important point is that the sweep does
+not introduce any extra alias mechanism: the 48 kHz core stays near −28 dB
+and the 96/192 cores stay at least 24 dB below it throughout the sweep, with
+no gaps.
+
+### Note-increment correction
+
+This patch exposed a bug in the first variant generator: it *multiplied* the
+note increment by `P1_RATE_MULT`. A phase increment is `f / rate * 2^32`, so
+at 96 kHz the increment must be **halved** to keep the period. With the
+multiply, the C4 sync ran 4x too fast at 96 kHz and 16x too fast at 192 kHz,
+which made the formant/sync ratio completely different. The generator now
+divides; the static and swept tables above are from the corrected variant.
+The fixed-frequency FM patch was unaffected because it never takes the note
+path.
+
 ## Conclusion
 
 - **Sample continuity:** the 96/192 cores render the exact expected frame
   count, with no zero gaps, including odd render block sizes. The larger
   control block is handled correctly.
-- **Aliasing:** a true 96 kHz core removes the 18 kHz alias by ~44 dB and a
-  192 kHz core by ~49 dB versus the 48 kHz core on a bright, rate-invariant FM
-  patch. The existing 48→96/192 bridge cannot do this, because it only
-  upsamples the already-aliased 48 kHz output.
+- **Aliasing, FM patch:** a true 96 kHz core removes the 18 kHz alias by
+  ~44 dB and a 192 kHz core by ~49 dB versus the 48 kHz core on a bright,
+  rate-invariant FM patch. The existing 48→96/192 bridge cannot do this,
+  because it only upsamples the already-aliased 48 kHz output.
+- **Aliasing, hard sync:** much larger. A 1x-synced sine held at C4 with a
+  fixed formant has a −28 dB non-harmonic floor at 48 kHz and −82 to −89 dB
+  at 96/192 kHz on every static formant from 1760 to 220 Hz (53–61 dB
+  better). 192 kHz adds nothing over 96 kHz here; the 1/f sync spectrum is
+  already below the measurement floor once the first fold moves to 48 kHz.
+  The swept formant keeps the same separation throughout the sweep.
 - **Cost:** roughly 3×/5.4× the render time, plus a small FIR cost. That is
-  the trade-off for a production hi-res mode.
+  the trade-off for a production hi-res mode. The sync case shows where that
+  trade-off pays off most.
 
 This is an offline experiment. It is not wired into the shipping plugin; the
 remaining work is rate-scaling the LFO/phase-clock parameters, scaling the
@@ -153,4 +251,10 @@ The first generated variants only widened the render loop but left the
 `bus[i] = 0` / `bus_r[i] = 0` clears at 32 samples. With a 64/128-sample
 control block the extra taps accumulated stale audio, which showed up as a
 raised noise floor and spurious sidebands. `tools/gen_hires_engine.py` now
-widens those clears too; the numbers above are from the fixed generator.
+widens those clears too.
+
+The first variants also multiplied the note increment by the rate multiple
+instead of dividing it. The fixed-frequency FM patch hides this because it
+never uses the note path; the C4 sync patch exposed it immediately. Both
+fixes are in the generator, and the numbers above are from the corrected
+variants.

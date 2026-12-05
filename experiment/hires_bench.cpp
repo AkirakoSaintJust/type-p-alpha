@@ -51,13 +51,44 @@
 #ifndef P1_BENCH_BLOCK
 #define P1_BENCH_BLOCK CONTROL_BLOCK
 #endif
+// 0 = fixed 10 kHz FM pair (the existing alias test).
+// 1 = C4 held note, 1x hard-synced sine, fixed formant swept 1760 -> 220 Hz
+//     by the operator frequency envelope.
+#ifndef P1_BENCH_PATCH
+#define P1_BENCH_PATCH 0
+#endif
+#ifndef P1_BENCH_NOTE
+#define P1_BENCH_NOTE 60
+#endif
+#ifndef P1_BENCH_SYNC_HZ
+#define P1_BENCH_SYNC_HZ 1760
+#endif
+#ifndef P1_BENCH_NOTE_HZ
+#define P1_BENCH_NOTE_HZ 261.6255653005986
+#endif
+#ifndef P1_BENCH_SWEEP_RATE
+#define P1_BENCH_SWEEP_RATE 50
+#endif
+#ifndef P1_BENCH_STATIC_HZ
+#define P1_BENCH_STATIC_HZ 1760
+#endif
+#ifndef P1_BENCH_GUARD_HZ
+#define P1_BENCH_GUARD_HZ 30.0
+#endif
 
 namespace {
 
 constexpr double kPi = 3.14159265358979323846;
-constexpr double kFundamentalHz = P1_BENCH_FUND_HZ;
-constexpr double kAliasHz = P1_BENCH_ALIAS_HZ;
-constexpr double kSecondAliasHz = P1_BENCH_ALIAS2_HZ;
+[[maybe_unused]] constexpr double kFundamentalHz = P1_BENCH_FUND_HZ;
+[[maybe_unused]] constexpr double kAliasHz = P1_BENCH_ALIAS_HZ;
+[[maybe_unused]] constexpr double kSecondAliasHz = P1_BENCH_ALIAS2_HZ;
+[[maybe_unused]] constexpr double kNoteHz = P1_BENCH_NOTE_HZ;
+
+int hz_to_pos(int hz)
+{
+    return static_cast<int>(std::lround(static_cast<double>(hz) * 65535.0 /
+                                        20000.0));
+}
 
 uint32_t param_id(const char* name)
 {
@@ -80,7 +111,7 @@ void set(type_p_alpha_state* state, const char* name, int32_t value)
         type_p_alpha_dsp_set_param_s(state, id, value);
 }
 
-void set_patch(type_p_alpha_state* state)
+[[maybe_unused]] void set_fm_patch(type_p_alpha_state* state)
 {
     // Algorithm 8 is (O1 -> O2), (O1 -> O3), (O1 -> O4) with O2/O3/O4 as
     // carriers. O1 at the fixed frequency phase-modulates O2, which is also at
@@ -151,6 +182,80 @@ void set_patch(type_p_alpha_state* state)
             set(state, name, 0);
         }
     }
+}
+
+[[maybe_unused]] void set_sync_patch(type_p_alpha_state* state, int fixed_hz, bool sweep)
+{
+    // One sine operator, hard-synced at 1x to the held note. The operator is in
+    // fixed mode, so the sync timer follows the voice fundamental and the fixed
+    // frequency is the formant. The sync reset makes the waveform discontinuous
+    // at every note period, which is the aliasing source. `sweep` enables the
+    // frequency envelope that moves the formant from `fixed_hz` to 220 Hz.
+    set(state, "algorithm.p0", 11);
+    set(state, "op1_waveform", 0);
+    set(state, "op1_ratio", 65536);
+    set(state, "op1_detune", 0);
+    set(state, "op1_level", 99);
+    set(state, "op1_feedback", 0);
+    set(state, "op1_mute", 0);
+    set(state, "op1_fixed", 1);
+    set(state, "op1_fixed_hz", fixed_hz);
+    set(state, "op1_sync_on", 1);
+    set(state, "op1_sync_ratio", 65536); // 1x, the note fundamental
+    set(state, "op1_sync_width", 0);
+    set(state, "op1_freq_env_on", sweep ? 1 : 0);
+    set(state, "op1_freq_env_mode", 0);
+    set(state, "op1_freq_env_r1", P1_BENCH_SWEEP_RATE);
+    set(state, "op1_freq_env_r2", P1_BENCH_SWEEP_RATE);
+    set(state, "op1_freq_env_r3", P1_BENCH_SWEEP_RATE);
+    set(state, "op1_freq_env_l1", hz_to_pos(220));
+    set(state, "op1_freq_env_l2", hz_to_pos(220));
+    set(state, "op1_freq_env_l3", hz_to_pos(220));
+    set(state, "op1_freq_env_relr", 50);
+    set(state, "op1_freq_env_rell", hz_to_pos(220));
+    for (int op = 2; op <= 4; ++op) {
+        char name[32];
+        std::snprintf(name, sizeof(name), "op%d_level", op);
+        set(state, name, 0);
+        std::snprintf(name, sizeof(name), "op%d_mute", op);
+        set(state, name, 1);
+    }
+    set(state, "level.p0", 99);
+    set(state, "filter_on", 0);
+    set(state, "pitch_on", 0);
+    set(state, "op1_trem_on", 0);
+    set(state, "op1_dlfo_on", 0);
+    set(state, "op1_fblfo_on", 0);
+    set(state, "op1_spec_lfo_on", 0);
+    set(state, "op1_phase_lfo_on", 0);
+    set(state, "op1_spec_env_on", 0);
+    set(state, "op1_phase_env_on", 0);
+    set(state, "op1_phase_on", 0);
+    set(state, "op1_phase_random_on", 0);
+    set(state, "op1_trem_depth", 0);
+    set(state, "op1_dlfo_depth", 0);
+    set(state, "op1_fblfo_depth", 0);
+    set(state, "op1_spec_lfo_depth", 0);
+    set(state, "op1_phase_lfo_depth", 0);
+    set(state, "op1.eg.warm", 0);
+    set(state, "attack.p0", 99);
+    set(state, "release.p0", 99);
+    set(state, "op1.eg.d1r", 99);
+    set(state, "op1.eg.d2r", 99);
+    set(state, "op1.eg.d1l", 99);
+    set(state, "op1.eg.d2l", 99);
+    set(state, "op1.eg.mode", 1);
+}
+
+void set_patch(type_p_alpha_state* state)
+{
+#if P1_BENCH_PATCH == 1
+    set_sync_patch(state, P1_BENCH_SYNC_HZ, true);
+#elif P1_BENCH_PATCH == 2
+    set_sync_patch(state, P1_BENCH_STATIC_HZ, false);
+#else
+    set_fm_patch(state);
+#endif
 }
 
 double bessel_i0(double x)
@@ -258,6 +363,94 @@ double rms(const std::vector<double>& x, std::size_t start, std::size_t count)
     return std::sqrt(sum / static_cast<double>(count));
 }
 
+// In-place radix-2 Cooley-Tukey FFT. `n` is a power of two.
+[[maybe_unused]] void fft(std::vector<double>& re, std::vector<double>& im)
+{
+    const std::size_t n = re.size();
+    for (std::size_t i = 1, j = 0; i < n; ++i) {
+        std::size_t bit = n >> 1;
+        for (; j & bit; bit >>= 1)
+            j ^= bit;
+        j ^= bit;
+        if (i < j) {
+            std::swap(re[i], re[j]);
+            std::swap(im[i], im[j]);
+        }
+    }
+    for (std::size_t len = 2; len <= n; len <<= 1) {
+        const double ang = -2.0 * kPi / static_cast<double>(len);
+        const double wlen_r = std::cos(ang);
+        const double wlen_i = std::sin(ang);
+        for (std::size_t i = 0; i < n; i += len) {
+            double wr = 1.0;
+            double wi = 0.0;
+            for (std::size_t j = 0; j < len / 2; ++j) {
+                const double ur = re[i + j];
+                const double ui = im[i + j];
+                const double vr = re[i + j + len / 2] * wr -
+                                  im[i + j + len / 2] * wi;
+                const double vi = re[i + j + len / 2] * wi +
+                                  im[i + j + len / 2] * wr;
+                re[i + j] = ur + vr;
+                im[i + j] = ui + vi;
+                re[i + j + len / 2] = ur - vr;
+                im[i + j + len / 2] = ui - vi;
+                const double nwr = wr * wlen_r - wi * wlen_i;
+                wi = wr * wlen_i + wi * wlen_r;
+                wr = nwr;
+            }
+        }
+    }
+}
+
+struct AliasReport {
+    double alias_db = 0.0;
+    double worst_hz = 0.0;
+    double signal = 0.0;
+    double alias = 0.0;
+};
+
+// Split the spectrum into "near a harmonic of `f0`" and "everything else".
+// The held hard-sync signal is periodic at the note, so the wanted energy sits
+// on n*f0. Folded partials land between the harmonics, so the off-harmonic
+// power is the alias floor. The formant sweep is a slow amplitude modulation,
+// so it stays inside the guard band.
+[[maybe_unused]] AliasReport harmonic_alias(const std::vector<double>& x, std::size_t start,
+                           std::size_t n, double f0, double fs,
+                           double guard_hz)
+{
+    std::vector<double> re(n, 0.0);
+    std::vector<double> im(n, 0.0);
+    for (std::size_t i = 0; i < n; ++i) {
+        const double w =
+            0.5 - 0.5 * std::cos(2.0 * kPi * static_cast<double>(i) /
+                                 static_cast<double>(n - 1));
+        re[i] = x[start + i] * w;
+    }
+    fft(re, im);
+    AliasReport report;
+    double worst = 0.0;
+    for (std::size_t k = 1; k < n / 2; ++k) {
+        const double hz = static_cast<double>(k) * fs / static_cast<double>(n);
+        if (hz < 20.0)
+            continue;
+        const double nearest = std::round(hz / f0) * f0;
+        const double power = re[k] * re[k] + im[k] * im[k];
+        if (std::abs(hz - nearest) <= guard_hz) {
+            report.signal += power;
+        } else {
+            report.alias += power;
+            if (power > worst) {
+                worst = power;
+                report.worst_hz = hz;
+            }
+        }
+    }
+    report.alias_db = 10.0 * std::log10((report.alias + 1.0e-30) /
+                                        (report.signal + 1.0e-30));
+    return report;
+}
+
 } // namespace
 
 int main()
@@ -271,7 +464,7 @@ int main()
     auto state = std::make_unique<type_p_alpha_state>();
     type_p_alpha_dsp_state_init(state.get());
     set_patch(state.get());
-    type_p_alpha_dsp_note_on_ch_s(state.get(), 60, 100, 0);
+    type_p_alpha_dsp_note_on_ch_s(state.get(), P1_BENCH_NOTE, 100, 0);
 
     std::vector<int32_t> core;
     core.reserve(coreSamples);
@@ -304,11 +497,20 @@ int main()
 
 #ifdef P1_BENCH_DEBUG
     {
+        const double fenv_hz =
+            static_cast<double>(state->op1_freqenv_cv_x[0]) *
+            static_cast<double>(kRate) / 4294967296.0;
+        std::fprintf(stderr,
+                     "debug rate=%d fenv=%.1f Hz sync_step=%u ph_step=%u "
+                     "sync_on=%d\n",
+                     kRate, fenv_hz, state->op1_sync_step[0],
+                     state->op1_ph_step[0], state->op1_sync_on[0]);
         const std::size_t coreStart =
             static_cast<std::size_t>(kRate * 0.5);
         const std::size_t coreCount = 16384u;
         std::fprintf(stderr, "debug core rate=%d fund=%.6f\n", kRate,
-                     goertzel(mono, coreStart, coreCount, kFundamentalHz,
+                     goertzel(mono, coreStart, coreCount,
+                              P1_BENCH_PATCH == 1 ? kNoteHz : kFundamentalHz,
                               static_cast<double>(kRate)));
         for (double hz = 0.0; hz < kRate / 2; hz += 500.0) {
             const double m =
@@ -320,6 +522,70 @@ int main()
     }
 #endif
 
+#if P1_BENCH_PATCH >= 1
+    // The held hard-sync signal is periodic at C4, so the wanted energy is on
+    // n*C4 and the off-harmonic power is the alias floor.
+    const std::size_t start =
+        static_cast<std::size_t>(P1_BENCH_PATCH == 1 ? 48000u / 10u
+                                                     : 48000u / 2u);
+    const std::size_t count =
+        static_cast<std::size_t>(P1_BENCH_PATCH == 1 ? 16384u : 32768u);
+    if (start + count > audio.size()) {
+        std::fprintf(stderr, "bench: not enough decimated samples\n");
+        return 1;
+    }
+    const double fundamental =
+        goertzel(audio, start, count, kNoteHz, 48000.0);
+    const AliasReport high =
+        harmonic_alias(audio, start, count, kNoteHz, 48000.0, P1_BENCH_GUARD_HZ);
+    const double rmsValue = rms(audio, start, count);
+
+    std::size_t maxGap = 0;
+    std::size_t run = 0;
+    for (std::size_t i = start; i < start + count; ++i) {
+        if (audio[i] == 0.0) {
+            ++run;
+            maxGap = std::max(maxGap, run);
+        } else {
+            run = 0;
+        }
+    }
+
+    const double totalSeconds = engineSeconds + filterSeconds;
+    const double rtf =
+        audioSeconds / (totalSeconds > 1.0e-9 ? totalSeconds : 1.0e-9);
+
+#if P1_BENCH_PATCH == 1
+    // The first window sits early in the sweep, where the formant is still high
+    // and the sync discontinuity is largest; the second sits later, near the
+    // bottom of the sweep. The sweep's slow amplitude modulation broadens each
+    // harmonic slightly, so this is a non-harmonic-energy bound, not a pure
+    // alias measurement; the static patch (P1_BENCH_PATCH=2) is the clean one.
+    const std::size_t lowStart = static_cast<std::size_t>(48000u * 7u / 10u);
+    if (lowStart + count > audio.size()) {
+        std::fprintf(stderr, "bench: not enough decimated samples\n");
+        return 1;
+    }
+    const AliasReport low =
+        harmonic_alias(audio, lowStart, count, kNoteHz, 48000.0, P1_BENCH_GUARD_HZ);
+    std::printf(
+        "rate=%d ratio=%d control=%d core=%zu out=%zu engine_s=%.6f "
+        "filter_s=%.6f rtf=%.3f patch=1 note=%d fund=%.6f harm_db=%.3f "
+        "harm_worst=%.1f harm_db_low=%.3f harm_worst_low=%.1f rms=%.6f "
+        "maxgap=%zu\n",
+        kRate, kRatio, CONTROL_BLOCK, coreFrames, audio.size(), engineSeconds,
+        filterSeconds, rtf, P1_BENCH_NOTE, fundamental, high.alias_db,
+        high.worst_hz, low.alias_db, low.worst_hz, rmsValue, maxGap);
+#else
+    std::printf(
+        "rate=%d ratio=%d control=%d core=%zu out=%zu engine_s=%.6f "
+        "filter_s=%.6f rtf=%.3f patch=2 note=%d formant=%d fund=%.6f "
+        "harm_db=%.3f harm_worst=%.1f rms=%.6f maxgap=%zu\n",
+        kRate, kRatio, CONTROL_BLOCK, coreFrames, audio.size(), engineSeconds,
+        filterSeconds, rtf, P1_BENCH_NOTE, P1_BENCH_STATIC_HZ, fundamental,
+        high.alias_db, high.worst_hz, rmsValue, maxGap);
+#endif
+#else
     const std::size_t start = static_cast<std::size_t>(48000u * 0.5);
     const std::size_t count = 32768u;
     if (start + count > audio.size()) {
@@ -353,9 +619,10 @@ int main()
 
     std::printf(
         "rate=%d ratio=%d control=%d core=%zu out=%zu engine_s=%.6f "
-        "filter_s=%.6f rtf=%.3f fund=%.6f alias=%.6f alias2=%.6f "
+        "filter_s=%.6f rtf=%.3f patch=0 fund=%.6f alias=%.6f alias2=%.6f "
         "rms=%.6f maxgap=%zu\n",
         kRate, kRatio, CONTROL_BLOCK, coreFrames, audio.size(), engineSeconds,
         filterSeconds, rtf, fundamental, alias, secondAlias, rmsValue, maxGap);
+#endif
     return 0;
 }

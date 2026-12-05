@@ -8,10 +8,12 @@ keeping the control-block *duration* at 32/48000 s (64 or 128 samples). The
 envelope-rate table therefore stays valid, and only the sample-rate-dependent
 pieces change:
 
-- the note increment table and `p1_hz_to_inc` scale by rate/48000,
+- `p1_hz_to_inc` divides by the new rate and the note increment divides by
+  rate/48000 (a phase increment is `f / rate * 2^32`),
 - the VCF one-pole table is regenerated for the new rate,
 - the tempo-sync divisor becomes 60 * rate,
-- the render loop and control block use the larger block.
+- the render loop, control block and per-block accumulator clear use the
+  larger block.
 
 The variant writes to `experiment/gen<rate>` and is intended for the offline
 anti-aliasing benchmark, not for the shipping plugin. Free-running LFO and
@@ -112,7 +114,7 @@ def main() -> int:
     text = text.replace(
         "return note_inc_c9[note % 12u] >> (10u - note / 12u);",
         "return (uint32_t)(((uint64_t)(note_inc_c9[note % 12u] >> "
-        "(10u - note / 12u))) * P1_RATE_MULT);",
+        "(10u - note / 12u))) / P1_RATE_MULT);",
         1,
     )
     text = text.replace("2880000u", "(60u * P1_SAMPLE_RATE)")
