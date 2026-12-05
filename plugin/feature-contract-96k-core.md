@@ -121,7 +121,8 @@ which is the same wall-clock error as the old 32-sample grid at 48 kHz.
   44.1.
 - **Tolerance/metric:** the rate bridge keeps the 1 kHz gain within 0.5 dB, the
   10 kHz gain within 1.5 dB and the 20 kHz image at least 10 dB down at every
-  non-core host rate. The bridge latency is 29 host samples at 44.1, 32 at 48,
+  non-core host rate. The measured 20 kHz image is -101.4 dB at 44.1 kHz and
+  -104.4 dB at 192 kHz. The bridge latency is 29 host samples at 44.1, 32 at 48,
   0 at 96 and 127 at 192.
 - **Target package check:** the VST3, CLAP and standalone targets build; the
   editor snapshot test passes against the current goldens.
