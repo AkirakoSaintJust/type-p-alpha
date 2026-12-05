@@ -100,6 +100,9 @@ public:
     /* Clear the random event settings: flip and reorder at 0, jump at 1, and
      * both event rates at 0. */
     void resetPhaseRandom(int op, int part);
+    /* Keep the frequency envelope levels at the same absolute frequency when
+     * an operator's fixed switch changes, using C4 as the reference note. */
+    void convertFreqEnvelopeForFixed(int op, int part, bool toFixed);
     /* Copy one part fx/mod card from the active part to the other part. */
     void copyPartFxSection(PartFxSection section);
     void initPart(int part);

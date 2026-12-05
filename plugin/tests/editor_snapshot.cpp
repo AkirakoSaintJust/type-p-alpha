@@ -936,6 +936,41 @@ int main(int argc, char** argv)
     }
 
     {
+        /* Changing the fixed switch keeps the frequency envelope levels at the
+         * same absolute frequency at the C4 reference. */
+        auto& params = processor.parameters();
+        auto expect = [&](bool cond, const char* name) {
+            if (!cond) {
+                std::printf("editor snapshot: %s\n", name);
+                ok = false;
+            }
+        };
+        auto set = [&params](const juce::String& id, float value) {
+            if (auto* parameter = params.getParameter(id))
+                parameter->setValueNotifyingHost(
+                    parameter->convertTo0to1(value));
+        };
+        auto raw = [&params](const juce::String& id) {
+            const auto* value = params.getRawParameterValue(id);
+            return value == nullptr ? 0.0 : value->load();
+        };
+        set(p1::params::opFreqEnv(0, "l1", 0), 8192.0f);
+        set(p1::params::opFreqEnv(0, "rell", 0), 4096.0f);
+
+        p1editor->convertFreqEnvelopeForFixed(0, 0, true);
+        expect(std::abs(raw(p1::params::opFreqEnv(0, "l1", 0)) - 1715.0) <= 2.0,
+              "fixed switch maps a ratio level to the same Hz");
+        expect(std::abs(raw(p1::params::opFreqEnv(0, "rell", 0)) - 857.0) <= 2.0,
+              "fixed switch maps the release level to the same Hz");
+
+        p1editor->convertFreqEnvelopeForFixed(0, 0, false);
+        expect(std::abs(raw(p1::params::opFreqEnv(0, "l1", 0)) - 8192.0) <= 2.0,
+              "the fixed switch round-trips the ratio level");
+        expect(std::abs(raw(p1::params::opFreqEnv(0, "rell", 0)) - 4096.0) <= 2.0,
+              "the fixed switch round-trips the release level");
+    }
+
+    {
         /* The whole-operator copy has the same op1 attack and release edge. */
         auto& params = processor.parameters();
         auto setNorm = [&params](const juce::String& id, float value) {

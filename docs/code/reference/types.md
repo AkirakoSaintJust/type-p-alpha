@@ -28,12 +28,12 @@ field index in `state-fields.md`.
 | `InlineMuteSwitch` | class | `plugin/juce/Pages.h:55` | 2 |  |
 | `CardHeader` | class | `plugin/juce/Pages.h:96` | 7 |  |
 | `OscillatorCard` | class | `plugin/juce/Pages.h:154` | 12 |  |
-| `OperatorTop` | class | `plugin/juce/Pages.h:259` | 9 | The operator heading, scope, spectrogram and full oscillator card shared by the phase, phase-envelope, phase-LFO, sync and LFO pages. |
-| `OscillatorStrip` | class | `plugin/juce/Pages.h:336` | 11 |  |
-| `OscillatorMiniCard` | class | `plugin/juce/Pages.h:422` | 1 | The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab. |
-| `AmplitudeEnvelopeCard` | class | `plugin/juce/Pages.h:451` | 3 |  |
-| `FeedbackEnvelopeCard` | class | `plugin/juce/Pages.h:524` | 5 |  |
-| `LfoCard` | class | `plugin/juce/Pages.h:611` | 13 |  |
+| `OperatorTop` | class | `plugin/juce/Pages.h:264` | 9 | The operator heading, scope, spectrogram and full oscillator card shared by the phase, phase-envelope, phase-LFO, sync and LFO pages. |
+| `OscillatorStrip` | class | `plugin/juce/Pages.h:341` | 11 |  |
+| `OscillatorMiniCard` | class | `plugin/juce/Pages.h:433` | 1 | The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab. |
+| `AmplitudeEnvelopeCard` | class | `plugin/juce/Pages.h:462` | 3 |  |
+| `FeedbackEnvelopeCard` | class | `plugin/juce/Pages.h:535` | 5 |  |
+| `LfoCard` | class | `plugin/juce/Pages.h:622` | 13 |  |
 | `FilterCard` | class | `plugin/juce/PagesFxMod.cpp:12` | 5 |  |
 | `FilterEnvelopeCard` | class | `plugin/juce/PagesFxMod.cpp:63` | 7 |  |
 | `PitchLfoCard` | class | `plugin/juce/PagesFxMod.cpp:144` | 12 |  |
@@ -87,7 +87,7 @@ field index in `state-fields.md`.
 | `Toolbar` | class forward declaration | `plugin/juce/PluginEditor.h:17` | 0 |  |
 | `P1Canvas` | class | `plugin/juce/PluginEditor.h:21` | 1 |  |
 | `PageBase` | class | `plugin/juce/PluginEditor.h:26` | 1 |  |
-| `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 74 | The JUCE editor for the whole panel. |
+| `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 75 | The JUCE editor for the whole panel. |
 | `PartFxSection` | enum | `plugin/juce/PluginEditor.h:36` | 7 |  |
 | `OperatorSection` | enum | `plugin/juce/PluginEditor.h:46` | 16 |  |
 | `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1076` | 1 |  |
@@ -463,7 +463,7 @@ Methods:
 
 ### `OscillatorCard`
 
-`class` at `plugin/juce/Pages.h:154` through line 248.
+`class` at `plugin/juce/Pages.h:154` through line 253.
 
 Fields and enumerators:
 
@@ -489,7 +489,7 @@ Methods:
 
 ### `OperatorTop`
 
-`class` at `plugin/juce/Pages.h:259` through line 334.
+`class` at `plugin/juce/Pages.h:264` through line 339.
 
 The operator heading, scope, spectrogram and full oscillator card shared by the phase, phase-envelope, phase-LFO, sync and LFO pages.
 
@@ -516,7 +516,7 @@ Methods:
 
 ### `OscillatorStrip`
 
-`class` at `plugin/juce/Pages.h:336` through line 418.
+`class` at `plugin/juce/Pages.h:341` through line 429.
 
 Fields and enumerators:
 
@@ -542,7 +542,7 @@ Methods:
 
 ### `OscillatorMiniCard`
 
-`class` at `plugin/juce/Pages.h:422` through line 449.
+`class` at `plugin/juce/Pages.h:433` through line 460.
 
 The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab.
 
@@ -558,7 +558,7 @@ Methods:
 
 ### `AmplitudeEnvelopeCard`
 
-`class` at `plugin/juce/Pages.h:451` through line 522.
+`class` at `plugin/juce/Pages.h:462` through line 533.
 
 Fields and enumerators:
 
@@ -574,7 +574,7 @@ Methods:
 
 ### `FeedbackEnvelopeCard`
 
-`class` at `plugin/juce/Pages.h:524` through line 609.
+`class` at `plugin/juce/Pages.h:535` through line 620.
 
 Fields and enumerators:
 
@@ -592,7 +592,7 @@ Methods:
 
 ### `LfoCard`
 
-`class` at `plugin/juce/Pages.h:611` through line 732.
+`class` at `plugin/juce/Pages.h:622` through line 743.
 
 Fields and enumerators:
 
@@ -1616,7 +1616,7 @@ Methods:
 
 ### `PluginEditor`
 
-`class` at `plugin/juce/PluginEditor.h:34` through line 157.
+`class` at `plugin/juce/PluginEditor.h:34` through line 160.
 
 The JUCE editor for the whole panel.
 
@@ -1648,6 +1648,7 @@ Fields and enumerators:
 - `void pasteOperatorSection(int op, int part, OperatorSection section);`
 - `void resetPhaseShape(int op, int part);`
 - `void resetPhaseRandom(int op, int part);`
+- `void convertFreqEnvelopeForFixed(int op, int part, bool toFixed);`
 - `void copyPartFxSection(PartFxSection section);`
 - `void initPart(int part);`
 - `void initMultiPatch();`
@@ -1661,8 +1662,7 @@ Fields and enumerators:
 - `void updateVisualizers();`
 - `void buildUi();`
 - `void buildHeader();`
-- `void buildToolbar();`
-- ... and 34 more fields.
+- ... and 35 more fields.
 
 Methods:
 

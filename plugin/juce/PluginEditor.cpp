@@ -1600,6 +1600,40 @@ void PluginEditor::resetPhaseRandom(int op, int part)
         set(field, 0);
 }
 
+void PluginEditor::convertFreqEnvelopeForFixed(int op, int part, bool toFixed)
+{
+    /* The levels are normalized positions. In ratio mode one unit is 1/4096
+     * of a ratio; in fixed mode one unit is 1/65535 of 20 kHz. C4 is the
+     * reference note, so a level keeps the same absolute frequency when the
+     * switch flips. Frequencies above the ratio range clamp at 16x, and
+     * frequencies above 20 kHz clamp at the top. */
+    constexpr double kRefHz = 261.6255653005986; /* C4 */
+    constexpr double kMaxHz = 20000.0;
+    constexpr double kMaxRatio = 16.0;
+    const char* fields[] = {"l1", "l2", "l3", "rell"};
+    for (const char* field : fields) {
+        const auto id = p1::params::opFreqEnv(op, field, part);
+        auto* value = state().getRawParameterValue(id);
+        auto* parameter = state().getParameter(id);
+        if (value == nullptr || parameter == nullptr)
+            continue;
+        const double stored = value->load();
+        double next = stored;
+        if (toFixed) {
+            const double ratio = juce::jlimit(0.0, kMaxRatio, stored / 4096.0);
+            const double hz = juce::jlimit(0.0, kMaxHz, ratio * kRefHz);
+            next = hz / kMaxHz * 65535.0;
+        } else {
+            const double hz = juce::jlimit(
+                0.0, kMaxHz, stored / 65535.0 * kMaxHz);
+            const double ratio = juce::jlimit(0.0, kMaxRatio, hz / kRefHz);
+            next = ratio * 4096.0;
+        }
+        parameter->setValueNotifyingHost(parameter->convertTo0to1(
+            static_cast<float>(std::lround(next))));
+    }
+}
+
 void PluginEditor::initPart(int part)
 {
     const int index = juce::jlimit(0, 1, part);

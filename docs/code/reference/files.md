@@ -39,14 +39,14 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/CMakeLists.txt` | 215 | CMake | JUCE host, editor, pages and processor |
 | `plugin/juce/MacroLaw.h` | 61 | C/C++ header | macro source and destination laws and the target table view |
 | `plugin/juce/Pages.cpp` | 283 | C++ | patch settings page, part cards and voice mode |
-| `plugin/juce/Pages.h` | 746 | C/C++ header | shared page base, card frame and page factory declarations |
+| `plugin/juce/Pages.h` | 757 | C/C++ header | shared page base, card frame and page factory declarations |
 | `plugin/juce/PagesFxMod.cpp` | 871 | C++ | part filter, envelopes, follow and ring-modulation cards |
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
 | `plugin/juce/PagesOperators.cpp` | 249 | C++ | operator oscillator, envelope and LFO columns |
 | `plugin/juce/PagesPhase.cpp` | 924 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 1009 | C++ | spectral a/b editors, spectral modulation page and displays |
-| `plugin/juce/PluginEditor.cpp` | 2002 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
-| `plugin/juce/PluginEditor.h` | 157 | C/C++ header | JUCE editor declaration and page state |
+| `plugin/juce/PluginEditor.cpp` | 2036 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
+| `plugin/juce/PluginEditor.h` | 160 | C/C++ header | JUCE editor declaration and page state |
 | `plugin/juce/PluginProcessor.cpp` | 1300 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
 | `plugin/juce/PluginProcessor.h` | 205 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
 | `plugin/juce/TempoTracker.h` | 106 | C/C++ header | JUCE host, editor, pages and processor |
@@ -59,7 +59,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/additive_bench.cpp` | 667 | C++ | Headless additive table experiment |
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
 | `plugin/tests/beta4_engine.cpp` | 369 | C++ | Beta 4 engine checks: per-operator CSM sync, the frequency envelope, and the loop3/through-release envelope modes |
-| `plugin/tests/editor_snapshot.cpp` | 1036 | C++ | Milestone 3: render the designed editor to PNG for visual review |
+| `plugin/tests/editor_snapshot.cpp` | 1071 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_parity.cpp` | 507 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 48 kHz: note on at 60, velocity 100, then the release |
 | `plugin/tests/envelope_stages.cpp` | 167 | C++ | engine, host, preset, UI and audio tests |

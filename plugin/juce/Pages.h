@@ -184,7 +184,12 @@ public:
         addAndMakeVisible(level_);
         addAndMakeVisible(feedback_);
         addAndMakeVisible(wave_);
-        fixed_.onClick = [this] { updateFixedMode(); };
+        fixed_.onClick = [this] {
+            const bool fixedNow = fixed_.getToggleState();
+            if (fixedNow != fixedMode_)
+                editor_.convertFreqEnvelopeForFixed(op_, part_, fixedNow);
+            updateFixedMode();
+        };
         if (withMorph) {
             morph_ = std::make_unique<ParamKnob>(editor.state(),
                                                  params::opSpecMorph(op, part),
@@ -360,6 +365,12 @@ public:
         addAndMakeVisible(feedback_);
         addAndMakeVisible(wave_);
         addAndMakeVisible(fixed_);
+        fixed_.onClick = [this] {
+            const bool fixedNow = fixed_.getToggleState();
+            if (fixedNow != fixedMode_)
+                editor_.convertFreqEnvelopeForFixed(op_, part_, fixedNow);
+            updateFixedMode();
+        };
         updateFixedMode();
     }
 

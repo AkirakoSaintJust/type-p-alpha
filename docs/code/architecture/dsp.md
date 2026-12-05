@@ -135,8 +135,9 @@ and the timer remains the voice fundamental.
 Each operator also has a frequency envelope, per voice. It stores its three
 levels and release level as normalized absolute positions. In ratio mode the
 position is a ratio from 0 to 16; in fixed mode it is an absolute frequency from
-0 to 20 kHz. The same stored position is reinterpreted when the fixed switch
-changes, so the knob keeps its place in the range. At note-on the envelope starts
+0 to 20 kHz. Changing the fixed switch in the editor converts the four stored
+levels to preserve the same absolute frequency at C4, so the envelope keeps its
+pitch shape; frequencies above the ratio maximum clamp at 16x. At note-on the envelope starts
 at the operator's current ratio or fixed frequency, then moves through the three
 levels and releases to the stored release level.
 

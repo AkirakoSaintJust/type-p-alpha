@@ -131,7 +131,8 @@ and the formant width sets how fast the loop decays. A width of 0 leaves the
 formant off. The frequency envelope on the same page is an absolute pitch shape:
 it starts at the operator's ratio (or fixed frequency), moves through three
 levels and releases to its final level. In fixed mode the levels read as Hz, so
-the same shape becomes a formant sweep.
+the same shape becomes a formant sweep; switching modes converts the levels to
+keep the same absolute frequency at C4.
 
 ## The shape you made
 
