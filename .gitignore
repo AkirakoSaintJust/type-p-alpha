@@ -9,3 +9,9 @@ __pycache__/
 
 # Third-party manuals used for research. Cite them by title, do not redistribute.
 docs/research/macros/*.pdf
+
+# Hi-res experiment output. Regenerate with experiment/build_hires_bench.sh.
+experiment/gen96/
+experiment/gen192/
+experiment/generated/
+experiment/build/

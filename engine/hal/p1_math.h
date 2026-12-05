@@ -12,6 +12,10 @@
 #include "wavetable.h"                         /* p1_wave (the 14-wave OPZ+OPL union) */
 #include "naive_wave.h"                        /* p1_naive_wave (the 4 naive shapes) */
 
+#ifndef P1_SAMPLE_RATE
+#define P1_SAMPLE_RATE 48000u
+#endif
+
 /* These helpers belong in the hot loop, so they are always inline. The plugin
  * host inlines them at the call site. */
 #define P1_MATH_INLINE static inline __attribute__((always_inline))
@@ -210,13 +214,13 @@ P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)
 }
 
 /* Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the
- * 48 kHz core. 0 Hz (and anything negative) is exactly 0, which is the fixed
+ * core rate. 0 Hz (and anything negative) is exactly 0, which is the fixed
  * operator's phase-offset mode. The result stays below 2^32 up to 20 kHz. */
 P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)
 {
     if (hz <= 0)
         return 0u;
-    return (uint32_t)(((uint64_t)(uint32_t)hz << 32) / 48000u);
+    return (uint32_t)(((uint64_t)(uint32_t)hz << 32) / P1_SAMPLE_RATE);
 }
 
 /* The 27 tempo divisions in Q16 cycles per quarter-note beat: 2/1, 1/1, 1/2,
