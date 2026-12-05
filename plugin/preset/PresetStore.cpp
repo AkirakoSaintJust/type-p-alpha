@@ -226,11 +226,14 @@ void PresetStore::remapRateValues(std::vector<int32_t>& params,
 {
     if (version >= PRESET_VERSION)
         return;
-    for (const int index : rateIndices_) {
-        if (index < 0 || index >= static_cast<int>(params.size()))
+    for (const RateIndex& entry : rateIndices_) {
+        if (version < entry.minVersion)
             continue;
-        const int32_t value = params[static_cast<std::size_t>(index)];
-        params[static_cast<std::size_t>(index)] = (value + 1) / 2;
+        if (entry.index < 0 ||
+            entry.index >= static_cast<int>(params.size()))
+            continue;
+        const int32_t value = params[static_cast<std::size_t>(entry.index)];
+        params[static_cast<std::size_t>(entry.index)] = (value + 1) / 2;
     }
 }
 

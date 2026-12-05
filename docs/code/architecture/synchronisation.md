@@ -126,9 +126,9 @@ editor draws from that copy and never from the engine pool.
 ## The tap scopes
 
 The tap scopes are pushed from `pushTapScopes`. The function reads the ten tap
-buffers from the engine, converts `int32_t` to float, and pushes 32 samples into
-each `ScopeRing`. The editor reads the ring at its own rate. A slow editor frame
-loses old samples, which is the intended behaviour for a scope.
+buffers from the engine, converts `int32_t` to float, and pushes up to 64 samples
+into each `ScopeRing`. The editor reads the ring at its own rate. A slow editor
+frame loses old samples, which is the intended behaviour for a scope.
 
 ## The library lock
 

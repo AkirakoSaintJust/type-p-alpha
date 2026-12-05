@@ -156,8 +156,15 @@ public:
 
     /* The part-block indices whose raw value is a Q32 LFO/clock phase
      * increment. Version 24 moves the core to 96 kHz, so an older record's
-     * raw rate is halved to keep the same displayed Hz. */
-    void setRateIndices(const std::vector<int>& indices)
+     * raw rate is halved to keep the same displayed Hz. `minVersion` is the
+     * preset version that introduced the parameter: a record older than that
+     * only gained the slot from the current defaults, so its value must not be
+     * halved a second time. */
+    struct RateIndex {
+        int index = -1;
+        uint8_t minVersion = 0;
+    };
+    void setRateIndices(const std::vector<RateIndex>& indices)
     {
         rateIndices_ = indices;
     }
@@ -228,7 +235,7 @@ private:
     std::array<int, 34> fadeBases_{};
     int algorithmIndex_ = -1;
     std::array<int, 4> waveIndices_{{ -1, -1, -1, -1 }};
-    std::vector<int> rateIndices_{};
+    std::vector<RateIndex> rateIndices_{};
 };
 
 } // namespace p1

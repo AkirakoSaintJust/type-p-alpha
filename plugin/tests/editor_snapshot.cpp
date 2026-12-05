@@ -1064,6 +1064,29 @@ int main(int argc, char** argv)
              ok;
     }
 
+    /* Every registered tab can be selected directly and the selection survives
+     * a fresh editor. Pages 9-11 are the spectral pages that the old 0..8 clamp
+     * used to collapse onto op sync. */
+    {
+        bool pagesOk = true;
+        for (int page = 0; page < kUiPageCount; ++page) {
+            processor.setUiPage(page);
+            pagesOk = pagesOk && processor.getUiPage() == page;
+            std::unique_ptr<juce::AudioProcessorEditor> navEditor(
+                processor.createEditor());
+            auto* nav = dynamic_cast<PluginEditor*>(navEditor.get());
+            pagesOk = pagesOk && nav != nullptr && nav->activeTab() == page;
+            if (nav != nullptr) {
+                nav->showTab(page);
+                pagesOk = pagesOk && nav->activeTab() == page;
+            }
+        }
+        processor.setUiPage(0);
+        std::printf("editor snapshot: page navigation %s\n",
+                    pagesOk ? "ok" : "FAIL");
+        ok = ok && pagesOk;
+    }
+
     library.deleteFile();
     std::printf("editor snapshot: %s -> %s\n", ok ? "ok" : "FAIL",
                 directory.getFullPathName().toRawUTF8());

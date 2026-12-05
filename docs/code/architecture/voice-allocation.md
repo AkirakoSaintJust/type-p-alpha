@@ -40,8 +40,8 @@ blocks, about 5.9 s at the slowest release, and the voice block decrements it
 once per control block. The tail outlasts the longest envelope release, so the
 voice is never cut off while the envelope is still audible.
 
-`voice_delay` is the part delay in control blocks. A part delay of one step is
-48 samples at 48 kHz, so the note-on path stores `part_delay * 48`. A delayed
+`voice_delay` is the part delay in samples. A part delay of one millisecond is
+96 samples at 96 kHz, so the note-on path stores `part_delay * 96`. A delayed
 voice is not gated yet. The pre-block counts the delay down and opens the gate
 when it reaches zero. This is how the part delay avoids starting a note in the
 middle of a block.
@@ -218,15 +218,15 @@ voice recomputes its operator increments through `type_p_alpha_note_derived`.
 ## The plugin chunk note set
 
 `p1::ChunkNoteSet` is a 16 by 128 bit array. It tracks the notes that started in
-the current control chunk. At 48 kHz the processor resets it at the start of
-each 32-sample block. A note-off for a note that started in the same chunk is
+the current control chunk. At 96 kHz the processor resets it at the start of
+each 64-sample block. A note-off for a note that started in the same chunk is
 deferred to `deferredOffs_` and applied after the chunk renders. That gives the
 note one control block of sound instead of cancelling it before the first sample.
 
 The set is keyed by MIDI channel and note, so two channels can hold the same
 pitch without deferring each other's releases.
 
-At a host rate other than 48 kHz the processor resets the set at the start of the
+At a host rate other than 96 kHz the processor resets the set at the start of the
 host block, feeds any scheduled events that are still pending, then maps the new
 host events to core frames and stores them in `scheduled_`. The `coreChunk`
 callback resets the chunk set, feeds the events whose core frame is inside the

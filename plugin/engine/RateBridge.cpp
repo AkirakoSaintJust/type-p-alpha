@@ -31,8 +31,14 @@ void RateBridge::prepare(double hostRate, int maxBlock)
 {
     hostRate_ = hostRate > 0.0 ? hostRate : 96000.0;
     ratio_ = 96000.0 / hostRate_;
+    /* `process` renders whole control blocks, so the last chunk can sit up to
+     * CONTROL_BLOCK-1 samples past the last frame the host block actually
+     * needs. Those extra samples are written before `pull` runs, so the ring
+     * must keep the 128-tap history *plus* one control block of headroom or
+     * they overwrite the oldest taps the first output sample still reads. */
     const int needed = static_cast<int>(std::ceil(
-        static_cast<double>(std::max(1, maxBlock)) * ratio_)) + 128;
+        static_cast<double>(std::max(1, maxBlock)) * ratio_)) + 128 +
+        CONTROL_BLOCK;
     ringSize_ = std::max(64, needed);
     ring_.assign(static_cast<std::size_t>(ringSize_) * 2, 0);
     kernel_.assign(static_cast<std::size_t>(kTaps) * kPhases, 0.0f);

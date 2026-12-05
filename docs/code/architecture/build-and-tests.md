@@ -103,7 +103,7 @@ The test targets are:
 | `wavetable` | `plugin/tests/wavetable.cpp` | the 14-wave table, the analysis table, the base offsets and the checksums |
 | `filter_law` | `plugin/tests/filter_law.cpp` | the 20 kHz cutoff position law and the filter coefficients |
 | `spectral` | `plugin/tests/spectral.cpp` | the additive bank, the a/b morph, the envelope, the LFO and the range |
-| `rate_bridge` | `plugin/tests/rate_bridge_test.cpp` | the 48 kHz bypass, the ratios, the latency, the image rejection and the high-rate path |
+| `rate_bridge` | `plugin/tests/rate_bridge_test.cpp` | the 96 kHz bypass, the ratios, the latency, the image rejection, the chunked process history and the high-rate path |
 | `preset_smoke` | `plugin/tests/preset_smoke.cpp` | the record layout, every migration, the merge, the library and the conflict rules |
 | `plugin_smoke` | `plugin/tests/plugin_smoke.cpp` | the APVTS, the host state, the MIDI routing, the chunk notes, the macros, the ringmod and the library |
 | `plugin_stability` | `plugin/tests/plugin_stability.cpp` | the processor survives repeated prepare, process, state save and state load |

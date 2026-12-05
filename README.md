@@ -109,7 +109,7 @@ References:
 The build fetches JUCE 9.0.5 and the pinned `clap-juce-extensions` commit at
 configure time. It also needs CMake 3.22, Ninja, clang, and the platform JUCE
 dependencies. The current manifest is 2,355 parameters (1,145 per part) and the
-preset record is version 22.
+preset record is version 24.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \

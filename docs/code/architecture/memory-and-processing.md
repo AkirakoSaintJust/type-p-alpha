@@ -1,8 +1,8 @@
 # Memory and processing model
 
-The engine is one generated C state machine at a fixed 48 kHz core rate. The
+The engine is one generated C state machine at a fixed 96 kHz core rate. The
 plugin wraps it in a C++ interface, feeds it host MIDI and parameter changes, and
-either passes its output through at 48 kHz or resamples it at the host rate. This
+either passes its output through at 96 kHz or resamples it at the host rate. This
 chapter follows the actual objects, the state layout and the per-block order.
 
 ## The three owners
@@ -210,7 +210,7 @@ They hold one state per part plus the shared tables.
 
 ## The block model
 
-The core rate is 48 kHz. The control block is 32 samples, so the control rate is
+The core rate is 96 kHz. The control block is 64 samples, so the control rate is
 1,500 Hz. Everything that changes on a control tick reads the block-derived
 values that the previous control pass wrote. The operator nodes run per sample.
 
@@ -252,9 +252,9 @@ source order.
 
 `TypePAlphaAudioProcessor::processBlock` has two paths.
 
-### At 48 kHz
+### At 96 kHz
 
-The processor iterates the host buffer in 32-sample control blocks:
+The processor iterates the host buffer in 64-sample control blocks:
 
 ```cpp
 while (pos < frames) {
@@ -275,8 +275,8 @@ while (pos < frames) {
 ```
 
 The output is bit-exact with the engine because there is no resampler in this
-path. The final 0 to 31 samples of a host block are a partial control block only
-if the host block is not a multiple of 32. The engine handles any frame count.
+path. The final 0 to 63 samples of a host block are a partial control block only
+if the host block is not a multiple of 64. The engine handles any frame count.
 
 ### At another host rate
 
@@ -288,7 +288,7 @@ const int64_t coreFrame = floor(coreFrames_ +
 scheduled_.push_back({message, coreFrame});
 ```
 
-`rateBridge_.process` renders 32-sample core chunks until it has enough core
+`rateBridge_.process` renders 64-sample core chunks until it has enough core
 frames for the host block, then pulls the host frames through the polyphase
 kernel. The `coreChunk` callback runs after each core chunk and does the
 per-chunk work:

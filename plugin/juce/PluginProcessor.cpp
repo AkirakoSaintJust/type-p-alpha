@@ -145,11 +145,17 @@ void configurePresetStore(p1::PresetStore& store)
          partParamIndex("op2_waveform.p0"),
          partParamIndex("op3_waveform.p0"),
          partParamIndex("op4_waveform.p0")});
-    std::vector<int> rateIndices;
+    std::vector<p1::PresetStore::RateIndex> rateIndices;
     for (int i = 0; i < kP1PartParamCount; ++i) {
         const std::string id = kP1ParamSpecs[static_cast<std::size_t>(i)].id;
-        if (id.size() >= 8 && id.compare(id.size() - 8, 8, "_rate.p0") == 0)
-            rateIndices.push_back(i);
+        if (id.size() < 8 || id.compare(id.size() - 8, 8, "_rate.p0") != 0)
+            continue;
+        /* The phase-clock and phase-LFO rates arrived with the version 16
+         * phase block; older records got those slots from the current
+         * defaults, so version 24 must not halve them again. */
+        const uint8_t minVersion =
+            id.find("_phase_") != std::string::npos ? 16u : 0u;
+        rateIndices.push_back({i, minVersion});
     }
     store.setRateIndices(rateIndices);
 }
@@ -1300,7 +1306,7 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
          * so the three spectral pages move to 9/10/11. */
         page += 3;
     }
-    uiPage_ = juce::jlimit(0, 11, page);
+    uiPage_ = juce::jlimit(0, kUiPageCount - 1, page);
     presets_.setCurrentMulti(static_cast<int>(state.getProperty("currentMulti", -1)));
     for (int part = 0; part < kP1PartCount; ++part) {
         presets_.setPartSource(

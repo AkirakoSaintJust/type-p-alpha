@@ -68,7 +68,7 @@ an old record reads without a remap.
 
 ## The version chain
 
-`PRESET_VERSION` is 23. The record version byte is the first byte of every part
+`PRESET_VERSION` is 24. The record version byte is the first byte of every part
 record. The migration chain in `PresetStore::migratePartBank` reads the version
 and the record size and applies the steps in order.
 
@@ -90,6 +90,7 @@ and the record size and applies the steps in order.
 | 21 | the two inserted algorithms |
 | 22 | the LFO on/off block |
 | 23 | the sync, frequency-envelope and phase-random block |
+| 24 | the 96 kHz rate conversion; no record length change |
 
 The current part record is 1,145 values. The version 20 step appends 74 defaults:
 four fixed/Hz pairs, 21 LFO sync/division pairs (the amplitude, feedback, freq,
@@ -116,6 +117,14 @@ pitch, pan, feedback, spectral and phase envelopes; the operator amplitude
 envelope stays active. Both parts start on MIDI channel 1, and every operator
 starts at level 85, with operators 2 to 4 muted and part 2's level at 0. No
 existing index moves.
+
+The version 24 step does not change the record length. It halves every Q32
+LFO and phase-clock rate that was present in the old record, because the core
+moved from 48 kHz to 96 kHz. A rate parameter introduced after the record's
+version (the phase-clock and phase-LFO rates arrived in version 16) was never in
+that record: its slot came from the current defaults, so it is left alone. The
+state loader halves its `_rate.p0`/`_rate.p1` children the same way, but it only
+sees the parameters the old state actually contained.
 
 ### The value remaps
 
@@ -246,7 +255,7 @@ APVTS:
 - version 16 remaps the algorithm values to the 12-algorithm order,
 - the `uiPageLayout` property remaps the page index for layouts 2, 3, 4, 5 and 6.
 
-The state version is 17. The `kStateVersion`, `kInsertionStateVersion` and
+The state version is 18. The `kStateVersion`, `kInsertionStateVersion` and
 `kAlgorithmStateVersion` constants are in `PluginProcessor.cpp`.
 
 ## The tests
@@ -260,6 +269,8 @@ The state version is 17. The `kStateVersion`, `kInsertionStateVersion` and
 - the version 18 to 19 value remap,
 - the version 19 to 20 default append,
 - the version 23 sync, frequency-envelope and random-switch append,
+- the version 24 96 kHz rate conversion, including the version 15 phase-rate
+  default,
 - the version 19 to 21 algorithm remap,
 - the pre-macro multi record,
 - the merge conflicts and the revision,

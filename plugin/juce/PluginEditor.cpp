@@ -988,7 +988,7 @@ void PluginEditor::setActivePart(int part)
 
 void PluginEditor::showTab(int tab)
 {
-    tab = juce::jlimit(0, 8, tab);
+    tab = juce::jlimit(0, kUiPageCount - 1, tab);
     if (tab == activeTab_)
         return;
     activeTab_ = tab;

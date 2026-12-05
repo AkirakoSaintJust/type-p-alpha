@@ -1190,6 +1190,16 @@ int main()
         chord.releaseResources();
     }
 
+    {
+        bool pagesOk = true;
+        for (int page = 0; page < kUiPageCount; ++page) {
+            processor.setUiPage(page);
+            pagesOk = pagesOk && processor.getUiPage() == page;
+        }
+        processor.setUiPage(0);
+        check(pagesOk, "the UI page clamp reaches every editor tab");
+    }
+
     processor.releaseResources();
     std::printf("plugin: %s\n", failures ? "FAILED" : "passed");
     return failures ? 1 : 0;
