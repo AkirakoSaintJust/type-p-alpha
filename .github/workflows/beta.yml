@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example 0.1.0-beta.5"
+        description: "Release version, for example 0.1.0-beta.6"
         required: true
-        default: "0.1.0-beta.5"
+        default: "0.1.0-beta.6"
       prerelease:
         description: "Mark the release as a pre-release"
         type: boolean
@@ -445,12 +445,31 @@ jobs:
             artifacts/*
             SHA256SUMS.txt
           body: |
-            **Beta 5.** This is an early build, shared for testing. Presets, the
+            **Beta 6.** This is an early build, shared for testing. Presets, the
             parameter layout and the preset file format can still change before
             1.0.
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
             synthesizer with 24 voices at a fixed 96 kHz core.
+
+            ## Since beta 5
+
+            - the output rate bridge now reserves a control block of ring
+              history. the last 64-sample render chunk can run past the host
+              block, and without that headroom it could overwrite the oldest
+              FIR taps the first output sample still reads. the new regression
+              runs the chunked process path at 44.1, 48, 88.2 and 192 kHz.
+            - the editor's page clamp is now a shared twelve-page count. the
+              three spectral pages (9-11) were unreachable and collapsed onto
+              op sync; they now select normally, and a navigation test selects
+              every tab and rebuilds the editor.
+            - the version 24 preset migration is version-aware. it only halves
+              the Q32 LFO and clock rates that were present in the old record;
+              the phase rates appended to a version 15 record keep their current
+              defaults instead of being halved a second time.
+            - the README and the preset, library and sample-rate-bridge
+              architecture docs now match preset version 24, state version 18
+              and the 96 kHz/64-sample core.
 
             ## Since beta 4
 
