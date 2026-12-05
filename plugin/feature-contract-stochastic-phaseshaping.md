@@ -121,8 +121,8 @@ block-rate and host-automatable, and none joins the default CC map.
 
 The four rate knobs use the engine's LFO range and its logarithmic `hz` curve,
 so the same feel applies to the phase LFO and to the three stochastic layers
-instead of a separate 30 Hz scale. The display is `raw * 48000 / 2^32`, so
-20,000,000 is 223 Hz and 44,739 is 0.5 Hz. The control tick is 1,500 Hz, so the top of the range is an event every
+instead of a separate 30 Hz scale. The display is `raw * 96000 / 2^32`, so
+10,000,000 is 223 Hz and 22,369 is 0.5 Hz. The control tick is 1,500 Hz, so the top of the range is an event every
 six or seven blocks. The defaults stay at the values that suit the feature: 2 Hz
 for flips, 0 Hz for reorder, 1.2 Hz for drift and 0.5 Hz for the phase LFO.
 
