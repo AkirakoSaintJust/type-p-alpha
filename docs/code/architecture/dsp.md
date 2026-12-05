@@ -356,10 +356,10 @@ triplet form: 2/1, 2/1., 2/1T, 1/1, 1/1., 1/1T, 1/2, 1/2., 1/2T, 1/4, 1/4.,
 1/64T, 1/128, 1/128. and 1/128T. A synced rate is
 
 ```c
-rate = (tempo_bpm_q16 * p1_division_q16[division]) / 2880000;
+rate = (tempo_bpm_q16 * p1_division_q16[division]) / 5760000;
 ```
 
-because 60 seconds, 48 kHz and the 2^16 Q16 scale cancel to 2,880,000. The
+because 60 seconds, 96 kHz and the 2^16 Q16 scale cancel to 5,760,000. The
 default division is 1/4, so a synced LFO runs once per beat. A rate fade and a
 depth fade still apply after the sync rate. A tempo change only moves the phase
 increment and does not reset the phase.
@@ -379,8 +379,8 @@ base ratio or fixed frequency.
 The filter is a four-pole resonant lowpass ladder in the spirit of the Ripples
 Liquid Filter and the SH-101 IR3109. Four one-pole OTA stages run in series with
 a negative feedback path. The cutoff is a log position over 12.48 octaves, from
-3.5 Hz to 20 kHz. `p1_filter_coeff_q16` converts the position to the 48 kHz
-per-stage coefficient, whose top is 60,755. Saved positions are not migrated.
+3.5 Hz to 20 kHz. `p1_filter_coeff_q16` converts the position to the 96 kHz
+per-stage coefficient, whose top is 47,835. Saved positions are not migrated.
 The resonance is linear from 0 to 41,942 and maps to a feedback coefficient of
 6.25 at the top, so the four-pole loop reaches unity at about 79 percent and
 self-oscillates through the last fifth.
@@ -518,7 +518,7 @@ reference on the 140-scenario battery.
 
 ## Limits
 
-- Engine: 48 kHz, with the host rate adapted at the output boundary.
+- Engine: 96 kHz, with the host rate adapted at the output boundary.
 - Core: 24 voices and two parts. A voice is four operators.
 - Additive bank: 64 harmonics per spectrum and two spectra per operator.
 - Phase map: up to 32 active segments and a 4,096-point grid.

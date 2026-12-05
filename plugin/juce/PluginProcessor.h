@@ -175,7 +175,7 @@ private:
     float volumeGain_ = 1.0f;
     std::vector<int32_t> directBuffer_;
     std::atomic<bool> paramsDirty_{false};
-    double hostRate_ = 48000.0;
+    double hostRate_ = 96000.0;
 
     std::vector<ScheduledEvent> scheduled_;
     std::size_t nextScheduled_ = 0;

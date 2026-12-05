@@ -7,7 +7,7 @@
 
 #define NVOICE 24
 #define N_PART 2
-#define CONTROL_BLOCK 32
+#define CONTROL_BLOCK 64
 #define DSP_TAP_FRAMES 256u
 #define N_TAP_CH 10u
 typedef struct type_p_alpha_state {
@@ -2002,8 +2002,8 @@ typedef struct type_p_alpha_state {
 #include "macro_apply.h"
 
 static const uint32_t note_inc_c9[12] = {
-    749115498u, 793660223u, 840853716u, 890853480u, 943826385u, 999949221u,
-    1059409296u, 1122405052u, 1189146729u, 1259857073u, 1334772073u, 1414141751u};
+    374557749u, 396830112u, 420426858u, 445426740u, 471913193u, 499974611u,
+    529704648u, 561202526u, 594573365u, 629928537u, 667386037u, 707070876u};
 static inline __attribute__((always_inline)) uint32_t note_to_inc(uint32_t note) {
     return note_inc_c9[note % 12u] >> (10u - note / 12u);
 }
@@ -2228,7 +2228,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 154u, "op1.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
     { 155u, "release.p0", 0, 99, 80, 0u, 0u, "" },
     { 156u, "op1.eg.mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 157u, "op1_trem_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 157u, "op1_trem_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 158u, "op1_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 159u, "op1_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 160u, "op1_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
@@ -2247,7 +2247,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 173u, "op1_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
     { 174u, "op1_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
     { 175u, "op1_fbenv_mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 176u, "op1_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 176u, "op1_fblfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 177u, "op1_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 178u, "op1_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 179u, "op1_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
@@ -2256,7 +2256,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 182u, "op1_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 183u, "op1_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 184u, "op1_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 185u, "op1_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 185u, "op1_dlfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 186u, "op1_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 187u, "op1_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 188u, "op1_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
@@ -2290,7 +2290,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 216u, "op1_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
     { 217u, "op1_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
     { 218u, "op1_spec_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 219u, "op1_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 219u, "op1_spec_lfo_rate.p0", 0, 10000000, 357914, 1u, 0u, "" },
     { 220u, "op1_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 221u, "op1_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 222u, "op1_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
@@ -2456,7 +2456,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 382u, "op2.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
     { 383u, "op2.eg.rel.p0", 0, 99, 80, 0u, 0u, "" },
     { 384u, "op2.eg.mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 385u, "op2_trem_rate.p0", 0, 20000000, 447392, 1u, 0u, "" },
+    { 385u, "op2_trem_rate.p0", 0, 10000000, 223696, 1u, 0u, "" },
     { 386u, "op2_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 387u, "op2_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 388u, "op2_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
@@ -2475,7 +2475,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 401u, "op2_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
     { 402u, "op2_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
     { 403u, "op2_fbenv_mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 404u, "op2_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 404u, "op2_fblfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 405u, "op2_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 406u, "op2_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 407u, "op2_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
@@ -2484,7 +2484,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 410u, "op2_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 411u, "op2_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 412u, "op2_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 413u, "op2_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 413u, "op2_dlfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 414u, "op2_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 415u, "op2_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 416u, "op2_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
@@ -2518,7 +2518,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 444u, "op2_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
     { 445u, "op2_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
     { 446u, "op2_spec_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 447u, "op2_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 447u, "op2_spec_lfo_rate.p0", 0, 10000000, 357914, 1u, 0u, "" },
     { 448u, "op2_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 449u, "op2_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 450u, "op2_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
@@ -2684,7 +2684,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 610u, "op3.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
     { 611u, "op3.eg.rel.p0", 0, 99, 80, 0u, 0u, "" },
     { 612u, "op3.eg.mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 613u, "op3_trem_rate.p0", 0, 20000000, 292174, 1u, 0u, "" },
+    { 613u, "op3_trem_rate.p0", 0, 10000000, 146087, 1u, 0u, "" },
     { 614u, "op3_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 615u, "op3_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 616u, "op3_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
@@ -2703,7 +2703,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 629u, "op3_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
     { 630u, "op3_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
     { 631u, "op3_fbenv_mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 632u, "op3_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 632u, "op3_fblfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 633u, "op3_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 634u, "op3_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 635u, "op3_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
@@ -2712,7 +2712,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 638u, "op3_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 639u, "op3_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 640u, "op3_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 641u, "op3_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 641u, "op3_dlfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 642u, "op3_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 643u, "op3_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 644u, "op3_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
@@ -2746,7 +2746,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 672u, "op3_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
     { 673u, "op3_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
     { 674u, "op3_spec_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 675u, "op3_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 675u, "op3_spec_lfo_rate.p0", 0, 10000000, 357914, 1u, 0u, "" },
     { 676u, "op3_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 677u, "op3_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 678u, "op3_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
@@ -2912,7 +2912,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 838u, "op4.eg.d2l.p0", 0, 99, 87, 0u, 0u, "" },
     { 839u, "op4.eg.rel.p0", 0, 99, 80, 0u, 0u, "" },
     { 840u, "op4.eg.mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 841u, "op4_trem_rate.p0", 0, 20000000, 340870, 1u, 0u, "" },
+    { 841u, "op4_trem_rate.p0", 0, 10000000, 170435, 1u, 0u, "" },
     { 842u, "op4_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 843u, "op4_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 844u, "op4_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
@@ -2931,7 +2931,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 857u, "op4_fbenv_relr.p0", 0, 99, 80, 0u, 0u, "" },
     { 858u, "op4_fbenv_rell.p0", -32768, 32767, 0, 0u, 0u, "" },
     { 859u, "op4_fbenv_mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 860u, "op4_fblfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 860u, "op4_fblfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 861u, "op4_fblfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 862u, "op4_fblfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 863u, "op4_fblfo_depth.p0", -32767, 32767, 0, 0u, 0u, "" },
@@ -2940,7 +2940,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 866u, "op4_fblfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 867u, "op4_fblfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 868u, "op4_fblfo_on.p0", 0, 1, 1, 0u, 0u, "" },
-    { 869u, "op4_dlfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 869u, "op4_dlfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 870u, "op4_dlfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 871u, "op4_dlfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 872u, "op4_dlfo_depth.p0", -131072, 131072, 0, 0u, 0u, "" },
@@ -2974,7 +2974,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 900u, "op4_spec_env_relr.p0", 0, 99, 80, 0u, 0u, "" },
     { 901u, "op4_spec_env_rell.p0", 0, 99, 0, 0u, 0u, "" },
     { 902u, "op4_spec_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
-    { 903u, "op4_spec_lfo_rate.p0", 0, 20000000, 357914, 1u, 0u, "" },
+    { 903u, "op4_spec_lfo_rate.p0", 0, 10000000, 357914, 1u, 0u, "" },
     { 904u, "op4_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 905u, "op4_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 906u, "op4_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
@@ -3007,7 +3007,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 933u, "penv_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
     { 934u, "penv_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
     { 935u, "penv_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 936u, "pitch_rate.p0", 0, 20000000, 447392, 1u, 0u, "" },
+    { 936u, "pitch_rate.p0", 0, 10000000, 447392, 1u, 0u, "" },
     { 937u, "pitch_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 938u, "pitch_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 939u, "pitch_depth.p0", -32768, 32768, 273, 0u, 0u, "" },
@@ -3064,23 +3064,23 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 990u, "op1_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
     { 991u, "op1_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
     { 992u, "op1_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
-    { 993u, "op1_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
+    { 993u, "op1_phase_flip_rate.p0", 0, 10000000, 178956, 1u, 0u, "" },
     { 994u, "op1_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 995u, "op1_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 996u, "op1_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
-    { 997u, "op1_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
+    { 997u, "op1_phase_reorder_rate.p0", 0, 10000000, 0, 1u, 0u, "" },
     { 998u, "op1_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 999u, "op1_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1000u, "op1_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
     { 1001u, "op1_phase_random_on.p0", 0, 1, 0, 0u, 0u, "" },
     { 1002u, "op1_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1003u, "op1_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
+    { 1003u, "op1_phase_drift_rate.p0", 0, 10000000, 107374, 1u, 0u, "" },
     { 1004u, "op1_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1005u, "op1_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1006u, "op1_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
     { 1007u, "op1_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
     { 1008u, "op1_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1009u, "op1_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
+    { 1009u, "op1_phase_lfo_rate.p0", 0, 10000000, 44739, 1u, 0u, "" },
     { 1010u, "op1_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1011u, "op1_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1012u, "op1_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
@@ -3103,23 +3103,23 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1029u, "op2_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
     { 1030u, "op2_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
     { 1031u, "op2_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1032u, "op2_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
+    { 1032u, "op2_phase_flip_rate.p0", 0, 10000000, 178956, 1u, 0u, "" },
     { 1033u, "op2_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1034u, "op2_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1035u, "op2_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1036u, "op2_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
+    { 1036u, "op2_phase_reorder_rate.p0", 0, 10000000, 0, 1u, 0u, "" },
     { 1037u, "op2_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1038u, "op2_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1039u, "op2_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
     { 1040u, "op2_phase_random_on.p0", 0, 1, 0, 0u, 0u, "" },
     { 1041u, "op2_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1042u, "op2_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
+    { 1042u, "op2_phase_drift_rate.p0", 0, 10000000, 107374, 1u, 0u, "" },
     { 1043u, "op2_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1044u, "op2_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1045u, "op2_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
     { 1046u, "op2_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
     { 1047u, "op2_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1048u, "op2_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
+    { 1048u, "op2_phase_lfo_rate.p0", 0, 10000000, 44739, 1u, 0u, "" },
     { 1049u, "op2_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1050u, "op2_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1051u, "op2_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
@@ -3142,23 +3142,23 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1068u, "op3_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
     { 1069u, "op3_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
     { 1070u, "op3_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1071u, "op3_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
+    { 1071u, "op3_phase_flip_rate.p0", 0, 10000000, 178956, 1u, 0u, "" },
     { 1072u, "op3_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1073u, "op3_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1074u, "op3_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1075u, "op3_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
+    { 1075u, "op3_phase_reorder_rate.p0", 0, 10000000, 0, 1u, 0u, "" },
     { 1076u, "op3_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1077u, "op3_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1078u, "op3_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
     { 1079u, "op3_phase_random_on.p0", 0, 1, 0, 0u, 0u, "" },
     { 1080u, "op3_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1081u, "op3_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
+    { 1081u, "op3_phase_drift_rate.p0", 0, 10000000, 107374, 1u, 0u, "" },
     { 1082u, "op3_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1083u, "op3_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1084u, "op3_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
     { 1085u, "op3_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
     { 1086u, "op3_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1087u, "op3_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
+    { 1087u, "op3_phase_lfo_rate.p0", 0, 10000000, 44739, 1u, 0u, "" },
     { 1088u, "op3_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1089u, "op3_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1090u, "op3_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
@@ -3181,23 +3181,23 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1107u, "op4_phase_bp.p0", 1, 999, 500, 0u, 0u, "" },
     { 1108u, "op4_phase_segments.p0", 1, 32, 8, 0u, 0u, "" },
     { 1109u, "op4_phase_flip.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1110u, "op4_phase_flip_rate.p0", 0, 20000000, 178956, 1u, 0u, "" },
+    { 1110u, "op4_phase_flip_rate.p0", 0, 10000000, 178956, 1u, 0u, "" },
     { 1111u, "op4_phase_flip_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1112u, "op4_phase_flip_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1113u, "op4_phase_reorder.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1114u, "op4_phase_reorder_rate.p0", 0, 20000000, 0, 1u, 0u, "" },
+    { 1114u, "op4_phase_reorder_rate.p0", 0, 10000000, 0, 1u, 0u, "" },
     { 1115u, "op4_phase_reorder_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1116u, "op4_phase_reorder_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1117u, "op4_phase_jump.p0", 1, 32, 1, 0u, 0u, "" },
     { 1118u, "op4_phase_random_on.p0", 0, 1, 0, 0u, 0u, "" },
     { 1119u, "op4_phase_drift.p0", 0, 100, 0, 0u, 0u, "" },
-    { 1120u, "op4_phase_drift_rate.p0", 0, 20000000, 107374, 1u, 0u, "" },
+    { 1120u, "op4_phase_drift_rate.p0", 0, 10000000, 107374, 1u, 0u, "" },
     { 1121u, "op4_phase_drift_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1122u, "op4_phase_drift_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1123u, "op4_phase_ks_lo.p0", -100, 100, 0, 0u, 0u, "" },
     { 1124u, "op4_phase_ks_hi.p0", -100, 100, 0, 0u, 0u, "" },
     { 1125u, "op4_phase_vs.p0", -100, 100, 0, 0u, 0u, "" },
-    { 1126u, "op4_phase_lfo_rate.p0", 0, 20000000, 44739, 1u, 0u, "" },
+    { 1126u, "op4_phase_lfo_rate.p0", 0, 10000000, 44739, 1u, 0u, "" },
     { 1127u, "op4_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1128u, "op4_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
     { 1129u, "op4_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
@@ -3373,7 +3373,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1299u, "op1.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
     { 1300u, "release.p1", 0, 99, 80, 0u, 0u, "" },
     { 1301u, "op1.eg.mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1302u, "op1_trem_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1302u, "op1_trem_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1303u, "op1_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1304u, "op1_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1305u, "op1_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
@@ -3392,7 +3392,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1318u, "op1_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
     { 1319u, "op1_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
     { 1320u, "op1_fbenv_mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1321u, "op1_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1321u, "op1_fblfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1322u, "op1_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1323u, "op1_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1324u, "op1_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
@@ -3401,7 +3401,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1327u, "op1_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1328u, "op1_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1329u, "op1_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1330u, "op1_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1330u, "op1_dlfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1331u, "op1_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1332u, "op1_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1333u, "op1_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
@@ -3435,7 +3435,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1361u, "op1_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
     { 1362u, "op1_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
     { 1363u, "op1_spec_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1364u, "op1_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1364u, "op1_spec_lfo_rate.p1", 0, 10000000, 357914, 1u, 0u, "" },
     { 1365u, "op1_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1366u, "op1_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1367u, "op1_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
@@ -3601,7 +3601,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1527u, "op2.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
     { 1528u, "op2.eg.rel.p1", 0, 99, 80, 0u, 0u, "" },
     { 1529u, "op2.eg.mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1530u, "op2_trem_rate.p1", 0, 20000000, 447392, 1u, 0u, "" },
+    { 1530u, "op2_trem_rate.p1", 0, 10000000, 223696, 1u, 0u, "" },
     { 1531u, "op2_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1532u, "op2_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1533u, "op2_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
@@ -3620,7 +3620,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1546u, "op2_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
     { 1547u, "op2_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
     { 1548u, "op2_fbenv_mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1549u, "op2_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1549u, "op2_fblfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1550u, "op2_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1551u, "op2_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1552u, "op2_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
@@ -3629,7 +3629,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1555u, "op2_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1556u, "op2_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1557u, "op2_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1558u, "op2_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1558u, "op2_dlfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1559u, "op2_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1560u, "op2_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1561u, "op2_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
@@ -3663,7 +3663,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1589u, "op2_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
     { 1590u, "op2_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
     { 1591u, "op2_spec_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1592u, "op2_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1592u, "op2_spec_lfo_rate.p1", 0, 10000000, 357914, 1u, 0u, "" },
     { 1593u, "op2_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1594u, "op2_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1595u, "op2_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
@@ -3829,7 +3829,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1755u, "op3.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
     { 1756u, "op3.eg.rel.p1", 0, 99, 80, 0u, 0u, "" },
     { 1757u, "op3.eg.mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1758u, "op3_trem_rate.p1", 0, 20000000, 292174, 1u, 0u, "" },
+    { 1758u, "op3_trem_rate.p1", 0, 10000000, 146087, 1u, 0u, "" },
     { 1759u, "op3_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1760u, "op3_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1761u, "op3_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
@@ -3848,7 +3848,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1774u, "op3_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
     { 1775u, "op3_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
     { 1776u, "op3_fbenv_mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1777u, "op3_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1777u, "op3_fblfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1778u, "op3_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1779u, "op3_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1780u, "op3_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
@@ -3857,7 +3857,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1783u, "op3_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1784u, "op3_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1785u, "op3_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 1786u, "op3_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1786u, "op3_dlfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1787u, "op3_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1788u, "op3_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1789u, "op3_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
@@ -3891,7 +3891,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1817u, "op3_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
     { 1818u, "op3_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
     { 1819u, "op3_spec_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1820u, "op3_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 1820u, "op3_spec_lfo_rate.p1", 0, 10000000, 357914, 1u, 0u, "" },
     { 1821u, "op3_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1822u, "op3_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1823u, "op3_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
@@ -4057,7 +4057,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1983u, "op4.eg.d2l.p1", 0, 99, 87, 0u, 0u, "" },
     { 1984u, "op4.eg.rel.p1", 0, 99, 80, 0u, 0u, "" },
     { 1985u, "op4.eg.mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 1986u, "op4_trem_rate.p1", 0, 20000000, 340870, 1u, 0u, "" },
+    { 1986u, "op4_trem_rate.p1", 0, 10000000, 170435, 1u, 0u, "" },
     { 1987u, "op4_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1988u, "op4_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 1989u, "op4_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
@@ -4076,7 +4076,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2002u, "op4_fbenv_relr.p1", 0, 99, 80, 0u, 0u, "" },
     { 2003u, "op4_fbenv_rell.p1", -32768, 32767, 0, 0u, 0u, "" },
     { 2004u, "op4_fbenv_mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 2005u, "op4_fblfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 2005u, "op4_fblfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 2006u, "op4_fblfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2007u, "op4_fblfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2008u, "op4_fblfo_depth.p1", -32767, 32767, 0, 0u, 0u, "" },
@@ -4085,7 +4085,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2011u, "op4_fblfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 2012u, "op4_fblfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 2013u, "op4_fblfo_on.p1", 0, 1, 1, 0u, 0u, "" },
-    { 2014u, "op4_dlfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 2014u, "op4_dlfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 2015u, "op4_dlfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2016u, "op4_dlfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2017u, "op4_dlfo_depth.p1", -131072, 131072, 0, 0u, 0u, "" },
@@ -4119,7 +4119,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2045u, "op4_spec_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
     { 2046u, "op4_spec_env_rell.p1", 0, 99, 0, 0u, 0u, "" },
     { 2047u, "op4_spec_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 2048u, "op4_spec_lfo_rate.p1", 0, 20000000, 357914, 1u, 0u, "" },
+    { 2048u, "op4_spec_lfo_rate.p1", 0, 10000000, 357914, 1u, 0u, "" },
     { 2049u, "op4_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2050u, "op4_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2051u, "op4_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
@@ -4152,7 +4152,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2078u, "penv_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
     { 2079u, "penv_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
     { 2080u, "penv_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2081u, "pitch_rate.p1", 0, 20000000, 447392, 1u, 0u, "" },
+    { 2081u, "pitch_rate.p1", 0, 10000000, 447392, 1u, 0u, "" },
     { 2082u, "pitch_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2083u, "pitch_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2084u, "pitch_depth.p1", -32768, 32768, 273, 0u, 0u, "" },
@@ -4209,23 +4209,23 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2135u, "op1_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
     { 2136u, "op1_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
     { 2137u, "op1_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2138u, "op1_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
+    { 2138u, "op1_phase_flip_rate.p1", 0, 10000000, 178956, 1u, 0u, "" },
     { 2139u, "op1_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2140u, "op1_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2141u, "op1_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2142u, "op1_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
+    { 2142u, "op1_phase_reorder_rate.p1", 0, 10000000, 0, 1u, 0u, "" },
     { 2143u, "op1_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2144u, "op1_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2145u, "op1_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
     { 2146u, "op1_phase_random_on.p1", 0, 1, 0, 0u, 0u, "" },
     { 2147u, "op1_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2148u, "op1_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
+    { 2148u, "op1_phase_drift_rate.p1", 0, 10000000, 107374, 1u, 0u, "" },
     { 2149u, "op1_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2150u, "op1_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2151u, "op1_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
     { 2152u, "op1_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
     { 2153u, "op1_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2154u, "op1_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
+    { 2154u, "op1_phase_lfo_rate.p1", 0, 10000000, 44739, 1u, 0u, "" },
     { 2155u, "op1_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2156u, "op1_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2157u, "op1_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
@@ -4248,23 +4248,23 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2174u, "op2_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
     { 2175u, "op2_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
     { 2176u, "op2_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2177u, "op2_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
+    { 2177u, "op2_phase_flip_rate.p1", 0, 10000000, 178956, 1u, 0u, "" },
     { 2178u, "op2_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2179u, "op2_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2180u, "op2_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2181u, "op2_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
+    { 2181u, "op2_phase_reorder_rate.p1", 0, 10000000, 0, 1u, 0u, "" },
     { 2182u, "op2_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2183u, "op2_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2184u, "op2_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
     { 2185u, "op2_phase_random_on.p1", 0, 1, 0, 0u, 0u, "" },
     { 2186u, "op2_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2187u, "op2_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
+    { 2187u, "op2_phase_drift_rate.p1", 0, 10000000, 107374, 1u, 0u, "" },
     { 2188u, "op2_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2189u, "op2_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2190u, "op2_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
     { 2191u, "op2_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
     { 2192u, "op2_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2193u, "op2_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
+    { 2193u, "op2_phase_lfo_rate.p1", 0, 10000000, 44739, 1u, 0u, "" },
     { 2194u, "op2_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2195u, "op2_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2196u, "op2_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
@@ -4287,23 +4287,23 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2213u, "op3_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
     { 2214u, "op3_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
     { 2215u, "op3_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2216u, "op3_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
+    { 2216u, "op3_phase_flip_rate.p1", 0, 10000000, 178956, 1u, 0u, "" },
     { 2217u, "op3_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2218u, "op3_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2219u, "op3_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2220u, "op3_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
+    { 2220u, "op3_phase_reorder_rate.p1", 0, 10000000, 0, 1u, 0u, "" },
     { 2221u, "op3_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2222u, "op3_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2223u, "op3_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
     { 2224u, "op3_phase_random_on.p1", 0, 1, 0, 0u, 0u, "" },
     { 2225u, "op3_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2226u, "op3_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
+    { 2226u, "op3_phase_drift_rate.p1", 0, 10000000, 107374, 1u, 0u, "" },
     { 2227u, "op3_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2228u, "op3_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2229u, "op3_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
     { 2230u, "op3_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
     { 2231u, "op3_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2232u, "op3_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
+    { 2232u, "op3_phase_lfo_rate.p1", 0, 10000000, 44739, 1u, 0u, "" },
     { 2233u, "op3_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2234u, "op3_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2235u, "op3_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
@@ -4326,23 +4326,23 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2252u, "op4_phase_bp.p1", 1, 999, 500, 0u, 0u, "" },
     { 2253u, "op4_phase_segments.p1", 1, 32, 8, 0u, 0u, "" },
     { 2254u, "op4_phase_flip.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2255u, "op4_phase_flip_rate.p1", 0, 20000000, 178956, 1u, 0u, "" },
+    { 2255u, "op4_phase_flip_rate.p1", 0, 10000000, 178956, 1u, 0u, "" },
     { 2256u, "op4_phase_flip_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2257u, "op4_phase_flip_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2258u, "op4_phase_reorder.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2259u, "op4_phase_reorder_rate.p1", 0, 20000000, 0, 1u, 0u, "" },
+    { 2259u, "op4_phase_reorder_rate.p1", 0, 10000000, 0, 1u, 0u, "" },
     { 2260u, "op4_phase_reorder_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2261u, "op4_phase_reorder_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2262u, "op4_phase_jump.p1", 1, 32, 1, 0u, 0u, "" },
     { 2263u, "op4_phase_random_on.p1", 0, 1, 0, 0u, 0u, "" },
     { 2264u, "op4_phase_drift.p1", 0, 100, 0, 0u, 0u, "" },
-    { 2265u, "op4_phase_drift_rate.p1", 0, 20000000, 107374, 1u, 0u, "" },
+    { 2265u, "op4_phase_drift_rate.p1", 0, 10000000, 107374, 1u, 0u, "" },
     { 2266u, "op4_phase_drift_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2267u, "op4_phase_drift_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2268u, "op4_phase_ks_lo.p1", -100, 100, 0, 0u, 0u, "" },
     { 2269u, "op4_phase_ks_hi.p1", -100, 100, 0, 0u, 0u, "" },
     { 2270u, "op4_phase_vs.p1", -100, 100, 0, 0u, 0u, "" },
-    { 2271u, "op4_phase_lfo_rate.p1", 0, 20000000, 44739, 1u, 0u, "" },
+    { 2271u, "op4_phase_lfo_rate.p1", 0, 10000000, 44739, 1u, 0u, "" },
     { 2272u, "op4_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2273u, "op4_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
     { 2274u, "op4_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
@@ -4361,7 +4361,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2287u, "op4_phase_env_relr.p1", 0, 99, 80, 0u, 0u, "" },
     { 2288u, "op4_phase_env_rell.p1", -100, 100, 0, 0u, 0u, "" },
     { 2289u, "op4_phase_env_mode.p1", 0, 7, 1, 0u, 0u, "" },
-    { 2290u, "dc.r", -32768, 32767, 32738, 0u, 0u, "" },
+    { 2290u, "dc.r", -32768, 32767, 32749, 0u, 0u, "" },
     { 2291u, "macro1", -100, 100, 0, 0u, 0u, "" },
     { 2292u, "macro2", -100, 100, 0, 0u, 0u, "" },
     { 2293u, "macro3", -100, 100, 0, 0u, 0u, "" },
@@ -11058,7 +11058,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = plfo_rate_ratio[v] ? plfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = plfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[plfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[plfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)plfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -11487,7 +11487,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t old_phase = pm[P1_PL_PHASE];
                     uint32_t rate_eff = op4_phase_lfo_sync[voice_part[v]]
                         ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                            p1_division_q16[op4_phase_lfo_division[voice_part[v]]]) / 2880000u)
+                            p1_division_q16[op4_phase_lfo_division[voice_part[v]]]) / 5760000u)
                         : (uint32_t)op4_phase_lfo_rate[voice_part[v]];
                     pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)rate_eff *
                         (int32_t)(pm[P1_PL_RATE_LEVEL] >> 15)) >> 16) * CONTROL_BLOCK);
@@ -11549,7 +11549,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op4_speclfo_rate_ratio[v] ? op4_speclfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op4_speclfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op4_speclfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op4_speclfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op4_speclfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -11900,7 +11900,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op4_dlfo_rate_ratio[v] ? op4_dlfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op4_dlfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op4_dlfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op4_dlfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op4_dlfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -11952,7 +11952,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op4_fblfo_rate_ratio[v] ? op4_fblfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op4_fblfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op4_fblfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op4_fblfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op4_fblfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -12313,7 +12313,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op4_lfo_rate_ratio[v] ? op4_lfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op4_lfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op4_lfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op4_lfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op4_lfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -13047,7 +13047,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t old_phase = pm[P1_PL_PHASE];
                     uint32_t rate_eff = op3_phase_lfo_sync[voice_part[v]]
                         ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                            p1_division_q16[op3_phase_lfo_division[voice_part[v]]]) / 2880000u)
+                            p1_division_q16[op3_phase_lfo_division[voice_part[v]]]) / 5760000u)
                         : (uint32_t)op3_phase_lfo_rate[voice_part[v]];
                     pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)rate_eff *
                         (int32_t)(pm[P1_PL_RATE_LEVEL] >> 15)) >> 16) * CONTROL_BLOCK);
@@ -13109,7 +13109,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op3_speclfo_rate_ratio[v] ? op3_speclfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op3_speclfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op3_speclfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op3_speclfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op3_speclfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -13460,7 +13460,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op3_dlfo_rate_ratio[v] ? op3_dlfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op3_dlfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op3_dlfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op3_dlfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op3_dlfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -13512,7 +13512,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op3_fblfo_rate_ratio[v] ? op3_fblfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op3_fblfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op3_fblfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op3_fblfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op3_fblfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -13873,7 +13873,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op3_lfo_rate_ratio[v] ? op3_lfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op3_lfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op3_lfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op3_lfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op3_lfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -14607,7 +14607,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t old_phase = pm[P1_PL_PHASE];
                     uint32_t rate_eff = op2_phase_lfo_sync[voice_part[v]]
                         ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                            p1_division_q16[op2_phase_lfo_division[voice_part[v]]]) / 2880000u)
+                            p1_division_q16[op2_phase_lfo_division[voice_part[v]]]) / 5760000u)
                         : (uint32_t)op2_phase_lfo_rate[voice_part[v]];
                     pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)rate_eff *
                         (int32_t)(pm[P1_PL_RATE_LEVEL] >> 15)) >> 16) * CONTROL_BLOCK);
@@ -14669,7 +14669,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op2_speclfo_rate_ratio[v] ? op2_speclfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op2_speclfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op2_speclfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op2_speclfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op2_speclfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -15020,7 +15020,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op2_dlfo_rate_ratio[v] ? op2_dlfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op2_dlfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op2_dlfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op2_dlfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op2_dlfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -15072,7 +15072,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op2_fblfo_rate_ratio[v] ? op2_fblfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op2_fblfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op2_fblfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op2_fblfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op2_fblfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -15433,7 +15433,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op2_lfo_rate_ratio[v] ? op2_lfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op2_lfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op2_lfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op2_lfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op2_lfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -16167,7 +16167,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t old_phase = pm[P1_PL_PHASE];
                     uint32_t rate_eff = op1_phase_lfo_sync[voice_part[v]]
                         ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                            p1_division_q16[op1_phase_lfo_division[voice_part[v]]]) / 2880000u)
+                            p1_division_q16[op1_phase_lfo_division[voice_part[v]]]) / 5760000u)
                         : (uint32_t)op1_phase_lfo_rate[voice_part[v]];
                     pm[P1_PL_PHASE] += (uint32_t)((int32_t)(((int64_t)rate_eff *
                         (int32_t)(pm[P1_PL_RATE_LEVEL] >> 15)) >> 16) * CONTROL_BLOCK);
@@ -16229,7 +16229,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op1_speclfo_rate_ratio[v] ? op1_speclfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op1_speclfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op1_speclfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op1_speclfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op1_speclfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -16580,7 +16580,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op1_dlfo_rate_ratio[v] ? op1_dlfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op1_dlfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op1_dlfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op1_dlfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op1_dlfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -16632,7 +16632,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op1_fblfo_rate_ratio[v] ? op1_fblfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op1_fblfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op1_fblfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op1_fblfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op1_fblfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -16993,7 +16993,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             uint32_t rate_ratio = op1_lfo_rate_ratio[v] ? op1_lfo_rate_ratio[v] : 65536u;
             uint32_t rate_eff = op1_lfo_sync[voice_part[v]]
                 ? (uint32_t)(((uint64_t)tempo_bpm_q16 *
-                    p1_division_q16[op1_lfo_division[voice_part[v]]]) / 2880000u)
+                    p1_division_q16[op1_lfo_division[voice_part[v]]]) / 5760000u)
                 : (uint32_t)op1_lfo_rate[voice_part[v]];
             if (rate_eff == 0u && rate_ratio > 65536u) rate_eff = 894u;
             rate_eff = (uint32_t)(((uint64_t)rate_eff * rate_ratio) >> 16);
@@ -17681,14 +17681,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_fb_level_eff[v] = p1_clamp(op1_fb_signed[v] < 0 ? -op1_fb_signed[v] : op1_fb_signed[v], 0, 32767);
         op1_fb_negative[v] = (op1_fb_signed[v] < 0) ? 1u : 0u;
     }
-    for (uint32_t i = 0; i < 32u; i++) bus[i] = 0;
-    for (uint32_t i = 0; i < 32u; i++) bus_r[i] = 0;
+    for (uint32_t i = 0; i < 64u; i++) bus[i] = 0;
+    for (uint32_t i = 0; i < 64u; i++) bus_r[i] = 0;
     for (uint32_t v = v0; v < v1; v++) {
         if (!voice_gate[v] && !voice_rel[v]) continue;
-        for (uint32_t f = b; f < b + 32u && f < frames; f++) {
+        for (uint32_t f = b; f < b + 64u && f < frames; f++) {
             uint32_t _fade = voice_fade[v];
             int32_t _voice_gain = 32768;
-            if (_fade > 0u) { voice_fade[v] = _fade - 1u; _voice_gain = (int32_t)(((uint64_t)(_fade - 1u) * 32768u) / 64u); }
+            if (_fade > 0u) { voice_fade[v] = _fade - 1u; _voice_gain = (int32_t)(((uint64_t)(_fade - 1u) * 32768u) / 128u); }
             else if (voice_pending[v]) _voice_gain = 0;
             /* 1-sample delay: the read (source) is ordered first, the write (sink) last. */
             int32_t d4_out_x = d4_prev[v];
@@ -18659,7 +18659,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_DACC] = old + (uint32_t)(
                         (op4_phase_drift_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op4_phase_drift_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op4_phase_drift_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op4_phase_drift_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_DACC] < old) {
                         uint32_t drift = (uint32_t)op4_phase_drift[voice_part[v]];
@@ -18704,7 +18704,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op4_phase_flip_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op4_phase_flip_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op4_phase_flip_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op4_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
@@ -18735,7 +18735,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_RACC] = old + (uint32_t)(
                         (op4_phase_reorder_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op4_phase_reorder_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op4_phase_reorder_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op4_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
                         uint32_t signs = pm[P1_PM_LOCK];
@@ -19505,7 +19505,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_DACC] = old + (uint32_t)(
                         (op3_phase_drift_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op3_phase_drift_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op3_phase_drift_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op3_phase_drift_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_DACC] < old) {
                         uint32_t drift = (uint32_t)op3_phase_drift[voice_part[v]];
@@ -19550,7 +19550,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op3_phase_flip_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op3_phase_flip_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op3_phase_flip_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op3_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
@@ -19581,7 +19581,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_RACC] = old + (uint32_t)(
                         (op3_phase_reorder_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op3_phase_reorder_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op3_phase_reorder_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op3_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
                         uint32_t signs = pm[P1_PM_LOCK];
@@ -20351,7 +20351,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_DACC] = old + (uint32_t)(
                         (op2_phase_drift_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op2_phase_drift_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op2_phase_drift_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op2_phase_drift_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_DACC] < old) {
                         uint32_t drift = (uint32_t)op2_phase_drift[voice_part[v]];
@@ -20396,7 +20396,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op2_phase_flip_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op2_phase_flip_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op2_phase_flip_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op2_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
@@ -20427,7 +20427,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_RACC] = old + (uint32_t)(
                         (op2_phase_reorder_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op2_phase_reorder_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op2_phase_reorder_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op2_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
                         uint32_t signs = pm[P1_PM_LOCK];
@@ -21197,7 +21197,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_DACC] = old + (uint32_t)(
                         (op1_phase_drift_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op1_phase_drift_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op1_phase_drift_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op1_phase_drift_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (pm[P1_PM_DACC] < old) {
                         uint32_t drift = (uint32_t)op1_phase_drift[voice_part[v]];
@@ -21242,7 +21242,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op1_phase_flip_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op1_phase_flip_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op1_phase_flip_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op1_phase_flip_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && pm[P1_PM_FACC] < old) {
                         uint32_t locks = pm[P1_PM_LOCK];
@@ -21273,7 +21273,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PM_RACC] = old + (uint32_t)(
                         (op1_phase_reorder_sync[voice_part[v]]
                             ? ((uint64_t)tempo_bpm_q16 *
-                                p1_division_q16[op1_phase_reorder_division[voice_part[v]]]) / 2880000u
+                                p1_division_q16[op1_phase_reorder_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op1_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
                         uint32_t signs = pm[P1_PM_LOCK];
@@ -21501,7 +21501,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
 }
 
 P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames) {
-    for (uint32_t f = b; f < b + 32u && f < frames; f++) {
+    for (uint32_t f = b; f < b + 64u && f < frames; f++) {
         int32_t bus = src_l[f - b];
         int32_t bus_r = src_r[f - b];
         /* One-pole DC blocker: y[n] = x[n] - x[n-1] + r*y[n-1]. `r` (Q15, ~0.999) is the
@@ -21521,7 +21521,7 @@ P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_
 P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames) {
     S = state;
     type_p_alpha_taps_clear(type_p_alpha_tap0);
-    for (uint32_t b = 0; b < frames; b += 32u) {
+    for (uint32_t b = 0; b < frames; b += 64u) {
         type_p_alpha_render_pre_block();
         type_p_alpha_render_voices_block(type_p_alpha_render_bus0, type_p_alpha_render_bus1, type_p_alpha_tap0, 0u, NVOICE, b, frames);
         type_p_alpha_render_post_block(out, type_p_alpha_render_bus0, type_p_alpha_render_bus1, b, frames);
@@ -21600,7 +21600,7 @@ P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_
                 }
                 voice_detune[mv] = p1_q16_mul(voice_detune[mv],
                                               p1_tune_q16(vm_transpose[p] / 12, vm_transpose[p] % 12, vm_detune[p]));
-                voice_delay[mv] = (uint32_t)((part_delay[p] > 0 && !was) ? part_delay[p] * 48 : 0);
+                voice_delay[mv] = (uint32_t)((part_delay[p] > 0 && !was) ? part_delay[p] * 96 : 0);
                 voice_note[mv] = (uint8_t)active;
                 voice_age[mv] = ++ages;
                 voice_velocity[mv] = (int32_t)(velocity * 258u);
@@ -21638,11 +21638,11 @@ P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_
                 voice_pending_velocity[bp] = (int32_t)(velocity * 258u);
                 voice_pending_part[bp] = (uint8_t)p;
                 voice_pending_detune[bp] = bp_detune;
-                voice_fade[bp] = 64u;
+                voice_fade[bp] = 128u;
             } else {
                 voice_part[bp] = (uint8_t)p;
                 voice_detune[bp] = bp_detune;
-                voice_delay[bp] = (uint32_t)(part_delay[p] > 0 ? part_delay[p] * 48 : 0);
+                voice_delay[bp] = (uint32_t)(part_delay[p] > 0 ? part_delay[p] * 96 : 0);
                 picked[npicked++] = bp;
             }
         }

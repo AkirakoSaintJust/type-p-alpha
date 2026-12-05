@@ -12,10 +12,11 @@
 
 #include "Engine.hpp"
 #include "Params.h"
+#include "p1_math.h"
 
 namespace {
 
-constexpr int kFrames = 24000;
+constexpr int kFrames = 48000;
 
 int failures = 0;
 
@@ -91,8 +92,9 @@ std::vector<int32_t> render(p1::Engine& engine, uint32_t note)
 {
     std::vector<int32_t> out(static_cast<std::size_t>(kFrames) * 2u, 0);
     engine.noteOn(note, 100);
-    for (int pos = 0; pos < kFrames; pos += 32)
-        engine.render(out.data() + static_cast<std::size_t>(pos) * 2u, 32);
+    for (int pos = 0; pos < kFrames; pos += CONTROL_BLOCK)
+        engine.render(out.data() + static_cast<std::size_t>(pos) * 2u,
+                      CONTROL_BLOCK);
     return out;
 }
 
@@ -105,7 +107,7 @@ double positive_crossings(const std::vector<int32_t>& stereo, int from, int to)
         if (a <= 0 && b > 0)
             ++count;
     }
-    return count * 48000.0 / (to - from);
+    return count * static_cast<double>(P1_SAMPLE_RATE) / (to - from);
 }
 
 double rms(const std::vector<int32_t>& stereo, int from, int to)

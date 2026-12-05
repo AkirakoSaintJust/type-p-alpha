@@ -154,6 +154,14 @@ public:
         waveIndices_ = waves;
     }
 
+    /* The part-block indices whose raw value is a Q32 LFO/clock phase
+     * increment. Version 24 moves the core to 96 kHz, so an older record's
+     * raw rate is halved to keep the same displayed Hz. */
+    void setRateIndices(const std::vector<int>& indices)
+    {
+        rateIndices_ = indices;
+    }
+
     /* Drop the queued changes after the file holds them. */
     void markSaved();
 
@@ -192,6 +200,8 @@ private:
      * and spectral insert. */
     bool migratePartBank(const uint8_t* data, uint32_t oldCount,
                          std::vector<uint8_t>& out) const;
+    /* Halve the Q32 LFO/clock rate values of a pre-version-24 record. */
+    void remapRateValues(std::vector<int32_t>& params, uint8_t version) const;
 
     int partParamCount_ = 0;
     int partCount_ = 0;
@@ -218,6 +228,7 @@ private:
     std::array<int, 34> fadeBases_{};
     int algorithmIndex_ = -1;
     std::array<int, 4> waveIndices_{{ -1, -1, -1, -1 }};
+    std::vector<int> rateIndices_{};
 };
 
 } // namespace p1

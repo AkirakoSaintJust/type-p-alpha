@@ -25,7 +25,7 @@
 
 namespace {
 
-constexpr int kFrames = 256;
+constexpr int kFrames = 512;
 
 int failures = 0;
 
@@ -281,8 +281,8 @@ int main()
                 volume->setValueNotifyingHost(
                     volume->convertTo0to1(static_cast<float>(position)));
             }
-            instance->setRateAndBufferSizeDetails(48000.0, kFrames);
-            instance->prepareToPlay(48000.0, kFrames);
+            instance->setRateAndBufferSizeDetails(96000.0, kFrames);
+            instance->prepareToPlay(96000.0, kFrames);
             juce::AudioBuffer<float> out(2, kFrames);
             juce::MidiBuffer events;
             events.addEvent(
@@ -397,10 +397,10 @@ int main()
           "the APVTS parameter ids are unique");
     check(contiguous, "the engine ids cover every manifest index");
 
-    processor.setRateAndBufferSizeDetails(48000.0, kFrames);
-    processor.prepareToPlay(48000.0, kFrames);
+    processor.setRateAndBufferSizeDetails(96000.0, kFrames);
+    processor.prepareToPlay(96000.0, kFrames);
     check(processor.getLatencySamples() == 0,
-          "48 kHz bypass reports zero latency");
+          "96 kHz bypass reports zero latency");
 
     juce::AudioBuffer<float> block(2, kFrames);
     juce::MidiBuffer midi;
@@ -409,7 +409,7 @@ int main()
 
     int32_t reference[kFrames * 2] = {};
     renderReference(reference, kFrames, 0, 11);
-    check(matches(block, reference, kFrames), "48 kHz output is bit-exact with the engine");
+    check(matches(block, reference, kFrames), "96 kHz output is bit-exact with the engine");
 
     {
         const auto set = [](TypePAlphaAudioProcessor& target, const char* id,
@@ -428,8 +428,8 @@ int main()
         };
         const auto renderFirst = [&](int macro, int target = 35) {
             auto instance = std::make_unique<TypePAlphaAudioProcessor>();
-            instance->setRateAndBufferSizeDetails(48000.0, kFrames);
-            instance->prepareToPlay(48000.0, kFrames);
+            instance->setRateAndBufferSizeDetails(96000.0, kFrames);
+            instance->prepareToPlay(96000.0, kFrames);
             set(*instance, "macro1", macro);
             set(*instance, "macro1_target1", target);
             set(*instance, "macro1_range1", 50);
@@ -473,8 +473,8 @@ int main()
                                           int controllerValue, int velocity,
                                           int target = 35) {
             auto instance = std::make_unique<TypePAlphaAudioProcessor>();
-            instance->setRateAndBufferSizeDetails(48000.0, kFrames);
-            instance->prepareToPlay(48000.0, kFrames);
+            instance->setRateAndBufferSizeDetails(96000.0, kFrames);
+            instance->prepareToPlay(96000.0, kFrames);
             set(*instance, "macro1", 0);
             set(*instance, "macro1_target1", target);
             set(*instance, "macro1_range1", 50);
@@ -534,8 +534,8 @@ int main()
         const auto renderLfo = [&](int velocity, bool targeted,
                                    int sourceRange = 50) {
             auto instance = std::make_unique<TypePAlphaAudioProcessor>();
-            instance->setRateAndBufferSizeDetails(48000.0, kFrames);
-            instance->prepareToPlay(48000.0, kFrames);
+            instance->setRateAndBufferSizeDetails(96000.0, kFrames);
+            instance->prepareToPlay(96000.0, kFrames);
             set(*instance, "op1_trem_depth.p0", 50);
             set(*instance, "op1_trem_on.p0", 1);
             if (targeted) {
@@ -567,8 +567,8 @@ int main()
         const auto renderMorph = [&](int velocity, bool targeted,
                                      int sourceRange = 50) {
             auto instance = std::make_unique<TypePAlphaAudioProcessor>();
-            instance->setRateAndBufferSizeDetails(48000.0, kFrames);
-            instance->prepareToPlay(48000.0, kFrames);
+            instance->setRateAndBufferSizeDetails(96000.0, kFrames);
+            instance->prepareToPlay(96000.0, kFrames);
             set(*instance, "op1_waveform.p0", 14);
             if (targeted) {
                 set(*instance, "macro1", 0);
@@ -599,8 +599,8 @@ int main()
         const auto renderRing = [&](int algorithm, int on, int level,
                                     int car2, int car4 = 1, int blocks = 1) {
             auto instance = std::make_unique<TypePAlphaAudioProcessor>();
-            instance->setRateAndBufferSizeDetails(48000.0, kFrames);
-            instance->prepareToPlay(48000.0, kFrames);
+            instance->setRateAndBufferSizeDetails(96000.0, kFrames);
+            instance->prepareToPlay(96000.0, kFrames);
             set(*instance, "algorithm.p0", algorithm);
             set(*instance, "op1_level.p0", 75);
             set(*instance, "op2_level.p0", 85);
@@ -813,6 +813,32 @@ int main()
     }
 
     {
+        std::unique_ptr<juce::XmlElement> oldXml(processor.getXmlFromBinary(
+            state.getData(), static_cast<int>(state.getSize())));
+        if (oldXml != nullptr) {
+            auto tree = juce::ValueTree::fromXml(*oldXml);
+            tree.setProperty("stateVersion", 17, nullptr);
+            for (int i = 0; i < tree.getNumChildren(); ++i) {
+                auto child = tree.getChild(i);
+                if (!child.hasType("PARAM"))
+                    continue;
+                if (child.getProperty("id").toString() == "pitch_rate.p0")
+                    child.setProperty("value", 447392, nullptr);
+            }
+            juce::MemoryBlock older;
+            processor.copyXmlToBinary(*tree.createXml(), older);
+            processor.setStateInformation(older.getData(),
+                                          static_cast<int>(older.getSize()));
+            auto* rate =
+                processor.parameters().getRawParameterValue("pitch_rate.p0");
+            check(rate != nullptr && std::lround(rate->load()) == 223696,
+                  "an old state halves the LFO rate for the 96 kHz core");
+            processor.setStateInformation(state.getData(),
+                                          static_cast<int>(state.getSize()));
+        }
+    }
+
+    {
         const std::vector<int32_t> params(
             static_cast<std::size_t>(kP1PartParamCount), 7);
         processor.presets().savePart(3, "smoke", params);
@@ -900,8 +926,8 @@ int main()
 
     auto automatedOwner = std::make_unique<TypePAlphaAudioProcessor>();
     auto& automated = *automatedOwner;
-    automated.setRateAndBufferSizeDetails(48000.0, kFrames);
-    automated.prepareToPlay(48000.0, kFrames);
+    automated.setRateAndBufferSizeDetails(96000.0, kFrames);
+    automated.prepareToPlay(96000.0, kFrames);
     auto* automatedParameter = automated.parameters().getParameter("algorithm.p0");
     if (automatedParameter != nullptr)
         automatedParameter->setValueNotifyingHost(
@@ -913,24 +939,24 @@ int main()
     automated.processBlock(automatedBlock, automatedMidi);
     renderReference(reference, kFrames, 0, 7);
     check(matches(automatedBlock, reference, kFrames),
-          "automation applies at the 32-sample control block");
+          "automation applies at the 64-sample control block");
 
     auto offsetOwner = std::make_unique<TypePAlphaAudioProcessor>();
     auto& offset = *offsetOwner;
-    offset.setRateAndBufferSizeDetails(48000.0, kFrames);
-    offset.prepareToPlay(48000.0, kFrames);
+    offset.setRateAndBufferSizeDetails(96000.0, kFrames);
+    offset.prepareToPlay(96000.0, kFrames);
     juce::AudioBuffer<float> offsetBlock(2, kFrames);
     juce::MidiBuffer offsetMidi;
     offsetMidi.addEvent(
         juce::MidiMessage::noteOn(1, 60, static_cast<juce::uint8>(100)), 100);
     offset.processBlock(offsetBlock, offsetMidi);
-    renderReference(reference, kFrames, 96, 11);
+    renderReference(reference, kFrames, 64, 11);
     check(matches(offsetBlock, reference, kFrames),
-          "a MIDI offset applies at its 32-sample control block");
+          "a MIDI offset applies at its 64-sample control block");
 
     processor.setRateAndBufferSizeDetails(44100.0, kFrames);
     processor.prepareToPlay(44100.0, kFrames);
-    check(processor.getLatencySamples() == 58,
+    check(processor.getLatencySamples() == 29,
           "44.1 kHz rate bridge reports its latency");
     juce::AudioBuffer<float> hostBlock(2, kFrames);
     juce::MidiBuffer hostMidi;
@@ -982,13 +1008,13 @@ int main()
     }
 
     {
-        /* A note-on and note-off in one 32-sample tick still feed both events,
+        /* A note-on and note-off in one 64-sample tick still feed both events,
          * and the block stays finite. The envelope's first tick is silent, so the
          * pair is inaudible by construction rather than cancelled before the
          * tick. */
         auto sameTick = std::make_unique<TypePAlphaAudioProcessor>();
-        sameTick->setRateAndBufferSizeDetails(48000.0, kFrames);
-        sameTick->prepareToPlay(48000.0, kFrames);
+        sameTick->setRateAndBufferSizeDetails(96000.0, kFrames);
+        sameTick->prepareToPlay(96000.0, kFrames);
         juce::AudioBuffer<float> pairBlock(2, kFrames);
         juce::MidiBuffer pairMidi;
         pairMidi.addEvent(
@@ -1006,8 +1032,8 @@ int main()
         check(first >= -1.0 && first <= 1.0,
               "the live morph reads a published value");
         auto morph = std::make_unique<TypePAlphaAudioProcessor>();
-        morph->setRateAndBufferSizeDetails(48000.0, kFrames);
-        morph->prepareToPlay(48000.0, kFrames);
+        morph->setRateAndBufferSizeDetails(96000.0, kFrames);
+        morph->prepareToPlay(96000.0, kFrames);
         check(morph->specMorph(0, 0) == -1.0,
               "the live morph starts unpublished");
         juce::AudioBuffer<float> morphBlock(2, kFrames);
@@ -1025,8 +1051,8 @@ int main()
          * processor has no map. A held note with phase.on builds one and the
          * newest voice supplies the live dot. */
         auto phase = std::make_unique<TypePAlphaAudioProcessor>();
-        phase->setRateAndBufferSizeDetails(48000.0, kFrames);
-        phase->prepareToPlay(48000.0, kFrames);
+        phase->setRateAndBufferSizeDetails(96000.0, kFrames);
+        phase->prepareToPlay(96000.0, kFrames);
         p1::PhaseMapSnapshot unpublished;
         check(!phase->phaseMap(0, 0, unpublished),
               "the live phase map starts unpublished");
@@ -1118,8 +1144,8 @@ int main()
     {
         auto chordOwner = std::make_unique<TypePAlphaAudioProcessor>();
     auto& chord = *chordOwner;
-        chord.setRateAndBufferSizeDetails(48000.0, kFrames);
-        chord.prepareToPlay(48000.0, kFrames);
+        chord.setRateAndBufferSizeDetails(96000.0, kFrames);
+        chord.prepareToPlay(96000.0, kFrames);
         juce::AudioBuffer<float> chordBlock(2, kFrames);
         juce::MidiBuffer chordMidi;
         chordMidi.addEvent(

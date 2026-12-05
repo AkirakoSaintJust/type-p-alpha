@@ -47,10 +47,10 @@ bool chord(p1::Engine& engine, uint32_t channel, int& gated, bool* notes)
     engine.noteOn(60, 100, channel);
     engine.noteOn(64, 100, channel);
     engine.noteOn(67, 100, channel);
-    /* A stolen voice fades for two control blocks before its new note takes
-     * over, so let the allocation settle before counting. */
-    std::vector<int32_t> out(2u * 128u, 0);
-    engine.render(out.data(), 128);
+    /* A stolen voice fades for two control blocks (128 samples at the 96 kHz
+     * core) before its new note takes over, so let the allocation settle. */
+    std::vector<int32_t> out(2u * 256u, 0);
+    engine.render(out.data(), 256);
     gated = 0;
     for (int i = 0; i < 3; ++i)
         notes[i] = false;
@@ -232,7 +232,7 @@ int main()
         }
         check(pending >= 0 && engine.state()->voice_fade[pending] > 0,
               "a stolen poly voice fades the old note first");
-        engine.render(out.data(), 128);
+        engine.render(out.data(), 256);
         int stolen = -1;
         for (int v = 0; v < kVoices; ++v) {
             const auto* state = engine.state();

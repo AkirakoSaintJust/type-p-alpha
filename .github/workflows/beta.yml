@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example 0.1.0-beta.4"
+        description: "Release version, for example 0.1.0-beta.5"
         required: true
-        default: "0.1.0-beta.4"
+        default: "0.1.0-beta.5"
       prerelease:
         description: "Mark the release as a pre-release"
         type: boolean
@@ -445,12 +445,33 @@ jobs:
             artifacts/*
             SHA256SUMS.txt
           body: |
-            **Beta 4.** This is an early build, shared for testing. Presets, the
+            **Beta 5.** This is an early build, shared for testing. Presets, the
             parameter layout and the preset file format can still change before
             1.0.
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
-            synthesizer with 24 voices at a fixed 48 kHz core.
+            synthesizer with 24 voices at a fixed 96 kHz core.
+
+            ## Since beta 4
+
+            - the engine core is now 96 kHz (was 48 kHz). a 96 kHz host takes the
+              core output untouched; 44.1, 48 and 192 kHz hosts are resampled at
+              the output boundary. this removes a large class of aliasing from
+              hard sync, feedback and bright FM. the hi-res experiment measured
+              44–49 dB on a bright FM patch and 53–61 dB on a hard-synced sine
+              with a formant sweep.
+            - every rate-derived value was regenerated: the note increment table,
+              the filter cutoff table, the LFO and phase-clock defaults and range,
+              the DC blocker, the part-delay scale, the tempo-sync divisor and the
+              voice-steal fade. envelope times, LFO rates, delays and filter
+              cutoffs keep their displayed values.
+            - the control block is now 64 samples, so the control tick stays
+              32/48,000 s and the envelope and modulation timing are unchanged.
+            - preset version 24 and state version 18. older presets and projects
+              load with the LFO and phase-clock rates halved, so they keep their
+              speed.
+            - CPU roughly doubles for the core; the output bridge is the same
+              128-tap design.
 
             ## Since beta 3
 

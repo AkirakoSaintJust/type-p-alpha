@@ -1,5 +1,11 @@
 # Hi-res core experiment
 
+> **Status (beta 5):** the shipping engine now runs at 96 kHz. This directory is
+> the earlier 48 → 96/192 study that motivated the migration. Its build script
+> expects the pre-migration 48 kHz `engine/gen`; the current tree is 96 kHz, so
+> use it as a historical record, or check out the commit before the migration to
+> rerun it. `tools/gen_hires_engine.py` refuses a non-48 kHz source.
+
 This directory holds the offline experiment behind the question: does a
 *true* 96 or 192 kHz engine core remove aliasing, or does the existing 48 kHz
 core with a rate bridge already cover it?

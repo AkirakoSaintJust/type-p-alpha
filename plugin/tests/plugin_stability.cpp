@@ -199,7 +199,7 @@ int main()
 
     {
         const double rates[] = {44100.0, 48000.0, 96000.0, 192000.0, 44100.0};
-        const int latency[] = {58, 0, 127, 254, 58};
+        const int latency[] = {29, 32, 0, 127, 29};
         TypePAlphaAudioProcessor processor;
         bool ok = true;
         for (int i = 0; i < 5; ++i) {

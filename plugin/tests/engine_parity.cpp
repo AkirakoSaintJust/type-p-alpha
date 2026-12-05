@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 
@@ -128,8 +129,8 @@ void test_filter_is_per_part()
 
     p1::Engine a;
     p1::Engine b;
-    int32_t ra[512] = {};
-    int32_t rb[512] = {};
+    int32_t ra[1024] = {};
+    int32_t rb[1024] = {};
     a.reset();
     b.reset();
     separate_channels(a);
@@ -144,9 +145,9 @@ void test_filter_is_per_part()
     b.setParam(cut1, 1500);
     a.noteOn(60, 100, 0);
     b.noteOn(60, 100, 0);
-    a.render(ra, 256);
-    b.render(rb, 256);
-    check(!same(ra, rb, 512), "part 0 uses its own cutoff");
+    a.render(ra, 512);
+    b.render(rb, 512);
+    check(!same(ra, rb, 1024), "part 0 uses its own cutoff");
 
     a.reset();
     b.reset();
@@ -160,9 +161,9 @@ void test_filter_is_per_part()
     b.setParam(cut1, 1500);
     a.noteOn(60, 100, 1);
     b.noteOn(60, 100, 1);
-    a.render(ra, 256);
-    b.render(rb, 256);
-    check(!same(ra, rb, 512), "part 1 uses its own cutoff");
+    a.render(ra, 512);
+    b.render(rb, 512);
+    check(!same(ra, rb, 1024), "part 1 uses its own cutoff");
 }
 
 double filter_rms(int32_t resonance, bool carriers)

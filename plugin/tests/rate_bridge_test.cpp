@@ -11,7 +11,7 @@
 
 namespace {
 
-constexpr double kCoreRate = 48000.0;
+constexpr double kCoreRate = 96000.0;
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kAmplitude = 16000.0;
 

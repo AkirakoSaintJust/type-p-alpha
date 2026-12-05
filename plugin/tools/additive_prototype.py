@@ -141,7 +141,13 @@ def _patch(source: str) -> str:
         )
     else:
         raise SystemExit("additive prototype: tables include not found")
-    loop = "for (uint32_t f = b; f < b + 32u && f < frames; f++) {"
+    cb_match = re.search(r"#define CONTROL_BLOCK (\d+)u?", patched)
+    if cb_match is None:
+        raise SystemExit("additive prototype: control block not found")
+    block = int(cb_match.group(1))
+    loop = (
+        f"for (uint32_t f = b; f < b + {block}u && f < frames; f++) {{"
+    )
     if loop not in patched:
         raise SystemExit("additive prototype: sample loop not found")
     patched = patched.replace(

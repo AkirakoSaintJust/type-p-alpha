@@ -117,11 +117,11 @@
     "op1_fbenv_l3": 0,
     "op1_fbenv_rell": 0,
     "op1_fbenv_mode": 1,
-    "op1_fblfo_rate": 357914,
+    "op1_fblfo_rate": 178957,
     "op1_fblfo_depth": 0,
     "op1_fblfo_wave": 0,
     "op1_fblfo_mode": 1,
-    "op1_dlfo_rate": 357914,
+    "op1_dlfo_rate": 178957,
     "op1_dlfo_depth": 0,
     "op1_dlfo_wave": 0,
     "op1_dlfo_mode": 1,
@@ -153,11 +153,11 @@
     "op2_fbenv_l3": 0,
     "op2_fbenv_rell": 0,
     "op2_fbenv_mode": 1,
-    "op2_fblfo_rate": 357914,
+    "op2_fblfo_rate": 178957,
     "op2_fblfo_depth": 0,
     "op2_fblfo_wave": 0,
     "op2_fblfo_mode": 1,
-    "op2_dlfo_rate": 357914,
+    "op2_dlfo_rate": 178957,
     "op2_dlfo_depth": 0,
     "op2_dlfo_wave": 0,
     "op2_dlfo_mode": 1,
@@ -189,11 +189,11 @@
     "op3_fbenv_l3": 0,
     "op3_fbenv_rell": 0,
     "op3_fbenv_mode": 1,
-    "op3_fblfo_rate": 357914,
+    "op3_fblfo_rate": 178957,
     "op3_fblfo_depth": 0,
     "op3_fblfo_wave": 0,
     "op3_fblfo_mode": 1,
-    "op3_dlfo_rate": 357914,
+    "op3_dlfo_rate": 178957,
     "op3_dlfo_depth": 0,
     "op3_dlfo_wave": 0,
     "op3_dlfo_mode": 1,
@@ -225,11 +225,11 @@
     "op4_fbenv_l3": 0,
     "op4_fbenv_rell": 0,
     "op4_fbenv_mode": 1,
-    "op4_fblfo_rate": 357914,
+    "op4_fblfo_rate": 178957,
     "op4_fblfo_depth": 0,
     "op4_fblfo_wave": 0,
     "op4_fblfo_mode": 1,
-    "op4_dlfo_rate": 357914,
+    "op4_dlfo_rate": 178957,
     "op4_dlfo_depth": 0,
     "op4_dlfo_wave": 0,
     "op4_dlfo_mode": 1,
@@ -490,16 +490,16 @@
     "cutoff": 46080,
     "filter_on": 1,
     "fenv_on": 0,
-    "pitch_rate": 447392,
+    "pitch_rate": 223696,
     "pitch_depth": 32767,
     "penv_on": 0,
-    "op1_trem_rate": 357914,
+    "op1_trem_rate": 178957,
     "op1_trem_depth": 99,
-    "op2_trem_rate": 447392,
+    "op2_trem_rate": 223696,
     "op2_trem_depth": 99,
-    "op3_trem_rate": 292174,
+    "op3_trem_rate": 146087,
     "op3_trem_depth": 99,
-    "op4_trem_rate": 340870,
+    "op4_trem_rate": 170435,
     "op4_trem_depth": 99
   },
   "params": {
@@ -666,7 +666,7 @@
     "op1_fblfo_rate": {
       "target": "op1.fblfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -722,7 +722,7 @@
     "op1_dlfo_rate": {
       "target": "op1.dlfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -843,7 +843,7 @@
     "op2_fblfo_rate": {
       "target": "op2.fblfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -899,7 +899,7 @@
     "op2_dlfo_rate": {
       "target": "op2.dlfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -1020,7 +1020,7 @@
     "op3_fblfo_rate": {
       "target": "op3.fblfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -1076,7 +1076,7 @@
     "op3_dlfo_rate": {
       "target": "op3.dlfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -1197,7 +1197,7 @@
     "op4_fblfo_rate": {
       "target": "op4.fblfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -1253,7 +1253,7 @@
     "op4_dlfo_rate": {
       "target": "op4.dlfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -1541,7 +1541,7 @@
     "pitch_rate": {
       "target": "plfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -1662,7 +1662,7 @@
     "op1_trem_rate": {
       "target": "op1.lfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -1718,7 +1718,7 @@
     "op2_trem_rate": {
       "target": "op2.lfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -1774,7 +1774,7 @@
     "op3_trem_rate": {
       "target": "op3.lfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -1830,7 +1830,7 @@
     "op4_trem_rate": {
       "target": "op4.lfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -3556,7 +3556,7 @@
     "op1_spec_lfo_rate": {
       "target": "op1.speclfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -4460,7 +4460,7 @@
     "op2_spec_lfo_rate": {
       "target": "op2.speclfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -5364,7 +5364,7 @@
     "op3_spec_lfo_rate": {
       "target": "op3.speclfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6268,7 +6268,7 @@
     "op4_spec_lfo_rate": {
       "target": "op4.speclfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6365,7 +6365,7 @@
     "op1_phase_flip_rate": {
       "target": "op1.phase.flip_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6393,7 +6393,7 @@
     "op1_phase_reorder_rate": {
       "target": "op1.phase.reorder_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6428,7 +6428,7 @@
     "op1_phase_drift_rate": {
       "target": "op1.phase.drift_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6449,7 +6449,7 @@
     "op1_phase_lfo_rate": {
       "target": "op1.phase_lfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6624,7 +6624,7 @@
     "op2_phase_flip_rate": {
       "target": "op2.phase.flip_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6652,7 +6652,7 @@
     "op2_phase_reorder_rate": {
       "target": "op2.phase.reorder_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6687,7 +6687,7 @@
     "op2_phase_drift_rate": {
       "target": "op2.phase.drift_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6708,7 +6708,7 @@
     "op2_phase_lfo_rate": {
       "target": "op2.phase_lfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6883,7 +6883,7 @@
     "op3_phase_flip_rate": {
       "target": "op3.phase.flip_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6911,7 +6911,7 @@
     "op3_phase_reorder_rate": {
       "target": "op3.phase.reorder_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6946,7 +6946,7 @@
     "op3_phase_drift_rate": {
       "target": "op3.phase.drift_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -6967,7 +6967,7 @@
     "op3_phase_lfo_rate": {
       "target": "op3.phase_lfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -7142,7 +7142,7 @@
     "op4_phase_flip_rate": {
       "target": "op4.phase.flip_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -7170,7 +7170,7 @@
     "op4_phase_reorder_rate": {
       "target": "op4.phase.reorder_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -7205,7 +7205,7 @@
     "op4_phase_drift_rate": {
       "target": "op4.phase.drift_rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -7226,7 +7226,7 @@
     "op4_phase_lfo_rate": {
       "target": "op4.phase_lfo.rate",
       "min": 0,
-      "max": 20000000,
+      "max": 10000000,
       "curve": "log",
       "display": "hz"
     },
@@ -7921,7 +7921,7 @@
           "level": 75,
           "feedback": 0,
           "detune": 0,
-          "trem_rate": 357914,
+          "trem_rate": 178957,
           "trem_depth": 0,
           "trem_mode": 1,
           "warm": 0,
@@ -7939,11 +7939,11 @@
           "fbenv_l1": 0,
           "fbenv_l2": 0,
           "fbenv_l3": 0,
-          "fblfo_rate": 357914,
+          "fblfo_rate": 178957,
           "fblfo_depth": 0,
           "fblfo_wave": 0,
           "fblfo_mode": 1,
-          "dlfo_rate": 357914,
+          "dlfo_rate": 178957,
           "dlfo_depth": 0,
           "dlfo_wave": 0,
           "dlfo_mode": 1,
@@ -7996,7 +7996,7 @@
           "level": 85,
           "feedback": 0,
           "detune": 0,
-          "trem_rate": 447392,
+          "trem_rate": 223696,
           "trem_depth": 0,
           "trem_mode": 1,
           "warm": 0,
@@ -8014,11 +8014,11 @@
           "fbenv_l1": 0,
           "fbenv_l2": 0,
           "fbenv_l3": 0,
-          "fblfo_rate": 357914,
+          "fblfo_rate": 178957,
           "fblfo_depth": 0,
           "fblfo_wave": 0,
           "fblfo_mode": 1,
-          "dlfo_rate": 357914,
+          "dlfo_rate": 178957,
           "dlfo_depth": 0,
           "dlfo_wave": 0,
           "dlfo_mode": 1,
@@ -8071,7 +8071,7 @@
           "level": 70,
           "feedback": 0,
           "detune": 0,
-          "trem_rate": 292174,
+          "trem_rate": 146087,
           "trem_depth": 0,
           "trem_mode": 1,
           "warm": 0,
@@ -8089,11 +8089,11 @@
           "fbenv_l1": 0,
           "fbenv_l2": 0,
           "fbenv_l3": 0,
-          "fblfo_rate": 357914,
+          "fblfo_rate": 178957,
           "fblfo_depth": 0,
           "fblfo_wave": 0,
           "fblfo_mode": 1,
-          "dlfo_rate": 357914,
+          "dlfo_rate": 178957,
           "dlfo_depth": 0,
           "dlfo_wave": 0,
           "dlfo_mode": 1,
@@ -8146,7 +8146,7 @@
           "level": 85,
           "feedback": 0,
           "detune": 0,
-          "trem_rate": 340870,
+          "trem_rate": 170435,
           "trem_depth": 0,
           "trem_mode": 1,
           "warm": 0,
@@ -8164,11 +8164,11 @@
           "fbenv_l1": 0,
           "fbenv_l2": 0,
           "fbenv_l3": 0,
-          "fblfo_rate": 357914,
+          "fblfo_rate": 178957,
           "fblfo_depth": 0,
           "fblfo_wave": 0,
           "fblfo_mode": 1,
-          "dlfo_rate": 357914,
+          "dlfo_rate": 178957,
           "dlfo_depth": 0,
           "dlfo_wave": 0,
           "dlfo_mode": 1,
@@ -8595,7 +8595,7 @@
         "id": "dc",
         "type": "dc_block",
         "params": {
-          "r": 32738
+          "r": 32749
         }
       },
       {

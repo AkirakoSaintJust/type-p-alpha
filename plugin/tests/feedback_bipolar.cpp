@@ -15,11 +15,11 @@
 namespace {
 
 constexpr double kPi = 3.14159265358979323846;
-constexpr double kSampleRate = 48000.0;
+constexpr double kSampleRate = 96000.0;
 constexpr double kFundamental = 261.6255653005986; /* note 60 */
-constexpr int kSamples = 16384;
-constexpr int kWindowStart = 8192;
-constexpr int kWindow = 8192;
+constexpr int kSamples = 32768;
+constexpr int kWindowStart = 16384;
+constexpr int kWindow = 16384;
 
 int failures = 0;
 
@@ -192,18 +192,19 @@ int main()
                     negative[i].peak);
     }
 
-    /* These are the 48 kHz capture. At 44.1 kHz the positive half measured
-     * A3/A1 0.132 with hf between 700 and 1000. The rate change moves the
-     * chaotic feedback orbit, and the family thresholds below are what the test
-     * guards. */
-    check(std::abs(ratio(positive[1], 3, 1) - 0.090) < 0.02 &&
-              positive[1].hf > 480.0 && positive[1].hf < 620.0,
+    /* These are the 96 kHz capture. At 48 kHz the positive half measured
+     * A3/A1 0.090 with hf between 480 and 620, and the negative 50 percent
+     * ratio was 0.418. The 96 kHz orbit sits at about 0.056/690 positive and
+     * 0.450/346 negative. The feedback loop is chaotic, so these guard the
+     * family behaviour, not a bit-exact orbit. */
+    check(std::abs(ratio(positive[1], 3, 1) - 0.056) < 0.03 &&
+              positive[1].hf > 550.0 && positive[1].hf < 900.0,
           "the positive 50 percent half matches the current path");
-    check(negative[1].hf > 400.0 && negative[1].hf < positive[1].hf * 1.25,
+    check(negative[1].hf > 250.0 && negative[1].hf < positive[1].hf * 1.25,
           "the negative half is the unruly abs family");
     check(negative[3].hf > negative[1].hf,
           "the negative top end keeps the noise");
-    check(std::abs(ratio(negative[1], 3, 1) - 0.418) < 0.03,
+    check(std::abs(ratio(negative[1], 3, 1) - 0.450) < 0.06,
           "the negative 50 percent third harmonic matches the abs neg");
 
     std::vector<int32_t> envOff;

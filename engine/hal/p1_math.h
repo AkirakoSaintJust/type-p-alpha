@@ -13,7 +13,7 @@
 #include "naive_wave.h"                        /* p1_naive_wave (the 4 naive shapes) */
 
 #ifndef P1_SAMPLE_RATE
-#define P1_SAMPLE_RATE 48000u
+#define P1_SAMPLE_RATE 96000u
 #endif
 
 /* These helpers belong in the hot loop, so they are always inline. The plugin
@@ -226,8 +226,8 @@ P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)
 /* The 27 tempo divisions in Q16 cycles per quarter-note beat: 2/1, 1/1, 1/2,
  * 1/4, 1/8, 1/16, 1/32, 1/64 and 1/128, each straight, dotted and triplet.
  * Index 9 is 1/4 straight, the default. A synced LFO phase increment is
- * `bpm_q16 * p1_division_q16[division] / 2880000`, because 60 * 48000 * 65536 /
- * 2^32 cancels to 2,880,000. */
+ * `bpm_q16 * p1_division_q16[division] / (60 * P1_SAMPLE_RATE)`, because
+ * 60 * 96000 * 65536 / 2^32 cancels to 5,760,000. */
 static const uint32_t p1_division_q16[27] = {
     8192u, 5461u, 12288u,      /* 2/1, 2/1., 2/1T */
     16384u, 10923u, 24576u,    /* 1/1 */
@@ -331,9 +331,9 @@ P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t
  * p1_log2_q16[i] = log2(1 + i/256) in Q16  (log-domain FM). Both indexed directly. */
 
 /* The VCF's per-stage coefficient from the log cutoff position. The 257-entry
- * table is the exact 48 kHz one-pole transform at every 1/256 of the 12.48-octave
+ * table is the exact 96 kHz one-pole transform at every 1/256 of the 12.48-octave
  * range from 3.5 Hz to 20 kHz. Linear interpolation between entries keeps the
- * error below a cent. The top entry is 60,755 at 20 kHz. */
+ * error below a cent. The top entry is 47,835 at 20 kHz. */
 P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)
 {
     if (pos <= 0) return p1_filter_g_q16[0];

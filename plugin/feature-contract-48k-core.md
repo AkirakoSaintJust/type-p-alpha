@@ -1,5 +1,9 @@
 # Feature contract: 48 kHz native core
 
+> **Superseded (2026-12-05):** the core now runs at 96 kHz. See
+> [`feature-contract-96k-core.md`](feature-contract-96k-core.md) for the current
+> rate, the halved rate defaults and the preset/state migration.
+
 ## Identity
 
 - **Feature:** Move the engine core from 44.1 kHz to 48 kHz, and regenerate every

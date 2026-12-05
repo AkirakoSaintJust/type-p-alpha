@@ -61,7 +61,7 @@ Results so far seem to be fit for intent. I've been able to easily make rudiment
 
 1. More precise spectrograms, with clear differentiation of odd and even harmonics, and maybe some numbers for easier reading. Being able to reliably see the spectra is essential for additive-style synthesis.
 2. A 64-harmonic spectral oscillator per operator, with two editable spectra, a morph envelope and a morph LFO, and K5-style editing controls expanded and modified for the Type P (see the [additive synthesis note](docs/research/additive-synthesis.md) and [the spectral contract](plugin/feature-contract-spectral.md)).
-3. A 48 kHz core with a 128-tap output bridge, so a 48 kHz host takes the core output untouched and the other rates are resampled at the boundary. See the [48 kHz contract](plugin/feature-contract-48k-core.md).
+3. A 96 kHz core with a 128-tap output bridge, so a 96 kHz host takes the core output untouched and the other rates are resampled at the boundary. See the [96 kHz contract](plugin/feature-contract-96k-core.md).
 4. Giving the filter an SH-101-ish character (see [the filter law](plugin/feature-contract-filter-law.md) contract.)
 5. Envelope redesign.
 6. Per-part stereo panning.

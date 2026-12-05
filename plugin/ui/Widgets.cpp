@@ -222,7 +222,7 @@ juce::String formatParamValue(const P1ParamSpec& spec, double value)
         return juce::String(hz) + "Hz";
     }
     if (display == "hz") {
-        const double hz = value * 48000.0 / 4294967296.0;
+        const double hz = value * 96000.0 / 4294967296.0;
         return juce::String(hz, hz < 1.0 ? 2 : 1) + "Hz";
     }
     if (display == "range") {
@@ -296,7 +296,7 @@ double parseParamValue(const P1ParamSpec& spec, const juce::String& text)
     if (display == "hz")
         return juce::jlimit(static_cast<double>(spec.min),
                             static_cast<double>(spec.max),
-                            v * 4294967296.0 / 48000.0);
+                            v * 4294967296.0 / 96000.0);
     if (display == "range") {
         if (v >= 0.0 && v <= 1.0)
             return v;

@@ -221,6 +221,19 @@ void remapInsertionValues(std::vector<int32_t>& params, uint8_t version,
 
 } // namespace
 
+void PresetStore::remapRateValues(std::vector<int32_t>& params,
+                                  uint8_t version) const
+{
+    if (version >= PRESET_VERSION)
+        return;
+    for (const int index : rateIndices_) {
+        if (index < 0 || index >= static_cast<int>(params.size()))
+            continue;
+        const int32_t value = params[static_cast<std::size_t>(index)];
+        params[static_cast<std::size_t>(index)] = (value + 1) / 2;
+    }
+}
+
 PresetStore::PresetStore(int partParamCount, int partCount,
                          std::vector<int32_t> defaults)
     : partParamCount_(std::max(0, partParamCount)),
@@ -405,6 +418,7 @@ bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)
             if (panEnvBase_ >= 0 && raw[0] < 12u)
                 remapPanBlock(params, panEnvBase_);
             remapInsertionValues(params, raw[0], algorithmIndex_, waveIndices_);
+            remapRateValues(params, raw[0]);
             part.used = true;
             part.name = shortName(name);
             part.params = std::move(params);
@@ -594,6 +608,7 @@ bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)
     staging.setAbsEnvelopeIndices(filterEnvBase_, specEnvBase_);
     staging.setLfoFadeIndices(fadeBases_);
     staging.setInsertionIndices(algorithmIndex_, waveIndices_);
+    staging.setRateIndices(rateIndices_);
     if (!staging.loadPartBank(partData, partSize) ||
         !staging.loadMultiBank(multiData, multiSize)) {
         return false;
@@ -1074,6 +1089,7 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
         /* Version 19 inserts the half square and two algorithms, so the stored
          * values shift even though the record length does not. */
         remapInsertionValues(grown, raw[0], algorithmIndex_, waveIndices_);
+        remapRateValues(grown, raw[0]);
         preset_part_pack(out.data() + static_cast<std::size_t>(slot) * newRecord,
                          name, grown.data(),
                          static_cast<uint32_t>(partParamCount_));

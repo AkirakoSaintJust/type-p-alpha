@@ -91,6 +91,12 @@ def main() -> int:
     control_block = 32 * mult
     if control_block not in (64, 128):
         raise SystemExit("control block must be 64 or 128")
+    source_cpp = (SRC / "type_p_alpha_dsp.c").read_text(encoding="utf-8")
+    if "#define CONTROL_BLOCK 32" not in source_cpp:
+        raise SystemExit(
+            "this historical tool expects the pre-96k 48 kHz/32-sample engine; "
+            "engine/gen is already a higher-rate core"
+        )
     out = args.out
     if out.exists():
         shutil.rmtree(out)
