@@ -126,7 +126,7 @@ which is the same wall-clock error as the old 32-sample grid at 48 kHz.
   0 at 96 and 127 at 192.
 - **Target package check:** the VST3, CLAP and standalone targets build; the
   editor snapshot test passes against the current goldens.
-- **Sanitizer vector:** the Linux clang ASAN/UBSAN build at `9a4b8fe` passed
+- **Sanitizer vector:** the Linux clang ASAN/UBSAN build at `24e4191` passed
   all 21 release entries (the release test set) with leak detection on.
 - **Evidence artefact:** this contract and the regenerated references. The
   hi-res experiment (`experiment/README.md`) is the earlier alias study that
