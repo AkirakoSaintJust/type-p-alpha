@@ -193,30 +193,44 @@ int32_t remapAlgorithm21(int32_t value)
     }
 }
 
+/* Version 25 inserts the three new algorithms after 6, so the old algorithms
+ * 7 to 11 move to 10 to 14. Algorithms 0 to 6 keep their meaning. */
+int32_t remapAlgorithm25(int32_t value)
+{
+    return value >= 7 && value <= 11 ? value + 3 : value;
+}
+
 /* Shift the algorithm and waveform values of an older record. The record length
  * is unchanged, so this runs on both the grow path and the same-size load path.
  * A version 18 record gets the version 19 insertion remap first, then the
- * version 21 algorithm remap. */
+ * version 21 algorithm remap and the version 25 renumber. */
 void remapInsertionValues(std::vector<int32_t>& params, uint8_t version,
                           int algorithmIndex,
                           const std::array<int, 4>& waveIndices)
 {
-    if (version >= 21u)
-        return;
     const auto size = static_cast<int>(params.size());
-    if (version < 19u) {
+    if (version < 21u) {
+        if (version < 19u) {
+            if (algorithmIndex >= 0 && algorithmIndex < size)
+                params[static_cast<std::size_t>(algorithmIndex)] =
+                    remapAlgorithm19(
+                        params[static_cast<std::size_t>(algorithmIndex)]);
+            for (const int index : waveIndices) {
+                if (index >= 0 && index < size)
+                    params[static_cast<std::size_t>(index)] =
+                        remapWaveform19(
+                            params[static_cast<std::size_t>(index)]);
+            }
+        }
         if (algorithmIndex >= 0 && algorithmIndex < size)
             params[static_cast<std::size_t>(algorithmIndex)] =
-                remapAlgorithm19(params[static_cast<std::size_t>(algorithmIndex)]);
-        for (const int index : waveIndices) {
-            if (index >= 0 && index < size)
-                params[static_cast<std::size_t>(index)] =
-                    remapWaveform19(params[static_cast<std::size_t>(index)]);
-        }
+                remapAlgorithm21(
+                    params[static_cast<std::size_t>(algorithmIndex)]);
     }
-    if (algorithmIndex >= 0 && algorithmIndex < size)
+    if (version < 25u && algorithmIndex >= 0 && algorithmIndex < size)
         params[static_cast<std::size_t>(algorithmIndex)] =
-            remapAlgorithm21(params[static_cast<std::size_t>(algorithmIndex)]);
+            remapAlgorithm25(
+                params[static_cast<std::size_t>(algorithmIndex)]);
 }
 
 } // namespace
@@ -1115,10 +1129,21 @@ std::vector<PresetStore::Conflict> PresetStore::mergeInto(PresetStore& disk)
         return conflicts;
 
     const auto samePart = [](const Part& a, const Part& b) {
-        return a.used == b.used && a.name == b.name && a.params == b.params;
+        if (a.used != b.used)
+            return false;
+        /* An empty slot has no meaningful name or params: a freshly constructed
+         * store leaves them empty while loadPartBank fills the unused slots
+         * with the current defaults. Both mean the same empty slot. */
+        if (!a.used)
+            return true;
+        return a.name == b.name && a.params == b.params;
     };
     const auto sameMulti = [](const Multi& a, const Multi& b) {
-        return a.used == b.used && a.name == b.name &&
+        if (a.used != b.used)
+            return false;
+        if (!a.used)
+            return true;
+        return a.name == b.name &&
                a.partSlot == b.partSlot && a.level == b.level &&
                a.delay == b.delay && a.channel == b.channel &&
                a.low == b.low && a.high == b.high && a.macro == b.macro &&

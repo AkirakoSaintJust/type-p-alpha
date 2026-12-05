@@ -127,6 +127,31 @@ int main()
     }
     check(p1::macros::kTargetCount == 58,
           "the macro target table has 58 rows");
+    {
+        const auto& masks = p1::macros::kCarrierMasks;
+        const auto has = [&masks](int algorithm, int op) {
+            return masks[static_cast<std::size_t>(algorithm)]
+                        [static_cast<std::size_t>(op)] != 0;
+        };
+        bool masksOk = masks.size() == 15;
+        masksOk = masksOk && has(7, 1) && has(7, 3) && !has(7, 0) &&
+                  !has(7, 2);
+        masksOk = masksOk && has(8, 1) && has(8, 3) && !has(8, 0) &&
+                  !has(8, 2);
+        masksOk = masksOk && has(9, 1) && has(9, 3) && !has(9, 0) &&
+                  !has(9, 2);
+        masksOk = masksOk && has(10, 1) && has(10, 3) && !has(10, 0) &&
+                  !has(10, 2);
+        masksOk = masksOk && has(11, 1) && has(11, 2) && has(11, 3) &&
+                  !has(11, 0);
+        masksOk = masksOk && has(12, 1) && has(12, 2) && has(12, 3) &&
+                  !has(12, 0);
+        masksOk = masksOk && has(13, 1) && has(13, 2) && has(13, 3) &&
+                  !has(13, 0);
+        masksOk = masksOk && has(14, 0) && has(14, 1) && has(14, 2) &&
+                  has(14, 3);
+        check(masksOk, "the carrier masks cover the 15 algorithms");
+    }
     check(std::string(p1::macros::kTargets.front().name) ==
                   "part 1 filter cutoff" &&
               std::string(p1::macros::kTargets.back().name) ==
@@ -408,7 +433,7 @@ int main()
     processor.processBlock(block, midi);
 
     int32_t reference[kFrames * 2] = {};
-    renderReference(reference, kFrames, 0, 11);
+    renderReference(reference, kFrames, 0, 14);
     check(matches(block, reference, kFrames), "96 kHz output is bit-exact with the engine");
 
     {
@@ -632,7 +657,7 @@ int main()
         std::array<int32_t, kFrames * 2> reference7{};
         renderReference(reference0.data(), kFrames, 0, 0, true);
         renderReference(reference5.data(), kFrames, 0, 5, true);
-        renderReference(reference7.data(), kFrames, 0, 11, true);
+        renderReference(reference7.data(), kFrames, 0, 14, true);
         check(matches(renderRing(5, 0, 99, 1), reference5.data(), kFrames),
               "the ring off leaves the render bit-exact");
         check(!matches(renderRing(5, 1, 99, 1), reference5.data(), kFrames),
@@ -645,9 +670,9 @@ int main()
               "a direct gate applies while the ring is on");
         check(matches(renderRing(0, 1, 99, 1), reference0.data(), kFrames),
               "one carrier has no ring modulation");
-        check(matches(renderRing(11, 0, 99, 1), reference7.data(), kFrames),
+        check(matches(renderRing(14, 0, 99, 1), reference7.data(), kFrames),
               "four carriers with the ring off match");
-        check(!matches(renderRing(11, 1, 99, 1), reference7.data(), kFrames),
+        check(!matches(renderRing(14, 1, 99, 1), reference7.data(), kFrames),
               "four carriers ring the first pair");
         {
             const auto rms = [](const juce::AudioBuffer<float>& buffer) {
@@ -673,7 +698,7 @@ int main()
 
     auto* algorithm =
         processor.parameters().getRawParameterValue("algorithm.p0");
-    check(algorithm != nullptr && std::lround(algorithm->load()) == 11,
+    check(algorithm != nullptr && std::lround(algorithm->load()) == 14,
           "algorithm.p0 starts at the manifest default");
 
     auto* parameter = processor.parameters().getParameter("algorithm.p0");
@@ -685,7 +710,7 @@ int main()
           "an automation write reaches the parameter state");
 
     processor.setStateInformation(state.getData(), static_cast<int>(state.getSize()));
-    check(algorithm != nullptr && std::lround(algorithm->load()) == 11,
+    check(algorithm != nullptr && std::lround(algorithm->load()) == 14,
           "the state restores every parameter");
 
     {
@@ -803,7 +828,7 @@ int main()
                 processor.parameters().getRawParameterValue("algorithm.p0");
             auto* waveform =
                 processor.parameters().getRawParameterValue("op1_waveform.p0");
-            check(algorithm != nullptr && std::lround(algorithm->load()) == 11 &&
+            check(algorithm != nullptr && std::lround(algorithm->load()) == 14 &&
                       waveform != nullptr &&
                       std::lround(waveform->load()) == 14,
                   "an old state moves the algorithm and wave values");
@@ -950,7 +975,7 @@ int main()
     offsetMidi.addEvent(
         juce::MidiMessage::noteOn(1, 60, static_cast<juce::uint8>(100)), 100);
     offset.processBlock(offsetBlock, offsetMidi);
-    renderReference(reference, kFrames, 64, 11);
+    renderReference(reference, kFrames, 64, 14);
     check(matches(offsetBlock, reference, kFrames),
           "a MIDI offset applies at its 64-sample control block");
 

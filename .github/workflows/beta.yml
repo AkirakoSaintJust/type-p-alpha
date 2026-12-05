@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example 0.1.0-beta.6"
+        description: "Release version, for example 0.1.0-beta.7"
         required: true
-        default: "0.1.0-beta.6"
+        default: "0.1.0-beta.7"
       prerelease:
         description: "Mark the release as a pre-release"
         type: boolean
@@ -445,12 +445,38 @@ jobs:
             artifacts/*
             SHA256SUMS.txt
           body: |
-            **Beta 6.** This is an early build, shared for testing. Presets, the
+            **Beta 7.** This is an early build, shared for testing. Presets, the
             parameter layout and the preset file format can still change before
             1.0.
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
             synthesizer with 24 voices at a fixed 96 kHz core.
+
+            ## Since beta 6
+
+            The algorithm picker is now three rows of five. I added three new
+            ways to wire the four operators and moved the old 7 to 11 up to 10
+            to 14 to make room. The new ones sit right after the sixth:
+
+            - **7** lets O1 and O3 feed both O2 and O4. Either source can
+              brighten either carrier, so the pair moves together.
+            - **8** lets O1 feed O2 while O3 feeds O2 and O4. O1 only colours
+              one carrier, O3 colours both.
+            - **9** runs O1 into O3 and O3 into O2, leaving O4 free. It is a
+              short chain into one carrier with a clean second voice.
+
+            The all-carrier default is now 14. It is the same wiring as the old
+            11, so the init patch and the engine reference sound the same. Old
+            presets and projects shift a stored 7 to 11 by three on load
+            (preset 25, state 19); 0 to 6 do not move.
+
+            I also refreshed the editor goldens for the new diagrams and the
+            twelve-tab layout, and added a separate-process library test. The
+            test caught a real merge bug: an empty slot from a freshly
+            constructed store and an empty slot loaded from disk had different
+            parameter buffers, so the merge treated them as a conflict and could
+            drop a part another process had just saved. Empty slots now compare
+            as empty.
 
             ## Since beta 5
 

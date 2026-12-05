@@ -106,9 +106,10 @@ which is the same wall-clock error as the old 32-sample grid at 48 kHz.
 - `plugin/engine/RateBridge.hpp` and `RateBridge.cpp`, for the 96 kHz core,
   the ratio, the cutoff and the latency.
 - `plugin/juce/PluginProcessor.cpp` and `PluginProcessor.h`, for the core rate,
-  the control block, the state version 18 and the rate migration.
+  the control block, the state version 18 rate migration and the current state
+  version 19.
 - `plugin/preset/PresetStore.cpp` and `PresetStore.hpp`, for the version 24
-  preset migration.
+  rate migration and the current version 25.
 - `plugin/ui/Widgets.cpp`, for the LFO Hz display at 96 kHz.
 - `plugin/tests/*`, for the doubled windows, the 96 kHz references and the
   migration checks.

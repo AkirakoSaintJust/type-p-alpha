@@ -2134,7 +2134,7 @@ P1AlgorithmBlock::P1AlgorithmBlock()
 
 void P1AlgorithmBlock::setAlgorithm(int algorithm)
 {
-    algorithm_ = juce::jlimit(0, 11, algorithm);
+    algorithm_ = juce::jlimit(0, 14, algorithm);
     repaint();
 }
 
@@ -2347,7 +2347,7 @@ void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algo
         int cars[4];
         int carCount;
     };
-    static const Layout layouts[12] = {
+    static const Layout layouts[15] = {
         {{60, 60, 60, 60}, {6, 34, 62, 90}, {{0, 1}, {1, 2}, {2, 3}, {0, 0}}, 3, {3, 0, 0, 0}, 1},
         {{18, 92, 55, 55}, {6, 6, 44, 82}, {{0, 2}, {1, 2}, {2, 3}, {0, 0}}, 3, {3, 0, 0, 0}, 1},
         {{16, 96, 96, 56}, {44, 6, 44, 82}, {{1, 2}, {0, 3}, {2, 3}, {0, 0}}, 3, {3, 0, 0, 0}, 1},
@@ -2355,6 +2355,12 @@ void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algo
         {{24, 78, 132, 78}, {10, 10, 10, 66}, {{0, 3}, {1, 3}, {2, 3}, {0, 0}}, 3, {3, 0, 0, 0}, 1},
         {{32, 32, 108, 108}, {10, 50, 10, 50}, {{0, 1}, {2, 3}, {0, 0}, {0, 0}}, 2, {1, 3, 0, 0}, 2},
         {{78, 28, 78, 128}, {10, 86, 48, 86}, {{0, 2}, {2, 1}, {2, 3}, {0, 0}}, 3, {1, 3, 0, 0}, 2},
+        /* 7: O1/O3 -> O2 and O4 */
+        {{20, 116, 20, 116}, {8, 8, 66, 66}, {{0, 1}, {0, 3}, {2, 1}, {2, 3}}, 4, {1, 3, 0, 0}, 2},
+        /* 8: O1 -> O2; O3 -> O2 and O4 */
+        {{20, 116, 20, 116}, {8, 8, 66, 66}, {{0, 1}, {2, 1}, {2, 3}, {0, 0}}, 3, {1, 3, 0, 0}, 2},
+        /* 9: O1 -> O3; O3 -> O2 */
+        {{20, 116, 20, 116}, {8, 8, 66, 66}, {{0, 2}, {2, 1}, {0, 0}, {0, 0}}, 2, {1, 3, 0, 0}, 2},
         {{28, 62, 96, 136}, {10, 58, 10, 58}, {{0, 1}, {2, 1}, {0, 0}, {0, 0}}, 2, {1, 3, 0, 0}, 2},
         {{80, 10, 80, 150}, {8, 58, 58, 58}, {{0, 1}, {0, 2}, {0, 3}, {0, 0}}, 3, {1, 2, 3, 0}, 3},
         {{57, 24, 90, 156}, {8, 58, 58, 58}, {{0, 1}, {0, 2}, {0, 0}, {0, 0}}, 2, {1, 2, 3, 0}, 3},
@@ -2363,7 +2369,7 @@ void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algo
     };
     const float opw = 36.0f;
     const float oph = 18.0f;
-    const auto& layout = layouts[juce::jlimit(0, 11, algorithm)];
+    const auto& layout = layouts[juce::jlimit(0, 14, algorithm)];
     struct RingBox {
         float cx = 0.0f;
         float y = 0.0f;

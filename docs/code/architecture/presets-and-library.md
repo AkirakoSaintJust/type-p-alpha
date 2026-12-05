@@ -91,6 +91,7 @@ and the record size and applies the steps in order.
 | 22 | the LFO on/off block |
 | 23 | the sync, frequency-envelope and phase-random block |
 | 24 | the 96 kHz rate conversion; no record length change |
+| 25 | the three new algorithms after 6; old 7 to 11 move to 10 to 14 |
 
 The current part record is 1,145 values. The version 20 step appends 74 defaults:
 four fixed/Hz pairs, 21 LFO sync/division pairs (the amplitude, feedback, freq,
@@ -125,6 +126,12 @@ version (the phase-clock and phase-LFO rates arrived in version 16) was never in
 that record: its slot came from the current defaults, so it is left alone. The
 state loader halves its `_rate.p0`/`_rate.p1` children the same way, but it only
 sees the parameters the old state actually contained.
+
+The version 25 step also keeps the record length. It inserts the three new
+algorithms after 6, so a stored algorithm from 7 to 11 gets three added and 0 to
+6 stay where they are. The default all-carrier algorithm moves from 11 to 14, but
+the routing is the same, so the init patch and the engine reference do not change.
+The state loader does the same shift for `algorithm.p0` and `algorithm.p1`.
 
 ### The value remaps
 
@@ -255,7 +262,7 @@ APVTS:
 - version 16 remaps the algorithm values to the 12-algorithm order,
 - the `uiPageLayout` property remaps the page index for layouts 2, 3, 4, 5 and 6.
 
-The state version is 18. The `kStateVersion`, `kInsertionStateVersion` and
+The state version is 19. The `kStateVersion`, `kInsertionStateVersion` and
 `kAlgorithmStateVersion` constants are in `PluginProcessor.cpp`.
 
 ## The tests
@@ -271,6 +278,7 @@ The state version is 18. The `kStateVersion`, `kInsertionStateVersion` and
 - the version 23 sync, frequency-envelope and random-switch append,
 - the version 24 96 kHz rate conversion, including the version 15 phase-rate
   default,
+- the version 25 algorithm renumber,
 - the version 19 to 21 algorithm remap,
 - the pre-macro multi record,
 - the merge conflicts and the revision,

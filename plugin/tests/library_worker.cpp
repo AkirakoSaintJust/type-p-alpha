@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* A separate process for the library concurrency test. It loads the shared
+ * library, saves one part, waits briefly so two workers reach the save together,
+ * then runs the real read-merge-write transaction. `--verify` reloads the file
+ * and checks that every named part survived. */
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <string>
+#include <thread>
+#include <vector>
+
+#include "PluginProcessor.h"
+
+int main(int argc, char** argv)
+{
+    if (argc < 4)
+        return 2;
+    const juce::String mode = argv[1];
+    const juce::File library = juce::File(juce::String(argv[2]));
+    if (mode == "--verify") {
+        TypePAlphaAudioProcessor processor;
+        processor.setLibraryFileForTesting(library);
+        processor.ensureLibraryLoaded();
+        for (int i = 3; i < argc; ++i) {
+            bool found = false;
+            for (int slot = 0; slot < 128 && !found; ++slot)
+                found = processor.presets().partUsed(slot) &&
+                        processor.presets().partName(slot) == argv[i];
+            if (!found) {
+                std::printf("library worker: missing part %s\n", argv[i]);
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    const int slot = std::atoi(argv[3]);
+    TypePAlphaAudioProcessor processor;
+    processor.setLibraryFileForTesting(library);
+    processor.ensureLibraryLoaded();
+    const std::vector<int32_t> params(
+        static_cast<std::size_t>(kP1PartParamCount), 0);
+    if (!processor.presets().savePart(slot, mode.toStdString(), params))
+        return 3;
+    std::this_thread::sleep_for(std::chrono::milliseconds(25));
+    const auto result = processor.saveLibrary();
+    return result.written ? 0 : 4;
+}

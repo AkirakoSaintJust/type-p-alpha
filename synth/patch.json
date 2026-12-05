@@ -67,7 +67,7 @@
     "route.car"
   ],
   "init": {
-    "algorithm": 11,
+    "algorithm": 14,
     "cutoff": 55296,
     "res": 0,
     "filter_type": 0,
@@ -506,7 +506,7 @@
     "algorithm": {
       "target": "algo.algorithm",
       "min": 0,
-      "max": 11,
+      "max": 14,
       "curve": "linear"
     },
     "cutoff": {

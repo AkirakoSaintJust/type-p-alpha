@@ -18,7 +18,7 @@ namespace {
 
 constexpr double kCoreRate = 96000.0;
 constexpr int kControlBlock = 64;
-constexpr int kStateVersion = 18;
+constexpr int kStateVersion = 19;
 /* Layout 6 inserts the phase envs, phase lfos and sync pages after op phase,
  * so the three spectral pages move from 6/7/8 to 9/10/11. */
 constexpr int kUiPageLayout = 6;
@@ -675,7 +675,7 @@ void TypePAlphaAudioProcessor::syncMacros()
                                   ->load()))
                         : 0;
                 const auto& mask = p1::macros::kCarrierMasks[static_cast<std::size_t>(
-                    juce::jlimit(0, 11, algorithm))];
+                    juce::jlimit(0, 14, algorithm))];
                 const int role = p1::macros::kTargetRole[row];
                 const int start = p1::macros::kTargetMemberOffsets[row];
                 const int end = p1::macros::kTargetMemberOffsets[row + 1];
@@ -1262,6 +1262,21 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
                 const int old = static_cast<int>(child.getProperty("value"));
                 child.setProperty("value", (old + 1) / 2, nullptr);
             }
+        }
+    }
+    if (loadedVersion < 19) {
+        /* Version 19 inserts the three algorithms after 6. The old algorithms
+         * 7 to 11 become 10 to 14; 0 to 6 keep their meaning. */
+        for (int i = 0; i < state.getNumChildren(); ++i) {
+            auto child = state.getChild(i);
+            if (!child.hasType("PARAM"))
+                continue;
+            const auto id = child.getProperty("id").toString();
+            if (id != "algorithm.p0" && id != "algorithm.p1")
+                continue;
+            const int old = static_cast<int>(child.getProperty("value"));
+            child.setProperty("value",
+                              old >= 7 && old <= 11 ? old + 3 : old, nullptr);
         }
     }
     patchName_ = state.getProperty("patchName", "init patch").toString();

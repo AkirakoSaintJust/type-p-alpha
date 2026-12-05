@@ -16,7 +16,7 @@ namespace {
 bool isCarrier(int algorithm, int op)
 {
     const auto& mask = p1::macros::kCarrierMasks[static_cast<std::size_t>(
-        juce::jlimit(0, 11, algorithm))];
+        juce::jlimit(0, 14, algorithm))];
     return mask[static_cast<std::size_t>(juce::jlimit(0, 3, op))] != 0;
 }
 

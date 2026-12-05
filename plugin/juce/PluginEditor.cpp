@@ -117,7 +117,7 @@ public:
         alg_.onWheel = [this](int direction) {
             const int current = static_cast<int>(std::lround(p1::ui::getParam(
                 editor_, p1::params::algorithm(editor_.activePart()))));
-            editor_.applyAlgorithm((current + direction + 12) % 12);
+            editor_.applyAlgorithm((current + direction + 15) % 15);
         };
         addAndMakeVisible(alg_);
 
@@ -590,9 +590,9 @@ private:
 class AlgPickerBody : public juce::Component {
 public:
     explicit AlgPickerBody(int selected)
-        : selected_(juce::jlimit(0, 11, selected))
+        : selected_(juce::jlimit(0, 14, selected))
     {
-        for (int i = 0; i < 12; ++i) {
+        for (int i = 0; i < 15; ++i) {
             tiles_[static_cast<size_t>(i)] = std::make_unique<AlgTile>(
                 i, [this](int index) { select(index); });
             tiles_[static_cast<size_t>(i)]->setSelected(i == selected_);
@@ -612,10 +612,10 @@ public:
     {
         auto area = getLocalBounds();
         auto grid = area.removeFromTop(3 * 140 + 16);
-        const int width = (grid.getWidth() - 24) / 4;
-        for (int i = 0; i < 12; ++i) {
-            const int column = i % 4;
-            const int row = i / 4;
+        const int width = (grid.getWidth() - 32) / 5;
+        for (int i = 0; i < 15; ++i) {
+            const int column = i % 5;
+            const int row = i / 5;
             tiles_[static_cast<size_t>(i)]->setBounds(
                 column * (width + 8), row * 148, width, 140);
         }
@@ -625,13 +625,13 @@ public:
 private:
     void select(int index)
     {
-        selected_ = juce::jlimit(0, 11, index);
-        for (int i = 0; i < 12; ++i)
+        selected_ = juce::jlimit(0, 14, index);
+        for (int i = 0; i < 15; ++i)
             tiles_[static_cast<size_t>(i)]->setSelected(i == selected_);
     }
 
     int selected_ = 4;
-    std::array<std::unique_ptr<AlgTile>, 12> tiles_{};
+    std::array<std::unique_ptr<AlgTile>, 15> tiles_{};
     juce::Label note_;
 };
 
@@ -1029,7 +1029,7 @@ void PluginEditor::showAlgorithmPicker()
 void PluginEditor::applyAlgorithm(int algorithm)
 {
     p1::ui::setParam(*this, p1::params::algorithm(activePart_),
-                     juce::jlimit(0, 11, algorithm));
+                     juce::jlimit(0, 14, algorithm));
     if (header_ != nullptr)
         header_->tick();
 }

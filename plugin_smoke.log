@@ -1,0 +1,128 @@
+Test project /work/build/linux-amd64-clang
+    Start 20: plugin_smoke
+1/1 Test #20: plugin_smoke .....................***Failed    0.81 sec
+plugin: the cutoff reads in hertz                                        ok
+plugin: the internal makeup defaults to 22 percent                       ok
+plugin: the frequency LFO depth reaches four octaves                     ok
+plugin: the frequency LFO depth reads in semitones                       ok
+plugin: the APVTS exposes every manifest parameter, the output volume and the two tempo controls ok
+plugin: only the six macro values are automatable                        ok
+plugin: the macro target table has 58 rows                               ok
+plugin: the macro target table starts and ends in order                  ok
+plugin: the macro target names are unique                                ok
+plugin: every macro target has a listed section                          ok
+plugin: the target enum matches the table                                ok
+plugin: the macro offset is the value times the range                    ok
+plugin: the source adds its range around the knob                        ok
+plugin: the macro target clamps in the normalised domain                 ok
+plugin: the engine env rate set takes the per-voice envelopes            ok
+plugin: the engine lfo rate set takes the per-voice LFOs                 ok
+plugin: the engine lfo depth set takes the per-voice LFOs                ok
+plugin: a targeted parameter reports its effective value                 ok
+plugin: a targeted parameter at rest reports no effective value          ok
+plugin: a parameter outside the table is not targeted                    ok
+plugin: the LFO rate is logarithmic on the knob                          ok
+plugin: the LFO rate keeps zero as the off stop                          ok
+plugin: the part 1 pitch LFO rate row is log                             ok
+plugin: the first target resolves to the part 1 cutoff                   ok
+plugin: the last target is the modulator breakpoint group                ok
+plugin: the volume is silent at the floor and unity at 0 dB              ok
+plugin: the volume reaches +12 dB at the top                             ok
+plugin: the volume text agrees with the law                              ok
+plugin: the master volume scales every output block                      ok
+plugin: mono keeps a hard-left and hard-right part at 48 kHz             ok
+plugin: mono keeps a hard-left and hard-right part at 44.1 kHz           ok
+plugin: the mono fold-down takes half of a hard-panned part              ok
+plugin: the chunk note set keeps the channel and pitch                   ok
+plugin: a note on another channel does not hold the pitch                ok
+plugin: a different pitch is not held                                    ok
+plugin: the last channel and pitch are both tracked                      ok
+plugin: the chunk note set clears each block                             ok
+plugin: every host parameter text round-trips                            ok
+plugin: the processor accepts MIDI and produces audio only               ok
+plugin: the APVTS parameter ids are unique                               ok
+plugin: the engine ids cover every manifest index                        ok
+plugin: 96 kHz bypass reports zero latency                               ok
+plugin: 96 kHz output is bit-exact with the engine                       ok
+plugin: the macro destination is set                                     ok
+plugin: a macro at 0 leaves the render bit-exact                         ok
+plugin: the macro destination is set                                     ok
+plugin: a feedback macro at 0 leaves the render bit-exact                ok
+plugin: the macro destination is set                                     ok
+plugin: an env rate macro at 0 leaves the render bit-exact               ok
+plugin: the macro destination is set                                     ok
+plugin: an lfo depth macro at 0 leaves the render bit-exact              ok
+plugin: the macro destination is set                                     ok
+plugin: a macro moves its destination                                    ok
+plugin: a cc source at rest leaves the macro at the knob                 ok
+plugin: the cc source moves the macro                                    ok
+plugin: the wheel source moves the macro                                 ok
+plugin: the velocity source moves the macro                              ok
+plugin: the velocity source moves the feedback target                    ok
+plugin: the velocity source moves the env rate target                    ok
+plugin: the velocity source moves the lfo depth target                   ok
+plugin: the velocity source moves the carrier level target               FAIL
+plugin: an lfo rate macro at rest leaves the render bit-exact            ok
+plugin: the velocity source moves the lfo rate target                    ok
+plugin: a morph macro at rest leaves the render bit-exact                ok
+plugin: the velocity source moves the morph target                       ok
+plugin: the ring off leaves the render bit-exact                         ok
+plugin: a ring pair changes the render                                   ok
+plugin: a ring level of 0 adds nothing                                   ok
+plugin: the direct gates are ignored while the ring is off               ok
+plugin: a direct gate applies while the ring is on                       ok
+plugin: one carrier has no ring modulation                               ok
+plugin: four carriers with the ring off match                            ok
+plugin: four carriers ring the first pair                                ok
+plugin: the ring level 99 is in the ballpark of the direct pair          ok
+plugin: the state saves to a blob                                        ok
+plugin: algorithm.p0 starts at the manifest default                      ok
+plugin: an automation write reaches the parameter state                  ok
+plugin: the state restores every parameter                               ok
+plugin: invalid random state is ignored without a crash                  ok
+plugin: the saved state decodes as XML                                   ok
+plugin: the six-tab mod page moves to 11 on restore                      ok
+plugin: the layout-3 spectra b page moves to 10 on restore               ok
+plugin: the layout-4 spectra b page moves to 9 on restore                ok
+plugin: the four-tab fx page moves to 2 on restore                       ok
+plugin: an old state keeps its raw cutoff                                ok
+plugin: an old state moves the algorithm and wave values                 ok
+plugin: an old state halves the LFO rate for the 96 kHz core             ok
+plugin: a project load leaves the part bank alone                        ok
+plugin: a project load leaves the multi bank alone                       ok
+plugin: the state restores the current patch and part source             ok
+plugin: the global library restores saved parts                          ok
+plugin: a project load does not overwrite the shared library             ok
+plugin: the reader's own slot still reaches the library                  ok
+plugin: automation applies at the 64-sample control block                ok
+plugin: a MIDI offset applies at its 64-sample control block             ok
+plugin: 44.1 kHz rate bridge reports its latency                         ok
+plugin: the 44.1 kHz placeholder path renders audio                      ok
+plugin: a short note renders at 44100 Hz                                 ok
+plugin: a short note renders at 48000 Hz                                 ok
+plugin: a short note renders at 96000 Hz                                 ok
+plugin: a short note renders at 192000 Hz                                ok
+plugin: a same-tick pair leaves a finite block                           ok
+plugin: the live morph reads a published value                           ok
+plugin: the live morph starts unpublished                                ok
+plugin: the live morph stays in range after a render                     ok
+plugin: the live phase map starts unpublished                            ok
+plugin: the live phase map publishes composed geometry                   ok
+plugin: the live phase map sees the held voice                           ok
+plugin: the live phase dot stays inside the map                          ok
+plugin: the live phase map is per part                                   ok
+plugin: the 44.1 kHz tap scope fills the whole window                    ok
+plugin: the state restores a macro name                                  ok
+plugin: the state restores every manifest parameter                      ok
+plugin: a three-note chord renders all three notes                       ok
+plugin: the UI page clamp reaches every editor tab                       ok
+plugin: FAILED
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.89 sec
+
+The following tests FAILED:
+	 20 - plugin_smoke (Failed)
+Errors while running CTest

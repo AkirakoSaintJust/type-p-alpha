@@ -127,8 +127,8 @@ side by side.
 - the member enum ids.
 
 The carrier masks come from the routing table, so adding an algorithm updates the
-macro role logic automatically. The generator reads the routing table's 240
-values and derives the carrier mask for each of the 12 algorithms from row 4.
+macro role logic automatically. The generator reads the routing table's 300
+values and derives the carrier mask for each of the 15 algorithms from row 4.
 
 The member pool is the union of every member any algorithm can select. The
 runtime filters it with the current mask. That keeps the table algorithm

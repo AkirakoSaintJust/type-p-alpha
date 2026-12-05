@@ -1022,11 +1022,13 @@ int main()
         p1::PresetStore v18{kP1PartParamCount, kP1PartCount,
                             p1::partParamDefaults()};
         v18.setInsertionIndices(algorithm, waves);
+        v18.setRateIndices(rateIndices());
         check(v18.loadPartBank(oldBank.data(), oldBank.size()),
               "load a version 18 part bank");
         const auto& params = v18.partParams(0);
-        check(params[static_cast<std::size_t>(algorithm)] == 10,
-              "the version 18 algorithm moves through both insertions");
+        check(params[static_cast<std::size_t>(algorithm)] == 13,
+              "the version 18 algorithm moves through the insertions and the "
+              "version 25 renumber");
         check(params[static_cast<std::size_t>(waves[0])] == 10 &&
                   params[static_cast<std::size_t>(waves[1])] == 12 &&
                   params[static_cast<std::size_t>(waves[2])] == 13 &&
@@ -1060,6 +1062,7 @@ int main()
                         specIndex("op2_waveform.p0"),
                         specIndex("op3_waveform.p0"),
                         specIndex("op4_waveform.p0")});
+        v19.setRateIndices(rateIndices());
         check(v19.loadPartBank(bank.data(), bank.size()),
               "load a version 19 part bank");
         const auto& grown = v19.partParams(5);
@@ -1068,8 +1071,8 @@ int main()
                   grown[static_cast<std::size_t>(oldCount) - 1u] ==
                       params[static_cast<std::size_t>(oldCount) - 1u],
               "a version 19 record keeps its indices");
-        check(grown[static_cast<std::size_t>(algorithm)] == 11,
-              "a version 19 algorithm moves to the v21 slot");
+        check(grown[static_cast<std::size_t>(algorithm)] == 14,
+              "a version 19 algorithm moves to the v21 slot and the v25 renumber");
         check(grown[oldCount] == 0 && grown[oldCount + 1u] == 440 &&
                   grown[oldCount + 2u] == 0 && grown[oldCount + 3u] == 9,
               "the version 20 rows take their defaults");

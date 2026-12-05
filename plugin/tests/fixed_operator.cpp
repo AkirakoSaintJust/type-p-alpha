@@ -50,7 +50,7 @@ bool set_param(p1::Engine& engine, const char* name, int32_t value)
 bool base(p1::Engine& engine)
 {
     bool ok = true;
-    ok &= set_param(engine, "algorithm.p0", 11);
+    ok &= set_param(engine, "algorithm.p0", 14);
     ok &= set_param(engine, "op1_waveform.p0", 0);
     ok &= set_param(engine, "op1_ratio.p0", 65536);
     ok &= set_param(engine, "op1_detune.p0", 0);
@@ -242,8 +242,8 @@ int main()
         p1::Engine plain;
         check(base(offset) && fixed_op(offset, 0), "set up the 0 Hz modulator");
         check(base(plain) && fixed_op(plain, 0), "set up the modulator reference");
-        check(set_param(offset, "algorithm.p0", 9) &&
-                  set_param(plain, "algorithm.p0", 9) &&
+        check(set_param(offset, "algorithm.p0", 12) &&
+                  set_param(plain, "algorithm.p0", 12) &&
                   set_param(offset, "op2_waveform.p0", 0) &&
                   set_param(plain, "op2_waveform.p0", 0) &&
                   set_param(offset, "op2_level.p0", 99) &&
