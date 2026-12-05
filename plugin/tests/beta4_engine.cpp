@@ -234,8 +234,8 @@ int main()
               "freq env fixed level is an absolute frequency");
     }
 
-    /* Loop3 runs through the max level, and through-rel finishes the stage
-     * before releasing. */
+    /* Loop3 runs through the max level, and through-rel keeps looping while
+     * the fade takes the output to the release level. */
     {
         p1::Engine engine;
         engine.reset();
@@ -260,8 +260,108 @@ int main()
         render(engine, 20);
         engine.noteOff(60, 0);
         render(engine, 20);
-        check(engine.state()->op1_fbenv_stage[0] == 4u,
-              "loop3 through rel releases after the current stage");
+        const uint32_t throughStage = engine.state()->op1_fbenv_stage[0];
+        check(throughStage >= 9u && throughStage <= 12u,
+              "loop3 through rel keeps the loop running");
+        check(std::abs(engine.state()->op1_fbenv_cv_x[0]) <= 8,
+              "loop3 through rel fades to the release level");
+    }
+
+    /* The amplitude and phase envelopes use the same through-release contract. */
+    {
+        p1::Engine engine;
+        engine.reset();
+        base_setup(engine);
+        set_param(engine, "op1.eg.mode.p0", 7);
+        set_param(engine, "op1.eg.d1r.p0", 99);
+        set_param(engine, "op1.eg.d2r.p0", 99);
+        set_param(engine, "op1.eg.d1l.p0", 50);
+        set_param(engine, "op1.eg.d2l.p0", 20);
+        set_param(engine, "release.p0", 99);
+        engine.noteOn(60, 100, 0);
+        render(engine, 80);
+        check(engine.state()->op1_eg_stage[0] >= 6u &&
+                  engine.state()->op1_eg_stage[0] <= 11u,
+              "the amplitude envelope reaches a loop stage");
+        engine.noteOff(60, 0);
+        render(engine, 20);
+        check(engine.state()->op1_eg_stage[0] >= 6u &&
+                  engine.state()->op1_eg_stage[0] <= 11u,
+              "the amplitude envelope through-rel keeps the loop running");
+        check(engine.state()->op1_eg_cv_x[0] <= 8,
+              "the amplitude envelope through-rel fades to silence");
+    }
+
+    {
+        p1::Engine engine;
+        engine.reset();
+        base_setup(engine);
+        set_param(engine, "op1_phase_env_on.p0", 1);
+        set_param(engine, "op1_phase_env_mode.p0", 7);
+        set_param(engine, "op1_phase_env_r1.p0", 99);
+        set_param(engine, "op1_phase_env_r2.p0", 99);
+        set_param(engine, "op1_phase_env_r3.p0", 99);
+        set_param(engine, "op1_phase_env_relr.p0", 99);
+        set_param(engine, "op1_phase_env_l1.p0", 20);
+        set_param(engine, "op1_phase_env_l2.p0", 60);
+        set_param(engine, "op1_phase_env_l3.p0", 30);
+        set_param(engine, "op1_phase_env_rell.p0", 0);
+        engine.noteOn(60, 100, 0);
+        render(engine, 40);
+        auto* pool = reinterpret_cast<uint32_t*>(
+            engine.state()->op1_phase_env_pool);
+        check(pool[0] >= 5u && pool[0] <= 12u,
+              "the phase envelope reaches a loop stage");
+        engine.noteOff(60, 0);
+        render(engine, 20);
+        check(pool[0] >= 5u && pool[0] <= 12u,
+              "the phase envelope through-rel keeps the loop running");
+        check(std::abs(static_cast<int32_t>(pool[10])) <= 8,
+              "the phase envelope through-rel fades to the release level");
+    }
+
+    /* Frequency envelope through-release: keep the loop running and scale it
+     * to the stored release level. */
+    {
+        p1::Engine plain;
+        plain.reset();
+        if (!base_setup(plain)) {
+            std::printf("beta4: setup failed\n");
+            return 1;
+        }
+        plain.noteOn(60, 100, 0);
+        render(plain, 1);
+        const uint32_t plainStep = plain.state()->op1_ph_step[0];
+
+        for (int mode = 5; mode <= 7; ++mode) {
+            p1::Engine engine;
+            engine.reset();
+            base_setup(engine);
+            set_param(engine, "op1_freq_env_on.p0", 1);
+            set_param(engine, "op1_freq_env_mode.p0", mode);
+            set_param(engine, "op1_freq_env_r1.p0", 99);
+            set_param(engine, "op1_freq_env_r2.p0", 99);
+            set_param(engine, "op1_freq_env_r3.p0", 99);
+            set_param(engine, "op1_freq_env_relr.p0", 99);
+            set_param(engine, "op1_freq_env_l1.p0", 8192);
+            set_param(engine, "op1_freq_env_l2.p0", 4096);
+            set_param(engine, "op1_freq_env_l3.p0", 8192);
+            set_param(engine, "op1_freq_env_rell.p0", 4096);
+            engine.noteOn(60, 100, 0);
+            render(engine, 40);
+            const uint32_t stage = engine.state()->op1_freqenv_stage[0];
+            check(stage >= 5u && stage <= 12u,
+                  "the frequency envelope reaches a loop stage");
+            engine.noteOff(60, 0);
+            render(engine, 10);
+            const uint32_t throughStage = engine.state()->op1_freqenv_stage[0];
+            const double ratio = static_cast<double>(engine.state()->op1_ph_step[0]) /
+                                 static_cast<double>(plainStep);
+            check(throughStage >= 5u && throughStage <= 12u,
+                  "the frequency envelope through-rel keeps the loop running");
+            check(std::abs(ratio - 1.0) < 0.03,
+                  "the frequency envelope through-rel scales to the ratio");
+        }
     }
 
     std::printf("beta4: %s\n", failures == 0 ? "passed" : "failed");

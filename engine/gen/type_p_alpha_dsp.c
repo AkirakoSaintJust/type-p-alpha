@@ -25,6 +25,8 @@ typedef struct type_p_alpha_state {
     uint32_t op1_freqenv_progress[NVOICE];
     uint32_t op1_freqenv_flat[NVOICE];
     uint32_t op1_freqenv_pending[NVOICE];
+    uint32_t op1_freqenv_fade[NVOICE];
+    uint32_t op1_freqenv_rel_progress[NVOICE];
     uint32_t op1_freqenv_r1_eff[NVOICE];
     uint32_t op1_freqenv_r2_eff[NVOICE];
     uint32_t op1_freqenv_r3_eff[NVOICE];
@@ -47,6 +49,8 @@ typedef struct type_p_alpha_state {
     uint32_t op1_eg_progress[NVOICE];
     uint32_t op1_eg_flat[NVOICE];
     uint32_t op1_eg_pending[NVOICE];
+    uint32_t op1_eg_fade[NVOICE];
+    uint32_t op1_eg_rel_progress[NVOICE];
     uint32_t op1_eg_warm_eff[NVOICE];
     uint32_t op1_eg_surge_eff[NVOICE];
     uint32_t op1_eg_d1_eff[NVOICE];
@@ -73,6 +77,8 @@ typedef struct type_p_alpha_state {
     uint32_t op1_fbenv_progress[NVOICE];
     uint32_t op1_fbenv_flat[NVOICE];
     uint32_t op1_fbenv_pending[NVOICE];
+    uint32_t op1_fbenv_fade[NVOICE];
+    uint32_t op1_fbenv_rel_progress[NVOICE];
     uint32_t op1_fbenv_r1_eff[NVOICE];
     uint32_t op1_fbenv_r2_eff[NVOICE];
     uint32_t op1_fbenv_r3_eff[NVOICE];
@@ -121,6 +127,8 @@ typedef struct type_p_alpha_state {
     uint32_t op1_specenv_progress[NVOICE];
     uint32_t op1_specenv_flat[NVOICE];
     uint32_t op1_specenv_pending[NVOICE];
+    uint32_t op1_specenv_fade[NVOICE];
+    uint32_t op1_specenv_rel_progress[NVOICE];
     uint32_t op1_specenv_r1_eff[NVOICE];
     uint32_t op1_specenv_r2_eff[NVOICE];
     uint32_t op1_specenv_r3_eff[NVOICE];
@@ -153,6 +161,8 @@ typedef struct type_p_alpha_state {
     uint32_t op2_freqenv_progress[NVOICE];
     uint32_t op2_freqenv_flat[NVOICE];
     uint32_t op2_freqenv_pending[NVOICE];
+    uint32_t op2_freqenv_fade[NVOICE];
+    uint32_t op2_freqenv_rel_progress[NVOICE];
     uint32_t op2_freqenv_r1_eff[NVOICE];
     uint32_t op2_freqenv_r2_eff[NVOICE];
     uint32_t op2_freqenv_r3_eff[NVOICE];
@@ -175,6 +185,8 @@ typedef struct type_p_alpha_state {
     uint32_t op2_eg_progress[NVOICE];
     uint32_t op2_eg_flat[NVOICE];
     uint32_t op2_eg_pending[NVOICE];
+    uint32_t op2_eg_fade[NVOICE];
+    uint32_t op2_eg_rel_progress[NVOICE];
     uint32_t op2_eg_warm_eff[NVOICE];
     uint32_t op2_eg_surge_eff[NVOICE];
     uint32_t op2_eg_d1_eff[NVOICE];
@@ -201,6 +213,8 @@ typedef struct type_p_alpha_state {
     uint32_t op2_fbenv_progress[NVOICE];
     uint32_t op2_fbenv_flat[NVOICE];
     uint32_t op2_fbenv_pending[NVOICE];
+    uint32_t op2_fbenv_fade[NVOICE];
+    uint32_t op2_fbenv_rel_progress[NVOICE];
     uint32_t op2_fbenv_r1_eff[NVOICE];
     uint32_t op2_fbenv_r2_eff[NVOICE];
     uint32_t op2_fbenv_r3_eff[NVOICE];
@@ -249,6 +263,8 @@ typedef struct type_p_alpha_state {
     uint32_t op2_specenv_progress[NVOICE];
     uint32_t op2_specenv_flat[NVOICE];
     uint32_t op2_specenv_pending[NVOICE];
+    uint32_t op2_specenv_fade[NVOICE];
+    uint32_t op2_specenv_rel_progress[NVOICE];
     uint32_t op2_specenv_r1_eff[NVOICE];
     uint32_t op2_specenv_r2_eff[NVOICE];
     uint32_t op2_specenv_r3_eff[NVOICE];
@@ -281,6 +297,8 @@ typedef struct type_p_alpha_state {
     uint32_t op3_freqenv_progress[NVOICE];
     uint32_t op3_freqenv_flat[NVOICE];
     uint32_t op3_freqenv_pending[NVOICE];
+    uint32_t op3_freqenv_fade[NVOICE];
+    uint32_t op3_freqenv_rel_progress[NVOICE];
     uint32_t op3_freqenv_r1_eff[NVOICE];
     uint32_t op3_freqenv_r2_eff[NVOICE];
     uint32_t op3_freqenv_r3_eff[NVOICE];
@@ -303,6 +321,8 @@ typedef struct type_p_alpha_state {
     uint32_t op3_eg_progress[NVOICE];
     uint32_t op3_eg_flat[NVOICE];
     uint32_t op3_eg_pending[NVOICE];
+    uint32_t op3_eg_fade[NVOICE];
+    uint32_t op3_eg_rel_progress[NVOICE];
     uint32_t op3_eg_warm_eff[NVOICE];
     uint32_t op3_eg_surge_eff[NVOICE];
     uint32_t op3_eg_d1_eff[NVOICE];
@@ -329,6 +349,8 @@ typedef struct type_p_alpha_state {
     uint32_t op3_fbenv_progress[NVOICE];
     uint32_t op3_fbenv_flat[NVOICE];
     uint32_t op3_fbenv_pending[NVOICE];
+    uint32_t op3_fbenv_fade[NVOICE];
+    uint32_t op3_fbenv_rel_progress[NVOICE];
     uint32_t op3_fbenv_r1_eff[NVOICE];
     uint32_t op3_fbenv_r2_eff[NVOICE];
     uint32_t op3_fbenv_r3_eff[NVOICE];
@@ -377,6 +399,8 @@ typedef struct type_p_alpha_state {
     uint32_t op3_specenv_progress[NVOICE];
     uint32_t op3_specenv_flat[NVOICE];
     uint32_t op3_specenv_pending[NVOICE];
+    uint32_t op3_specenv_fade[NVOICE];
+    uint32_t op3_specenv_rel_progress[NVOICE];
     uint32_t op3_specenv_r1_eff[NVOICE];
     uint32_t op3_specenv_r2_eff[NVOICE];
     uint32_t op3_specenv_r3_eff[NVOICE];
@@ -409,6 +433,8 @@ typedef struct type_p_alpha_state {
     uint32_t op4_freqenv_progress[NVOICE];
     uint32_t op4_freqenv_flat[NVOICE];
     uint32_t op4_freqenv_pending[NVOICE];
+    uint32_t op4_freqenv_fade[NVOICE];
+    uint32_t op4_freqenv_rel_progress[NVOICE];
     uint32_t op4_freqenv_r1_eff[NVOICE];
     uint32_t op4_freqenv_r2_eff[NVOICE];
     uint32_t op4_freqenv_r3_eff[NVOICE];
@@ -431,6 +457,8 @@ typedef struct type_p_alpha_state {
     uint32_t op4_eg_progress[NVOICE];
     uint32_t op4_eg_flat[NVOICE];
     uint32_t op4_eg_pending[NVOICE];
+    uint32_t op4_eg_fade[NVOICE];
+    uint32_t op4_eg_rel_progress[NVOICE];
     uint32_t op4_eg_warm_eff[NVOICE];
     uint32_t op4_eg_surge_eff[NVOICE];
     uint32_t op4_eg_d1_eff[NVOICE];
@@ -457,6 +485,8 @@ typedef struct type_p_alpha_state {
     uint32_t op4_fbenv_progress[NVOICE];
     uint32_t op4_fbenv_flat[NVOICE];
     uint32_t op4_fbenv_pending[NVOICE];
+    uint32_t op4_fbenv_fade[NVOICE];
+    uint32_t op4_fbenv_rel_progress[NVOICE];
     uint32_t op4_fbenv_r1_eff[NVOICE];
     uint32_t op4_fbenv_r2_eff[NVOICE];
     uint32_t op4_fbenv_r3_eff[NVOICE];
@@ -505,6 +535,8 @@ typedef struct type_p_alpha_state {
     uint32_t op4_specenv_progress[NVOICE];
     uint32_t op4_specenv_flat[NVOICE];
     uint32_t op4_specenv_pending[NVOICE];
+    uint32_t op4_specenv_fade[NVOICE];
+    uint32_t op4_specenv_rel_progress[NVOICE];
     uint32_t op4_specenv_r1_eff[NVOICE];
     uint32_t op4_specenv_r2_eff[NVOICE];
     uint32_t op4_specenv_r3_eff[NVOICE];
@@ -533,6 +565,8 @@ typedef struct type_p_alpha_state {
     uint32_t penv_progress[NVOICE];
     uint32_t penv_flat[NVOICE];
     uint32_t penv_pending[NVOICE];
+    uint32_t penv_fade[NVOICE];
+    uint32_t penv_rel_progress[NVOICE];
     uint32_t penv_r1_eff[NVOICE];
     uint32_t penv_r2_eff[NVOICE];
     uint32_t penv_r3_eff[NVOICE];
@@ -571,6 +605,8 @@ typedef struct type_p_alpha_state {
     uint32_t fenv_progress[NVOICE];
     uint32_t fenv_flat[NVOICE];
     uint32_t fenv_pending[NVOICE];
+    uint32_t fenv_fade[NVOICE];
+    uint32_t fenv_rel_progress[NVOICE];
     uint32_t fenv_r1_eff[NVOICE];
     uint32_t fenv_r2_eff[NVOICE];
     uint32_t fenv_r3_eff[NVOICE];
@@ -6788,6 +6824,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_freqenv_progress (S->op1_freqenv_progress)
 #define op1_freqenv_flat (S->op1_freqenv_flat)
 #define op1_freqenv_pending (S->op1_freqenv_pending)
+#define op1_freqenv_fade (S->op1_freqenv_fade)
+#define op1_freqenv_rel_progress (S->op1_freqenv_rel_progress)
 #define op1_freqenv_r1_eff (S->op1_freqenv_r1_eff)
 #define op1_freqenv_r2_eff (S->op1_freqenv_r2_eff)
 #define op1_freqenv_r3_eff (S->op1_freqenv_r3_eff)
@@ -6810,6 +6848,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_eg_progress (S->op1_eg_progress)
 #define op1_eg_flat (S->op1_eg_flat)
 #define op1_eg_pending (S->op1_eg_pending)
+#define op1_eg_fade (S->op1_eg_fade)
+#define op1_eg_rel_progress (S->op1_eg_rel_progress)
 #define op1_eg_warm_eff (S->op1_eg_warm_eff)
 #define op1_eg_surge_eff (S->op1_eg_surge_eff)
 #define op1_eg_d1_eff (S->op1_eg_d1_eff)
@@ -6836,6 +6876,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_fbenv_progress (S->op1_fbenv_progress)
 #define op1_fbenv_flat (S->op1_fbenv_flat)
 #define op1_fbenv_pending (S->op1_fbenv_pending)
+#define op1_fbenv_fade (S->op1_fbenv_fade)
+#define op1_fbenv_rel_progress (S->op1_fbenv_rel_progress)
 #define op1_fbenv_r1_eff (S->op1_fbenv_r1_eff)
 #define op1_fbenv_r2_eff (S->op1_fbenv_r2_eff)
 #define op1_fbenv_r3_eff (S->op1_fbenv_r3_eff)
@@ -6884,6 +6926,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_specenv_progress (S->op1_specenv_progress)
 #define op1_specenv_flat (S->op1_specenv_flat)
 #define op1_specenv_pending (S->op1_specenv_pending)
+#define op1_specenv_fade (S->op1_specenv_fade)
+#define op1_specenv_rel_progress (S->op1_specenv_rel_progress)
 #define op1_specenv_r1_eff (S->op1_specenv_r1_eff)
 #define op1_specenv_r2_eff (S->op1_specenv_r2_eff)
 #define op1_specenv_r3_eff (S->op1_specenv_r3_eff)
@@ -6916,6 +6960,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_freqenv_progress (S->op2_freqenv_progress)
 #define op2_freqenv_flat (S->op2_freqenv_flat)
 #define op2_freqenv_pending (S->op2_freqenv_pending)
+#define op2_freqenv_fade (S->op2_freqenv_fade)
+#define op2_freqenv_rel_progress (S->op2_freqenv_rel_progress)
 #define op2_freqenv_r1_eff (S->op2_freqenv_r1_eff)
 #define op2_freqenv_r2_eff (S->op2_freqenv_r2_eff)
 #define op2_freqenv_r3_eff (S->op2_freqenv_r3_eff)
@@ -6938,6 +6984,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_eg_progress (S->op2_eg_progress)
 #define op2_eg_flat (S->op2_eg_flat)
 #define op2_eg_pending (S->op2_eg_pending)
+#define op2_eg_fade (S->op2_eg_fade)
+#define op2_eg_rel_progress (S->op2_eg_rel_progress)
 #define op2_eg_warm_eff (S->op2_eg_warm_eff)
 #define op2_eg_surge_eff (S->op2_eg_surge_eff)
 #define op2_eg_d1_eff (S->op2_eg_d1_eff)
@@ -6964,6 +7012,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_fbenv_progress (S->op2_fbenv_progress)
 #define op2_fbenv_flat (S->op2_fbenv_flat)
 #define op2_fbenv_pending (S->op2_fbenv_pending)
+#define op2_fbenv_fade (S->op2_fbenv_fade)
+#define op2_fbenv_rel_progress (S->op2_fbenv_rel_progress)
 #define op2_fbenv_r1_eff (S->op2_fbenv_r1_eff)
 #define op2_fbenv_r2_eff (S->op2_fbenv_r2_eff)
 #define op2_fbenv_r3_eff (S->op2_fbenv_r3_eff)
@@ -7012,6 +7062,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_specenv_progress (S->op2_specenv_progress)
 #define op2_specenv_flat (S->op2_specenv_flat)
 #define op2_specenv_pending (S->op2_specenv_pending)
+#define op2_specenv_fade (S->op2_specenv_fade)
+#define op2_specenv_rel_progress (S->op2_specenv_rel_progress)
 #define op2_specenv_r1_eff (S->op2_specenv_r1_eff)
 #define op2_specenv_r2_eff (S->op2_specenv_r2_eff)
 #define op2_specenv_r3_eff (S->op2_specenv_r3_eff)
@@ -7044,6 +7096,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_freqenv_progress (S->op3_freqenv_progress)
 #define op3_freqenv_flat (S->op3_freqenv_flat)
 #define op3_freqenv_pending (S->op3_freqenv_pending)
+#define op3_freqenv_fade (S->op3_freqenv_fade)
+#define op3_freqenv_rel_progress (S->op3_freqenv_rel_progress)
 #define op3_freqenv_r1_eff (S->op3_freqenv_r1_eff)
 #define op3_freqenv_r2_eff (S->op3_freqenv_r2_eff)
 #define op3_freqenv_r3_eff (S->op3_freqenv_r3_eff)
@@ -7066,6 +7120,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_eg_progress (S->op3_eg_progress)
 #define op3_eg_flat (S->op3_eg_flat)
 #define op3_eg_pending (S->op3_eg_pending)
+#define op3_eg_fade (S->op3_eg_fade)
+#define op3_eg_rel_progress (S->op3_eg_rel_progress)
 #define op3_eg_warm_eff (S->op3_eg_warm_eff)
 #define op3_eg_surge_eff (S->op3_eg_surge_eff)
 #define op3_eg_d1_eff (S->op3_eg_d1_eff)
@@ -7092,6 +7148,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_fbenv_progress (S->op3_fbenv_progress)
 #define op3_fbenv_flat (S->op3_fbenv_flat)
 #define op3_fbenv_pending (S->op3_fbenv_pending)
+#define op3_fbenv_fade (S->op3_fbenv_fade)
+#define op3_fbenv_rel_progress (S->op3_fbenv_rel_progress)
 #define op3_fbenv_r1_eff (S->op3_fbenv_r1_eff)
 #define op3_fbenv_r2_eff (S->op3_fbenv_r2_eff)
 #define op3_fbenv_r3_eff (S->op3_fbenv_r3_eff)
@@ -7140,6 +7198,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_specenv_progress (S->op3_specenv_progress)
 #define op3_specenv_flat (S->op3_specenv_flat)
 #define op3_specenv_pending (S->op3_specenv_pending)
+#define op3_specenv_fade (S->op3_specenv_fade)
+#define op3_specenv_rel_progress (S->op3_specenv_rel_progress)
 #define op3_specenv_r1_eff (S->op3_specenv_r1_eff)
 #define op3_specenv_r2_eff (S->op3_specenv_r2_eff)
 #define op3_specenv_r3_eff (S->op3_specenv_r3_eff)
@@ -7172,6 +7232,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_freqenv_progress (S->op4_freqenv_progress)
 #define op4_freqenv_flat (S->op4_freqenv_flat)
 #define op4_freqenv_pending (S->op4_freqenv_pending)
+#define op4_freqenv_fade (S->op4_freqenv_fade)
+#define op4_freqenv_rel_progress (S->op4_freqenv_rel_progress)
 #define op4_freqenv_r1_eff (S->op4_freqenv_r1_eff)
 #define op4_freqenv_r2_eff (S->op4_freqenv_r2_eff)
 #define op4_freqenv_r3_eff (S->op4_freqenv_r3_eff)
@@ -7194,6 +7256,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_eg_progress (S->op4_eg_progress)
 #define op4_eg_flat (S->op4_eg_flat)
 #define op4_eg_pending (S->op4_eg_pending)
+#define op4_eg_fade (S->op4_eg_fade)
+#define op4_eg_rel_progress (S->op4_eg_rel_progress)
 #define op4_eg_warm_eff (S->op4_eg_warm_eff)
 #define op4_eg_surge_eff (S->op4_eg_surge_eff)
 #define op4_eg_d1_eff (S->op4_eg_d1_eff)
@@ -7220,6 +7284,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_fbenv_progress (S->op4_fbenv_progress)
 #define op4_fbenv_flat (S->op4_fbenv_flat)
 #define op4_fbenv_pending (S->op4_fbenv_pending)
+#define op4_fbenv_fade (S->op4_fbenv_fade)
+#define op4_fbenv_rel_progress (S->op4_fbenv_rel_progress)
 #define op4_fbenv_r1_eff (S->op4_fbenv_r1_eff)
 #define op4_fbenv_r2_eff (S->op4_fbenv_r2_eff)
 #define op4_fbenv_r3_eff (S->op4_fbenv_r3_eff)
@@ -7268,6 +7334,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_specenv_progress (S->op4_specenv_progress)
 #define op4_specenv_flat (S->op4_specenv_flat)
 #define op4_specenv_pending (S->op4_specenv_pending)
+#define op4_specenv_fade (S->op4_specenv_fade)
+#define op4_specenv_rel_progress (S->op4_specenv_rel_progress)
 #define op4_specenv_r1_eff (S->op4_specenv_r1_eff)
 #define op4_specenv_r2_eff (S->op4_specenv_r2_eff)
 #define op4_specenv_r3_eff (S->op4_specenv_r3_eff)
@@ -7296,6 +7364,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define penv_progress (S->penv_progress)
 #define penv_flat (S->penv_flat)
 #define penv_pending (S->penv_pending)
+#define penv_fade (S->penv_fade)
+#define penv_rel_progress (S->penv_rel_progress)
 #define penv_r1_eff (S->penv_r1_eff)
 #define penv_r2_eff (S->penv_r2_eff)
 #define penv_r3_eff (S->penv_r3_eff)
@@ -7334,6 +7404,8 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define fenv_progress (S->fenv_progress)
 #define fenv_flat (S->fenv_flat)
 #define fenv_pending (S->fenv_pending)
+#define fenv_fade (S->fenv_fade)
+#define fenv_rel_progress (S->fenv_rel_progress)
 #define fenv_r1_eff (S->fenv_r1_eff)
 #define fenv_r2_eff (S->fenv_r2_eff)
 #define fenv_r3_eff (S->fenv_r3_eff)
@@ -8974,9 +9046,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -8997,6 +9069,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 penv_progress[v] = 0u;
                 penv_flat[v] = penv_level[v] == t1 ? 1u : 0u;
                 penv_pending[v] = 0u;
+                penv_fade[v] = 65536u;
+                penv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -9006,12 +9080,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     penv_stage[v] = 0u; penv_level[v] = 0;
                     penv_frac[v] = 0; penv_progress[v] = 0u;
                     penv_flat[v] = t1 == 0 ? 1u : 0u;
-                    penv_pending[v] = 0u;
-                } else {
-                    penv_pending[v] = 0u;
                 }
+                penv_pending[v] = 0u;
+                penv_fade[v] = 65536u;
+                penv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (penv_stage[v] != 4u)
                     penv_pending[v] = 1u;
             } else if (penv_stage[v] != 4u) {
@@ -9026,24 +9100,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!penv_flat[v] && (t1 >= penv_level[v]
                          ? penv_level[v] >= t1 - 8 * scale
                          : penv_level[v] <= t1 + 8 * scale))) {
-                    penv_level[v] = t1; penv_progress[v] = 0u;
-                    if (penv_pending[v]) {
-                        penv_stage[v] = 4u; penv_frac[v] = 0;
-                        penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        penv_stage[v] = 1u; penv_frac[v] = 0;
-                        penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
-                    }
+                    penv_level[v] = t1; penv_stage[v] = 1u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
                 } else if (penv_flat[v] &&
                            (penv_progress[v] += (uint32_t)coeff) >= hold) {
-                    penv_level[v] = t1; penv_progress[v] = 0u;
-                    if (penv_pending[v]) {
-                        penv_stage[v] = 4u; penv_frac[v] = 0;
-                        penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        penv_stage[v] = 1u; penv_frac[v] = 0;
-                        penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
-                    }
+                    penv_level[v] = t1; penv_stage[v] = 1u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 1u) {
@@ -9053,24 +9117,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!penv_flat[v] && (t2 >= penv_level[v]
                          ? penv_level[v] >= t2 - 8 * scale
                          : penv_level[v] <= t2 + 8 * scale))) {
-                    penv_level[v] = t2; penv_progress[v] = 0u;
-                    if (penv_pending[v]) {
-                        penv_stage[v] = 4u; penv_frac[v] = 0;
-                        penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        penv_stage[v] = 2u; penv_frac[v] = 0;
-                        penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
-                    }
+                    penv_level[v] = t2; penv_stage[v] = 2u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
                 } else if (penv_flat[v] &&
                            (penv_progress[v] += (uint32_t)coeff) >= hold) {
-                    penv_level[v] = t2; penv_progress[v] = 0u;
-                    if (penv_pending[v]) {
-                        penv_stage[v] = 4u; penv_frac[v] = 0;
-                        penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        penv_stage[v] = 2u; penv_frac[v] = 0;
-                        penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
-                    }
+                    penv_level[v] = t2; penv_stage[v] = 2u;
+                    penv_frac[v] = 0; penv_progress[v] = 0u;
+                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 2u) {
@@ -9088,7 +9142,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     penv_level[v] = t3;
                     penv_frac[v] = 0; penv_progress[v] = 0u;
-                    if (penv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         penv_stage[v] = 4u;
                         penv_flat[v] = penv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -9121,9 +9175,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     penv_level[v] = t2; penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_stage[v] = penv_pending[v] ? 4u : 6u;
-                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    penv_stage[v] = 6u;
+                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 6u) {
@@ -9140,9 +9193,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     penv_level[v] = t3; penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_stage[v] = penv_pending[v] ? 4u : 5u;
-                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    penv_stage[v] = 5u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 7u) {
@@ -9159,9 +9211,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     penv_level[v] = t2; penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_stage[v] = penv_pending[v] ? 4u : 8u;
-                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    penv_stage[v] = 8u;
+                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 8u) {
@@ -9178,9 +9229,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     penv_level[v] = t3; penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_stage[v] = penv_pending[v] ? 4u : 7u;
-                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    penv_stage[v] = 7u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 9u) {
@@ -9197,9 +9247,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     penv_level[v] = t2; penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_stage[v] = penv_pending[v] ? 4u : 10u;
-                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    penv_stage[v] = 10u;
+                    penv_flat[v] = penv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 10u) {
@@ -9216,9 +9265,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     penv_level[v] = t1; penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_stage[v] = penv_pending[v] ? 4u : 11u;
-                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    penv_stage[v] = 11u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 11u) {
@@ -9235,9 +9283,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     penv_level[v] = t2; penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_stage[v] = penv_pending[v] ? 4u : 12u;
-                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    penv_stage[v] = 12u;
+                    penv_flat[v] = penv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 12u) {
@@ -9254,9 +9301,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     penv_level[v] = t3; penv_frac[v] = 0; penv_progress[v] = 0u;
-                    penv_stage[v] = penv_pending[v] ? 4u : 9u;
-                    penv_flat[v] = penv_level[v] == (penv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    penv_stage[v] = 9u;
+                    penv_flat[v] = penv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (penv_stage[v] == 4u) {
@@ -9272,8 +9318,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     penv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (penv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[penv_r4_eff[v]];
+                    penv_fade[v] = (uint32_t)p1_onepole((int32_t)penv_fade[v], 0,
+                                                          coeff);
+                    penv_rel_progress[v] += (uint32_t)coeff;
+                    if (penv_fade[v] <= 8u || penv_rel_progress[v] >= hold)
+                        penv_fade[v] = 0u;
+                } else {
+                    penv_fade[v] = 65536u;
+                    penv_rel_progress[v] = 0u;
+                }
+            } else {
+                penv_fade[v] = 65536u;
+                penv_rel_progress[v] = 0u;
+            }
         }
-        penv_cv_x[v] = penv_on[voice_part[v]] ? penv_level[v] / (1 > 0 ? 1 : 1) : 0;
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            int32_t out = penv_level[v];
+            const uint32_t mode = (uint32_t)penv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)penv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)penv_fade[v]) >> 16);
+            }
+            penv_cv_x[v] = penv_on[voice_part[v]] ? out / scale : 0;
+        }
         penv_active_x[v] = penv_on[voice_part[v]] ? 1 : 0;
         (void)penv_active_x[v];
         /* Key-follow factor: recomputed each block (block_derived) from the voice's note,
@@ -9318,6 +9390,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op4_freqenv_progress[v] = 0u;
                 op4_freqenv_flat[v] = op4_freqenv_level[v] == (int32_t)op4_freqenv_l1[voice_part[v]] ? 1u : 0u;
                 op4_freqenv_pending[v] = 0u;
+                op4_freqenv_fade[v] = 65536u;
+                op4_freqenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 if (op4_freqenv_stage[v] == 4u && mode != 0u) {
@@ -9326,6 +9400,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_freqenv_flat[v] = (int32_t)op4_freqenv_l1[voice_part[v]] == start ? 1u : 0u;
                 }
                 op4_freqenv_pending[v] = 0u;
+                op4_freqenv_fade[v] = 65536u;
+                op4_freqenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
                 if (op4_freqenv_stage[v] != 4u)
                     op4_freqenv_pending[v] = 1u;
@@ -9352,13 +9428,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t1; op4_freqenv_progress[v] = 0u;
-                    if (op4_freqenv_pending[v]) {
-                        op4_freqenv_stage[v] = 4u; op4_freqenv_frac[v] = 0;
-                        op4_freqenv_flat[v] = op4_freqenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_freqenv_stage[v] = 1u; op4_freqenv_frac[v] = 0;
-                        op4_freqenv_flat[v] = op4_freqenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op4_freqenv_stage[v] = 1u; op4_freqenv_frac[v] = 0;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_freqenv_stage[v] == 1u) {
@@ -9375,13 +9446,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t2; op4_freqenv_progress[v] = 0u;
-                    if (op4_freqenv_pending[v]) {
-                        op4_freqenv_stage[v] = 4u; op4_freqenv_frac[v] = 0;
-                        op4_freqenv_flat[v] = op4_freqenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_freqenv_stage[v] = 2u; op4_freqenv_frac[v] = 0;
-                        op4_freqenv_flat[v] = op4_freqenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op4_freqenv_stage[v] = 2u; op4_freqenv_frac[v] = 0;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op4_freqenv_stage[v] == 2u) {
@@ -9398,7 +9464,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t3; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
-                    if (op4_freqenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op4_freqenv_stage[v] = 4u;
                         op4_freqenv_flat[v] = op4_freqenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -9431,8 +9497,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t2; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
-                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 6u;
-                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t3)
+                    op4_freqenv_stage[v] = 6u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -9450,8 +9516,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t3; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
-                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 5u;
-                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t2)
+                    op4_freqenv_stage[v] = 5u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -9469,8 +9535,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t2; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
-                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 8u;
-                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t3)
+                    op4_freqenv_stage[v] = 8u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -9488,8 +9554,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t3; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
-                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 7u;
-                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t2)
+                    op4_freqenv_stage[v] = 7u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -9507,8 +9573,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t2; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
-                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 10u;
-                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t1)
+                    op4_freqenv_stage[v] = 10u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t1
                                         ? 1u : 0u;
                 }
             }
@@ -9526,8 +9592,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t1; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
-                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 11u;
-                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t2)
+                    op4_freqenv_stage[v] = 11u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -9545,8 +9611,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t2; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
-                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 12u;
-                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t3)
+                    op4_freqenv_stage[v] = 12u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -9564,8 +9630,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_freqenv_level[v] = t3; op4_freqenv_frac[v] = 0; op4_freqenv_progress[v] = 0u;
-                    op4_freqenv_stage[v] = op4_freqenv_pending[v] ? 4u : 9u;
-                    op4_freqenv_flat[v] = op4_freqenv_level[v] == (op4_freqenv_pending[v] ? rl : t2)
+                    op4_freqenv_stage[v] = 9u;
+                    op4_freqenv_flat[v] = op4_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -9582,10 +9648,32 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_freqenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op4_freqenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op4_freqenv_r4_eff[v]];
+                    op4_freqenv_fade[v] = (uint32_t)p1_onepole((int32_t)op4_freqenv_fade[v], 0,
+                                                          coeff);
+                    op4_freqenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op4_freqenv_fade[v] <= 8u || op4_freqenv_rel_progress[v] >= hold)
+                        op4_freqenv_fade[v] = 0u;
+                } else {
+                    op4_freqenv_fade[v] = 65536u;
+                    op4_freqenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op4_freqenv_fade[v] = 65536u;
+                op4_freqenv_rel_progress[v] = 0u;
+            }
         }
         {
             const int32_t fixed = (int32_t)op4_ph_fixed[voice_part[v]];
-            uint32_t pos = (uint32_t)op4_freqenv_level[v];
+            const uint32_t mode = (uint32_t)op4_freqenv_mode[voice_part[v]];
+            const int32_t rl = (int32_t)op4_freqenv_rell[voice_part[v]];
+            int32_t scaled = op4_freqenv_level[v];
+            if (mode >= 5u)
+                scaled = rl + (int32_t)(((int64_t)(scaled - rl) *
+                                         (int64_t)(int32_t)op4_freqenv_fade[v]) >> 16);
+            uint32_t pos = (uint32_t)scaled;
             if (pos > 65535u) pos = 65535u;
             uint32_t inc = 0u;
             if (fixed) {
@@ -9642,6 +9730,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op3_freqenv_progress[v] = 0u;
                 op3_freqenv_flat[v] = op3_freqenv_level[v] == (int32_t)op3_freqenv_l1[voice_part[v]] ? 1u : 0u;
                 op3_freqenv_pending[v] = 0u;
+                op3_freqenv_fade[v] = 65536u;
+                op3_freqenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 if (op3_freqenv_stage[v] == 4u && mode != 0u) {
@@ -9650,6 +9740,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_freqenv_flat[v] = (int32_t)op3_freqenv_l1[voice_part[v]] == start ? 1u : 0u;
                 }
                 op3_freqenv_pending[v] = 0u;
+                op3_freqenv_fade[v] = 65536u;
+                op3_freqenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
                 if (op3_freqenv_stage[v] != 4u)
                     op3_freqenv_pending[v] = 1u;
@@ -9676,13 +9768,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t1; op3_freqenv_progress[v] = 0u;
-                    if (op3_freqenv_pending[v]) {
-                        op3_freqenv_stage[v] = 4u; op3_freqenv_frac[v] = 0;
-                        op3_freqenv_flat[v] = op3_freqenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_freqenv_stage[v] = 1u; op3_freqenv_frac[v] = 0;
-                        op3_freqenv_flat[v] = op3_freqenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op3_freqenv_stage[v] = 1u; op3_freqenv_frac[v] = 0;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_freqenv_stage[v] == 1u) {
@@ -9699,13 +9786,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t2; op3_freqenv_progress[v] = 0u;
-                    if (op3_freqenv_pending[v]) {
-                        op3_freqenv_stage[v] = 4u; op3_freqenv_frac[v] = 0;
-                        op3_freqenv_flat[v] = op3_freqenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_freqenv_stage[v] = 2u; op3_freqenv_frac[v] = 0;
-                        op3_freqenv_flat[v] = op3_freqenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op3_freqenv_stage[v] = 2u; op3_freqenv_frac[v] = 0;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op3_freqenv_stage[v] == 2u) {
@@ -9722,7 +9804,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t3; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
-                    if (op3_freqenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op3_freqenv_stage[v] = 4u;
                         op3_freqenv_flat[v] = op3_freqenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -9755,8 +9837,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t2; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
-                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 6u;
-                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t3)
+                    op3_freqenv_stage[v] = 6u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -9774,8 +9856,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t3; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
-                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 5u;
-                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t2)
+                    op3_freqenv_stage[v] = 5u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -9793,8 +9875,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t2; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
-                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 8u;
-                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t3)
+                    op3_freqenv_stage[v] = 8u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -9812,8 +9894,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t3; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
-                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 7u;
-                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t2)
+                    op3_freqenv_stage[v] = 7u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -9831,8 +9913,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t2; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
-                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 10u;
-                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t1)
+                    op3_freqenv_stage[v] = 10u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t1
                                         ? 1u : 0u;
                 }
             }
@@ -9850,8 +9932,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t1; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
-                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 11u;
-                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t2)
+                    op3_freqenv_stage[v] = 11u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -9869,8 +9951,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t2; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
-                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 12u;
-                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t3)
+                    op3_freqenv_stage[v] = 12u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -9888,8 +9970,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_freqenv_level[v] = t3; op3_freqenv_frac[v] = 0; op3_freqenv_progress[v] = 0u;
-                    op3_freqenv_stage[v] = op3_freqenv_pending[v] ? 4u : 9u;
-                    op3_freqenv_flat[v] = op3_freqenv_level[v] == (op3_freqenv_pending[v] ? rl : t2)
+                    op3_freqenv_stage[v] = 9u;
+                    op3_freqenv_flat[v] = op3_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -9906,10 +9988,32 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_freqenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op3_freqenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op3_freqenv_r4_eff[v]];
+                    op3_freqenv_fade[v] = (uint32_t)p1_onepole((int32_t)op3_freqenv_fade[v], 0,
+                                                          coeff);
+                    op3_freqenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op3_freqenv_fade[v] <= 8u || op3_freqenv_rel_progress[v] >= hold)
+                        op3_freqenv_fade[v] = 0u;
+                } else {
+                    op3_freqenv_fade[v] = 65536u;
+                    op3_freqenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op3_freqenv_fade[v] = 65536u;
+                op3_freqenv_rel_progress[v] = 0u;
+            }
         }
         {
             const int32_t fixed = (int32_t)op3_ph_fixed[voice_part[v]];
-            uint32_t pos = (uint32_t)op3_freqenv_level[v];
+            const uint32_t mode = (uint32_t)op3_freqenv_mode[voice_part[v]];
+            const int32_t rl = (int32_t)op3_freqenv_rell[voice_part[v]];
+            int32_t scaled = op3_freqenv_level[v];
+            if (mode >= 5u)
+                scaled = rl + (int32_t)(((int64_t)(scaled - rl) *
+                                         (int64_t)(int32_t)op3_freqenv_fade[v]) >> 16);
+            uint32_t pos = (uint32_t)scaled;
             if (pos > 65535u) pos = 65535u;
             uint32_t inc = 0u;
             if (fixed) {
@@ -9966,6 +10070,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op2_freqenv_progress[v] = 0u;
                 op2_freqenv_flat[v] = op2_freqenv_level[v] == (int32_t)op2_freqenv_l1[voice_part[v]] ? 1u : 0u;
                 op2_freqenv_pending[v] = 0u;
+                op2_freqenv_fade[v] = 65536u;
+                op2_freqenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 if (op2_freqenv_stage[v] == 4u && mode != 0u) {
@@ -9974,6 +10080,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_freqenv_flat[v] = (int32_t)op2_freqenv_l1[voice_part[v]] == start ? 1u : 0u;
                 }
                 op2_freqenv_pending[v] = 0u;
+                op2_freqenv_fade[v] = 65536u;
+                op2_freqenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
                 if (op2_freqenv_stage[v] != 4u)
                     op2_freqenv_pending[v] = 1u;
@@ -10000,13 +10108,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t1; op2_freqenv_progress[v] = 0u;
-                    if (op2_freqenv_pending[v]) {
-                        op2_freqenv_stage[v] = 4u; op2_freqenv_frac[v] = 0;
-                        op2_freqenv_flat[v] = op2_freqenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_freqenv_stage[v] = 1u; op2_freqenv_frac[v] = 0;
-                        op2_freqenv_flat[v] = op2_freqenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op2_freqenv_stage[v] = 1u; op2_freqenv_frac[v] = 0;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_freqenv_stage[v] == 1u) {
@@ -10023,13 +10126,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t2; op2_freqenv_progress[v] = 0u;
-                    if (op2_freqenv_pending[v]) {
-                        op2_freqenv_stage[v] = 4u; op2_freqenv_frac[v] = 0;
-                        op2_freqenv_flat[v] = op2_freqenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_freqenv_stage[v] = 2u; op2_freqenv_frac[v] = 0;
-                        op2_freqenv_flat[v] = op2_freqenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op2_freqenv_stage[v] = 2u; op2_freqenv_frac[v] = 0;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op2_freqenv_stage[v] == 2u) {
@@ -10046,7 +10144,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t3; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
-                    if (op2_freqenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op2_freqenv_stage[v] = 4u;
                         op2_freqenv_flat[v] = op2_freqenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -10079,8 +10177,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t2; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
-                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 6u;
-                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t3)
+                    op2_freqenv_stage[v] = 6u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -10098,8 +10196,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t3; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
-                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 5u;
-                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t2)
+                    op2_freqenv_stage[v] = 5u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -10117,8 +10215,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t2; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
-                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 8u;
-                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t3)
+                    op2_freqenv_stage[v] = 8u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -10136,8 +10234,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t3; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
-                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 7u;
-                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t2)
+                    op2_freqenv_stage[v] = 7u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -10155,8 +10253,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t2; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
-                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 10u;
-                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t1)
+                    op2_freqenv_stage[v] = 10u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t1
                                         ? 1u : 0u;
                 }
             }
@@ -10174,8 +10272,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t1; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
-                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 11u;
-                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t2)
+                    op2_freqenv_stage[v] = 11u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -10193,8 +10291,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t2; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
-                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 12u;
-                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t3)
+                    op2_freqenv_stage[v] = 12u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -10212,8 +10310,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_freqenv_level[v] = t3; op2_freqenv_frac[v] = 0; op2_freqenv_progress[v] = 0u;
-                    op2_freqenv_stage[v] = op2_freqenv_pending[v] ? 4u : 9u;
-                    op2_freqenv_flat[v] = op2_freqenv_level[v] == (op2_freqenv_pending[v] ? rl : t2)
+                    op2_freqenv_stage[v] = 9u;
+                    op2_freqenv_flat[v] = op2_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -10230,10 +10328,32 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_freqenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op2_freqenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op2_freqenv_r4_eff[v]];
+                    op2_freqenv_fade[v] = (uint32_t)p1_onepole((int32_t)op2_freqenv_fade[v], 0,
+                                                          coeff);
+                    op2_freqenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op2_freqenv_fade[v] <= 8u || op2_freqenv_rel_progress[v] >= hold)
+                        op2_freqenv_fade[v] = 0u;
+                } else {
+                    op2_freqenv_fade[v] = 65536u;
+                    op2_freqenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op2_freqenv_fade[v] = 65536u;
+                op2_freqenv_rel_progress[v] = 0u;
+            }
         }
         {
             const int32_t fixed = (int32_t)op2_ph_fixed[voice_part[v]];
-            uint32_t pos = (uint32_t)op2_freqenv_level[v];
+            const uint32_t mode = (uint32_t)op2_freqenv_mode[voice_part[v]];
+            const int32_t rl = (int32_t)op2_freqenv_rell[voice_part[v]];
+            int32_t scaled = op2_freqenv_level[v];
+            if (mode >= 5u)
+                scaled = rl + (int32_t)(((int64_t)(scaled - rl) *
+                                         (int64_t)(int32_t)op2_freqenv_fade[v]) >> 16);
+            uint32_t pos = (uint32_t)scaled;
             if (pos > 65535u) pos = 65535u;
             uint32_t inc = 0u;
             if (fixed) {
@@ -10290,6 +10410,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op1_freqenv_progress[v] = 0u;
                 op1_freqenv_flat[v] = op1_freqenv_level[v] == (int32_t)op1_freqenv_l1[voice_part[v]] ? 1u : 0u;
                 op1_freqenv_pending[v] = 0u;
+                op1_freqenv_fade[v] = 65536u;
+                op1_freqenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 if (op1_freqenv_stage[v] == 4u && mode != 0u) {
@@ -10298,6 +10420,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_freqenv_flat[v] = (int32_t)op1_freqenv_l1[voice_part[v]] == start ? 1u : 0u;
                 }
                 op1_freqenv_pending[v] = 0u;
+                op1_freqenv_fade[v] = 65536u;
+                op1_freqenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
                 if (op1_freqenv_stage[v] != 4u)
                     op1_freqenv_pending[v] = 1u;
@@ -10324,13 +10448,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t1; op1_freqenv_progress[v] = 0u;
-                    if (op1_freqenv_pending[v]) {
-                        op1_freqenv_stage[v] = 4u; op1_freqenv_frac[v] = 0;
-                        op1_freqenv_flat[v] = op1_freqenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_freqenv_stage[v] = 1u; op1_freqenv_frac[v] = 0;
-                        op1_freqenv_flat[v] = op1_freqenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op1_freqenv_stage[v] = 1u; op1_freqenv_frac[v] = 0;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_freqenv_stage[v] == 1u) {
@@ -10347,13 +10466,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t2; op1_freqenv_progress[v] = 0u;
-                    if (op1_freqenv_pending[v]) {
-                        op1_freqenv_stage[v] = 4u; op1_freqenv_frac[v] = 0;
-                        op1_freqenv_flat[v] = op1_freqenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_freqenv_stage[v] = 2u; op1_freqenv_frac[v] = 0;
-                        op1_freqenv_flat[v] = op1_freqenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op1_freqenv_stage[v] = 2u; op1_freqenv_frac[v] = 0;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op1_freqenv_stage[v] == 2u) {
@@ -10370,7 +10484,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t3; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
-                    if (op1_freqenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op1_freqenv_stage[v] = 4u;
                         op1_freqenv_flat[v] = op1_freqenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -10403,8 +10517,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t2; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
-                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 6u;
-                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t3)
+                    op1_freqenv_stage[v] = 6u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -10422,8 +10536,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t3; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
-                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 5u;
-                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t2)
+                    op1_freqenv_stage[v] = 5u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -10441,8 +10555,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t2; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
-                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 8u;
-                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t3)
+                    op1_freqenv_stage[v] = 8u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -10460,8 +10574,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t3; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
-                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 7u;
-                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t2)
+                    op1_freqenv_stage[v] = 7u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -10479,8 +10593,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t2; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
-                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 10u;
-                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t1)
+                    op1_freqenv_stage[v] = 10u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t1
                                         ? 1u : 0u;
                 }
             }
@@ -10498,8 +10612,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t1; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
-                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 11u;
-                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t2)
+                    op1_freqenv_stage[v] = 11u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -10517,8 +10631,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t2; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
-                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 12u;
-                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t3)
+                    op1_freqenv_stage[v] = 12u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t3
                                         ? 1u : 0u;
                 }
             }
@@ -10536,8 +10650,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_freqenv_level[v] = t3; op1_freqenv_frac[v] = 0; op1_freqenv_progress[v] = 0u;
-                    op1_freqenv_stage[v] = op1_freqenv_pending[v] ? 4u : 9u;
-                    op1_freqenv_flat[v] = op1_freqenv_level[v] == (op1_freqenv_pending[v] ? rl : t2)
+                    op1_freqenv_stage[v] = 9u;
+                    op1_freqenv_flat[v] = op1_freqenv_level[v] == t2
                                         ? 1u : 0u;
                 }
             }
@@ -10554,10 +10668,32 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_freqenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op1_freqenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op1_freqenv_r4_eff[v]];
+                    op1_freqenv_fade[v] = (uint32_t)p1_onepole((int32_t)op1_freqenv_fade[v], 0,
+                                                          coeff);
+                    op1_freqenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op1_freqenv_fade[v] <= 8u || op1_freqenv_rel_progress[v] >= hold)
+                        op1_freqenv_fade[v] = 0u;
+                } else {
+                    op1_freqenv_fade[v] = 65536u;
+                    op1_freqenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op1_freqenv_fade[v] = 65536u;
+                op1_freqenv_rel_progress[v] = 0u;
+            }
         }
         {
             const int32_t fixed = (int32_t)op1_ph_fixed[voice_part[v]];
-            uint32_t pos = (uint32_t)op1_freqenv_level[v];
+            const uint32_t mode = (uint32_t)op1_freqenv_mode[voice_part[v]];
+            const int32_t rl = (int32_t)op1_freqenv_rell[voice_part[v]];
+            int32_t scaled = op1_freqenv_level[v];
+            if (mode >= 5u)
+                scaled = rl + (int32_t)(((int64_t)(scaled - rl) *
+                                         (int64_t)(int32_t)op1_freqenv_fade[v]) >> 16);
+            uint32_t pos = (uint32_t)scaled;
             if (pos > 65535u) pos = 65535u;
             uint32_t inc = 0u;
             if (fixed) {
@@ -10593,9 +10729,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -10616,6 +10752,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 fenv_progress[v] = 0u;
                 fenv_flat[v] = fenv_level[v] == t1 ? 1u : 0u;
                 fenv_pending[v] = 0u;
+                fenv_fade[v] = 65536u;
+                fenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -10625,12 +10763,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     fenv_stage[v] = 0u; fenv_level[v] = 0;
                     fenv_frac[v] = 0; fenv_progress[v] = 0u;
                     fenv_flat[v] = t1 == 0 ? 1u : 0u;
-                    fenv_pending[v] = 0u;
-                } else {
-                    fenv_pending[v] = 0u;
                 }
+                fenv_pending[v] = 0u;
+                fenv_fade[v] = 65536u;
+                fenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (fenv_stage[v] != 4u)
                     fenv_pending[v] = 1u;
             } else if (fenv_stage[v] != 4u) {
@@ -10645,24 +10783,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!fenv_flat[v] && (t1 >= fenv_level[v]
                          ? fenv_level[v] >= t1 - 8 * scale
                          : fenv_level[v] <= t1 + 8 * scale))) {
-                    fenv_level[v] = t1; fenv_progress[v] = 0u;
-                    if (fenv_pending[v]) {
-                        fenv_stage[v] = 4u; fenv_frac[v] = 0;
-                        fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        fenv_stage[v] = 1u; fenv_frac[v] = 0;
-                        fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    fenv_level[v] = t1; fenv_stage[v] = 1u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
                 } else if (fenv_flat[v] &&
                            (fenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    fenv_level[v] = t1; fenv_progress[v] = 0u;
-                    if (fenv_pending[v]) {
-                        fenv_stage[v] = 4u; fenv_frac[v] = 0;
-                        fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        fenv_stage[v] = 1u; fenv_frac[v] = 0;
-                        fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    fenv_level[v] = t1; fenv_stage[v] = 1u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 1u) {
@@ -10672,24 +10800,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!fenv_flat[v] && (t2 >= fenv_level[v]
                          ? fenv_level[v] >= t2 - 8 * scale
                          : fenv_level[v] <= t2 + 8 * scale))) {
-                    fenv_level[v] = t2; fenv_progress[v] = 0u;
-                    if (fenv_pending[v]) {
-                        fenv_stage[v] = 4u; fenv_frac[v] = 0;
-                        fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        fenv_stage[v] = 2u; fenv_frac[v] = 0;
-                        fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    fenv_level[v] = t2; fenv_stage[v] = 2u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
                 } else if (fenv_flat[v] &&
                            (fenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    fenv_level[v] = t2; fenv_progress[v] = 0u;
-                    if (fenv_pending[v]) {
-                        fenv_stage[v] = 4u; fenv_frac[v] = 0;
-                        fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        fenv_stage[v] = 2u; fenv_frac[v] = 0;
-                        fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    fenv_level[v] = t2; fenv_stage[v] = 2u;
+                    fenv_frac[v] = 0; fenv_progress[v] = 0u;
+                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 2u) {
@@ -10707,7 +10825,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     fenv_level[v] = t3;
                     fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    if (fenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         fenv_stage[v] = 4u;
                         fenv_flat[v] = fenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -10740,9 +10858,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     fenv_level[v] = t2; fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_stage[v] = fenv_pending[v] ? 4u : 6u;
-                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    fenv_stage[v] = 6u;
+                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 6u) {
@@ -10759,9 +10876,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     fenv_level[v] = t3; fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_stage[v] = fenv_pending[v] ? 4u : 5u;
-                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    fenv_stage[v] = 5u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 7u) {
@@ -10778,9 +10894,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     fenv_level[v] = t2; fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_stage[v] = fenv_pending[v] ? 4u : 8u;
-                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    fenv_stage[v] = 8u;
+                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 8u) {
@@ -10797,9 +10912,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     fenv_level[v] = t3; fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_stage[v] = fenv_pending[v] ? 4u : 7u;
-                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    fenv_stage[v] = 7u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 9u) {
@@ -10816,9 +10930,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     fenv_level[v] = t2; fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_stage[v] = fenv_pending[v] ? 4u : 10u;
-                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    fenv_stage[v] = 10u;
+                    fenv_flat[v] = fenv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 10u) {
@@ -10835,9 +10948,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     fenv_level[v] = t1; fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_stage[v] = fenv_pending[v] ? 4u : 11u;
-                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    fenv_stage[v] = 11u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 11u) {
@@ -10854,9 +10966,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     fenv_level[v] = t2; fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_stage[v] = fenv_pending[v] ? 4u : 12u;
-                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    fenv_stage[v] = 12u;
+                    fenv_flat[v] = fenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 12u) {
@@ -10873,9 +10984,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     fenv_level[v] = t3; fenv_frac[v] = 0; fenv_progress[v] = 0u;
-                    fenv_stage[v] = fenv_pending[v] ? 4u : 9u;
-                    fenv_flat[v] = fenv_level[v] == (fenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    fenv_stage[v] = 9u;
+                    fenv_flat[v] = fenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (fenv_stage[v] == 4u) {
@@ -10891,8 +11001,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     fenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (fenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[fenv_r4_eff[v]];
+                    fenv_fade[v] = (uint32_t)p1_onepole((int32_t)fenv_fade[v], 0,
+                                                          coeff);
+                    fenv_rel_progress[v] += (uint32_t)coeff;
+                    if (fenv_fade[v] <= 8u || fenv_rel_progress[v] >= hold)
+                        fenv_fade[v] = 0u;
+                } else {
+                    fenv_fade[v] = 65536u;
+                    fenv_rel_progress[v] = 0u;
+                }
+            } else {
+                fenv_fade[v] = 65536u;
+                fenv_rel_progress[v] = 0u;
+            }
         }
-        fenv_cv_x[v] = fenv_on[voice_part[v]] ? fenv_level[v] / (256 > 0 ? 256 : 1) : cutoff_pos_pos_x[v];
+        {
+            const int32_t scale = 256 > 0 ? 256 : 1;
+            int32_t out = fenv_level[v];
+            const uint32_t mode = (uint32_t)fenv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)fenv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)fenv_fade[v]) >> 16);
+            }
+            fenv_cv_x[v] = fenv_on[voice_part[v]] ? out / scale : cutoff_pos_pos_x[v];
+        }
         fenv_active_x[v] = fenv_on[voice_part[v]] ? 1 : 0;
         /* Low-frequency oscillator (control rate): phase advances by `rate` per sample
            (`rate * CONTROL_BLOCK` per control tick, where CONTROL_BLOCK is the emitted
@@ -10963,7 +11099,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fade to the release level at the release rate, so there is no jump. A stage
            whose target equals its starting level holds for four one-pole time
            constants, so equal levels make a rate-controlled flat stage. */
-        #define P1_PE_WORDS 67u
+        #define P1_PE_WORDS 70u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
@@ -10972,6 +11108,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         #define P1_PE_PROGRESS 5u
         #define P1_PE_FLAT 6u
         #define P1_PE_PENDING 7u
+        #define P1_PE_FADE 8u
+        #define P1_PE_RELPROG 9u
+        #define P1_PE_OUT 10u
         op4_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -10988,6 +11127,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_PROGRESS] = 0u;
                     pm[P1_PE_FLAT] = 0u;
                     pm[P1_PE_PENDING] = 0u;
+                    pm[P1_PE_FADE] = 65536u;
+                    pm[P1_PE_RELPROG] = 0u;
+                    pm[P1_PE_OUT] = 0u;
                 }
                 int32_t l1 = (int32_t)op4_phase_env_l1[voice_part[v]];
                 int32_t l2 = (int32_t)op4_phase_env_l2[voice_part[v]];
@@ -11028,6 +11170,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t progress = pm[P1_PE_PROGRESS];
                     uint32_t flat = pm[P1_PE_FLAT];
                     uint32_t pending = pm[P1_PE_PENDING];
+                    uint32_t fade = pm[P1_PE_FADE];
+                    uint32_t relprog = pm[P1_PE_RELPROG];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -11038,6 +11182,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         progress = 0u;
                         flat = l1 == 0 ? 1u : 0u;
                         pending = 0u;
+                        fade = 65536u;
+                        relprog = 0u;
                     }
                     if (gate) {
                         if (stage == 4u && env_mode != 0u) {
@@ -11047,6 +11193,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             flat = l1 == 0 ? 1u : 0u;
                         }
                         pending = 0u;
+                        fade = 65536u;
+                        relprog = 0u;
                     } else if (env_mode >= 5u) {
                         if (stage != 4u)
                             pending = 1u;
@@ -11063,13 +11211,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
                             progress = 0u;
-                            if (pending) {
-                                stage = 4u;
-                                flat = level == rl ? 1u : 0u;
-                            } else {
-                                stage = 1u;
-                                flat = level == l2 ? 1u : 0u;
-                            }
+                            stage = 1u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 1u) {
@@ -11079,13 +11222,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
                             progress = 0u;
-                            if (pending) {
-                                stage = 4u;
-                                flat = level == rl ? 1u : 0u;
-                            } else {
-                                stage = 2u;
-                                flat = level == l3 ? 1u : 0u;
-                            }
+                            stage = 2u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 2u) {
@@ -11095,7 +11233,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             progress = 0u;
-                            if (pending || env_mode == 0u) {
+                            if (env_mode == 0u) {
                                 stage = 4u;
                                 flat = level == rl ? 1u : 0u;
                             } else if (env_mode == 1u) {
@@ -11126,8 +11264,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 6u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 6u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
@@ -11142,8 +11280,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 5u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 5u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 7u) {
@@ -11158,8 +11296,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 8u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 8u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 8u) {
@@ -11174,8 +11312,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 7u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 7u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 9u) {
@@ -11190,8 +11328,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 10u;
-                            flat = level == (pending ? rl : l1) ? 1u : 0u;
+                            stage = 10u;
+                            flat = level == l1 ? 1u : 0u;
                         }
                     }
                     if (stage == 10u) {
@@ -11206,8 +11344,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l1;
                             progress = 0u;
-                            stage = pending ? 4u : 11u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 11u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 11u) {
@@ -11222,8 +11360,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 12u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 12u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 12u) {
@@ -11238,8 +11376,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 9u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 9u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
@@ -11251,13 +11389,36 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             level = rl;
                         }
                     }
+                    if (env_mode >= 5u) {
+                        if (pending) {
+                            const uint32_t coeff = (uint32_t)p1_rate_coeff[r4];
+                            fade = (uint32_t)p1_onepole((int32_t)fade, 0,
+                                                        (int32_t)coeff);
+                            relprog += coeff;
+                            if (fade <= 8u || relprog >= 262144u)
+                                fade = 0u;
+                        } else {
+                            fade = 65536u;
+                            relprog = 0u;
+                        }
+                    } else {
+                        fade = 65536u;
+                        relprog = 0u;
+                    }
+                    int32_t out = level;
+                    if (env_mode >= 5u)
+                        out = rl + (int32_t)(((int64_t)(out - rl) *
+                                              (int64_t)(int32_t)fade) >> 16);
                     pm[P1_PE_STAGE] = stage;
                     pm[P1_PE_LEVEL] = (uint32_t)level;
                     pm[P1_PE_PROGRESS] = progress;
                     pm[P1_PE_FLAT] = flat;
                     pm[P1_PE_PENDING] = pending;
+                    pm[P1_PE_FADE] = fade;
+                    pm[P1_PE_RELPROG] = relprog;
+                    pm[P1_PE_OUT] = (uint32_t)out;
                 }
-                op4_phase_env_cv_x[v] = op4_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
+                op4_phase_env_cv_x[v] = op4_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] : 0;
             }
         }
         /* Per-part phase LFO. The pool is one per operator, indexed by the part. The
@@ -11416,13 +11577,13 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op4_velrate_cv_x[v] = 32768 - op4_velrate_depth[voice_part[v]] + p1_q15_mul(voice_velocity[v], op4_velrate_depth[voice_part[v]]);
         /* Operator amplitude envelope (control rate). The attack is a composite: a
            convex warm-up to half level using `p1_ease_in`, then a concave one-pole surge
-           to full level. The two decays bend with their direction (the one-pole), the
-           release falls to silence, and the mode holds or loops.
+           to full level. The two decays bend with their direction (the one-pole), and
+           the release falls to silence.
            Modes: 0 releases after decay2, 1 holds decay2, 2 loops d1/d2 at d1r/d2r,
            3 loops d1/d2 at d2r/d2r, 4 loops d2->d1->max->d1->d2 at d2r/d1r/d1r/d2r,
-           and 5/6/7 are the same three loops with the release after the current stage
-           finishes. On key off the through modes keep the current stage running, then
-           fade to silence at the release rate, so there is no jump.
+           and 5/6/7 are the same three loops through the release. A through mode keeps
+           looping after key off and scales the whole loop to silence with a normalized
+           one-pole fade, so the loop stays alive and ends exactly at zero.
            Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop
            down, 7 loop up, 8 loop3 d2->d1, 9 loop3 d1->max, 10 loop3 max->d1,
            11 loop3 d1->d2. A decay or release stage whose target equals its starting
@@ -11444,6 +11605,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op4_eg_warm_start[v] = op4_eg_level[v]; op4_eg_warm_progress[v] = 0u;
                 op4_eg_progress[v] = 0u; op4_eg_flat[v] = 0u;
                 op4_eg_pending[v] = 0u;
+                op4_eg_fade[v] = 65536u;
+                op4_eg_rel_progress[v] = 0u;
             }
             if (!voice_gate[v] && op4_eg_stage[v] != 5u) {
                 if (mode >= 5u) {
@@ -11456,6 +11619,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             }
             if (voice_gate[v]) {
                 op4_eg_pending[v] = 0u;
+                op4_eg_fade[v] = 65536u;
+                op4_eg_rel_progress[v] = 0u;
             }
             if (op4_eg_stage[v] == 0u) {
                 if (op4_eg_warm[voice_part[v]] == 0u) {
@@ -11522,13 +11687,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_eg_level[v] = d1; op4_eg_progress[v] = 0u;
-                    if (op4_eg_pending[v]) {
-                        op4_eg_stage[v] = 5u;
-                        op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
-                    } else {
-                        op4_eg_stage[v] = 3u;
-                        op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                    }
+                    op4_eg_stage[v] = 3u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op4_eg_stage[v] == 3u) {
@@ -11546,8 +11706,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op4_eg_level[v] = d2;
                     op4_eg_progress[v] = 0u;
-                    if (op4_eg_pending[v] || mode == 0u ||
-                        (mode == 1u && op4_eg_d2l[voice_part[v]] == 0u)) {
+                    if (mode == 0u || (mode == 1u && op4_eg_d2l[voice_part[v]] == 0u)) {
                         op4_eg_stage[v] = 5u;
                         op4_eg_flat[v] = op4_eg_level[v] <= 8 ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -11579,11 +11738,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_eg_level[v] = d1; op4_eg_progress[v] = 0u;
-                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 7u;
-                    op4_eg_flat[v] = op4_eg_pending[v]
-                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8)
-                            ? 1u : 0u;
+                    op4_eg_stage[v] = 7u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op4_eg_stage[v] == 7u) {
@@ -11600,11 +11756,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_eg_level[v] = d2; op4_eg_progress[v] = 0u;
-                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 6u;
-                    op4_eg_flat[v] = op4_eg_pending[v]
-                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op4_eg_stage[v] = 6u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op4_eg_stage[v] == 8u) {
@@ -11621,10 +11774,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_eg_level[v] = d1; op4_eg_progress[v] = 0u;
-                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 9u;
-                    op4_eg_flat[v] = op4_eg_pending[v]
-                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op4_eg_level[v] >= 32760 ? 1u : 0u);
+                    op4_eg_stage[v] = 9u;
+                    op4_eg_flat[v] = op4_eg_level[v] >= 32760 ? 1u : 0u;
                 }
             }
             if (op4_eg_stage[v] == 9u) {
@@ -11639,11 +11790,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_eg_level[v] = 32768; op4_eg_progress[v] = 0u;
-                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 10u;
-                    op4_eg_flat[v] = op4_eg_pending[v]
-                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op4_eg_stage[v] = 10u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op4_eg_stage[v] == 10u) {
@@ -11660,11 +11808,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_eg_level[v] = d1; op4_eg_progress[v] = 0u;
-                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 11u;
-                    op4_eg_flat[v] = op4_eg_pending[v]
-                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8)
-                            ? 1u : 0u;
+                    op4_eg_stage[v] = 11u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d2 - 8 && op4_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op4_eg_stage[v] == 11u) {
@@ -11681,15 +11826,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_eg_level[v] = d2; op4_eg_progress[v] = 0u;
-                    op4_eg_stage[v] = op4_eg_pending[v] ? 5u : 8u;
-                    op4_eg_flat[v] = op4_eg_pending[v]
-                        ? (op4_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op4_eg_stage[v] = 8u;
+                    op4_eg_flat[v] = (op4_eg_level[v] >= d1 - 8 && op4_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op4_eg_stage[v] == 5u) {
-                op4_eg_pending[v] = 0u;
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op4_eg_rel_eff[v]],
                                                  op4_velrate_cv_x[v] << 1);
                 op4_eg_level[v] = p1_onepole(op4_eg_level[v], 0, coeff);
@@ -11700,8 +11841,31 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_eg_level[v] = 0;
                 }
             }
+            if (mode >= 5u) {
+                if (op4_eg_pending[v]) {
+                    const int32_t coeff = p1_q16_mul(
+                        p1_rate_coeff[op4_eg_rel_eff[v]], op4_velrate_cv_x[v] << 1);
+                    op4_eg_fade[v] = (uint32_t)p1_onepole((int32_t)op4_eg_fade[v], 0,
+                                                          coeff);
+                    op4_eg_rel_progress[v] += (uint32_t)coeff;
+                    if (op4_eg_fade[v] <= 8u || op4_eg_rel_progress[v] >= hold)
+                        op4_eg_fade[v] = 0u;
+                } else {
+                    op4_eg_fade[v] = 65536u;
+                    op4_eg_rel_progress[v] = 0u;
+                }
+            } else {
+                op4_eg_fade[v] = 65536u;
+                op4_eg_rel_progress[v] = 0u;
+            }
         }
-        op4_eg_cv_x[v] = op4_eg_level[v];
+        {
+            const uint32_t mode = (uint32_t)op4_eg_mode[voice_part[v]];
+            int32_t out = op4_eg_level[v];
+            if (mode >= 5u)
+                out = (int32_t)(((int64_t)out * (int64_t)(int32_t)op4_eg_fade[v]) >> 16);
+            op4_eg_cv_x[v] = out;
+        }
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
         op4_velfm_cv_x[v] = 32768 - op4_velfm_depth[voice_part[v]] + p1_q15_mul(voice_velocity[v], op4_velfm_depth[voice_part[v]]);
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
@@ -11819,9 +11983,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -11842,6 +12006,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op4_fbenv_progress[v] = 0u;
                 op4_fbenv_flat[v] = op4_fbenv_level[v] == t1 ? 1u : 0u;
                 op4_fbenv_pending[v] = 0u;
+                op4_fbenv_fade[v] = 65536u;
+                op4_fbenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -11851,12 +12017,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_fbenv_stage[v] = 0u; op4_fbenv_level[v] = 0;
                     op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
                     op4_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
-                    op4_fbenv_pending[v] = 0u;
-                } else {
-                    op4_fbenv_pending[v] = 0u;
                 }
+                op4_fbenv_pending[v] = 0u;
+                op4_fbenv_fade[v] = 65536u;
+                op4_fbenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (op4_fbenv_stage[v] != 4u)
                     op4_fbenv_pending[v] = 1u;
             } else if (op4_fbenv_stage[v] != 4u) {
@@ -11871,24 +12037,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op4_fbenv_flat[v] && (t1 >= op4_fbenv_level[v]
                          ? op4_fbenv_level[v] >= t1 - 8 * scale
                          : op4_fbenv_level[v] <= t1 + 8 * scale))) {
-                    op4_fbenv_level[v] = t1; op4_fbenv_progress[v] = 0u;
-                    if (op4_fbenv_pending[v]) {
-                        op4_fbenv_stage[v] = 4u; op4_fbenv_frac[v] = 0;
-                        op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_fbenv_stage[v] = 1u; op4_fbenv_frac[v] = 0;
-                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op4_fbenv_level[v] = t1; op4_fbenv_stage[v] = 1u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
                 } else if (op4_fbenv_flat[v] &&
                            (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_fbenv_level[v] = t1; op4_fbenv_progress[v] = 0u;
-                    if (op4_fbenv_pending[v]) {
-                        op4_fbenv_stage[v] = 4u; op4_fbenv_frac[v] = 0;
-                        op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_fbenv_stage[v] = 1u; op4_fbenv_frac[v] = 0;
-                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op4_fbenv_level[v] = t1; op4_fbenv_stage[v] = 1u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 1u) {
@@ -11898,24 +12054,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op4_fbenv_flat[v] && (t2 >= op4_fbenv_level[v]
                          ? op4_fbenv_level[v] >= t2 - 8 * scale
                          : op4_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op4_fbenv_level[v] = t2; op4_fbenv_progress[v] = 0u;
-                    if (op4_fbenv_pending[v]) {
-                        op4_fbenv_stage[v] = 4u; op4_fbenv_frac[v] = 0;
-                        op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_fbenv_stage[v] = 2u; op4_fbenv_frac[v] = 0;
-                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 2u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
                 } else if (op4_fbenv_flat[v] &&
                            (op4_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_fbenv_level[v] = t2; op4_fbenv_progress[v] = 0u;
-                    if (op4_fbenv_pending[v]) {
-                        op4_fbenv_stage[v] = 4u; op4_fbenv_frac[v] = 0;
-                        op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_fbenv_stage[v] = 2u; op4_fbenv_frac[v] = 0;
-                        op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op4_fbenv_level[v] = t2; op4_fbenv_stage[v] = 2u;
+                    op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 2u) {
@@ -11933,7 +12079,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op4_fbenv_level[v] = t3;
                     op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    if (op4_fbenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op4_fbenv_stage[v] = 4u;
                         op4_fbenv_flat[v] = op4_fbenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -11966,9 +12112,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_fbenv_level[v] = t2; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 6u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op4_fbenv_stage[v] = 6u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 6u) {
@@ -11985,9 +12130,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_fbenv_level[v] = t3; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 5u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op4_fbenv_stage[v] = 5u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 7u) {
@@ -12004,9 +12148,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_fbenv_level[v] = t2; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 8u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op4_fbenv_stage[v] = 8u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 8u) {
@@ -12023,9 +12166,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_fbenv_level[v] = t3; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 7u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op4_fbenv_stage[v] = 7u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 9u) {
@@ -12042,9 +12184,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_fbenv_level[v] = t2; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 10u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    op4_fbenv_stage[v] = 10u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 10u) {
@@ -12061,9 +12202,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_fbenv_level[v] = t1; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 11u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op4_fbenv_stage[v] = 11u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 11u) {
@@ -12080,9 +12220,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_fbenv_level[v] = t2; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 12u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op4_fbenv_stage[v] = 12u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 12u) {
@@ -12099,9 +12238,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_fbenv_level[v] = t3; op4_fbenv_frac[v] = 0; op4_fbenv_progress[v] = 0u;
-                    op4_fbenv_stage[v] = op4_fbenv_pending[v] ? 4u : 9u;
-                    op4_fbenv_flat[v] = op4_fbenv_level[v] == (op4_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op4_fbenv_stage[v] = 9u;
+                    op4_fbenv_flat[v] = op4_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_fbenv_stage[v] == 4u) {
@@ -12117,8 +12255,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_fbenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op4_fbenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op4_fbenv_r4_eff[v]];
+                    op4_fbenv_fade[v] = (uint32_t)p1_onepole((int32_t)op4_fbenv_fade[v], 0,
+                                                          coeff);
+                    op4_fbenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op4_fbenv_fade[v] <= 8u || op4_fbenv_rel_progress[v] >= hold)
+                        op4_fbenv_fade[v] = 0u;
+                } else {
+                    op4_fbenv_fade[v] = 65536u;
+                    op4_fbenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op4_fbenv_fade[v] = 65536u;
+                op4_fbenv_rel_progress[v] = 0u;
+            }
         }
-        op4_fbenv_cv_x[v] = op4_fbenv_on[voice_part[v]] ? op4_fbenv_level[v] / (1 > 0 ? 1 : 1) : 0;
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            int32_t out = op4_fbenv_level[v];
+            const uint32_t mode = (uint32_t)op4_fbenv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)op4_fbenv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)op4_fbenv_fade[v]) >> 16);
+            }
+            op4_fbenv_cv_x[v] = op4_fbenv_on[voice_part[v]] ? out / scale : 0;
+        }
         op4_fbenv_active_x[v] = op4_fbenv_on[voice_part[v]] ? 1 : 0;
         (void)op4_fbenv_active_x[v];
         /* Low-frequency oscillator (control rate): phase advances by `rate` per sample
@@ -12183,9 +12347,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -12206,6 +12370,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op4_specenv_progress[v] = 0u;
                 op4_specenv_flat[v] = op4_specenv_level[v] == t1 ? 1u : 0u;
                 op4_specenv_pending[v] = 0u;
+                op4_specenv_fade[v] = 65536u;
+                op4_specenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -12215,12 +12381,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_specenv_stage[v] = 0u; op4_specenv_level[v] = 0;
                     op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
                     op4_specenv_flat[v] = t1 == 0 ? 1u : 0u;
-                    op4_specenv_pending[v] = 0u;
-                } else {
-                    op4_specenv_pending[v] = 0u;
                 }
+                op4_specenv_pending[v] = 0u;
+                op4_specenv_fade[v] = 65536u;
+                op4_specenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (op4_specenv_stage[v] != 4u)
                     op4_specenv_pending[v] = 1u;
             } else if (op4_specenv_stage[v] != 4u) {
@@ -12235,24 +12401,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op4_specenv_flat[v] && (t1 >= op4_specenv_level[v]
                          ? op4_specenv_level[v] >= t1 - 8 * scale
                          : op4_specenv_level[v] <= t1 + 8 * scale))) {
-                    op4_specenv_level[v] = t1; op4_specenv_progress[v] = 0u;
-                    if (op4_specenv_pending[v]) {
-                        op4_specenv_stage[v] = 4u; op4_specenv_frac[v] = 0;
-                        op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_specenv_stage[v] = 1u; op4_specenv_frac[v] = 0;
-                        op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op4_specenv_level[v] = t1; op4_specenv_stage[v] = 1u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
                 } else if (op4_specenv_flat[v] &&
                            (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_specenv_level[v] = t1; op4_specenv_progress[v] = 0u;
-                    if (op4_specenv_pending[v]) {
-                        op4_specenv_stage[v] = 4u; op4_specenv_frac[v] = 0;
-                        op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_specenv_stage[v] = 1u; op4_specenv_frac[v] = 0;
-                        op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op4_specenv_level[v] = t1; op4_specenv_stage[v] = 1u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 1u) {
@@ -12262,24 +12418,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op4_specenv_flat[v] && (t2 >= op4_specenv_level[v]
                          ? op4_specenv_level[v] >= t2 - 8 * scale
                          : op4_specenv_level[v] <= t2 + 8 * scale))) {
-                    op4_specenv_level[v] = t2; op4_specenv_progress[v] = 0u;
-                    if (op4_specenv_pending[v]) {
-                        op4_specenv_stage[v] = 4u; op4_specenv_frac[v] = 0;
-                        op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_specenv_stage[v] = 2u; op4_specenv_frac[v] = 0;
-                        op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 2u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
                 } else if (op4_specenv_flat[v] &&
                            (op4_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op4_specenv_level[v] = t2; op4_specenv_progress[v] = 0u;
-                    if (op4_specenv_pending[v]) {
-                        op4_specenv_stage[v] = 4u; op4_specenv_frac[v] = 0;
-                        op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op4_specenv_stage[v] = 2u; op4_specenv_frac[v] = 0;
-                        op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op4_specenv_level[v] = t2; op4_specenv_stage[v] = 2u;
+                    op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 2u) {
@@ -12297,7 +12443,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op4_specenv_level[v] = t3;
                     op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    if (op4_specenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op4_specenv_stage[v] = 4u;
                         op4_specenv_flat[v] = op4_specenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -12330,9 +12476,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_specenv_level[v] = t2; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 6u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op4_specenv_stage[v] = 6u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 6u) {
@@ -12349,9 +12494,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_specenv_level[v] = t3; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 5u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op4_specenv_stage[v] = 5u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 7u) {
@@ -12368,9 +12512,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_specenv_level[v] = t2; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 8u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op4_specenv_stage[v] = 8u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 8u) {
@@ -12387,9 +12530,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_specenv_level[v] = t3; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 7u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op4_specenv_stage[v] = 7u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 9u) {
@@ -12406,9 +12548,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_specenv_level[v] = t2; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 10u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    op4_specenv_stage[v] = 10u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 10u) {
@@ -12425,9 +12566,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_specenv_level[v] = t1; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 11u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op4_specenv_stage[v] = 11u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 11u) {
@@ -12444,9 +12584,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_specenv_level[v] = t2; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 12u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op4_specenv_stage[v] = 12u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 12u) {
@@ -12463,9 +12602,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op4_specenv_level[v] = t3; op4_specenv_frac[v] = 0; op4_specenv_progress[v] = 0u;
-                    op4_specenv_stage[v] = op4_specenv_pending[v] ? 4u : 9u;
-                    op4_specenv_flat[v] = op4_specenv_level[v] == (op4_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op4_specenv_stage[v] = 9u;
+                    op4_specenv_flat[v] = op4_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op4_specenv_stage[v] == 4u) {
@@ -12481,8 +12619,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op4_specenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op4_specenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op4_specenv_r4_eff[v]];
+                    op4_specenv_fade[v] = (uint32_t)p1_onepole((int32_t)op4_specenv_fade[v], 0,
+                                                          coeff);
+                    op4_specenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op4_specenv_fade[v] <= 8u || op4_specenv_rel_progress[v] >= hold)
+                        op4_specenv_fade[v] = 0u;
+                } else {
+                    op4_specenv_fade[v] = 65536u;
+                    op4_specenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op4_specenv_fade[v] = 65536u;
+                op4_specenv_rel_progress[v] = 0u;
+            }
         }
-        op4_specenv_cv_x[v] = op4_specenv_on[voice_part[v]] ? op4_specenv_level[v] / (1 > 0 ? 1 : 1) : op4_morphbase_out_x[v];
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            int32_t out = op4_specenv_level[v];
+            const uint32_t mode = (uint32_t)op4_specenv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)op4_specenv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)op4_specenv_fade[v]) >> 16);
+            }
+            op4_specenv_cv_x[v] = op4_specenv_on[voice_part[v]] ? out / scale : op4_morphbase_out_x[v];
+        }
         op4_specenv_active_x[v] = op4_specenv_on[voice_part[v]] ? 1 : 0;
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
@@ -12495,7 +12659,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fade to the release level at the release rate, so there is no jump. A stage
            whose target equals its starting level holds for four one-pole time
            constants, so equal levels make a rate-controlled flat stage. */
-        #define P1_PE_WORDS 67u
+        #define P1_PE_WORDS 70u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
@@ -12504,6 +12668,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         #define P1_PE_PROGRESS 5u
         #define P1_PE_FLAT 6u
         #define P1_PE_PENDING 7u
+        #define P1_PE_FADE 8u
+        #define P1_PE_RELPROG 9u
+        #define P1_PE_OUT 10u
         op3_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -12520,6 +12687,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_PROGRESS] = 0u;
                     pm[P1_PE_FLAT] = 0u;
                     pm[P1_PE_PENDING] = 0u;
+                    pm[P1_PE_FADE] = 65536u;
+                    pm[P1_PE_RELPROG] = 0u;
+                    pm[P1_PE_OUT] = 0u;
                 }
                 int32_t l1 = (int32_t)op3_phase_env_l1[voice_part[v]];
                 int32_t l2 = (int32_t)op3_phase_env_l2[voice_part[v]];
@@ -12560,6 +12730,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t progress = pm[P1_PE_PROGRESS];
                     uint32_t flat = pm[P1_PE_FLAT];
                     uint32_t pending = pm[P1_PE_PENDING];
+                    uint32_t fade = pm[P1_PE_FADE];
+                    uint32_t relprog = pm[P1_PE_RELPROG];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -12570,6 +12742,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         progress = 0u;
                         flat = l1 == 0 ? 1u : 0u;
                         pending = 0u;
+                        fade = 65536u;
+                        relprog = 0u;
                     }
                     if (gate) {
                         if (stage == 4u && env_mode != 0u) {
@@ -12579,6 +12753,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             flat = l1 == 0 ? 1u : 0u;
                         }
                         pending = 0u;
+                        fade = 65536u;
+                        relprog = 0u;
                     } else if (env_mode >= 5u) {
                         if (stage != 4u)
                             pending = 1u;
@@ -12595,13 +12771,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
                             progress = 0u;
-                            if (pending) {
-                                stage = 4u;
-                                flat = level == rl ? 1u : 0u;
-                            } else {
-                                stage = 1u;
-                                flat = level == l2 ? 1u : 0u;
-                            }
+                            stage = 1u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 1u) {
@@ -12611,13 +12782,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
                             progress = 0u;
-                            if (pending) {
-                                stage = 4u;
-                                flat = level == rl ? 1u : 0u;
-                            } else {
-                                stage = 2u;
-                                flat = level == l3 ? 1u : 0u;
-                            }
+                            stage = 2u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 2u) {
@@ -12627,7 +12793,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             progress = 0u;
-                            if (pending || env_mode == 0u) {
+                            if (env_mode == 0u) {
                                 stage = 4u;
                                 flat = level == rl ? 1u : 0u;
                             } else if (env_mode == 1u) {
@@ -12658,8 +12824,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 6u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 6u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
@@ -12674,8 +12840,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 5u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 5u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 7u) {
@@ -12690,8 +12856,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 8u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 8u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 8u) {
@@ -12706,8 +12872,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 7u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 7u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 9u) {
@@ -12722,8 +12888,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 10u;
-                            flat = level == (pending ? rl : l1) ? 1u : 0u;
+                            stage = 10u;
+                            flat = level == l1 ? 1u : 0u;
                         }
                     }
                     if (stage == 10u) {
@@ -12738,8 +12904,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l1;
                             progress = 0u;
-                            stage = pending ? 4u : 11u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 11u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 11u) {
@@ -12754,8 +12920,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 12u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 12u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 12u) {
@@ -12770,8 +12936,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 9u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 9u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
@@ -12783,13 +12949,36 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             level = rl;
                         }
                     }
+                    if (env_mode >= 5u) {
+                        if (pending) {
+                            const uint32_t coeff = (uint32_t)p1_rate_coeff[r4];
+                            fade = (uint32_t)p1_onepole((int32_t)fade, 0,
+                                                        (int32_t)coeff);
+                            relprog += coeff;
+                            if (fade <= 8u || relprog >= 262144u)
+                                fade = 0u;
+                        } else {
+                            fade = 65536u;
+                            relprog = 0u;
+                        }
+                    } else {
+                        fade = 65536u;
+                        relprog = 0u;
+                    }
+                    int32_t out = level;
+                    if (env_mode >= 5u)
+                        out = rl + (int32_t)(((int64_t)(out - rl) *
+                                              (int64_t)(int32_t)fade) >> 16);
                     pm[P1_PE_STAGE] = stage;
                     pm[P1_PE_LEVEL] = (uint32_t)level;
                     pm[P1_PE_PROGRESS] = progress;
                     pm[P1_PE_FLAT] = flat;
                     pm[P1_PE_PENDING] = pending;
+                    pm[P1_PE_FADE] = fade;
+                    pm[P1_PE_RELPROG] = relprog;
+                    pm[P1_PE_OUT] = (uint32_t)out;
                 }
-                op3_phase_env_cv_x[v] = op3_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
+                op3_phase_env_cv_x[v] = op3_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] : 0;
             }
         }
         /* Per-part phase LFO. The pool is one per operator, indexed by the part. The
@@ -12948,13 +13137,13 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op3_velrate_cv_x[v] = 32768 - op3_velrate_depth[voice_part[v]] + p1_q15_mul(voice_velocity[v], op3_velrate_depth[voice_part[v]]);
         /* Operator amplitude envelope (control rate). The attack is a composite: a
            convex warm-up to half level using `p1_ease_in`, then a concave one-pole surge
-           to full level. The two decays bend with their direction (the one-pole), the
-           release falls to silence, and the mode holds or loops.
+           to full level. The two decays bend with their direction (the one-pole), and
+           the release falls to silence.
            Modes: 0 releases after decay2, 1 holds decay2, 2 loops d1/d2 at d1r/d2r,
            3 loops d1/d2 at d2r/d2r, 4 loops d2->d1->max->d1->d2 at d2r/d1r/d1r/d2r,
-           and 5/6/7 are the same three loops with the release after the current stage
-           finishes. On key off the through modes keep the current stage running, then
-           fade to silence at the release rate, so there is no jump.
+           and 5/6/7 are the same three loops through the release. A through mode keeps
+           looping after key off and scales the whole loop to silence with a normalized
+           one-pole fade, so the loop stays alive and ends exactly at zero.
            Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop
            down, 7 loop up, 8 loop3 d2->d1, 9 loop3 d1->max, 10 loop3 max->d1,
            11 loop3 d1->d2. A decay or release stage whose target equals its starting
@@ -12976,6 +13165,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op3_eg_warm_start[v] = op3_eg_level[v]; op3_eg_warm_progress[v] = 0u;
                 op3_eg_progress[v] = 0u; op3_eg_flat[v] = 0u;
                 op3_eg_pending[v] = 0u;
+                op3_eg_fade[v] = 65536u;
+                op3_eg_rel_progress[v] = 0u;
             }
             if (!voice_gate[v] && op3_eg_stage[v] != 5u) {
                 if (mode >= 5u) {
@@ -12988,6 +13179,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             }
             if (voice_gate[v]) {
                 op3_eg_pending[v] = 0u;
+                op3_eg_fade[v] = 65536u;
+                op3_eg_rel_progress[v] = 0u;
             }
             if (op3_eg_stage[v] == 0u) {
                 if (op3_eg_warm[voice_part[v]] == 0u) {
@@ -13054,13 +13247,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_eg_level[v] = d1; op3_eg_progress[v] = 0u;
-                    if (op3_eg_pending[v]) {
-                        op3_eg_stage[v] = 5u;
-                        op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
-                    } else {
-                        op3_eg_stage[v] = 3u;
-                        op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                    }
+                    op3_eg_stage[v] = 3u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op3_eg_stage[v] == 3u) {
@@ -13078,8 +13266,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op3_eg_level[v] = d2;
                     op3_eg_progress[v] = 0u;
-                    if (op3_eg_pending[v] || mode == 0u ||
-                        (mode == 1u && op3_eg_d2l[voice_part[v]] == 0u)) {
+                    if (mode == 0u || (mode == 1u && op3_eg_d2l[voice_part[v]] == 0u)) {
                         op3_eg_stage[v] = 5u;
                         op3_eg_flat[v] = op3_eg_level[v] <= 8 ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -13111,11 +13298,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_eg_level[v] = d1; op3_eg_progress[v] = 0u;
-                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 7u;
-                    op3_eg_flat[v] = op3_eg_pending[v]
-                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8)
-                            ? 1u : 0u;
+                    op3_eg_stage[v] = 7u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op3_eg_stage[v] == 7u) {
@@ -13132,11 +13316,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_eg_level[v] = d2; op3_eg_progress[v] = 0u;
-                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 6u;
-                    op3_eg_flat[v] = op3_eg_pending[v]
-                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op3_eg_stage[v] = 6u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op3_eg_stage[v] == 8u) {
@@ -13153,10 +13334,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_eg_level[v] = d1; op3_eg_progress[v] = 0u;
-                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 9u;
-                    op3_eg_flat[v] = op3_eg_pending[v]
-                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op3_eg_level[v] >= 32760 ? 1u : 0u);
+                    op3_eg_stage[v] = 9u;
+                    op3_eg_flat[v] = op3_eg_level[v] >= 32760 ? 1u : 0u;
                 }
             }
             if (op3_eg_stage[v] == 9u) {
@@ -13171,11 +13350,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_eg_level[v] = 32768; op3_eg_progress[v] = 0u;
-                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 10u;
-                    op3_eg_flat[v] = op3_eg_pending[v]
-                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op3_eg_stage[v] = 10u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op3_eg_stage[v] == 10u) {
@@ -13192,11 +13368,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_eg_level[v] = d1; op3_eg_progress[v] = 0u;
-                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 11u;
-                    op3_eg_flat[v] = op3_eg_pending[v]
-                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8)
-                            ? 1u : 0u;
+                    op3_eg_stage[v] = 11u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d2 - 8 && op3_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op3_eg_stage[v] == 11u) {
@@ -13213,15 +13386,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_eg_level[v] = d2; op3_eg_progress[v] = 0u;
-                    op3_eg_stage[v] = op3_eg_pending[v] ? 5u : 8u;
-                    op3_eg_flat[v] = op3_eg_pending[v]
-                        ? (op3_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op3_eg_stage[v] = 8u;
+                    op3_eg_flat[v] = (op3_eg_level[v] >= d1 - 8 && op3_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op3_eg_stage[v] == 5u) {
-                op3_eg_pending[v] = 0u;
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op3_eg_rel_eff[v]],
                                                  op3_velrate_cv_x[v] << 1);
                 op3_eg_level[v] = p1_onepole(op3_eg_level[v], 0, coeff);
@@ -13232,8 +13401,31 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_eg_level[v] = 0;
                 }
             }
+            if (mode >= 5u) {
+                if (op3_eg_pending[v]) {
+                    const int32_t coeff = p1_q16_mul(
+                        p1_rate_coeff[op3_eg_rel_eff[v]], op3_velrate_cv_x[v] << 1);
+                    op3_eg_fade[v] = (uint32_t)p1_onepole((int32_t)op3_eg_fade[v], 0,
+                                                          coeff);
+                    op3_eg_rel_progress[v] += (uint32_t)coeff;
+                    if (op3_eg_fade[v] <= 8u || op3_eg_rel_progress[v] >= hold)
+                        op3_eg_fade[v] = 0u;
+                } else {
+                    op3_eg_fade[v] = 65536u;
+                    op3_eg_rel_progress[v] = 0u;
+                }
+            } else {
+                op3_eg_fade[v] = 65536u;
+                op3_eg_rel_progress[v] = 0u;
+            }
         }
-        op3_eg_cv_x[v] = op3_eg_level[v];
+        {
+            const uint32_t mode = (uint32_t)op3_eg_mode[voice_part[v]];
+            int32_t out = op3_eg_level[v];
+            if (mode >= 5u)
+                out = (int32_t)(((int64_t)out * (int64_t)(int32_t)op3_eg_fade[v]) >> 16);
+            op3_eg_cv_x[v] = out;
+        }
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
         op3_velfm_cv_x[v] = 32768 - op3_velfm_depth[voice_part[v]] + p1_q15_mul(voice_velocity[v], op3_velfm_depth[voice_part[v]]);
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
@@ -13351,9 +13543,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -13374,6 +13566,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op3_fbenv_progress[v] = 0u;
                 op3_fbenv_flat[v] = op3_fbenv_level[v] == t1 ? 1u : 0u;
                 op3_fbenv_pending[v] = 0u;
+                op3_fbenv_fade[v] = 65536u;
+                op3_fbenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -13383,12 +13577,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_fbenv_stage[v] = 0u; op3_fbenv_level[v] = 0;
                     op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
                     op3_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
-                    op3_fbenv_pending[v] = 0u;
-                } else {
-                    op3_fbenv_pending[v] = 0u;
                 }
+                op3_fbenv_pending[v] = 0u;
+                op3_fbenv_fade[v] = 65536u;
+                op3_fbenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (op3_fbenv_stage[v] != 4u)
                     op3_fbenv_pending[v] = 1u;
             } else if (op3_fbenv_stage[v] != 4u) {
@@ -13403,24 +13597,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op3_fbenv_flat[v] && (t1 >= op3_fbenv_level[v]
                          ? op3_fbenv_level[v] >= t1 - 8 * scale
                          : op3_fbenv_level[v] <= t1 + 8 * scale))) {
-                    op3_fbenv_level[v] = t1; op3_fbenv_progress[v] = 0u;
-                    if (op3_fbenv_pending[v]) {
-                        op3_fbenv_stage[v] = 4u; op3_fbenv_frac[v] = 0;
-                        op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_fbenv_stage[v] = 1u; op3_fbenv_frac[v] = 0;
-                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op3_fbenv_level[v] = t1; op3_fbenv_stage[v] = 1u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
                 } else if (op3_fbenv_flat[v] &&
                            (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_fbenv_level[v] = t1; op3_fbenv_progress[v] = 0u;
-                    if (op3_fbenv_pending[v]) {
-                        op3_fbenv_stage[v] = 4u; op3_fbenv_frac[v] = 0;
-                        op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_fbenv_stage[v] = 1u; op3_fbenv_frac[v] = 0;
-                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op3_fbenv_level[v] = t1; op3_fbenv_stage[v] = 1u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 1u) {
@@ -13430,24 +13614,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op3_fbenv_flat[v] && (t2 >= op3_fbenv_level[v]
                          ? op3_fbenv_level[v] >= t2 - 8 * scale
                          : op3_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op3_fbenv_level[v] = t2; op3_fbenv_progress[v] = 0u;
-                    if (op3_fbenv_pending[v]) {
-                        op3_fbenv_stage[v] = 4u; op3_fbenv_frac[v] = 0;
-                        op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_fbenv_stage[v] = 2u; op3_fbenv_frac[v] = 0;
-                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 2u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
                 } else if (op3_fbenv_flat[v] &&
                            (op3_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_fbenv_level[v] = t2; op3_fbenv_progress[v] = 0u;
-                    if (op3_fbenv_pending[v]) {
-                        op3_fbenv_stage[v] = 4u; op3_fbenv_frac[v] = 0;
-                        op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_fbenv_stage[v] = 2u; op3_fbenv_frac[v] = 0;
-                        op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op3_fbenv_level[v] = t2; op3_fbenv_stage[v] = 2u;
+                    op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 2u) {
@@ -13465,7 +13639,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op3_fbenv_level[v] = t3;
                     op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    if (op3_fbenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op3_fbenv_stage[v] = 4u;
                         op3_fbenv_flat[v] = op3_fbenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -13498,9 +13672,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_fbenv_level[v] = t2; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 6u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op3_fbenv_stage[v] = 6u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 6u) {
@@ -13517,9 +13690,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_fbenv_level[v] = t3; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 5u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op3_fbenv_stage[v] = 5u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 7u) {
@@ -13536,9 +13708,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_fbenv_level[v] = t2; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 8u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op3_fbenv_stage[v] = 8u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 8u) {
@@ -13555,9 +13726,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_fbenv_level[v] = t3; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 7u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op3_fbenv_stage[v] = 7u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 9u) {
@@ -13574,9 +13744,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_fbenv_level[v] = t2; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 10u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    op3_fbenv_stage[v] = 10u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 10u) {
@@ -13593,9 +13762,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_fbenv_level[v] = t1; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 11u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op3_fbenv_stage[v] = 11u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 11u) {
@@ -13612,9 +13780,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_fbenv_level[v] = t2; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 12u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op3_fbenv_stage[v] = 12u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 12u) {
@@ -13631,9 +13798,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_fbenv_level[v] = t3; op3_fbenv_frac[v] = 0; op3_fbenv_progress[v] = 0u;
-                    op3_fbenv_stage[v] = op3_fbenv_pending[v] ? 4u : 9u;
-                    op3_fbenv_flat[v] = op3_fbenv_level[v] == (op3_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op3_fbenv_stage[v] = 9u;
+                    op3_fbenv_flat[v] = op3_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_fbenv_stage[v] == 4u) {
@@ -13649,8 +13815,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_fbenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op3_fbenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op3_fbenv_r4_eff[v]];
+                    op3_fbenv_fade[v] = (uint32_t)p1_onepole((int32_t)op3_fbenv_fade[v], 0,
+                                                          coeff);
+                    op3_fbenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op3_fbenv_fade[v] <= 8u || op3_fbenv_rel_progress[v] >= hold)
+                        op3_fbenv_fade[v] = 0u;
+                } else {
+                    op3_fbenv_fade[v] = 65536u;
+                    op3_fbenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op3_fbenv_fade[v] = 65536u;
+                op3_fbenv_rel_progress[v] = 0u;
+            }
         }
-        op3_fbenv_cv_x[v] = op3_fbenv_on[voice_part[v]] ? op3_fbenv_level[v] / (1 > 0 ? 1 : 1) : 0;
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            int32_t out = op3_fbenv_level[v];
+            const uint32_t mode = (uint32_t)op3_fbenv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)op3_fbenv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)op3_fbenv_fade[v]) >> 16);
+            }
+            op3_fbenv_cv_x[v] = op3_fbenv_on[voice_part[v]] ? out / scale : 0;
+        }
         op3_fbenv_active_x[v] = op3_fbenv_on[voice_part[v]] ? 1 : 0;
         (void)op3_fbenv_active_x[v];
         /* Low-frequency oscillator (control rate): phase advances by `rate` per sample
@@ -13715,9 +13907,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -13738,6 +13930,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op3_specenv_progress[v] = 0u;
                 op3_specenv_flat[v] = op3_specenv_level[v] == t1 ? 1u : 0u;
                 op3_specenv_pending[v] = 0u;
+                op3_specenv_fade[v] = 65536u;
+                op3_specenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -13747,12 +13941,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_specenv_stage[v] = 0u; op3_specenv_level[v] = 0;
                     op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
                     op3_specenv_flat[v] = t1 == 0 ? 1u : 0u;
-                    op3_specenv_pending[v] = 0u;
-                } else {
-                    op3_specenv_pending[v] = 0u;
                 }
+                op3_specenv_pending[v] = 0u;
+                op3_specenv_fade[v] = 65536u;
+                op3_specenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (op3_specenv_stage[v] != 4u)
                     op3_specenv_pending[v] = 1u;
             } else if (op3_specenv_stage[v] != 4u) {
@@ -13767,24 +13961,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op3_specenv_flat[v] && (t1 >= op3_specenv_level[v]
                          ? op3_specenv_level[v] >= t1 - 8 * scale
                          : op3_specenv_level[v] <= t1 + 8 * scale))) {
-                    op3_specenv_level[v] = t1; op3_specenv_progress[v] = 0u;
-                    if (op3_specenv_pending[v]) {
-                        op3_specenv_stage[v] = 4u; op3_specenv_frac[v] = 0;
-                        op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_specenv_stage[v] = 1u; op3_specenv_frac[v] = 0;
-                        op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op3_specenv_level[v] = t1; op3_specenv_stage[v] = 1u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
                 } else if (op3_specenv_flat[v] &&
                            (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_specenv_level[v] = t1; op3_specenv_progress[v] = 0u;
-                    if (op3_specenv_pending[v]) {
-                        op3_specenv_stage[v] = 4u; op3_specenv_frac[v] = 0;
-                        op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_specenv_stage[v] = 1u; op3_specenv_frac[v] = 0;
-                        op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op3_specenv_level[v] = t1; op3_specenv_stage[v] = 1u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 1u) {
@@ -13794,24 +13978,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op3_specenv_flat[v] && (t2 >= op3_specenv_level[v]
                          ? op3_specenv_level[v] >= t2 - 8 * scale
                          : op3_specenv_level[v] <= t2 + 8 * scale))) {
-                    op3_specenv_level[v] = t2; op3_specenv_progress[v] = 0u;
-                    if (op3_specenv_pending[v]) {
-                        op3_specenv_stage[v] = 4u; op3_specenv_frac[v] = 0;
-                        op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_specenv_stage[v] = 2u; op3_specenv_frac[v] = 0;
-                        op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 2u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
                 } else if (op3_specenv_flat[v] &&
                            (op3_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op3_specenv_level[v] = t2; op3_specenv_progress[v] = 0u;
-                    if (op3_specenv_pending[v]) {
-                        op3_specenv_stage[v] = 4u; op3_specenv_frac[v] = 0;
-                        op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op3_specenv_stage[v] = 2u; op3_specenv_frac[v] = 0;
-                        op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op3_specenv_level[v] = t2; op3_specenv_stage[v] = 2u;
+                    op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 2u) {
@@ -13829,7 +14003,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op3_specenv_level[v] = t3;
                     op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    if (op3_specenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op3_specenv_stage[v] = 4u;
                         op3_specenv_flat[v] = op3_specenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -13862,9 +14036,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_specenv_level[v] = t2; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 6u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op3_specenv_stage[v] = 6u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 6u) {
@@ -13881,9 +14054,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_specenv_level[v] = t3; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 5u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op3_specenv_stage[v] = 5u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 7u) {
@@ -13900,9 +14072,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_specenv_level[v] = t2; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 8u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op3_specenv_stage[v] = 8u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 8u) {
@@ -13919,9 +14090,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_specenv_level[v] = t3; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 7u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op3_specenv_stage[v] = 7u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 9u) {
@@ -13938,9 +14108,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_specenv_level[v] = t2; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 10u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    op3_specenv_stage[v] = 10u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 10u) {
@@ -13957,9 +14126,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_specenv_level[v] = t1; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 11u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op3_specenv_stage[v] = 11u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 11u) {
@@ -13976,9 +14144,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_specenv_level[v] = t2; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 12u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op3_specenv_stage[v] = 12u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 12u) {
@@ -13995,9 +14162,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op3_specenv_level[v] = t3; op3_specenv_frac[v] = 0; op3_specenv_progress[v] = 0u;
-                    op3_specenv_stage[v] = op3_specenv_pending[v] ? 4u : 9u;
-                    op3_specenv_flat[v] = op3_specenv_level[v] == (op3_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op3_specenv_stage[v] = 9u;
+                    op3_specenv_flat[v] = op3_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op3_specenv_stage[v] == 4u) {
@@ -14013,8 +14179,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op3_specenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op3_specenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op3_specenv_r4_eff[v]];
+                    op3_specenv_fade[v] = (uint32_t)p1_onepole((int32_t)op3_specenv_fade[v], 0,
+                                                          coeff);
+                    op3_specenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op3_specenv_fade[v] <= 8u || op3_specenv_rel_progress[v] >= hold)
+                        op3_specenv_fade[v] = 0u;
+                } else {
+                    op3_specenv_fade[v] = 65536u;
+                    op3_specenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op3_specenv_fade[v] = 65536u;
+                op3_specenv_rel_progress[v] = 0u;
+            }
         }
-        op3_specenv_cv_x[v] = op3_specenv_on[voice_part[v]] ? op3_specenv_level[v] / (1 > 0 ? 1 : 1) : op3_morphbase_out_x[v];
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            int32_t out = op3_specenv_level[v];
+            const uint32_t mode = (uint32_t)op3_specenv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)op3_specenv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)op3_specenv_fade[v]) >> 16);
+            }
+            op3_specenv_cv_x[v] = op3_specenv_on[voice_part[v]] ? out / scale : op3_morphbase_out_x[v];
+        }
         op3_specenv_active_x[v] = op3_specenv_on[voice_part[v]] ? 1 : 0;
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
@@ -14027,7 +14219,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fade to the release level at the release rate, so there is no jump. A stage
            whose target equals its starting level holds for four one-pole time
            constants, so equal levels make a rate-controlled flat stage. */
-        #define P1_PE_WORDS 67u
+        #define P1_PE_WORDS 70u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
@@ -14036,6 +14228,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         #define P1_PE_PROGRESS 5u
         #define P1_PE_FLAT 6u
         #define P1_PE_PENDING 7u
+        #define P1_PE_FADE 8u
+        #define P1_PE_RELPROG 9u
+        #define P1_PE_OUT 10u
         op2_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -14052,6 +14247,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_PROGRESS] = 0u;
                     pm[P1_PE_FLAT] = 0u;
                     pm[P1_PE_PENDING] = 0u;
+                    pm[P1_PE_FADE] = 65536u;
+                    pm[P1_PE_RELPROG] = 0u;
+                    pm[P1_PE_OUT] = 0u;
                 }
                 int32_t l1 = (int32_t)op2_phase_env_l1[voice_part[v]];
                 int32_t l2 = (int32_t)op2_phase_env_l2[voice_part[v]];
@@ -14092,6 +14290,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t progress = pm[P1_PE_PROGRESS];
                     uint32_t flat = pm[P1_PE_FLAT];
                     uint32_t pending = pm[P1_PE_PENDING];
+                    uint32_t fade = pm[P1_PE_FADE];
+                    uint32_t relprog = pm[P1_PE_RELPROG];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -14102,6 +14302,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         progress = 0u;
                         flat = l1 == 0 ? 1u : 0u;
                         pending = 0u;
+                        fade = 65536u;
+                        relprog = 0u;
                     }
                     if (gate) {
                         if (stage == 4u && env_mode != 0u) {
@@ -14111,6 +14313,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             flat = l1 == 0 ? 1u : 0u;
                         }
                         pending = 0u;
+                        fade = 65536u;
+                        relprog = 0u;
                     } else if (env_mode >= 5u) {
                         if (stage != 4u)
                             pending = 1u;
@@ -14127,13 +14331,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
                             progress = 0u;
-                            if (pending) {
-                                stage = 4u;
-                                flat = level == rl ? 1u : 0u;
-                            } else {
-                                stage = 1u;
-                                flat = level == l2 ? 1u : 0u;
-                            }
+                            stage = 1u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 1u) {
@@ -14143,13 +14342,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
                             progress = 0u;
-                            if (pending) {
-                                stage = 4u;
-                                flat = level == rl ? 1u : 0u;
-                            } else {
-                                stage = 2u;
-                                flat = level == l3 ? 1u : 0u;
-                            }
+                            stage = 2u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 2u) {
@@ -14159,7 +14353,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             progress = 0u;
-                            if (pending || env_mode == 0u) {
+                            if (env_mode == 0u) {
                                 stage = 4u;
                                 flat = level == rl ? 1u : 0u;
                             } else if (env_mode == 1u) {
@@ -14190,8 +14384,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 6u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 6u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
@@ -14206,8 +14400,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 5u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 5u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 7u) {
@@ -14222,8 +14416,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 8u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 8u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 8u) {
@@ -14238,8 +14432,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 7u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 7u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 9u) {
@@ -14254,8 +14448,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 10u;
-                            flat = level == (pending ? rl : l1) ? 1u : 0u;
+                            stage = 10u;
+                            flat = level == l1 ? 1u : 0u;
                         }
                     }
                     if (stage == 10u) {
@@ -14270,8 +14464,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l1;
                             progress = 0u;
-                            stage = pending ? 4u : 11u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 11u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 11u) {
@@ -14286,8 +14480,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 12u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 12u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 12u) {
@@ -14302,8 +14496,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 9u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 9u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
@@ -14315,13 +14509,36 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             level = rl;
                         }
                     }
+                    if (env_mode >= 5u) {
+                        if (pending) {
+                            const uint32_t coeff = (uint32_t)p1_rate_coeff[r4];
+                            fade = (uint32_t)p1_onepole((int32_t)fade, 0,
+                                                        (int32_t)coeff);
+                            relprog += coeff;
+                            if (fade <= 8u || relprog >= 262144u)
+                                fade = 0u;
+                        } else {
+                            fade = 65536u;
+                            relprog = 0u;
+                        }
+                    } else {
+                        fade = 65536u;
+                        relprog = 0u;
+                    }
+                    int32_t out = level;
+                    if (env_mode >= 5u)
+                        out = rl + (int32_t)(((int64_t)(out - rl) *
+                                              (int64_t)(int32_t)fade) >> 16);
                     pm[P1_PE_STAGE] = stage;
                     pm[P1_PE_LEVEL] = (uint32_t)level;
                     pm[P1_PE_PROGRESS] = progress;
                     pm[P1_PE_FLAT] = flat;
                     pm[P1_PE_PENDING] = pending;
+                    pm[P1_PE_FADE] = fade;
+                    pm[P1_PE_RELPROG] = relprog;
+                    pm[P1_PE_OUT] = (uint32_t)out;
                 }
-                op2_phase_env_cv_x[v] = op2_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
+                op2_phase_env_cv_x[v] = op2_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] : 0;
             }
         }
         /* Per-part phase LFO. The pool is one per operator, indexed by the part. The
@@ -14480,13 +14697,13 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op2_velrate_cv_x[v] = 32768 - op2_velrate_depth[voice_part[v]] + p1_q15_mul(voice_velocity[v], op2_velrate_depth[voice_part[v]]);
         /* Operator amplitude envelope (control rate). The attack is a composite: a
            convex warm-up to half level using `p1_ease_in`, then a concave one-pole surge
-           to full level. The two decays bend with their direction (the one-pole), the
-           release falls to silence, and the mode holds or loops.
+           to full level. The two decays bend with their direction (the one-pole), and
+           the release falls to silence.
            Modes: 0 releases after decay2, 1 holds decay2, 2 loops d1/d2 at d1r/d2r,
            3 loops d1/d2 at d2r/d2r, 4 loops d2->d1->max->d1->d2 at d2r/d1r/d1r/d2r,
-           and 5/6/7 are the same three loops with the release after the current stage
-           finishes. On key off the through modes keep the current stage running, then
-           fade to silence at the release rate, so there is no jump.
+           and 5/6/7 are the same three loops through the release. A through mode keeps
+           looping after key off and scales the whole loop to silence with a normalized
+           one-pole fade, so the loop stays alive and ends exactly at zero.
            Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop
            down, 7 loop up, 8 loop3 d2->d1, 9 loop3 d1->max, 10 loop3 max->d1,
            11 loop3 d1->d2. A decay or release stage whose target equals its starting
@@ -14508,6 +14725,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op2_eg_warm_start[v] = op2_eg_level[v]; op2_eg_warm_progress[v] = 0u;
                 op2_eg_progress[v] = 0u; op2_eg_flat[v] = 0u;
                 op2_eg_pending[v] = 0u;
+                op2_eg_fade[v] = 65536u;
+                op2_eg_rel_progress[v] = 0u;
             }
             if (!voice_gate[v] && op2_eg_stage[v] != 5u) {
                 if (mode >= 5u) {
@@ -14520,6 +14739,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             }
             if (voice_gate[v]) {
                 op2_eg_pending[v] = 0u;
+                op2_eg_fade[v] = 65536u;
+                op2_eg_rel_progress[v] = 0u;
             }
             if (op2_eg_stage[v] == 0u) {
                 if (op2_eg_warm[voice_part[v]] == 0u) {
@@ -14586,13 +14807,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_eg_level[v] = d1; op2_eg_progress[v] = 0u;
-                    if (op2_eg_pending[v]) {
-                        op2_eg_stage[v] = 5u;
-                        op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
-                    } else {
-                        op2_eg_stage[v] = 3u;
-                        op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                    }
+                    op2_eg_stage[v] = 3u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op2_eg_stage[v] == 3u) {
@@ -14610,8 +14826,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op2_eg_level[v] = d2;
                     op2_eg_progress[v] = 0u;
-                    if (op2_eg_pending[v] || mode == 0u ||
-                        (mode == 1u && op2_eg_d2l[voice_part[v]] == 0u)) {
+                    if (mode == 0u || (mode == 1u && op2_eg_d2l[voice_part[v]] == 0u)) {
                         op2_eg_stage[v] = 5u;
                         op2_eg_flat[v] = op2_eg_level[v] <= 8 ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -14643,11 +14858,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_eg_level[v] = d1; op2_eg_progress[v] = 0u;
-                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 7u;
-                    op2_eg_flat[v] = op2_eg_pending[v]
-                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8)
-                            ? 1u : 0u;
+                    op2_eg_stage[v] = 7u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op2_eg_stage[v] == 7u) {
@@ -14664,11 +14876,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_eg_level[v] = d2; op2_eg_progress[v] = 0u;
-                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 6u;
-                    op2_eg_flat[v] = op2_eg_pending[v]
-                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op2_eg_stage[v] = 6u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op2_eg_stage[v] == 8u) {
@@ -14685,10 +14894,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_eg_level[v] = d1; op2_eg_progress[v] = 0u;
-                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 9u;
-                    op2_eg_flat[v] = op2_eg_pending[v]
-                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op2_eg_level[v] >= 32760 ? 1u : 0u);
+                    op2_eg_stage[v] = 9u;
+                    op2_eg_flat[v] = op2_eg_level[v] >= 32760 ? 1u : 0u;
                 }
             }
             if (op2_eg_stage[v] == 9u) {
@@ -14703,11 +14910,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_eg_level[v] = 32768; op2_eg_progress[v] = 0u;
-                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 10u;
-                    op2_eg_flat[v] = op2_eg_pending[v]
-                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op2_eg_stage[v] = 10u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op2_eg_stage[v] == 10u) {
@@ -14724,11 +14928,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_eg_level[v] = d1; op2_eg_progress[v] = 0u;
-                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 11u;
-                    op2_eg_flat[v] = op2_eg_pending[v]
-                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8)
-                            ? 1u : 0u;
+                    op2_eg_stage[v] = 11u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d2 - 8 && op2_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op2_eg_stage[v] == 11u) {
@@ -14745,15 +14946,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_eg_level[v] = d2; op2_eg_progress[v] = 0u;
-                    op2_eg_stage[v] = op2_eg_pending[v] ? 5u : 8u;
-                    op2_eg_flat[v] = op2_eg_pending[v]
-                        ? (op2_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op2_eg_stage[v] = 8u;
+                    op2_eg_flat[v] = (op2_eg_level[v] >= d1 - 8 && op2_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op2_eg_stage[v] == 5u) {
-                op2_eg_pending[v] = 0u;
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op2_eg_rel_eff[v]],
                                                  op2_velrate_cv_x[v] << 1);
                 op2_eg_level[v] = p1_onepole(op2_eg_level[v], 0, coeff);
@@ -14764,8 +14961,31 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_eg_level[v] = 0;
                 }
             }
+            if (mode >= 5u) {
+                if (op2_eg_pending[v]) {
+                    const int32_t coeff = p1_q16_mul(
+                        p1_rate_coeff[op2_eg_rel_eff[v]], op2_velrate_cv_x[v] << 1);
+                    op2_eg_fade[v] = (uint32_t)p1_onepole((int32_t)op2_eg_fade[v], 0,
+                                                          coeff);
+                    op2_eg_rel_progress[v] += (uint32_t)coeff;
+                    if (op2_eg_fade[v] <= 8u || op2_eg_rel_progress[v] >= hold)
+                        op2_eg_fade[v] = 0u;
+                } else {
+                    op2_eg_fade[v] = 65536u;
+                    op2_eg_rel_progress[v] = 0u;
+                }
+            } else {
+                op2_eg_fade[v] = 65536u;
+                op2_eg_rel_progress[v] = 0u;
+            }
         }
-        op2_eg_cv_x[v] = op2_eg_level[v];
+        {
+            const uint32_t mode = (uint32_t)op2_eg_mode[voice_part[v]];
+            int32_t out = op2_eg_level[v];
+            if (mode >= 5u)
+                out = (int32_t)(((int64_t)out * (int64_t)(int32_t)op2_eg_fade[v]) >> 16);
+            op2_eg_cv_x[v] = out;
+        }
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
         op2_velfm_cv_x[v] = 32768 - op2_velfm_depth[voice_part[v]] + p1_q15_mul(voice_velocity[v], op2_velfm_depth[voice_part[v]]);
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
@@ -14883,9 +15103,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -14906,6 +15126,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op2_fbenv_progress[v] = 0u;
                 op2_fbenv_flat[v] = op2_fbenv_level[v] == t1 ? 1u : 0u;
                 op2_fbenv_pending[v] = 0u;
+                op2_fbenv_fade[v] = 65536u;
+                op2_fbenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -14915,12 +15137,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_fbenv_stage[v] = 0u; op2_fbenv_level[v] = 0;
                     op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
                     op2_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
-                    op2_fbenv_pending[v] = 0u;
-                } else {
-                    op2_fbenv_pending[v] = 0u;
                 }
+                op2_fbenv_pending[v] = 0u;
+                op2_fbenv_fade[v] = 65536u;
+                op2_fbenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (op2_fbenv_stage[v] != 4u)
                     op2_fbenv_pending[v] = 1u;
             } else if (op2_fbenv_stage[v] != 4u) {
@@ -14935,24 +15157,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op2_fbenv_flat[v] && (t1 >= op2_fbenv_level[v]
                          ? op2_fbenv_level[v] >= t1 - 8 * scale
                          : op2_fbenv_level[v] <= t1 + 8 * scale))) {
-                    op2_fbenv_level[v] = t1; op2_fbenv_progress[v] = 0u;
-                    if (op2_fbenv_pending[v]) {
-                        op2_fbenv_stage[v] = 4u; op2_fbenv_frac[v] = 0;
-                        op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_fbenv_stage[v] = 1u; op2_fbenv_frac[v] = 0;
-                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op2_fbenv_level[v] = t1; op2_fbenv_stage[v] = 1u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
                 } else if (op2_fbenv_flat[v] &&
                            (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_fbenv_level[v] = t1; op2_fbenv_progress[v] = 0u;
-                    if (op2_fbenv_pending[v]) {
-                        op2_fbenv_stage[v] = 4u; op2_fbenv_frac[v] = 0;
-                        op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_fbenv_stage[v] = 1u; op2_fbenv_frac[v] = 0;
-                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op2_fbenv_level[v] = t1; op2_fbenv_stage[v] = 1u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 1u) {
@@ -14962,24 +15174,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op2_fbenv_flat[v] && (t2 >= op2_fbenv_level[v]
                          ? op2_fbenv_level[v] >= t2 - 8 * scale
                          : op2_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op2_fbenv_level[v] = t2; op2_fbenv_progress[v] = 0u;
-                    if (op2_fbenv_pending[v]) {
-                        op2_fbenv_stage[v] = 4u; op2_fbenv_frac[v] = 0;
-                        op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_fbenv_stage[v] = 2u; op2_fbenv_frac[v] = 0;
-                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 2u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
                 } else if (op2_fbenv_flat[v] &&
                            (op2_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_fbenv_level[v] = t2; op2_fbenv_progress[v] = 0u;
-                    if (op2_fbenv_pending[v]) {
-                        op2_fbenv_stage[v] = 4u; op2_fbenv_frac[v] = 0;
-                        op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_fbenv_stage[v] = 2u; op2_fbenv_frac[v] = 0;
-                        op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op2_fbenv_level[v] = t2; op2_fbenv_stage[v] = 2u;
+                    op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 2u) {
@@ -14997,7 +15199,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op2_fbenv_level[v] = t3;
                     op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    if (op2_fbenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op2_fbenv_stage[v] = 4u;
                         op2_fbenv_flat[v] = op2_fbenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -15030,9 +15232,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_fbenv_level[v] = t2; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 6u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op2_fbenv_stage[v] = 6u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 6u) {
@@ -15049,9 +15250,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_fbenv_level[v] = t3; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 5u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op2_fbenv_stage[v] = 5u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 7u) {
@@ -15068,9 +15268,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_fbenv_level[v] = t2; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 8u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op2_fbenv_stage[v] = 8u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 8u) {
@@ -15087,9 +15286,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_fbenv_level[v] = t3; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 7u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op2_fbenv_stage[v] = 7u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 9u) {
@@ -15106,9 +15304,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_fbenv_level[v] = t2; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 10u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    op2_fbenv_stage[v] = 10u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 10u) {
@@ -15125,9 +15322,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_fbenv_level[v] = t1; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 11u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op2_fbenv_stage[v] = 11u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 11u) {
@@ -15144,9 +15340,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_fbenv_level[v] = t2; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 12u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op2_fbenv_stage[v] = 12u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 12u) {
@@ -15163,9 +15358,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_fbenv_level[v] = t3; op2_fbenv_frac[v] = 0; op2_fbenv_progress[v] = 0u;
-                    op2_fbenv_stage[v] = op2_fbenv_pending[v] ? 4u : 9u;
-                    op2_fbenv_flat[v] = op2_fbenv_level[v] == (op2_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op2_fbenv_stage[v] = 9u;
+                    op2_fbenv_flat[v] = op2_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_fbenv_stage[v] == 4u) {
@@ -15181,8 +15375,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_fbenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op2_fbenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op2_fbenv_r4_eff[v]];
+                    op2_fbenv_fade[v] = (uint32_t)p1_onepole((int32_t)op2_fbenv_fade[v], 0,
+                                                          coeff);
+                    op2_fbenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op2_fbenv_fade[v] <= 8u || op2_fbenv_rel_progress[v] >= hold)
+                        op2_fbenv_fade[v] = 0u;
+                } else {
+                    op2_fbenv_fade[v] = 65536u;
+                    op2_fbenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op2_fbenv_fade[v] = 65536u;
+                op2_fbenv_rel_progress[v] = 0u;
+            }
         }
-        op2_fbenv_cv_x[v] = op2_fbenv_on[voice_part[v]] ? op2_fbenv_level[v] / (1 > 0 ? 1 : 1) : 0;
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            int32_t out = op2_fbenv_level[v];
+            const uint32_t mode = (uint32_t)op2_fbenv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)op2_fbenv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)op2_fbenv_fade[v]) >> 16);
+            }
+            op2_fbenv_cv_x[v] = op2_fbenv_on[voice_part[v]] ? out / scale : 0;
+        }
         op2_fbenv_active_x[v] = op2_fbenv_on[voice_part[v]] ? 1 : 0;
         (void)op2_fbenv_active_x[v];
         /* Low-frequency oscillator (control rate): phase advances by `rate` per sample
@@ -15247,9 +15467,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -15270,6 +15490,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op2_specenv_progress[v] = 0u;
                 op2_specenv_flat[v] = op2_specenv_level[v] == t1 ? 1u : 0u;
                 op2_specenv_pending[v] = 0u;
+                op2_specenv_fade[v] = 65536u;
+                op2_specenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -15279,12 +15501,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_specenv_stage[v] = 0u; op2_specenv_level[v] = 0;
                     op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
                     op2_specenv_flat[v] = t1 == 0 ? 1u : 0u;
-                    op2_specenv_pending[v] = 0u;
-                } else {
-                    op2_specenv_pending[v] = 0u;
                 }
+                op2_specenv_pending[v] = 0u;
+                op2_specenv_fade[v] = 65536u;
+                op2_specenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (op2_specenv_stage[v] != 4u)
                     op2_specenv_pending[v] = 1u;
             } else if (op2_specenv_stage[v] != 4u) {
@@ -15299,24 +15521,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op2_specenv_flat[v] && (t1 >= op2_specenv_level[v]
                          ? op2_specenv_level[v] >= t1 - 8 * scale
                          : op2_specenv_level[v] <= t1 + 8 * scale))) {
-                    op2_specenv_level[v] = t1; op2_specenv_progress[v] = 0u;
-                    if (op2_specenv_pending[v]) {
-                        op2_specenv_stage[v] = 4u; op2_specenv_frac[v] = 0;
-                        op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_specenv_stage[v] = 1u; op2_specenv_frac[v] = 0;
-                        op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op2_specenv_level[v] = t1; op2_specenv_stage[v] = 1u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
                 } else if (op2_specenv_flat[v] &&
                            (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_specenv_level[v] = t1; op2_specenv_progress[v] = 0u;
-                    if (op2_specenv_pending[v]) {
-                        op2_specenv_stage[v] = 4u; op2_specenv_frac[v] = 0;
-                        op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_specenv_stage[v] = 1u; op2_specenv_frac[v] = 0;
-                        op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op2_specenv_level[v] = t1; op2_specenv_stage[v] = 1u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 1u) {
@@ -15326,24 +15538,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op2_specenv_flat[v] && (t2 >= op2_specenv_level[v]
                          ? op2_specenv_level[v] >= t2 - 8 * scale
                          : op2_specenv_level[v] <= t2 + 8 * scale))) {
-                    op2_specenv_level[v] = t2; op2_specenv_progress[v] = 0u;
-                    if (op2_specenv_pending[v]) {
-                        op2_specenv_stage[v] = 4u; op2_specenv_frac[v] = 0;
-                        op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_specenv_stage[v] = 2u; op2_specenv_frac[v] = 0;
-                        op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 2u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
                 } else if (op2_specenv_flat[v] &&
                            (op2_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op2_specenv_level[v] = t2; op2_specenv_progress[v] = 0u;
-                    if (op2_specenv_pending[v]) {
-                        op2_specenv_stage[v] = 4u; op2_specenv_frac[v] = 0;
-                        op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op2_specenv_stage[v] = 2u; op2_specenv_frac[v] = 0;
-                        op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op2_specenv_level[v] = t2; op2_specenv_stage[v] = 2u;
+                    op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 2u) {
@@ -15361,7 +15563,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op2_specenv_level[v] = t3;
                     op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    if (op2_specenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op2_specenv_stage[v] = 4u;
                         op2_specenv_flat[v] = op2_specenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -15394,9 +15596,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_specenv_level[v] = t2; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 6u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op2_specenv_stage[v] = 6u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 6u) {
@@ -15413,9 +15614,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_specenv_level[v] = t3; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 5u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op2_specenv_stage[v] = 5u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 7u) {
@@ -15432,9 +15632,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_specenv_level[v] = t2; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 8u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op2_specenv_stage[v] = 8u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 8u) {
@@ -15451,9 +15650,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_specenv_level[v] = t3; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 7u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op2_specenv_stage[v] = 7u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 9u) {
@@ -15470,9 +15668,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_specenv_level[v] = t2; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 10u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    op2_specenv_stage[v] = 10u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 10u) {
@@ -15489,9 +15686,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_specenv_level[v] = t1; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 11u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op2_specenv_stage[v] = 11u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 11u) {
@@ -15508,9 +15704,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_specenv_level[v] = t2; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 12u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op2_specenv_stage[v] = 12u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 12u) {
@@ -15527,9 +15722,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op2_specenv_level[v] = t3; op2_specenv_frac[v] = 0; op2_specenv_progress[v] = 0u;
-                    op2_specenv_stage[v] = op2_specenv_pending[v] ? 4u : 9u;
-                    op2_specenv_flat[v] = op2_specenv_level[v] == (op2_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op2_specenv_stage[v] = 9u;
+                    op2_specenv_flat[v] = op2_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op2_specenv_stage[v] == 4u) {
@@ -15545,8 +15739,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op2_specenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op2_specenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op2_specenv_r4_eff[v]];
+                    op2_specenv_fade[v] = (uint32_t)p1_onepole((int32_t)op2_specenv_fade[v], 0,
+                                                          coeff);
+                    op2_specenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op2_specenv_fade[v] <= 8u || op2_specenv_rel_progress[v] >= hold)
+                        op2_specenv_fade[v] = 0u;
+                } else {
+                    op2_specenv_fade[v] = 65536u;
+                    op2_specenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op2_specenv_fade[v] = 65536u;
+                op2_specenv_rel_progress[v] = 0u;
+            }
         }
-        op2_specenv_cv_x[v] = op2_specenv_on[voice_part[v]] ? op2_specenv_level[v] / (1 > 0 ? 1 : 1) : op2_morphbase_out_x[v];
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            int32_t out = op2_specenv_level[v];
+            const uint32_t mode = (uint32_t)op2_specenv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)op2_specenv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)op2_specenv_fade[v]) >> 16);
+            }
+            op2_specenv_cv_x[v] = op2_specenv_on[voice_part[v]] ? out / scale : op2_morphbase_out_x[v];
+        }
         op2_specenv_active_x[v] = op2_specenv_on[voice_part[v]] ? 1 : 0;
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
            part; the first active voice advances it once per control block. A trigger on
@@ -15559,7 +15779,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fade to the release level at the release rate, so there is no jump. A stage
            whose target equals its starting level holds for four one-pole time
            constants, so equal levels make a rate-controlled flat stage. */
-        #define P1_PE_WORDS 67u
+        #define P1_PE_WORDS 70u
         #define P1_PE_STAGE 0u
         #define P1_PE_LEVEL 1u
         #define P1_PE_LASTB 2u
@@ -15568,6 +15788,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         #define P1_PE_PROGRESS 5u
         #define P1_PE_FLAT 6u
         #define P1_PE_PENDING 7u
+        #define P1_PE_FADE 8u
+        #define P1_PE_RELPROG 9u
+        #define P1_PE_OUT 10u
         op1_phase_env_cv_x[v] = 0;
         {
             uint32_t part = (uint32_t)voice_part[v];
@@ -15584,6 +15807,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_PROGRESS] = 0u;
                     pm[P1_PE_FLAT] = 0u;
                     pm[P1_PE_PENDING] = 0u;
+                    pm[P1_PE_FADE] = 65536u;
+                    pm[P1_PE_RELPROG] = 0u;
+                    pm[P1_PE_OUT] = 0u;
                 }
                 int32_t l1 = (int32_t)op1_phase_env_l1[voice_part[v]];
                 int32_t l2 = (int32_t)op1_phase_env_l2[voice_part[v]];
@@ -15624,6 +15850,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     uint32_t progress = pm[P1_PE_PROGRESS];
                     uint32_t flat = pm[P1_PE_FLAT];
                     uint32_t pending = pm[P1_PE_PENDING];
+                    uint32_t fade = pm[P1_PE_FADE];
+                    uint32_t relprog = pm[P1_PE_RELPROG];
                     uint32_t mode = 0u;
         #ifdef vm_mode
                     mode = (uint32_t)vm_mode[part];
@@ -15634,6 +15862,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         progress = 0u;
                         flat = l1 == 0 ? 1u : 0u;
                         pending = 0u;
+                        fade = 65536u;
+                        relprog = 0u;
                     }
                     if (gate) {
                         if (stage == 4u && env_mode != 0u) {
@@ -15643,6 +15873,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             flat = l1 == 0 ? 1u : 0u;
                         }
                         pending = 0u;
+                        fade = 65536u;
+                        relprog = 0u;
                     } else if (env_mode >= 5u) {
                         if (stage != 4u)
                             pending = 1u;
@@ -15659,13 +15891,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r1]) >= 262144u)) {
                             level = l1;
                             progress = 0u;
-                            if (pending) {
-                                stage = 4u;
-                                flat = level == rl ? 1u : 0u;
-                            } else {
-                                stage = 1u;
-                                flat = level == l2 ? 1u : 0u;
-                            }
+                            stage = 1u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 1u) {
@@ -15675,13 +15902,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r2]) >= 262144u)) {
                             level = l2;
                             progress = 0u;
-                            if (pending) {
-                                stage = 4u;
-                                flat = level == rl ? 1u : 0u;
-                            } else {
-                                stage = 2u;
-                                flat = level == l3 ? 1u : 0u;
-                            }
+                            stage = 2u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 2u) {
@@ -15691,7 +15913,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             (flat && (progress += (uint32_t)p1_rate_coeff[r3]) >= 262144u)) {
                             level = l3;
                             progress = 0u;
-                            if (pending || env_mode == 0u) {
+                            if (env_mode == 0u) {
                                 stage = 4u;
                                 flat = level == rl ? 1u : 0u;
                             } else if (env_mode == 1u) {
@@ -15722,8 +15944,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 6u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 6u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 6u) {
@@ -15738,8 +15960,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 5u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 5u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 7u) {
@@ -15754,8 +15976,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 8u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 8u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 8u) {
@@ -15770,8 +15992,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 7u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 7u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 9u) {
@@ -15786,8 +16008,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 10u;
-                            flat = level == (pending ? rl : l1) ? 1u : 0u;
+                            stage = 10u;
+                            flat = level == l1 ? 1u : 0u;
                         }
                     }
                     if (stage == 10u) {
@@ -15802,8 +16024,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l1;
                             progress = 0u;
-                            stage = pending ? 4u : 11u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 11u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 11u) {
@@ -15818,8 +16040,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l2;
                             progress = 0u;
-                            stage = pending ? 4u : 12u;
-                            flat = level == (pending ? rl : l3) ? 1u : 0u;
+                            stage = 12u;
+                            flat = level == l3 ? 1u : 0u;
                         }
                     }
                     if (stage == 12u) {
@@ -15834,8 +16056,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (done) {
                             level = l3;
                             progress = 0u;
-                            stage = pending ? 4u : 9u;
-                            flat = level == (pending ? rl : l2) ? 1u : 0u;
+                            stage = 9u;
+                            flat = level == l2 ? 1u : 0u;
                         }
                     }
                     if (stage == 4u) {
@@ -15847,13 +16069,36 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                             level = rl;
                         }
                     }
+                    if (env_mode >= 5u) {
+                        if (pending) {
+                            const uint32_t coeff = (uint32_t)p1_rate_coeff[r4];
+                            fade = (uint32_t)p1_onepole((int32_t)fade, 0,
+                                                        (int32_t)coeff);
+                            relprog += coeff;
+                            if (fade <= 8u || relprog >= 262144u)
+                                fade = 0u;
+                        } else {
+                            fade = 65536u;
+                            relprog = 0u;
+                        }
+                    } else {
+                        fade = 65536u;
+                        relprog = 0u;
+                    }
+                    int32_t out = level;
+                    if (env_mode >= 5u)
+                        out = rl + (int32_t)(((int64_t)(out - rl) *
+                                              (int64_t)(int32_t)fade) >> 16);
                     pm[P1_PE_STAGE] = stage;
                     pm[P1_PE_LEVEL] = (uint32_t)level;
                     pm[P1_PE_PROGRESS] = progress;
                     pm[P1_PE_FLAT] = flat;
                     pm[P1_PE_PENDING] = pending;
+                    pm[P1_PE_FADE] = fade;
+                    pm[P1_PE_RELPROG] = relprog;
+                    pm[P1_PE_OUT] = (uint32_t)out;
                 }
-                op1_phase_env_cv_x[v] = op1_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_LEVEL] : 0;
+                op1_phase_env_cv_x[v] = op1_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] : 0;
             }
         }
         /* Per-part phase LFO. The pool is one per operator, indexed by the part. The
@@ -16012,13 +16257,13 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_velrate_cv_x[v] = 32768 - op1_velrate_depth[voice_part[v]] + p1_q15_mul(voice_velocity[v], op1_velrate_depth[voice_part[v]]);
         /* Operator amplitude envelope (control rate). The attack is a composite: a
            convex warm-up to half level using `p1_ease_in`, then a concave one-pole surge
-           to full level. The two decays bend with their direction (the one-pole), the
-           release falls to silence, and the mode holds or loops.
+           to full level. The two decays bend with their direction (the one-pole), and
+           the release falls to silence.
            Modes: 0 releases after decay2, 1 holds decay2, 2 loops d1/d2 at d1r/d2r,
            3 loops d1/d2 at d2r/d2r, 4 loops d2->d1->max->d1->d2 at d2r/d1r/d1r/d2r,
-           and 5/6/7 are the same three loops with the release after the current stage
-           finishes. On key off the through modes keep the current stage running, then
-           fade to silence at the release rate, so there is no jump.
+           and 5/6/7 are the same three loops through the release. A through mode keeps
+           looping after key off and scales the whole loop to silence with a normalized
+           one-pole fade, so the loop stays alive and ends exactly at zero.
            Stages: 0 warm, 1 surge, 2 decay1, 3 decay2, 4 sustain, 5 release, 6 loop
            down, 7 loop up, 8 loop3 d2->d1, 9 loop3 d1->max, 10 loop3 max->d1,
            11 loop3 d1->d2. A decay or release stage whose target equals its starting
@@ -16040,6 +16285,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op1_eg_warm_start[v] = op1_eg_level[v]; op1_eg_warm_progress[v] = 0u;
                 op1_eg_progress[v] = 0u; op1_eg_flat[v] = 0u;
                 op1_eg_pending[v] = 0u;
+                op1_eg_fade[v] = 65536u;
+                op1_eg_rel_progress[v] = 0u;
             }
             if (!voice_gate[v] && op1_eg_stage[v] != 5u) {
                 if (mode >= 5u) {
@@ -16052,6 +16299,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             }
             if (voice_gate[v]) {
                 op1_eg_pending[v] = 0u;
+                op1_eg_fade[v] = 65536u;
+                op1_eg_rel_progress[v] = 0u;
             }
             if (op1_eg_stage[v] == 0u) {
                 if (op1_eg_warm[voice_part[v]] == 0u) {
@@ -16118,13 +16367,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_eg_level[v] = d1; op1_eg_progress[v] = 0u;
-                    if (op1_eg_pending[v]) {
-                        op1_eg_stage[v] = 5u;
-                        op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
-                    } else {
-                        op1_eg_stage[v] = 3u;
-                        op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
-                    }
+                    op1_eg_stage[v] = 3u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op1_eg_stage[v] == 3u) {
@@ -16142,8 +16386,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op1_eg_level[v] = d2;
                     op1_eg_progress[v] = 0u;
-                    if (op1_eg_pending[v] || mode == 0u ||
-                        (mode == 1u && op1_eg_d2l[voice_part[v]] == 0u)) {
+                    if (mode == 0u || (mode == 1u && op1_eg_d2l[voice_part[v]] == 0u)) {
                         op1_eg_stage[v] = 5u;
                         op1_eg_flat[v] = op1_eg_level[v] <= 8 ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -16175,11 +16418,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_eg_level[v] = d1; op1_eg_progress[v] = 0u;
-                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 7u;
-                    op1_eg_flat[v] = op1_eg_pending[v]
-                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8)
-                            ? 1u : 0u;
+                    op1_eg_stage[v] = 7u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op1_eg_stage[v] == 7u) {
@@ -16196,11 +16436,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_eg_level[v] = d2; op1_eg_progress[v] = 0u;
-                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 6u;
-                    op1_eg_flat[v] = op1_eg_pending[v]
-                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op1_eg_stage[v] = 6u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op1_eg_stage[v] == 8u) {
@@ -16217,10 +16454,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_eg_level[v] = d1; op1_eg_progress[v] = 0u;
-                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 9u;
-                    op1_eg_flat[v] = op1_eg_pending[v]
-                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op1_eg_level[v] >= 32760 ? 1u : 0u);
+                    op1_eg_stage[v] = 9u;
+                    op1_eg_flat[v] = op1_eg_level[v] >= 32760 ? 1u : 0u;
                 }
             }
             if (op1_eg_stage[v] == 9u) {
@@ -16235,11 +16470,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_eg_level[v] = 32768; op1_eg_progress[v] = 0u;
-                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 10u;
-                    op1_eg_flat[v] = op1_eg_pending[v]
-                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op1_eg_stage[v] = 10u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op1_eg_stage[v] == 10u) {
@@ -16256,11 +16488,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_eg_level[v] = d1; op1_eg_progress[v] = 0u;
-                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 11u;
-                    op1_eg_flat[v] = op1_eg_pending[v]
-                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8)
-                            ? 1u : 0u;
+                    op1_eg_stage[v] = 11u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d2 - 8 && op1_eg_level[v] <= d2 + 8) ? 1u : 0u;
                 }
             }
             if (op1_eg_stage[v] == 11u) {
@@ -16277,15 +16506,11 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_eg_level[v] = d2; op1_eg_progress[v] = 0u;
-                    op1_eg_stage[v] = op1_eg_pending[v] ? 5u : 8u;
-                    op1_eg_flat[v] = op1_eg_pending[v]
-                        ? (op1_eg_level[v] <= 8 ? 1u : 0u)
-                        : (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8)
-                            ? 1u : 0u;
+                    op1_eg_stage[v] = 8u;
+                    op1_eg_flat[v] = (op1_eg_level[v] >= d1 - 8 && op1_eg_level[v] <= d1 + 8) ? 1u : 0u;
                 }
             }
             if (op1_eg_stage[v] == 5u) {
-                op1_eg_pending[v] = 0u;
                 const int32_t coeff = p1_q16_mul(p1_rate_coeff[op1_eg_rel_eff[v]],
                                                  op1_velrate_cv_x[v] << 1);
                 op1_eg_level[v] = p1_onepole(op1_eg_level[v], 0, coeff);
@@ -16296,8 +16521,31 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_eg_level[v] = 0;
                 }
             }
+            if (mode >= 5u) {
+                if (op1_eg_pending[v]) {
+                    const int32_t coeff = p1_q16_mul(
+                        p1_rate_coeff[op1_eg_rel_eff[v]], op1_velrate_cv_x[v] << 1);
+                    op1_eg_fade[v] = (uint32_t)p1_onepole((int32_t)op1_eg_fade[v], 0,
+                                                          coeff);
+                    op1_eg_rel_progress[v] += (uint32_t)coeff;
+                    if (op1_eg_fade[v] <= 8u || op1_eg_rel_progress[v] >= hold)
+                        op1_eg_fade[v] = 0u;
+                } else {
+                    op1_eg_fade[v] = 65536u;
+                    op1_eg_rel_progress[v] = 0u;
+                }
+            } else {
+                op1_eg_fade[v] = 65536u;
+                op1_eg_rel_progress[v] = 0u;
+            }
         }
-        op1_eg_cv_x[v] = op1_eg_level[v];
+        {
+            const uint32_t mode = (uint32_t)op1_eg_mode[voice_part[v]];
+            int32_t out = op1_eg_level[v];
+            if (mode >= 5u)
+                out = (int32_t)(((int64_t)out * (int64_t)(int32_t)op1_eg_fade[v]) >> 16);
+            op1_eg_cv_x[v] = out;
+        }
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
         op1_velfm_cv_x[v] = 32768 - op1_velfm_depth[voice_part[v]] + p1_q15_mul(voice_velocity[v], op1_velfm_depth[voice_part[v]]);
         /* velocity depth (control rate): gain = 32768 - depth + velocity*depth/32768. */
@@ -16415,9 +16663,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -16438,6 +16686,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op1_fbenv_progress[v] = 0u;
                 op1_fbenv_flat[v] = op1_fbenv_level[v] == t1 ? 1u : 0u;
                 op1_fbenv_pending[v] = 0u;
+                op1_fbenv_fade[v] = 65536u;
+                op1_fbenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -16447,12 +16697,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_fbenv_stage[v] = 0u; op1_fbenv_level[v] = 0;
                     op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
                     op1_fbenv_flat[v] = t1 == 0 ? 1u : 0u;
-                    op1_fbenv_pending[v] = 0u;
-                } else {
-                    op1_fbenv_pending[v] = 0u;
                 }
+                op1_fbenv_pending[v] = 0u;
+                op1_fbenv_fade[v] = 65536u;
+                op1_fbenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (op1_fbenv_stage[v] != 4u)
                     op1_fbenv_pending[v] = 1u;
             } else if (op1_fbenv_stage[v] != 4u) {
@@ -16467,24 +16717,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op1_fbenv_flat[v] && (t1 >= op1_fbenv_level[v]
                          ? op1_fbenv_level[v] >= t1 - 8 * scale
                          : op1_fbenv_level[v] <= t1 + 8 * scale))) {
-                    op1_fbenv_level[v] = t1; op1_fbenv_progress[v] = 0u;
-                    if (op1_fbenv_pending[v]) {
-                        op1_fbenv_stage[v] = 4u; op1_fbenv_frac[v] = 0;
-                        op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_fbenv_stage[v] = 1u; op1_fbenv_frac[v] = 0;
-                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op1_fbenv_level[v] = t1; op1_fbenv_stage[v] = 1u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
                 } else if (op1_fbenv_flat[v] &&
                            (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_fbenv_level[v] = t1; op1_fbenv_progress[v] = 0u;
-                    if (op1_fbenv_pending[v]) {
-                        op1_fbenv_stage[v] = 4u; op1_fbenv_frac[v] = 0;
-                        op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_fbenv_stage[v] = 1u; op1_fbenv_frac[v] = 0;
-                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op1_fbenv_level[v] = t1; op1_fbenv_stage[v] = 1u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 1u) {
@@ -16494,24 +16734,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op1_fbenv_flat[v] && (t2 >= op1_fbenv_level[v]
                          ? op1_fbenv_level[v] >= t2 - 8 * scale
                          : op1_fbenv_level[v] <= t2 + 8 * scale))) {
-                    op1_fbenv_level[v] = t2; op1_fbenv_progress[v] = 0u;
-                    if (op1_fbenv_pending[v]) {
-                        op1_fbenv_stage[v] = 4u; op1_fbenv_frac[v] = 0;
-                        op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_fbenv_stage[v] = 2u; op1_fbenv_frac[v] = 0;
-                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 2u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
                 } else if (op1_fbenv_flat[v] &&
                            (op1_fbenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_fbenv_level[v] = t2; op1_fbenv_progress[v] = 0u;
-                    if (op1_fbenv_pending[v]) {
-                        op1_fbenv_stage[v] = 4u; op1_fbenv_frac[v] = 0;
-                        op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_fbenv_stage[v] = 2u; op1_fbenv_frac[v] = 0;
-                        op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op1_fbenv_level[v] = t2; op1_fbenv_stage[v] = 2u;
+                    op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 2u) {
@@ -16529,7 +16759,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op1_fbenv_level[v] = t3;
                     op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    if (op1_fbenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op1_fbenv_stage[v] = 4u;
                         op1_fbenv_flat[v] = op1_fbenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -16562,9 +16792,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_fbenv_level[v] = t2; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 6u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op1_fbenv_stage[v] = 6u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 6u) {
@@ -16581,9 +16810,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_fbenv_level[v] = t3; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 5u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op1_fbenv_stage[v] = 5u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 7u) {
@@ -16600,9 +16828,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_fbenv_level[v] = t2; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 8u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op1_fbenv_stage[v] = 8u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 8u) {
@@ -16619,9 +16846,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_fbenv_level[v] = t3; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 7u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op1_fbenv_stage[v] = 7u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 9u) {
@@ -16638,9 +16864,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_fbenv_level[v] = t2; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 10u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    op1_fbenv_stage[v] = 10u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 10u) {
@@ -16657,9 +16882,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_fbenv_level[v] = t1; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 11u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op1_fbenv_stage[v] = 11u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 11u) {
@@ -16676,9 +16900,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_fbenv_level[v] = t2; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 12u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op1_fbenv_stage[v] = 12u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 12u) {
@@ -16695,9 +16918,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_fbenv_level[v] = t3; op1_fbenv_frac[v] = 0; op1_fbenv_progress[v] = 0u;
-                    op1_fbenv_stage[v] = op1_fbenv_pending[v] ? 4u : 9u;
-                    op1_fbenv_flat[v] = op1_fbenv_level[v] == (op1_fbenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op1_fbenv_stage[v] = 9u;
+                    op1_fbenv_flat[v] = op1_fbenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_fbenv_stage[v] == 4u) {
@@ -16713,8 +16935,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_fbenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op1_fbenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op1_fbenv_r4_eff[v]];
+                    op1_fbenv_fade[v] = (uint32_t)p1_onepole((int32_t)op1_fbenv_fade[v], 0,
+                                                          coeff);
+                    op1_fbenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op1_fbenv_fade[v] <= 8u || op1_fbenv_rel_progress[v] >= hold)
+                        op1_fbenv_fade[v] = 0u;
+                } else {
+                    op1_fbenv_fade[v] = 65536u;
+                    op1_fbenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op1_fbenv_fade[v] = 65536u;
+                op1_fbenv_rel_progress[v] = 0u;
+            }
         }
-        op1_fbenv_cv_x[v] = op1_fbenv_on[voice_part[v]] ? op1_fbenv_level[v] / (1 > 0 ? 1 : 1) : 0;
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            int32_t out = op1_fbenv_level[v];
+            const uint32_t mode = (uint32_t)op1_fbenv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)op1_fbenv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)op1_fbenv_fade[v]) >> 16);
+            }
+            op1_fbenv_cv_x[v] = op1_fbenv_on[voice_part[v]] ? out / scale : 0;
+        }
         op1_fbenv_active_x[v] = op1_fbenv_on[voice_part[v]] ? 1 : 0;
         (void)op1_fbenv_active_x[v];
         /* Low-frequency oscillator (control rate): phase advances by `rate` per sample
@@ -16779,9 +17027,9 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
            fractional remainder so a 0..99 target moves at the rate's real speed.
            Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops
            l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the
-           same three loops with the release after the current stage finishes. On key
-           off the through modes keep the current stage running, then fade to the
-           release level at the release rate, so there is no jump.
+           same three loops through the release. A through mode keeps looping after key
+           off and scales the whole loop towards the release level with a normalized
+           one-pole fade, so the loop stays alive and ends exactly on the release level.
            Stages: 0 to l1, 1 to l2, 2 to l3, 3 sustain, 4 release, 5 loop1 down,
            6 loop1 up, 7 loop2 down, 8 loop2 up, 9 loop3 l3->l2, 10 loop3 l2->l1,
            11 loop3 l1->l2, 12 loop3 l2->l3. A stage whose target equals its starting
@@ -16802,6 +17050,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 op1_specenv_progress[v] = 0u;
                 op1_specenv_flat[v] = op1_specenv_level[v] == t1 ? 1u : 0u;
                 op1_specenv_pending[v] = 0u;
+                op1_specenv_fade[v] = 65536u;
+                op1_specenv_rel_progress[v] = 0u;
             }
             if (voice_gate[v]) {
                 /* A fresh gate after a gate-off release restarts the attack. Mode 0
@@ -16811,12 +17061,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_specenv_stage[v] = 0u; op1_specenv_level[v] = 0;
                     op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
                     op1_specenv_flat[v] = t1 == 0 ? 1u : 0u;
-                    op1_specenv_pending[v] = 0u;
-                } else {
-                    op1_specenv_pending[v] = 0u;
                 }
+                op1_specenv_pending[v] = 0u;
+                op1_specenv_fade[v] = 65536u;
+                op1_specenv_rel_progress[v] = 0u;
             } else if (mode >= 5u) {
-                /* The through modes finish the current stage before releasing. */
+                /* The through modes keep the loop running and fade it in place. */
                 if (op1_specenv_stage[v] != 4u)
                     op1_specenv_pending[v] = 1u;
             } else if (op1_specenv_stage[v] != 4u) {
@@ -16831,24 +17081,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op1_specenv_flat[v] && (t1 >= op1_specenv_level[v]
                          ? op1_specenv_level[v] >= t1 - 8 * scale
                          : op1_specenv_level[v] <= t1 + 8 * scale))) {
-                    op1_specenv_level[v] = t1; op1_specenv_progress[v] = 0u;
-                    if (op1_specenv_pending[v]) {
-                        op1_specenv_stage[v] = 4u; op1_specenv_frac[v] = 0;
-                        op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_specenv_stage[v] = 1u; op1_specenv_frac[v] = 0;
-                        op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op1_specenv_level[v] = t1; op1_specenv_stage[v] = 1u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
                 } else if (op1_specenv_flat[v] &&
                            (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_specenv_level[v] = t1; op1_specenv_progress[v] = 0u;
-                    if (op1_specenv_pending[v]) {
-                        op1_specenv_stage[v] = 4u; op1_specenv_frac[v] = 0;
-                        op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_specenv_stage[v] = 1u; op1_specenv_frac[v] = 0;
-                        op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
-                    }
+                    op1_specenv_level[v] = t1; op1_specenv_stage[v] = 1u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 1u) {
@@ -16858,24 +17098,14 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if ((!op1_specenv_flat[v] && (t2 >= op1_specenv_level[v]
                          ? op1_specenv_level[v] >= t2 - 8 * scale
                          : op1_specenv_level[v] <= t2 + 8 * scale))) {
-                    op1_specenv_level[v] = t2; op1_specenv_progress[v] = 0u;
-                    if (op1_specenv_pending[v]) {
-                        op1_specenv_stage[v] = 4u; op1_specenv_frac[v] = 0;
-                        op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_specenv_stage[v] = 2u; op1_specenv_frac[v] = 0;
-                        op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 2u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
                 } else if (op1_specenv_flat[v] &&
                            (op1_specenv_progress[v] += (uint32_t)coeff) >= hold) {
-                    op1_specenv_level[v] = t2; op1_specenv_progress[v] = 0u;
-                    if (op1_specenv_pending[v]) {
-                        op1_specenv_stage[v] = 4u; op1_specenv_frac[v] = 0;
-                        op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
-                    } else {
-                        op1_specenv_stage[v] = 2u; op1_specenv_frac[v] = 0;
-                        op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
-                    }
+                    op1_specenv_level[v] = t2; op1_specenv_stage[v] = 2u;
+                    op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 2u) {
@@ -16893,7 +17123,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 if (done) {
                     op1_specenv_level[v] = t3;
                     op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    if (op1_specenv_pending[v] || mode == 0u) {
+                    if (mode == 0u) {
                         op1_specenv_stage[v] = 4u;
                         op1_specenv_flat[v] = op1_specenv_level[v] == rl ? 1u : 0u;
                     } else if (mode == 1u) {
@@ -16926,9 +17156,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_specenv_level[v] = t2; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 6u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op1_specenv_stage[v] = 6u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 6u) {
@@ -16945,9 +17174,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_specenv_level[v] = t3; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 5u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op1_specenv_stage[v] = 5u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 7u) {
@@ -16964,9 +17192,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_specenv_level[v] = t2; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 8u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op1_specenv_stage[v] = 8u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 8u) {
@@ -16983,9 +17210,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_specenv_level[v] = t3; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 7u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op1_specenv_stage[v] = 7u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 9u) {
@@ -17002,9 +17228,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_specenv_level[v] = t2; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 10u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t1)
-                                        ? 1u : 0u;
+                    op1_specenv_stage[v] = 10u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t1 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 10u) {
@@ -17021,9 +17246,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_specenv_level[v] = t1; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 11u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op1_specenv_stage[v] = 11u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 11u) {
@@ -17040,9 +17264,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_specenv_level[v] = t2; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 12u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t3)
-                                        ? 1u : 0u;
+                    op1_specenv_stage[v] = 12u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t3 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 12u) {
@@ -17059,9 +17282,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     done = 1u;
                 if (done) {
                     op1_specenv_level[v] = t3; op1_specenv_frac[v] = 0; op1_specenv_progress[v] = 0u;
-                    op1_specenv_stage[v] = op1_specenv_pending[v] ? 4u : 9u;
-                    op1_specenv_flat[v] = op1_specenv_level[v] == (op1_specenv_pending[v] ? rl : t2)
-                                        ? 1u : 0u;
+                    op1_specenv_stage[v] = 9u;
+                    op1_specenv_flat[v] = op1_specenv_level[v] == t2 ? 1u : 0u;
                 }
             }
             if (op1_specenv_stage[v] == 4u) {
@@ -17077,8 +17299,34 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     op1_specenv_level[v] = rl;
                 }
             }
+            if (mode >= 5u) {
+                if (op1_specenv_pending[v]) {
+                    const int32_t coeff = p1_rate_coeff[op1_specenv_r4_eff[v]];
+                    op1_specenv_fade[v] = (uint32_t)p1_onepole((int32_t)op1_specenv_fade[v], 0,
+                                                          coeff);
+                    op1_specenv_rel_progress[v] += (uint32_t)coeff;
+                    if (op1_specenv_fade[v] <= 8u || op1_specenv_rel_progress[v] >= hold)
+                        op1_specenv_fade[v] = 0u;
+                } else {
+                    op1_specenv_fade[v] = 65536u;
+                    op1_specenv_rel_progress[v] = 0u;
+                }
+            } else {
+                op1_specenv_fade[v] = 65536u;
+                op1_specenv_rel_progress[v] = 0u;
+            }
         }
-        op1_specenv_cv_x[v] = op1_specenv_on[voice_part[v]] ? op1_specenv_level[v] / (1 > 0 ? 1 : 1) : op1_morphbase_out_x[v];
+        {
+            const int32_t scale = 1 > 0 ? 1 : 1;
+            int32_t out = op1_specenv_level[v];
+            const uint32_t mode = (uint32_t)op1_specenv_mode[voice_part[v]];
+            if (mode >= 5u) {
+                const int32_t rl = (int32_t)op1_specenv_rell[voice_part[v]] * scale;
+                out = rl + (int32_t)(((int64_t)(out - rl) *
+                                      (int64_t)(int32_t)op1_specenv_fade[v]) >> 16);
+            }
+            op1_specenv_cv_x[v] = op1_specenv_on[voice_part[v]] ? out / scale : op1_morphbase_out_x[v];
+        }
         op1_specenv_active_x[v] = op1_specenv_on[voice_part[v]] ? 1 : 0;
         voice_trig[v] = 0; /* one-shot note-on edge, consumed above */
         voice_hard_trig[v] = 0;

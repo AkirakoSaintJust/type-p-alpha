@@ -99,8 +99,8 @@ the same envelope becomes a one-shot.
 
 The eight modes are off, sustain, loop1, loop2, loop3 and the three loops
 through the release. The loop modes repeat the decay stages; loop3 also visits
-the full level, and the through-release versions finish the current stage after
-note-off before fading out. The graph shows the shape the engine is running, so
+the full level, and the through-release versions keep looping after note-off
+while a fade takes the loop to its final level. The graph shows the shape the engine is running, so
 it's worth reading, and the warm-up and surge are drawn with the same bends the
 engine uses whilst the decays and release stay straight in the display, which is
 why the graph is a check on your ears rather than a decoration. The shape tells you which stage you're editing.

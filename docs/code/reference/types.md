@@ -7,10 +7,10 @@ field index in `state-fields.md`.
 | Type | Kind | File:Line | Fields | Description |
 | --- | --- | --- | ---: | --- |
 | `type_p_alpha_state` | typedef | `engine/gen/dsp.h:13` | 1 | The generated engine state. One instance per plugin instance. |
-| `type_p_alpha_init_entry` | typedef | `engine/gen/dsp.h:1983` | 1 |  |
+| `type_p_alpha_init_entry` | typedef | `engine/gen/dsp.h:2019` | 1 |  |
 | `type_p_alpha_state` | typedef | `engine/gen/type_p_alpha_dsp.c:13` | 1 | The generated engine state. One instance per plugin instance. |
-| `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:2035` | 1 |  |
-| `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4394` | 1 |  |
+| `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:2071` | 1 |  |
+| `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4430` | 1 |  |
 | `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:400` | 1 |  |
 | `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:401` | 1 |  |
 | `synth_midi_ctx` | typedef | `engine/runtime/synth_midi.h:20` | 1 |  |
@@ -160,7 +160,7 @@ field index in `state-fields.md`.
 
 ### `type_p_alpha_state`
 
-`typedef` at `engine/gen/dsp.h:13` through line 1964.
+`typedef` at `engine/gen/dsp.h:13` through line 2000.
 
 The generated engine state. One instance per plugin instance.
 
@@ -170,7 +170,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_init_entry`
 
-`typedef` at `engine/gen/dsp.h:1983` through line 1983.
+`typedef` at `engine/gen/dsp.h:2019` through line 2019.
 
 Fields and enumerators:
 
@@ -178,7 +178,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_state`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:13` through line 1964.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:13` through line 2000.
 
 The generated engine state. One instance per plugin instance.
 
@@ -188,7 +188,7 @@ Fields and enumerators:
 
 ### `dsp_param`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:2035` through line 2036.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:2071` through line 2072.
 
 Fields and enumerators:
 
@@ -196,7 +196,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_slot_t`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:4394` through line 4394.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:4430` through line 4430.
 
 Fields and enumerators:
 

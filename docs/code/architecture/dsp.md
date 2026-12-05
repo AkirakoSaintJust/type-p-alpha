@@ -276,9 +276,10 @@ The eight modes are sustain off, sustain on, loop1, loop2, loop3, and the same
 three loops with a through-release. Loop1 cycles decay1 and decay2 at the decay1
 and decay2 rates, loop2 uses the decay2 rate in both directions, and loop3 runs
 decay2 to decay1 to full back to decay1 and decay2. The through-release variants
-finish the current stage after note-off and then fade to the final level at the
-release rate. The modulation, phase and frequency envelopes use the same mode
-numbers with level2/level3 (and level1 for loop3) in place of the decay pair.
+keep looping after note-off while a normalized one-pole fade takes the whole
+loop to the final level at the release rate. The modulation, phase and
+frequency envelopes use the same mode numbers with level2/level3 (and level1 for
+loop3) in place of the decay pair.
 
 The modulation envelope's levels are target positions rather than Q15 gains, and
 some run over 0 to 99 (the morph envelope). It uses `p1_onepole_frac`, which

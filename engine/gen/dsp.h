@@ -25,6 +25,8 @@ typedef struct type_p_alpha_state {
     uint32_t op1_freqenv_progress[NVOICE];
     uint32_t op1_freqenv_flat[NVOICE];
     uint32_t op1_freqenv_pending[NVOICE];
+    uint32_t op1_freqenv_fade[NVOICE];
+    uint32_t op1_freqenv_rel_progress[NVOICE];
     uint32_t op1_freqenv_r1_eff[NVOICE];
     uint32_t op1_freqenv_r2_eff[NVOICE];
     uint32_t op1_freqenv_r3_eff[NVOICE];
@@ -47,6 +49,8 @@ typedef struct type_p_alpha_state {
     uint32_t op1_eg_progress[NVOICE];
     uint32_t op1_eg_flat[NVOICE];
     uint32_t op1_eg_pending[NVOICE];
+    uint32_t op1_eg_fade[NVOICE];
+    uint32_t op1_eg_rel_progress[NVOICE];
     uint32_t op1_eg_warm_eff[NVOICE];
     uint32_t op1_eg_surge_eff[NVOICE];
     uint32_t op1_eg_d1_eff[NVOICE];
@@ -73,6 +77,8 @@ typedef struct type_p_alpha_state {
     uint32_t op1_fbenv_progress[NVOICE];
     uint32_t op1_fbenv_flat[NVOICE];
     uint32_t op1_fbenv_pending[NVOICE];
+    uint32_t op1_fbenv_fade[NVOICE];
+    uint32_t op1_fbenv_rel_progress[NVOICE];
     uint32_t op1_fbenv_r1_eff[NVOICE];
     uint32_t op1_fbenv_r2_eff[NVOICE];
     uint32_t op1_fbenv_r3_eff[NVOICE];
@@ -121,6 +127,8 @@ typedef struct type_p_alpha_state {
     uint32_t op1_specenv_progress[NVOICE];
     uint32_t op1_specenv_flat[NVOICE];
     uint32_t op1_specenv_pending[NVOICE];
+    uint32_t op1_specenv_fade[NVOICE];
+    uint32_t op1_specenv_rel_progress[NVOICE];
     uint32_t op1_specenv_r1_eff[NVOICE];
     uint32_t op1_specenv_r2_eff[NVOICE];
     uint32_t op1_specenv_r3_eff[NVOICE];
@@ -153,6 +161,8 @@ typedef struct type_p_alpha_state {
     uint32_t op2_freqenv_progress[NVOICE];
     uint32_t op2_freqenv_flat[NVOICE];
     uint32_t op2_freqenv_pending[NVOICE];
+    uint32_t op2_freqenv_fade[NVOICE];
+    uint32_t op2_freqenv_rel_progress[NVOICE];
     uint32_t op2_freqenv_r1_eff[NVOICE];
     uint32_t op2_freqenv_r2_eff[NVOICE];
     uint32_t op2_freqenv_r3_eff[NVOICE];
@@ -175,6 +185,8 @@ typedef struct type_p_alpha_state {
     uint32_t op2_eg_progress[NVOICE];
     uint32_t op2_eg_flat[NVOICE];
     uint32_t op2_eg_pending[NVOICE];
+    uint32_t op2_eg_fade[NVOICE];
+    uint32_t op2_eg_rel_progress[NVOICE];
     uint32_t op2_eg_warm_eff[NVOICE];
     uint32_t op2_eg_surge_eff[NVOICE];
     uint32_t op2_eg_d1_eff[NVOICE];
@@ -201,6 +213,8 @@ typedef struct type_p_alpha_state {
     uint32_t op2_fbenv_progress[NVOICE];
     uint32_t op2_fbenv_flat[NVOICE];
     uint32_t op2_fbenv_pending[NVOICE];
+    uint32_t op2_fbenv_fade[NVOICE];
+    uint32_t op2_fbenv_rel_progress[NVOICE];
     uint32_t op2_fbenv_r1_eff[NVOICE];
     uint32_t op2_fbenv_r2_eff[NVOICE];
     uint32_t op2_fbenv_r3_eff[NVOICE];
@@ -249,6 +263,8 @@ typedef struct type_p_alpha_state {
     uint32_t op2_specenv_progress[NVOICE];
     uint32_t op2_specenv_flat[NVOICE];
     uint32_t op2_specenv_pending[NVOICE];
+    uint32_t op2_specenv_fade[NVOICE];
+    uint32_t op2_specenv_rel_progress[NVOICE];
     uint32_t op2_specenv_r1_eff[NVOICE];
     uint32_t op2_specenv_r2_eff[NVOICE];
     uint32_t op2_specenv_r3_eff[NVOICE];
@@ -281,6 +297,8 @@ typedef struct type_p_alpha_state {
     uint32_t op3_freqenv_progress[NVOICE];
     uint32_t op3_freqenv_flat[NVOICE];
     uint32_t op3_freqenv_pending[NVOICE];
+    uint32_t op3_freqenv_fade[NVOICE];
+    uint32_t op3_freqenv_rel_progress[NVOICE];
     uint32_t op3_freqenv_r1_eff[NVOICE];
     uint32_t op3_freqenv_r2_eff[NVOICE];
     uint32_t op3_freqenv_r3_eff[NVOICE];
@@ -303,6 +321,8 @@ typedef struct type_p_alpha_state {
     uint32_t op3_eg_progress[NVOICE];
     uint32_t op3_eg_flat[NVOICE];
     uint32_t op3_eg_pending[NVOICE];
+    uint32_t op3_eg_fade[NVOICE];
+    uint32_t op3_eg_rel_progress[NVOICE];
     uint32_t op3_eg_warm_eff[NVOICE];
     uint32_t op3_eg_surge_eff[NVOICE];
     uint32_t op3_eg_d1_eff[NVOICE];
@@ -329,6 +349,8 @@ typedef struct type_p_alpha_state {
     uint32_t op3_fbenv_progress[NVOICE];
     uint32_t op3_fbenv_flat[NVOICE];
     uint32_t op3_fbenv_pending[NVOICE];
+    uint32_t op3_fbenv_fade[NVOICE];
+    uint32_t op3_fbenv_rel_progress[NVOICE];
     uint32_t op3_fbenv_r1_eff[NVOICE];
     uint32_t op3_fbenv_r2_eff[NVOICE];
     uint32_t op3_fbenv_r3_eff[NVOICE];
@@ -377,6 +399,8 @@ typedef struct type_p_alpha_state {
     uint32_t op3_specenv_progress[NVOICE];
     uint32_t op3_specenv_flat[NVOICE];
     uint32_t op3_specenv_pending[NVOICE];
+    uint32_t op3_specenv_fade[NVOICE];
+    uint32_t op3_specenv_rel_progress[NVOICE];
     uint32_t op3_specenv_r1_eff[NVOICE];
     uint32_t op3_specenv_r2_eff[NVOICE];
     uint32_t op3_specenv_r3_eff[NVOICE];
@@ -409,6 +433,8 @@ typedef struct type_p_alpha_state {
     uint32_t op4_freqenv_progress[NVOICE];
     uint32_t op4_freqenv_flat[NVOICE];
     uint32_t op4_freqenv_pending[NVOICE];
+    uint32_t op4_freqenv_fade[NVOICE];
+    uint32_t op4_freqenv_rel_progress[NVOICE];
     uint32_t op4_freqenv_r1_eff[NVOICE];
     uint32_t op4_freqenv_r2_eff[NVOICE];
     uint32_t op4_freqenv_r3_eff[NVOICE];
@@ -431,6 +457,8 @@ typedef struct type_p_alpha_state {
     uint32_t op4_eg_progress[NVOICE];
     uint32_t op4_eg_flat[NVOICE];
     uint32_t op4_eg_pending[NVOICE];
+    uint32_t op4_eg_fade[NVOICE];
+    uint32_t op4_eg_rel_progress[NVOICE];
     uint32_t op4_eg_warm_eff[NVOICE];
     uint32_t op4_eg_surge_eff[NVOICE];
     uint32_t op4_eg_d1_eff[NVOICE];
@@ -457,6 +485,8 @@ typedef struct type_p_alpha_state {
     uint32_t op4_fbenv_progress[NVOICE];
     uint32_t op4_fbenv_flat[NVOICE];
     uint32_t op4_fbenv_pending[NVOICE];
+    uint32_t op4_fbenv_fade[NVOICE];
+    uint32_t op4_fbenv_rel_progress[NVOICE];
     uint32_t op4_fbenv_r1_eff[NVOICE];
     uint32_t op4_fbenv_r2_eff[NVOICE];
     uint32_t op4_fbenv_r3_eff[NVOICE];
@@ -505,6 +535,8 @@ typedef struct type_p_alpha_state {
     uint32_t op4_specenv_progress[NVOICE];
     uint32_t op4_specenv_flat[NVOICE];
     uint32_t op4_specenv_pending[NVOICE];
+    uint32_t op4_specenv_fade[NVOICE];
+    uint32_t op4_specenv_rel_progress[NVOICE];
     uint32_t op4_specenv_r1_eff[NVOICE];
     uint32_t op4_specenv_r2_eff[NVOICE];
     uint32_t op4_specenv_r3_eff[NVOICE];
@@ -533,6 +565,8 @@ typedef struct type_p_alpha_state {
     uint32_t penv_progress[NVOICE];
     uint32_t penv_flat[NVOICE];
     uint32_t penv_pending[NVOICE];
+    uint32_t penv_fade[NVOICE];
+    uint32_t penv_rel_progress[NVOICE];
     uint32_t penv_r1_eff[NVOICE];
     uint32_t penv_r2_eff[NVOICE];
     uint32_t penv_r3_eff[NVOICE];
@@ -571,6 +605,8 @@ typedef struct type_p_alpha_state {
     uint32_t fenv_progress[NVOICE];
     uint32_t fenv_flat[NVOICE];
     uint32_t fenv_pending[NVOICE];
+    uint32_t fenv_fade[NVOICE];
+    uint32_t fenv_rel_progress[NVOICE];
     uint32_t fenv_r1_eff[NVOICE];
     uint32_t fenv_r2_eff[NVOICE];
     uint32_t fenv_r3_eff[NVOICE];

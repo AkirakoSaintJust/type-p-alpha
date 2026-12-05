@@ -8,12 +8,12 @@ Every tracked source and build file, with its line count and role.
 | `docker/build.ps1` | 36 | PowerShell | Linux container build |
 | `docker/build.sh` | 37 | shell | Linux container build |
 | `engine/gen/cc_map.h` | 822 | C/C++ header | The fixed cc -> param map (roadmap §6.11.4): one CC per exposed param, ascending from CC_BASE, skipping the reserved CCs |
-| `engine/gen/dsp.h` | 2769 | C/C++ header | generated state struct, parameter table, slot table and engine API |
+| `engine/gen/dsp.h` | 2805 | C/C++ header | generated state struct, parameter table, slot table and engine API |
 | `engine/gen/math_tables.h` | 217 | C/C++ header | generated fixed-point tables for the 48 kHz core |
 | `engine/gen/naive_wave.h` | 915 | C/C++ header | The classic oscillator shapes, Q15 |
 | `engine/gen/tables.c` | 4 | C | generated algorithm routing weights |
 | `engine/gen/tables.h` | 6 | C/C++ header | generated routing table declaration |
-| `engine/gen/type_p_alpha_dsp.c` | 21551 | C | generated parameter table, init table, note allocation and render code |
+| `engine/gen/type_p_alpha_dsp.c` | 21799 | C | generated parameter table, init table, note allocation and render code |
 | `engine/gen/wave_harmonics.h` | 25 | C/C++ header | generated harmonic magnitude table for the 14 waves |
 | `engine/gen/wavetable.h` | 2964 | C/C++ header | generated 14-waveform oscillator union, additive bank included |
 | `engine/hal/p1_math.h` | 406 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
@@ -58,7 +58,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/preset/PresetStore.hpp` | 223 | C++ header | in-memory part and multi library with migrations and merge |
 | `plugin/tests/additive_bench.cpp` | 667 | C++ | Headless additive table experiment |
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
-| `plugin/tests/beta4_engine.cpp` | 269 | C++ | Beta 4 engine checks: per-operator CSM sync, the frequency envelope, and the loop3/through-release envelope modes |
+| `plugin/tests/beta4_engine.cpp` | 369 | C++ | Beta 4 engine checks: per-operator CSM sync, the frequency envelope, and the loop3/through-release envelope modes |
 | `plugin/tests/editor_snapshot.cpp` | 1036 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_parity.cpp` | 507 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 48 kHz: note on at 60, velocity 100, then the release |
