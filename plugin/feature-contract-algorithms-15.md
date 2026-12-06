@@ -2,9 +2,8 @@
 
 ## Identity
 
-- **Feature:** insert three algorithms after algorithm 6, move the old 7 to 11
-  to 10 to 14, and show the resulting fifteen in a three-row, five-column
-  picker.
+- **Feature:** insert three algorithms after algorithm 6, push the old 7 to 11 up
+  to 10 to 14, and show all fifteen in a three-row, five-column picker.
 - **Brief section:** the algorithm picker, the routing table and the preset
   version chain.
 - **Owner / date:** P1Onken, 2026-12-06.
@@ -12,17 +11,18 @@
 
 ## Player outcome
 
-- **New player action:** the algorithm picker is three rows of five. The three
-  new tiles sit after the sixth, and the old seventh through eleventh move to
-  ten through fourteen.
-- **Sound and behaviour:** algorithms 0 to 6 do not change. An old patch that
-  stored 7 to 11 is shifted by three on load, so it keeps the same wiring. The
-  init patch used the old all-carrier algorithm 11, which is now 14; the audio
-  is identical, so the engine reference and existing init patches keep their
-  sound.
-- **Failure mode:** a patch that changes algorithm after load, a diagram that
-  disagrees with the audio, a carrier-level macro that misses a carrier, or a
-  preset or project that lands on the wrong wiring.
+The picker is now three rows of five. The three new tiles sit after the sixth,
+and the old seventh through eleventh move to ten through fourteen.
+
+Algorithms 0 to 6 do not change. An old patch that stored 7 to 11 is shifted by
+three on load, so it keeps the same wiring. The init patch used the old
+all-carrier algorithm 11, which is now 14; the audio is identical, so the engine
+reference and existing init patches keep their sound.
+
+The failure modes are the usual ones for a renumbering: a patch that changes
+algorithm after load, a diagram that disagrees with the audio, a carrier-level
+macro that misses a carrier, or a preset or project that lands on the wrong
+wiring.
 
 ## The new wiring
 
@@ -47,20 +47,19 @@ Algorithms 10 to 14 are the old 7 to 11:
 
 ## Dependencies and interactions
 
-- **Other features:** the routing table in `engine/gen/tables.c`, the audio
-  router, the algorithm selector clamp, the macro carrier masks, the algorithm
-  picker and header diagram, the preset version chain and the state version.
-- **Persistence/version impact:** preset version 25 and state version 19. The
-  record length does not change. A stored algorithm from 7 to 11 gets three
-  added; 0 to 6 stay put; 12 to 14 did not exist.
-- **MIDI/clock impact:** none.
+This touches the routing table in `engine/gen/tables.c`, the audio router, the
+algorithm selector clamp, the macro carrier masks, the picker and header
+diagram, and the preset and state version chains. The record length does not
+change: a stored algorithm from 7 to 11 gets three added on load, 0 to 6 stay
+put, and 12 to 14 did not exist before, so the shift is unambiguous. Preset
+version 25 and state version 19 carry the result. There is no MIDI or clock
+change.
 
 ## Bounds and resources
 
 - **Maximum voices/events/effects:** unchanged.
-- **Per-sample and per-block operations:** the router adds three switch cases;
-  the cost is the same because the switch is block-constant and perfectly
-  predicted.
+- **Per-sample and per-block operations:** the router adds three switch cases; the
+  cost is the same because the switch is block-constant and perfectly predicted.
 - **Overflow/overload policy:** the algorithm parameter is clamped to 0..14.
 
 ## Files and interfaces
@@ -79,13 +78,12 @@ Algorithms 10 to 14 are the old 7 to 11:
 
 ## Verification
 
-- The carrier-mask test checks every new algorithm and the renumbered old set.
-- `preset_smoke` loads a version 18 record through the version 19/21/25 chain
-  and a version 19 record through the version 21/25 chain.
-- `plugin_smoke` checks the state algorithm shift and the 15 masks.
-- The editor snapshot set covers the new diagrams and the picker.
-- The full Linux release set (24 entries) passes, including the separate-process
-  library test and the golden diff.
+The carrier-mask test checks every new algorithm and the renumbered old set.
+`preset_smoke` loads a version 18 record through the version 19/21/25 chain and
+a version 19 record through the version 21/25 chain, and `plugin_smoke` checks
+the state algorithm shift and all 15 masks. The editor snapshots cover the new
+diagrams and the picker. The full Linux release set (24 entries) passes,
+including the separate-process library test and the golden diff.
 
 ## Risks and fallback
 

@@ -7,9 +7,9 @@ is added to O2's phase. Operators with a path to the output are the carriers;
 the rest are modulators. Feedback and the frequency envelope stay on the
 operator itself and are not part of the diagram.
 
-The picker shows the fifteen algorithms as three rows of five. Algorithms 0 to 6
-are the original OPZ set. Algorithms 7 to 9 are the new ones. Algorithms 10 to
-14 are the old 7 to 11, renumbered so the new ones can sit after 6.
+The picker lays the fifteen algorithms out as three rows of five. 0 to 6 are the
+original OPZ set, 7 to 9 are the new ones, and 10 to 14 are the old 7 to 11
+shifted up to make room after 6.
 
 ## The three new ones
 
@@ -71,8 +71,8 @@ The arrows are "modulates", and the bold names are the carriers.
 The routing table in `engine/gen/tables.c` stores the same wires as four
 modulation rows and one carrier row per algorithm. The audio router in
 `engine/gen/type_p_alpha_dsp.c` is the specialised switch over that table, and
-the macro role groups read the same carrier row, so a carrier-level macro reaches
-the operators the diagram marks as carriers.
+the macro role groups read the same carrier row, so a carrier-level macro
+reaches the operators the diagram marks as carriers.
 
 ## Renumbering and old patches
 

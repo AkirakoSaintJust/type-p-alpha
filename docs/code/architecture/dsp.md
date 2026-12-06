@@ -6,9 +6,9 @@ zone and two parts. Each part has four operators. The generated code is in
 `engine/hal/p1_math.h`, the spectral bank is in `engine/hal/spectral.h`, and the
 phase-map layout is in `plugin/engine/PhaseMapLayout.h`.
 
-This chapter follows the signal order in the generated per-voice loop. The
-canonical block list with source lines is in
-[`reference/generated-render-walk.md`](../reference/generated-render-walk.md).
+The order below follows the signal path through the generated per-voice loop.
+[`reference/generated-render-walk.md`](../reference/generated-render-walk.md)
+has the canonical block list with source lines.
 
 ## The per-sample order
 
@@ -37,10 +37,10 @@ d1_prev[v] = op1_mute_audio_x;
 op1_d1_prev[v] = op1_fb_audio_x;
 ```
 
-The one-sample delay is intentional. It breaks the phase-modulation feedback
-loop and makes the router and filter read a complete previous sample rather than
-a partially updated operator. It also gives the generated graph a fixed
-evaluation order.
+The one-sample delay is deliberate: it breaks the phase-modulation feedback loop
+and lets the router and filter read a complete previous sample rather than a
+half-updated operator. It also fixes the evaluation order of the generated
+graph.
 
 The order inside the sample is:
 
@@ -90,11 +90,11 @@ in the shipped graph, and the generated line is cast to `(void)`.
 ## Fixed operators
 
 Each operator has a fixed toggle and a frequency from 0 to 20 kHz. In fixed mode
-`step` comes from `p1_hz_to_inc(fixed_hz)` instead of the note increment, and the
-part pitch input, detune, transpose, bend and unison detune are ignored. The
-per-operator freq LFO still scales the fixed frequency because it is wired to the
-phasor's separate `dlfo` input. The part pitch envelope is skipped with the part
-pitch LFO.
+`step` comes from `p1_hz_to_inc(fixed_hz)` instead of the note increment, and
+the part pitch input, detune, transpose, bend and unison detune are ignored. The
+per-operator freq LFO still scales the fixed frequency because it is wired to
+the phasor's separate `dlfo` input. The part pitch envelope is skipped with the
+part pitch LFO.
 
 At exactly 0 Hz the step is 0 and the oscillator is replaced by a constant
 full-scale sample (`dcsrc`). The amplitude envelope and total level then become
@@ -137,16 +137,17 @@ levels and release level as normalized absolute positions. In ratio mode the
 position is a ratio from 0 to 16; in fixed mode it is an absolute frequency from
 0 to 20 kHz. Changing the fixed switch in the editor converts the four stored
 levels to preserve the same absolute frequency at C4, so the envelope keeps its
-pitch shape; frequencies above the ratio maximum clamp at 16x. At note-on the envelope starts
-at the operator's current ratio or fixed frequency, then moves through the three
-levels and releases to the stored release level.
+pitch shape; frequencies above the ratio maximum clamp at 16x. At note-on the
+envelope starts at the operator's current ratio or fixed frequency, then moves
+through the three levels and releases to the stored release level.
 
 The output is the absolute Q32 increment for the phasor. The phasor then applies
 the shared part pitch, the operator frequency LFO and the operator detune on top
-of it, exactly as it does for a note-derived increment. When the envelope is off,
-its output is zero and the phasor takes the normal note/fixed path bit-exactly.
-The rates use the same macro, key and velocity rate targets as the operator
-envelopes, and the envelope has the same eight modes as the modulation envelope.
+of it, exactly as it does for a note-derived increment. When the envelope is
+off, its output is zero and the phasor takes the normal note/fixed path
+bit-exactly. The rates use the same macro, key and velocity rate targets as the
+operator envelopes, and the envelope has the same eight modes as the modulation
+envelope.
 
 The phase-map node sits after the accumulator and before the FM offset. It reads
 the pre-FM `acc` phase and returns a warped phase in the same Q32 domain. The
@@ -183,11 +184,11 @@ The 14 waveforms are:
 | 13 | saw | 9 mips |
 | 14 | spectrum | additive bank |
 
-Waves 0 to 7 are the OPZ set (sine, triangle, half sine, half triangle and
-their doubled pairs), 8 and 9 are the rectified sine and triangle, and 10 to 13
-are the OPL-only shapes (pulse, half square, square and saw). Waves 10 to 13
-carry nine band-limited mips, from a truncated Fourier synthesis with harmonic
-counts 256, 128, 64, 32, 16, 8, 4, 2 and 1. The oscillator selects a mip from
+Waves 0 to 7 are the OPZ set (sine, triangle, half sine, half triangle and their
+doubled pairs), 8 and 9 are the rectified sine and triangle, and 10 to 13 are
+the OPL-only shapes (pulse, half square, square and saw). Waves 10 to 13 carry
+nine band-limited mips, from a truncated Fourier synthesis with harmonic counts
+256, 128, 64, 32, 16, 8, 4, 2 and 1. The oscillator selects a mip from
 `p1_wave_mip(step)`. A step is a Q32 increment, so the mip loop shifts it down
 until the top harmonic sits at or below `Nyquist / 2.25`. Waves 0 to 9 have a
 single 1,024-sample table and rely on their own band-limited construction.
@@ -215,9 +216,9 @@ for (int i = 0; i < 256; ++i) {
 
 It then peak-normalises each mip to Q15. The level count is `64 >> mip`, so the
 mip levels carry 64, 32, 16, 8, 4, 2 and 1 harmonics. The range control selects
-harmonic 1 or harmonic 65. `p1_spectral_lerp` linearly interpolates the 256-sample
-table with a 24-bit phase fraction. The phase shift is 24 bits, not the 22 bits
-of the 1,024-sample waveform table.
+harmonic 1 or harmonic 65. `p1_spectral_lerp` linearly interpolates the
+256-sample table with a 24-bit phase fraction. The phase shift is 24 bits, not
+the 22 bits of the 1,024-sample waveform table.
 
 The bank is regenerated on the control tick when a level or range changes.
 `p1_spectral_tick` compares a 16-bit hash of the levels and the range. A changed
@@ -230,7 +231,8 @@ blends the a and b tables with the per-voice morph.
 
 The morph is `p1_spectral_clamp99(position + lfo)`. The position is the morph
 knob or the absolute morph envelope. The LFO is already in panel units. The
-blend weight is `morph * 331`, which maps 99 to 32769 and the Q15 blend to unity.
+blend weight is `morph * 331`, which maps 99 to 32769 and the Q15 blend to
+unity.
 
 ## The amplitude envelope
 
@@ -239,10 +241,11 @@ convex warm-up from 0 to half level and a concave surge from half to full. The
 warm-up uses `p1_ease_in`, whose squared progress starts slowly and accelerates.
 The surge uses the one-pole. The two decays and the release use the one-pole in
 the opposite direction. A mono retrigger does not reset the level to zero: the
-warm-up and surge start from the level the voice already has. A stolen poly voice
-is different: the old note fades out for 64 samples and the new note takes the
-voice with a hard trigger, so its attack starts from zero. A fresh voice starts
-at zero, and a level already past the warm-up target skips the warm-up.
+warm-up and surge start from the level the voice already has. A stolen poly
+voice is different: the old note fades out over 128 samples and the new note
+takes the voice with a hard trigger, so its attack starts from zero. A fresh
+voice starts at zero, and a level already past the warm-up target skips the
+warm-up.
 
 The rates are 0 to 99. A rate is converted through `p1_rate_coeff`, then scaled
 by the key and velocity factors and the macro rate offset. A rate of 0 on the
@@ -269,18 +272,19 @@ envelope. The envelope level is a 0 to 99 panel level converted through
 slow envelope always reaches its target rather than stalling.
 
 A decay, loop or release stage whose target equals its starting level is a flat
-stage: it holds for four one-pole time constants of that stage's rate. The attack
-stages are exempt, so a retrigger at full level still decays. The modulation,
-phase and frequency envelopes use the same flat rule for every level stage.
+stage: it holds for four one-pole time constants of that stage's rate. The
+attack stages are exempt, so a retrigger at full level still decays. The
+modulation, phase and frequency envelopes use the same flat rule for every level
+stage.
 
 The eight modes are sustain off, sustain on, loop1, loop2, loop3, and the same
 three loops with a through-release. Loop1 cycles decay1 and decay2 at the decay1
 and decay2 rates, loop2 uses the decay2 rate in both directions, and loop3 runs
 decay2 to decay1 to full back to decay1 and decay2. The through-release variants
 keep looping after note-off while a normalized one-pole fade takes the whole
-loop to the final level at the release rate. The modulation, phase and
-frequency envelopes use the same mode numbers with level2/level3 (and level1 for
-loop3) in place of the decay pair.
+loop to the final level at the release rate. The modulation, phase and frequency
+envelopes use the same mode numbers with level2/level3 (and level1 for loop3) in
+place of the decay pair.
 
 The modulation envelope's levels are target positions rather than Q15 gains, and
 some run over 0 to 99 (the morph envelope). It uses `p1_onepole_frac`, which
@@ -290,10 +294,10 @@ Stage changes clear the remainder.
 
 ## The feedback envelope and LFO
 
-The feedback envelope is the same `mod_env` block with signed levels from
-`-100` to `100`. It adds to the operator feedback level. The feedback LFO adds
-its bipolar output to the same sum. The feedback tap itself is the block at the
-end of each operator chain:
+The feedback envelope is the same `mod_env` block with signed levels from `-100`
+to `100`. It adds to the operator feedback level. The feedback LFO adds its
+bipolar output to the same sum. The feedback tap itself is the block at the end
+of each operator chain:
 
 ```c
 if (op1_fb_level_eff[v]) {
@@ -313,9 +317,9 @@ if (op1_fb_level_eff[v]) {
 
 A non-negative feedback level uses the signed output. A negative level takes the
 absolute value, negates it and uses the same average. That is the Reface-style
-pulse family. The two-sample average is the OPM's `(o + Inp_last) >> Fl`. It has a
-zero at Nyquist, so it damps the one-sample feedback loop at the top of the band.
-The feedback state holds its last value when the tap is gated, so turning
+pulse family. The two-sample average is the OPM's `(o + Inp_last) >> Fl`. It has
+a zero at Nyquist, so it damps the one-sample feedback loop at the top of the
+band. The feedback state holds its last value when the tap is gated, so turning
 feedback up fades in from the previous setting rather than jumping.
 
 ## The LFOs and fades
@@ -328,8 +332,8 @@ random. Each LFO has an on switch: when it is off the output is zero and the
 phase stops, so turning it back on resumes from the held phase.
 
 The LFO has a rate fade and a depth fade. A fade value of 0 is off, 1 is the
-longest and 99 is instant. `p1_fade_step` maps the value through the envelope rate
-table's 99 percent time, so a fade and an envelope rate value mean the same
+longest and 99 is instant. `p1_fade_step` maps the value through the envelope
+rate table's 99 percent time, so a fade and an envelope rate value mean the same
 duration. The fade level runs from 0 to 2^31. The LFO phase resets when either
 fade is on.
 
@@ -370,20 +374,20 @@ process. The three clocks are independent, so a map can flip on 1/8, reorder on
 1/2 and drift on a straight rate at the same time.
 
 The per-operator frequency LFO is one of the 21 and remains on the phasor's
-`dlfo` input, so it syncs without touching the note-derived pitch path. Its depth
-is ±48 st, so the peak is a 16x ratio above or a 1/16 ratio below the operator's
-base ratio or fixed frequency.
+`dlfo` input, so it syncs without touching the note-derived pitch path. Its
+depth is ±48 st, so the peak is a 16x ratio above or a 1/16 ratio below the
+operator's base ratio or fixed frequency.
 
 ## The filter
 
 The filter is a four-pole resonant lowpass ladder in the spirit of the Ripples
 Liquid Filter and the SH-101 IR3109. Four one-pole OTA stages run in series with
-a negative feedback path. The cutoff is a log position over 12.48 octaves, from
-3.5 Hz to 20 kHz. `p1_filter_coeff_q16` converts the position to the 96 kHz
-per-stage coefficient, whose top is 47,835. Saved positions are not migrated.
-The resonance is linear from 0 to 41,942 and maps to a feedback coefficient of
-6.25 at the top, so the four-pole loop reaches unity at about 79 percent and
-self-oscillates through the last fifth.
+a negative feedback path. The cutoff is a log position from 0 to 55,296,
+covering 12.48 octaves from 3.5 Hz to 20 kHz. `p1_filter_coeff_q16` converts the
+position to the 96 kHz per-stage coefficient, whose top is 47,835. Saved
+positions are not migrated. The resonance is linear from 0 to 41,942 and maps to
+a feedback coefficient of 6.25 at the top, so the four-pole loop reaches unity
+at about 79 percent and self-oscillates through the last fifth.
 
 The feedback path has its own soft clip. The input has a fifth-order soft knee
 before the feedback subtraction, so a hot mixer compresses like the OTA pair and
@@ -392,8 +396,8 @@ drops by `1 / (1 + res_k)`, so the `comp` control applies 0 to 100 percent of a
 `1 + res_k` makeup to the LP4 output. The default 22 percent matches the
 reference's partial compensation.
 
-The output gate follows the carrier input. The follower has a 1.3 ms attack and a
-42 ms release, a -60 dBFS threshold, and a gate that fades over 0.3 ms in and
+The output gate follows the carrier input. The follower has a 1.3 ms attack and
+a 42 ms release, a -60 dBFS threshold, and a gate that fades over 0.3 ms in and
 10.7 ms out. The gate scales all four outputs. The filter therefore cannot
 self-oscillate on its own after the carriers stop.
 
@@ -436,16 +440,16 @@ The 15 routings are:
 | 14 | O1, O2, O3, O4 | all four |
 
 The modulator outputs are multiplied by two. The operators run at -12 dB
-headroom (`tl >> 2`), and the phasor scales the FM input by `2^20`. The ×2 brings
-a level-99 modulator to four cycles of phase deviation, which is the OPM's
-full-scale index at TL 0.
+headroom (`tl >> 2`), and the phasor scales the FM input by `2^20`. The ×2
+brings a level-99 modulator to four cycles of phase deviation, which is the
+OPM's full-scale index at TL 0.
 
 The carrier sum carries the ring modulation. The carriers are the operators the
 algorithm marks as carriers, in operator order. Consecutive carriers are paired
 `c1×c2`, `c2×c3`, `c3×c4`. Each product is scaled by the pair level and gated by
-the pair on/off. The product is multiplied by 64 (36 dB), because the raw product
-is the square of the already attenuated carriers. The direct gates apply only
-while at least one active pair is on, so the feature off is exactly the
+the pair on/off. The product is multiplied by 64 (36 dB), because the raw
+product is the square of the already attenuated carriers. The direct gates apply
+only while at least one active pair is on, so the feature off is exactly the
 pre-feature carrier sum. A one-carrier routing keeps its single direct term and
 has no ring modulation.
 
@@ -478,9 +482,9 @@ dc_x1 = bus;
 dc_y1 = dc_out_x;
 ```
 
-The pole is about 0.999. It removes the DC of an asymmetric pulse or half square
-without touching the audio band. The output is interleaved `int32_t` at the
-engine boundary.
+The pole coefficient is 32,749, about 0.999. It removes the DC of an asymmetric
+pulse or half square without touching the audio band. The output is interleaved
+`int32_t` at the engine boundary.
 
 ## The tap buffers and scopes
 
@@ -506,9 +510,9 @@ coefficients, Q31 for the LFO fade levels, and Q32 for phase. The helpers in
 multiplication helpers use 64-bit intermediates and round.
 
 The wavetable and the additive bank are the anti-aliasing layer. The wavetable
-band-limited waves select a mip whose top harmonic is below `Nyquist / 2.25`. The
-additive bank has seven mip levels with 64 to 1 harmonics, and it also selects
-the level from the phasor mip. The naive oscillator helper in
+band-limited waves select a mip whose top harmonic is below `Nyquist / 2.25`.
+The additive bank has seven mip levels with 64 to 1 harmonics, and it also
+selects the level from the phasor mip. The naive oscillator helper in
 `engine/gen/naive_wave.h` is for the prototype and the bench, not the shipped
 operator path. `p1_poly_blep` is available for a naive saw, square, pulse or
 triangle, but the shipped oscillator uses the mip tables.
@@ -525,12 +529,12 @@ reference on the 140-scenario battery.
 - Core: 24 voices and two parts. A voice is four operators.
 - Additive bank: 64 harmonics per spectrum and two spectra per operator.
 - Phase map: up to 32 active segments and a 4,096-point grid.
-- Filter: self-oscillates through the last fifth of the resonance range, but
-  the output gate follows the carriers, so it does not sound on its own.
-- Ring product: not oversampled. The 6× half-square/saw texture is an
-  audio-rate sideband source, not a slow gate, and high notes can fold.
+- Filter: self-oscillates through the last fifth of the resonance range, but the
+  output gate follows the carriers, so it does not sound on its own.
+- Ring product: not oversampled. The 6× half-square/saw texture is an audio-rate
+  sideband source, not a slow gate, and high notes can fold.
 - Fixed 0 Hz as a carrier: the output is DC. The post-block DC blocker removes
-  most of it, but the quantised pole settles at a small offset rather than
-  exactly zero. Use a fixed 0 Hz operator as a modulator. In a ring pair the
-  same DC acts as a level control for the other carrier, which is a useful
-  effect rather than a fault.
+  most of it, but the quantised pole settles at a small offset rather than exactly
+  zero. Use a fixed 0 Hz operator as a modulator. In a ring pair the same DC acts
+  as a level control for the other carrier, which is a useful effect rather than a
+  fault.

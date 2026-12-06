@@ -6,15 +6,15 @@ The audio thread runs `processBlock`. The host can call `getStateInformation`
 and `setStateInformation` on a non-audio thread. The library save runs on the
 message thread under a process lock and an interprocess lock.
 
-This chapter follows every shared object and the rule that makes it safe.
+What follows is every shared object, plus the rule that keeps it safe.
 
 ## The engine state
 
 The engine state is owned by `p1::Engine` inside the processor. Only the audio
 thread calls the generated render and note functions. The editor never touches
 `type_p_alpha_state`. It reads parameter values through the APVTS and reads
-`liveMorph_`, `phaseMapSnapshots_`, the scope rings and the tap rings through the
-processor's accessors.
+`liveMorph_`, `phaseMapSnapshots_`, the scope rings and the tap rings through
+the processor's accessors.
 
 The engine is not locked. A lock around a 492 KiB render would block the audio
 thread and make the UI the priority. The design instead gives the UI its own
@@ -22,12 +22,12 @@ copy of the data it needs and uses atomics for the small scalar values.
 
 ## Parameter atomics
 
-`paramValues_` is an array of `std::atomic<float>*`, one per manifest
-parameter, obtained from `apvts_.getRawParameterValue`. The APVTS owns the
-storage and guarantees that a read and a write of the float are atomic on the
-platform. The audio thread reads the floats in `syncParams` and `syncMacros`.
-The UI writes them through the APVTS parameter object or through the slider and
-button attachments.
+`paramValues_` is an array of `std::atomic<float>*`, one per manifest parameter,
+obtained from `apvts_.getRawParameterValue`. The APVTS owns the storage and
+guarantees that a read and a write of the float are atomic on the platform. The
+audio thread reads the floats in `syncParams` and `syncMacros`. The UI writes
+them through the APVTS parameter object or through the slider and button
+attachments.
 
 `lastParams_` is audio-thread-only. It is not shared with the UI. The
 `paramsDirty_` atomic is set when the processor replaces its state, so the next
@@ -38,13 +38,13 @@ eighteen targets and the eighteen destination ranges are all APVTS atomics. The
 processor caches their pointers in the constructor. The audio thread reads them
 in `syncMacros`.
 
-`modWheel_` and `noteVelocity_` are `std::atomic<int>`. The MIDI thread writes
-them in `processBlock`, which is the audio thread, so the same thread reads them
-in `syncMacros`. They are atomics because the editor can read them through
-`macroEffectiveValue` on the message thread.
+`modWheel_` and `noteVelocity_` are `std::atomic<int>`. The audio thread writes
+them in `processBlock` and reads them in `syncMacros`. They are atomics because
+the editor can also read them through `macroEffectiveValue` on the message
+thread.
 
-`macroCc_` is six `std::atomic<int>`. The audio thread writes the six macro CCs
-(72 to 77) and the editor reads them for the macro feedback display.
+`macroCc_` holds six `std::atomic<int>`. The audio thread writes the six macro
+CCs (72 to 77) and the editor reads them for the macro feedback display.
 
 ## The scope ring
 
@@ -72,9 +72,9 @@ core-rate operator and carrier taps.
 
 `liveMorph_` is eight `std::atomic<int>`, one for each operator and part. The
 audio thread writes the last morph the spectral oscillator read, 0 to 99, or -1
-when the operator has not read the bank. The editor reads it through
-`specMorph` and divides by 99. A plain relaxed store is enough because a stale
-value only delays one display frame.
+when the operator has not read the bank. The editor reads it through `specMorph`
+and divides by 99. A plain relaxed store is enough because a stale value only
+delays one display frame.
 
 ## The phase-map snapshot
 
@@ -126,9 +126,9 @@ editor draws from that copy and never from the engine pool.
 ## The tap scopes
 
 The tap scopes are pushed from `pushTapScopes`. The function reads the ten tap
-buffers from the engine, converts `int32_t` to float, and pushes up to 64 samples
-into each `ScopeRing`. The editor reads the ring at its own rate. A slow editor
-frame loses old samples, which is the intended behaviour for a scope.
+buffers from the engine, converts `int32_t` to float, and pushes up to 64
+samples into each `ScopeRing`. The editor reads the ring at its own rate. A slow
+editor frame loses old samples, which is the intended behaviour for a scope.
 
 ## The library lock
 
@@ -181,14 +181,14 @@ The state migration chain is:
 - cutoff positions are stored raw; version 5 is not converted.
 - version 15: the half-square waveform and the two inserted algorithms remap
   `5→6`, `6→7`, `7→9` and `11→12`, `12→13`, `13→14`.
-- version 16: the two newer algorithms remap `4→5`, `5→6`, `6→8`, `7→10`,
-  `8→9` and `9→11`.
+- version 16: the two newer algorithms remap `4→5`, `5→6`, `6→8`, `7→10`, `8→9`
+  and `9→11`.
 - the UI page layout migrations 2, 3, 4, 5 and 6.
 
 The `uiPageLayout` property is stored with every project so the editor can map a
 stored page number to the current page order. The layout 6 order is multi,
-macros, part mod, op envs, op lfos, op phase, op phase envs, op phase lfos,
-op sync, op spectra a, op spectra b and op spectra mod.
+macros, part mod, op envs, op lfos, op phase, op phase envs, op phase lfos, op
+sync, op spectra a, op spectra b and op spectra mod.
 
 ## Automation and parameter feedback
 
@@ -205,11 +205,11 @@ value is drawn beside it. The UI never writes the effective value back.
 
 ## Denormals and real-time safety
 
-`processBlock` begins with `juce::ScopedNoDenormals`, so a decaying tail does not
-hit denormal arithmetic. The audio path uses no locks, no file access, no
-allocation in the steady state and no JUCE component calls. A mono host is folded
-inside the resampler pull, so the processor keeps no scratch buffer and never
-resizes one on the audio thread.
+`processBlock` begins with `juce::ScopedNoDenormals`, so a decaying tail does
+not hit denormal arithmetic. The audio path uses no locks, no file access, no
+allocation in the steady state and no JUCE component calls. A mono host is
+folded inside the resampler pull, so the processor keeps no scratch buffer and
+never resizes one on the audio thread.
 
 The editor timer runs at 30 Hz. It reads the scope rings and the phase-map
 snapshot, updates the visible page and repaints. A slow frame skips visual data

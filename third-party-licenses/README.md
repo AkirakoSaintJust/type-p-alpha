@@ -1,6 +1,6 @@
 # Third-party licence texts
 
-These texts travel with the release. A plugin archive carries this folder as
+These texts travel with every release. A plugin archive carries this folder as
 `licences/`.
 
 | File | Covers |
@@ -12,6 +12,6 @@ These texts travel with the release. A plugin archive carries this folder as
 | `OFL-ZenDots.txt` | the Zen Dots font in the editor. |
 | `OFL-Unbounded.txt` | the Unbounded font in the wordmark. |
 
-The VST3 SDK is the copy bundled with JUCE 9.0.5 and is covered by the same
-choice of GPLv3 or the Steinberg licence. The project itself is GPL-3.0-only,
-see `../LICENSE`. The full attribution list is `../LICENSING.md`.
+The VST3 SDK is the copy bundled with JUCE 9.0.5, and it's covered by the same
+choice of GPLv3 or the Steinberg licence. The project itself is GPL-3.0-only;
+see `../LICENSE`. The full attribution list is in `../LICENSING.md`.

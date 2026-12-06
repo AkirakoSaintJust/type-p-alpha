@@ -1,7 +1,7 @@
 # Phase map
 
 The phase map is a per-part stochastic transfer curve between the operator phase
-accumulator and the wavetable read. It has two stages:
+accumulator and the wavetable read. The signal passes through two stages:
 
 ```text
 acc -> F -> G -> wavetable
@@ -9,7 +9,8 @@ acc -> F -> G -> wavetable
 
 `F` is a one-breakpoint polyline. `G` is a segmented map with 1 to 32 linear
 segments, each with its own slope, direction and position in the output order.
-The map is shared by every voice on a part, so a new note can reshape a held one.
+The map is shared by every voice on a part, so a new note can reshape a held
+one.
 
 The generated node is in `.dev/modules/nodes/phase_map/node.c` and the generated
 copy is in `engine/gen/type_p_alpha_dsp.c`. The display snapshot is in
@@ -19,8 +20,8 @@ copy is in `engine/gen/type_p_alpha_dsp.c`. The display snapshot is in
 ## The pool
 
 Each operator has one `int16_t[18432]` pool, 36,864 bytes. The pool is divided
-into two parts. Each part has a fixed 2,560-word base and an optional direct-read
-table. The base holds:
+into two parts. Each part has a fixed 2,560-word base and an optional
+direct-read table. The base holds:
 
 | Word range | Contents |
 | --- | --- |
@@ -57,10 +58,10 @@ the `breakpoint` parameter from 1 to 999, stored as `bp`. The left side maps
 range. The slope changes at the breakpoint, so the map can compress one side and
 stretch the other. The 1,024-entry `F` table stores the result in 10-bit units.
 
-The breakpoint is modulated by the phase LFO and the signed phase envelope.
-Both are per part and are added before the table lookup. The key and velocity
-follow can also move the breakpoint. The map therefore changes on the control
-tick, not per sample.
+The breakpoint is modulated by the phase LFO and the signed phase envelope. Both
+are per part and are added before the table lookup. The key and velocity follow
+can also move the breakpoint. The map therefore changes on the control tick, not
+per sample.
 
 ## The G stage
 
@@ -100,9 +101,9 @@ fixed seed and a fixed event sequence give the same geometry on every build.
 
 A flip event chooses `N = ceil(flip% * non_locked_spans)` of the unlocked spans
 and sets exactly those to flipped, clearing every other unlocked span. A value
-below half a percent rounds to zero, so a complete wipe (flip 0, reorder 0,
-jump 1, both rates 0) is a stable, empty random state. At 100% every unlocked
-span is flipped again on each event; the event is not a toggle.
+below half a percent rounds to zero, so a complete wipe (flip 0, reorder 0, jump
+1, both rates 0) is a stable, empty random state. At 100% every unlocked span is
+flipped again on each event; the event is not a toggle.
 
 A reorder event chooses the same rounded count of distinct unlocked source
 spans. Each source picks a random distance from 1 to `jump` and swaps with the
@@ -140,10 +141,10 @@ compressed breakpoint. Mode 11 is the shipped read. It is exact because `q` is
 always a multiple of four and the table is indexed by `q >> 2`. The 4,095 clamp
 uses one tail entry.
 
-The table is rebuilt when the segment layout, the mask, the drift, the flip or
-the reorder changes. It is not rebuilt on a breakpoint sweep, because the
-breakpoint moves the `F` stage and the table is in `q`. That is why the
-breakpoint LFO and envelope are cheap.
+The table rebuilds when the segment layout, the mask, the drift, the flip or the
+reorder changes. It is not rebuilt on a breakpoint sweep, because the breakpoint
+moves the `F` stage and the table is in `q`. That is why the breakpoint LFO and
+envelope are cheap.
 
 The table is 1,025 `int16_t` per part. The phase-map state field is sized on its
 own: 18,432 `int16_t` for the two parts and the 4,096 reference.
@@ -181,29 +182,30 @@ was played last, not whichever voice ran last.
 
 ## The UI
 
-`PhaseMapView` draws the composed curve, the fixed y boundaries, the `F` polyline,
-the breakpoint and the newest voice's dot. The forward segments are green and the
-flipped segments are purple. Locked spans are 35% opacity. Order jumps are pink
-dashed verticals. The view repaints only when the snapshot signature changes.
+`PhaseMapView` draws the composed curve, the fixed y boundaries, the `F`
+polyline, the breakpoint and the newest voice's dot. The forward segments are
+green and the flipped segments are purple. Locked spans are 35% opacity. Order
+jumps are pink dashed verticals. The view repaints only when the snapshot
+signature changes.
 
 The phase page is now four tabs. `op phase` shows the operator scope and
 spectrogram, the full oscillator card, the map, the shape card and the random
 card. The shape card owns `on`, `bp`, `segments`, `drift` and `drift rate` with
 the drift sync clock. The random card owns `random_on`, `flip`, `reorder`,
-`jump`, `flip rate`, `reorder rate` and the flip/reorder sync clocks. `op phase envs`
-shows the map above the `bp x env` card, and `op phase lfos` shows the map above
-the `bp x lfo` card; both keep the same four columns and the same oscillator
-card. The graph and the cards use the same `phase_map`, `phase_env` and
-`phase_lfo` blocks.
+`jump`, `flip rate`, `reorder rate` and the flip/reorder sync clocks. `op phase
+envs` shows the map above the `bp x env` card, and `op phase lfos` shows the map
+above the `bp x lfo` card; both keep the same four columns and the same
+oscillator card. The graph and the cards use the same `phase_map`, `phase_env`
+and `phase_lfo` blocks.
 
 ## CPU and limits
 
 The 2x map/table read was designed but not built. The graph's one-rate model
-cannot express the 2x path, so the shipped read is 1x. The measured worst case is
-about 1.5x the phase-off baseline at 24 voices, four operators, 32 segments, the
-maximum event rates, both modulation sources and 1,000 blocks. The 1.6x budget
-was for the 2x design. The 1x path leaves little headroom, so the 2x path is not
-shipped.
+cannot express the 2x path, so the shipped read is 1x. The measured worst case
+is about 1.5x the phase-off baseline at 24 voices, four operators, 32 segments,
+the maximum event rates, both modulation sources and 1,000 blocks. The 1.6x
+budget was for the 2x design. The 1x path leaves little headroom, so the 2x path
+is not shipped.
 
 The aliasing limit is the 20.5 to 24 kHz fold-back from the joins. The joins are
 step discontinuities, so the map does not promise a clean spectrum. The exact

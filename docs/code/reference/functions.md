@@ -18,52 +18,52 @@ paths in depth.
 | `type_p_alpha_taps_clear` |  | `engine/gen/type_p_alpha_dsp.c:8841` | `static inline __attribute__((always_inline)) void type_p_alpha_taps_clear( int32_t (*taps)[DSP_TAP_FRAMES])` | Clears the ten tap buffers before a render block. |
 | `type_p_alpha_render_pre_block` |  | `engine/gen/type_p_alpha_dsp.c:8849` | `P1_DSP_API void type_p_alpha_render_pre_block(void)` | Runs the control-rate gate, pan, delay and portamento work. |
 | `type_p_alpha_render_voices_block` |  | `engine/gen/type_p_alpha_dsp.c:8978` | `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)` | Runs the per-voice node graph and the audio render. |
-| `type_p_alpha_render_post_block` |  | `engine/gen/type_p_alpha_dsp.c:21503` | `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)` | Applies the DC blocker and writes interleaved output. |
-| `type_p_alpha_dsp_render_s` |  | `engine/gen/type_p_alpha_dsp.c:21521` | `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)` | Drives 32-sample blocks through pre, voices and post. |
-| `type_p_alpha_dsp_reset_s` |  | `engine/gen/type_p_alpha_dsp.c:21531` | `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)` | Clears the voice, delay and mono state. |
-| `type_p_alpha_dsp_note_on_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:21543` | `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)` | Routes a note to the matching parts and allocates poly or mono voices. |
-| `type_p_alpha_dsp_note_on_s` |  | `engine/gen/type_p_alpha_dsp.c:21671` | `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)` | Omni wrapper for the note-on path. |
-| `type_p_alpha_dsp_note_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:21676` | `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)` | Releases matching voices and applies the mono fallback. |
-| `type_p_alpha_dsp_note_off_s` |  | `engine/gen/type_p_alpha_dsp.c:21723` | `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)` | Omni wrapper for the note-off path. |
-| `type_p_alpha_dsp_all_notes_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:21727` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)` | Releases or kills the voices on one channel. |
-| `type_p_alpha_dsp_all_notes_off_s` |  | `engine/gen/type_p_alpha_dsp.c:21742` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)` | Global panic wrapper. |
-| `type_p_alpha_dsp_set_bend_ch_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:21746` | `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)` | Converts a 14-bit bend to the part ratio and retunes held voices. |
-| `type_p_alpha_dsp_set_bend_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:21762` | `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)` | Omni wrapper for the bend path. |
-| `type_p_alpha_dsp_lit_s` |  | `engine/gen/type_p_alpha_dsp.c:21766` | `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)` | Returns the 27-note activity mask for the keyboard display. |
-| `type_p_alpha_dsp_quiet_s` |  | `engine/gen/type_p_alpha_dsp.c:21775` | `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)` | Reports whether any voice gate is open. |
-| `type_p_alpha_dsp_set_param_s` |  | `engine/gen/type_p_alpha_dsp.c:21781` | `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)` | Clamps and writes one parameter through the slot table. |
-| `type_p_alpha_dsp_get_param_s` |  | `engine/gen/type_p_alpha_dsp.c:21789` | `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)` | Reads one parameter through the slot table. |
-| `type_p_alpha_dsp_param_count` |  | `engine/gen/type_p_alpha_dsp.c:21793` | `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)` | Returns the manifest parameter count. |
-| `type_p_alpha_dsp_tap_s` |  | `engine/gen/type_p_alpha_dsp.c:21795` | `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)` | Returns one tap buffer by channel. |
-| `p1_q15_mul` |  | `engine/hal/p1_math.h:22` | `P1_MATH_INLINE int32_t p1_q15_mul(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded. The per-sample multiply for Q15 signals/levels. |
-| `p1_q15_mul32` |  | `engine/hal/p1_math.h:31` | `P1_MATH_INLINE int32_t p1_q15_mul32(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded, for operands already known to fit the Q15 range (-32768..32768, including the 32768 unity gain). The product is below 2^30, so a 32-bit multiply is exact and avoids the 64-bit pair MAC. The caller owns the range proof. |
-| `p1_q16_mul` |  | `engine/hal/p1_math.h:37` | `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)` | Q16 x Q16 -> Q16, rounded (gains, coefficients). |
-| `p1_q31_mul` |  | `engine/hal/p1_math.h:43` | `P1_MATH_INLINE int32_t p1_q31_mul(int32_t a, int32_t b)` | Q31 x Q31 -> Q31, rounded. |
-| `p1_soft_clip` |  | `engine/hal/p1_math.h:52` | `P1_MATH_INLINE int32_t p1_soft_clip(int32_t x)` | The filter input's soft knee: y = x - x^5/8, with x clamped at full scale. The fifth-order term is 0.2 percent at -12 dBFS, 2.5 percent at -3 dBFS and 12.5 percent at 0 dBFS, so a normal level stays clean and a hot mixer compresses like the VCF's input pair. |
-| `p1_shr_round` |  | `engine/hal/p1_math.h:63` | `P1_MATH_INLINE int32_t p1_shr_round(int32_t x, int shift)` | Rounding right shift (the SDK's PSHR). |
-| `p1_sat_add32` |  | `engine/hal/p1_math.h:69` | `P1_MATH_INLINE int32_t p1_sat_add32(int32_t a, int32_t b)` | Saturating 32-bit add/sub (accumulation never wraps). |
-| `p1_sat_sub32` |  | `engine/hal/p1_math.h:77` | `P1_MATH_INLINE int32_t p1_sat_sub32(int32_t a, int32_t b)` | Returns the sat sub 32 value. |
-| `p1_madd_sat` |  | `engine/hal/p1_math.h:86` | `P1_MATH_INLINE int32_t p1_madd_sat(int32_t acc, int32_t a, int32_t b, int shift)` | Saturating multiply-accumulate: acc += (a * b) >> shift. |
-| `p1_onepole` |  | `engine/hal/p1_math.h:97` | `P1_MATH_INLINE int32_t p1_onepole(int32_t level, int32_t target, int32_t coeff)` | A one-pole toward `target`: level += (target - level) * coeff / 65536. When the rounded step is 0 (a small coeff times a small remaining delta) the step is forced to ±1, so the envelope always converges to `target` instead of stalling just short of it. That stall is what shows up as "DECAY holds forever" at low rates. |
-| `p1_onepole_frac` |  | `engine/hal/p1_math.h:116` | `P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target, int32_t coeff, int32_t *frac)` | The same one-pole, but the discarded fraction is kept in `frac` between blocks. A 0..99 envelope then moves at the rate's real speed instead of falling back to one unit per block, which made every slow rate feel the same. Stage changes reset `frac` with the stage. |
-| `p1_ease_in` |  | `engine/hal/p1_math.h:131` | `P1_MATH_INLINE int32_t p1_ease_in(int32_t start, int32_t target, uint32_t progress)` | Slow-start (ease-in) interpolation for the attack warm-up. `progress` runs 0..65536, and the squared progress makes the motion start slowly and accelerate toward the target, which is the convex "slow then abrupt" shape. At progress 32768 the value is a quarter of the way, not a half. |
-| `p1_fade_step` |  | `engine/hal/p1_math.h:145` | `P1_MATH_INLINE uint32_t p1_fade_step(int32_t rate)` | The linear step for an LFO's rate or depth fade, in Q31 per control tick. The 1..99 values use the envelope rate table's 99 percent time, so a fade value and an envelope rate value mean the same duration. 0 is off and 99 is instant. The level runs 0 to 2^31, and the 31-bit fraction keeps the ramp on the table time for the slow settings as well as the fast ones. |
-| `p1_sin` |  | `engine/hal/p1_math.h:166` | `P1_MATH_INLINE int32_t p1_sin(uint32_t phase)` | Full-cycle sine, Q15, from the quarter table (p1_sin_q15, midpoint-sampled). `phase` is Q32 (wrapping accumulator: inc = f * 2^32 / FS). |
-| `p1_cos` |  | `engine/hal/p1_math.h:174` | `P1_MATH_INLINE int32_t p1_cos(uint32_t phase)` | Returns the cos value. |
-| `p1_sin_wave` |  | `engine/hal/p1_math.h:190` | `P1_MATH_INLINE int32_t p1_sin_wave(uint32_t phase, uint32_t ws)` | The 14-waveform union of the OPZ (YM2414) and OPL2/OPL3 (YM3812) sets, from ymfm's `opz_registers` and `opl_registers_base` constructors (BSD-3-Clause, re-implemented in linear Q15), plus the rectified triangle and the half square. `phase` is Q32 (full cycle), and `ws` is 0..13. 0-7 are the OPZ set (sine, triangle, half sine, half triangle, double sine, double triangle, double half sine, double half triangle), 8 is the rectified sine, 9 is the rectified triangle, and 10-13 are the OPL-only shapes (pulse, half square, square, saw). A bad `ws` degrades to sine. Precomputed into gen/wavetable.h (`p1_wave`, tools/gen_wavetable.py): waves 0-9 are one 1024-sample table each, whilst 10 (pulse) / 11 (half square) / 12 (square) / 13 (saw) are nine band-limited tables each (harmonic counts 256..1) for the top-octave anti-aliasing. `p1_wave_base[ws]` is ws's mip-0 offset, and this helper reads the richest (mip-0) table. The oscillator node adds the `mip` selected from its note's increment. |
-| `p1_wave_mip` |  | `engine/hal/p1_math.h:202` | `P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)` | The band-limited-table mip index for a carrier increment `step` (Q32, samples per cycle): the level whose top harmonic stays at or below Nyquist/2.25. The harmonic count per level is 2^(8-mip) (256..1). The threshold is the brightness setting: Nyquist/4 was the conservative choice, and Nyquist/2.25 recovers more of the top octave with less alias headroom. The shift loop keeps the block-rate code small, because this runs while the flash is busy. |
-| `p1_hz_to_inc` |  | `engine/hal/p1_math.h:215` | `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)` | Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the 48 kHz core. 0 Hz (and anything negative) is exactly 0, which is the fixed operator's phase-offset mode. The result stays below 2^32 up to 20 kHz. |
-| `p1_key_scale` |  | `engine/hal/p1_math.h:244` | `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)` | The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave). `lo`/`hi` are signed percent (-100..+100): +N pushes the target toward its maximum, -N toward its minimum. `note` and `bp` are 0..127 MIDI notes. |
-| `p1_key_apply` |  | `engine/hal/p1_math.h:260` | `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)` | Apply a bipolar key-follow factor `k` (Q15, p1_key_scale) to a target value `v` in [min, max]: +k pushes toward `max`, -k toward `min` (proportional to the remaining range, so the value clamps at the extreme). |
-| `p1_vel_scale` |  | `engine/hal/p1_math.h:276` | `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)` | The velocity follow factor (Q15): 0 at velocity 0, ramping linearly to `amount` percent of full Q15 at maximum velocity. `vel` is `voice_velocity[v]` (velocity × 258, so 127 → about 32766), which is already Q15-normalised, so dividing by 100 turns the signed percent `amount` into the same Q15 scale that `p1_key_scale` returns. The old divisor 3,276,700 made the factor 32767 times too small, so every velocity follow was inert. |
-| `p1_key_add` |  | `engine/hal/p1_math.h:283` | `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)` | Sum two bipolar Q15 push factors (key-follow + velocity-follow), clamped to the Q15 range so `p1_key_apply` never overshoots its target extreme. |
-| `p1_clamp` |  | `engine/hal/p1_math.h:292` | `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)` | Clamp an int32 to [lo, hi]. |
-| `p1_clamp16` |  | `engine/hal/p1_math.h:300` | `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)` | Clamp an int32 to the Q16 range [0, 65535] (the SVF cutoff coefficient). |
-| `p1_clamp16_max` |  | `engine/hal/p1_math.h:309` | `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)` | Clamp an int32 to [0, max]. The ladder filter uses this for the one-pole coefficient, which is unstable in the feedback loop above its own ceiling. |
-| `p1_route4` |  | `engine/hal/p1_math.h:320` | `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)` | 4-input weighted sum against a routing-matrix row (a `const int16_t *` of four 0/1 Q15 weights): out = a*w0 + b*w1 + c*w2 + d*w3. The multiply stays, because the weights are runtime table data, so a select would be a data-dependent branch per term and measured slower than the straight-line MAC. |
-| `p1_filter_coeff_q16` |  | `engine/hal/p1_math.h:333` | `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)` | The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 48 kHz one-pole transform at every 1/256 of the 12.48-octave range from 3.5 Hz to 20 kHz. Linear interpolation between entries keeps the error below a cent. The top entry is 60,755 at 20 kHz. |
-| `p1_tune_q16` |  | `engine/hal/p1_math.h:348` | `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)` | 2^(octave + semi/12 + cent/1200) in Q16: the note-derived tuning ratio (the naive oscillator's octave/semi/cent knobs). `octave` -3..3, `semi` -11..11, `cent` -100..100 (clamped, with the octave part an exact shift and the semitone and cent parts from the p1_semi_q16 / p1_cent_q16 tables). |
-| `p1_poly_blep` |  | `engine/hal/p1_math.h:374` | `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)` | The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to layer on the naive waveform around its discontinuity. `p` is the Q32 phase position (0..2^32), `inc` the Q32 increment, `inv_inc` = 2^32/inc (note-on reciprocal) so u = p/inc is `(uint64)p * inv_inc` with no per-sample divide. saw:     out = 2t - 1 - blep(t) square:  out = (t < 0.5 ? 1 : -1) + blep(t) - blep((t + 0.5) mod 1) pulse:   the second blep moves to the pulse width: blep((t + 1 - pw) mod 1) triangle: the polyBLEP'd square through a leaky integrator (one extra state). |
+| `type_p_alpha_render_post_block` |  | `engine/gen/type_p_alpha_dsp.c:21530` | `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)` | Applies the DC blocker and writes interleaved output. |
+| `type_p_alpha_dsp_render_s` |  | `engine/gen/type_p_alpha_dsp.c:21548` | `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)` | Drives 64-sample blocks through pre, voices and post. |
+| `type_p_alpha_dsp_reset_s` |  | `engine/gen/type_p_alpha_dsp.c:21558` | `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)` | Clears the voice, delay and mono state. |
+| `type_p_alpha_dsp_note_on_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:21570` | `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)` | Routes a note to the matching parts and allocates poly or mono voices. |
+| `type_p_alpha_dsp_note_on_s` |  | `engine/gen/type_p_alpha_dsp.c:21698` | `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)` | Omni wrapper for the note-on path. |
+| `type_p_alpha_dsp_note_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:21703` | `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)` | Releases matching voices and applies the mono fallback. |
+| `type_p_alpha_dsp_note_off_s` |  | `engine/gen/type_p_alpha_dsp.c:21750` | `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)` | Omni wrapper for the note-off path. |
+| `type_p_alpha_dsp_all_notes_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:21754` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)` | Releases or kills the voices on one channel. |
+| `type_p_alpha_dsp_all_notes_off_s` |  | `engine/gen/type_p_alpha_dsp.c:21769` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)` | Global panic wrapper. |
+| `type_p_alpha_dsp_set_bend_ch_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:21773` | `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)` | Converts a 14-bit bend to the part ratio and retunes held voices. |
+| `type_p_alpha_dsp_set_bend_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:21789` | `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)` | Omni wrapper for the bend path. |
+| `type_p_alpha_dsp_lit_s` |  | `engine/gen/type_p_alpha_dsp.c:21793` | `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)` | Returns the 27-note activity mask for the keyboard display. |
+| `type_p_alpha_dsp_quiet_s` |  | `engine/gen/type_p_alpha_dsp.c:21802` | `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)` | Reports whether any voice gate is open. |
+| `type_p_alpha_dsp_set_param_s` |  | `engine/gen/type_p_alpha_dsp.c:21808` | `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)` | Clamps and writes one parameter through the slot table. |
+| `type_p_alpha_dsp_get_param_s` |  | `engine/gen/type_p_alpha_dsp.c:21816` | `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)` | Reads one parameter through the slot table. |
+| `type_p_alpha_dsp_param_count` |  | `engine/gen/type_p_alpha_dsp.c:21820` | `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)` | Returns the manifest parameter count. |
+| `type_p_alpha_dsp_tap_s` |  | `engine/gen/type_p_alpha_dsp.c:21822` | `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)` | Returns one tap buffer by channel. |
+| `p1_q15_mul` |  | `engine/hal/p1_math.h:26` | `P1_MATH_INLINE int32_t p1_q15_mul(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded. The per-sample multiply for Q15 signals/levels. |
+| `p1_q15_mul32` |  | `engine/hal/p1_math.h:35` | `P1_MATH_INLINE int32_t p1_q15_mul32(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded, for operands already known to fit the Q15 range (-32768..32768, including the 32768 unity gain). The product is below 2^30, so a 32-bit multiply is exact and avoids the 64-bit pair MAC. The caller owns the range proof. |
+| `p1_q16_mul` |  | `engine/hal/p1_math.h:41` | `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)` | Q16 x Q16 -> Q16, rounded (gains, coefficients). |
+| `p1_q31_mul` |  | `engine/hal/p1_math.h:47` | `P1_MATH_INLINE int32_t p1_q31_mul(int32_t a, int32_t b)` | Q31 x Q31 -> Q31, rounded. |
+| `p1_soft_clip` |  | `engine/hal/p1_math.h:56` | `P1_MATH_INLINE int32_t p1_soft_clip(int32_t x)` | The filter input's soft knee: y = x - x^5/8, with x clamped at full scale. The fifth-order term is 0.2 percent at -12 dBFS, 2.5 percent at -3 dBFS and 12.5 percent at 0 dBFS, so a normal level stays clean and a hot mixer compresses like the VCF's input pair. |
+| `p1_shr_round` |  | `engine/hal/p1_math.h:67` | `P1_MATH_INLINE int32_t p1_shr_round(int32_t x, int shift)` | Rounding right shift (the SDK's PSHR). |
+| `p1_sat_add32` |  | `engine/hal/p1_math.h:73` | `P1_MATH_INLINE int32_t p1_sat_add32(int32_t a, int32_t b)` | Saturating 32-bit add/sub (accumulation never wraps). |
+| `p1_sat_sub32` |  | `engine/hal/p1_math.h:81` | `P1_MATH_INLINE int32_t p1_sat_sub32(int32_t a, int32_t b)` | Returns the sat sub 32 value. |
+| `p1_madd_sat` |  | `engine/hal/p1_math.h:90` | `P1_MATH_INLINE int32_t p1_madd_sat(int32_t acc, int32_t a, int32_t b, int shift)` | Saturating multiply-accumulate: acc += (a * b) >> shift. |
+| `p1_onepole` |  | `engine/hal/p1_math.h:101` | `P1_MATH_INLINE int32_t p1_onepole(int32_t level, int32_t target, int32_t coeff)` | A one-pole toward `target`: level += (target - level) * coeff / 65536. When the rounded step is 0 (a small coeff times a small remaining delta) the step is forced to ±1, so the envelope always converges to `target` instead of stalling just short of it. That stall is what shows up as "DECAY holds forever" at low rates. |
+| `p1_onepole_frac` |  | `engine/hal/p1_math.h:120` | `P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target, int32_t coeff, int32_t *frac)` | The same one-pole, but the discarded fraction is kept in `frac` between blocks. A 0..99 envelope then moves at the rate's real speed instead of falling back to one unit per block, which made every slow rate feel the same. Stage changes reset `frac` with the stage. |
+| `p1_ease_in` |  | `engine/hal/p1_math.h:135` | `P1_MATH_INLINE int32_t p1_ease_in(int32_t start, int32_t target, uint32_t progress)` | Slow-start (ease-in) interpolation for the attack warm-up. `progress` runs 0..65536, and the squared progress makes the motion start slowly and accelerate toward the target, which is the convex "slow then abrupt" shape. At progress 32768 the value is a quarter of the way, not a half. |
+| `p1_fade_step` |  | `engine/hal/p1_math.h:149` | `P1_MATH_INLINE uint32_t p1_fade_step(int32_t rate)` | The linear step for an LFO's rate or depth fade, in Q31 per control tick. The 1..99 values use the envelope rate table's 99 percent time, so a fade value and an envelope rate value mean the same duration. 0 is off and 99 is instant. The level runs 0 to 2^31, and the 31-bit fraction keeps the ramp on the table time for the slow settings as well as the fast ones. |
+| `p1_sin` |  | `engine/hal/p1_math.h:170` | `P1_MATH_INLINE int32_t p1_sin(uint32_t phase)` | Full-cycle sine, Q15, from the quarter table (p1_sin_q15, midpoint-sampled). `phase` is Q32 (wrapping accumulator: inc = f * 2^32 / FS). |
+| `p1_cos` |  | `engine/hal/p1_math.h:178` | `P1_MATH_INLINE int32_t p1_cos(uint32_t phase)` | Returns the cos value. |
+| `p1_sin_wave` |  | `engine/hal/p1_math.h:194` | `P1_MATH_INLINE int32_t p1_sin_wave(uint32_t phase, uint32_t ws)` | The 14-waveform union of the OPZ (YM2414) and OPL2/OPL3 (YM3812) sets, from ymfm's `opz_registers` and `opl_registers_base` constructors (BSD-3-Clause, re-implemented in linear Q15), plus the rectified triangle and the half square. `phase` is Q32 (full cycle), and `ws` is 0..13. 0-7 are the OPZ set (sine, triangle, half sine, half triangle, double sine, double triangle, double half sine, double half triangle), 8 is the rectified sine, 9 is the rectified triangle, and 10-13 are the OPL-only shapes (pulse, half square, square, saw). A bad `ws` degrades to sine. Precomputed into gen/wavetable.h (`p1_wave`, tools/gen_wavetable.py): waves 0-9 are one 1024-sample table each, whilst 10 (pulse) / 11 (half square) / 12 (square) / 13 (saw) are nine band-limited tables each (harmonic counts 256..1) for the top-octave anti-aliasing. `p1_wave_base[ws]` is ws's mip-0 offset, and this helper reads the richest (mip-0) table. The oscillator node adds the `mip` selected from its note's increment. |
+| `p1_wave_mip` |  | `engine/hal/p1_math.h:206` | `P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)` | The band-limited-table mip index for a carrier increment `step` (Q32, samples per cycle): the level whose top harmonic stays at or below Nyquist/2.25. The harmonic count per level is 2^(8-mip) (256..1). The threshold is the brightness setting: Nyquist/4 was the conservative choice, and Nyquist/2.25 recovers more of the top octave with less alias headroom. The shift loop keeps the block-rate code small, because this runs while the flash is busy. |
+| `p1_hz_to_inc` |  | `engine/hal/p1_math.h:219` | `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)` | Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the core rate. 0 Hz (and anything negative) is exactly 0, which is the fixed operator's phase-offset mode. The result stays below 2^32 up to 20 kHz. |
+| `p1_key_scale` |  | `engine/hal/p1_math.h:248` | `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)` | The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave). `lo`/`hi` are signed percent (-100..+100): +N pushes the target toward its maximum, -N toward its minimum. `note` and `bp` are 0..127 MIDI notes. |
+| `p1_key_apply` |  | `engine/hal/p1_math.h:264` | `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)` | Apply a bipolar key-follow factor `k` (Q15, p1_key_scale) to a target value `v` in [min, max]: +k pushes toward `max`, -k toward `min` (proportional to the remaining range, so the value clamps at the extreme). |
+| `p1_vel_scale` |  | `engine/hal/p1_math.h:280` | `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)` | The velocity follow factor (Q15): 0 at velocity 0, ramping linearly to `amount` percent of full Q15 at maximum velocity. `vel` is `voice_velocity[v]` (velocity × 258, so 127 → about 32766), which is already Q15-normalised, so dividing by 100 turns the signed percent `amount` into the same Q15 scale that `p1_key_scale` returns. The old divisor 3,276,700 made the factor 32767 times too small, so every velocity follow was inert. |
+| `p1_key_add` |  | `engine/hal/p1_math.h:287` | `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)` | Sum two bipolar Q15 push factors (key-follow + velocity-follow), clamped to the Q15 range so `p1_key_apply` never overshoots its target extreme. |
+| `p1_clamp` |  | `engine/hal/p1_math.h:296` | `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)` | Clamp an int32 to [lo, hi]. |
+| `p1_clamp16` |  | `engine/hal/p1_math.h:304` | `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)` | Clamp an int32 to the Q16 range [0, 65535] (the SVF cutoff coefficient). |
+| `p1_clamp16_max` |  | `engine/hal/p1_math.h:313` | `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)` | Clamp an int32 to [0, max]. The ladder filter uses this for the one-pole coefficient, which is unstable in the feedback loop above its own ceiling. |
+| `p1_route4` |  | `engine/hal/p1_math.h:324` | `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)` | 4-input weighted sum against a routing-matrix row (a `const int16_t *` of four 0/1 Q15 weights): out = a*w0 + b*w1 + c*w2 + d*w3. The multiply stays, because the weights are runtime table data, so a select would be a data-dependent branch per term and measured slower than the straight-line MAC. |
+| `p1_filter_coeff_q16` |  | `engine/hal/p1_math.h:337` | `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)` | The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 96 kHz one-pole transform at every 1/256 of the 12.48-octave range from 3.5 Hz to 20 kHz. Linear interpolation between entries keeps the error below a cent. The top entry is 47,835 at 20 kHz. |
+| `p1_tune_q16` |  | `engine/hal/p1_math.h:352` | `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)` | 2^(octave + semi/12 + cent/1200) in Q16: the note-derived tuning ratio (the naive oscillator's octave/semi/cent knobs). `octave` -3..3, `semi` -11..11, `cent` -100..100 (clamped, with the octave part an exact shift and the semitone and cent parts from the p1_semi_q16 / p1_cent_q16 tables). |
+| `p1_poly_blep` |  | `engine/hal/p1_math.h:378` | `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)` | The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to layer on the naive waveform around its discontinuity. `p` is the Q32 phase position (0..2^32), `inc` the Q32 increment, `inv_inc` = 2^32/inc (note-on reciprocal) so u = p/inc is `(uint64)p * inv_inc` with no per-sample divide. saw:     out = 2t - 1 - blep(t) square:  out = (t < 0.5 ? 1 : -1) + blep(t) - blep((t + 0.5) mod 1) pulse:   the second blep moves to the pulse width: blep((t + 1 - pw) mod 1) triangle: the polyBLEP'd square through a leaky integrator (one extra state). |
 | `p1_spectral_clamp16` |  | `engine/hal/spectral.h:42` | `static inline int16_t p1_spectral_clamp16(int32_t v)` | Returns the spectral clamp 16 value. |
 | `p1_spectral_clamp99` |  | `engine/hal/spectral.h:47` | `static inline int32_t p1_spectral_clamp99(int32_t v)` | Returns the spectral clamp 99 value. |
 | `p1_spectral_morph` |  | `engine/hal/spectral.h:55` | `static inline int32_t p1_spectral_morph(int32_t position, int32_t lfo)` | The morph in the 0..99 panel scale. `position` is the absolute morph envelope (or the knob when the envelope is off), and the LFO is already in panel units because the lfo node's depth is the spec_lfo_depth parameter. |
@@ -128,6 +128,20 @@ paths in depth.
 | `set_param` |  | `engine/runtime/synth_midi.h:25` | `int (*set_param)(uint32_t id, int32_t value)` | Writes the param. |
 | `set_bend` |  | `engine/runtime/synth_midi.h:26` | `void (*set_bend)(uint32_t bend14, uint32_t channel)` | Writes the bend. |
 | `type_p_alpha_dsp_set_tempo_q16_s` |  | `engine/runtime/tempo.c:4` | `void type_p_alpha_dsp_set_tempo_q16_s(type_p_alpha_state *state, uint32_t bpm_q16)` | Runs the DSP set tempo q 16 s step for the surrounding code. |
+| `hz_to_pos` |  | `experiment/hires_bench.cpp:87` | `int hz_to_pos(int hz)` | Returns the Hz to pos value. |
+| `param_id` |  | `experiment/hires_bench.cpp:93` | `uint32_t param_id(const char* name)` | Returns the param id value. |
+| `set` |  | `experiment/hires_bench.cpp:102` | `void set(type_p_alpha_state* state, const char* name, int32_t value)` | Runs the set step for the surrounding code. |
+| `set_fm_patch` |  | `experiment/hires_bench.cpp:114` | `[[maybe_unused]] void set_fm_patch(type_p_alpha_state* state)` | Algorithm 8 is (O1 -> O2), (O1 -> O3), (O1 -> O4) with O2/O3/O4 as carriers. |
+| `set_sync_patch` |  | `experiment/hires_bench.cpp:187` | `[[maybe_unused]] void set_sync_patch(type_p_alpha_state* state, int fixed_hz, bool sweep)` | One sine operator, hard-synced at 1x to the held note. |
+| `set_patch` |  | `experiment/hires_bench.cpp:250` | `void set_patch(type_p_alpha_state* state)` | Writes the patch. |
+| `bessel_i0` |  | `experiment/hires_bench.cpp:261` | `double bessel_i0(double x)` | Returns the bessel i 0 value. |
+| `make_lowpass` |  | `experiment/hires_bench.cpp:278` | `std::vector<double> make_lowpass(int rate, int taps)` | Kaiser-windowed sinc, 20 kHz cutoff at the core rate. The stopband is about 100 dB, so a 30 kHz partial that the 48 kHz core folds to 18 kHz is removed before decimation in the higher-rate variants. |
+| `decimate` |  | `experiment/hires_bench.cpp:304` | `[[maybe_unused]] std::vector<double> decimate(const std::vector<double>& input, int rate, int ratio, double* filterSeconds)` | Returns the decimate value. |
+| `goertzel` |  | `experiment/hires_bench.cpp:333` | `double goertzel(const std::vector<double>& x, std::size_t start, std::size_t count, double hz, double fs)` | Returns the goertzel value. |
+| `rms` |  | `experiment/hires_bench.cpp:358` | `double rms(const std::vector<double>& x, std::size_t start, std::size_t count)` | Returns the RMS value. |
+| `fft` |  | `experiment/hires_bench.cpp:367` | `[[maybe_unused]] void fft(std::vector<double>& re, std::vector<double>& im)` | In-place radix-2 Cooley-Tukey FFT. `n` is a power of two. |
+| `harmonic_alias` |  | `experiment/hires_bench.cpp:418` | `[[maybe_unused]] AliasReport harmonic_alias(const std::vector<double>& x, std::size_t start, std::size_t n, double f0, double fs, double guard_hz)` | Split the spectrum into "near a harmonic of `f0`" and "everything else". The held hard-sync signal is periodic at the note, so the wanted energy sits on n*f0. Folded partials land between the harmonics, so the off-harmonic power is the alias floor. The formant sweep is a slow amplitude modulation, so it stays inside the guard band. |
+| `main` |  | `experiment/hires_bench.cpp:456` | `int main()` | Runs the test or tool entry point. |
 | `strip_toc` |  | `manual/build.py:49` | `def strip_toc(toc: str)` | Drop Python-Markdown's outer TOC div, because the template owns the nav. |
 | `find_browser` |  | `manual/build.py:59` | `def find_browser()` | Finds the browser. |
 | `main` |  | `manual/build.py:63` | `def main()` | Runs the test or tool entry point. |
@@ -181,13 +195,13 @@ paths in depth.
 | `reset` | MidiBridge | `plugin/engine/MidiBridge.hpp:19` | `void reset()` | Clears the resampler ring and counters. |
 | `besselI0` |  | `plugin/engine/RateBridge.cpp:14` | `double besselI0(double x)` | Returns the bessel i 0 value. |
 | `prepare` |  | `plugin/engine/RateBridge.cpp:30` | `void RateBridge::prepare(double hostRate, int maxBlock)` | Builds the resampler kernel and ring for the host rate. |
-| `reset` |  | `plugin/engine/RateBridge.cpp:73` | `void RateBridge::reset()` | Clears the resampler ring and counters. |
-| `pushCore` |  | `plugin/engine/RateBridge.cpp:80` | `void RateBridge::pushCore(const int32_t* interleaved, int frames)` | Writes interleaved core frames into the ring. |
-| `pull` |  | `plugin/engine/RateBridge.cpp:92` | `void RateBridge::pull(float* left, float* right, int frames)` | Reads host frames through the polyphase kernel. |
-| `renderChunk` |  | `plugin/engine/RateBridge.cpp:135` | `void RateBridge::renderChunk(Engine& engine, int frames, CoreTapCallback onCore, void* context)` | Renders the chunk. |
-| `process` |  | `plugin/engine/RateBridge.cpp:146` | `void RateBridge::process(Engine& engine, float* left, float* right, int frames, CoreTapCallback onCore, void* context)` | Renders core chunks and pulls the host-rate output. |
-| `latencySamples` |  | `plugin/engine/RateBridge.cpp:158` | `int RateBridge::latencySamples() const` | Returns the bridge group delay in host samples. |
-| `hasCore` |  | `plugin/engine/RateBridge.cpp:164` | `bool RateBridge::hasCore(int hostFrames) const` | Reports whether a host block will render at least one core chunk. |
+| `reset` |  | `plugin/engine/RateBridge.cpp:79` | `void RateBridge::reset()` | Clears the resampler ring and counters. |
+| `pushCore` |  | `plugin/engine/RateBridge.cpp:86` | `void RateBridge::pushCore(const int32_t* interleaved, int frames)` | Writes interleaved core frames into the ring. |
+| `pull` |  | `plugin/engine/RateBridge.cpp:98` | `void RateBridge::pull(float* left, float* right, int frames)` | Reads host frames through the polyphase kernel. |
+| `renderChunk` |  | `plugin/engine/RateBridge.cpp:141` | `void RateBridge::renderChunk(Engine& engine, int frames, CoreTapCallback onCore, void* context)` | Renders the chunk. |
+| `process` |  | `plugin/engine/RateBridge.cpp:152` | `void RateBridge::process(Engine& engine, float* left, float* right, int frames, CoreTapCallback onCore, void* context)` | Renders core chunks and pulls the host-rate output. |
+| `latencySamples` |  | `plugin/engine/RateBridge.cpp:164` | `int RateBridge::latencySamples() const` | Returns the bridge group delay in host samples. |
+| `hasCore` |  | `plugin/engine/RateBridge.cpp:170` | `bool RateBridge::hasCore(int hostFrames) const` | Reports whether a host block will render at least one core chunk. |
 | `prepare` | RateBridge | `plugin/engine/RateBridge.hpp:19` | `void prepare(double hostRate, int maxBlock)` | Builds the resampler kernel and ring for the host rate. |
 | `reset` | RateBridge | `plugin/engine/RateBridge.hpp:20` | `void reset()` | Clears the resampler ring and counters. |
 | `process` | RateBridge | `plugin/engine/RateBridge.hpp:24` | `void process(Engine& engine, float* left, float* right, int frames, CoreTapCallback onCore = nullptr, void* context = nullptr)` | The engine path: render core chunks, then pull host frames. The callback runs after each core chunk, before the tap state is overwritten. |
@@ -473,7 +487,7 @@ paths in depth.
 | `setSelected` | AlgTile | `plugin/juce/PluginEditor.cpp:552` | `void setSelected(bool selected)` | Sets the selected flag. |
 | `paintButton` | AlgTile | `plugin/juce/PluginEditor.cpp:560` | `void paintButton(juce::Graphics& g, bool highlighted, bool) override` | Draws the button in its normal, highlighted and down states. |
 | `mouseUp` | AlgTile | `plugin/juce/PluginEditor.cpp:578` | `void mouseUp(const juce::MouseEvent&) override` | Handles a mouse interaction. |
-| `AlgPickerBody` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:592` | `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 11, selected))` | Constructs the object. |
+| `AlgPickerBody` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:592` | `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 14, selected))` | Constructs the object. |
 | `selected` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:609` | `int selected() const` | Selects the ed. |
 | `resized` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:611` | `void resized() override` | Lays out the child components. |
 | `select` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:626` | `void select(int index)` | Runs the select step for the surrounding code. |
@@ -598,106 +612,106 @@ paths in depth.
 | `panEnvelopeIndex` |  | `plugin/juce/PluginProcessor.cpp:97` | `int panEnvelopeIndex()` | The part-block index of the pan envelope, for the version 11 remap. |
 | `feedbackEnvelopeIndices` |  | `plugin/juce/PluginProcessor.cpp:101` | `std::array<int, 4> feedbackEnvelopeIndices()` | The part-block indices of each operator feedback envelope, for the version 12 remap. |
 | `configurePresetStore` |  | `plugin/juce/PluginProcessor.cpp:114` | `void configurePresetStore(p1::PresetStore& store)` | Every PresetStore that reads an old library needs the same block indices for the remaps. The in-memory store used to get these, whilst the temporary disk store in saveLibrary did not, so an old record was migrated with -1 bases and then written back corrupted. Configure both through this one function. |
-| `midi_get` |  | `plugin/juce/PluginProcessor.cpp:152` | `int midi_get(uint8_t* status, uint8_t* data1, uint8_t* data2)` | Returns the MIDI get value. |
-| `midi_get` |  | `plugin/juce/PluginProcessor.cpp:154` | `int midi_get(uint8_t*, uint8_t*, uint8_t*)` | Returns the MIDI get value. |
-| `ScopeRing` |  | `plugin/juce/PluginProcessor.cpp:159` | `ScopeRing::ScopeRing() = default` | Returns the scope ring value. |
-| `push` |  | `plugin/juce/PluginProcessor.cpp:161` | `void ScopeRing::push(const float* data, int count)` | Returns the push value. |
-| `read` |  | `plugin/juce/PluginProcessor.cpp:174` | `void ScopeRing::read(float* destination, int count)` | Returns the read value. |
-| `getPartName` |  | `plugin/juce/PluginProcessor.cpp:194` | `juce::String TypePAlphaAudioProcessor::getPartName(int part) const` | Reads the part name. |
-| `setPartName` |  | `plugin/juce/PluginProcessor.cpp:199` | `void TypePAlphaAudioProcessor::setPartName(int part, const juce::String& name)` | Writes the part name. |
-| `getMacroName` |  | `plugin/juce/PluginProcessor.cpp:204` | `juce::String TypePAlphaAudioProcessor::getMacroName(int index) const` | Reads the macro name. |
-| `setMacroName` |  | `plugin/juce/PluginProcessor.cpp:209` | `void TypePAlphaAudioProcessor::setMacroName(int index, const juce::String& name)` | Writes the macro name. |
-| `macroEffectiveValue` |  | `plugin/juce/PluginProcessor.cpp:215` | `double TypePAlphaAudioProcessor::macroEffectiveValue(int index) const` | Returns the macro effective value value. |
-| `macroFeedback` |  | `plugin/juce/PluginProcessor.cpp:239` | `TypePAlphaAudioProcessor::MacroFeedback TypePAlphaAudioProcessor::macroFeedback(int index) const` | Returns the macro feedback value. |
-| `readOutputScope` |  | `plugin/juce/PluginProcessor.cpp:303` | `void TypePAlphaAudioProcessor::readOutputScope(float* destination, int count)` | Reads the output scope. |
-| `readTapScope` |  | `plugin/juce/PluginProcessor.cpp:308` | `void TypePAlphaAudioProcessor::readTapScope(int channel, float* destination, int count)` | Reads the tap scope. |
-| `TypePAlphaAudioProcessor` |  | `plugin/juce/PluginProcessor.cpp:317` | `TypePAlphaAudioProcessor::TypePAlphaAudioProcessor() : AudioProcessor(BusesProperties().withOutput( "Output", juce::AudioChannelSet::stereo(), true)), midi_(engine_), apvts_(*th...` | Constructs the processor, the engine interface, the MIDI bridge, the APVTS and the library. |
-| `createLayout` |  | `plugin/juce/PluginProcessor.cpp:374` | `juce::AudioProcessorValueTreeState::ParameterLayout TypePAlphaAudioProcessor::createLayout()` | Creates the layout. |
-| `prepareToPlay` |  | `plugin/juce/PluginProcessor.cpp:509` | `void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)` | Resets the engine, sizes the rate bridge and buffers, and syncs the parameters. |
-| `releaseResources` |  | `plugin/juce/PluginProcessor.cpp:544` | `void TypePAlphaAudioProcessor::releaseResources()` | Releases every engine voice. |
-| `isBusesLayoutSupported` |  | `plugin/juce/PluginProcessor.cpp:549` | `bool TypePAlphaAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const` | Accepts a disabled input and a mono or stereo output. |
-| `syncParams` |  | `plugin/juce/PluginProcessor.cpp:558` | `void TypePAlphaAudioProcessor::syncParams()` | Writes the changed APVTS values to the engine. |
-| `updateTempo` |  | `plugin/juce/PluginProcessor.cpp:579` | `void TypePAlphaAudioProcessor::updateTempo(const juce::MidiBuffer& midi, int frames)` | Resolve the host, clock and manual tempo and write it to the engine. |
-| `syncMacros` |  | `plugin/juce/PluginProcessor.cpp:619` | `void TypePAlphaAudioProcessor::syncMacros()` | Resolves the six macros to destination offsets and writes the effective values. |
-| `feedMessage` |  | `plugin/juce/PluginProcessor.cpp:725` | `void TypePAlphaAudioProcessor::feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)` | Feeds the message. |
-| `renderCore` |  | `plugin/juce/PluginProcessor.cpp:732` | `void TypePAlphaAudioProcessor::renderCore(int32_t* out, int frames)` | Renders one core chunk through the engine interface. |
-| `pushTapScopes` |  | `plugin/juce/PluginProcessor.cpp:737` | `void TypePAlphaAudioProcessor::pushTapScopes(p1::Engine& engine, int frames)` | Copies the ten engine tap buffers into the scope rings. |
-| `publishMorph` |  | `plugin/juce/PluginProcessor.cpp:752` | `void TypePAlphaAudioProcessor::publishMorph(p1::Engine& engine)` | Publishes the eight live spectral morphs. |
-| `publishPhaseMaps` |  | `plugin/juce/PluginProcessor.cpp:760` | `void TypePAlphaAudioProcessor::publishPhaseMaps(p1::Engine& engine)` | Publishes the eight phase-map snapshots through the three-buffer handoff. |
-| `feedScheduled` |  | `plugin/juce/PluginProcessor.cpp:778` | `void TypePAlphaAudioProcessor::feedScheduled(int64_t limit)` | Feeds the scheduled MIDI events whose core frame is before the limit. |
-| `flushDeferred` |  | `plugin/juce/PluginProcessor.cpp:803` | `void TypePAlphaAudioProcessor::flushDeferred()` | Feeds the note-offs that waited for the chunk to render. |
-| `coreChunk` |  | `plugin/juce/PluginProcessor.cpp:810` | `void TypePAlphaAudioProcessor::coreChunk(void* context, p1::Engine& engine, int frames)` | Runs the per-core-chunk MIDI, tap and snapshot work. |
-| `processBlock` |  | `plugin/juce/PluginProcessor.cpp:823` | `void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)` | Runs the host block through the 48 kHz core path or the rate bridge. |
-| `phaseMap` |  | `plugin/juce/PluginProcessor.cpp:993` | `bool TypePAlphaAudioProcessor::phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const` | Reads the current phase-map snapshot for the editor. |
-| `specMorph` |  | `plugin/juce/PluginProcessor.cpp:1008` | `double TypePAlphaAudioProcessor::specMorph(int op, int part) const` | Reads the live spectral morph for the editor. |
-| `libraryFile` |  | `plugin/juce/PluginProcessor.cpp:1018` | `juce::File TypePAlphaAudioProcessor::libraryFile() const` | Returns the shared library path. |
-| `resetPhaseMaps` |  | `plugin/juce/PluginProcessor.cpp:1029` | `void TypePAlphaAudioProcessor::resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
-| `ensureLibraryLoaded` |  | `plugin/juce/PluginProcessor.cpp:1034` | `void TypePAlphaAudioProcessor::ensureLibraryLoaded()` | Loads the shared library once. |
-| `saveLibrary` |  | `plugin/juce/PluginProcessor.cpp:1056` | `LibrarySaveResult TypePAlphaAudioProcessor::saveLibrary()` | Runs the locked read-merge-write of the shared library. |
-| `~LockRelease` | LockRelease | `plugin/juce/PluginProcessor.cpp:1078` | `~LockRelease()` | Destroys the object. |
-| `createEditor` |  | `plugin/juce/PluginProcessor.cpp:1133` | `juce::AudioProcessorEditor* TypePAlphaAudioProcessor::createEditor()` | Creates the plugin editor. |
-| `getStateInformation` |  | `plugin/juce/PluginProcessor.cpp:1139` | `void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)` | Serialises the APVTS, names, UI state, routing and library snapshot. |
-| `setStateInformation` |  | `plugin/juce/PluginProcessor.cpp:1172` | `void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInBytes)` | Restores the project state and migrates older versions. |
-| `createPluginFilter` |  | `plugin/juce/PluginProcessor.cpp:1297` | `juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()` | Creates the plugin filter. |
-| `push` | ScopeRing | `plugin/juce/PluginProcessor.h:26` | `void push(const float* data, int count)` | Runs the push step for the surrounding code. |
-| `read` | ScopeRing | `plugin/juce/PluginProcessor.h:27` | `void read(float* destination, int count)` | Runs the read step for the surrounding code. |
-| `~TypePAlphaAudioProcessor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:53` | `~TypePAlphaAudioProcessor() override = default` | Destroys the object. |
-| `prepareToPlay` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:55` | `void prepareToPlay(double sampleRate, int samplesPerBlock) override` | Resets the engine, sizes the rate bridge and buffers, and syncs the parameters. |
-| `releaseResources` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:56` | `void releaseResources() override` | Releases every engine voice. |
-| `isBusesLayoutSupported` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:57` | `bool isBusesLayoutSupported(const BusesLayout& layouts) const override` | Accepts a disabled input and a mono or stereo output. |
-| `processBlock` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:59` | `void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) override` | Runs the host block through the 48 kHz core path or the rate bridge. |
-| `createEditor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:61` | `juce::AudioProcessorEditor* createEditor() override` | Creates the plugin editor. |
-| `hasEditor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:62` | `bool hasEditor() const override` | Tests whether the the editor. |
-| `getName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:64` | `const juce::String getName() const override` | Reads the name. |
-| `acceptsMidi` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:65` | `bool acceptsMidi() const override` | Tests the accepts MIDI condition. |
-| `producesMidi` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:66` | `bool producesMidi() const override` | Tests the produces MIDI condition. |
-| `isMidiEffect` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:67` | `bool isMidiEffect() const override` | Tests whether the the MIDI effect. |
-| `getTailLengthSeconds` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:68` | `double getTailLengthSeconds() const override` | Reads the tail length seconds. |
-| `getNumPrograms` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:70` | `int getNumPrograms() override` | Reads the num programs. |
-| `getCurrentProgram` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:71` | `int getCurrentProgram() override` | Reads the current program. |
-| `setCurrentProgram` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:72` | `void setCurrentProgram(int) override` | Writes the current program. |
-| `getProgramName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:73` | `const juce::String getProgramName(int) override` | Reads the program name. |
-| `changeProgramName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:74` | `void changeProgramName(int, const juce::String&) override` | Runs the change program name step for the surrounding code. |
-| `getStateInformation` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:76` | `void getStateInformation(juce::MemoryBlock& destData) override` | Serialises the APVTS, names, UI state, routing and library snapshot. |
-| `setStateInformation` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:77` | `void setStateInformation(const void* data, int sizeInBytes) override` | Restores the project state and migrates older versions. |
-| `ensureLibraryLoaded` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:79` | `void ensureLibraryLoaded()` | Loads the shared library once. |
-| `resetPhaseMaps` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:80` | `void resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
-| `saveLibrary` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:81` | `LibrarySaveResult saveLibrary()` | Runs the locked read-merge-write of the shared library. |
-| `libraryFile` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:82` | `juce::File libraryFile() const` | Returns the shared library path. |
-| `setLibraryFileForTesting` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:83` | `void setLibraryFileForTesting(const juce::File& file)` | Writes the library file for testing. |
-| `parameters` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:88` | `juce::AudioProcessorValueTreeState& parameters()` | Returns the parameters value. |
-| `presets` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:89` | `p1::PresetStore& presets()` | Returns the presets value. |
-| `presets` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:90` | `const p1::PresetStore& presets() const` | Returns the presets value. |
-| `readOutputScope` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:92` | `void readOutputScope(float* destination, int count)` | Reads the output scope. |
-| `readTapScope` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:93` | `void readTapScope(int channel, float* destination, int count)` | Reads the tap scope. |
-| `specMorph` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:96` | `double specMorph(int op, int part) const` | The live morph for an operator and part, 0 to 1, or -1 when the operator has not read the bank since the reset. |
-| `phaseMap` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:97` | `bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const` | Reads the current phase-map snapshot for the editor. |
-| `tempoBpm` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:101` | `double tempoBpm() const` | The tempo the engine used on the last block, and its source: 0 none, 1 host, 2 MIDI clock, 3 manual. The header shows both. |
-| `tempoSource` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:102` | `int tempoSource() const` | Returns the tempo source value. |
-| `getPatchName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:104` | `juce::String getPatchName() const` | Reads the patch name. |
-| `setPatchName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:105` | `void setPatchName(const juce::String& name)` | Writes the patch name. |
-| `getPartName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:106` | `juce::String getPartName(int part) const` | Reads the part name. |
-| `setPartName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:107` | `void setPartName(int part, const juce::String& name)` | Writes the part name. |
-| `getMacroName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:108` | `juce::String getMacroName(int index) const` | Reads the macro name. |
-| `setMacroName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:109` | `void setMacroName(int index, const juce::String& name)` | Writes the macro name. |
-| `macroEffectiveValue` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:110` | `double macroEffectiveValue(int index) const` | Returns the macro effective value value. |
-| `macroFeedback` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:119` | `MacroFeedback macroFeedback(int index) const` | Returns the macro feedback value. |
-| `getUiActivePart` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:120` | `int getUiActivePart() const` | Reads the UI active part. |
-| `setUiActivePart` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:121` | `void setUiActivePart(int part)` | Writes the UI active part. |
-| `getUiPage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:122` | `int getUiPage() const` | Reads the UI page. |
-| `setUiPage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:123` | `void setUiPage(int page)` | Writes the UI page. |
-| `createLayout` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:129` | `static juce::AudioProcessorValueTreeState::ParameterLayout createLayout()` | Creates the layout. |
-| `feedMessage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:130` | `static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)` | Feeds the message. |
-| `syncParams` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:131` | `void syncParams()` | Writes the changed APVTS values to the engine. |
-| `syncMacros` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:132` | `void syncMacros()` | Resolves the six macros to destination offsets and writes the effective values. |
-| `updateTempo` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:134` | `void updateTempo(const juce::MidiBuffer& midi, int frames)` | Resolve the host, clock and manual tempo and write it to the engine. |
-| `renderCore` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:135` | `void renderCore(int32_t* out, int frames)` | Renders one core chunk through the engine interface. |
-| `pushTapScopes` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:136` | `void pushTapScopes(p1::Engine& engine, int frames)` | Copies the ten engine tap buffers into the scope rings. |
-| `publishMorph` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:137` | `void publishMorph(p1::Engine& engine)` | Publishes the eight live spectral morphs. |
-| `publishPhaseMaps` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:138` | `void publishPhaseMaps(p1::Engine& engine)` | Publishes the eight phase-map snapshots through the three-buffer handoff. |
-| `feedScheduled` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:139` | `void feedScheduled(int64_t limit)` | Feeds the scheduled MIDI events whose core frame is before the limit. |
-| `flushDeferred` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:140` | `void flushDeferred()` | Feeds the note-offs that waited for the chunk to render. |
-| `coreChunk` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:141` | `static void coreChunk(void* context, p1::Engine& engine, int frames)` | Runs the per-core-chunk MIDI, tap and snapshot work. |
+| `midi_get` |  | `plugin/juce/PluginProcessor.cpp:165` | `int midi_get(uint8_t* status, uint8_t* data1, uint8_t* data2)` | Returns the MIDI get value. |
+| `midi_get` |  | `plugin/juce/PluginProcessor.cpp:167` | `int midi_get(uint8_t*, uint8_t*, uint8_t*)` | Returns the MIDI get value. |
+| `ScopeRing` |  | `plugin/juce/PluginProcessor.cpp:172` | `ScopeRing::ScopeRing() = default` | Returns the scope ring value. |
+| `push` |  | `plugin/juce/PluginProcessor.cpp:174` | `void ScopeRing::push(const float* data, int count)` | Returns the push value. |
+| `read` |  | `plugin/juce/PluginProcessor.cpp:187` | `void ScopeRing::read(float* destination, int count)` | Returns the read value. |
+| `getPartName` |  | `plugin/juce/PluginProcessor.cpp:207` | `juce::String TypePAlphaAudioProcessor::getPartName(int part) const` | Reads the part name. |
+| `setPartName` |  | `plugin/juce/PluginProcessor.cpp:212` | `void TypePAlphaAudioProcessor::setPartName(int part, const juce::String& name)` | Writes the part name. |
+| `getMacroName` |  | `plugin/juce/PluginProcessor.cpp:217` | `juce::String TypePAlphaAudioProcessor::getMacroName(int index) const` | Reads the macro name. |
+| `setMacroName` |  | `plugin/juce/PluginProcessor.cpp:222` | `void TypePAlphaAudioProcessor::setMacroName(int index, const juce::String& name)` | Writes the macro name. |
+| `macroEffectiveValue` |  | `plugin/juce/PluginProcessor.cpp:228` | `double TypePAlphaAudioProcessor::macroEffectiveValue(int index) const` | Returns the macro effective value value. |
+| `macroFeedback` |  | `plugin/juce/PluginProcessor.cpp:252` | `TypePAlphaAudioProcessor::MacroFeedback TypePAlphaAudioProcessor::macroFeedback(int index) const` | Returns the macro feedback value. |
+| `readOutputScope` |  | `plugin/juce/PluginProcessor.cpp:316` | `void TypePAlphaAudioProcessor::readOutputScope(float* destination, int count)` | Reads the output scope. |
+| `readTapScope` |  | `plugin/juce/PluginProcessor.cpp:321` | `void TypePAlphaAudioProcessor::readTapScope(int channel, float* destination, int count)` | Reads the tap scope. |
+| `TypePAlphaAudioProcessor` |  | `plugin/juce/PluginProcessor.cpp:330` | `TypePAlphaAudioProcessor::TypePAlphaAudioProcessor() : AudioProcessor(BusesProperties().withOutput( "Output", juce::AudioChannelSet::stereo(), true)), midi_(engine_), apvts_(*th...` | Constructs the processor, the engine interface, the MIDI bridge, the APVTS and the library. |
+| `createLayout` |  | `plugin/juce/PluginProcessor.cpp:387` | `juce::AudioProcessorValueTreeState::ParameterLayout TypePAlphaAudioProcessor::createLayout()` | Creates the layout. |
+| `prepareToPlay` |  | `plugin/juce/PluginProcessor.cpp:522` | `void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)` | Resets the engine, sizes the rate bridge and buffers, and syncs the parameters. |
+| `releaseResources` |  | `plugin/juce/PluginProcessor.cpp:557` | `void TypePAlphaAudioProcessor::releaseResources()` | Releases every engine voice. |
+| `isBusesLayoutSupported` |  | `plugin/juce/PluginProcessor.cpp:562` | `bool TypePAlphaAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const` | Accepts a disabled input and a mono or stereo output. |
+| `syncParams` |  | `plugin/juce/PluginProcessor.cpp:571` | `void TypePAlphaAudioProcessor::syncParams()` | Writes the changed APVTS values to the engine. |
+| `updateTempo` |  | `plugin/juce/PluginProcessor.cpp:592` | `void TypePAlphaAudioProcessor::updateTempo(const juce::MidiBuffer& midi, int frames)` | Resolve the host, clock and manual tempo and write it to the engine. |
+| `syncMacros` |  | `plugin/juce/PluginProcessor.cpp:632` | `void TypePAlphaAudioProcessor::syncMacros()` | Resolves the six macros to destination offsets and writes the effective values. |
+| `feedMessage` |  | `plugin/juce/PluginProcessor.cpp:738` | `void TypePAlphaAudioProcessor::feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)` | Feeds the message. |
+| `renderCore` |  | `plugin/juce/PluginProcessor.cpp:745` | `void TypePAlphaAudioProcessor::renderCore(int32_t* out, int frames)` | Renders one core chunk through the engine interface. |
+| `pushTapScopes` |  | `plugin/juce/PluginProcessor.cpp:750` | `void TypePAlphaAudioProcessor::pushTapScopes(p1::Engine& engine, int frames)` | Copies the ten engine tap buffers into the scope rings. |
+| `publishMorph` |  | `plugin/juce/PluginProcessor.cpp:765` | `void TypePAlphaAudioProcessor::publishMorph(p1::Engine& engine)` | Publishes the eight live spectral morphs. |
+| `publishPhaseMaps` |  | `plugin/juce/PluginProcessor.cpp:773` | `void TypePAlphaAudioProcessor::publishPhaseMaps(p1::Engine& engine)` | Publishes the eight phase-map snapshots through the three-buffer handoff. |
+| `feedScheduled` |  | `plugin/juce/PluginProcessor.cpp:791` | `void TypePAlphaAudioProcessor::feedScheduled(int64_t limit)` | Feeds the scheduled MIDI events whose core frame is before the limit. |
+| `flushDeferred` |  | `plugin/juce/PluginProcessor.cpp:816` | `void TypePAlphaAudioProcessor::flushDeferred()` | Feeds the note-offs that waited for the chunk to render. |
+| `coreChunk` |  | `plugin/juce/PluginProcessor.cpp:823` | `void TypePAlphaAudioProcessor::coreChunk(void* context, p1::Engine& engine, int frames)` | Runs the per-core-chunk MIDI, tap and snapshot work. |
+| `processBlock` |  | `plugin/juce/PluginProcessor.cpp:836` | `void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)` | Runs the host block through the 96 kHz core path or the rate bridge. |
+| `phaseMap` |  | `plugin/juce/PluginProcessor.cpp:1006` | `bool TypePAlphaAudioProcessor::phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const` | Reads the current phase-map snapshot for the editor. |
+| `specMorph` |  | `plugin/juce/PluginProcessor.cpp:1021` | `double TypePAlphaAudioProcessor::specMorph(int op, int part) const` | Reads the live spectral morph for the editor. |
+| `libraryFile` |  | `plugin/juce/PluginProcessor.cpp:1031` | `juce::File TypePAlphaAudioProcessor::libraryFile() const` | Returns the shared library path. |
+| `resetPhaseMaps` |  | `plugin/juce/PluginProcessor.cpp:1042` | `void TypePAlphaAudioProcessor::resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
+| `ensureLibraryLoaded` |  | `plugin/juce/PluginProcessor.cpp:1047` | `void TypePAlphaAudioProcessor::ensureLibraryLoaded()` | Loads the shared library once. |
+| `saveLibrary` |  | `plugin/juce/PluginProcessor.cpp:1069` | `LibrarySaveResult TypePAlphaAudioProcessor::saveLibrary()` | Runs the locked read-merge-write of the shared library. |
+| `~LockRelease` | LockRelease | `plugin/juce/PluginProcessor.cpp:1091` | `~LockRelease()` | Destroys the object. |
+| `createEditor` |  | `plugin/juce/PluginProcessor.cpp:1146` | `juce::AudioProcessorEditor* TypePAlphaAudioProcessor::createEditor()` | Creates the plugin editor. |
+| `getStateInformation` |  | `plugin/juce/PluginProcessor.cpp:1152` | `void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)` | Serialises the APVTS, names, UI state, routing and library snapshot. |
+| `setStateInformation` |  | `plugin/juce/PluginProcessor.cpp:1185` | `void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInBytes)` | Restores the project state and migrates older versions. |
+| `createPluginFilter` |  | `plugin/juce/PluginProcessor.cpp:1341` | `juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()` | Creates the plugin filter. |
+| `push` | ScopeRing | `plugin/juce/PluginProcessor.h:30` | `void push(const float* data, int count)` | Runs the push step for the surrounding code. |
+| `read` | ScopeRing | `plugin/juce/PluginProcessor.h:31` | `void read(float* destination, int count)` | Runs the read step for the surrounding code. |
+| `~TypePAlphaAudioProcessor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:57` | `~TypePAlphaAudioProcessor() override = default` | Destroys the object. |
+| `prepareToPlay` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:59` | `void prepareToPlay(double sampleRate, int samplesPerBlock) override` | Resets the engine, sizes the rate bridge and buffers, and syncs the parameters. |
+| `releaseResources` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:60` | `void releaseResources() override` | Releases every engine voice. |
+| `isBusesLayoutSupported` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:61` | `bool isBusesLayoutSupported(const BusesLayout& layouts) const override` | Accepts a disabled input and a mono or stereo output. |
+| `processBlock` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:63` | `void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) override` | Runs the host block through the 96 kHz core path or the rate bridge. |
+| `createEditor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:65` | `juce::AudioProcessorEditor* createEditor() override` | Creates the plugin editor. |
+| `hasEditor` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:66` | `bool hasEditor() const override` | Tests whether the the editor. |
+| `getName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:68` | `const juce::String getName() const override` | Reads the name. |
+| `acceptsMidi` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:69` | `bool acceptsMidi() const override` | Tests the accepts MIDI condition. |
+| `producesMidi` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:70` | `bool producesMidi() const override` | Tests the produces MIDI condition. |
+| `isMidiEffect` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:71` | `bool isMidiEffect() const override` | Tests whether the the MIDI effect. |
+| `getTailLengthSeconds` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:72` | `double getTailLengthSeconds() const override` | Reads the tail length seconds. |
+| `getNumPrograms` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:74` | `int getNumPrograms() override` | Reads the num programs. |
+| `getCurrentProgram` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:75` | `int getCurrentProgram() override` | Reads the current program. |
+| `setCurrentProgram` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:76` | `void setCurrentProgram(int) override` | Writes the current program. |
+| `getProgramName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:77` | `const juce::String getProgramName(int) override` | Reads the program name. |
+| `changeProgramName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:78` | `void changeProgramName(int, const juce::String&) override` | Runs the change program name step for the surrounding code. |
+| `getStateInformation` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:80` | `void getStateInformation(juce::MemoryBlock& destData) override` | Serialises the APVTS, names, UI state, routing and library snapshot. |
+| `setStateInformation` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:81` | `void setStateInformation(const void* data, int sizeInBytes) override` | Restores the project state and migrates older versions. |
+| `ensureLibraryLoaded` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:83` | `void ensureLibraryLoaded()` | Loads the shared library once. |
+| `resetPhaseMaps` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:84` | `void resetPhaseMaps()` | Clears the phase-map, LFO and envelope pools. |
+| `saveLibrary` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:85` | `LibrarySaveResult saveLibrary()` | Runs the locked read-merge-write of the shared library. |
+| `libraryFile` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:86` | `juce::File libraryFile() const` | Returns the shared library path. |
+| `setLibraryFileForTesting` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:87` | `void setLibraryFileForTesting(const juce::File& file)` | Writes the library file for testing. |
+| `parameters` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:92` | `juce::AudioProcessorValueTreeState& parameters()` | Returns the parameters value. |
+| `presets` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:93` | `p1::PresetStore& presets()` | Returns the presets value. |
+| `presets` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:94` | `const p1::PresetStore& presets() const` | Returns the presets value. |
+| `readOutputScope` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:96` | `void readOutputScope(float* destination, int count)` | Reads the output scope. |
+| `readTapScope` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:97` | `void readTapScope(int channel, float* destination, int count)` | Reads the tap scope. |
+| `specMorph` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:100` | `double specMorph(int op, int part) const` | The live morph for an operator and part, 0 to 1, or -1 when the operator has not read the bank since the reset. |
+| `phaseMap` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:101` | `bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const` | Reads the current phase-map snapshot for the editor. |
+| `tempoBpm` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:105` | `double tempoBpm() const` | The tempo the engine used on the last block, and its source: 0 none, 1 host, 2 MIDI clock, 3 manual. The header shows both. |
+| `tempoSource` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:106` | `int tempoSource() const` | Returns the tempo source value. |
+| `getPatchName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:108` | `juce::String getPatchName() const` | Reads the patch name. |
+| `setPatchName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:109` | `void setPatchName(const juce::String& name)` | Writes the patch name. |
+| `getPartName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:110` | `juce::String getPartName(int part) const` | Reads the part name. |
+| `setPartName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:111` | `void setPartName(int part, const juce::String& name)` | Writes the part name. |
+| `getMacroName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:112` | `juce::String getMacroName(int index) const` | Reads the macro name. |
+| `setMacroName` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:113` | `void setMacroName(int index, const juce::String& name)` | Writes the macro name. |
+| `macroEffectiveValue` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:114` | `double macroEffectiveValue(int index) const` | Returns the macro effective value value. |
+| `macroFeedback` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:123` | `MacroFeedback macroFeedback(int index) const` | Returns the macro feedback value. |
+| `getUiActivePart` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:124` | `int getUiActivePart() const` | Reads the UI active part. |
+| `setUiActivePart` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:125` | `void setUiActivePart(int part)` | Writes the UI active part. |
+| `getUiPage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:126` | `int getUiPage() const` | Reads the UI page. |
+| `setUiPage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:127` | `void setUiPage(int page)` | Writes the UI page. |
+| `createLayout` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:133` | `static juce::AudioProcessorValueTreeState::ParameterLayout createLayout()` | Creates the layout. |
+| `feedMessage` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:134` | `static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)` | Feeds the message. |
+| `syncParams` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:135` | `void syncParams()` | Writes the changed APVTS values to the engine. |
+| `syncMacros` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:136` | `void syncMacros()` | Resolves the six macros to destination offsets and writes the effective values. |
+| `updateTempo` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:138` | `void updateTempo(const juce::MidiBuffer& midi, int frames)` | Resolve the host, clock and manual tempo and write it to the engine. |
+| `renderCore` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:139` | `void renderCore(int32_t* out, int frames)` | Renders one core chunk through the engine interface. |
+| `pushTapScopes` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:140` | `void pushTapScopes(p1::Engine& engine, int frames)` | Copies the ten engine tap buffers into the scope rings. |
+| `publishMorph` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:141` | `void publishMorph(p1::Engine& engine)` | Publishes the eight live spectral morphs. |
+| `publishPhaseMaps` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:142` | `void publishPhaseMaps(p1::Engine& engine)` | Publishes the eight phase-map snapshots through the three-buffer handoff. |
+| `feedScheduled` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:143` | `void feedScheduled(int64_t limit)` | Feeds the scheduled MIDI events whose core frame is before the limit. |
+| `flushDeferred` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:144` | `void flushDeferred()` | Feeds the note-offs that waited for the chunk to render. |
+| `coreChunk` | TypePAlphaAudioProcessor | `plugin/juce/PluginProcessor.h:145` | `static void coreChunk(void* context, p1::Engine& engine, int frames)` | Runs the per-core-chunk MIDI, tap and snapshot work. |
 | `reset` | TempoTracker | `plugin/juce/TempoTracker.h:19` | `void reset(double manual = kTempoDefault)` | Restore the tracker to the manual value with no host or clock source. |
 | `setManual` | TempoTracker | `plugin/juce/TempoTracker.h:30` | `void setManual(double bpm)` | The BPM the header knob holds. |
 | `setManualSource` | TempoTracker | `plugin/juce/TempoTracker.h:37` | `void setManualSource(bool manual)` | The header switch. True forces the manual value over the host. |
@@ -718,40 +732,42 @@ paths in depth.
 | `remapWaveform19` |  | `plugin/preset/PresetStore.cpp:156` | `int32_t remapWaveform19(int32_t value)` | Version 19 inserts the half square at waveform 11, so the old square, saw and spectrum move up one. Values below 11 keep their meaning. |
 | `remapAlgorithm19` |  | `plugin/preset/PresetStore.cpp:163` | `int32_t remapAlgorithm19(int32_t value)` | Version 19 inserts one algorithm after 4 and another after 6, so the old algorithms 5, 6 and 7 become 6, 7 and 9. |
 | `remapAlgorithm21` |  | `plugin/preset/PresetStore.cpp:176` | `int32_t remapAlgorithm21(int32_t value)` | Version 21 inserts one algorithm after 3 and one after 5, so the post-v19 algorithms 4 to 9 move to 5, 6, 8, 9, 10 and 11. |
-| `remapInsertionValues` |  | `plugin/preset/PresetStore.cpp:200` | `void remapInsertionValues(std::vector<int32_t>& params, uint8_t version, int algorithmIndex, const std::array<int, 4>& waveIndices)` | Shift the algorithm and waveform values of an older record. The record length is unchanged, so this runs on both the grow path and the same-size load path. A version 18 record gets the version 19 insertion remap first, then the version 21 algorithm remap. |
-| `PresetStore` |  | `plugin/preset/PresetStore.cpp:224` | `PresetStore::PresetStore(int partParamCount, int partCount, std::vector<int32_t> defaults) : partParamCount_(std::max(0, partParamCount)), partCount_(std::max(0, partCount)), de...` | Returns the preset store value. |
-| `partRecordSize` |  | `plugin/preset/PresetStore.cpp:238` | `std::size_t PresetStore::partRecordSize() const` | Returns the part record size value. |
-| `multiRecordSize` |  | `plugin/preset/PresetStore.cpp:243` | `std::size_t PresetStore::multiRecordSize() const` | Returns the multi record size value. |
-| `savePart` |  | `plugin/preset/PresetStore.cpp:248` | `bool PresetStore::savePart(int slot, const std::string& name, const std::vector<int32_t>& params)` | Stores one part record in the in-memory bank. |
-| `loadPart` |  | `plugin/preset/PresetStore.cpp:265` | `bool PresetStore::loadPart(int slot, std::string& name, std::vector<int32_t>& params) const` | Reads one part record from the in-memory bank. |
-| `partUsed` |  | `plugin/preset/PresetStore.cpp:276` | `bool PresetStore::partUsed(int slot) const` | Tests the part used condition. |
-| `partName` |  | `plugin/preset/PresetStore.cpp:282` | `std::string PresetStore::partName(int slot) const` | Returns the part name value. |
-| `partParams` |  | `plugin/preset/PresetStore.cpp:289` | `const std::vector<int32_t>& PresetStore::partParams(int slot) const` | Returns the part params value. |
-| `saveMulti` |  | `plugin/preset/PresetStore.cpp:297` | `bool PresetStore::saveMulti(int slot, const std::string& name, const std::vector<uint8_t>& partSlot, const std::vector<int32_t>& level, const std::vector<int32_t>& delay, const ...` | Saves the multi. |
-| `loadMulti` |  | `plugin/preset/PresetStore.cpp:331` | `bool PresetStore::loadMulti(int slot, Multi& out) const` | Loads the multi. |
-| `multiUsed` |  | `plugin/preset/PresetStore.cpp:339` | `bool PresetStore::multiUsed(int slot) const` | Tests the multi used condition. |
-| `multiName` |  | `plugin/preset/PresetStore.cpp:345` | `std::string PresetStore::multiName(int slot) const` | Returns the multi name value. |
-| `packPartBank` |  | `plugin/preset/PresetStore.cpp:352` | `std::vector<uint8_t> PresetStore::packPartBank() const` | Packs all 128 part records. |
-| `loadPartBank` |  | `plugin/preset/PresetStore.cpp:367` | `bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)` | Loads and migrates a part bank. |
-| `packMultiBank` |  | `plugin/preset/PresetStore.cpp:417` | `std::vector<uint8_t> PresetStore::packMultiBank() const` | Packs all 64 multi records. |
-| `loadMultiBank` |  | `plugin/preset/PresetStore.cpp:442` | `bool PresetStore::loadMultiBank(const uint8_t* data, std::size_t size)` | Loads a multi bank, including the old macro-less size. |
-| `packLibrary` |  | `plugin/preset/PresetStore.cpp:502` | `std::vector<uint8_t> PresetStore::packLibrary() const` | Packs the library header, part bank and multi bank. |
-| `loadLibrary` |  | `plugin/preset/PresetStore.cpp:524` | `bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)` | Loads a library file and migrates its part records. |
-| `toVersion14Index` |  | `plugin/preset/PresetStore.cpp:624` | `int PresetStore::toVersion14Index(int targetIndex) const` | The part-block index in the version 14 layout, before the 34 LFO fade slots were inserted. |
-| `toVersion13Index` |  | `plugin/preset/PresetStore.cpp:633` | `int PresetStore::toVersion13Index(int targetIndex) const` | Version 13 to 14 removed each spectral depth (134, 325, 516, 707), grew * each spectral block by three slots at `on`, and then grew the filter * block by two at its own base. |
-| `toVersion13aIndex` |  | `plugin/preset/PresetStore.cpp:658` | `int PresetStore::toVersion13aIndex(int targetIndex) const` | The version 14 layout before the filter block became absolute. |
-| `toVersion12Index` |  | `plugin/preset/PresetStore.cpp:677` | `int PresetStore::toVersion12Index(int targetIndex) const` | The part-block index in the version 12 layout, before the five offset slots and the five absolute blocks were inserted. |
-| `migratePartBank` |  | `plugin/preset/PresetStore.cpp:697` | `bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const` | Expands a part bank through the version 10 to 19 chain. |
-| `hasChanges` |  | `plugin/preset/PresetStore.cpp:1084` | `bool PresetStore::hasChanges() const` | Reports whether any local slot is dirty. |
-| `mergeInto` |  | `plugin/preset/PresetStore.cpp:1092` | `std::vector<PresetStore::Conflict> PresetStore::mergeInto(PresetStore& disk)` | Merges the local change set into a disk store and reports conflicts. |
-| `adoptLibrary` |  | `plugin/preset/PresetStore.cpp:1139` | `void PresetStore::adoptLibrary(const PresetStore& other)` | Takes the merged banks and keeps the routing state. |
-| `markSaved` |  | `plugin/preset/PresetStore.cpp:1150` | `void PresetStore::markSaved()` | Clears the local change set. |
-| `findFreePartSlot` |  | `plugin/preset/PresetStore.cpp:1156` | `int PresetStore::findFreePartSlot() const` | Finds an unused part slot. |
-| `findFreeMultiSlot` |  | `plugin/preset/PresetStore.cpp:1164` | `int PresetStore::findFreeMultiSlot() const` | Finds an unused multi slot. |
-| `setCurrentMulti` |  | `plugin/preset/PresetStore.cpp:1172` | `void PresetStore::setCurrentMulti(int slot)` | Sets the current multi-patch slot. |
-| `partSource` |  | `plugin/preset/PresetStore.cpp:1177` | `int PresetStore::partSource(int part) const` | Returns the part source value. |
-| `setPartSource` |  | `plugin/preset/PresetStore.cpp:1184` | `void PresetStore::setPartSource(int part, int slot)` | Sets the library part source for a part. |
-| `shortName` |  | `plugin/preset/PresetStore.cpp:1192` | `std::string PresetStore::shortName(const std::string& name)` | Returns the short name value. |
+| `remapAlgorithm25` |  | `plugin/preset/PresetStore.cpp:198` | `int32_t remapAlgorithm25(int32_t value)` | Version 25 inserts the three new algorithms after 6, so the old algorithms 7 to 11 move to 10 to 14. Algorithms 0 to 6 keep their meaning. |
+| `remapInsertionValues` |  | `plugin/preset/PresetStore.cpp:207` | `void remapInsertionValues(std::vector<int32_t>& params, uint8_t version, int algorithmIndex, const std::array<int, 4>& waveIndices)` | Shift the algorithm and waveform values of an older record. The record length is unchanged, so this runs on both the grow path and the same-size load path. A version 18 record gets the version 19 insertion remap first, then the version 21 algorithm remap and the version 25 renumber. |
+| `remapRateValues` |  | `plugin/preset/PresetStore.cpp:238` | `void PresetStore::remapRateValues(std::vector<int32_t>& params, uint8_t version) const` | Halve the Q32 LFO/clock rate values of a pre-version-24 record. |
+| `PresetStore` |  | `plugin/preset/PresetStore.cpp:254` | `PresetStore::PresetStore(int partParamCount, int partCount, std::vector<int32_t> defaults) : partParamCount_(std::max(0, partParamCount)), partCount_(std::max(0, partCount)), de...` | Returns the preset store value. |
+| `partRecordSize` |  | `plugin/preset/PresetStore.cpp:268` | `std::size_t PresetStore::partRecordSize() const` | Returns the part record size value. |
+| `multiRecordSize` |  | `plugin/preset/PresetStore.cpp:273` | `std::size_t PresetStore::multiRecordSize() const` | Returns the multi record size value. |
+| `savePart` |  | `plugin/preset/PresetStore.cpp:278` | `bool PresetStore::savePart(int slot, const std::string& name, const std::vector<int32_t>& params)` | Stores one part record in the in-memory bank. |
+| `loadPart` |  | `plugin/preset/PresetStore.cpp:295` | `bool PresetStore::loadPart(int slot, std::string& name, std::vector<int32_t>& params) const` | Reads one part record from the in-memory bank. |
+| `partUsed` |  | `plugin/preset/PresetStore.cpp:306` | `bool PresetStore::partUsed(int slot) const` | Tests the part used condition. |
+| `partName` |  | `plugin/preset/PresetStore.cpp:312` | `std::string PresetStore::partName(int slot) const` | Returns the part name value. |
+| `partParams` |  | `plugin/preset/PresetStore.cpp:319` | `const std::vector<int32_t>& PresetStore::partParams(int slot) const` | Returns the part params value. |
+| `saveMulti` |  | `plugin/preset/PresetStore.cpp:327` | `bool PresetStore::saveMulti(int slot, const std::string& name, const std::vector<uint8_t>& partSlot, const std::vector<int32_t>& level, const std::vector<int32_t>& delay, const ...` | Saves the multi. |
+| `loadMulti` |  | `plugin/preset/PresetStore.cpp:361` | `bool PresetStore::loadMulti(int slot, Multi& out) const` | Loads the multi. |
+| `multiUsed` |  | `plugin/preset/PresetStore.cpp:369` | `bool PresetStore::multiUsed(int slot) const` | Tests the multi used condition. |
+| `multiName` |  | `plugin/preset/PresetStore.cpp:375` | `std::string PresetStore::multiName(int slot) const` | Returns the multi name value. |
+| `packPartBank` |  | `plugin/preset/PresetStore.cpp:382` | `std::vector<uint8_t> PresetStore::packPartBank() const` | Packs all 128 part records. |
+| `loadPartBank` |  | `plugin/preset/PresetStore.cpp:397` | `bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)` | Loads and migrates a part bank. |
+| `packMultiBank` |  | `plugin/preset/PresetStore.cpp:448` | `std::vector<uint8_t> PresetStore::packMultiBank() const` | Packs all 64 multi records. |
+| `loadMultiBank` |  | `plugin/preset/PresetStore.cpp:473` | `bool PresetStore::loadMultiBank(const uint8_t* data, std::size_t size)` | Loads a multi bank, including the old macro-less size. |
+| `packLibrary` |  | `plugin/preset/PresetStore.cpp:533` | `std::vector<uint8_t> PresetStore::packLibrary() const` | Packs the library header, part bank and multi bank. |
+| `loadLibrary` |  | `plugin/preset/PresetStore.cpp:555` | `bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)` | Loads a library file and migrates its part records. |
+| `toVersion14Index` |  | `plugin/preset/PresetStore.cpp:656` | `int PresetStore::toVersion14Index(int targetIndex) const` | The part-block index in the version 14 layout, before the 34 LFO fade slots were inserted. |
+| `toVersion13Index` |  | `plugin/preset/PresetStore.cpp:665` | `int PresetStore::toVersion13Index(int targetIndex) const` | Version 13 to 14 removed each spectral depth (134, 325, 516, 707), grew * each spectral block by three slots at `on`, and then grew the filter * block by two at its own base. |
+| `toVersion13aIndex` |  | `plugin/preset/PresetStore.cpp:690` | `int PresetStore::toVersion13aIndex(int targetIndex) const` | The version 14 layout before the filter block became absolute. |
+| `toVersion12Index` |  | `plugin/preset/PresetStore.cpp:709` | `int PresetStore::toVersion12Index(int targetIndex) const` | The part-block index in the version 12 layout, before the five offset slots and the five absolute blocks were inserted. |
+| `migratePartBank` |  | `plugin/preset/PresetStore.cpp:729` | `bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const` | Expands a part bank through the version 10 to 19 chain. |
+| `hasChanges` |  | `plugin/preset/PresetStore.cpp:1117` | `bool PresetStore::hasChanges() const` | Reports whether any local slot is dirty. |
+| `mergeInto` |  | `plugin/preset/PresetStore.cpp:1125` | `std::vector<PresetStore::Conflict> PresetStore::mergeInto(PresetStore& disk)` | Merges the local change set into a disk store and reports conflicts. |
+| `adoptLibrary` |  | `plugin/preset/PresetStore.cpp:1183` | `void PresetStore::adoptLibrary(const PresetStore& other)` | Takes the merged banks and keeps the routing state. |
+| `markSaved` |  | `plugin/preset/PresetStore.cpp:1194` | `void PresetStore::markSaved()` | Clears the local change set. |
+| `findFreePartSlot` |  | `plugin/preset/PresetStore.cpp:1200` | `int PresetStore::findFreePartSlot() const` | Finds an unused part slot. |
+| `findFreeMultiSlot` |  | `plugin/preset/PresetStore.cpp:1208` | `int PresetStore::findFreeMultiSlot() const` | Finds an unused multi slot. |
+| `setCurrentMulti` |  | `plugin/preset/PresetStore.cpp:1216` | `void PresetStore::setCurrentMulti(int slot)` | Sets the current multi-patch slot. |
+| `partSource` |  | `plugin/preset/PresetStore.cpp:1221` | `int PresetStore::partSource(int part) const` | Returns the part source value. |
+| `setPartSource` |  | `plugin/preset/PresetStore.cpp:1228` | `void PresetStore::setPartSource(int part, int slot)` | Sets the library part source for a part. |
+| `shortName` |  | `plugin/preset/PresetStore.cpp:1236` | `std::string PresetStore::shortName(const std::string& name)` | Returns the short name value. |
 | `partParamCount` | PresetStore | `plugin/preset/PresetStore.hpp:47` | `int partParamCount() const` | Returns the part param count value. |
 | `partCount` | PresetStore | `plugin/preset/PresetStore.hpp:48` | `int partCount() const` | Returns the part count value. |
 | `partRecordSize` | PresetStore | `plugin/preset/PresetStore.hpp:49` | `std::size_t partRecordSize() const` | Returns the part record size value. |
@@ -781,20 +797,22 @@ paths in depth.
 | `setAbsEnvelopeIndices` | PresetStore | `plugin/preset/PresetStore.hpp:132` | `void setAbsEnvelopeIndices(int filter, const std::array<int, 4>& spectral)` | The part-block index of `fenv_on` and of each operator's `spec_env_on`, used to remap a version 13 record where the filter and spectral envelopes became absolute and gained on, release and mode controls. -1 in any slot means no layout was supplied. |
 | `setLfoFadeIndices` | PresetStore | `plugin/preset/PresetStore.hpp:141` | `void setLfoFadeIndices(const std::array<int, 34>& indices)` | The part-block indices of the 34 LFO fade parameters, used to remap a version 14 record to the version 15 layout. -1 in any slot means the caller has no layout, so the older append-only migration runs instead. |
 | `setInsertionIndices` | PresetStore | `plugin/preset/PresetStore.hpp:151` | `void setInsertionIndices(int algorithm, const std::array<int, 4>& waves)` | The part-block index of `algorithm` and of each operator's `waveform`, used to remap a version 18 record: version 19 inserts the half square after pulse and two algorithms after 4 and 6. -1 means the caller has no layout, so the values stay as they are. |
-| `markSaved` | PresetStore | `plugin/preset/PresetStore.hpp:158` | `void markSaved()` | Drop the queued changes after the file holds them. |
-| `hasChanges` | PresetStore | `plugin/preset/PresetStore.hpp:160` | `bool hasChanges() const` | Reports whether any local slot is dirty. |
-| `findFreePartSlot` | PresetStore | `plugin/preset/PresetStore.hpp:162` | `int findFreePartSlot() const` | Finds an unused part slot. |
-| `findFreeMultiSlot` | PresetStore | `plugin/preset/PresetStore.hpp:163` | `int findFreeMultiSlot() const` | Finds an unused multi slot. |
-| `currentMulti` | PresetStore | `plugin/preset/PresetStore.hpp:165` | `int currentMulti() const` | Returns the current multi value. |
-| `setCurrentMulti` | PresetStore | `plugin/preset/PresetStore.hpp:166` | `void setCurrentMulti(int slot)` | Sets the current multi-patch slot. |
-| `partSource` | PresetStore | `plugin/preset/PresetStore.hpp:167` | `int partSource(int part) const` | Returns the part source value. |
-| `setPartSource` | PresetStore | `plugin/preset/PresetStore.hpp:168` | `void setPartSource(int part, int slot)` | Sets the library part source for a part. |
-| `shortName` | PresetStore | `plugin/preset/PresetStore.hpp:171` | `static std::string shortName(const std::string& name)` | Returns the short name value. |
-| `toVersion12Index` | PresetStore | `plugin/preset/PresetStore.hpp:175` | `int toVersion12Index(int targetIndex) const` | The part-block index in the version 12 layout, before the five offset slots and the five absolute blocks were inserted. |
-| `toVersion14Index` | PresetStore | `plugin/preset/PresetStore.hpp:179` | `int toVersion14Index(int targetIndex) const` | The part-block index in the version 14 layout, before the 34 LFO fade slots were inserted. |
-| `toVersion13Index` | PresetStore | `plugin/preset/PresetStore.hpp:183` | `int toVersion13Index(int targetIndex) const` | The part-block index in the version 13 layout, before the ten absolute envelope slots were inserted. |
-| `toVersion13aIndex` | PresetStore | `plugin/preset/PresetStore.hpp:187` | `int toVersion13aIndex(int targetIndex) const` | The part-block index in the intermediate version 14 layout, after the spectral envelope blocks changed but before the filter block did. |
-| `migratePartBank` | PresetStore | `plugin/preset/PresetStore.hpp:193` | `bool migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const` | Expand a part bank saved with `oldCount` params per record to the current count. The chain runs version 10 operator blocks, the version 11 pan reorder, the version 12 offset envelope insert, and the version 13 filter and spectral insert. |
+| `setRateIndices` | PresetStore | `plugin/preset/PresetStore.hpp:167` | `void setRateIndices(const std::vector<RateIndex>& indices)` | Writes the rate indices. |
+| `markSaved` | PresetStore | `plugin/preset/PresetStore.hpp:173` | `void markSaved()` | Drop the queued changes after the file holds them. |
+| `hasChanges` | PresetStore | `plugin/preset/PresetStore.hpp:175` | `bool hasChanges() const` | Reports whether any local slot is dirty. |
+| `findFreePartSlot` | PresetStore | `plugin/preset/PresetStore.hpp:177` | `int findFreePartSlot() const` | Finds an unused part slot. |
+| `findFreeMultiSlot` | PresetStore | `plugin/preset/PresetStore.hpp:178` | `int findFreeMultiSlot() const` | Finds an unused multi slot. |
+| `currentMulti` | PresetStore | `plugin/preset/PresetStore.hpp:180` | `int currentMulti() const` | Returns the current multi value. |
+| `setCurrentMulti` | PresetStore | `plugin/preset/PresetStore.hpp:181` | `void setCurrentMulti(int slot)` | Sets the current multi-patch slot. |
+| `partSource` | PresetStore | `plugin/preset/PresetStore.hpp:182` | `int partSource(int part) const` | Returns the part source value. |
+| `setPartSource` | PresetStore | `plugin/preset/PresetStore.hpp:183` | `void setPartSource(int part, int slot)` | Sets the library part source for a part. |
+| `shortName` | PresetStore | `plugin/preset/PresetStore.hpp:186` | `static std::string shortName(const std::string& name)` | Returns the short name value. |
+| `toVersion12Index` | PresetStore | `plugin/preset/PresetStore.hpp:190` | `int toVersion12Index(int targetIndex) const` | The part-block index in the version 12 layout, before the five offset slots and the five absolute blocks were inserted. |
+| `toVersion14Index` | PresetStore | `plugin/preset/PresetStore.hpp:194` | `int toVersion14Index(int targetIndex) const` | The part-block index in the version 14 layout, before the 34 LFO fade slots were inserted. |
+| `toVersion13Index` | PresetStore | `plugin/preset/PresetStore.hpp:198` | `int toVersion13Index(int targetIndex) const` | The part-block index in the version 13 layout, before the ten absolute envelope slots were inserted. |
+| `toVersion13aIndex` | PresetStore | `plugin/preset/PresetStore.hpp:202` | `int toVersion13aIndex(int targetIndex) const` | The part-block index in the intermediate version 14 layout, after the spectral envelope blocks changed but before the filter block did. |
+| `migratePartBank` | PresetStore | `plugin/preset/PresetStore.hpp:208` | `bool migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const` | Expand a part bank saved with `oldCount` params per record to the current count. The chain runs version 10 operator blocks, the version 11 pan reorder, the version 12 offset envelope insert, and the version 13 filter and spectral insert. |
+| `remapRateValues` | PresetStore | `plugin/preset/PresetStore.hpp:211` | `void remapRateValues(std::vector<int32_t>& params, uint8_t version) const` | Halve the Q32 LFO/clock rate values of a pre-version-24 record. |
 | `partParamDefaults` |  | `plugin/preset/part_defaults.h:12` | `inline std::vector<int32_t> partParamDefaults()` | Returns the part param defaults value. |
 | `slot_save` |  | `plugin/preset/presets_host.c:8` | `int slot_save(uint32_t i, const void *p, uint32_t n)` | Writes a bank or record through the host store. |
 | `slot_load` |  | `plugin/preset/presets_host.c:16` | `int slot_load(uint32_t i, void *p, uint32_t n)` | Reads a bank, record or library file and migrates it. |
@@ -828,33 +846,33 @@ paths in depth.
 | `setEngineParam` |  | `plugin/tests/additive_engine_bench.cpp:34` | `bool setEngineParam(p1::Engine& engine, const char* id, int32_t value)` | Writes the engine param. |
 | `writeWav` |  | `plugin/tests/additive_engine_bench.cpp:45` | `void writeWav(const std::string& path, const std::vector<int32_t>& samples)` | Writes the WAV capture. |
 | `main` |  | `plugin/tests/additive_engine_bench.cpp:89` | `int main(int argc, char** argv)` | Runs the test or tool entry point. |
-| `check` |  | `plugin/tests/beta4_engine.cpp:18` | `void check(bool ok, const char* what)` | Records a test assertion. |
-| `param_id` |  | `plugin/tests/beta4_engine.cpp:25` | `uint32_t param_id(const char* name)` | Returns the param id value. |
-| `set_param` |  | `plugin/tests/beta4_engine.cpp:34` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
-| `base_setup` |  | `plugin/tests/beta4_engine.cpp:45` | `bool base_setup(p1::Engine& engine)` | Tests the base setup condition. |
-| `render` |  | `plugin/tests/beta4_engine.cpp:76` | `void render(p1::Engine& engine, int blocks, std::vector<int32_t>* out = nullptr)` | Runs the render step for the surrounding code. |
-| `same` |  | `plugin/tests/beta4_engine.cpp:87` | `bool same(const std::vector<int32_t>& a, const std::vector<int32_t>& b)` | Compares a rendered result with its reference. |
-| `main` |  | `plugin/tests/beta4_engine.cpp:95` | `int main()` | Sync ratio 0 keeps the timer still, so the output is the normal phasor. |
+| `check` |  | `plugin/tests/beta4_engine.cpp:19` | `void check(bool ok, const char* what)` | Records a test assertion. |
+| `param_id` |  | `plugin/tests/beta4_engine.cpp:26` | `uint32_t param_id(const char* name)` | Returns the param id value. |
+| `set_param` |  | `plugin/tests/beta4_engine.cpp:35` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
+| `base_setup` |  | `plugin/tests/beta4_engine.cpp:46` | `bool base_setup(p1::Engine& engine)` | Tests the base setup condition. |
+| `render` |  | `plugin/tests/beta4_engine.cpp:77` | `void render(p1::Engine& engine, int blocks, std::vector<int32_t>* out = nullptr)` | Runs the render step for the surrounding code. |
+| `same` |  | `plugin/tests/beta4_engine.cpp:88` | `bool same(const std::vector<int32_t>& a, const std::vector<int32_t>& b)` | Compares a rendered result with its reference. |
+| `main` |  | `plugin/tests/beta4_engine.cpp:96` | `int main()` | Sync ratio 0 keeps the timer still, so the output is the normal phasor. |
 | `saveSnapshot` |  | `plugin/tests/editor_snapshot.cpp:16` | `bool saveSnapshot(juce::AudioProcessorEditor& editor, const juce::File& file)` | Saves the snapshot. |
 | `main` |  | `plugin/tests/editor_snapshot.cpp:32` | `int main(int argc, char** argv)` | Runs the test or tool entry point. |
-| `midi_get` |  | `plugin/tests/engine_parity.cpp:18` | `int midi_get(uint8_t*, uint8_t*, uint8_t*)` | Returns the MIDI get value. |
-| `check` |  | `plugin/tests/engine_parity.cpp:27` | `void check(bool ok, const char* what)` | Records a test assertion. |
-| `same` |  | `plugin/tests/engine_parity.cpp:34` | `bool same(const int32_t* a, const int32_t* b, std::size_t n)` | Compares a rendered result with its reference. |
-| `param_id` |  | `plugin/tests/engine_parity.cpp:39` | `uint32_t param_id(const char* name)` | Returns the param id value. |
-| `separate_channels` |  | `plugin/tests/engine_parity.cpp:50` | `void separate_channels(p1::Engine& engine)` | These isolation tests address the two parts by channel. The factory patch now puts both parts on channel 1, so the test separates them explicitly. |
-| `test_engine_render` |  | `plugin/tests/engine_parity.cpp:58` | `void test_engine_render()` | Runs the `test_engine_render` case. |
-| `test_state_isolation` |  | `plugin/tests/engine_parity.cpp:75` | `void test_state_isolation()` | Runs the `test_state_isolation` case. |
-| `test_filter_is_per_part` |  | `plugin/tests/engine_parity.cpp:103` | `void test_filter_is_per_part()` | Runs the `test_filter_is_per_part` case. |
-| `filter_rms` |  | `plugin/tests/engine_parity.cpp:168` | `double filter_rms(int32_t resonance, bool carriers)` | Returns the filter RMS value. |
-| `test_filter_output_gate` |  | `plugin/tests/engine_parity.cpp:211` | `void test_filter_output_gate()` | Runs the `test_filter_output_gate` case. |
-| `test_sustain_isolation` |  | `plugin/tests/engine_parity.cpp:226` | `void test_sustain_isolation()` | Runs the `test_sustain_isolation` case. |
-| `test_channel_separation` |  | `plugin/tests/engine_parity.cpp:249` | `void test_channel_separation()` | Runs the `test_channel_separation` case. |
-| `test_sustain_per_channel` |  | `plugin/tests/engine_parity.cpp:273` | `void test_sustain_per_channel()` | Runs the `test_sustain_per_channel` case. |
-| `test_all_notes_off_per_channel` |  | `plugin/tests/engine_parity.cpp:297` | `void test_all_notes_off_per_channel()` | Runs the `test_all_notes_off_per_channel` case. |
-| `test_bend_per_part` |  | `plugin/tests/engine_parity.cpp:324` | `void test_bend_per_part()` | Runs the `test_bend_per_part` case. |
-| `test_pan_per_part` |  | `plugin/tests/engine_parity.cpp:352` | `void test_pan_per_part()` | Runs the `test_pan_per_part` case. |
-| `test_pan_envelope` |  | `plugin/tests/engine_parity.cpp:375` | `void test_pan_envelope()` | Runs the `test_pan_envelope` case. |
-| `main` |  | `plugin/tests/engine_parity.cpp:405` | `int main(int argc, char** argv)` | Runs the test or tool entry point. |
+| `midi_get` |  | `plugin/tests/engine_parity.cpp:19` | `int midi_get(uint8_t*, uint8_t*, uint8_t*)` | Returns the MIDI get value. |
+| `check` |  | `plugin/tests/engine_parity.cpp:28` | `void check(bool ok, const char* what)` | Records a test assertion. |
+| `same` |  | `plugin/tests/engine_parity.cpp:35` | `bool same(const int32_t* a, const int32_t* b, std::size_t n)` | Compares a rendered result with its reference. |
+| `param_id` |  | `plugin/tests/engine_parity.cpp:40` | `uint32_t param_id(const char* name)` | Returns the param id value. |
+| `separate_channels` |  | `plugin/tests/engine_parity.cpp:51` | `void separate_channels(p1::Engine& engine)` | These isolation tests address the two parts by channel. The factory patch now puts both parts on channel 1, so the test separates them explicitly. |
+| `test_engine_render` |  | `plugin/tests/engine_parity.cpp:59` | `void test_engine_render()` | Runs the `test_engine_render` case. |
+| `test_state_isolation` |  | `plugin/tests/engine_parity.cpp:76` | `void test_state_isolation()` | Runs the `test_state_isolation` case. |
+| `test_filter_is_per_part` |  | `plugin/tests/engine_parity.cpp:104` | `void test_filter_is_per_part()` | Runs the `test_filter_is_per_part` case. |
+| `filter_rms` |  | `plugin/tests/engine_parity.cpp:169` | `double filter_rms(int32_t resonance, bool carriers)` | Returns the filter RMS value. |
+| `test_filter_output_gate` |  | `plugin/tests/engine_parity.cpp:212` | `void test_filter_output_gate()` | Runs the `test_filter_output_gate` case. |
+| `test_sustain_isolation` |  | `plugin/tests/engine_parity.cpp:227` | `void test_sustain_isolation()` | Runs the `test_sustain_isolation` case. |
+| `test_channel_separation` |  | `plugin/tests/engine_parity.cpp:250` | `void test_channel_separation()` | Runs the `test_channel_separation` case. |
+| `test_sustain_per_channel` |  | `plugin/tests/engine_parity.cpp:274` | `void test_sustain_per_channel()` | Runs the `test_sustain_per_channel` case. |
+| `test_all_notes_off_per_channel` |  | `plugin/tests/engine_parity.cpp:298` | `void test_all_notes_off_per_channel()` | Runs the `test_all_notes_off_per_channel` case. |
+| `test_bend_per_part` |  | `plugin/tests/engine_parity.cpp:325` | `void test_bend_per_part()` | Runs the `test_bend_per_part` case. |
+| `test_pan_per_part` |  | `plugin/tests/engine_parity.cpp:353` | `void test_pan_per_part()` | Runs the `test_pan_per_part` case. |
+| `test_pan_envelope` |  | `plugin/tests/engine_parity.cpp:376` | `void test_pan_envelope()` | Runs the `test_pan_envelope` case. |
+| `main` |  | `plugin/tests/engine_parity.cpp:406` | `int main(int argc, char** argv)` | Runs the test or tool entry point. |
 | `check` |  | `plugin/tests/envelope_stages.cpp:17` | `void check(bool ok, const char* what)` | Records a test assertion. |
 | `param_id` |  | `plugin/tests/envelope_stages.cpp:24` | `uint32_t param_id(const char* name)` | Returns the param id value. |
 | `set_param` |  | `plugin/tests/envelope_stages.cpp:33` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
@@ -886,18 +904,18 @@ paths in depth.
 | `check` |  | `plugin/tests/filter_law.cpp:14` | `void check(bool ok, const char* what)` | Records a test assertion. |
 | `res_k` |  | `plugin/tests/filter_law.cpp:21` | `int32_t res_k(int32_t res)` | Returns the res k value. |
 | `main` |  | `plugin/tests/filter_law.cpp:29` | `int main()` | Runs the test or tool entry point. |
-| `check` |  | `plugin/tests/fixed_operator.cpp:22` | `void check(bool ok, const char* what)` | Records a test assertion. |
-| `param_id` |  | `plugin/tests/fixed_operator.cpp:29` | `uint32_t param_id(const char* name)` | Returns the param id value. |
-| `set_param` |  | `plugin/tests/fixed_operator.cpp:38` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
-| `base` |  | `plugin/tests/fixed_operator.cpp:49` | `bool base(p1::Engine& engine)` | Tests the base condition. |
-| `fixed_op` |  | `plugin/tests/fixed_operator.cpp:82` | `bool fixed_op(p1::Engine& engine, int32_t hz)` | Tests the fixed op condition. |
-| `render` |  | `plugin/tests/fixed_operator.cpp:90` | `std::vector<int32_t> render(p1::Engine& engine, uint32_t note)` | Returns the render value. |
-| `positive_crossings` |  | `plugin/tests/fixed_operator.cpp:99` | `double positive_crossings(const std::vector<int32_t>& stereo, int from, int to)` | Returns the positive crossings value. |
-| `rms` |  | `plugin/tests/fixed_operator.cpp:111` | `double rms(const std::vector<int32_t>& stereo, int from, int to)` | Returns the RMS value. |
-| `peak_to_peak` |  | `plugin/tests/fixed_operator.cpp:121` | `double peak_to_peak(const std::vector<int32_t>& stereo, int from, int to)` | Returns the peak to peak value. |
-| `tap_mean` |  | `plugin/tests/fixed_operator.cpp:133` | `double tap_mean(p1::Engine& engine, uint32_t channel)` | Returns the tap mean value. |
-| `difference` |  | `plugin/tests/fixed_operator.cpp:144` | `double difference(const std::vector<int32_t>& a, const std::vector<int32_t>& b)` | Returns the difference value. |
-| `main` |  | `plugin/tests/fixed_operator.cpp:156` | `int main()` | Runs the test or tool entry point. |
+| `check` |  | `plugin/tests/fixed_operator.cpp:23` | `void check(bool ok, const char* what)` | Records a test assertion. |
+| `param_id` |  | `plugin/tests/fixed_operator.cpp:30` | `uint32_t param_id(const char* name)` | Returns the param id value. |
+| `set_param` |  | `plugin/tests/fixed_operator.cpp:39` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
+| `base` |  | `plugin/tests/fixed_operator.cpp:50` | `bool base(p1::Engine& engine)` | Tests the base condition. |
+| `fixed_op` |  | `plugin/tests/fixed_operator.cpp:83` | `bool fixed_op(p1::Engine& engine, int32_t hz)` | Tests the fixed op condition. |
+| `render` |  | `plugin/tests/fixed_operator.cpp:91` | `std::vector<int32_t> render(p1::Engine& engine, uint32_t note)` | Returns the render value. |
+| `positive_crossings` |  | `plugin/tests/fixed_operator.cpp:101` | `double positive_crossings(const std::vector<int32_t>& stereo, int from, int to)` | Returns the positive crossings value. |
+| `rms` |  | `plugin/tests/fixed_operator.cpp:113` | `double rms(const std::vector<int32_t>& stereo, int from, int to)` | Returns the RMS value. |
+| `peak_to_peak` |  | `plugin/tests/fixed_operator.cpp:123` | `double peak_to_peak(const std::vector<int32_t>& stereo, int from, int to)` | Returns the peak to peak value. |
+| `tap_mean` |  | `plugin/tests/fixed_operator.cpp:135` | `double tap_mean(p1::Engine& engine, uint32_t channel)` | Returns the tap mean value. |
+| `difference` |  | `plugin/tests/fixed_operator.cpp:146` | `double difference(const std::vector<int32_t>& a, const std::vector<int32_t>& b)` | Returns the difference value. |
+| `main` |  | `plugin/tests/fixed_operator.cpp:158` | `int main()` | Runs the test or tool entry point. |
 | `check` |  | `plugin/tests/lfo_fades.cpp:31` | `void check(bool ok, const char* what)` | Records a test assertion. |
 | `param_id` |  | `plugin/tests/lfo_fades.cpp:38` | `uint32_t param_id(const char* name)` | Returns the param id value. |
 | `set_param` |  | `plugin/tests/lfo_fades.cpp:47` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
@@ -913,6 +931,8 @@ paths in depth.
 | `same` |  | `plugin/tests/lfo_fades.cpp:192` | `bool same(const std::vector<int32_t>& a, const std::vector<int32_t>& b)` | Compares a rendered result with its reference. |
 | `all_family_levels` |  | `plugin/tests/lfo_fades.cpp:198` | `bool all_family_levels(p1::Engine& engine, uint32_t& rate, uint32_t& depth)` | Tests the all family levels condition. |
 | `main` |  | `plugin/tests/lfo_fades.cpp:223` | `int main()` | Runs the test or tool entry point. |
+| `main` |  | `plugin/tests/library_concurrency.py:19` | `def main()` | Runs the test or tool entry point. |
+| `main` |  | `plugin/tests/library_worker.cpp:15` | `int main(int argc, char** argv)` | Runs the test or tool entry point. |
 | `check` |  | `plugin/tests/operator_lfos.cpp:17` | `void check(bool ok, const char* what)` | Records a test assertion. |
 | `param_id` |  | `plugin/tests/operator_lfos.cpp:24` | `uint32_t param_id(const char* name)` | Returns the param id value. |
 | `set_param` |  | `plugin/tests/operator_lfos.cpp:33` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
@@ -995,14 +1015,17 @@ paths in depth.
 | `setRecordVersion` |  | `plugin/tests/preset_smoke.cpp:46` | `void setRecordVersion(uint8_t* record, uint32_t count, uint8_t version)` | `preset_part_pack` seals a current-version record. An older record needs the version byte and then a fresh CRC. |
 | `specIndex` |  | `plugin/tests/preset_smoke.cpp:56` | `int specIndex(const char* name)` | Returns the spec index value. |
 | `lfoFadeIndices` |  | `plugin/tests/preset_smoke.cpp:65` | `std::array<int, 34> lfoFadeIndices()` | Returns the LFO fade indices value. |
-| `main` |  | `plugin/tests/preset_smoke.cpp:82` | `int main()` | Runs the test or tool entry point. |
-| `amplitude` |  | `plugin/tests/rate_bridge_test.cpp:24` | `double amplitude(const std::vector<float>& samples, int start, int count, double frequency, double sampleRate)` | Returns the amplitude value. |
-| `rms` |  | `plugin/tests/rate_bridge_test.cpp:42` | `double rms(const std::vector<float>& samples, int start, int count)` | Returns the RMS value. |
-| `run` |  | `plugin/tests/rate_bridge_test.cpp:52` | `Measurement run(double hostRate, double frequency, int hostFrames, int blockSize)` | Runs one measured case and returns its result. |
-| `run` |  | `plugin/tests/rate_bridge_test.cpp:93` | `Measurement run(double hostRate, double frequency, int hostFrames)` | Runs one measured case and returns its result. |
-| `imageFrequencies` |  | `plugin/tests/rate_bridge_test.cpp:98` | `std::vector<double> imageFrequencies(double hostRate, double frequency)` | Returns the image frequencies value. |
-| `check` |  | `plugin/tests/rate_bridge_test.cpp:120` | `bool check(bool condition, const char* what)` | Records a test assertion. |
-| `main` |  | `plugin/tests/rate_bridge_test.cpp:128` | `int main()` | Runs the test or tool entry point. |
+| `rateIndices` |  | `plugin/tests/preset_smoke.cpp:80` | `std::vector<p1::PresetStore::RateIndex> rateIndices()` | Returns the rate indices value. |
+| `main` |  | `plugin/tests/preset_smoke.cpp:96` | `int main()` | Runs the test or tool entry point. |
+| `amplitude` |  | `plugin/tests/rate_bridge_test.cpp:25` | `double amplitude(const std::vector<float>& samples, int start, int count, double frequency, double sampleRate)` | Returns the amplitude value. |
+| `rms` |  | `plugin/tests/rate_bridge_test.cpp:43` | `double rms(const std::vector<float>& samples, int start, int count)` | Returns the RMS value. |
+| `run` |  | `plugin/tests/rate_bridge_test.cpp:53` | `Measurement run(double hostRate, double frequency, int hostFrames, int blockSize)` | Runs one measured case and returns its result. |
+| `run` |  | `plugin/tests/rate_bridge_test.cpp:94` | `Measurement run(double hostRate, double frequency, int hostFrames)` | Runs one measured case and returns its result. |
+| `imageFrequencies` |  | `plugin/tests/rate_bridge_test.cpp:99` | `std::vector<double> imageFrequencies(double hostRate, double frequency)` | Returns the image frequencies value. |
+| `check` |  | `plugin/tests/rate_bridge_test.cpp:121` | `bool check(bool condition, const char* what)` | Records a test assertion. |
+| `captureCore` |  | `plugin/tests/rate_bridge_test.cpp:133` | `void captureCore(void* context, p1::Engine&, int frames)` | Runs the capture core step for the surrounding code. |
+| `processHistoryMatches` |  | `plugin/tests/rate_bridge_test.cpp:147` | `bool processHistoryMatches()` | The `process` path renders whole control blocks, so the last chunk can run up to CONTROL_BLOCK-1 samples past the host block's last core frame. This pushes those extra samples into a reference bridge with a larger ring and checks that the production bridge reads the same FIR history. The push/pull test above never exercises the overshoot. |
+| `main` |  | `plugin/tests/rate_bridge_test.cpp:192` | `int main()` | Runs the test or tool entry point. |
 | `setParam` |  | `plugin/tests/spectral.cpp:24` | `bool setParam(p1::Engine& engine, const char* id, int32_t value)` | Writes the param. |
 | `setAll` |  | `plugin/tests/spectral.cpp:36` | `bool setAll(p1::Engine& engine, const std::vector<std::pair<const char*, int32_t>>& values)` | Writes the all. |
 | `magnitude` |  | `plugin/tests/spectral.cpp:45` | `double magnitude(const std::vector<int32_t>& samples, int start, int count, double frequency)` | Returns the magnitude value. |
@@ -1057,7 +1080,7 @@ paths in depth.
 | `_header` |  | `plugin/tools/additive_prototype.py:60` | `def _header()` | Implements the header helper. |
 | `_patch` |  | `plugin/tools/additive_prototype.py:113` | `def _patch(source: str)` | Implements the patch helper. |
 | `replace` |  | `plugin/tools/additive_prototype.py:120` | `def replace(match: re.Match[str])` | Implements the replace helper. |
-| `main` |  | `plugin/tools/additive_prototype.py:157` | `def main()` | Runs the test or tool entry point. |
+| `main` |  | `plugin/tools/additive_prototype.py:163` | `def main()` | Runs the test or tool entry point. |
 | `_read_wav` |  | `plugin/tools/feedback_figures.py:41` | `def _read_wav(path: Path)` | Implements the read WAV helper. |
 | `_chunk` |  | `plugin/tools/feedback_figures.py:50` | `def _chunk(tag: bytes, data: bytes)` | Implements the chunk helper. |
 | `_write_png` |  | `plugin/tools/feedback_figures.py:59` | `def _write_png(path: Path, width: int, height: int, rows: list[bytearray])` | Implements the write png helper. |
@@ -1498,16 +1521,20 @@ paths in depth.
 | `write_nodes` |  | `tools/gen_code_docs.py:1475` | `def write_nodes(out: Path)` | Writes the nodes. |
 | `write_tests` |  | `tools/gen_code_docs.py:1508` | `def write_tests(out: Path)` | Writes the tests. |
 | `main` |  | `tools/gen_code_docs.py:1551` | `def main()` | Runs the test or tool entry point. |
-| `q15` |  | `tools/gen_math_tables.py:40` | `def q15(x: float)` | Implements the q 15 helper. |
-| `q16` |  | `tools/gen_math_tables.py:45` | `def q16(x: float)` | Implements the q 16 helper. |
-| `c_array` |  | `tools/gen_math_tables.py:50` | `def c_array(ctype: str, name: str, values: list[int], width: int)` | Implements the c array helper. |
-| `rate_base` |  | `tools/gen_math_tables.py:64` | `def rate_base()` | Implements the rate base helper. |
-| `rate_r3_base` |  | `tools/gen_math_tables.py:71` | `def rate_r3_base()` | Implements the rate r 3 base helper. |
-| `keep_time` |  | `tools/gen_math_tables.py:78` | `def keep_time(coefficient: int, old_rate: float, new_rate: float)` | Transform a Q16 per-block coefficient to the new block period. |
-| `filter_g_q16` |  | `tools/gen_math_tables.py:85` | `def filter_g_q16(rate: float)` | The per-stage VCF coefficient at each log cutoff position. |
-| `build` |  | `tools/gen_math_tables.py:96` | `def build(rate: float)` | Implements the build helper. |
-| `render` |  | `tools/gen_math_tables.py:126` | `def render(rate: float)` | Implements the render helper. |
-| `main` |  | `tools/gen_math_tables.py:161` | `def main()` | Runs the test or tool entry point. |
+| `filter_table` |  | `tools/gen_hires_engine.py:44` | `def filter_table(rate: float)` | Implements the filter table helper. |
+| `c_array` |  | `tools/gen_hires_engine.py:58` | `def c_array(name: str, values: list[int])` | Implements the c array helper. |
+| `replace_filter_table` |  | `tools/gen_hires_engine.py:72` | `def replace_filter_table(header: str, rate: float)` | Implements the replace filter table helper. |
+| `main` |  | `tools/gen_hires_engine.py:83` | `def main()` | Runs the test or tool entry point. |
+| `q15` |  | `tools/gen_math_tables.py:41` | `def q15(x: float)` | Implements the q 15 helper. |
+| `q16` |  | `tools/gen_math_tables.py:46` | `def q16(x: float)` | Implements the q 16 helper. |
+| `c_array` |  | `tools/gen_math_tables.py:51` | `def c_array(ctype: str, name: str, values: list[int], width: int)` | Implements the c array helper. |
+| `rate_base` |  | `tools/gen_math_tables.py:65` | `def rate_base()` | Implements the rate base helper. |
+| `rate_r3_base` |  | `tools/gen_math_tables.py:72` | `def rate_r3_base()` | Implements the rate r 3 base helper. |
+| `keep_time` |  | `tools/gen_math_tables.py:79` | `def keep_time(coefficient: int, old_rate: float, new_rate: float)` | Transform a Q16 per-block coefficient to the new block period. |
+| `filter_g_q16` |  | `tools/gen_math_tables.py:86` | `def filter_g_q16(rate: float)` | The per-stage VCF coefficient at each log cutoff position. |
+| `build` |  | `tools/gen_math_tables.py:97` | `def build(rate: float, block: int)` | Implements the build helper. |
+| `render` |  | `tools/gen_math_tables.py:130` | `def render(rate: float, block: int)` | Implements the render helper. |
+| `main` |  | `tools/gen_math_tables.py:165` | `def main()` | Runs the test or tool entry point. |
 | `q15` |  | `tools/gen_wavetable.py:38` | `def q15(x: float)` | Implements the q 15 helper. |
 | `clamp15` |  | `tools/gen_wavetable.py:43` | `def clamp15(x: float)` | Round an already-Q15 value and clamp it into [-32768, 32767]. |
 | `sin_q15` |  | `tools/gen_wavetable.py:53` | `def sin_q15(phase: int)` | Implements the sin q 15 helper. |
@@ -1544,102 +1571,102 @@ paths in depth.
   Clears the ten tap buffers before a render block.
 - `type_p_alpha_render_pre_block` at line 8849 through 8976: `P1_DSP_API void type_p_alpha_render_pre_block(void)`
   Runs the control-rate gate, pan, delay and portamento work.
-- `type_p_alpha_render_voices_block` at line 8978 through 21501: `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)`
+- `type_p_alpha_render_voices_block` at line 8978 through 21528: `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)`
   Runs the per-voice node graph and the audio render.
-- `type_p_alpha_render_post_block` at line 21503 through 21519: `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)`
+- `type_p_alpha_render_post_block` at line 21530 through 21546: `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)`
   Applies the DC blocker and writes interleaved output.
-- `type_p_alpha_dsp_render_s` at line 21521 through 21529: `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)`
-  Drives 32-sample blocks through pre, voices and post.
-- `type_p_alpha_dsp_reset_s` at line 21531 through 21541: `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_render_s` at line 21548 through 21556: `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)`
+  Drives 64-sample blocks through pre, voices and post.
+- `type_p_alpha_dsp_reset_s` at line 21558 through 21568: `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)`
   Clears the voice, delay and mono state.
-- `type_p_alpha_dsp_note_on_ch_s` at line 21543 through 21669: `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)`
+- `type_p_alpha_dsp_note_on_ch_s` at line 21570 through 21696: `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)`
   Routes a note to the matching parts and allocates poly or mono voices.
-- `type_p_alpha_dsp_note_on_s` at line 21671 through 21674: `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)`
+- `type_p_alpha_dsp_note_on_s` at line 21698 through 21701: `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)`
   Omni wrapper for the note-on path.
-- `type_p_alpha_dsp_note_off_ch_s` at line 21676 through 21721: `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)`
+- `type_p_alpha_dsp_note_off_ch_s` at line 21703 through 21748: `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)`
   Releases matching voices and applies the mono fallback.
-- `type_p_alpha_dsp_note_off_s` at line 21723 through 21725: `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)`
+- `type_p_alpha_dsp_note_off_s` at line 21750 through 21752: `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)`
   Omni wrapper for the note-off path.
-- `type_p_alpha_dsp_all_notes_off_ch_s` at line 21727 through 21740: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)`
+- `type_p_alpha_dsp_all_notes_off_ch_s` at line 21754 through 21767: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)`
   Releases or kills the voices on one channel.
-- `type_p_alpha_dsp_all_notes_off_s` at line 21742 through 21744: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_all_notes_off_s` at line 21769 through 21771: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)`
   Global panic wrapper.
-- `type_p_alpha_dsp_set_bend_ch_q16_s` at line 21746 through 21760: `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)`
+- `type_p_alpha_dsp_set_bend_ch_q16_s` at line 21773 through 21787: `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)`
   Converts a 14-bit bend to the part ratio and retunes held voices.
-- `type_p_alpha_dsp_set_bend_q16_s` at line 21762 through 21764: `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)`
+- `type_p_alpha_dsp_set_bend_q16_s` at line 21789 through 21791: `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)`
   Omni wrapper for the bend path.
-- `type_p_alpha_dsp_lit_s` at line 21766 through 21773: `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)`
+- `type_p_alpha_dsp_lit_s` at line 21793 through 21800: `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)`
   Returns the 27-note activity mask for the keyboard display.
-- `type_p_alpha_dsp_quiet_s` at line 21775 through 21779: `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_quiet_s` at line 21802 through 21806: `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)`
   Reports whether any voice gate is open.
-- `type_p_alpha_dsp_set_param_s` at line 21781 through 21787: `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)`
+- `type_p_alpha_dsp_set_param_s` at line 21808 through 21814: `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)`
   Clamps and writes one parameter through the slot table.
-- `type_p_alpha_dsp_get_param_s` at line 21789 through 21791: `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)`
+- `type_p_alpha_dsp_get_param_s` at line 21816 through 21818: `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)`
   Reads one parameter through the slot table.
-- `type_p_alpha_dsp_param_count` at line 21793 through 21793: `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)`
+- `type_p_alpha_dsp_param_count` at line 21820 through 21820: `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)`
   Returns the manifest parameter count.
-- `type_p_alpha_dsp_tap_s` at line 21795 through 21798: `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)`
+- `type_p_alpha_dsp_tap_s` at line 21822 through 21825: `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)`
   Returns one tap buffer by channel.
 
 ### `engine/hal/p1_math.h`
 
-- `p1_q15_mul` at line 22 through 25: `P1_MATH_INLINE int32_t p1_q15_mul(int32_t a, int32_t b)`
+- `p1_q15_mul` at line 26 through 29: `P1_MATH_INLINE int32_t p1_q15_mul(int32_t a, int32_t b)`
   Q15 x Q15 -> Q15, rounded. The per-sample multiply for Q15 signals/levels.
-- `p1_q15_mul32` at line 31 through 34: `P1_MATH_INLINE int32_t p1_q15_mul32(int32_t a, int32_t b)`
+- `p1_q15_mul32` at line 35 through 38: `P1_MATH_INLINE int32_t p1_q15_mul32(int32_t a, int32_t b)`
   Q15 x Q15 -> Q15, rounded, for operands already known to fit the Q15 range (-32768..32768, including the 32768 unity gain). The product is below 2^30, so a 32-bit multiply is exact and avoids the 64-bit pair MAC. The caller owns the range proof.
-- `p1_q16_mul` at line 37 through 40: `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)`
+- `p1_q16_mul` at line 41 through 44: `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)`
   Q16 x Q16 -> Q16, rounded (gains, coefficients).
-- `p1_q31_mul` at line 43 through 46: `P1_MATH_INLINE int32_t p1_q31_mul(int32_t a, int32_t b)`
+- `p1_q31_mul` at line 47 through 50: `P1_MATH_INLINE int32_t p1_q31_mul(int32_t a, int32_t b)`
   Q31 x Q31 -> Q31, rounded.
-- `p1_soft_clip` at line 52 through 60: `P1_MATH_INLINE int32_t p1_soft_clip(int32_t x)`
+- `p1_soft_clip` at line 56 through 64: `P1_MATH_INLINE int32_t p1_soft_clip(int32_t x)`
   The filter input's soft knee: y = x - x^5/8, with x clamped at full scale. The fifth-order term is 0.2 percent at -12 dBFS, 2.5 percent at -3 dBFS and 12.5 percent at 0 dBFS, so a normal level stays clean and a hot mixer compresses like the VCF's input pair.
-- `p1_shr_round` at line 63 through 66: `P1_MATH_INLINE int32_t p1_shr_round(int32_t x, int shift)`
+- `p1_shr_round` at line 67 through 70: `P1_MATH_INLINE int32_t p1_shr_round(int32_t x, int shift)`
   Rounding right shift (the SDK's PSHR).
-- `p1_sat_add32` at line 69 through 75: `P1_MATH_INLINE int32_t p1_sat_add32(int32_t a, int32_t b)`
+- `p1_sat_add32` at line 73 through 79: `P1_MATH_INLINE int32_t p1_sat_add32(int32_t a, int32_t b)`
   Saturating 32-bit add/sub (accumulation never wraps).
-- `p1_sat_sub32` at line 77 through 83: `P1_MATH_INLINE int32_t p1_sat_sub32(int32_t a, int32_t b)`
+- `p1_sat_sub32` at line 81 through 87: `P1_MATH_INLINE int32_t p1_sat_sub32(int32_t a, int32_t b)`
   Returns the sat sub 32 value.
-- `p1_madd_sat` at line 86 through 90: `P1_MATH_INLINE int32_t p1_madd_sat(int32_t acc, int32_t a, int32_t b, int shift)`
+- `p1_madd_sat` at line 90 through 94: `P1_MATH_INLINE int32_t p1_madd_sat(int32_t acc, int32_t a, int32_t b, int shift)`
   Saturating multiply-accumulate: acc += (a * b) >> shift.
-- `p1_onepole` at line 97 through 110: `P1_MATH_INLINE int32_t p1_onepole(int32_t level, int32_t target, int32_t coeff)`
+- `p1_onepole` at line 101 through 114: `P1_MATH_INLINE int32_t p1_onepole(int32_t level, int32_t target, int32_t coeff)`
   A one-pole toward `target`: level += (target - level) * coeff / 65536. When the rounded step is 0 (a small coeff times a small remaining delta) the step is forced to ±1, so the envelope always converges to `target` instead of stalling just short of it. That stall is what shows up as "DECAY holds forever" at low rates.
-- `p1_onepole_frac` at line 116 through 125: `P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target, int32_t coeff, int32_t *frac)`
+- `p1_onepole_frac` at line 120 through 129: `P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target, int32_t coeff, int32_t *frac)`
   The same one-pole, but the discarded fraction is kept in `frac` between blocks. A 0..99 envelope then moves at the rate's real speed instead of falling back to one unit per block, which made every slow rate feel the same. Stage changes reset `frac` with the stage.
-- `p1_ease_in` at line 131 through 138: `P1_MATH_INLINE int32_t p1_ease_in(int32_t start, int32_t target, uint32_t progress)`
+- `p1_ease_in` at line 135 through 142: `P1_MATH_INLINE int32_t p1_ease_in(int32_t start, int32_t target, uint32_t progress)`
   Slow-start (ease-in) interpolation for the attack warm-up. `progress` runs 0..65536, and the squared progress makes the motion start slowly and accelerate toward the target, which is the convex "slow then abrupt" shape. At progress 32768 the value is a quarter of the way, not a half.
-- `p1_fade_step` at line 145 through 160: `P1_MATH_INLINE uint32_t p1_fade_step(int32_t rate)`
+- `p1_fade_step` at line 149 through 164: `P1_MATH_INLINE uint32_t p1_fade_step(int32_t rate)`
   The linear step for an LFO's rate or depth fade, in Q31 per control tick. The 1..99 values use the envelope rate table's 99 percent time, so a fade value and an envelope rate value mean the same duration. 0 is off and 99 is instant. The level runs 0 to 2^31, and the 31-bit fraction keeps the ramp on the table time for the slow settings as well as the fast ones.
-- `p1_sin` at line 166 through 172: `P1_MATH_INLINE int32_t p1_sin(uint32_t phase)`
+- `p1_sin` at line 170 through 176: `P1_MATH_INLINE int32_t p1_sin(uint32_t phase)`
   Full-cycle sine, Q15, from the quarter table (p1_sin_q15, midpoint-sampled). `phase` is Q32 (wrapping accumulator: inc = f * 2^32 / FS).
-- `p1_cos` at line 174 through 174: `P1_MATH_INLINE int32_t p1_cos(uint32_t phase)`
+- `p1_cos` at line 178 through 178: `P1_MATH_INLINE int32_t p1_cos(uint32_t phase)`
   Returns the cos value.
-- `p1_sin_wave` at line 190 through 194: `P1_MATH_INLINE int32_t p1_sin_wave(uint32_t phase, uint32_t ws)`
+- `p1_sin_wave` at line 194 through 198: `P1_MATH_INLINE int32_t p1_sin_wave(uint32_t phase, uint32_t ws)`
   The 14-waveform union of the OPZ (YM2414) and OPL2/OPL3 (YM3812) sets, from ymfm's `opz_registers` and `opl_registers_base` constructors (BSD-3-Clause, re-implemented in linear Q15), plus the rectified triangle and the half square. `phase` is Q32 (full cycle), and `ws` is 0..13. 0-7 are the OPZ set (sine, triangle, half sine, half triangle, double sine, double triangle, double half sine, double half triangle), 8 is the rectified sine, 9 is the rectified triangle, and 10-13 are the OPL-only shapes (pulse, half square, square, saw). A bad `ws` degrades to sine. Precomputed into gen/wavetable.h (`p1_wave`, tools/gen_wavetable.py): waves 0-9 are one 1024-sample table each, whilst 10 (pulse) / 11 (half square) / 12 (square) / 13 (saw) are nine band-limited tables each (harmonic counts 256..1) for the top-octave anti-aliasing. `p1_wave_base[ws]` is ws's mip-0 offset, and this helper reads the richest (mip-0) table. The oscillator node adds the `mip` selected from its note's increment.
-- `p1_wave_mip` at line 202 through 210: `P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)`
+- `p1_wave_mip` at line 206 through 214: `P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)`
   The band-limited-table mip index for a carrier increment `step` (Q32, samples per cycle): the level whose top harmonic stays at or below Nyquist/2.25. The harmonic count per level is 2^(8-mip) (256..1). The threshold is the brightness setting: Nyquist/4 was the conservative choice, and Nyquist/2.25 recovers more of the top octave with less alias headroom. The shift loop keeps the block-rate code small, because this runs while the flash is busy.
-- `p1_hz_to_inc` at line 215 through 220: `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)`
-  Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the 48 kHz core. 0 Hz (and anything negative) is exactly 0, which is the fixed operator's phase-offset mode. The result stays below 2^32 up to 20 kHz.
-- `p1_key_scale` at line 244 through 255: `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)`
+- `p1_hz_to_inc` at line 219 through 224: `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)`
+  Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the core rate. 0 Hz (and anything negative) is exactly 0, which is the fixed operator's phase-offset mode. The result stays below 2^32 up to 20 kHz.
+- `p1_key_scale` at line 248 through 259: `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)`
   The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave). `lo`/`hi` are signed percent (-100..+100): +N pushes the target toward its maximum, -N toward its minimum. `note` and `bp` are 0..127 MIDI notes.
-- `p1_key_apply` at line 260 through 268: `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)`
+- `p1_key_apply` at line 264 through 272: `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)`
   Apply a bipolar key-follow factor `k` (Q15, p1_key_scale) to a target value `v` in [min, max]: +k pushes toward `max`, -k toward `min` (proportional to the remaining range, so the value clamps at the extreme).
-- `p1_vel_scale` at line 276 through 279: `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)`
+- `p1_vel_scale` at line 280 through 283: `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)`
   The velocity follow factor (Q15): 0 at velocity 0, ramping linearly to `amount` percent of full Q15 at maximum velocity. `vel` is `voice_velocity[v]` (velocity × 258, so 127 → about 32766), which is already Q15-normalised, so dividing by 100 turns the signed percent `amount` into the same Q15 scale that `p1_key_scale` returns. The old divisor 3,276,700 made the factor 32767 times too small, so every velocity follow was inert.
-- `p1_key_add` at line 283 through 289: `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)`
+- `p1_key_add` at line 287 through 293: `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)`
   Sum two bipolar Q15 push factors (key-follow + velocity-follow), clamped to the Q15 range so `p1_key_apply` never overshoots its target extreme.
-- `p1_clamp` at line 292 through 297: `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)`
+- `p1_clamp` at line 296 through 301: `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)`
   Clamp an int32 to [lo, hi].
-- `p1_clamp16` at line 300 through 305: `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)`
+- `p1_clamp16` at line 304 through 309: `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)`
   Clamp an int32 to the Q16 range [0, 65535] (the SVF cutoff coefficient).
-- `p1_clamp16_max` at line 309 through 314: `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)`
+- `p1_clamp16_max` at line 313 through 318: `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)`
   Clamp an int32 to [0, max]. The ladder filter uses this for the one-pole coefficient, which is unstable in the feedback loop above its own ceiling.
-- `p1_route4` at line 320 through 324: `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)`
+- `p1_route4` at line 324 through 328: `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)`
   4-input weighted sum against a routing-matrix row (a `const int16_t *` of four 0/1 Q15 weights): out = a*w0 + b*w1 + c*w2 + d*w3. The multiply stays, because the weights are runtime table data, so a select would be a data-dependent branch per term and measured slower than the straight-line MAC.
-- `p1_filter_coeff_q16` at line 333 through 342: `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)`
-  The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 48 kHz one-pole transform at every 1/256 of the 12.48-octave range from 3.5 Hz to 20 kHz. Linear interpolation between entries keeps the error below a cent. The top entry is 60,755 at 20 kHz.
-- `p1_tune_q16` at line 348 through 361: `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)`
+- `p1_filter_coeff_q16` at line 337 through 346: `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)`
+  The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 96 kHz one-pole transform at every 1/256 of the 12.48-octave range from 3.5 Hz to 20 kHz. Linear interpolation between entries keeps the error below a cent. The top entry is 47,835 at 20 kHz.
+- `p1_tune_q16` at line 352 through 365: `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)`
   2^(octave + semi/12 + cent/1200) in Q16: the note-derived tuning ratio (the naive oscillator's octave/semi/cent knobs). `octave` -3..3, `semi` -11..11, `cent` -100..100 (clamped, with the octave part an exact shift and the semitone and cent parts from the p1_semi_q16 / p1_cent_q16 tables).
-- `p1_poly_blep` at line 374 through 390: `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)`
+- `p1_poly_blep` at line 378 through 394: `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)`
   The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to layer on the naive waveform around its discontinuity. `p` is the Q32 phase position (0..2^32), `inc` the Q32 increment, `inv_inc` = 2^32/inc (note-on reciprocal) so u = p/inc is `(uint64)p * inv_inc` with no per-sample divide. saw:     out = 2t - 1 - blep(t) square:  out = (t < 0.5 ? 1 : -1) + blep(t) - blep((t + 0.5) mod 1) pulse:   the second blep moves to the pulse width: blep((t + 1 - pw) mod 1) triangle: the polyBLEP'd square through a leaky integrator (one extra state).
 
 ### `engine/hal/spectral.h`
@@ -1791,6 +1818,37 @@ paths in depth.
 - `type_p_alpha_dsp_set_tempo_q16_s` at line 4 through 10: `void type_p_alpha_dsp_set_tempo_q16_s(type_p_alpha_state *state, uint32_t bpm_q16)`
   Runs the DSP set tempo q 16 s step for the surrounding code.
 
+### `experiment/hires_bench.cpp`
+
+- `hz_to_pos` at line 87 through 91: `int hz_to_pos(int hz)`
+  Returns the Hz to pos value.
+- `param_id` at line 93 through 100: `uint32_t param_id(const char* name)`
+  Returns the param id value.
+- `set` at line 102 through 112: `void set(type_p_alpha_state* state, const char* name, int32_t value)`
+  Runs the set step for the surrounding code.
+- `set_fm_patch` at line 114 through 185: `[[maybe_unused]] void set_fm_patch(type_p_alpha_state* state)`
+  Algorithm 8 is (O1 -> O2), (O1 -> O3), (O1 -> O4) with O2/O3/O4 as carriers.
+- `set_sync_patch` at line 187 through 248: `[[maybe_unused]] void set_sync_patch(type_p_alpha_state* state, int fixed_hz, bool sweep)`
+  One sine operator, hard-synced at 1x to the held note.
+- `set_patch` at line 250 through 259: `void set_patch(type_p_alpha_state* state)`
+  Writes the patch.
+- `bessel_i0` at line 261 through 273: `double bessel_i0(double x)`
+  Returns the bessel i 0 value.
+- `make_lowpass` at line 278 through 302: `std::vector<double> make_lowpass(int rate, int taps)`
+  Kaiser-windowed sinc, 20 kHz cutoff at the core rate. The stopband is about 100 dB, so a 30 kHz partial that the 48 kHz core folds to 18 kHz is removed before decimation in the higher-rate variants.
+- `decimate` at line 304 through 331: `[[maybe_unused]] std::vector<double> decimate(const std::vector<double>& input, int rate, int ratio, double* filterSeconds)`
+  Returns the decimate value.
+- `goertzel` at line 333 through 356: `double goertzel(const std::vector<double>& x, std::size_t start, std::size_t count, double hz, double fs)`
+  Returns the goertzel value.
+- `rms` at line 358 through 364: `double rms(const std::vector<double>& x, std::size_t start, std::size_t count)`
+  Returns the RMS value.
+- `fft` at line 367 through 404: `[[maybe_unused]] void fft(std::vector<double>& re, std::vector<double>& im)`
+  In-place radix-2 Cooley-Tukey FFT. `n` is a power of two.
+- `harmonic_alias` at line 418 through 452: `[[maybe_unused]] AliasReport harmonic_alias(const std::vector<double>& x, std::size_t start, std::size_t n, double f0, double fs, double guard_hz)`
+  Split the spectrum into "near a harmonic of `f0`" and "everything else". The held hard-sync signal is periodic at the note, so the wanted energy sits on n*f0. Folded partials land between the harmonics, so the off-harmonic power is the alias floor. The formant sweep is a slow amplitude modulation, so it stays inside the guard band.
+- `main` at line 456 through 628: `int main()`
+  Runs the test or tool entry point.
+
 ### `manual/build.py`
 
 - `strip_toc` at line 49 through 56: `def strip_toc(toc: str)`
@@ -1915,21 +1973,21 @@ paths in depth.
 
 - `besselI0` at line 14 through 26: `double besselI0(double x)`
   Returns the bessel i 0 value.
-- `prepare` at line 30 through 71: `void RateBridge::prepare(double hostRate, int maxBlock)`
+- `prepare` at line 30 through 77: `void RateBridge::prepare(double hostRate, int maxBlock)`
   Builds the resampler kernel and ring for the host rate.
-- `reset` at line 73 through 78: `void RateBridge::reset()`
+- `reset` at line 79 through 84: `void RateBridge::reset()`
   Clears the resampler ring and counters.
-- `pushCore` at line 80 through 90: `void RateBridge::pushCore(const int32_t* interleaved, int frames)`
+- `pushCore` at line 86 through 96: `void RateBridge::pushCore(const int32_t* interleaved, int frames)`
   Writes interleaved core frames into the ring.
-- `pull` at line 92 through 133: `void RateBridge::pull(float* left, float* right, int frames)`
+- `pull` at line 98 through 139: `void RateBridge::pull(float* left, float* right, int frames)`
   Reads host frames through the polyphase kernel.
-- `renderChunk` at line 135 through 144: `void RateBridge::renderChunk(Engine& engine, int frames, CoreTapCallback onCore, void* context)`
+- `renderChunk` at line 141 through 150: `void RateBridge::renderChunk(Engine& engine, int frames, CoreTapCallback onCore, void* context)`
   Renders the chunk.
-- `process` at line 146 through 156: `void RateBridge::process(Engine& engine, float* left, float* right, int frames, CoreTapCallback onCore, void* context)`
+- `process` at line 152 through 162: `void RateBridge::process(Engine& engine, float* left, float* right, int frames, CoreTapCallback onCore, void* context)`
   Renders core chunks and pulls the host-rate output.
-- `latencySamples` at line 158 through 162: `int RateBridge::latencySamples() const`
+- `latencySamples` at line 164 through 168: `int RateBridge::latencySamples() const`
   Returns the bridge group delay in host samples.
-- `hasCore` at line 164 through 171: `bool RateBridge::hasCore(int hostFrames) const`
+- `hasCore` at line 170 through 177: `bool RateBridge::hasCore(int hostFrames) const`
   Reports whether a host block will render at least one core chunk.
 
 ### `plugin/engine/RateBridge.hpp`
@@ -2534,7 +2592,7 @@ paths in depth.
   Draws the button in its normal, highlighted and down states.
 - `mouseUp` at line 578 through 582: `void mouseUp(const juce::MouseEvent&) override`
   Handles a mouse interaction.
-- `AlgPickerBody` at line 592 through 607: `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 11, selected))`
+- `AlgPickerBody` at line 592 through 607: `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 14, selected))`
   Constructs the object.
 - `selected` at line 609 through 609: `int selected() const`
   Selects the ed.
@@ -2788,210 +2846,210 @@ paths in depth.
   The part-block index of the pan envelope, for the version 11 remap.
 - `feedbackEnvelopeIndices` at line 101 through 108: `std::array<int, 4> feedbackEnvelopeIndices()`
   The part-block indices of each operator feedback envelope, for the version 12 remap.
-- `configurePresetStore` at line 114 through 148: `void configurePresetStore(p1::PresetStore& store)`
+- `configurePresetStore` at line 114 through 161: `void configurePresetStore(p1::PresetStore& store)`
   Every PresetStore that reads an old library needs the same block indices for the remaps. The in-memory store used to get these, whilst the temporary disk store in saveLibrary did not, so an old record was migrated with -1 bases and then written back corrupted. Configure both through this one function.
-- `midi_get` at line 152 through 152: `int midi_get(uint8_t* status, uint8_t* data1, uint8_t* data2)`
+- `midi_get` at line 165 through 165: `int midi_get(uint8_t* status, uint8_t* data1, uint8_t* data2)`
   Returns the MIDI get value.
-- `midi_get` at line 154 through 157: `int midi_get(uint8_t*, uint8_t*, uint8_t*)`
+- `midi_get` at line 167 through 170: `int midi_get(uint8_t*, uint8_t*, uint8_t*)`
   Returns the MIDI get value.
-- `ScopeRing` at line 159 through 159: `ScopeRing::ScopeRing() = default`
+- `ScopeRing` at line 172 through 172: `ScopeRing::ScopeRing() = default`
   Returns the scope ring value.
-- `push` at line 161 through 172: `void ScopeRing::push(const float* data, int count)`
+- `push` at line 174 through 185: `void ScopeRing::push(const float* data, int count)`
   Returns the push value.
-- `read` at line 174 through 192: `void ScopeRing::read(float* destination, int count)`
+- `read` at line 187 through 205: `void ScopeRing::read(float* destination, int count)`
   Returns the read value.
-- `getPartName` at line 194 through 197: `juce::String TypePAlphaAudioProcessor::getPartName(int part) const`
+- `getPartName` at line 207 through 210: `juce::String TypePAlphaAudioProcessor::getPartName(int part) const`
   Reads the part name.
-- `setPartName` at line 199 through 202: `void TypePAlphaAudioProcessor::setPartName(int part, const juce::String& name)`
+- `setPartName` at line 212 through 215: `void TypePAlphaAudioProcessor::setPartName(int part, const juce::String& name)`
   Writes the part name.
-- `getMacroName` at line 204 through 207: `juce::String TypePAlphaAudioProcessor::getMacroName(int index) const`
+- `getMacroName` at line 217 through 220: `juce::String TypePAlphaAudioProcessor::getMacroName(int index) const`
   Reads the macro name.
-- `setMacroName` at line 209 through 213: `void TypePAlphaAudioProcessor::setMacroName(int index, const juce::String& name)`
+- `setMacroName` at line 222 through 226: `void TypePAlphaAudioProcessor::setMacroName(int index, const juce::String& name)`
   Writes the macro name.
-- `macroEffectiveValue` at line 215 through 237: `double TypePAlphaAudioProcessor::macroEffectiveValue(int index) const`
+- `macroEffectiveValue` at line 228 through 250: `double TypePAlphaAudioProcessor::macroEffectiveValue(int index) const`
   Returns the macro effective value value.
-- `macroFeedback` at line 239 through 301: `TypePAlphaAudioProcessor::MacroFeedback TypePAlphaAudioProcessor::macroFeedback(int index) const`
+- `macroFeedback` at line 252 through 314: `TypePAlphaAudioProcessor::MacroFeedback TypePAlphaAudioProcessor::macroFeedback(int index) const`
   Returns the macro feedback value.
-- `readOutputScope` at line 303 through 306: `void TypePAlphaAudioProcessor::readOutputScope(float* destination, int count)`
+- `readOutputScope` at line 316 through 319: `void TypePAlphaAudioProcessor::readOutputScope(float* destination, int count)`
   Reads the output scope.
-- `readTapScope` at line 308 through 315: `void TypePAlphaAudioProcessor::readTapScope(int channel, float* destination, int count)`
+- `readTapScope` at line 321 through 328: `void TypePAlphaAudioProcessor::readTapScope(int channel, float* destination, int count)`
   Reads the tap scope.
-- `TypePAlphaAudioProcessor` at line 317 through 372: `TypePAlphaAudioProcessor::TypePAlphaAudioProcessor() : AudioProcessor(BusesProperties().withOutput( "Output", juce::AudioChannelSet::stereo(), true)), midi_(engine_), apvts_(*this, nullptr, P1_STATE_TREE_ID, createLayout())`
+- `TypePAlphaAudioProcessor` at line 330 through 385: `TypePAlphaAudioProcessor::TypePAlphaAudioProcessor() : AudioProcessor(BusesProperties().withOutput( "Output", juce::AudioChannelSet::stereo(), true)), midi_(engine_), apvts_(*this, nullptr, P1_STATE_TREE_ID, createLayout())`
   Constructs the processor, the engine interface, the MIDI bridge, the APVTS and the library.
-- `createLayout` at line 374 through 507: `juce::AudioProcessorValueTreeState::ParameterLayout TypePAlphaAudioProcessor::createLayout()`
+- `createLayout` at line 387 through 520: `juce::AudioProcessorValueTreeState::ParameterLayout TypePAlphaAudioProcessor::createLayout()`
   Creates the layout.
-- `prepareToPlay` at line 509 through 542: `void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)`
+- `prepareToPlay` at line 522 through 555: `void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)`
   Resets the engine, sizes the rate bridge and buffers, and syncs the parameters.
-- `releaseResources` at line 544 through 547: `void TypePAlphaAudioProcessor::releaseResources()`
+- `releaseResources` at line 557 through 560: `void TypePAlphaAudioProcessor::releaseResources()`
   Releases every engine voice.
-- `isBusesLayoutSupported` at line 549 through 556: `bool TypePAlphaAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const`
+- `isBusesLayoutSupported` at line 562 through 569: `bool TypePAlphaAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const`
   Accepts a disabled input and a mono or stereo output.
-- `syncParams` at line 558 through 577: `void TypePAlphaAudioProcessor::syncParams()`
+- `syncParams` at line 571 through 590: `void TypePAlphaAudioProcessor::syncParams()`
   Writes the changed APVTS values to the engine.
-- `updateTempo` at line 579 through 617: `void TypePAlphaAudioProcessor::updateTempo(const juce::MidiBuffer& midi, int frames)`
+- `updateTempo` at line 592 through 630: `void TypePAlphaAudioProcessor::updateTempo(const juce::MidiBuffer& midi, int frames)`
   Resolve the host, clock and manual tempo and write it to the engine.
-- `syncMacros` at line 619 through 723: `void TypePAlphaAudioProcessor::syncMacros()`
+- `syncMacros` at line 632 through 736: `void TypePAlphaAudioProcessor::syncMacros()`
   Resolves the six macros to destination offsets and writes the effective values.
-- `feedMessage` at line 725 through 730: `void TypePAlphaAudioProcessor::feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)`
+- `feedMessage` at line 738 through 743: `void TypePAlphaAudioProcessor::feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)`
   Feeds the message.
-- `renderCore` at line 732 through 735: `void TypePAlphaAudioProcessor::renderCore(int32_t* out, int frames)`
+- `renderCore` at line 745 through 748: `void TypePAlphaAudioProcessor::renderCore(int32_t* out, int frames)`
   Renders one core chunk through the engine interface.
-- `pushTapScopes` at line 737 through 750: `void TypePAlphaAudioProcessor::pushTapScopes(p1::Engine& engine, int frames)`
+- `pushTapScopes` at line 750 through 763: `void TypePAlphaAudioProcessor::pushTapScopes(p1::Engine& engine, int frames)`
   Copies the ten engine tap buffers into the scope rings.
-- `publishMorph` at line 752 through 758: `void TypePAlphaAudioProcessor::publishMorph(p1::Engine& engine)`
+- `publishMorph` at line 765 through 771: `void TypePAlphaAudioProcessor::publishMorph(p1::Engine& engine)`
   Publishes the eight live spectral morphs.
-- `publishPhaseMaps` at line 760 through 776: `void TypePAlphaAudioProcessor::publishPhaseMaps(p1::Engine& engine)`
+- `publishPhaseMaps` at line 773 through 789: `void TypePAlphaAudioProcessor::publishPhaseMaps(p1::Engine& engine)`
   Publishes the eight phase-map snapshots through the three-buffer handoff.
-- `feedScheduled` at line 778 through 801: `void TypePAlphaAudioProcessor::feedScheduled(int64_t limit)`
+- `feedScheduled` at line 791 through 814: `void TypePAlphaAudioProcessor::feedScheduled(int64_t limit)`
   Feeds the scheduled MIDI events whose core frame is before the limit.
-- `flushDeferred` at line 803 through 808: `void TypePAlphaAudioProcessor::flushDeferred()`
+- `flushDeferred` at line 816 through 821: `void TypePAlphaAudioProcessor::flushDeferred()`
   Feeds the note-offs that waited for the chunk to render.
-- `coreChunk` at line 810 through 821: `void TypePAlphaAudioProcessor::coreChunk(void* context, p1::Engine& engine, int frames)`
+- `coreChunk` at line 823 through 834: `void TypePAlphaAudioProcessor::coreChunk(void* context, p1::Engine& engine, int frames)`
   Runs the per-core-chunk MIDI, tap and snapshot work.
-- `processBlock` at line 823 through 991: `void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)`
-  Runs the host block through the 48 kHz core path or the rate bridge.
-- `phaseMap` at line 993 through 1006: `bool TypePAlphaAudioProcessor::phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const`
+- `processBlock` at line 836 through 1004: `void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)`
+  Runs the host block through the 96 kHz core path or the rate bridge.
+- `phaseMap` at line 1006 through 1019: `bool TypePAlphaAudioProcessor::phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const`
   Reads the current phase-map snapshot for the editor.
-- `specMorph` at line 1008 through 1016: `double TypePAlphaAudioProcessor::specMorph(int op, int part) const`
+- `specMorph` at line 1021 through 1029: `double TypePAlphaAudioProcessor::specMorph(int op, int part) const`
   Reads the live spectral morph for the editor.
-- `libraryFile` at line 1018 through 1027: `juce::File TypePAlphaAudioProcessor::libraryFile() const`
+- `libraryFile` at line 1031 through 1040: `juce::File TypePAlphaAudioProcessor::libraryFile() const`
   Returns the shared library path.
-- `resetPhaseMaps` at line 1029 through 1032: `void TypePAlphaAudioProcessor::resetPhaseMaps()`
+- `resetPhaseMaps` at line 1042 through 1045: `void TypePAlphaAudioProcessor::resetPhaseMaps()`
   Clears the phase-map, LFO and envelope pools.
-- `ensureLibraryLoaded` at line 1034 through 1054: `void TypePAlphaAudioProcessor::ensureLibraryLoaded()`
+- `ensureLibraryLoaded` at line 1047 through 1067: `void TypePAlphaAudioProcessor::ensureLibraryLoaded()`
   Loads the shared library once.
-- `saveLibrary` at line 1056 through 1131: `LibrarySaveResult TypePAlphaAudioProcessor::saveLibrary()`
+- `saveLibrary` at line 1069 through 1144: `LibrarySaveResult TypePAlphaAudioProcessor::saveLibrary()`
   Runs the locked read-merge-write of the shared library.
-- `~LockRelease` at line 1078 through 1078: `~LockRelease()`
+- `~LockRelease` at line 1091 through 1091: `~LockRelease()`
   Destroys the object.
-- `createEditor` at line 1133 through 1137: `juce::AudioProcessorEditor* TypePAlphaAudioProcessor::createEditor()`
+- `createEditor` at line 1146 through 1150: `juce::AudioProcessorEditor* TypePAlphaAudioProcessor::createEditor()`
   Creates the plugin editor.
-- `getStateInformation` at line 1139 through 1170: `void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)`
+- `getStateInformation` at line 1152 through 1183: `void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)`
   Serialises the APVTS, names, UI state, routing and library snapshot.
-- `setStateInformation` at line 1172 through 1295: `void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInBytes)`
+- `setStateInformation` at line 1185 through 1339: `void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInBytes)`
   Restores the project state and migrates older versions.
-- `createPluginFilter` at line 1297 through 1300: `juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()`
+- `createPluginFilter` at line 1341 through 1344: `juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()`
   Creates the plugin filter.
 
 ### `plugin/juce/PluginProcessor.h`
 
-- `push` at line 26 through 26: `void push(const float* data, int count)`
+- `push` at line 30 through 30: `void push(const float* data, int count)`
   Runs the push step for the surrounding code.
-- `read` at line 27 through 27: `void read(float* destination, int count)`
+- `read` at line 31 through 31: `void read(float* destination, int count)`
   Runs the read step for the surrounding code.
-- `~TypePAlphaAudioProcessor` at line 53 through 53: `~TypePAlphaAudioProcessor() override = default`
+- `~TypePAlphaAudioProcessor` at line 57 through 57: `~TypePAlphaAudioProcessor() override = default`
   Destroys the object.
-- `prepareToPlay` at line 55 through 55: `void prepareToPlay(double sampleRate, int samplesPerBlock) override`
+- `prepareToPlay` at line 59 through 59: `void prepareToPlay(double sampleRate, int samplesPerBlock) override`
   Resets the engine, sizes the rate bridge and buffers, and syncs the parameters.
-- `releaseResources` at line 56 through 56: `void releaseResources() override`
+- `releaseResources` at line 60 through 60: `void releaseResources() override`
   Releases every engine voice.
-- `isBusesLayoutSupported` at line 57 through 57: `bool isBusesLayoutSupported(const BusesLayout& layouts) const override`
+- `isBusesLayoutSupported` at line 61 through 61: `bool isBusesLayoutSupported(const BusesLayout& layouts) const override`
   Accepts a disabled input and a mono or stereo output.
-- `processBlock` at line 59 through 59: `void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) override`
-  Runs the host block through the 48 kHz core path or the rate bridge.
-- `createEditor` at line 61 through 61: `juce::AudioProcessorEditor* createEditor() override`
+- `processBlock` at line 63 through 63: `void processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi) override`
+  Runs the host block through the 96 kHz core path or the rate bridge.
+- `createEditor` at line 65 through 65: `juce::AudioProcessorEditor* createEditor() override`
   Creates the plugin editor.
-- `hasEditor` at line 62 through 62: `bool hasEditor() const override`
+- `hasEditor` at line 66 through 66: `bool hasEditor() const override`
   Tests whether the the editor.
-- `getName` at line 64 through 64: `const juce::String getName() const override`
+- `getName` at line 68 through 68: `const juce::String getName() const override`
   Reads the name.
-- `acceptsMidi` at line 65 through 65: `bool acceptsMidi() const override`
+- `acceptsMidi` at line 69 through 69: `bool acceptsMidi() const override`
   Tests the accepts MIDI condition.
-- `producesMidi` at line 66 through 66: `bool producesMidi() const override`
+- `producesMidi` at line 70 through 70: `bool producesMidi() const override`
   Tests the produces MIDI condition.
-- `isMidiEffect` at line 67 through 67: `bool isMidiEffect() const override`
+- `isMidiEffect` at line 71 through 71: `bool isMidiEffect() const override`
   Tests whether the the MIDI effect.
-- `getTailLengthSeconds` at line 68 through 68: `double getTailLengthSeconds() const override`
+- `getTailLengthSeconds` at line 72 through 72: `double getTailLengthSeconds() const override`
   Reads the tail length seconds.
-- `getNumPrograms` at line 70 through 70: `int getNumPrograms() override`
+- `getNumPrograms` at line 74 through 74: `int getNumPrograms() override`
   Reads the num programs.
-- `getCurrentProgram` at line 71 through 71: `int getCurrentProgram() override`
+- `getCurrentProgram` at line 75 through 75: `int getCurrentProgram() override`
   Reads the current program.
-- `setCurrentProgram` at line 72 through 72: `void setCurrentProgram(int) override`
+- `setCurrentProgram` at line 76 through 76: `void setCurrentProgram(int) override`
   Writes the current program.
-- `getProgramName` at line 73 through 73: `const juce::String getProgramName(int) override`
+- `getProgramName` at line 77 through 77: `const juce::String getProgramName(int) override`
   Reads the program name.
-- `changeProgramName` at line 74 through 74: `void changeProgramName(int, const juce::String&) override`
+- `changeProgramName` at line 78 through 78: `void changeProgramName(int, const juce::String&) override`
   Runs the change program name step for the surrounding code.
-- `getStateInformation` at line 76 through 76: `void getStateInformation(juce::MemoryBlock& destData) override`
+- `getStateInformation` at line 80 through 80: `void getStateInformation(juce::MemoryBlock& destData) override`
   Serialises the APVTS, names, UI state, routing and library snapshot.
-- `setStateInformation` at line 77 through 77: `void setStateInformation(const void* data, int sizeInBytes) override`
+- `setStateInformation` at line 81 through 81: `void setStateInformation(const void* data, int sizeInBytes) override`
   Restores the project state and migrates older versions.
-- `ensureLibraryLoaded` at line 79 through 79: `void ensureLibraryLoaded()`
+- `ensureLibraryLoaded` at line 83 through 83: `void ensureLibraryLoaded()`
   Loads the shared library once.
-- `resetPhaseMaps` at line 80 through 80: `void resetPhaseMaps()`
+- `resetPhaseMaps` at line 84 through 84: `void resetPhaseMaps()`
   Clears the phase-map, LFO and envelope pools.
-- `saveLibrary` at line 81 through 81: `LibrarySaveResult saveLibrary()`
+- `saveLibrary` at line 85 through 85: `LibrarySaveResult saveLibrary()`
   Runs the locked read-merge-write of the shared library.
-- `libraryFile` at line 82 through 82: `juce::File libraryFile() const`
+- `libraryFile` at line 86 through 86: `juce::File libraryFile() const`
   Returns the shared library path.
-- `setLibraryFileForTesting` at line 83 through 86: `void setLibraryFileForTesting(const juce::File& file)`
+- `setLibraryFileForTesting` at line 87 through 90: `void setLibraryFileForTesting(const juce::File& file)`
   Writes the library file for testing.
-- `parameters` at line 88 through 88: `juce::AudioProcessorValueTreeState& parameters()`
+- `parameters` at line 92 through 92: `juce::AudioProcessorValueTreeState& parameters()`
   Returns the parameters value.
-- `presets` at line 89 through 89: `p1::PresetStore& presets()`
+- `presets` at line 93 through 93: `p1::PresetStore& presets()`
   Returns the presets value.
-- `presets` at line 90 through 90: `const p1::PresetStore& presets() const`
+- `presets` at line 94 through 94: `const p1::PresetStore& presets() const`
   Returns the presets value.
-- `readOutputScope` at line 92 through 92: `void readOutputScope(float* destination, int count)`
+- `readOutputScope` at line 96 through 96: `void readOutputScope(float* destination, int count)`
   Reads the output scope.
-- `readTapScope` at line 93 through 93: `void readTapScope(int channel, float* destination, int count)`
+- `readTapScope` at line 97 through 97: `void readTapScope(int channel, float* destination, int count)`
   Reads the tap scope.
-- `specMorph` at line 96 through 96: `double specMorph(int op, int part) const`
+- `specMorph` at line 100 through 100: `double specMorph(int op, int part) const`
   The live morph for an operator and part, 0 to 1, or -1 when the operator has not read the bank since the reset.
-- `phaseMap` at line 97 through 97: `bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const`
+- `phaseMap` at line 101 through 101: `bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const`
   Reads the current phase-map snapshot for the editor.
-- `tempoBpm` at line 101 through 101: `double tempoBpm() const`
+- `tempoBpm` at line 105 through 105: `double tempoBpm() const`
   The tempo the engine used on the last block, and its source: 0 none, 1 host, 2 MIDI clock, 3 manual. The header shows both.
-- `tempoSource` at line 102 through 102: `int tempoSource() const`
+- `tempoSource` at line 106 through 106: `int tempoSource() const`
   Returns the tempo source value.
-- `getPatchName` at line 104 through 104: `juce::String getPatchName() const`
+- `getPatchName` at line 108 through 108: `juce::String getPatchName() const`
   Reads the patch name.
-- `setPatchName` at line 105 through 105: `void setPatchName(const juce::String& name)`
+- `setPatchName` at line 109 through 109: `void setPatchName(const juce::String& name)`
   Writes the patch name.
-- `getPartName` at line 106 through 106: `juce::String getPartName(int part) const`
+- `getPartName` at line 110 through 110: `juce::String getPartName(int part) const`
   Reads the part name.
-- `setPartName` at line 107 through 107: `void setPartName(int part, const juce::String& name)`
+- `setPartName` at line 111 through 111: `void setPartName(int part, const juce::String& name)`
   Writes the part name.
-- `getMacroName` at line 108 through 108: `juce::String getMacroName(int index) const`
+- `getMacroName` at line 112 through 112: `juce::String getMacroName(int index) const`
   Reads the macro name.
-- `setMacroName` at line 109 through 109: `void setMacroName(int index, const juce::String& name)`
+- `setMacroName` at line 113 through 113: `void setMacroName(int index, const juce::String& name)`
   Writes the macro name.
-- `macroEffectiveValue` at line 110 through 110: `double macroEffectiveValue(int index) const`
+- `macroEffectiveValue` at line 114 through 114: `double macroEffectiveValue(int index) const`
   Returns the macro effective value value.
-- `macroFeedback` at line 119 through 119: `MacroFeedback macroFeedback(int index) const`
+- `macroFeedback` at line 123 through 123: `MacroFeedback macroFeedback(int index) const`
   Returns the macro feedback value.
-- `getUiActivePart` at line 120 through 120: `int getUiActivePart() const`
+- `getUiActivePart` at line 124 through 124: `int getUiActivePart() const`
   Reads the UI active part.
-- `setUiActivePart` at line 121 through 121: `void setUiActivePart(int part)`
+- `setUiActivePart` at line 125 through 125: `void setUiActivePart(int part)`
   Writes the UI active part.
-- `getUiPage` at line 122 through 122: `int getUiPage() const`
+- `getUiPage` at line 126 through 126: `int getUiPage() const`
   Reads the UI page.
-- `setUiPage` at line 123 through 126: `void setUiPage(int page)`
+- `setUiPage` at line 127 through 130: `void setUiPage(int page)`
   Writes the UI page.
-- `createLayout` at line 129 through 129: `static juce::AudioProcessorValueTreeState::ParameterLayout createLayout()`
+- `createLayout` at line 133 through 133: `static juce::AudioProcessorValueTreeState::ParameterLayout createLayout()`
   Creates the layout.
-- `feedMessage` at line 130 through 130: `static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)`
+- `feedMessage` at line 134 through 134: `static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message)`
   Feeds the message.
-- `syncParams` at line 131 through 131: `void syncParams()`
+- `syncParams` at line 135 through 135: `void syncParams()`
   Writes the changed APVTS values to the engine.
-- `syncMacros` at line 132 through 132: `void syncMacros()`
+- `syncMacros` at line 136 through 136: `void syncMacros()`
   Resolves the six macros to destination offsets and writes the effective values.
-- `updateTempo` at line 134 through 134: `void updateTempo(const juce::MidiBuffer& midi, int frames)`
+- `updateTempo` at line 138 through 138: `void updateTempo(const juce::MidiBuffer& midi, int frames)`
   Resolve the host, clock and manual tempo and write it to the engine.
-- `renderCore` at line 135 through 135: `void renderCore(int32_t* out, int frames)`
+- `renderCore` at line 139 through 139: `void renderCore(int32_t* out, int frames)`
   Renders one core chunk through the engine interface.
-- `pushTapScopes` at line 136 through 136: `void pushTapScopes(p1::Engine& engine, int frames)`
+- `pushTapScopes` at line 140 through 140: `void pushTapScopes(p1::Engine& engine, int frames)`
   Copies the ten engine tap buffers into the scope rings.
-- `publishMorph` at line 137 through 137: `void publishMorph(p1::Engine& engine)`
+- `publishMorph` at line 141 through 141: `void publishMorph(p1::Engine& engine)`
   Publishes the eight live spectral morphs.
-- `publishPhaseMaps` at line 138 through 138: `void publishPhaseMaps(p1::Engine& engine)`
+- `publishPhaseMaps` at line 142 through 142: `void publishPhaseMaps(p1::Engine& engine)`
   Publishes the eight phase-map snapshots through the three-buffer handoff.
-- `feedScheduled` at line 139 through 139: `void feedScheduled(int64_t limit)`
+- `feedScheduled` at line 143 through 143: `void feedScheduled(int64_t limit)`
   Feeds the scheduled MIDI events whose core frame is before the limit.
-- `flushDeferred` at line 140 through 140: `void flushDeferred()`
+- `flushDeferred` at line 144 through 144: `void flushDeferred()`
   Feeds the note-offs that waited for the chunk to render.
-- `coreChunk` at line 141 through 141: `static void coreChunk(void* context, p1::Engine& engine, int frames)`
+- `coreChunk` at line 145 through 145: `static void coreChunk(void* context, p1::Engine& engine, int frames)`
   Runs the per-core-chunk MIDI, tap and snapshot work.
 
 ### `plugin/juce/TempoTracker.h`
@@ -3045,73 +3103,77 @@ paths in depth.
   Version 19 inserts one algorithm after 4 and another after 6, so the old algorithms 5, 6 and 7 become 6, 7 and 9.
 - `remapAlgorithm21` at line 176 through 194: `int32_t remapAlgorithm21(int32_t value)`
   Version 21 inserts one algorithm after 3 and one after 5, so the post-v19 algorithms 4 to 9 move to 5, 6, 8, 9, 10 and 11.
-- `remapInsertionValues` at line 200 through 220: `void remapInsertionValues(std::vector<int32_t>& params, uint8_t version, int algorithmIndex, const std::array<int, 4>& waveIndices)`
-  Shift the algorithm and waveform values of an older record. The record length is unchanged, so this runs on both the grow path and the same-size load path. A version 18 record gets the version 19 insertion remap first, then the version 21 algorithm remap.
-- `PresetStore` at line 224 through 236: `PresetStore::PresetStore(int partParamCount, int partCount, std::vector<int32_t> defaults) : partParamCount_(std::max(0, partParamCount)), partCount_(std::max(0, partCount)), defaults_(std::move(defaults)), parts_(static_cast<std::size_t>(kPartSlots)), multis_(static_cast<std::size_t>(kMultiSlots)), partSource_(static_cast<std::size_t>(partCount_), -1)`
+- `remapAlgorithm25` at line 198 through 201: `int32_t remapAlgorithm25(int32_t value)`
+  Version 25 inserts the three new algorithms after 6, so the old algorithms 7 to 11 move to 10 to 14. Algorithms 0 to 6 keep their meaning.
+- `remapInsertionValues` at line 207 through 234: `void remapInsertionValues(std::vector<int32_t>& params, uint8_t version, int algorithmIndex, const std::array<int, 4>& waveIndices)`
+  Shift the algorithm and waveform values of an older record. The record length is unchanged, so this runs on both the grow path and the same-size load path. A version 18 record gets the version 19 insertion remap first, then the version 21 algorithm remap and the version 25 renumber.
+- `remapRateValues` at line 238 through 252: `void PresetStore::remapRateValues(std::vector<int32_t>& params, uint8_t version) const`
+  Halve the Q32 LFO/clock rate values of a pre-version-24 record.
+- `PresetStore` at line 254 through 266: `PresetStore::PresetStore(int partParamCount, int partCount, std::vector<int32_t> defaults) : partParamCount_(std::max(0, partParamCount)), partCount_(std::max(0, partCount)), defaults_(std::move(defaults)), parts_(static_cast<std::size_t>(kPartSlots)), multis_(static_cast<std::size_t>(kMultiSlots)), partSource_(static_cast<std::size_t>(partCount_), -1)`
   Returns the preset store value.
-- `partRecordSize` at line 238 through 241: `std::size_t PresetStore::partRecordSize() const`
+- `partRecordSize` at line 268 through 271: `std::size_t PresetStore::partRecordSize() const`
   Returns the part record size value.
-- `multiRecordSize` at line 243 through 246: `std::size_t PresetStore::multiRecordSize() const`
+- `multiRecordSize` at line 273 through 276: `std::size_t PresetStore::multiRecordSize() const`
   Returns the multi record size value.
-- `savePart` at line 248 through 263: `bool PresetStore::savePart(int slot, const std::string& name, const std::vector<int32_t>& params)`
+- `savePart` at line 278 through 293: `bool PresetStore::savePart(int slot, const std::string& name, const std::vector<int32_t>& params)`
   Stores one part record in the in-memory bank.
-- `loadPart` at line 265 through 274: `bool PresetStore::loadPart(int slot, std::string& name, std::vector<int32_t>& params) const`
+- `loadPart` at line 295 through 304: `bool PresetStore::loadPart(int slot, std::string& name, std::vector<int32_t>& params) const`
   Reads one part record from the in-memory bank.
-- `partUsed` at line 276 through 280: `bool PresetStore::partUsed(int slot) const`
+- `partUsed` at line 306 through 310: `bool PresetStore::partUsed(int slot) const`
   Tests the part used condition.
-- `partName` at line 282 through 287: `std::string PresetStore::partName(int slot) const`
+- `partName` at line 312 through 317: `std::string PresetStore::partName(int slot) const`
   Returns the part name value.
-- `partParams` at line 289 through 295: `const std::vector<int32_t>& PresetStore::partParams(int slot) const`
+- `partParams` at line 319 through 325: `const std::vector<int32_t>& PresetStore::partParams(int slot) const`
   Returns the part params value.
-- `saveMulti` at line 297 through 329: `bool PresetStore::saveMulti(int slot, const std::string& name, const std::vector<uint8_t>& partSlot, const std::vector<int32_t>& level, const std::vector<int32_t>& delay, const std::vector<int32_t>& channel, const std::vector<int32_t>& low, const std::vector<int32_t>& high, const std::vector<int32_t>& macro, const std::array<std::string, kMacroCount>& macroNames)`
+- `saveMulti` at line 327 through 359: `bool PresetStore::saveMulti(int slot, const std::string& name, const std::vector<uint8_t>& partSlot, const std::vector<int32_t>& level, const std::vector<int32_t>& delay, const std::vector<int32_t>& channel, const std::vector<int32_t>& low, const std::vector<int32_t>& high, const std::vector<int32_t>& macro, const std::array<std::string, kMacroCount>& macroNames)`
   Saves the multi.
-- `loadMulti` at line 331 through 337: `bool PresetStore::loadMulti(int slot, Multi& out) const`
+- `loadMulti` at line 361 through 367: `bool PresetStore::loadMulti(int slot, Multi& out) const`
   Loads the multi.
-- `multiUsed` at line 339 through 343: `bool PresetStore::multiUsed(int slot) const`
+- `multiUsed` at line 369 through 373: `bool PresetStore::multiUsed(int slot) const`
   Tests the multi used condition.
-- `multiName` at line 345 through 350: `std::string PresetStore::multiName(int slot) const`
+- `multiName` at line 375 through 380: `std::string PresetStore::multiName(int slot) const`
   Returns the multi name value.
-- `packPartBank` at line 352 through 365: `std::vector<uint8_t> PresetStore::packPartBank() const`
+- `packPartBank` at line 382 through 395: `std::vector<uint8_t> PresetStore::packPartBank() const`
   Packs all 128 part records.
-- `loadPartBank` at line 367 through 415: `bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)`
+- `loadPartBank` at line 397 through 446: `bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)`
   Loads and migrates a part bank.
-- `packMultiBank` at line 417 through 440: `std::vector<uint8_t> PresetStore::packMultiBank() const`
+- `packMultiBank` at line 448 through 471: `std::vector<uint8_t> PresetStore::packMultiBank() const`
   Packs all 64 multi records.
-- `loadMultiBank` at line 442 through 500: `bool PresetStore::loadMultiBank(const uint8_t* data, std::size_t size)`
+- `loadMultiBank` at line 473 through 531: `bool PresetStore::loadMultiBank(const uint8_t* data, std::size_t size)`
   Loads a multi bank, including the old macro-less size.
-- `packLibrary` at line 502 through 522: `std::vector<uint8_t> PresetStore::packLibrary() const`
+- `packLibrary` at line 533 through 553: `std::vector<uint8_t> PresetStore::packLibrary() const`
   Packs the library header, part bank and multi bank.
-- `loadLibrary` at line 524 through 622: `bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)`
+- `loadLibrary` at line 555 through 654: `bool PresetStore::loadLibrary(const uint8_t* data, std::size_t size)`
   Loads a library file and migrates its part records.
-- `toVersion14Index` at line 624 through 631: `int PresetStore::toVersion14Index(int targetIndex) const`
+- `toVersion14Index` at line 656 through 663: `int PresetStore::toVersion14Index(int targetIndex) const`
   The part-block index in the version 14 layout, before the 34 LFO fade slots were inserted.
-- `toVersion13Index` at line 633 through 656: `int PresetStore::toVersion13Index(int targetIndex) const`
+- `toVersion13Index` at line 665 through 688: `int PresetStore::toVersion13Index(int targetIndex) const`
   Version 13 to 14 removed each spectral depth (134, 325, 516, 707), grew * each spectral block by three slots at `on`, and then grew the filter * block by two at its own base.
-- `toVersion13aIndex` at line 658 through 675: `int PresetStore::toVersion13aIndex(int targetIndex) const`
+- `toVersion13aIndex` at line 690 through 707: `int PresetStore::toVersion13aIndex(int targetIndex) const`
   The version 14 layout before the filter block became absolute.
-- `toVersion12Index` at line 677 through 695: `int PresetStore::toVersion12Index(int targetIndex) const`
+- `toVersion12Index` at line 709 through 727: `int PresetStore::toVersion12Index(int targetIndex) const`
   The part-block index in the version 12 layout, before the five offset slots and the five absolute blocks were inserted.
-- `migratePartBank` at line 697 through 1082: `bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const`
+- `migratePartBank` at line 729 through 1115: `bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const`
   Expands a part bank through the version 10 to 19 chain.
-- `hasChanges` at line 1084 through 1090: `bool PresetStore::hasChanges() const`
+- `hasChanges` at line 1117 through 1123: `bool PresetStore::hasChanges() const`
   Reports whether any local slot is dirty.
-- `mergeInto` at line 1092 through 1137: `std::vector<PresetStore::Conflict> PresetStore::mergeInto(PresetStore& disk)`
+- `mergeInto` at line 1125 through 1181: `std::vector<PresetStore::Conflict> PresetStore::mergeInto(PresetStore& disk)`
   Merges the local change set into a disk store and reports conflicts.
-- `adoptLibrary` at line 1139 through 1148: `void PresetStore::adoptLibrary(const PresetStore& other)`
+- `adoptLibrary` at line 1183 through 1192: `void PresetStore::adoptLibrary(const PresetStore& other)`
   Takes the merged banks and keeps the routing state.
-- `markSaved` at line 1150 through 1154: `void PresetStore::markSaved()`
+- `markSaved` at line 1194 through 1198: `void PresetStore::markSaved()`
   Clears the local change set.
-- `findFreePartSlot` at line 1156 through 1162: `int PresetStore::findFreePartSlot() const`
+- `findFreePartSlot` at line 1200 through 1206: `int PresetStore::findFreePartSlot() const`
   Finds an unused part slot.
-- `findFreeMultiSlot` at line 1164 through 1170: `int PresetStore::findFreeMultiSlot() const`
+- `findFreeMultiSlot` at line 1208 through 1214: `int PresetStore::findFreeMultiSlot() const`
   Finds an unused multi slot.
-- `setCurrentMulti` at line 1172 through 1175: `void PresetStore::setCurrentMulti(int slot)`
+- `setCurrentMulti` at line 1216 through 1219: `void PresetStore::setCurrentMulti(int slot)`
   Sets the current multi-patch slot.
-- `partSource` at line 1177 through 1182: `int PresetStore::partSource(int part) const`
+- `partSource` at line 1221 through 1226: `int PresetStore::partSource(int part) const`
   Returns the part source value.
-- `setPartSource` at line 1184 through 1190: `void PresetStore::setPartSource(int part, int slot)`
+- `setPartSource` at line 1228 through 1234: `void PresetStore::setPartSource(int part, int slot)`
   Sets the library part source for a part.
-- `shortName` at line 1192 through 1195: `std::string PresetStore::shortName(const std::string& name)`
+- `shortName` at line 1236 through 1239: `std::string PresetStore::shortName(const std::string& name)`
   Returns the short name value.
 
 ### `plugin/preset/PresetStore.hpp`
@@ -3174,34 +3236,38 @@ paths in depth.
   The part-block indices of the 34 LFO fade parameters, used to remap a version 14 record to the version 15 layout. -1 in any slot means the caller has no layout, so the older append-only migration runs instead.
 - `setInsertionIndices` at line 151 through 155: `void setInsertionIndices(int algorithm, const std::array<int, 4>& waves)`
   The part-block index of `algorithm` and of each operator's `waveform`, used to remap a version 18 record: version 19 inserts the half square after pulse and two algorithms after 4 and 6. -1 means the caller has no layout, so the values stay as they are.
-- `markSaved` at line 158 through 158: `void markSaved()`
+- `setRateIndices` at line 167 through 170: `void setRateIndices(const std::vector<RateIndex>& indices)`
+  Writes the rate indices.
+- `markSaved` at line 173 through 173: `void markSaved()`
   Drop the queued changes after the file holds them.
-- `hasChanges` at line 160 through 160: `bool hasChanges() const`
+- `hasChanges` at line 175 through 175: `bool hasChanges() const`
   Reports whether any local slot is dirty.
-- `findFreePartSlot` at line 162 through 162: `int findFreePartSlot() const`
+- `findFreePartSlot` at line 177 through 177: `int findFreePartSlot() const`
   Finds an unused part slot.
-- `findFreeMultiSlot` at line 163 through 163: `int findFreeMultiSlot() const`
+- `findFreeMultiSlot` at line 178 through 178: `int findFreeMultiSlot() const`
   Finds an unused multi slot.
-- `currentMulti` at line 165 through 165: `int currentMulti() const`
+- `currentMulti` at line 180 through 180: `int currentMulti() const`
   Returns the current multi value.
-- `setCurrentMulti` at line 166 through 166: `void setCurrentMulti(int slot)`
+- `setCurrentMulti` at line 181 through 181: `void setCurrentMulti(int slot)`
   Sets the current multi-patch slot.
-- `partSource` at line 167 through 167: `int partSource(int part) const`
+- `partSource` at line 182 through 182: `int partSource(int part) const`
   Returns the part source value.
-- `setPartSource` at line 168 through 168: `void setPartSource(int part, int slot)`
+- `setPartSource` at line 183 through 183: `void setPartSource(int part, int slot)`
   Sets the library part source for a part.
-- `shortName` at line 171 through 171: `static std::string shortName(const std::string& name)`
+- `shortName` at line 186 through 186: `static std::string shortName(const std::string& name)`
   Returns the short name value.
-- `toVersion12Index` at line 175 through 175: `int toVersion12Index(int targetIndex) const`
+- `toVersion12Index` at line 190 through 190: `int toVersion12Index(int targetIndex) const`
   The part-block index in the version 12 layout, before the five offset slots and the five absolute blocks were inserted.
-- `toVersion14Index` at line 179 through 179: `int toVersion14Index(int targetIndex) const`
+- `toVersion14Index` at line 194 through 194: `int toVersion14Index(int targetIndex) const`
   The part-block index in the version 14 layout, before the 34 LFO fade slots were inserted.
-- `toVersion13Index` at line 183 through 183: `int toVersion13Index(int targetIndex) const`
+- `toVersion13Index` at line 198 through 198: `int toVersion13Index(int targetIndex) const`
   The part-block index in the version 13 layout, before the ten absolute envelope slots were inserted.
-- `toVersion13aIndex` at line 187 through 187: `int toVersion13aIndex(int targetIndex) const`
+- `toVersion13aIndex` at line 202 through 202: `int toVersion13aIndex(int targetIndex) const`
   The part-block index in the intermediate version 14 layout, after the spectral envelope blocks changed but before the filter block did.
-- `migratePartBank` at line 193 through 194: `bool migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const`
+- `migratePartBank` at line 208 through 209: `bool migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const`
   Expand a part bank saved with `oldCount` params per record to the current count. The chain runs version 10 operator blocks, the version 11 pan reorder, the version 12 offset envelope insert, and the version 13 filter and spectral insert.
+- `remapRateValues` at line 211 through 211: `void remapRateValues(std::vector<int32_t>& params, uint8_t version) const`
+  Halve the Q32 LFO/clock rate values of a pre-version-24 record.
 
 ### `plugin/preset/part_defaults.h`
 
@@ -3283,65 +3349,65 @@ paths in depth.
 
 ### `plugin/tests/beta4_engine.cpp`
 
-- `check` at line 18 through 23: `void check(bool ok, const char* what)`
+- `check` at line 19 through 24: `void check(bool ok, const char* what)`
   Records a test assertion.
-- `param_id` at line 25 through 32: `uint32_t param_id(const char* name)`
+- `param_id` at line 26 through 33: `uint32_t param_id(const char* name)`
   Returns the param id value.
-- `set_param` at line 34 through 43: `bool set_param(p1::Engine& engine, const char* name, int32_t value)`
+- `set_param` at line 35 through 44: `bool set_param(p1::Engine& engine, const char* name, int32_t value)`
   Writes the param.
-- `base_setup` at line 45 through 74: `bool base_setup(p1::Engine& engine)`
+- `base_setup` at line 46 through 75: `bool base_setup(p1::Engine& engine)`
   Tests the base setup condition.
-- `render` at line 76 through 85: `void render(p1::Engine& engine, int blocks, std::vector<int32_t>* out = nullptr)`
+- `render` at line 77 through 86: `void render(p1::Engine& engine, int blocks, std::vector<int32_t>* out = nullptr)`
   Runs the render step for the surrounding code.
-- `same` at line 87 through 91: `bool same(const std::vector<int32_t>& a, const std::vector<int32_t>& b)`
+- `same` at line 88 through 92: `bool same(const std::vector<int32_t>& a, const std::vector<int32_t>& b)`
   Compares a rendered result with its reference.
-- `main` at line 95 through 369: `int main()`
+- `main` at line 96 through 371: `int main()`
   Sync ratio 0 keeps the timer still, so the output is the normal phasor.
 
 ### `plugin/tests/editor_snapshot.cpp`
 
 - `saveSnapshot` at line 16 through 28: `bool saveSnapshot(juce::AudioProcessorEditor& editor, const juce::File& file)`
   Saves the snapshot.
-- `main` at line 32 through 1071: `int main(int argc, char** argv)`
+- `main` at line 32 through 1095: `int main(int argc, char** argv)`
   Runs the test or tool entry point.
 
 ### `plugin/tests/engine_parity.cpp`
 
-- `midi_get` at line 18 through 21: `int midi_get(uint8_t*, uint8_t*, uint8_t*)`
+- `midi_get` at line 19 through 22: `int midi_get(uint8_t*, uint8_t*, uint8_t*)`
   Returns the MIDI get value.
-- `check` at line 27 through 32: `void check(bool ok, const char* what)`
+- `check` at line 28 through 33: `void check(bool ok, const char* what)`
   Records a test assertion.
-- `same` at line 34 through 37: `bool same(const int32_t* a, const int32_t* b, std::size_t n)`
+- `same` at line 35 through 38: `bool same(const int32_t* a, const int32_t* b, std::size_t n)`
   Compares a rendered result with its reference.
-- `param_id` at line 39 through 46: `uint32_t param_id(const char* name)`
+- `param_id` at line 40 through 47: `uint32_t param_id(const char* name)`
   Returns the param id value.
-- `separate_channels` at line 50 through 56: `void separate_channels(p1::Engine& engine)`
+- `separate_channels` at line 51 through 57: `void separate_channels(p1::Engine& engine)`
   These isolation tests address the two parts by channel. The factory patch now puts both parts on channel 1, so the test separates them explicitly.
-- `test_engine_render` at line 58 through 73: `void test_engine_render()`
+- `test_engine_render` at line 59 through 74: `void test_engine_render()`
   Runs the `test_engine_render` case.
-- `test_state_isolation` at line 75 through 101: `void test_state_isolation()`
+- `test_state_isolation` at line 76 through 102: `void test_state_isolation()`
   Runs the `test_state_isolation` case.
-- `test_filter_is_per_part` at line 103 through 166: `void test_filter_is_per_part()`
+- `test_filter_is_per_part` at line 104 through 167: `void test_filter_is_per_part()`
   Runs the `test_filter_is_per_part` case.
-- `filter_rms` at line 168 through 209: `double filter_rms(int32_t resonance, bool carriers)`
+- `filter_rms` at line 169 through 210: `double filter_rms(int32_t resonance, bool carriers)`
   Returns the filter RMS value.
-- `test_filter_output_gate` at line 211 through 224: `void test_filter_output_gate()`
+- `test_filter_output_gate` at line 212 through 225: `void test_filter_output_gate()`
   Runs the `test_filter_output_gate` case.
-- `test_sustain_isolation` at line 226 through 247: `void test_sustain_isolation()`
+- `test_sustain_isolation` at line 227 through 248: `void test_sustain_isolation()`
   Runs the `test_sustain_isolation` case.
-- `test_channel_separation` at line 249 through 271: `void test_channel_separation()`
+- `test_channel_separation` at line 250 through 272: `void test_channel_separation()`
   Runs the `test_channel_separation` case.
-- `test_sustain_per_channel` at line 273 through 295: `void test_sustain_per_channel()`
+- `test_sustain_per_channel` at line 274 through 296: `void test_sustain_per_channel()`
   Runs the `test_sustain_per_channel` case.
-- `test_all_notes_off_per_channel` at line 297 through 322: `void test_all_notes_off_per_channel()`
+- `test_all_notes_off_per_channel` at line 298 through 323: `void test_all_notes_off_per_channel()`
   Runs the `test_all_notes_off_per_channel` case.
-- `test_bend_per_part` at line 324 through 350: `void test_bend_per_part()`
+- `test_bend_per_part` at line 325 through 351: `void test_bend_per_part()`
   Runs the `test_bend_per_part` case.
-- `test_pan_per_part` at line 352 through 373: `void test_pan_per_part()`
+- `test_pan_per_part` at line 353 through 374: `void test_pan_per_part()`
   Runs the `test_pan_per_part` case.
-- `test_pan_envelope` at line 375 through 401: `void test_pan_envelope()`
+- `test_pan_envelope` at line 376 through 402: `void test_pan_envelope()`
   Runs the `test_pan_envelope` case.
-- `main` at line 405 through 507: `int main(int argc, char** argv)`
+- `main` at line 406 through 508: `int main(int argc, char** argv)`
   Runs the test or tool entry point.
 
 ### `plugin/tests/envelope_stages.cpp`
@@ -3375,7 +3441,7 @@ paths in depth.
   Tests the render condition.
 - `ratio` at line 157 through 163: `double ratio(const Spectrum& s, int numerator, int denominator)`
   Returns the ratio value.
-- `main` at line 167 through 230: `int main()`
+- `main` at line 167 through 231: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/feedback_envelope.cpp`
@@ -3423,29 +3489,29 @@ paths in depth.
 
 ### `plugin/tests/fixed_operator.cpp`
 
-- `check` at line 22 through 27: `void check(bool ok, const char* what)`
+- `check` at line 23 through 28: `void check(bool ok, const char* what)`
   Records a test assertion.
-- `param_id` at line 29 through 36: `uint32_t param_id(const char* name)`
+- `param_id` at line 30 through 37: `uint32_t param_id(const char* name)`
   Returns the param id value.
-- `set_param` at line 38 through 47: `bool set_param(p1::Engine& engine, const char* name, int32_t value)`
+- `set_param` at line 39 through 48: `bool set_param(p1::Engine& engine, const char* name, int32_t value)`
   Writes the param.
-- `base` at line 49 through 80: `bool base(p1::Engine& engine)`
+- `base` at line 50 through 81: `bool base(p1::Engine& engine)`
   Tests the base condition.
-- `fixed_op` at line 82 through 88: `bool fixed_op(p1::Engine& engine, int32_t hz)`
+- `fixed_op` at line 83 through 89: `bool fixed_op(p1::Engine& engine, int32_t hz)`
   Tests the fixed op condition.
-- `render` at line 90 through 97: `std::vector<int32_t> render(p1::Engine& engine, uint32_t note)`
+- `render` at line 91 through 99: `std::vector<int32_t> render(p1::Engine& engine, uint32_t note)`
   Returns the render value.
-- `positive_crossings` at line 99 through 109: `double positive_crossings(const std::vector<int32_t>& stereo, int from, int to)`
+- `positive_crossings` at line 101 through 111: `double positive_crossings(const std::vector<int32_t>& stereo, int from, int to)`
   Returns the positive crossings value.
-- `rms` at line 111 through 119: `double rms(const std::vector<int32_t>& stereo, int from, int to)`
+- `rms` at line 113 through 121: `double rms(const std::vector<int32_t>& stereo, int from, int to)`
   Returns the RMS value.
-- `peak_to_peak` at line 121 through 131: `double peak_to_peak(const std::vector<int32_t>& stereo, int from, int to)`
+- `peak_to_peak` at line 123 through 133: `double peak_to_peak(const std::vector<int32_t>& stereo, int from, int to)`
   Returns the peak to peak value.
-- `tap_mean` at line 133 through 142: `double tap_mean(p1::Engine& engine, uint32_t channel)`
+- `tap_mean` at line 135 through 144: `double tap_mean(p1::Engine& engine, uint32_t channel)`
   Returns the tap mean value.
-- `difference` at line 144 through 152: `double difference(const std::vector<int32_t>& a, const std::vector<int32_t>& b)`
+- `difference` at line 146 through 154: `double difference(const std::vector<int32_t>& a, const std::vector<int32_t>& b)`
   Returns the difference value.
-- `main` at line 156 through 260: `int main()`
+- `main` at line 158 through 262: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/lfo_fades.cpp`
@@ -3479,6 +3545,16 @@ paths in depth.
 - `all_family_levels` at line 198 through 219: `bool all_family_levels(p1::Engine& engine, uint32_t& rate, uint32_t& depth)`
   Tests the all family levels condition.
 - `main` at line 223 through 451: `int main()`
+  Runs the test or tool entry point.
+
+### `plugin/tests/library_concurrency.py`
+
+- `main` at line 19 through 44: `def main()`
+  Runs the test or tool entry point.
+
+### `plugin/tests/library_worker.cpp`
+
+- `main` at line 15 through 49: `int main(int argc, char** argv)`
   Runs the test or tool entry point.
 
 ### `plugin/tests/operator_lfos.cpp`
@@ -3642,7 +3718,7 @@ paths in depth.
   Renders the reference.
 - `matches` at line 75 through 88: `bool matches(const juce::AudioBuffer<float>& buffer, const int32_t* reference, int frames)`
   Compares a rendered result with its reference.
-- `main` at line 92 through 1170: `int main()`
+- `main` at line 92 through 1231: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/plugin_stability.cpp`
@@ -3668,24 +3744,30 @@ paths in depth.
   Returns the spec index value.
 - `lfoFadeIndices` at line 65 through 78: `std::array<int, 34> lfoFadeIndices()`
   Returns the LFO fade indices value.
-- `main` at line 82 through 1025: `int main()`
+- `rateIndices` at line 80 through 92: `std::vector<p1::PresetStore::RateIndex> rateIndices()`
+  Returns the rate indices value.
+- `main` at line 96 through 1086: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/rate_bridge_test.cpp`
 
-- `amplitude` at line 24 through 40: `double amplitude(const std::vector<float>& samples, int start, int count, double frequency, double sampleRate)`
+- `amplitude` at line 25 through 41: `double amplitude(const std::vector<float>& samples, int start, int count, double frequency, double sampleRate)`
   Returns the amplitude value.
-- `rms` at line 42 through 50: `double rms(const std::vector<float>& samples, int start, int count)`
+- `rms` at line 43 through 51: `double rms(const std::vector<float>& samples, int start, int count)`
   Returns the RMS value.
-- `run` at line 52 through 91: `Measurement run(double hostRate, double frequency, int hostFrames, int blockSize)`
+- `run` at line 53 through 92: `Measurement run(double hostRate, double frequency, int hostFrames, int blockSize)`
   Runs one measured case and returns its result.
-- `run` at line 93 through 96: `Measurement run(double hostRate, double frequency, int hostFrames)`
+- `run` at line 94 through 97: `Measurement run(double hostRate, double frequency, int hostFrames)`
   Runs one measured case and returns its result.
-- `imageFrequencies` at line 98 through 118: `std::vector<double> imageFrequencies(double hostRate, double frequency)`
+- `imageFrequencies` at line 99 through 119: `std::vector<double> imageFrequencies(double hostRate, double frequency)`
   Returns the image frequencies value.
-- `check` at line 120 through 124: `bool check(bool condition, const char* what)`
+- `check` at line 121 through 125: `bool check(bool condition, const char* what)`
   Records a test assertion.
-- `main` at line 128 through 221: `int main()`
+- `captureCore` at line 133 through 140: `void captureCore(void* context, p1::Engine&, int frames)`
+  Runs the capture core step for the surrounding code.
+- `processHistoryMatches` at line 147 through 188: `bool processHistoryMatches()`
+  The `process` path renders whole control blocks, so the last chunk can run up to CONTROL_BLOCK-1 samples past the host block's last core frame. This pushes those extra samples into a reference bridge with a larger ring and checks that the production bridge reads the same FIR history. The push/pull test above never exercises the overshoot.
+- `main` at line 192 through 289: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/spectral.cpp`
@@ -3815,11 +3897,11 @@ paths in depth.
   Implements the emit helper.
 - `_header` at line 60 through 110: `def _header()`
   Implements the header helper.
-- `_patch` at line 113 through 154: `def _patch(source: str)`
+- `_patch` at line 113 through 160: `def _patch(source: str)`
   Implements the patch helper.
 - `replace` at line 120 through 128: `def replace(match: re.Match[str])`
   Implements the replace helper.
-- `main` at line 157 through 170: `def main()`
+- `main` at line 163 through 176: `def main()`
   Runs the test or tool entry point.
 
 ### `plugin/tools/feedback_figures.py`
@@ -4474,7 +4556,7 @@ paths in depth.
   Lays out the child components.
 - `mouseUp` at line 2327 through 2337: `void P1Dialog::mouseUp(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `drawAlgorithmGraph` at line 2339 through 2516: `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)`
+- `drawAlgorithmGraph` at line 2339 through 2530: `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)`
   Draws the algorithm graph.
 
 ### `plugin/ui/Widgets.h`
@@ -4750,27 +4832,38 @@ paths in depth.
 - `main` at line 1551 through 1584: `def main()`
   Runs the test or tool entry point.
 
+### `tools/gen_hires_engine.py`
+
+- `filter_table` at line 44 through 55: `def filter_table(rate: float)`
+  Implements the filter table helper.
+- `c_array` at line 58 through 69: `def c_array(name: str, values: list[int])`
+  Implements the c array helper.
+- `replace_filter_table` at line 72 through 80: `def replace_filter_table(header: str, rate: float)`
+  Implements the replace filter table helper.
+- `main` at line 83 through 158: `def main()`
+  Runs the test or tool entry point.
+
 ### `tools/gen_math_tables.py`
 
-- `q15` at line 40 through 42: `def q15(x: float)`
+- `q15` at line 41 through 43: `def q15(x: float)`
   Implements the q 15 helper.
-- `q16` at line 45 through 47: `def q16(x: float)`
+- `q16` at line 46 through 48: `def q16(x: float)`
   Implements the q 16 helper.
-- `c_array` at line 50 through 61: `def c_array(ctype: str, name: str, values: list[int], width: int)`
+- `c_array` at line 51 through 62: `def c_array(ctype: str, name: str, values: list[int], width: int)`
   Implements the c array helper.
-- `rate_base` at line 64 through 68: `def rate_base()`
+- `rate_base` at line 65 through 69: `def rate_base()`
   Implements the rate base helper.
-- `rate_r3_base` at line 71 through 75: `def rate_r3_base()`
+- `rate_r3_base` at line 72 through 76: `def rate_r3_base()`
   Implements the rate r 3 base helper.
-- `keep_time` at line 78 through 82: `def keep_time(coefficient: int, old_rate: float, new_rate: float)`
+- `keep_time` at line 79 through 83: `def keep_time(coefficient: int, old_rate: float, new_rate: float)`
   Transform a Q16 per-block coefficient to the new block period.
-- `filter_g_q16` at line 85 through 93: `def filter_g_q16(rate: float)`
+- `filter_g_q16` at line 86 through 94: `def filter_g_q16(rate: float)`
   The per-stage VCF coefficient at each log cutoff position.
-- `build` at line 96 through 123: `def build(rate: float)`
+- `build` at line 97 through 127: `def build(rate: float, block: int)`
   Implements the build helper.
-- `render` at line 126 through 158: `def render(rate: float)`
+- `render` at line 130 through 162: `def render(rate: float, block: int)`
   Implements the render helper.
-- `main` at line 161 through 168: `def main()`
+- `main` at line 165 through 173: `def main()`
   Runs the test or tool entry point.
 
 ### `tools/gen_wavetable.py`

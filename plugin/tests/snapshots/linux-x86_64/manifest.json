@@ -47,7 +47,7 @@
     },
     "editor-op-phase-lfos.png": {
       "height": 985,
-      "sha256": "14ce17b407fa3b76552e825990ab800d491aa4ffd585e1098b064ced5cc46896",
+      "sha256": "38bafe1984f3fd3feca1e4810acb03f73ee207728c27c89902510e3bb0fa02e5",
       "width": 1240
     },
     "editor-op-phasemap-live.png": {
@@ -62,17 +62,17 @@
     },
     "editor-op-spectra-mod-levels.png": {
       "height": 985,
-      "sha256": "3959184d91f691604f0be349cd46ae58eb5f93f678d6277cf976e94a53e1de12",
+      "sha256": "9907934a3907a9ca95fb11ae74d49774b71f8caf75ba80b460ea6dc97cbc877d",
       "width": 1240
     },
     "editor-op-spectra-mod-ranges.png": {
       "height": 985,
-      "sha256": "1cbde90fae64e475e7c5692e9d7460b97b284ccfffee4285a84dca61feb16159",
+      "sha256": "5681f52ec9a92d46c953caf502e47bb009ce3831985e5b4dc59b72106b7fb9e6",
       "width": 1240
     },
     "editor-op-spectra-mod.png": {
       "height": 985,
-      "sha256": "513f5d688300b2aa3e45b140f60f09777594720161a708a39da458f9b789e951",
+      "sha256": "ab595e7a72fc30d53083e401b27648566e4edf98ee5bc2b3a3b5ebc07d8df051",
       "width": 1240
     },
     "editor-op-sync.png": {

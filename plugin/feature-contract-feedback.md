@@ -2,28 +2,28 @@
 
 ## Identity
 
-- **Feature:** One bipolar feedback knob per operator, with a per-operator signed
-  envelope and a feedback LFO. The sign of the level selects the family, and the
-  magnitude sets the amount.
-- **Brief section:** the operator list in the README and research line 2, with the
-  measurement in
-  [`../docs/research/feedback-bipolar.md`](../docs/research/feedback-bipolar.md).
-- **Owner / date:** P1Onken, 2026-11-12. Consolidated on 2026-11-20.
-- **Disposition:** complete for the engine, the editor cards, the preset
-  migration and the native tests.
+Each operator has one bipolar feedback knob, a per-operator signed envelope and
+a feedback LFO. The sign of the level selects the family and the magnitude sets
+the amount. The feature belongs to the operator list in the README and research
+line 2, with the measurement in
+[`../docs/research/feedback-bipolar.md`](../docs/research/feedback-bipolar.md).
+P1Onken wrote it on 2026-11-12 and consolidated it on 2026-11-20; it is complete
+for the engine, the editor cards, the preset migration and the native tests.
 
 ## Player outcome
 
-- **New player action:** turn an operator's feedback knob from -100 to +100
-  percent. The sign picks the family, and the per-operator feedback envelope and
-  LFO move the level inside that family.
-- **Sound and behaviour:** the positive half is the traditional feedback path. The
-  negative half takes the absolute value, negates it and uses the two-sample
-  average, which makes it unruly at the low end and close to the positive
-  character in the middle. The top is noisy by design. A zero level is silent.
-- **Failure mode:** the positive path changes, the negative half is not the
-  absolute-value family, the zero crossing clicks, or the top of the range runs
-  away.
+Turn an operator's feedback knob from -100 to +100 percent. The sign picks the
+family, and the per-operator feedback envelope and LFO move the level inside
+that family.
+
+The positive half is the traditional feedback path. The negative half takes the
+absolute value, negates it and uses the two-sample average, which makes it
+unruly at the low end and close to the positive character in the middle; the top
+is noisy by design, and a zero level is silent.
+
+The failure modes are specific: the positive path changes, the negative half
+stops being the absolute-value family, the zero crossing clicks, or the top of
+the range runs away.
 
 ## Parameter and event semantics
 
@@ -39,8 +39,8 @@
 | `opN_fb_ks_lo`, `hi` | `opN.fb_ks.*` | -100..100 | 0 | `pct_bip` |
 | `opN_fb_vs` | `opN.fb_vs.amount` | -100..100 | 0 | `pct_bip` |
 
-The level is signed. The magnitude drives the key and velocity followers, then the
-per-operator envelope and the feedback LFO are added to the signed level:
+The level is signed. The magnitude drives the key and velocity followers, then
+the per-operator envelope and the feedback LFO are added to the signed level:
 
 ```text
 magnitude = abs(level)
@@ -59,8 +59,8 @@ level_eff <  0:  shaped = -abs(x)
 The negative half keeps the two-sample average, so it keeps the high-frequency
 energy and the top-end noise of the positive half. The envelope and the LFO can
 push the sum across zero, which flips the family. That is the current behaviour,
-and it is why a deep envelope near zero is audible as a change of character rather
-than a change of level.
+and it is why a deep envelope near zero is audible as a change of character
+rather than a change of level.
 
 ## Research progress
 
@@ -78,18 +78,18 @@ product.
 - **Shaper, 2026-11-12.** The nonlinear feedback shaper and the one-pole filter in
   the feedback loop were measured as research line 2. They are not in the product.
   The shape and filter parameters were removed, and the evidence stays in
-  [`../docs/research/feedback-shaper.md`](../docs/research/feedback-shaper.md)
-  and [`../docs/research/feedback-shaper/`](../docs/research/feedback-shaper/).
+  [`../docs/research/feedback-shaper.md`](../docs/research/feedback-shaper.md) and
+  [`../docs/research/feedback-shaper/`](../docs/research/feedback-shaper/).
 
 The old contract note that the envelope cannot cross the sign is retired. The
-signed envelope and the LFO are added before the path is chosen, so the family can
-flip when the sum crosses zero.
+signed envelope and the LFO are added before the path is chosen, so the family
+can flip when the sum crosses zero.
 
 ## Dependencies and interactions
 
 - **Other features:** `fb_tap`, `fm_op`, the per-operator `fbenv` and `fblfo`
-  nodes, the operator card, the op envs page, the op lfos page and the
-  preset migration.
+  nodes, the operator card, the op envs page, the op lfos page and the preset
+  migration.
 - **Platform/API/HAL changes:** none. The engine stays integer C and the change
   sits inside the tap.
 - **Persistence/version impact:** the feedback level is a signed Q15 pair per
@@ -136,11 +136,10 @@ and no malloc, float, file access or display enters the audio path.
 ## Editor control map
 
 - Operator card: the bipolar feedback knob with the `pct_bip` display.
-- Op envs page: the feedback envelope card, with the on switch in the
-  header, the graph, three rates and signed levels, the release rate and level,
-  and the mode.
-- Op lfos page: the feedback LFO card, with rate, depth, wave, mode,
-  the rate and depth fades and their shared graph.
+- Op envs page: the feedback envelope card, with the on switch in the header, the
+  graph, three rates and signed levels, the release rate and level, and the mode.
+- Op lfos page: the feedback LFO card, with rate, depth, wave, mode, the rate and
+  depth fades and their shared graph.
 
 ## Verification
 
@@ -156,12 +155,12 @@ and no malloc, float, file access or display enters the audio path.
   close to the positive half, the zero crossing is silent, the envelope and LFO
   move the magnitude without an unintended family flip, the peak stays bounded,
   and no sample reaches `INT32_MIN` or `INT32_MAX`.
-- **Host timing and platform check:** the Linux, Windows and macOS CTest runs, with
-  pluginval and the CLAP validator covering the host path.
+- **Host timing and platform check:** the Linux, Windows and macOS CTest runs,
+  with pluginval and the CLAP validator covering the host path.
 - **Target package check:** the VST3, CLAP and standalone builds expose every
   manifest parameter, and `preset_smoke` covers the older record layouts.
-- **Editor check:** the snapshots show the bipolar knob, the feedback envelope card
-  and the feedback LFO card.
+- **Editor check:** the snapshots show the bipolar knob, the feedback envelope
+  card and the feedback LFO card.
 - **Evidence artefact:** the native test output and the research pages listed
   above.
 

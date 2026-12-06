@@ -1,5 +1,13 @@
 # Stochastic phase shaping
 
+> **Historical note:** the engine figures below were measured on the then-current
+> 48 kHz core, and the lab ran at 48 kHz, using the old algorithm numbering. They
+> are kept as evidence for the shipped map, not as today's budget. The current
+> engine runs a 96 kHz core with a 64-sample block and 15 algorithms (old 7..11
+> are now 10..14); presets are version 25 and state is 19. The 48 kHz core
+> contract is historical; the current one is
+> [`../../plugin/feature-contract-96k-core.md`](../../plugin/feature-contract-96k-core.md).
+
 Status: written 2026-11-21, shipped note 2026-11-22. The Phase Transfer Lab was
 a browser instrument I made to answer the first line of research in the
 [README](../../README.md): where the breakpoint of a phase-distortion transfer
@@ -13,15 +21,15 @@ The lab is now the static page
 instrument has a per-operator map at 1×, and the decisions, the measured
 evidence and the limits are in
 [`feature-contract-stochastic-phaseshaping.md`](../../plugin/feature-contract-stochastic-phaseshaping.md).
-This note keeps the lab story and the questions it left open. The current state
-is the short section below.
+This note keeps the lab story and the questions it left open. The short section
+below says where the shipped path ended up.
 
 ## The shipped path
 
 The map sits per operator and per part, so four operators × two parts give eight
-instances shared by the voices on a part. It warps the operator's own accumulator
-before the FM and feedback offsets are added, which keeps the modulator outside
-the map.
+instances shared by the voices on a part. It warps the operator's own
+accumulator before the FM and feedback offsets are added, which keeps the
+modulator outside the map.
 
 - A 12-bit phase grid, a 1024-entry one-breakpoint `F`, and `G` with 1 to 32
   linear segments. The product caps the lab's 256 at 32, because the control tick
@@ -37,8 +45,8 @@ the map.
   `hz` curve, which is 0 to 223 Hz. The defaults are 2 Hz for flips, 0 Hz for
   reorder, 1.2 Hz for drift and 0.5 Hz for the LFO. The lab stopped at 30 Hz.
 - A 1× read at 48 kHz. The 2× map read and the half-band decimator were designed,
-  but the 1× path measures 2.01× the phase-off baseline, above the 1.6× budget
-  for the oversampled design, so the 2× path is not built. The join aliasing is
+  but the 1× path measures 2.01× the phase-off baseline, above the 1.6× budget for
+  the oversampled design, so the 2× path is not built. The join aliasing is
   unmeasured and is recorded as a limit.
 - 40 checks in `plugin/tests/phase_map.cpp`, including a bit-exact off path, the
   fold, locks, flips, reorder, drift, both modulation sources, key and velocity
@@ -46,8 +54,8 @@ the map.
 
 The range change is not cosmetic. At 20,000,000 raw the stochastic clocks fire
 almost every control block, which is why the measured worst case rose from 1.76×
-to 2.01×, and the 2× design that was meant to answer the aliasing has no room
-left in the budget. The 1× path is the one that ships.
+to 2.01×. The 2× design that was meant to answer the aliasing has no room left
+in the budget. The 1× path is the one that ships.
 
 ## The lab
 
@@ -63,9 +71,9 @@ segments whose slopes wander, whose direction can flip, and whose order can
 change while the note sounds. The table is one of 14 single-cycle waves, so the
 oscillator never changes shape. Only the way the phase walks through it does.
 The lab was a browser instrument rather than a plugin, so I could change the
-table, the map and the stochastic rates whilst a note was sounding, and that is
-how I heard the difference between a drift that glides and a reorder that
-jumps, although I never wrote the settings down.
+table, the map and the stochastic rates while a note was sounding. That is how I
+heard the difference between a drift that glides and a reorder that jumps,
+although I never wrote the settings down.
 
 ## The pre-map
 
@@ -111,14 +119,14 @@ Single-cycle tables, normalised to -1 to +1:
 
 Sine was the default. The two "first half" tables were ambiguous in my own spec
 about the negative half, and the reading above is the one the lab used. I never
-went back and checked it against the generator, so an implementation that mirrors
-instead of repeating would fit the words just as well.
+went back and checked it against the generator, so an implementation that
+mirrors instead of repeating would fit the words just as well.
 
 ## The segment map
 
-`G` divides the warped phase into `M` segments, 1 to 256 in the lab, with `M + 1`
-breakpoints running from (0, 0) to (1, 1). The points start evenly spaced in x
-and y, so every slope starts at 1. Each segment is linear, with slope
+`G` divides the warped phase into `M` segments, 1 to 256 in the lab, with `M +
+1` breakpoints running from (0, 0) to (1, 1). The points start evenly spaced in
+x and y, so every slope starts at 1. Each segment is linear, with slope
 
 ```text
 s_i = (y_i+1 - y_i) / (x_i+1 - x_i)
@@ -153,22 +161,22 @@ sides of a crossing going out to half the waveform's peak.
 Each eligible segment can be flipped, so it is walked from its right-hand point
 back to its left-hand one and the map takes a negative slope. At each flip tick
 every eligible segment re-rolls against a flip probability from 0 to 100
-percent. The ticks ran at 0 to 30 Hz with 2.0 Hz as the default, and at that rate
-I heard each flip as an event rather than as a texture. The product uses each
-segment's own roll at each control tick. A 25% setting means a quarter of the
-ticks flip a given segment, not a quarter of a second gate.
+percent. The ticks ran at 0 to 30 Hz with 2.0 Hz as the default, and at that
+rate I heard each flip as an event rather than as a texture. The product uses
+each segment's own roll at each control tick. A 25% setting means a quarter of
+the ticks flip a given segment, not a quarter of a second gate.
 
 ## Reordering
 
 The other layer changes the order in which the segments are walked. Normally the
 phasor goes 0, 1, 2 and so on. With reordering on, a new order is drawn at 0 to
 30 Hz with a probability from 0 to 100 percent, and the jump range sets how far
-forward a segment may leap, as a percentage of `M - 1`. One order per cycle means
-every segment is still visited exactly once. What changes is the join: `G` is now
-disconnected where the order jumps, and those steps in the map are where the
-inharmonicity comes from.
+forward a segment may leap, as a percentage of `M - 1`. One order per cycle
+means every segment is still visited exactly once. What changes is the join: `G`
+is now disconnected where the order jumps, and those steps in the map are where
+the inharmonicity comes from.
 
-The design allowed two ways to draw the order, a global permutation of all `M`
+The design allowed two ways to draw the order: a global permutation of all `M`
 segments or a local jump with wraparound. At 100 percent probability, a 100
 percent jump range and a fast rate, either one ends up as close to a new
 permutation every tick as the control rate allows. The product chose the local
@@ -177,27 +185,28 @@ full permutation changes every join at once.
 
 ## The lookup
 
-The composed map is `T(φ) = G(F(φ))`, and the sample is the table at
-`floor(T · (N - 1))`, read with linear interpolation. Only the phase moves.
-Radna's DSWS gives each segment an amplitude offset and interpolates it across
-the join. There are no offsets here, so that part of the method does not apply.
+The composed map is `T(φ) = G(F(φ))`, and the sample is the table at `floor(T ·
+(N - 1))`, read with linear interpolation. Only the phase moves. Radna's DSWS
+gives each segment an amplitude offset and interpolates it across the join.
+There are no offsets here, so that part of the method does not apply.
 
 ## The sound
 
-With small steps, no flips and the natural order, it is a phase-distortion shaper
-with a breakpoint you can sweep, which is the part I expected. Flips add negative
-slopes and knees, and the timbre takes on the harder edge I associate with odd
-harmonics, though I never measured the spectrum to check that. In the middle of
-the range the peaks move around in a way that reminded me of a talkbox made of
-geometry. At 100 percent reorder probability, a 100 percent jump range and a fast
-rate, the traversal is close to random and the result is noise. At the slow end,
-with drift under 2 Hz, the timbre glides and pulses rather than jumping.
+With small steps, no flips and the natural order, it is a phase-distortion
+shaper with a breakpoint you can sweep, which is the part I expected. Flips add
+negative slopes and knees, and the timbre takes on the harder edge I associate
+with odd harmonics, though I never measured the spectrum to check that. In the
+middle of the range the peaks move around in a way that reminded me of a talkbox
+made of geometry. At 100 percent reorder probability, a 100 percent jump range
+and a fast rate, the traversal is close to random and the result is noise. At
+the slow end, with drift under 2 Hz, the timbre glides and pulses rather than
+jumping.
 
 That is a listening note, not a result. No spectrum, no recording and no second
 listener. The lab was a listening instrument rather than a measurement rig, so
 the only evidence it produced was my own memory of a patch after the browser tab
-had been closed, which is exactly the kind of evidence I do not want to cite in
-a contract. Still, it is the note I have.
+had been closed. That is exactly the kind of evidence I do not want to cite in a
+contract. Still, it is the note I have.
 
 ## Open questions
 
@@ -205,21 +214,21 @@ a contract. Still, it is the note I have.
   still open. The lab only did the distortion half, and the product map sits
   before the FM offset rather than inside it.
 - **Aliasing.** At 48 kHz the high-frequency content grew at very high drift
-  rates. The joins are step discontinuities: the table is band-limited but the
-  map is not, and I added no anti-alias filter. Kleimola and Radna both flag the
-  risk. The product runs at 1×, and the 2× half-band was designed and not built,
-  so the fold-back is unmeasured.
+  rates. The joins are step discontinuities: the table is band-limited but the map
+  is not, and I added no anti-alias filter. Kleimola and Radna both flag the risk.
+  The product runs at 1×, and the 2× half-band was designed and not built, so the
+  fold-back is unmeasured.
 - **Defaults.** The product answers this: breakpoint 0.500, 8 segments, flip,
   reorder and drift at 0, LFO depth 0, and the envelope on with levels at 0. A
   patch begins with the map off, so the first move is deliberate.
 - **Cost.** The 1× worst case is 2.01× the phase-off baseline at 24 voices, four
   operators, the maximum event rates and 48 kHz. The 2× design does not fit the
   1.6× budget.
-- **Evidence.** 40 checks in `plugin/tests/phase_map.cpp`, the two goldens and
-  the full suite. Still one listener and no recording.
-- **Date.** The lab itself has no date in this repository. It was never
-  committed as a working instrument, so the status line is when I wrote this up,
-  not when the experiment ran.
+- **Evidence.** 40 checks in `plugin/tests/phase_map.cpp`, the two goldens and the
+  full suite. Still one listener and no recording.
+- **Date.** The lab itself has no date in this repository. It was never committed
+  as a working instrument, so the status line is when I wrote this up, not when
+  the experiment ran.
 
 ## Next experiments
 
@@ -246,18 +255,18 @@ pre-seeded perceptual battery and on the full engine suite.
 The table depends on the segment layout, not on `F`, so a breakpoint sweep (the
 knob, LFO, envelope, key/velocity follow) does not rebuild it. On the 24-voice,
 four-operator bench the static map falls from 81.5 to 66.1 ms and the worst case
-from 83.5 to 78.4 ms in the baseline build. The modern AVX2 build falls from 77.3
-to 67.6 ms static and 91.2 to 74.8 ms worst (minimum of interleaved runs). The
-2.01×/40-check figures above are the original lab/1× F/segment slice, kept as
-history. The key follow/velocity enables and the breakpoint are per part now. The
-per-target amounts were already per part.
+from 83.5 to 78.4 ms in the baseline build. The modern AVX2 build falls from
+77.3 to 67.6 ms static and 91.2 to 74.8 ms worst (minimum of interleaved runs).
+The 2.01×/40-check figures above are the original lab/1× F/segment slice, kept
+as history. The key follow/velocity enables and the breakpoint are per part now.
+The per-target amounts were already per part.
 
 ## Sources
 
 1. Casio CZ phase distortion, the patent and the encyclopaedia entries.
 2. J. O. Smith III, the CCRMA DSP book, for waveshaping basics.
-3. J. Kleimola, V. Lazzarini, J. Timoney and V. Välimäki, "Vector Phase
-   Shaping Synthesis", DAFx-2011.
+3. J. Kleimola, V. Lazzarini, J. Timoney and V. Välimäki, "Vector Phase Shaping
+   Synthesis", DAFx-2011.
 4. P. Hoffmann, the Xenakis stochastic synthesis pages.
 5. Xenakis's DSS, the Tonalux write-up, 2026.
 6. R. Radna, "Dynamic Stochastic Wavetable Synthesis", DAFx-2023.

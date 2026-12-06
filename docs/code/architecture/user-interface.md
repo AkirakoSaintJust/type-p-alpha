@@ -1,9 +1,9 @@
 # User interface
 
-The UI is a JUCE editor with a fixed 1,240 by 985 design canvas. The editor scales
-the whole canvas to the host window, so every page shares one coordinate system.
-The audio thread never calls into the UI. The editor timer reads parameter
-atomics, scope rings and snapshots, then repaints the visible page.
+The UI is a JUCE editor with a fixed 1,240 by 985 design canvas. The editor
+scales the whole canvas to the host window, so every page shares one coordinate
+system. The audio thread never calls into the UI. The editor timer reads
+parameter atomics, scope rings and snapshots, then repaints the visible page.
 
 ## The editor object
 
@@ -21,10 +21,10 @@ std::unique_ptr<p1::ui::P1Dialog> dialog_;
 ```
 
 The constructor copies the active part and page from the processor, applies the
-look and feel, sets the resize limits to 620 by 493 and 2,480 by 1,970, fixes the
-aspect ratio to 1,240 by 985, builds the UI and starts a 30 Hz timer. The initial
-size is the largest scale of the design canvas that fits the primary display's
-work area, clamped to 0.5 to 2.0.
+look and feel, sets the resize limits to 620 by 493 and 2,480 by 1,970, fixes
+the aspect ratio to 1,240 by 985, builds the UI and starts a 30 Hz timer. The
+initial size is the largest scale of the design canvas that fits the primary
+display's work area, clamped to 0.5 to 2.0.
 
 `resized` measures the window and applies one transform to `canvas_`:
 
@@ -65,10 +65,10 @@ first attaches.
 | 10 | op spectra b | `makeOperatorSpectraPage(editor, false)` |
 | 11 | op spectra mod | `makeOperatorSpectraModPage` |
 
-`buildPage` destroys the old page and creates the new one, then sets it to
-`(17, 255, 1206, 685)`. The header is `(1, 1, 1238, 159)`, the toolbar is
-`(1, 160, 1238, 44)` and the tab bar is `(1, 204, 1238, 37)`. The page content is
-inside the same canvas.
+`buildPage` destroys the old page and creates the new one, then sets it to `(17,
+255, 1206, 685)`. The header is `(1, 1, 1238, 159)`, the toolbar is `(1, 160,
+1238, 44)` and the tab bar is `(1, 204, 1238, 37)`. The page content is inside
+the same canvas.
 
 The page factory returns a `PageBase`:
 
@@ -87,35 +87,36 @@ because they survive a page change.
 ## The header
 
 `Header` is in `PluginEditor.cpp`. It draws the wordmark, the brand line, the
-patch name, the scope or spectrogram, the output volume, the global tempo and the
-algorithm block. The tempo knob is `tempo_bpm`, the `manual` toggle is
+patch name, the scope or spectrogram, the output volume, the global tempo and
+the algorithm block. The tempo knob is `tempo_bpm`, the `manual` toggle is
 `tempo_manual`, and the line under them names the active source and its
 effective BPM: `host`, `midi` or `manual`. In auto mode the resolver takes the
-host BPM first, then a recent MIDI clock, then the manual value. Turning `manual`
-on forces the knob. The tempo group is centred on the multi-patch and rename row.
-The algorithm block is a `P1AlgorithmBlock`:
+host BPM first, then a recent MIDI clock, then the manual value. Turning
+`manual` on forces the knob. The tempo group is centred on the multi-patch and
+rename row. The algorithm block is a `P1AlgorithmBlock`:
 
 ```cpp
 alg_.onClick = [this] { editor_.showAlgorithmPicker(); };
 alg_.onWheel = [this](int direction) {
     const int current = ...
-    editor_.applyAlgorithm((current + direction + 12) % 12);
+    editor_.applyAlgorithm((current + direction + 15) % 15);
 };
 ```
 
 The block paints the 30px Zen Dots algorithm number, a caret and the routing
-graph. The graph uses the twelve `drawAlgorithmGraph` layouts. White operators are
-modulators, pink operators are carriers, grey lines are modulation and purple
-downward arrows mark carrier output. The ring mask and the direct mask come from
-the part's `ringN_on` and `carN_out` parameters, so the header graph reflects the
-current ringmod state as well as the algorithm.
+graph. The graph uses the fifteen `drawAlgorithmGraph` layouts. White operators
+are modulators, pink operators are carriers, grey lines are modulation and
+purple downward arrows mark carrier output. The ring mask and the direct mask
+come from the part's `ringN_on` and `carN_out` parameters, so the header graph
+reflects the current ringmod state as well as the algorithm.
 
 The output section is a `scope` and `spectro` segmented control. The two
 `P1Scope` and `P1Spectro` components share the same 330 by 50 area and one is
-visible at a time. The scope draws the last samples from the output
-`ScopeRing`. The spectrogram computes a 512-sample FFT with `juce::dsp::FFT` and
-draws 64 bars on a logarithmic 40 Hz to 20 kHz axis, with Hz labels along the bottom. The `volume` slider is `P1VolumeSlider`, which shows the fader
-position and the dB text from `VolumeLaw.h`.
+visible at a time. The scope draws the last samples from the output `ScopeRing`.
+The spectrogram computes a 512-sample FFT with `juce::dsp::FFT` and draws 64
+bars on a logarithmic 40 Hz to 20 kHz axis, with Hz labels along the bottom. The
+`volume` slider is `P1VolumeSlider`, which shows the fader position and the dB
+text from `VolumeLaw.h`.
 
 ## The toolbar
 
@@ -135,17 +136,17 @@ The same helper is used by the part card header and the toolbar.
 ## Parameter binding
 
 Most controls take an `APVTS& state` and a parameter id. `ParamKnob` binds a
-`juce::Slider` through a `SliderAttachment`. `P1Toggle` binds a `ButtonAttachment`.
-`P1LevelSlider` and `P1VolumeSlider` use `ParameterAttachment` and paint their
-own tracks. `ParamChoice` uses a `ParameterAttachment` and maps the combo index
-to the integer parameter.
+`juce::Slider` through a `SliderAttachment`. `P1Toggle` binds a
+`ButtonAttachment`. `P1LevelSlider` and `P1VolumeSlider` use
+`ParameterAttachment` and paint their own tracks. `ParamChoice` uses a
+`ParameterAttachment` and maps the combo index to the integer parameter.
 
 `ParamKnob` is the main control. It has a 42px dial by default, a name label and
 a value label. The `KnobSlider` subclass handles the ratio detents:
 
 - the mouse wheel steps the value by one host step,
-- the arrow keys step a detented ratio knob to the next detent rather than
-  nudging the raw value,
+- the arrow keys step a detented ratio knob to the next detent rather than nudging
+  the raw value,
 - `onUserEdit` fires once at the start of a user drag,
 - `onUserEditEnd` fires once after a user edit.
 
@@ -178,21 +179,21 @@ parameter in `plugin_smoke`.
 The macro feedback is a second value beside the stored one. A control that
 implements `MacroFeedbackTarget` reports its manifest index. The editor calls
 `processor_.macroFeedback(index)` once per refresh and passes `targeted`,
-`hasEffective` and `effective` to the control. `ParamValueLabel` draws the stored
-value with its unit and the effective value in smaller green type without a unit.
-The stored value is not overwritten.
+`hasEffective` and `effective` to the control. `ParamValueLabel` draws the
+stored value with its unit and the effective value in smaller green type without
+a unit. The stored value is not overwritten.
 
 ## The pages
 
 ### Multi
 
-`PatchPage` has two `PartCard`s, each with its own `VoiceMode` block underneath, so both parts can be edited side by side. A part card has a
-header with rename, copy, paste and mute, seven knobs (MIDI channel, keyzone
-start, keyzone end, tune, transpose, delay and bend), the level and pan sliders,
-a scope and a spectrogram. The scope takes the top two thirds of the remaining
-column and the spectrogram the bottom third, with the same side, pan and
-inter-widget margins. The scope and spectrogram read tap 8 and 9, the carrier
-sums for each part.
+`PatchPage` has two `PartCard`s, each with its own `VoiceMode` block underneath,
+so both parts can be edited side by side. A part card has a header with rename,
+copy, paste and mute, seven knobs (MIDI channel, keyzone start, keyzone end,
+tune, transpose, delay and bend), the level and pan sliders, a scope and a
+spectrogram. The scope takes the top two thirds of the remaining column and the
+spectrogram the bottom third, with the same side, pan and inter-widget margins.
+The scope and spectrogram read tap 8 and 9, the carrier sums for each part.
 
 Each `VoiceMode` card is titled `part 1 voice mode` or `part 2 voice mode`, has
 four mode buttons (`poly`, `mono`, `legato`, `unison`) and three knobs
@@ -201,7 +202,7 @@ parameters, and the knobs are disabled and dimmed when the part is poly.
 
 The factory patch puts both parts on MIDI channel 1 and every operator at level
 85. Operators 2 to 4 are muted and part 2's level is 0, so the init sound is one
-sine from operator 1.
+    sine from operator 1.
 
 ### Macros
 
@@ -214,8 +215,8 @@ effective macro value after the source law.
 The macro target table is generated from `synth/macros.json` by
 `plugin/tools/gen_macro_targets.py`. The generated `MacroTargets.h` carries the
 row names, the member pool, the member offsets, the role and the carrier masks.
-The editor uses the same table as the processor, so a target cannot drift between
-the UI and the audio path.
+The editor uses the same table as the processor, so a target cannot drift
+between the UI and the audio path.
 
 ### Part mod
 
@@ -228,19 +229,20 @@ card has rate, depth, rate fade, depth fade, wave and bipolar, plus a sync
 toggle in its header that swaps the rate knob for a division. The pitch envelope
 card has the same envelope shape. The pan envelope card has the pan graph and
 the same envelope controls. The key follow and velocity follow cards have the
-target choice, the breakpoint or the amount, and the two or one value knobs.
-The ringmod card is described below.
+target choice, the breakpoint or the amount, and the two or one value knobs. The
+ringmod card is described below.
 
 ### Operator envs
 
 `OperatorsPage` has four `OpColumn`s. Each column has the oscillator card, the
 amplitude envelope card and the feedback envelope card. The oscillator card has
-ratio or frequency, detune, level, feedback, the fixed toggle and the wave select.
-The fixed toggle sits at the bottom left and the wave select sits to its right. In
-fixed mode the ratio knob becomes the frequency knob (0 Hz, then logarithmic to
-20 kHz) and detune dims. The compact oscillator strip on the phase and op LFO
-pages follows the same mode: the wave select has no caption and the fixed toggle
-sits directly underneath it. The envelope cards draw the `P1Envelope` graph.
+ratio or frequency, detune, level, feedback, the fixed toggle and the wave
+select. The fixed toggle sits at the bottom left and the wave select sits to its
+right. In fixed mode the ratio knob becomes the frequency knob (0 Hz, then
+logarithmic to 20 kHz) and detune dims. The compact oscillator strip on the
+phase and op LFO pages follows the same mode: the wave select has no caption and
+the fixed toggle sits directly underneath it. The envelope cards draw the
+`P1Envelope` graph.
 
 ### Operator LFOs
 
@@ -254,14 +256,14 @@ fixed Hz in fixed mode.
 
 Each LFO card has an on/off toggle in its header to the right of copy and paste.
 The LFO nodes gate their output when it is off, so the saved rate and depth stay
-in place. Each `LfoCard` also has a sync toggle in its bottom row. When it is on,
-the rate knob is replaced by a division knob at the same position, so the card
-keeps its height. The division list is the 27 tempo divisions. The same swap is
-used by the phase LFO, spectral LFO and part pitch LFO cards, and by the three
-phase-map clocks. The part pitch LFO card puts its sync toggle under the bipolar
-toggle at the right edge, which leaves the wave select a wider cell. Its `to 2`
-action sits in the header to the left of the on/off switch, so the switch keeps
-the right edge on every LFO card.
+in place. Each `LfoCard` also has a sync toggle in its bottom row. When it is
+on, the rate knob is replaced by a division knob at the same position, so the
+card keeps its height. The division list is the 27 tempo divisions. The same
+swap is used by the phase LFO, spectral LFO and part pitch LFO cards, and by the
+three phase-map clocks. The part pitch LFO card puts its sync toggle under the
+bipolar toggle at the right edge, which leaves the wave select a wider cell. Its
+`to 2` action sits in the header to the left of the on/off switch, so the switch
+keeps the right edge on every LFO card.
 
 ### Phase map
 
@@ -275,32 +277,31 @@ jump sits with the reorder group. The knobs are 22px dials with 10px labels, so
 the card reads at a glance. The header carries `wipe` before the 44px `copy` and
 `paste`; `wipe` resets the breakpoint to 0.5, the segment count and jump to 1,
 and the drift and event values to 0. `PhaseMapView` draws the composed transfer
-curve from the per-part snapshot. The
-green curve is the forward map and the purple segments are flipped. Locked
-segments are drawn at 35% opacity, order jumps are pink dashed verticals, the
-fixed y boundaries are faint rules, `F` is a faint polyline, and the breakpoint
-is a pink vertical with the phase dot at the newest voice's phase. The view
-repaints only when the snapshot signature changes.
+curve from the per-part snapshot. The green curve is the forward map and the
+purple segments are flipped. Locked segments are drawn at 35% opacity, order
+jumps are pink dashed verticals, the fixed y boundaries are faint rules, `F` is
+a faint polyline, and the breakpoint is a pink vertical with the phase dot at
+the newest voice's phase. The view repaints only when the snapshot signature
+changes.
 
-The single shape card carries the three clock switches, and each switch swaps its
-own rate knob for a `d division`, `f division` or `r division` knob, so the twelve
-phase clocks follow the same tempo and division model as the LFOs. The `bp x lfo`
-card below it has the normal LFO sync row.
+The single shape card carries the three clock switches, and each switch swaps
+its own rate knob for a `d division`, `f division` or `r division` knob, so the
+twelve phase clocks follow the same tempo and division model as the LFOs. The
+`bp x lfo` card below it has the normal LFO sync row.
 
 ### Spectra a and b
 
 `OperatorSpectraPage` has four operator columns. Each column has the
 `SpectraOperatorCard` with the oscillator strip and the `SpectrumRow`. The
 operator name sits at the top edge of the column, clear of the 30px scope and
-spectro pair that follows it. A
-`SpectrumRow` has 64 `P1SpectralBars`, the range select, the group select, the
-mask switch, the selection window, the `norm`, `to b` or `to a` buttons, copy and
-paste, and the `load spectrum template...` button. The bars support a freehand
-drag, a spring/tilt/formant gesture and a group edit. The selection window, group
-and live/dead mask all gate the freehand drag; `tilt` ramps across the first
-selected harmonic to the last. The analysis uses
-`analyseWaveTable` from `plugin/ui/SpectrumAnalysis.cpp`, which reads the mip-0
-wavetable and returns 64 harmonic magnitudes.
+spectro pair that follows it. A `SpectrumRow` has 64 `P1SpectralBars`, the range
+select, the group select, the mask switch, the selection window, the `norm`, `to
+b` or `to a` buttons, copy and paste, and the `load spectrum template...`
+button. The bars support a freehand drag, a spring/tilt/formant gesture and a
+group edit. The selection window, group and live/dead mask all gate the freehand
+drag; `tilt` ramps across the first selected harmonic to the last. The analysis
+uses `analyseWaveTable` from `plugin/ui/SpectrumAnalysis.cpp`, which reads the
+mip-0 wavetable and returns 64 harmonic magnitudes.
 
 ### Spectra mod
 
@@ -318,32 +319,32 @@ does not change the waveform, so the stored levels wait for the player to choose
 ### Ring modulation
 
 `RingmodCard` follows the current algorithm. It draws one pair per consecutive
-carrier group, one level knob per pair, and one direct output toggle per carrier.
-The card reflows when the algorithm changes. A one-carrier algorithm shows the
-title and `no ringmod` and no controls. A hidden pair keeps its parameter values,
-so switching back restores them. The `RingGraph` shows the two carriers, the
-pair input, the ring product and the direct output. The graph is 128 by 62 px,
-and the original-output toggles show only the `opN` label with the track carrying
-the state, so four carriers still read cleanly. A muted or hidden row keeps the
-parameter but does not draw the product.
+carrier group, one level knob per pair, and one direct output toggle per
+carrier. The card reflows when the algorithm changes. A one-carrier algorithm
+shows the title and `no ringmod` and no controls. A hidden pair keeps its
+parameter values, so switching back restores them. The `RingGraph` shows the two
+carriers, the pair input, the ring product and the direct output. The graph is
+128 by 62 px, and the original-output toggles show only the `opN` label with the
+track carrying the state, so four carriers still read cleanly. A muted or hidden
+row keeps the parameter but does not draw the product.
 
 ## Dialogs
 
 `P1Dialog` is a modal overlay with a black 72% background, a raised panel, a
 title, a close cross and a row of buttons. The dialog body is any
 `juce::Component`. The footer starts at 42px for one row of buttons and grows by
-32px for each extra row. A second constructor takes a caller-laid-out footer, which
-the library browsers use. The dialog is centred in the canvas.
+32px for each extra row. A second constructor takes a caller-laid-out footer,
+which the library browsers use. The dialog is centred in the canvas.
 
 The single-part library footer has four button columns: init part 1/2, rename
 part 1/2, load part 1/2 and save part 1/2. Import library and export library sit
-at the bottom left and cancel at the bottom right. The multi-patch footer uses one
-row of init multi, rename multi, load multi and save multi above the same bottom
-row.
+at the bottom left and cancel at the bottom right. The multi-patch footer uses
+one row of init multi, rename multi, load multi and save multi above the same
+bottom row.
 
 The editor uses dialogs for:
 
-- the algorithm picker (`AlgPickerBody`, twelve tiles in a 4 by 3 grid),
+- the algorithm picker (`AlgPickerBody`, fifteen tiles in a 3 by 5 grid),
 - the patch browser and patch save mode (`SlotListBody`),
 - the single-part library (`SlotListBody`),
 - the multi-patch library (`SlotListBody` and `ModeListBody`),
@@ -379,12 +380,12 @@ only the controls it owns. The phase map, envelope, spectrum and scope widgets
 keep a signature of the values they draw and skip the repaint when nothing
 changed.
 
-`p1_ui_frame_bench` measures the frame cost. The phase page is the expensive
-one because it draws the composed map, the three graphs and the oscillator
-strip. The scope is about 190 to 200 µs, the spectrogram about 17 µs, the full
-phase page about 11.5 ms and the spectra page about 4.1 ms on the development
-build. The modern AVX2 build does not help there because the cost is raster and
-text, not vector DSP.
+`p1_ui_frame_bench` measures the frame cost. The phase page is the expensive one
+because it draws the composed map, the three graphs and the oscillator strip.
+The scope is about 190 to 200 µs, the spectrogram about 17 µs, the full phase
+page about 11.5 ms and the spectra page about 4.1 ms on the development build.
+The modern AVX2 build does not help there because the cost is raster and text,
+not vector DSP.
 
 ## Theme and fonts
 
@@ -410,7 +411,7 @@ wordmark.
 
 `plugin/tests/editor_snapshot.cpp` renders 32 images: every page, the dialogs,
 the long name, the half-size frame, the ringmod states and the section paste.
-The goldens are `plugin/tests/snapshots/linux-x86_64`. The diff gate is pinned to
-the Linux container because font rasterisation differs on other hosts.
+The goldens are `plugin/tests/snapshots/linux-x86_64`. The diff gate is pinned
+to the Linux container because font rasterisation differs on other hosts.
 `plugin/tools/snapshot_check.py` compares or accepts a set. The manifest records
 the width, height and SHA-256 of each image.

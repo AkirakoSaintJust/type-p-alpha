@@ -1,29 +1,29 @@
 # Type P.alpha code documentation
 
-This directory is the full code reference for the tracked tree. It has two
-layers. The hand-written chapters explain the design, the memory model and the
-actual call paths. The reference pages are generated from the source and list
-every file, type, function, macro, global and state field with an exact
-location, plus every manifest parameter with its id, target, range and display.
+The code reference for the tracked tree lives here, in two layers. The
+hand-written chapters explain the design, the memory model and the actual call
+paths. The generated reference pages come from the source and list every file,
+type, function, macro, global and state field with an exact location, plus every
+manifest parameter with its id, target, range and display.
 
 Start here:
 
 - [Memory and processing](architecture/memory-and-processing.md) for the state
   layout, the block model and the thread boundary.
-- [DSP](architecture/dsp.md) for the operator graph, the envelopes, the LFOs,
-  the filter, the phase map and the spectral bank.
+- [DSP](architecture/dsp.md) for the operator graph, the envelopes, the LFOs, the
+  filter, the phase map and the spectral bank.
 - [Macros](architecture/macros.md) for the source and destination laws, the
   generated target table and the per-voice velocity layer.
 - [Phase map](architecture/phase-map.md) for the `F`/`G` geometry, the protected
   mask, the stochastic events and the direct-read table.
-- [Voice allocation](architecture/voice-allocation.md) for note routing, poly
-  and mono behaviour, unison, legato and voice stealing.
-- [Sample-rate bridge](architecture/sample-rate-bridge.md) for the 48 kHz core
-  and the host-rate resampler.
-- [Synchronisation](architecture/synchronisation.md) for the audio/UI handoff,
-  the atomics, the snapshots and the library lock.
-- [User interface](architecture/user-interface.md) for the JUCE editor, the
-  pages, the widgets and the parameter binding.
+- [Voice allocation](architecture/voice-allocation.md) for note routing, poly and
+  mono behaviour, unison, legato and voice stealing.
+- [Sample-rate bridge](architecture/sample-rate-bridge.md) for the 96 kHz core and
+  the host-rate resampler.
+- [Synchronisation](architecture/synchronisation.md) for the audio/UI handoff, the
+  atomics, the snapshots and the library lock.
+- [User interface](architecture/user-interface.md) for the JUCE editor, the pages,
+  the widgets and the parameter binding.
 - [Presets and library](architecture/presets-and-library.md) for the record
   format, the version chain, the merge and the migration.
 - [Build and tests](architecture/build-and-tests.md) for CMake, the generators,
@@ -92,17 +92,17 @@ code change that altered the symbols.
 
 ## Conventions
 
-- Q15, Q16 and Q31 mean a signed fixed-point fraction with 15, 16 or 31
-  fractional bits. A Q15 unity gain is 32768, even though an int16 holds 32767.
-- `NVOICE` is 24, `N_PART` is 2 and `CONTROL_BLOCK` is 32 samples.
-- The core rate is 48 kHz. The host rate can be 44.1, 48, 88.2, 96, 176.4 or
-  192 kHz.
+- Q15, Q16 and Q31 mean a signed fixed-point fraction with 15, 16 or 31 fractional
+  bits. A Q15 unity gain is 32768, even though an int16 holds 32767.
+- `NVOICE` is 24, `N_PART` is 2 and `CONTROL_BLOCK` is 64 samples.
+- The core rate is 96 kHz. The host rate can be 44.1, 48, 88.2, 96, 176.4 or 192
+  kHz.
 - A part is a complete 4-operator timbre. A patch uses two parts. A multi-patch
   selects one library part for each of the two slots.
 - The engine state is one `type_p_alpha_state` allocation. The host wrapper owns
   it through `p1::Engine`.
-- The parameter ids are the manifest ids. The generated `type_p_alpha_slots`
-  table maps an id to a state offset and a part index.
+- The parameter ids are the manifest ids. The generated `type_p_alpha_slots` table
+  maps an id to a state offset and a part index.
 
 ## Source layout
 

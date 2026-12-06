@@ -1,14 +1,14 @@
 # Memory and processing model
 
 The engine is one generated C state machine at a fixed 96 kHz core rate. The
-plugin wraps it in a C++ interface, feeds it host MIDI and parameter changes, and
-either passes its output through at 96 kHz or resamples it at the host rate. This
-chapter follows the actual objects, the state layout and the per-block order.
+plugin wraps it in a C++ interface, feeds it host MIDI and parameter changes,
+and either passes its output through at 96 kHz or resamples it at the host rate.
+What follows traces the objects, the state layout and the per-block order.
 
 ## The three owners
 
 The host owns the `TypePAlphaAudioProcessor` instance. The processor owns four
-things that this chapter follows:
+things worth tracing:
 
 ```cpp
 p1::Engine engine_;                 // one generated state
@@ -24,10 +24,10 @@ std::unique_ptr<P1_STATE> state_;
 ```
 
 and `P1_STATE` is an alias for `type_p_alpha_state`. The constructor allocates
-the state once with `std::make_unique` and immediately calls
-`P1_STATE_INIT`, which is the generated `type_p_alpha_dsp_state_init`. There is
-no reallocation after construction. `prepareToPlay` calls `engine_.reset()`,
-which clears the runtime voice state but keeps the same allocation.
+the state once with `std::make_unique` and immediately calls `P1_STATE_INIT`,
+which is the generated `type_p_alpha_dsp_state_init`. There is no reallocation
+after construction. `prepareToPlay` calls `engine_.reset()`, which clears the
+runtime voice state but keeps the same allocation.
 
 The editor owns no engine state. It reads parameter values through the APVTS,
 reads scope and snapshot data through the processor, and writes parameters
@@ -40,11 +40,11 @@ It never shares memory with the audio callback.
 ## The generated state
 
 `engine/gen/dsp.h` declares one struct. Its size is **507,168 bytes** on the
-built Linux target (485.66 KiB). The field order is fixed by the generator and is
-part of the ABI between the generated code and the engine API. The state starts
-with per-voice parameter and node fields, then adds the part-level routing and
-macro fields, the per-voice voice allocator fields, and finally the large
-operator pools.
+built Linux target (485.66 KiB). The field order is fixed by the generator and
+is part of the ABI between the generated code and the engine API. The state
+starts with per-voice parameter and node fields, then adds the part-level
+routing and macro fields, the per-voice voice allocator fields, and finally the
+large operator pools.
 
 Representative offsets from `offsetof(type_p_alpha_state, ...)`:
 
@@ -114,7 +114,7 @@ uint8_t voice_note[NVOICE];
 uint8_t voice_gate[NVOICE];
 uint8_t voice_trig[NVOICE];
 uint8_t voice_part[NVOICE];
-uint8_t voice_rel[NVOICE];
+uint16_t voice_rel[NVOICE];
 ```
 
 plus the mono tables:
@@ -126,24 +126,24 @@ uint8_t part_mono_voice[N_PART][8];
 uint8_t part_mono_count[N_PART];
 ```
 
-The note-on, note-off and render paths are in
-[Voice allocation](voice-allocation.md).
+The note-on, note-off and render paths are in [Voice
+allocation](voice-allocation.md).
 
 ## Parameter storage
 
-The manifest has 2,355 parameters. The generated `type_p_alpha_dsp_params`
-table stores `id`, `name`, `min`, `max`, `def`, `curve`, `rate`, `display` and
-the automatable and modulatable flags. The generated `type_p_alpha_slots` table
+The manifest has 2,355 parameters. The generated `type_p_alpha_dsp_params` table
+stores `id`, `name`, `min`, `max`, `def`, `curve`, `rate`, `display` and the
+automatable and modulatable flags. The generated `type_p_alpha_slots` table
 stores each parameter's byte offset in the state and an optional part index:
 
 ```c
 typedef struct { uint32_t off; uint8_t part; } type_p_alpha_slot_t;
 ```
 
-A parameter with `part == 0xFF` is global. A parameter with `part == 0` or
-`part == 1` is a per-part value, and the slot lookup adds `part * 4` to the
-offset, which assumes the two part values are adjacent `int32_t` fields. That is
-true for every per-part parameter in the generated layout. The slot lookup is
+A parameter with `part == 0xFF` is global. A parameter with `part == 0` or `part
+== 1` is a per-part value, and the slot lookup adds `part * 4` to the offset,
+which assumes the two part values are adjacent `int32_t` fields. That is true
+for every per-part parameter in the generated layout. The slot lookup is
 
 ```c
 static inline int32_t *type_p_alpha_param_slot(
@@ -159,12 +159,13 @@ static inline int32_t *type_p_alpha_param_slot(
 this slot. `type_p_alpha_dsp_get_param_s` reads the same slot. No parameter
 write walks a switch or copies a struct.
 
-The factory init table `type_p_alpha_init` is 5,344 bytes, 668 entries of
+The factory init table `type_p_alpha_init` is 6,240 bytes, 780 entries of
 `{uint16_t id, int32_t value}`. `type_p_alpha_dsp_state_init` first zeroes the
 whole state, then writes every parameter default from
-`type_p_alpha_dsp_params[i].def`, then applies the init entries. The init table is
-the factory patch, not the manifest defaults. For example the manifest default
-for `algorithm` is 5, whilst the factory init table selects algorithm 11.
+`type_p_alpha_dsp_params[i].def`, then applies the init entries. The init table
+is the factory patch, not the manifest defaults. For example the manifest
+default for `algorithm` is 5, whilst the factory init table selects algorithm
+14.
 
 ## The fixed tables
 
@@ -200,10 +201,9 @@ with the header at indices 0 to 15, the two a tables at 128, the two b tables
 after them, and the shadow tables last. The bank is 21,760 bytes per operator.
 
 The phase-map pool is `int16_t[18432]` per operator, 36,864 bytes. It holds the
-geometry, the `F` table, the segment table, the protected mask, the locks and the
-direct-read table. The pool word offsets are in
-`plugin/engine/Engine.cpp` and the table sizes are in
-`plugin/engine/PhaseMapLayout.h`.
+geometry, the `F` table, the segment table, the protected mask, the locks and
+the direct-read table. The pool word offsets are in `plugin/engine/Engine.cpp`
+and the table sizes are in `plugin/engine/PhaseMapLayout.h`.
 
 The phase LFO and phase envelope pools are `int16_t[10880]` per operator each.
 They hold one state per part plus the shared tables.
@@ -219,7 +219,7 @@ values that the previous control pass wrote. The operator nodes run per sample.
 ```c
 S = state;
 type_p_alpha_taps_clear(type_p_alpha_tap0);
-for (uint32_t b = 0; b < frames; b += 32u) {
+for (uint32_t b = 0; b < frames; b += 64u) {
     type_p_alpha_render_pre_block();
     type_p_alpha_render_voices_block(
         type_p_alpha_render_bus0, type_p_alpha_render_bus1,
@@ -235,18 +235,17 @@ The three phases are:
    delay expires. Recompute the patch gate and trigger. Run the per-part pan
    envelope and update the constant-power pan gains. Apply mono portamento.
 2. **Voices block.** For every gated or releasing voice, run the operator graph.
-   The graph includes the phasors, oscillators, envelopes, LFOs, feedback,
-   spectral bank, filter, algorithm router and carrier sum. The output is the
-   stereo bus and the tap buffers.
+   The graph includes the phasors, oscillators, envelopes, LFOs, feedback, spectral
+   bank, filter, algorithm router and carrier sum. The output is the stereo bus and
+   the tap buffers.
 3. **Post-block.** Run the one-pole DC blocker on each bus and write interleaved
    `int32_t` samples to `out`.
 
 The generated `type_p_alpha_render_voices_block` is one large function with four
 copies of the operator chain, one per operator. The canonical order is the
 operator order in the state and the generator's node order. The block comments
-in the generated file name each stage. The
-[generated render walk](../reference/generated-render-walk.md) lists them in
-source order.
+in the generated file name each stage. The [generated render
+walk](../reference/generated-render-walk.md) lists them in source order.
 
 ## Host block to core block
 
@@ -347,7 +346,7 @@ in the constructor and in `prepareToPlay`:
 
 - `Engine` allocates the 507,168-byte state once.
 - `RateBridge::prepare` resizes the ring and the 128 by 1,024 kernel.
-- `directBuffer_` is 32 stereo frames.
+- `directBuffer_` is 64 stereo frames.
 - `scheduled_` reserves twice the host block size plus 16.
 - `deferredOffs_` reserves 64.
 - `ScopeRing` has a fixed 2,048-float ring and a fixed scratch array.
@@ -355,11 +354,11 @@ in the constructor and in `prepareToPlay`:
 - The phase-map snapshots are fixed arrays.
 - The editor allocates its components and its clipboards on the message thread.
 
-`processBlock` clears the buffer at entry. It does not create a `juce::MidiBuffer`
-or a `juce::AudioBuffer`. It uses the host buffer and the preallocated vectors.
-The only branch that can grow a vector is the mono fold buffer if the host
-changes the block size without calling `prepareToPlay`. The code guards that
-resize.
+`processBlock` clears the buffer at entry. It does not create a
+`juce::MidiBuffer` or a `juce::AudioBuffer`. It uses the host buffer and the
+preallocated vectors. The only branch that can grow a vector is the mono fold
+buffer if the host changes the block size without calling `prepareToPlay`. The
+code guards that resize.
 
 ## The output stage
 

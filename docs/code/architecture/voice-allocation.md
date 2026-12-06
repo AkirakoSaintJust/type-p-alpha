@@ -1,10 +1,9 @@
 # Voice allocation
 
-The allocator is in the generated
-`type_p_alpha_dsp_note_on_ch_s`, `type_p_alpha_dsp_note_off_ch_s`,
-`type_p_alpha_dsp_all_notes_off_ch_s` and `type_p_alpha_dsp_set_bend_ch_q16_s`
-functions. The plugin feeds it through `p1::MidiBridge`. This chapter follows the
-actual branches.
+The allocator is in the generated `type_p_alpha_dsp_note_on_ch_s`,
+`type_p_alpha_dsp_note_off_ch_s`, `type_p_alpha_dsp_all_notes_off_ch_s` and
+`type_p_alpha_dsp_set_bend_ch_q16_s` functions. The plugin feeds it through
+`p1::MidiBridge`. What follows traces the actual branches.
 
 ## The pool
 
@@ -22,7 +21,7 @@ uint8_t voice_gate[NVOICE];
 uint8_t voice_trig[NVOICE];
 uint8_t voice_note[NVOICE];
 uint8_t voice_part[NVOICE];
-uint8_t voice_rel[NVOICE];
+uint16_t voice_rel[NVOICE];
 ```
 
 The mono tables are:
@@ -67,9 +66,9 @@ part on the same channel does not consume a voice from the audible part; turning
 its level up applies to the next note. If the note reaches two audible parts,
 each part gets its own voice. That is how a layered patch works.
 
-The note-off path computes a `part_match` table first and then applies it to both
-the mono and poly paths. A note-off on channel 3 therefore releases only the
-parts that listen to channel 3. The omni panic `all_notes_off` ignores the
+The note-off path computes a `part_match` table first and then applies it to
+both the mono and poly paths. A note-off on channel 3 therefore releases only
+the parts that listen to channel 3. The omni panic `all_notes_off` ignores the
 channel.
 
 ## Poly allocation
@@ -105,7 +104,7 @@ voice_target_inc = (note_to_inc(note) * voice_detune) >> 16;
 ```
 
 A fully released voice starts the new note at once. When the picked voice is
-still gated or inside its release tail, the allocator keeps the old note for 64
+still gated or inside its release tail, the allocator keeps the old note for 128
 samples, stores the new note in the pending fields and ramps the voice gain to
 zero. At the end of the fade the pending note takes the voice with
 `voice_hard_trig`, so the new attack starts from zero. The old note fades out
@@ -141,10 +140,10 @@ or oldest voices in the same way as poly.
 `part_mono_voice[p][0]` is the lead voice for priority and legato. If the active
 note changes, every stacked voice is retuned. The `legato` flag decides whether
 the envelopes retrigger. `voice_trig` stays 0 when legato is on and a note was
-already sounding. When the envelopes do retrigger, the amplitude envelope attacks
-from its current level rather than from zero, so a repeated note does not thump.
-The `portamento` flag decides whether the increment snaps or glides. The pre-block
-glides toward `voice_target_inc` with
+already sounding. When the envelopes do retrigger, the amplitude envelope
+attacks from its current level rather than from zero, so a repeated note does
+not thump. The `portamento` flag decides whether the increment snaps or glides.
+The pre-block glides toward `voice_target_inc` with
 
 ```c
 step = (target * 21845 / portamento) >> 16;
@@ -166,10 +165,10 @@ if (mono_held[p][note]) mono_held[p][note]--;
 active = voice_mono_active(p, priority);
 ```
 
-If no held note remains, every stacked voice gets `gate = 0` and
-`release = 8916`. If another note remains, the stack retunes to the new active
-note. Legato decides whether the envelopes retrigger. Portamento decides whether
-the increment snaps.
+If no held note remains, every stacked voice gets `gate = 0` and `release =
+8916`. If another note remains, the stack retunes to the new active note. Legato
+decides whether the envelopes retrigger. Portamento decides whether the
+increment snaps.
 
 The poly path is:
 
@@ -196,10 +195,10 @@ release 0 and delay 0, so the voices stop immediately rather than running the
 `all_notes_off` is the omni wrapper. `releaseResources` calls it when the host
 releases the processor.
 
-The MIDI CC 123 path in `engine/runtime/synth_midi.c` calls `all_off_ch` for the channel and
-clears the sustain state and the deferred note-offs for that channel. CC 64
-sustain defers note-offs per channel. A fresh note-on cancels a deferred off for
-the same note.
+The MIDI CC 123 path in `engine/runtime/synth_midi.c` calls `all_off_ch` for the
+channel and clears the sustain state and the deferred note-offs for that
+channel. CC 64 sustain defers note-offs per channel. A fresh note-on cancels a
+deferred off for the same note.
 
 ## Bend
 
@@ -221,14 +220,15 @@ voice recomputes its operator increments through `type_p_alpha_note_derived`.
 the current control chunk. At 96 kHz the processor resets it at the start of
 each 64-sample block. A note-off for a note that started in the same chunk is
 deferred to `deferredOffs_` and applied after the chunk renders. That gives the
-note one control block of sound instead of cancelling it before the first sample.
+note one control block of sound instead of cancelling it before the first
+sample.
 
 The set is keyed by MIDI channel and note, so two channels can hold the same
 pitch without deferring each other's releases.
 
-At a host rate other than 96 kHz the processor resets the set at the start of the
-host block, feeds any scheduled events that are still pending, then maps the new
-host events to core frames and stores them in `scheduled_`. The `coreChunk`
+At a host rate other than 96 kHz the processor resets the set at the start of
+the host block, feeds any scheduled events that are still pending, then maps the
+new host events to core frames and stores them in `scheduled_`. The `coreChunk`
 callback resets the chunk set, feeds the events whose core frame is inside the
 next control block, and then publishes the tap and snapshot data.
 
@@ -236,7 +236,7 @@ next control block, and then publishes the tap and snapshot data.
 
 `plugin/tests/voice_alloc.cpp` covers the pool, the two parts, poly stealing,
 mono priority and the release tail. `plugin/tests/plugin_smoke.cpp` covers the
-host MIDI path, the chunk note set, the channel routing and the sustain deferral.
-`plugin/tests/engine_parity.cpp` checks that the note-derived path matches the
-reference render. The full test list is in
+host MIDI path, the chunk note set, the channel routing and the sustain
+deferral. `plugin/tests/engine_parity.cpp` checks that the note-derived path
+matches the reference render. The full test list is in
 [`reference/tests.md`](../reference/tests.md).

@@ -1,7 +1,7 @@
 # Sample-rate bridge
 
-The engine runs at 96 kHz. The host may run at 44.1, 48, 88.2, 96, 176.4 or
-192 kHz. The processor bypasses the resampler at 96 kHz and uses a 128-tap
+The engine runs at 96 kHz. The host may run at 44.1, 48, 88.2, 96, 176.4 or 192
+kHz. The processor bypasses the resampler at 96 kHz and uses a 128-tap
 Kaiser-windowed sinc polyphase resampler at every other rate. The bridge is in
 `plugin/engine/RateBridge.hpp` and `RateBridge.cpp`.
 
@@ -15,7 +15,9 @@ rounding does not move between hosts. The rate change is an output-only problem.
 
 The core block is 64 samples, so the control tick is `64 / 96000 = 32 / 48000`
 seconds. That keeps envelope and modulation timing identical to the old 48 kHz
-core while the audio rate doubles.
+core while the audio rate doubles. The current contract is
+`plugin/feature-contract-96k-core.md`; the 48 kHz core contract is historical
+and marked superseded.
 
 ## The kernel
 
@@ -108,8 +110,8 @@ right[i] = r * (1 / 32768);
 ```
 
 The `sample` bounds check skips the zero history before the first core frame.
-The ring is already zeroed, so the result is the same as reading zero. The
-check also prevents a read before the ring exists.
+The ring is already zeroed, so the result is the same as reading zero. The check
+also prevents a read before the ring exists.
 
 The kernel phase is rounded to 1,024 positions. That is a phase quantisation of
 1/1,024 of a core sample, which is far below the audio noise floor.
@@ -135,8 +137,8 @@ and snapshot data. The callback runs **after** the chunk is in the ring and
 the scope and the phase-map display see every core chunk even when the host
 block is smaller than a control block.
 
-`hasCore(hostFrames)` tells the processor whether a `process` call will render at
-least one chunk. At a high host rate a very small host block can need no new
+`hasCore(hostFrames)` tells the processor whether a `process` call will render
+at least one chunk. At a high host rate a very small host block can need no new
 core frame, so the processor uses that check to decide whether to feed the first
 scheduled events before the bridge runs.
 
@@ -149,9 +151,9 @@ round((kTaps - 1) * 0.5 * hostRate / 96000);
 ```
 
 The 128-tap kernel has a group delay of 63.5 core samples. The formula gives
-about 29 host samples at 44.1 kHz, 32 at 48 kHz, 64 at 96 kHz and 127 at 192 kHz.
-The processor reports the value through `setLatencySamples`. At 96 kHz it reports
-0 because the bridge is bypassed and the core output is bit-exact.
+about 29 host samples at 44.1 kHz, 32 at 48 kHz and 127 at 192 kHz. At 96 kHz it
+would give 64, but the bridge is bypassed and the processor reports 0 instead.
+The value goes out through `setLatencySamples`.
 
 ## The 96 kHz bypass
 
