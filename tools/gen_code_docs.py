@@ -1530,6 +1530,7 @@ def write_tests(out: Path) -> None:
     tests += [
         ("plugin_editor_snapshot", "p1_editor_snapshot", "plugin/tests/editor_snapshot.cpp"),
         ("plugin_editor_snapshot_diff", "snapshot_check.py", "plugin/tests/editor_snapshot.cpp"),
+        ("library_concurrency", "python3", "plugin/tests/library_concurrency.py"),
         ("linux_daws", "sh", "plugin/tests/linux_daws.sh"),
     ]
     lines = [
