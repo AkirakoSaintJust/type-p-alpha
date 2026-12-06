@@ -6,7 +6,7 @@ _Type P_, where _P_ stands for _phase_, is the name for the general project of d
 
 The reasons for abandoning Type P.fm1 are that I've decided to disengage from the custom firmware community for highly personal and slightly political reasons, and that being free from the FM1's limited screen, controls and CPU power allows for a kind of research into synthesis techniques that I really want to try.
 
-**Beta 4 is on the [releases page](https://github.com/AkirakoSaintJust/type-p-alpha/releases/tag/v0.1.0-beta.4)** as Windows x86_64 and Linux x86_64/aarch64 VST3, CLAP and standalone builds, plus experimental macOS universal AU, CLAP and standalone builds.
+**Beta 7 is on the [releases page](https://github.com/AkirakoSaintJust/type-p-alpha/releases/tag/v0.1.0-beta.7)** as Windows x86_64 and Linux x86_64/aarch64 VST3, CLAP and standalone builds, plus experimental macOS universal AU, CLAP and standalone builds.
 
 Nobody at P1Onken has a Mac, so the macOS packages are built and checked by CI but haven't been played in a host. I can't promise they'll run at all.
 In case your macOS DAW doesn't scan the plugin, try copying the path to it and running
@@ -17,7 +17,7 @@ where `the-path-to-the-plugin` is (at the risk of sounding redundant lol) the pa
 
 ## Current synth architecture
 
-**Type P.α** has 24 voices split across two four-operator parts. Each operator contains:
+**Type P.α** has 24 voices split across two four-operator parts. The four operators are wired by fifteen algorithms, shown as three rows of five in the picker; algorithms 7–9 are the new ones and the old 7–11 are now 10–14. Each operator contains:
 
 - The usual output level, frequency ratio and detune controls.
 - Bipolar phase modulation feedback, with a dedicated LFO and envelope.
@@ -77,6 +77,7 @@ Results so far seem to be fit for intent. I've been able to easily make rudiment
 16. Operator sync with a formant width shaper, inspired by Yamaha's CSM mode, plus a per-op frequency envelope for, for instance, formant shifts.
 17. Redefining the stochastic phaseshaping semantics.
 18. More envelope loop modes, and refining the rate behaviour so that flat stages aren't skipped.
+19. Three more algorithms (7–9) and the old 7–11 renumbered to 10–14, with the picker laid out as three rows of five; preset 25 and state 19 shift the old algorithm values on load. See [the algorithm page](docs/code/architecture/algorithms.md).
 
 ## Empyrical stuff I'd like to try
 
@@ -158,9 +159,10 @@ The plugin compiles into `build/plugin/juce/type_p_alpha_artefacts/Release/`:
 - `CLAP/Type P.alpha.clap`
 - `Standalone/Type P.alpha`
 
-The tests cover engine parity, the rate bridge, preset storage, processor
-smoke test, stability pass, editor snapshots, the phase-map perceptual battery,
-and the Linux DAW matrix. The `linux_daws` test needs Ardour, Carla, JACK and Xvfb.
+The tests cover engine parity, the rate bridge, preset storage, separate-process
+library concurrency, processor smoke test, stability pass, editor snapshots, the
+phase-map perceptual battery, and the Linux DAW matrix. The `linux_daws` test
+needs Ardour, Carla, JACK and Xvfb.
 Use `ctest -E linux_daws` when those hosts are not installed. `p1_ui_frame_bench`
 is a manual frame benchmark for the live editor. It is built but not a timing gate.
 
