@@ -106,7 +106,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/ui/Widgets.cpp` | 2532 | C++ | panel widget painting, parameter binding and edit gestures |
 | `plugin/ui/Widgets.h` | 472 | C/C++ header | panel widget declarations: cards, knobs, toggles, bars and scopes |
 | `tools/audit_modules.py` | 135 | Python | wavetable and maths table generators |
-| `tools/gen_code_docs.py` | 1588 | Python | wavetable and maths table generators |
+| `tools/gen_code_docs.py` | 1589 | Python | wavetable and maths table generators |
 | `tools/gen_hires_engine.py` | 162 | Python | wavetable and maths table generators |
 | `tools/gen_math_tables.py` | 177 | Python | wavetable and maths table generators |
 | `tools/gen_wavetable.py` | 241 | Python | wavetable and maths table generators |

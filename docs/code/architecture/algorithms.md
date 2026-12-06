@@ -40,10 +40,11 @@ is left alone. This is a short chain into one carrier with a free second voice,
 useful when you want a moving timbre on one side and a clean tone on the other.
 
 ```text
-  O1 ──► O3     modulators
-          │
-          ▼
-  O2     O4     carriers
+  O1
+   │
+  O3          modulators
+   │
+  O2   O4     carriers
 ```
 
 ## The full set

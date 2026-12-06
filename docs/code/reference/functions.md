@@ -1520,7 +1520,7 @@ paths in depth.
 | `render_walk` |  | `tools/gen_code_docs.py:1392` | `def render_walk()` | Renders the walk. |
 | `write_nodes` |  | `tools/gen_code_docs.py:1475` | `def write_nodes(out: Path)` | Writes the nodes. |
 | `write_tests` |  | `tools/gen_code_docs.py:1508` | `def write_tests(out: Path)` | Writes the tests. |
-| `main` |  | `tools/gen_code_docs.py:1551` | `def main()` | Runs the test or tool entry point. |
+| `main` |  | `tools/gen_code_docs.py:1552` | `def main()` | Runs the test or tool entry point. |
 | `filter_table` |  | `tools/gen_hires_engine.py:44` | `def filter_table(rate: float)` | Implements the filter table helper. |
 | `c_array` |  | `tools/gen_hires_engine.py:58` | `def c_array(name: str, values: list[int])` | Implements the c array helper. |
 | `replace_filter_table` |  | `tools/gen_hires_engine.py:72` | `def replace_filter_table(header: str, rate: float)` | Implements the replace filter table helper. |
@@ -4827,9 +4827,9 @@ paths in depth.
   Renders the walk.
 - `write_nodes` at line 1475 through 1505: `def write_nodes(out: Path)`
   Writes the nodes.
-- `write_tests` at line 1508 through 1548: `def write_tests(out: Path)`
+- `write_tests` at line 1508 through 1549: `def write_tests(out: Path)`
   Writes the tests.
-- `main` at line 1551 through 1584: `def main()`
+- `main` at line 1552 through 1585: `def main()`
   Runs the test or tool entry point.
 
 ### `tools/gen_hires_engine.py`
