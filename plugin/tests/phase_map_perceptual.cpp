@@ -123,7 +123,7 @@ bool setPart(p1::Engine& engine, int part, const char* stem, int32_t value)
 bool configurePart(p1::Engine& engine, int part, const Scenario& s)
 {
     bool ok = true;
-    ok &= setPart(engine, part, "algorithm", 11);
+    ok &= setPart(engine, part, "algorithm", 14);
     ok &= setPart(engine, part, "level", 99);
     ok &= setPart(engine, part, "filter_on", 0);
     ok &= setPart(engine, part, "attack", 99);

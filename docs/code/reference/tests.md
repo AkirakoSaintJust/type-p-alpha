@@ -14,6 +14,7 @@ explains what each layer proves and how to run it.
 | `filter_law` | `filter_law` | `plugin/tests/filter_law.cpp` |
 | `fixed_operator` | `fixed_operator` | `plugin/tests/fixed_operator.cpp` |
 | `lfo_fades` | `lfo_fades` | `plugin/tests/lfo_fades.cpp` |
+| `library_concurrency` | `python3` | `plugin/tests/library_concurrency.py` |
 | `linux_daws` | `sh` | `plugin/tests/linux_daws.sh` |
 | `operator_lfos` | `operator_lfos` | `plugin/tests/operator_lfos.cpp` |
 | `phase_map` | `phase_map` | `plugin/tests/phase_map.cpp` |

@@ -34,10 +34,10 @@ int main()
           "position 0 reads the first table entry");
     check(p1_filter_coeff_q16(55296) == p1_filter_g_q16[256],
           "the top position reads the last table entry");
-    check(p1_filter_coeff_q16(55296) <= 60756,
+    check(p1_filter_coeff_q16(55296) <= 65535,
           "the top coefficient stays in the Q16 one-pole range");
-    check(p1_filter_coeff_q16(36864) > 8800 &&
-              p1_filter_coeff_q16(36864) < 9000,
+    check(p1_filter_coeff_q16(36864) > 4500 &&
+              p1_filter_coeff_q16(36864) < 4750,
           "the middle position is about 1.1 kHz");
     check(p1_filter_coeff_q16(1000) < p1_filter_coeff_q16(2000) &&
               p1_filter_coeff_q16(2000) < p1_filter_coeff_q16(3000),

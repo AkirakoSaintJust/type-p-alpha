@@ -2,5 +2,5 @@
 #pragma once
 #include <stdint.h>
 
-#define table_routing_len 240
-extern const int16_t table_routing[240];
+#define table_routing_len 300
+extern const int16_t table_routing[300];

@@ -77,6 +77,20 @@ std::array<int, 34> lfoFadeIndices(){
     return out;
 }
 
+std::vector<p1::PresetStore::RateIndex> rateIndices()
+{
+    std::vector<p1::PresetStore::RateIndex> out;
+    for (int i = 0; i < kP1PartParamCount; ++i) {
+        const std::string id = kP1ParamSpecs[static_cast<std::size_t>(i)].id;
+        if (id.size() < 8 || id.compare(id.size() - 8, 8, "_rate.p0") != 0)
+            continue;
+        const uint8_t minVersion =
+            id.find("_phase_") != std::string::npos ? 16u : 0u;
+        out.push_back({i, minVersion});
+    }
+    return out;
+}
+
 } // namespace
 
 int main()
@@ -338,6 +352,7 @@ int main()
             {indexOf("op1_spec_env_on.p0"), indexOf("op2_spec_env_on.p0"),
              indexOf("op3_spec_env_on.p0"), indexOf("op4_spec_env_on.p0")});
         expanded.setLfoFadeIndices(fades);
+        expanded.setRateIndices(rateIndices());
         check(expanded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load a version 10 library");
         check(expanded.revision() == 9,
@@ -355,8 +370,12 @@ int main()
                       grown[static_cast<std::size_t>(w0) + 6u] == 14 &&
                       grown[static_cast<std::size_t>(w0) + 7u] == 1,
                   "the operator envelope maps r1 to surge, l2 to d1l and l3 to d2l");
+            /* The slot after the operator block is op1_trem_rate, so the
+             * version 24 rate migration halves the old value. */
+            const int32_t afterRate =
+                oldParams[static_cast<std::size_t>(oldWarm) + 7u];
             check(grown[static_cast<std::size_t>(w0) + 8u] ==
-                      oldParams[static_cast<std::size_t>(oldWarm) + 7u],
+                      (afterRate + 1) / 2,
                   "the params after an operator block stay aligned");
         } else {
             check(false, "the version 10 migration produced a part record");
@@ -387,6 +406,7 @@ int main()
                          oldCount, 16);
         p1::PresetStore imported{kP1PartParamCount, kP1PartCount,
                                  p1::partParamDefaults()};
+        imported.setRateIndices(rateIndices());
         check(imported.loadPartBank(bank.data(), bank.size()),
               "import a version 16 part bank");
         check(imported.partUsed(6) && imported.partName(6) == "v16 part",
@@ -438,6 +458,7 @@ int main()
         library.insert(library.end(), multi.begin(), multi.end());
         p1::PresetStore fromLibrary{kP1PartParamCount, kP1PartCount,
                                     p1::partParamDefaults()};
+        fromLibrary.setRateIndices(rateIndices());
         check(fromLibrary.loadLibrary(library.data(), library.size()),
               "load a version 16 library");
         check(fromLibrary.partUsed(6) &&
@@ -450,6 +471,40 @@ int main()
                       std::vector<uint8_t>{6, 7} &&
                   oldPatch.macro.empty(),
               "a pre-macro multi in the same library loads");
+    }
+
+    /* A version 15 part record predates the phase block. The migration must
+     * halve the base rates that were present, but leave the phase rates it
+     * appends from the current defaults alone. */
+    {
+        const uint32_t oldCount =
+            kP1PartParamCount - 56u - 74u - 21u - 3u - 10u - 116u;
+        const auto oldRecord = PP_RECORD(oldCount);
+        std::vector<uint8_t> bank(static_cast<std::size_t>(oldRecord) * 128u,
+                                  0xFF);
+        std::vector<int32_t> params(oldCount, 0);
+        const int trem = specIndex("op1_trem_rate.p0");
+        const int flip = specIndex("op1_phase_flip_rate.p0");
+        check(trem >= 0 && trem < static_cast<int>(oldCount) &&
+                  flip >= static_cast<int>(oldCount),
+              "the version 15 record has a base rate but no phase rate");
+        params[static_cast<std::size_t>(trem)] = 357914;
+        preset_part_pack(bank.data() + static_cast<std::size_t>(4u) * oldRecord,
+                         "v15 part", params.data(), oldCount);
+        setRecordVersion(bank.data() + static_cast<std::size_t>(4u) * oldRecord,
+                         oldCount, 15);
+        p1::PresetStore loaded15{kP1PartParamCount, kP1PartCount,
+                                 p1::partParamDefaults()};
+        loaded15.setRateIndices(rateIndices());
+        check(loaded15.loadPartBank(bank.data(), bank.size()),
+              "import a version 15 part bank");
+        const auto& grown = loaded15.partParams(4);
+        const auto& defaults = p1::partParamDefaults();
+        check(grown[static_cast<std::size_t>(trem)] == 178957,
+              "the version 15 base rate is halved");
+        check(grown[static_cast<std::size_t>(flip)] ==
+                  defaults[static_cast<std::size_t>(flip)],
+              "the appended phase rate keeps its current default");
     }
 
     /* A version 12 part record, before the pitch and feedback envelopes gained
@@ -530,6 +585,7 @@ int main()
             absBases[0],
             {absBases[1], absBases[2], absBases[3], absBases[4]});
         loaded.setLfoFadeIndices(fades);
+        loaded.setRateIndices(rateIndices());
         check(loaded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load a version 12 library");
         const auto& grown = loaded.partParams(5);
@@ -620,6 +676,7 @@ int main()
             absBases[0],
             {absBases[1], absBases[2], absBases[3], absBases[4]});
         loaded.setLfoFadeIndices(fades);
+        loaded.setRateIndices(rateIndices());
         check(loaded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load a version 13 library");
         const auto& grown = loaded.partParams(5);
@@ -704,6 +761,7 @@ int main()
             {indexOf("op1_spec_env_on.p0"), indexOf("op2_spec_env_on.p0"),
              indexOf("op3_spec_env_on.p0"), indexOf("op4_spec_env_on.p0")});
         loaded.setLfoFadeIndices(fades);
+        loaded.setRateIndices(rateIndices());
         check(loaded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load the intermediate version 14 library");
         const auto& grown = loaded.partParams(7);
@@ -964,11 +1022,13 @@ int main()
         p1::PresetStore v18{kP1PartParamCount, kP1PartCount,
                             p1::partParamDefaults()};
         v18.setInsertionIndices(algorithm, waves);
+        v18.setRateIndices(rateIndices());
         check(v18.loadPartBank(oldBank.data(), oldBank.size()),
               "load a version 18 part bank");
         const auto& params = v18.partParams(0);
-        check(params[static_cast<std::size_t>(algorithm)] == 10,
-              "the version 18 algorithm moves through both insertions");
+        check(params[static_cast<std::size_t>(algorithm)] == 13,
+              "the version 18 algorithm moves through the insertions and the "
+              "version 25 renumber");
         check(params[static_cast<std::size_t>(waves[0])] == 10 &&
                   params[static_cast<std::size_t>(waves[1])] == 12 &&
                   params[static_cast<std::size_t>(waves[2])] == 13 &&
@@ -1002,6 +1062,7 @@ int main()
                         specIndex("op2_waveform.p0"),
                         specIndex("op3_waveform.p0"),
                         specIndex("op4_waveform.p0")});
+        v19.setRateIndices(rateIndices());
         check(v19.loadPartBank(bank.data(), bank.size()),
               "load a version 19 part bank");
         const auto& grown = v19.partParams(5);
@@ -1010,8 +1071,8 @@ int main()
                   grown[static_cast<std::size_t>(oldCount) - 1u] ==
                       params[static_cast<std::size_t>(oldCount) - 1u],
               "a version 19 record keeps its indices");
-        check(grown[static_cast<std::size_t>(algorithm)] == 11,
-              "a version 19 algorithm moves to the v21 slot");
+        check(grown[static_cast<std::size_t>(algorithm)] == 14,
+              "a version 19 algorithm moves to the v21 slot and the v25 renumber");
         check(grown[oldCount] == 0 && grown[oldCount + 1u] == 440 &&
                   grown[oldCount + 2u] == 0 && grown[oldCount + 3u] == 9,
               "the version 20 rows take their defaults");

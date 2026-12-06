@@ -10,6 +10,7 @@
 
 #include "Engine.hpp"
 #include "Params.h"
+#include "p1_math.h"
 
 namespace {
 
@@ -45,7 +46,7 @@ bool set_param(p1::Engine& engine, const char* name, int32_t value)
 bool base_setup(p1::Engine& engine)
 {
     bool ok = true;
-    ok &= set_param(engine, "algorithm.p0", 11);
+    ok &= set_param(engine, "algorithm.p0", 14);
     ok &= set_param(engine, "op1_waveform.p0", 0);
     ok &= set_param(engine, "op1_ratio.p0", 65536);
     ok &= set_param(engine, "op1_detune.p0", 0);
@@ -75,10 +76,10 @@ bool base_setup(p1::Engine& engine)
 
 void render(p1::Engine& engine, int blocks, std::vector<int32_t>* out = nullptr)
 {
-    std::vector<int32_t> scratch(2u * 32u, 0);
+    std::vector<int32_t> scratch(2u * CONTROL_BLOCK, 0);
     for (int i = 0; i < blocks; ++i) {
         std::fill(scratch.begin(), scratch.end(), 0);
-        engine.render(scratch.data(), 32);
+        engine.render(scratch.data(), CONTROL_BLOCK);
         if (out != nullptr)
             out->insert(out->end(), scratch.begin(), scratch.end());
     }
@@ -226,7 +227,8 @@ int main()
         engine.noteOn(60, 100, 0);
         render(engine, 40);
         const uint32_t expected =
-            static_cast<uint32_t>((static_cast<uint64_t>(20000u) << 32) / 48000u);
+            static_cast<uint32_t>((static_cast<uint64_t>(20000u) << 32) /
+                                  P1_SAMPLE_RATE);
         const uint32_t step = engine.state()->op1_ph_step[0];
         const double ratio = static_cast<double>(step) /
                              static_cast<double>(expected);

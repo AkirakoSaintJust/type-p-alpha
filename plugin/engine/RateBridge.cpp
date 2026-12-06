@@ -29,15 +29,21 @@ double besselI0(double x)
 
 void RateBridge::prepare(double hostRate, int maxBlock)
 {
-    hostRate_ = hostRate > 0.0 ? hostRate : 48000.0;
-    ratio_ = 48000.0 / hostRate_;
+    hostRate_ = hostRate > 0.0 ? hostRate : 96000.0;
+    ratio_ = 96000.0 / hostRate_;
+    /* `process` renders whole control blocks, so the last chunk can sit up to
+     * CONTROL_BLOCK-1 samples past the last frame the host block actually
+     * needs. Those extra samples are written before `pull` runs, so the ring
+     * must keep the 128-tap history *plus* one control block of headroom or
+     * they overwrite the oldest taps the first output sample still reads. */
     const int needed = static_cast<int>(std::ceil(
-        static_cast<double>(std::max(1, maxBlock)) * ratio_)) + 128;
+        static_cast<double>(std::max(1, maxBlock)) * ratio_)) + 128 +
+        CONTROL_BLOCK;
     ringSize_ = std::max(64, needed);
     ring_.assign(static_cast<std::size_t>(ringSize_) * 2, 0);
     kernel_.assign(static_cast<std::size_t>(kTaps) * kPhases, 0.0f);
 
-    const double cutoff = std::min(1.0, hostRate_ / 48000.0);
+    const double cutoff = std::min(1.0, hostRate_ / 96000.0);
     constexpr double beta = 8.6;
     const double i0Beta = besselI0(beta);
     for (int phase = 0; phase < kPhases; ++phase) {
@@ -135,8 +141,8 @@ void RateBridge::pull(float* left, float* right, int frames)
 void RateBridge::renderChunk(Engine& engine, int frames, CoreTapCallback onCore,
                              void* context)
 {
-    int32_t chunk[2 * 32] = {};
-    const int count = std::min(frames, 32);
+    int32_t chunk[2 * CONTROL_BLOCK] = {};
+    const int count = std::min(frames, CONTROL_BLOCK);
     engine.render(chunk, static_cast<uint32_t>(count));
     pushCore(chunk, count);
     if (onCore != nullptr)
@@ -151,14 +157,14 @@ void RateBridge::process(Engine& engine, float* left, float* right, int frames,
     const int64_t last = static_cast<int64_t>(std::floor(
         static_cast<double>(outputIndex_ + frames - 1) * ratio_));
     while (coreGenerated_ <= last)
-        renderChunk(engine, 32, onCore, context);
+        renderChunk(engine, CONTROL_BLOCK, onCore, context);
     pull(left, right, frames);
 }
 
 int RateBridge::latencySamples() const
 {
     return static_cast<int>(
-        std::lround((kTaps - 1) * 0.5 * hostRate_ / 48000.0));
+        std::lround((kTaps - 1) * 0.5 * hostRate_ / 96000.0));
 }
 
 bool RateBridge::hasCore(int hostFrames) const

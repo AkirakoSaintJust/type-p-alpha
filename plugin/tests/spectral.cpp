@@ -15,10 +15,10 @@
 
 namespace {
 
-constexpr double kRate = 48000.0;
+constexpr double kRate = 96000.0;
 constexpr double kPi = 3.14159265358979323846;
-constexpr int kFrames = 44100;
-constexpr int kWindow = 4096;
+constexpr int kFrames = 88200;
+constexpr int kWindow = 8192;
 constexpr double kF0 = 261.6255653005986; // MIDI 60 in equal temperament.
 
 bool setParam(p1::Engine& engine, const char* id, int32_t value)
@@ -66,7 +66,7 @@ double magnitude(const std::vector<int32_t>& samples, int start, int count,
 bool setupCarrier(p1::Engine& engine)
 {
     return setAll(engine, {
-        {"algorithm.p0", 11},
+        {"algorithm.p0", 14},
         {"level.p1", 0},
         {"filter_on.p0", 0},
         {"op1_mute.p0", 0},
@@ -141,9 +141,9 @@ bool checkMorphEnvelope()
         return false;
     }
     engine.noteOn(60, 100, 0);
-    const auto out = render(engine, 22050);
-    const double h1 = magnitude(out, 22050 - 2048, 2048, kF0);
-    const double h2 = magnitude(out, 22050 - 2048, 2048, 2.0 * kF0);
+    const auto out = render(engine, 44100);
+    const double h1 = magnitude(out, 44100 - 4096, 4096, kF0);
+    const double h2 = magnitude(out, 44100 - 4096, 4096, 2.0 * kF0);
     if (!(h2 > h1 * 2.0)) {
         std::printf("spectral: the morph envelope did not reach b (h1 %.2f, h2 %.2f)\n",
                     h1, h2);
@@ -158,14 +158,14 @@ bool checkMorphEnvelope()
 
     /* A newer voice wins the display even while the older one sits at 99. */
     engine.noteOn(64, 100, 0);
-    render(engine, 16);
+    render(engine, CONTROL_BLOCK);
     const int fresh = engine.specMorph(0, 0);
     if (fresh < 0 || fresh > 20) {
         std::printf("spectral: the live morph did not follow the newest voice (%d)\n",
                     fresh);
         return false;
     }
-    render(engine, 22050);
+    render(engine, 44100);
     const int settled = engine.specMorph(0, 0);
     if (settled < 80) {
         std::printf("spectral: the newest voice never reached the envelope (%d)\n",
@@ -186,9 +186,9 @@ bool checkMorphEnvelope()
         return false;
     }
     base_engine.noteOn(60, 100, 0);
-    const auto base = render(base_engine, 22050);
-    const double b1 = magnitude(base, 22050 - 2048, 2048, kF0);
-    const double b2 = magnitude(base, 22050 - 2048, 2048, 2.0 * kF0);
+    const auto base = render(base_engine, 44100);
+    const double b1 = magnitude(base, 44100 - 4096, 4096, kF0);
+    const double b2 = magnitude(base, 44100 - 4096, 4096, 2.0 * kF0);
     if (!(b2 < b1 * 0.5)) {
         std::printf("spectral: depth zero still moves the morph (h1 %.2f, h2 %.2f)\n",
                     b1, b2);
@@ -220,11 +220,11 @@ bool checkMorphLfo()
         return false;
     }
     engine.noteOn(60, 100, 0);
-    const auto out = render(engine, 22050);
+    const auto out = render(engine, 44100);
     double high = 0.0;
     double low = 1e30;
-    for (int start = 4096; start + 2048 <= 22050; start += 2048) {
-        const double h2 = magnitude(out, start, 2048, 2.0 * kF0);
+    for (int start = 8192; start + 4096 <= 44100; start += 4096) {
+        const double h2 = magnitude(out, start, 4096, 2.0 * kF0);
         high = std::max(high, h2);
         low = std::min(low, h2);
     }
@@ -248,17 +248,17 @@ bool checkColdCommit()
         })) {
         return false;
     }
-    render(engine, 64); /* build the first table with the part silent */
+    render(engine, CONTROL_BLOCK); /* build the first table with the part silent */
     if (!setAll(engine, {
             {"op1_spec_a1.p0", 99}, {"op1_spec_a2.p0", 0},
         })) {
         return false;
     }
-    render(engine, 32); /* one control tick, committed without a crossfade */
+    render(engine, CONTROL_BLOCK); /* one control tick, committed without a crossfade */
     engine.noteOn(60, 100, 0);
-    const auto out = render(engine, 1024);
-    const double h1 = magnitude(out, 0, 1024, kF0);
-    const double h2 = magnitude(out, 0, 1024, 2.0 * kF0);
+    const auto out = render(engine, 4096);
+    const double h1 = magnitude(out, 0, 2048, kF0);
+    const double h2 = magnitude(out, 0, 2048, 2.0 * kF0);
     if (!(h1 > h2 * 4.0)) {
         std::printf("spectral: the cold spectrum waited for a crossfade "
                     "(h1 %.2f, h2 %.2f)\n", h1, h2);
@@ -281,24 +281,24 @@ bool checkCrossfadeDirection()
         return false;
     }
     engine.noteOn(60, 100, 0);
-    render(engine, 4096); /* settle on h1 */
+    render(engine, 8192); /* settle on h1 */
     if (!setAll(engine, {
             {"op1_spec_a1.p0", 0}, {"op1_spec_a2.p0", 99},
         })) {
         return false;
     }
-    const auto first = render(engine, 256);
-    const double firstH1 = magnitude(first, 0, 256, kF0);
-    const double firstH2 = magnitude(first, 0, 256, 2.0 * kF0);
+    const auto first = render(engine, 512);
+    const double firstH1 = magnitude(first, 0, 512, kF0);
+    const double firstH2 = magnitude(first, 0, 512, 2.0 * kF0);
     if (!(firstH1 > firstH2)) {
         std::printf("spectral: the crossfade jumped to the new table "
                     "(h1 %.2f, h2 %.2f)\n", firstH1, firstH2);
         return false;
     }
-    render(engine, 2048);
-    const auto settled = render(engine, 256);
-    const double settledH1 = magnitude(settled, 0, 256, kF0);
-    const double settledH2 = magnitude(settled, 0, 256, 2.0 * kF0);
+    render(engine, 4096);
+    const auto settled = render(engine, 512);
+    const double settledH1 = magnitude(settled, 0, 512, kF0);
+    const double settledH2 = magnitude(settled, 0, 512, 2.0 * kF0);
     if (!(settledH2 > settledH1 * 2.0)) {
         std::printf("spectral: the crossfade did not reach the new table "
                     "(h1 %.2f, h2 %.2f)\n", settledH1, settledH2);
@@ -338,8 +338,8 @@ bool checkMip()
     const uint32_t step = static_cast<uint32_t>(
         std::llround(kF0 / kRate * 4294967296.0));
     const uint32_t mip = p1_wave_mip(step);
-    if (mip != 2) {
-        std::printf("spectral: note 60 selects mip %u, expected 2 for Nyquist/2.25\n",
+    if (mip != 1) {
+        std::printf("spectral: note 60 selects mip %u, expected 1 for Nyquist/2.25\n",
                     mip);
         return false;
     }
@@ -361,9 +361,9 @@ bool checkRange()
         return false;
     }
     engine.noteOn(60, 100, 0);
-    const auto out = render(engine, 22050);
-    const double h1 = magnitude(out, 22050 - 2048, 2048, kF0);
-    const double h65 = magnitude(out, 22050 - 2048, 2048, 65.0 * kF0);
+    const auto out = render(engine, 44100);
+    const double h1 = magnitude(out, 44100 - 4096, 4096, kF0);
+    const double h65 = magnitude(out, 44100 - 4096, 4096, 65.0 * kF0);
     if (!(h65 > 5.0 && h65 > h1 * 4.0)) {
         std::printf("spectral: range 65-128 did not move the partial (h1 %.2f, h65 %.2f)\n",
                     h1, h65);

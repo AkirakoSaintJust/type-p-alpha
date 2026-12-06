@@ -2,28 +2,28 @@
 
 ## Identity
 
-- **Feature:** Per-LFO rate fade-in and depth fade-in. Each fades its target
-  from zero over a linear attack, so an LFO can speed up or open up after the
-  note starts.
-- **Brief section:** the op lfos, spectral mod and part mod cards, and
-  the LFO entries in the README.
-- **Owner / date:** P1Onken, 2026-11-20.
-- **Disposition:** complete. The engine, the five card families, the `lfo_fades`
-  test, the copy and paste lists and the Linux goldens are in.
+Every LFO gets a rate fade-in and a depth fade-in. Each fades its target from
+zero over a linear attack, so an LFO can speed up or open up after the note
+starts. The feature belongs to the op lfos, spectral mod and part mod cards, and
+to the LFO entries in the README. P1Onken wrote it on 2026-11-20, and it is
+complete: the engine, the five card families, the `lfo_fades` test, the copy and
+paste lists and the Linux goldens are all in.
 
 ## Player outcome
 
-- **New player action:** every LFO card gains `rate fade` and `depth fade`. At
-  `off` the LFO behaves as it does now. From 1 to 99 the LFO attacks from zero,
-  with 1 the longest and 99 instant.
-- **Sound and behaviour:** the rate fade runs the LFO from 0 Hz to its rate, so
-  the first cycle stretches as the LFO speeds up. The depth fade runs the
-  modulation depth from 0 to its target, so a tremolo, vibrato or morph opens
-  up. Both start on the note-on trigger, and the LFO phase resets to zero when
-  either fade is on, so the attack starts at a known point.
-- **Failure mode:** the off path changes the render, the fades restart on the
-  wrong edge, the two fades cannot be lined up, a negative depth loses its sign,
-  or the rate fade freezes the LFO after the attack.
+Every LFO card gains `rate fade` and `depth fade`. At `off` the LFO behaves as
+it did before. From 1 to 99 the LFO attacks from zero, with 1 the longest and 99
+instant.
+
+The rate fade runs the LFO from 0 Hz to its rate, so the first cycle stretches
+as the LFO speeds up. The depth fade runs the modulation depth from 0 to its
+target, so a tremolo, vibrato or morph opens up. Both start on the note-on
+trigger, and the LFO phase resets to zero when either fade is on, so the attack
+starts at a known point.
+
+Watch for the obvious mistakes: the off path changing the render, the fades
+restarting on the wrong edge, the two fades refusing to line up, a negative
+depth losing its sign, or the rate fade freezing the LFO after the attack.
 
 ## Scope
 
@@ -105,8 +105,8 @@ The operator cards keep the four knobs in one row with the wave select and
 
 ## Persistence
 
-- **Counts:** the manifest moves from 1,676 to 1,744 parameters and the part
-  block from 831 to 865.
+- **Counts:** the manifest moves from 1,676 to 1,744 parameters and the part block
+  from 831 to 865.
 - **Order:** each fade pair is inserted after its LFO's mode parameter, and the
   part pitch pair after `pitch_mode`.
 - **Versions:** `PRESET_VERSION` 14 to 15, the plugin state version 12 to 13.
@@ -120,12 +120,12 @@ The operator cards keep the four knobs in one row with the wave select and
 
 ## Engine
 
-- **Node:** `.dev/modules/nodes/lfo` gains `rate_fade` and `depth_fade` parameters, a
-  `trigger` event input defaulting to `voice_trig[v]`, two Q31 levels and two Q31
-  steps. The first step is loaded on the trigger.
-- **Wiring:** `.dev/modules/macros/fm_op` maps the trem, feedback and detune pairs;
-  the `osc` spectral LFO maps its pair. `synth/patch.json` maps the part pitch
-  pair.
+- **Node:** `.dev/modules/nodes/lfo` gains `rate_fade` and `depth_fade`
+  parameters, a `trigger` event input defaulting to `voice_trig[v]`, two Q31
+  levels and two Q31 steps. The first step is loaded on the trigger.
+- **Wiring:** `.dev/modules/macros/fm_op` maps the trem, feedback and detune
+  pairs; the `osc` spectral LFO maps its pair. `synth/patch.json` maps the part
+  pitch pair.
 - **CPU:** one add, one compare and two Q31-to-Q16 multiplies per LFO per control
   tick, plus the existing phase and depth work.
 - **State:** four `uint32_t` per instance, 16 bytes. A voice carries 17 instances
@@ -137,21 +137,20 @@ The operator cards keep the four knobs in one row with the wave select and
 
 ## Editor
 
-- `LfoCard` and `PitchLfoCard` gain a row with the two knobs, labelled `rate
-  fade` and `depth fade`.
-- Operator LFO cards: 165 px, with rate, depth, `rate fade` and
-  `depth fade` as four 44 px knobs in one centred row, and the wave select and
-  `bipolar` below. The page has no scope or spectro pair, and the 16 px gaps
-  carry the breathing space. The pitch LFO card keeps its own 36 px layout and
-  its wave view.
+- `LfoCard` and `PitchLfoCard` gain a row with the two knobs, labelled `rate fade`
+  and `depth fade`.
+- Operator LFO cards: 165 px, with rate, depth, `rate fade` and `depth fade` as
+  four 44 px knobs in one centred row, and the wave select and `bipolar` below.
+  The page has no scope or spectro pair, and the 16 px gaps carry the breathing
+  space. The pitch LFO card keeps its own 36 px layout and its wave view.
 - Spectral morph LFO card: the compact 106 px row described above.
 - Knobs: `off` at 0 and the rate at 1 to 99. 99 is instant.
-- Section copy and paste: lists include both fade parameters for the
-  amplitude, feedback, detune and spectral LFOs.
-- Op lfos page: no longer repeats the oscillator. The oscillator is on
-  the op envs page. The op lfos page carries the three LFO cards.
-- Card heights and page grids are re-measured, and the snapshot goldens
-  are regenerated deliberately.
+- Section copy and paste: lists include both fade parameters for the amplitude,
+  feedback, detune and spectral LFOs.
+- Op lfos page: no longer repeats the oscillator. The oscillator is on the op envs
+  page. The op lfos page carries the three LFO cards.
+- Card heights and page grids are re-measured, and the snapshot goldens are
+  regenerated deliberately.
 
 ## Verification
 
@@ -164,8 +163,8 @@ The operator cards keep the four knobs in one row with the wave select and
   the computed tick, and a negative depth keeps its sign.
 - **Synchronisation:** equal values end on the same tick. A shorter second value
   ends earlier by the computed difference.
-- **Phase reset:** a fade-on note resets the phase. A fade-off note keeps the
-  free run.
+- **Phase reset:** a fade-on note resets the phase. A fade-off note keeps the free
+  run.
 - **Pitch and spectral:** the part pitch LFO and one operator spectral LFO are
   checked as well as the operator LFOs.
 - **Copy and paste:** `editor_snapshot` writes a value into each source LFO
@@ -190,8 +189,8 @@ The operator cards keep the four knobs in one row with the wave select and
 | 99 | instant | 1 | 1 |
 
 The rounded Q31 step can fall one tick short, so the contract's tolerance is one
-tick. The audible checks measure the 5 ms RMS spread across 20 to 120 ms and
-1.0 to 1.1 s:
+tick. The audible checks measure the 5 ms RMS spread across 20 to 120 ms and 1.0
+to 1.1 s:
 
 ```text
 off   0.745 / 0.674   level early and late
@@ -209,8 +208,8 @@ off.
   match the envelope's 99 percent time. The curves do not.
 - The rate fade starts at 0 Hz, so the first cycle stretches. A patch that wants
   the LFO at its target speed from the first tick leaves the fade off.
-- The 0, 1 and 2 values share the same table time, because the envelope rate
-  table does.
+- The 0, 1 and 2 values share the same table time, because the envelope rate table
+  does.
 - The fade is per note. A held legato note that retriggers the trigger restarts
   the fade. A note without a new trigger does not.
 - The time is carried by the value under each knob. The shared table decides the
@@ -219,8 +218,8 @@ off.
 ## Risks and fallback
 
 - **Bit-exactness:** the off path keeps the render and `engine_parity` passes. If
-  it changes, stop and check the phase reset and the level multipliers before
-  the UI.
+  it changes, stop and check the phase reset and the level multipliers before the
+  UI.
 - **Parameter map:** the inserted pairs shift an existing index. Fix the map
   before the golden pass, not the test. `preset_smoke` covers the old records.
 - **Card density:** the operator cards are 113 px and the spectral card uses the

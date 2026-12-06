@@ -20,6 +20,10 @@
 #include "TempoTracker.h"
 #include "part_defaults.h"
 
+/* The twelve editor tabs: multi, macros, part mod, op envs, op lfos, op phase,
+ * op phase envs, op phase lfos, op sync, spectra a, spectra b, spectra mod. */
+inline constexpr int kUiPageCount = 12;
+
 class ScopeRing {
 public:
     ScopeRing();
@@ -122,7 +126,7 @@ public:
     int getUiPage() const { return uiPage_; }
     void setUiPage(int page)
     {
-        uiPage_ = juce::jlimit(0, 8, page);
+        uiPage_ = juce::jlimit(0, kUiPageCount - 1, page);
     }
 
 private:
@@ -175,7 +179,7 @@ private:
     float volumeGain_ = 1.0f;
     std::vector<int32_t> directBuffer_;
     std::atomic<bool> paramsDirty_{false};
-    double hostRate_ = 48000.0;
+    double hostRate_ = 96000.0;
 
     std::vector<ScheduledEvent> scheduled_;
     std::size_t nextScheduled_ = 0;

@@ -8,10 +8,11 @@
 #include <vector>
 
 #include "RateBridge.hpp"
+#include "Engine.hpp"
 
 namespace {
 
-constexpr double kCoreRate = 48000.0;
+constexpr double kCoreRate = 96000.0;
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kAmplitude = 16000.0;
 
@@ -123,6 +124,69 @@ bool check(bool condition, const char* what)
     return condition;
 }
 
+struct CoreCapture {
+    p1::Engine* reference = nullptr;
+    p1::RateBridge* bridge = nullptr;
+    std::vector<int32_t> chunk;
+};
+
+void captureCore(void* context, p1::Engine&, int frames)
+{
+    auto* capture = static_cast<CoreCapture*>(context);
+    capture->chunk.assign(static_cast<std::size_t>(frames) * 2u, 0);
+    capture->reference->render(capture->chunk.data(),
+                               static_cast<uint32_t>(frames));
+    capture->bridge->pushCore(capture->chunk.data(), frames);
+}
+
+/* The `process` path renders whole control blocks, so the last chunk can run
+ * up to CONTROL_BLOCK-1 samples past the host block's last core frame. This
+ * pushes those extra samples into a reference bridge with a larger ring and
+ * checks that the production bridge reads the same FIR history. The push/pull
+ * test above never exercises the overshoot. */
+bool processHistoryMatches()
+{
+    const std::array<double, 4> rates = {44100.0, 48000.0, 88200.0, 192000.0};
+    const std::array<int, 4> blocks = {512, 512, 128, 64};
+    bool ok = true;
+    for (std::size_t i = 0; i < rates.size(); ++i) {
+        const double rate = rates[i];
+        const int block = blocks[i];
+        p1::Engine engineA;
+        p1::Engine engineB;
+        engineA.reset();
+        engineB.reset();
+        engineA.noteOn(60, 100, 0);
+        engineB.noteOn(60, 100, 0);
+        p1::RateBridge bridgeA;
+        p1::RateBridge reference;
+        bridgeA.prepare(rate, block);
+        reference.prepare(rate, block + CONTROL_BLOCK);
+        CoreCapture capture{&engineB, &reference, {}};
+        std::vector<float> aLeft(static_cast<std::size_t>(block));
+        std::vector<float> aRight(static_cast<std::size_t>(block));
+        std::vector<float> bLeft(static_cast<std::size_t>(block));
+        std::vector<float> bRight(static_cast<std::size_t>(block));
+        double worst = 0.0;
+        for (int n = 0; n < 8; ++n) {
+            bridgeA.process(engineA, aLeft.data(), aRight.data(), block,
+                            &captureCore, &capture);
+            reference.pull(bLeft.data(), bRight.data(), block);
+            for (int s = 0; s < block; ++s) {
+                worst = std::max(
+                    worst, std::abs(static_cast<double>(aLeft[s]) - bLeft[s]));
+                worst = std::max(
+                    worst, std::abs(static_cast<double>(aRight[s]) - bRight[s]));
+            }
+        }
+        ok = ok && worst == 0.0;
+        if (worst != 0.0)
+            std::printf("rate: chunked history differs at %.0f Hz block %d: %.9f\n",
+                        rate, block, worst);
+    }
+    return ok;
+}
+
 } // namespace
 
 int main()
@@ -171,6 +235,10 @@ int main()
         if (std::abs(rate - kCoreRate) > 0.5)
             ok = check(aliasDb < -10.0, "the 20 kHz image is at least 10 dB down") && ok;
     }
+
+    ok = check(processHistoryMatches(),
+               "the chunked process path keeps its FIR history") &&
+         ok;
 
     bool blocksOk = true;
     const std::array<int, 6> blockSizes = {32, 64, 128, 256, 512, 1024};

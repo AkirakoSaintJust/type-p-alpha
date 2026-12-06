@@ -10,7 +10,7 @@ namespace p1 {
 class Engine;
 
 /* Output-only 128-tap Kaiser-windowed sinc polyphase resampler. The core runs at
- * 48 kHz, whilst the bridge converts to the host rate, and at 48 kHz the
+ * 96 kHz, whilst the bridge converts to the host rate, and at 96 kHz the
  * processor bypasses it so the core output stays bit-exact there. */
 class RateBridge {
 public:
@@ -45,7 +45,7 @@ private:
     void renderChunk(Engine& engine, int frames, CoreTapCallback onCore,
                      void* context);
 
-    double hostRate_ = 48000.0;
+    double hostRate_ = 96000.0;
     double ratio_ = 1.0;
     int ringSize_ = 0;
     std::vector<int32_t> ring_;

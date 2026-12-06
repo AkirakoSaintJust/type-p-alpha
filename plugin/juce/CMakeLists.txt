@@ -129,6 +129,22 @@ target_compile_definitions(p1_smoke PRIVATE ${P1_JUCE_DEFINITIONS})
 add_dependencies(p1_smoke p1_params p1_tokens p1_macro_targets)
 add_test(NAME plugin_smoke COMMAND p1_smoke)
 
+juce_add_console_app(p1_library_worker PRODUCT_NAME "p1_library_worker")
+target_sources(p1_library_worker PRIVATE PluginProcessor.cpp
+    ../tests/library_worker.cpp)
+target_link_libraries(p1_library_worker PRIVATE
+    p1_editor
+    juce::juce_audio_utils
+    juce::juce_recommended_config_flags
+    juce::juce_recommended_warning_flags
+)
+target_compile_definitions(p1_library_worker PRIVATE ${P1_JUCE_DEFINITIONS})
+add_dependencies(p1_library_worker p1_params p1_tokens p1_macro_targets)
+add_test(NAME library_concurrency
+         COMMAND ${Python3_EXECUTABLE}
+                 "${CMAKE_CURRENT_SOURCE_DIR}/../tests/library_concurrency.py"
+                 $<TARGET_FILE:p1_library_worker>)
+
 juce_add_console_app(p1_stability PRODUCT_NAME "p1_stability")
 target_sources(p1_stability PRIVATE PluginProcessor.cpp ../tests/plugin_stability.cpp)
 target_link_libraries(p1_stability PRIVATE

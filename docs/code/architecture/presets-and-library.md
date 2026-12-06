@@ -2,8 +2,8 @@
 
 The preset layer has a byte-exact record format, a versioned migration chain and
 a read-merge-write library. The format is shared with the device history, so the
-record functions in `engine/runtime/presets.c` are the reference for the
-layout. The plugin store is `plugin/preset/PresetStore.cpp`.
+record functions in `engine/runtime/presets.c` are the reference for the layout.
+The plugin store is `plugin/preset/PresetStore.cpp`.
 
 ## The library file
 
@@ -30,8 +30,9 @@ PP_RECORD(N) = 1 + 33 + N * 4 + 4
 ```
 
 bytes. `N` is 1,145 for the current part block, so a record is 4,618 bytes. The
-record is one version byte, a 33-byte name field, the parameters as little-endian
-`int32_t`, and a CRC-32. `0xFF` in the version byte means an empty slot.
+record is one version byte, a 33-byte name field, the parameters as
+little-endian `int32_t`, and a CRC-32. `0xFF` in the version byte means an empty
+slot.
 
 The multi bank is 64 records of
 
@@ -50,25 +51,25 @@ return 0 on an empty slot or a CRC mismatch and leave the outputs untouched.
 
 ## The part block
 
-The part block is 1,145 values. It contains the four operators, the envelopes,
-the LFOs, the filter, the spectral levels, the phase-map controls, the ringmod
-block, the key-follow block, the version 20 fixed/LFO-sync/phase-clock block, the
-version 22 LFO on/off block and the version 23 sync/frequency-envelope/random
-block. The block is mirrored for `.p0` and `.p1`. Five per-part routing parameters
+The part block holds 1,145 values: the four operators, the envelopes, the LFOs,
+the filter, the spectral levels, the phase-map controls, the ringmod block, the
+key-follow block, the version 20 fixed/LFO-sync/phase-clock block, the version
+22 LFO on/off block and the version 23 sync/frequency-envelope/random block. The
+block is mirrored for `.p0` and `.p1`. Five per-part routing parameters
 (channel, low, high, level and delay) live outside the block and are stored in
-the multi record. The manifest has 2,355 parameters: 1,150 `.p0` values, the same
-1,150 `.p1` values and 55 global values. The part block is 1,145 because the five
-routing values are not part of it.
+the multi record. The manifest has 2,355 parameters: 1,150 `.p0` values, the
+same 1,150 `.p1` values and 55 global values. The part block is 1,145 because
+the five routing values are not part of it.
 
-The block is stored in spec order, not manifest order. The parameter index is the
-part-block index for a `.p0` value. The version 20 rows are listed next to their
-controls in the manifest, but `gen_params.py` and `gen_macro_targets.py` append
-them to the end of each part group, so every earlier index keeps its position and
-an old record reads without a remap.
+The block is stored in spec order, not manifest order. The parameter index is
+the part-block index for a `.p0` value. The version 20 rows are listed next to
+their controls in the manifest, but `gen_params.py` and `gen_macro_targets.py`
+append them to the end of each part group, so every earlier index keeps its
+position and an old record reads without a remap.
 
 ## The version chain
 
-`PRESET_VERSION` is 23. The record version byte is the first byte of every part
+`PRESET_VERSION` is 25. The record version byte is the first byte of every part
 record. The migration chain in `PresetStore::migratePartBank` reads the version
 and the record size and applies the steps in order.
 
@@ -90,16 +91,18 @@ and the record size and applies the steps in order.
 | 21 | the two inserted algorithms |
 | 22 | the LFO on/off block |
 | 23 | the sync, frequency-envelope and phase-random block |
+| 24 | the 96 kHz rate conversion; no record length change |
+| 25 | the three new algorithms after 6; old 7 to 11 move to 10 to 14 |
 
-The current part record is 1,145 values. The version 20 step appends 74 defaults:
-four fixed/Hz pairs, 21 LFO sync/division pairs (the amplitude, feedback, freq,
-spectral, phase and pitch LFOs) and 12 phase-clock sync/division pairs. The
-earlier counts are derived by subtracting the appended block sizes from the
-994-value version 19 layout (the current part block is 1,145 values; the new
-version 23 block is 56 of them), so a record without the key-follow block is 991,
-without ringmod 981, without phase 865, without fades 831, and so on. The code
-pins the current count in `preset_smoke` so a future parameter insertion cannot
-silently shift the chain.
+The current part record is 1,145 values. The version 20 step appends 74
+defaults: four fixed/Hz pairs, 21 LFO sync/division pairs (the amplitude,
+feedback, freq, spectral, phase and pitch LFOs) and 12 phase-clock sync/division
+pairs. The earlier counts are derived by subtracting the appended block sizes
+from the 994-value version 19 layout (the current part block is 1,145 values;
+the new version 23 block is 56 of them), so a record without the key-follow
+block is 991, without ringmod 981, without phase 865, without fades 831, and so
+on. The code pins the current count in `preset_smoke` so a future parameter
+insertion cannot silently shift the chain.
 
 The version 21 step does not change the record length. It inserts one algorithm
 after 3 and one after 5, so the post-version-19 algorithms 4 to 9 move to 5, 6,
@@ -109,13 +112,28 @@ The version 22 step appends one on/off default for each LFO: the amplitude,
 feedback, frequency, spectral and phase LFO of each operator and the part pitch
 LFO, 21 values per part. The version 23 step appends the 56 per-part values of
 the new blocks: three CSM-sync values, ten frequency-envelope values and one
-phase-random switch for each operator. Both blocks come after every earlier
-part row and keep their defaults for old records, whose LFOs ran before the
-switches existed. A new part starts with them off, together with the filter,
-pitch, pan, feedback, spectral and phase envelopes; the operator amplitude
-envelope stays active. Both parts start on MIDI channel 1, and every operator
-starts at level 85, with operators 2 to 4 muted and part 2's level at 0. No
-existing index moves.
+phase-random switch for each operator. Both blocks come after every earlier part
+row and keep their defaults for old records, whose LFOs ran before the switches
+existed. A new part starts with them off, together with the filter, pitch, pan,
+feedback, spectral and phase envelopes; the operator amplitude envelope stays
+active. Both parts start on MIDI channel 1, and every operator starts at level
+85, with operators 2 to 4 muted and part 2's level at 0. No existing index
+moves.
+
+The version 24 step does not change the record length. It halves every Q32 LFO
+and phase-clock rate that was present in the old record, because the core moved
+from 48 kHz to 96 kHz. A rate parameter introduced after the record's version
+(the phase-clock and phase-LFO rates arrived in version 16) was never in that
+record: its slot came from the current defaults, so it is left alone. The state
+loader halves its `_rate.p0`/`_rate.p1` children the same way, but it only sees
+the parameters the old state actually contained.
+
+The version 25 step also keeps the record length. It inserts the three new
+algorithms after 6, so a stored algorithm from 7 to 11 gets three added and 0 to
+6 stay where they are. The default all-carrier algorithm moves from 11 to 14,
+but the routing is the same, so the init patch and the engine reference do not
+change. The state loader does the same shift for `algorithm.p0` and
+`algorithm.p1`.
 
 ### The value remaps
 
@@ -126,8 +144,8 @@ two stored values:
 - waveform `11→12`, `12→13`, `13→14` because `half square` was inserted at 11.
 
 Version 21 remaps the algorithm again, after the version 19 step for an older
-record: `4→5`, `5→6`, `6→8`, `7→10`, `8→9` and `9→11`. The waveform values do not
-move again.
+record: `4→5`, `5→6`, `6→8`, `7→10`, `8→9` and `9→11`. The waveform values do
+not move again.
 
 `PresetStore::setInsertionIndices` receives the part-block index of `algorithm`
 and the four `opN_waveform` values from the plugin. The remap runs on the
@@ -138,10 +156,10 @@ The earlier migrations are index remaps:
 
 - version 10: each operator envelope grows from seven to eight values, so each
   later block shifts by one.
-- version 11: the pan block changes from `on, r1..r4, l1..l4, depth` to
-  `on, r1..r3, l1..l3, rel rate, rel level, mode`.
-- version 12: the five offset envelope blocks arrive: the four feedback
-  envelopes and the pitch envelope.
+- version 11: the pan block changes from `on, r1..r4, l1..l4, depth` to `on,
+  r1..r3, l1..l3, rel rate, rel level, mode`.
+- version 12: the five offset envelope blocks arrive: the four feedback envelopes
+  and the pitch envelope.
 - version 13: those five blocks gain `rel rate`, `rel level` and `mode`, so the
   fourth level becomes the release level and the block grows by one.
 - version 14: the filter and spectral envelopes become absolute. Each spectral
@@ -195,8 +213,8 @@ std::array<Multi, 64> baseMultis_;
 ```
 
 `baseParts_` and `baseMultis_` hold the value each slot had when the store
-loaded. A slot is dirty when the local value differs from the base. That is how a
-merge can tell a local edit from a change that arrived on disk.
+loaded. A slot is dirty when the local value differs from the base. That is how
+a merge can tell a local edit from a change that arrived on disk.
 
 `mergeInto(disk)` walks the dirty slots. If the disk slot still equals the local
 base, the local edit is copied to the disk store. If the disk slot changed, the
@@ -234,19 +252,19 @@ The library path is
 
 `getStateInformation` embeds the packed part and multi banks as base64 in the
 project state. The banks are a portable snapshot, not the shared library. A
-project load restores the APVTS, the names, the UI page and the part sources, but
-it does not write the embedded banks to disk. That prevents an old project from
-replacing a newer shared library.
+project load restores the APVTS, the names, the UI page and the part sources,
+but it does not write the embedded banks to disk. That prevents an old project
+from replacing a newer shared library.
 
 `setStateInformation` migrates the older state versions before restoring the
 APVTS:
 
 - cutoff positions are stored raw; version 5 is not converted,
 - version 15 remaps the algorithm and waveform values,
-- version 16 remaps the algorithm values to the 12-algorithm order,
+- version 16 remaps the algorithm values to the 12-algorithm order used then,
 - the `uiPageLayout` property remaps the page index for layouts 2, 3, 4, 5 and 6.
 
-The state version is 17. The `kStateVersion`, `kInsertionStateVersion` and
+The state version is 19. The `kStateVersion`, `kInsertionStateVersion` and
 `kAlgorithmStateVersion` constants are in `PluginProcessor.cpp`.
 
 ## The tests
@@ -260,6 +278,9 @@ The state version is 17. The `kStateVersion`, `kInsertionStateVersion` and
 - the version 18 to 19 value remap,
 - the version 19 to 20 default append,
 - the version 23 sync, frequency-envelope and random-switch append,
+- the version 24 96 kHz rate conversion, including the version 15 phase-rate
+  default,
+- the version 25 algorithm renumber,
 - the version 19 to 21 algorithm remap,
 - the pre-macro multi record,
 - the merge conflicts and the revision,

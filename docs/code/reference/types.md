@@ -11,15 +11,16 @@ field index in `state-fields.md`.
 | `type_p_alpha_state` | typedef | `engine/gen/type_p_alpha_dsp.c:13` | 1 | The generated engine state. One instance per plugin instance. |
 | `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:2071` | 1 |  |
 | `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4430` | 1 |  |
-| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:400` | 1 |  |
-| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:401` | 1 |  |
+| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:404` | 1 |  |
+| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:405` | 1 |  |
 | `synth_midi_ctx` | typedef | `engine/runtime/synth_midi.h:20` | 1 |  |
+| `AliasReport` | struct | `experiment/hires_bench.cpp:406` | 4 |  |
 | `PhaseMapSnapshot` | struct | `plugin/engine/Engine.hpp:15` | 13 | The display view of one per-part phase map. It is a copy of the map pool geometry plus the newest voice's mapped phase, so the UI never reads the engine state directly. |
 | `Engine` | class | `plugin/engine/Engine.hpp:34` | 17 | One generated engine state behind a small C++ interface. There is no JUCE and no audio backend here, because the wrappers are the only place the host touches the generated C API. |
 | `Engine` | class forward declaration | `plugin/engine/MidiBridge.hpp:10` | 0 | The C++ interface over one generated engine state. |
 | `MidiBridge` | class | `plugin/engine/MidiBridge.hpp:14` | 4 | The device MIDI handler for one engine. The sustain state is stored in the context, so each bridge keeps its own pedal state. |
 | `Engine` | class forward declaration | `plugin/engine/RateBridge.hpp:10` | 0 | The C++ interface over one generated engine state. |
-| `RateBridge` | class | `plugin/engine/RateBridge.hpp:15` | 17 | Output-only 128-tap Kaiser-windowed sinc polyphase resampler. The core runs at 48 kHz, whilst the bridge converts to the host rate, and at 48 kHz the processor bypasses it so the core output stays bit-exact there. |
+| `RateBridge` | class | `plugin/engine/RateBridge.hpp:15` | 17 | Output-only 128-tap Kaiser-windowed sinc polyphase resampler. The core runs at 96 kHz, whilst the bridge converts to the host rate, and at 96 kHz the processor bypasses it so the core output stays bit-exact there. |
 | `ChunkNoteSet` | class | `plugin/juce/ChunkNoteSet.h:12` | 3 | Tracks the notes that started in the current control chunk, by MIDI channel and pitch, so a release in the same chunk waits for the chunk to render. Two channels can hold the same pitch without deferring each other's releases. |
 | `ModeButton` | class | `plugin/juce/Pages.cpp:15` | 1 |  |
 | `PartCard` | class | `plugin/juce/Pages.cpp:50` | 10 |  |
@@ -90,18 +91,19 @@ field index in `state-fields.md`.
 | `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 75 | The JUCE editor for the whole panel. |
 | `PartFxSection` | enum | `plugin/juce/PluginEditor.h:36` | 7 |  |
 | `OperatorSection` | enum | `plugin/juce/PluginEditor.h:46` | 16 |  |
-| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1076` | 1 |  |
-| `ScopeRing` | class | `plugin/juce/PluginProcessor.h:23` | 6 | The single-producer/single-consumer scope ring. |
-| `LibrarySaveResult` | struct | `plugin/juce/PluginProcessor.h:40` | 7 | The outcome of a library save. A conflict means another instance wrote the slot first, so the disk version stayed and the local edit is still only in memory. `unreadable` means the file exists but could not be parsed, so nothing was written over it. |
-| `TypePAlphaAudioProcessor` | class | `plugin/juce/PluginProcessor.h:50` | 86 | The JUCE audio processor and the host-facing plugin object. |
-| `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:114` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
-| `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:143` | 2 |  |
+| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1089` | 1 |  |
+| `ScopeRing` | class | `plugin/juce/PluginProcessor.h:27` | 6 | The single-producer/single-consumer scope ring. |
+| `LibrarySaveResult` | struct | `plugin/juce/PluginProcessor.h:44` | 7 | The outcome of a library save. A conflict means another instance wrote the slot first, so the disk version stayed and the local edit is still only in memory. `unreadable` means the file exists but could not be parsed, so nothing was written over it. |
+| `TypePAlphaAudioProcessor` | class | `plugin/juce/PluginProcessor.h:54` | 86 | The JUCE audio processor and the host-facing plugin object. |
+| `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:118` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
+| `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:147` | 2 |  |
 | `TempoTracker` | class | `plugin/juce/TempoTracker.h:16` | 6 | Resolves the effective tempo once per block. The host playhead is first, an incoming MIDI clock is the fallback when the host gives no tempo, and the manual BPM is the last resort. The manual switch forces the manual value, so a DAW that reports a tempo cannot overwrite a deliberate setting. |
-| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:773` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
-| `PresetStore` | class | `plugin/preset/PresetStore.hpp:15` | 61 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
+| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:805` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
+| `PresetStore` | class | `plugin/preset/PresetStore.hpp:15` | 64 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
 | `Part` | struct | `plugin/preset/PresetStore.hpp:23` | 3 | One part record in the preset store. |
 | `Multi` | struct | `plugin/preset/PresetStore.hpp:29` | 10 | One multi-patch record in the preset store. |
 | `Conflict` | struct | `plugin/preset/PresetStore.hpp:87` | 3 | A slot that changed on disk since this instance loaded it. `multi` says which bank, and the name is the local name so the message can quote it. |
+| `RateIndex` | struct | `plugin/preset/PresetStore.hpp:163` | 2 | The part-block indices whose raw value is a Q32 LFO/clock phase increment. Version 24 moves the core to 96 kHz, so an older record's raw rate is halved to keep the same displayed Hz. `minVersion` is the preset version that introduced the parameter: a record older than that only gained the slot from the current defaults, so its value must not be halved a second time. |
 | `WaveTable` | struct | `plugin/tests/additive_bench.cpp:245` | 3 |  |
 | `Spectrum` | struct | `plugin/tests/feedback_bipolar.cpp:85` | 4 |  |
 | `Window` | struct | `plugin/tests/feedback_envelope.cpp:91` | 2 |  |
@@ -117,7 +119,8 @@ field index in `state-fields.md`.
 | `Analysis` | struct | `plugin/tests/phase_map_perceptual_compare.cpp:313` | 7 |  |
 | `Gate` | struct | `plugin/tests/phase_map_perceptual_compare.cpp:734` | 3 |  |
 | `Peak` | struct | `plugin/tests/plugin_stability.cpp:27` | 2 |  |
-| `Measurement` | struct | `plugin/tests/rate_bridge_test.cpp:18` | 3 |  |
+| `Measurement` | struct | `plugin/tests/rate_bridge_test.cpp:19` | 3 |  |
+| `CoreCapture` | struct | `plugin/tests/rate_bridge_test.cpp:127` | 3 |  |
 | `TickResult` | struct | `plugin/tests/spectral_bench.cpp:30` | 3 |  |
 | `BlockResult` | struct | `plugin/tests/spectral_bench.cpp:112` | 3 |  |
 | `ParamDoc` | class | `plugin/tools/gen_params.py:28` | 0 | One generated manifest row. |
@@ -128,7 +131,7 @@ field index in `state-fields.md`.
 | `KnobLookAndFeel` | class | `plugin/ui/Theme.h:53` | 1 |  |
 | `Item` | struct | `plugin/ui/Widgets.cpp:2290` | 2 |  |
 | `Layout` | struct | `plugin/ui/Widgets.cpp:2342` | 6 |  |
-| `RingBox` | struct | `plugin/ui/Widgets.cpp:2367` | 4 |  |
+| `RingBox` | struct | `plugin/ui/Widgets.cpp:2373` | 4 |  |
 | `MacroFeedbackTarget` | class | `plugin/ui/Widgets.h:35` | 2 | A control whose parameter can be a macro destination. The editor asks the processor once per refresh and the control draws the stored value with the effective value beside it while a macro deviates. |
 | `ParamValueLabel` | class | `plugin/ui/Widgets.h:46` | 6 | The value line of a knob. A plain value draws in its stored colour. When a targeted parameter has an effective value, the stored value keeps its unit and the effective value follows in smaller green type without a unit. |
 | `ParamKnob` | class | `plugin/ui/Widgets.h:59` | 31 | A parameter-bound rotary knob with a value line and macro feedback. |
@@ -204,7 +207,7 @@ Fields and enumerators:
 
 ### `p1_fft_cfg`
 
-`typedef` at `engine/hal/p1_math.h:400` through line 400.
+`typedef` at `engine/hal/p1_math.h:404` through line 404.
 
 Fields and enumerators:
 
@@ -212,7 +215,7 @@ Fields and enumerators:
 
 ### `p1_fft_cpx`
 
-`typedef` at `engine/hal/p1_math.h:401` through line 401.
+`typedef` at `engine/hal/p1_math.h:405` through line 405.
 
 Fields and enumerators:
 
@@ -225,6 +228,17 @@ Fields and enumerators:
 Fields and enumerators:
 
 - `struct { void (*note_on)(uint32_t note, uint32_t velocity, uint32_t channel); void (*note_off)(uint32_t note, uint32_t channel); void (*all_off)(void); void (*all_off_ch)(uint32_t channel); int (*s...`
+
+### `AliasReport`
+
+`struct` at `experiment/hires_bench.cpp:406` through line 411.
+
+Fields and enumerators:
+
+- `double alias_db = 0.0;`
+- `double worst_hz = 0.0;`
+- `double signal = 0.0;`
+- `double alias = 0.0;`
 
 ### `PhaseMapSnapshot`
 
@@ -308,7 +322,7 @@ The C++ interface over one generated engine state.
 
 `class` at `plugin/engine/RateBridge.hpp:15` through line 55.
 
-Output-only 128-tap Kaiser-windowed sinc polyphase resampler. The core runs at 48 kHz, whilst the bridge converts to the host rate, and at 48 kHz the processor bypasses it so the core output stays bit-exact there.
+Output-only 128-tap Kaiser-windowed sinc polyphase resampler. The core runs at 96 kHz, whilst the bridge converts to the host rate, and at 96 kHz the processor bypasses it so the core output stays bit-exact there.
 
 Fields and enumerators:
 
@@ -322,7 +336,7 @@ Fields and enumerators:
 - `static constexpr int kTaps = 128;`
 - `static constexpr int kPhases = 1024;`
 - `void renderChunk(Engine& engine, int frames, CoreTapCallback onCore, void* context);`
-- `double hostRate_ = 48000.0;`
+- `double hostRate_ = 96000.0;`
 - `double ratio_ = 1.0;`
 - `int ringSize_ = 0;`
 - `std::vector<int32_t> ring_;`
@@ -1532,12 +1546,12 @@ Methods:
 Fields and enumerators:
 
 - `int selected_ = 4;`
-- `std::array<std::unique_ptr<AlgTile>, 12> tiles_{};`
+- `std::array<std::unique_ptr<AlgTile>, 15> tiles_{};`
 - `juce::Label note_;`
 
 Methods:
 
-- `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 11, selected))`
+- `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 14, selected))`
 - `int selected() const`
 - `void resized() override`
 - `void select(int index)`
@@ -1710,7 +1724,7 @@ Fields and enumerators:
 
 ### `LockRelease`
 
-`struct` at `plugin/juce/PluginProcessor.cpp:1076` through line 1079.
+`struct` at `plugin/juce/PluginProcessor.cpp:1089` through line 1092.
 
 Fields and enumerators:
 
@@ -1722,7 +1736,7 @@ Methods:
 
 ### `ScopeRing`
 
-`class` at `plugin/juce/PluginProcessor.h:23` through line 34.
+`class` at `plugin/juce/PluginProcessor.h:27` through line 38.
 
 The single-producer/single-consumer scope ring.
 
@@ -1737,7 +1751,7 @@ Fields and enumerators:
 
 ### `LibrarySaveResult`
 
-`struct` at `plugin/juce/PluginProcessor.h:40` through line 48.
+`struct` at `plugin/juce/PluginProcessor.h:44` through line 52.
 
 The outcome of a library save. A conflict means another instance wrote the slot first, so the disk version stayed and the local edit is still only in memory. `unreadable` means the file exists but could not be parsed, so nothing was written over it.
 
@@ -1753,7 +1767,7 @@ Fields and enumerators:
 
 ### `TypePAlphaAudioProcessor`
 
-`class` at `plugin/juce/PluginProcessor.h:50` through line 205.
+`class` at `plugin/juce/PluginProcessor.h:54` through line 209.
 
 The JUCE audio processor and the host-facing plugin object.
 
@@ -1830,7 +1844,7 @@ Methods:
 
 ### `MacroFeedback`
 
-`struct` at `plugin/juce/PluginProcessor.h:114` through line 118.
+`struct` at `plugin/juce/PluginProcessor.h:118` through line 122.
 
 What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob.
 
@@ -1842,7 +1856,7 @@ Fields and enumerators:
 
 ### `ScheduledEvent`
 
-`struct` at `plugin/juce/PluginProcessor.h:143` through line 146.
+`struct` at `plugin/juce/PluginProcessor.h:147` through line 150.
 
 Fields and enumerators:
 
@@ -1877,7 +1891,7 @@ Methods:
 
 ### `SpecBlock`
 
-`struct` at `plugin/preset/PresetStore.cpp:773` through line 777.
+`struct` at `plugin/preset/PresetStore.cpp:805` through line 809.
 
 The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth.
 
@@ -1889,7 +1903,7 @@ Fields and enumerators:
 
 ### `PresetStore`
 
-`class` at `plugin/preset/PresetStore.hpp:15` through line 221.
+`class` at `plugin/preset/PresetStore.hpp:15` through line 239.
 
 The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device.
 
@@ -1922,6 +1936,7 @@ Fields and enumerators:
 - `struct Conflict { bool multi = false; int slot = -1; std::string name; };`
 - `std::vector<Conflict> mergeInto(PresetStore& disk);`
 - `void adoptLibrary(const PresetStore& other);`
+- `struct RateIndex { int index = -1; uint8_t minVersion = 0; };`
 - `void markSaved();`
 - `bool hasChanges() const;`
 - `int findFreePartSlot() const;`
@@ -1934,8 +1949,7 @@ Fields and enumerators:
 - `int toVersion14Index(int targetIndex) const;`
 - `int toVersion13Index(int targetIndex) const;`
 - `int toVersion13aIndex(int targetIndex) const;`
-- `bool migratePartBank(const uint8_t* data, uint32_t oldCount, std::vector<uint8_t>& out) const;`
-- ... and 21 more fields.
+- ... and 24 more fields.
 
 Methods:
 
@@ -1949,6 +1963,7 @@ Methods:
 - `void setAbsEnvelopeIndices(int filter, const std::array<int, 4>& spectral)`
 - `void setLfoFadeIndices(const std::array<int, 34>& indices)`
 - `void setInsertionIndices(int algorithm, const std::array<int, 4>& waves)`
+- `void setRateIndices(const std::vector<RateIndex>& indices)`
 - `int currentMulti() const`
 
 ### `Part`
@@ -1993,6 +2008,17 @@ Fields and enumerators:
 - `bool multi = false;`
 - `int slot = -1;`
 - `std::string name;`
+
+### `RateIndex`
+
+`struct` at `plugin/preset/PresetStore.hpp:163` through line 166.
+
+The part-block indices whose raw value is a Q32 LFO/clock phase increment. Version 24 moves the core to 96 kHz, so an older record's raw rate is halved to keep the same displayed Hz. `minVersion` is the preset version that introduced the parameter: a record older than that only gained the slot from the current defaults, so its value must not be halved a second time.
+
+Fields and enumerators:
+
+- `int index = -1;`
+- `uint8_t minVersion = 0;`
 
 ### `WaveTable`
 
@@ -2207,13 +2233,23 @@ Fields and enumerators:
 
 ### `Measurement`
 
-`struct` at `plugin/tests/rate_bridge_test.cpp:18` through line 22.
+`struct` at `plugin/tests/rate_bridge_test.cpp:19` through line 23.
 
 Fields and enumerators:
 
 - `std::vector<float> left;`
 - `std::vector<float> right;`
 - `int latency = 0;`
+
+### `CoreCapture`
+
+`struct` at `plugin/tests/rate_bridge_test.cpp:127` through line 131.
+
+Fields and enumerators:
+
+- `p1::Engine* reference = nullptr;`
+- `p1::RateBridge* bridge = nullptr;`
+- `std::vector<int32_t> chunk;`
 
 ### `TickResult`
 
@@ -2306,7 +2342,7 @@ Fields and enumerators:
 
 ### `RingBox`
 
-`struct` at `plugin/ui/Widgets.cpp:2367` through line 2372.
+`struct` at `plugin/ui/Widgets.cpp:2373` through line 2378.
 
 Fields and enumerators:
 

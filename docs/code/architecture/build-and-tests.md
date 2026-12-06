@@ -1,15 +1,15 @@
 # Build and tests
 
-The public build uses CMake and Ninja. The engine is generated C, the host is
-JUCE and the UI is JUCE. The local `.dev` generator is optional for a fresh
-clone because the generated files are checked in.
+The public build uses CMake and Ninja. The engine is generated C; the host and
+the UI are JUCE. A fresh clone does not need the local `.dev` generator, because
+the generated files are checked in.
 
 ## The build graph
 
 The root `CMakeLists.txt` adds `plugin/`. `plugin/CMakeLists.txt` compiles the
 engine as C and the tests as C++. `plugin/juce/CMakeLists.txt` adds the JUCE
-targets: VST3, CLAP and standalone, plus AU on macOS. The generated headers are written into the
-build directory:
+targets: VST3, CLAP and standalone, plus AU on macOS. The generated headers land
+in the build directory:
 
 | Generated file | Generator | Consumer |
 | --- | --- | --- |
@@ -26,14 +26,14 @@ build directory:
 
 The checked-in generated engine is in `engine/gen`. The local generator is
 `.dev/`, which is ignored by git. A fresh clone builds from the checked-in
-`engine/gen`. A maintainer who changes a node or the graph runs
+`engine/gen`. If you change a node or the graph, run
 
 ```sh
 python .dev/generate.py
 python tools/gen_wavetable.py
 ```
 
-and commits the changed `engine/gen` files.
+and commit the changed `engine/gen` files.
 
 ## Configure and build
 
@@ -81,9 +81,9 @@ Xvfb, so the editor snapshot test and the validators can run inside it.
 
 ## The tests
 
-The CTest ladder has two layers. The portable engine and host tests are 20 on
-Windows and 21 on Linux, because the snapshot diff is registered only on Linux.
-The test targets are:
+On Linux the full local set registers 24 tests. The release set drops the two
+editor snapshot tests and runs the other 22; the ASAN/UBSAN job passes 22/22
+against that set. The test targets are:
 
 | Test | Source | What it proves |
 | --- | --- | --- |
@@ -98,14 +98,16 @@ The test targets are:
 | `lfo_fades` | `plugin/tests/lfo_fades.cpp` | the rate and depth fades, the shared time scale and the phase reset |
 | `filter_envelope` | `plugin/tests/filter_envelope.cpp` | the filter envelope rates, the absolute levels and the slowest rate |
 | `envelope_stages` | `plugin/tests/envelope_stages.cpp` | flat stages, the morph rates and the gated release |
+| `beta4_engine` | `plugin/tests/beta4_engine.cpp` | the per-operator CSM sync, the frequency envelope and the loop3/through-release modes |
 | `phase_map` | `plugin/tests/phase_map.cpp` | the phase-map geometry, locks, flips, reorder, drift, key and velocity follow, the protected mask and the CPU ratio |
 | `voice_alloc` | `plugin/tests/voice_alloc.cpp` | poly stealing, mono priority, two parts and the release tail |
 | `wavetable` | `plugin/tests/wavetable.cpp` | the 14-wave table, the analysis table, the base offsets and the checksums |
 | `filter_law` | `plugin/tests/filter_law.cpp` | the 20 kHz cutoff position law and the filter coefficients |
 | `spectral` | `plugin/tests/spectral.cpp` | the additive bank, the a/b morph, the envelope, the LFO and the range |
-| `rate_bridge` | `plugin/tests/rate_bridge_test.cpp` | the 48 kHz bypass, the ratios, the latency, the image rejection and the high-rate path |
+| `rate_bridge` | `plugin/tests/rate_bridge_test.cpp` | the 96 kHz bypass, the ratios, the latency, the image rejection, the chunked process history and the high-rate path |
 | `preset_smoke` | `plugin/tests/preset_smoke.cpp` | the record layout, every migration, the merge, the library and the conflict rules |
 | `plugin_smoke` | `plugin/tests/plugin_smoke.cpp` | the APVTS, the host state, the MIDI routing, the chunk notes, the macros, the ringmod and the library |
+| `library_concurrency` | `plugin/tests/library_concurrency.py` | two separate processes save the same library and keep both sets of slots |
 | `plugin_stability` | `plugin/tests/plugin_stability.cpp` | the processor survives repeated prepare, process, state save and state load |
 | `plugin_editor_snapshot` | `plugin/tests/editor_snapshot.cpp` | renders every page and dialog |
 | `plugin_editor_snapshot_diff` | the same renderer | compares the 32 images with the Linux goldens |
@@ -158,21 +160,21 @@ before a clean update when the set changed.
 
 ## Release
 
-`.github/workflows/release.yml` builds the Linux x86_64 and aarch64 packages, the
-Windows baseline and modern AVX2 packages, the macOS universal baseline package
-and the macOS universal modern package. It validates the macOS plugins with
-pluginval and clap-validator, packages the licences and uploads every zip to the
-GitHub release. The release job also attaches the source archive.
+`.github/workflows/release.yml` builds the Linux x86_64 and aarch64 packages,
+the Windows baseline and modern AVX2 packages, the macOS universal baseline
+package and the macOS universal modern package. It validates the macOS plugins
+with pluginval and clap-validator, packages the licences and uploads every zip
+to the GitHub release. The release job also attaches the source archive.
 
-The Windows package contains the VST3 bundle, the CLAP, the standalone, `LICENSE`,
-`LICENSING.md` and `licences/`. The macOS package contains the VST3, CLAP,
-standalone app and the same licence files. The Linux package contains the VST3,
-CLAP and standalone.
+The Windows package contains the VST3 bundle, the CLAP, the standalone,
+`LICENSE`, `LICENSING.md` and `licences/`. The macOS package contains the VST3,
+CLAP, standalone app and the same licence files. The Linux package contains the
+VST3, CLAP and standalone.
 
 ## Adding a parameter
 
-A parameter needs a manifest entry in `synth/patch.json`, a target node input and
-a parameter spec in the node. Then:
+A parameter needs a manifest entry in `synth/patch.json`, a target node input
+and a parameter spec in the node. Then:
 
 1. Run `python .dev/generate.py` if a node changed.
 2. Run the build so `Params.h` and `Engine.cpp` see the new id.
@@ -193,10 +195,10 @@ through `.dev/umetate/_tables.py`, and the macro carrier mask follows from the
 routing table. The generated engine, the parameter table and the macro target
 table all change together.
 
-A new waveform starts in `tools/gen_wavetable.py`, then the oscillator range, the
-wave name list, the spectral mode index and the preset migration. The half square
-was added this way at index 11, which shifted square, saw and spectrum to 12, 13
-and 14.
+A new waveform starts in `tools/gen_wavetable.py`, then the oscillator range,
+the wave name list, the spectral mode index and the preset migration. The half
+square was added this way at index 11, which shifted square, saw and spectrum to
+12, 13 and 14.
 
 ## The code documentation generator
 
@@ -210,5 +212,5 @@ python tools/gen_code_docs.py
 
 It writes the file, type, function, symbol, state-field, parameter, render-walk
 and test indexes. The hand-written chapters are separate and are edited by hand.
-Run the generator after a symbol change and commit the regenerated pages with the
-code.
+Run the generator after a symbol change and commit the regenerated pages with
+the code.

@@ -16,10 +16,10 @@
 namespace {
 
 constexpr double kPi = 3.14159265358979323846;
-constexpr double kSampleRate = 48000.0;
+constexpr double kSampleRate = 96000.0;
 constexpr double kFundamental = 261.6255653005986; /* note 60 */
-constexpr int kSamples = 16384;
-constexpr int kWindow = 2048;
+constexpr int kSamples = 32768;
+constexpr int kWindow = 4096;
 
 int failures = 0;
 
@@ -54,7 +54,7 @@ bool setup(p1::Engine& engine, int32_t feedback, int32_t envL1, int32_t envR1,
            int32_t on)
 {
     bool ok = true;
-    ok &= set_param(engine, "algorithm.p0", 11);
+    ok &= set_param(engine, "algorithm.p0", 14);
     ok &= set_param(engine, "op1_waveform.p0", 0);
     ok &= set_param(engine, "op1_ratio.p0", 65536);
     ok &= set_param(engine, "op1_detune.p0", 0);

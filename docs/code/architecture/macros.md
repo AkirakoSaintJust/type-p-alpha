@@ -57,7 +57,8 @@ inline double macroOffset(double macro, int range)
 ```
 
 A macro at 100 with a range of 100 moves the whole span. A macro at 50 with a
-range of 50 moves a quarter. The destination is clamped in the normalised domain:
+range of 50 moves a quarter. The destination is clamped in the normalised
+domain:
 
 ```cpp
 inline double macroTargetNormalised(double base, double offset)
@@ -81,8 +82,8 @@ musical rather than a raw Q32 phase delta.
 ## The processor pass
 
 `syncMacros` runs after `syncParams` on every control block. It computes the six
-effective values. If every macro is zero and no macro was applied on the previous
-block, it returns early. That keeps the no-macro path bit-exact and cheap.
+effective values and returns early when every macro is zero and none was applied
+on the previous block, which keeps the no-macro path bit-exact and cheap.
 
 It then clears the per-member offset vector and walks the 18 target slots. For
 each slot it resolves the target row, the part, the algorithm and the mask. It
@@ -122,24 +123,25 @@ side by side.
 
 - `kTargets` with the 58 row names and sections,
 - `kTargetRole`, `kTargetPart`, `kTargetMemberOffsets`, `kTargetMemberPool`,
-- `kCarrierMasks[12][4]`,
+- `kCarrierMasks[15][4]`,
 - `isEnvRateMember`, `isLfoRateMember`, `isLfoDepthMember`,
 - the member enum ids.
 
-The carrier masks come from the routing table, so adding an algorithm updates the
-macro role logic automatically. The generator reads the routing table's 240
-values and derives the carrier mask for each of the 12 algorithms from row 4.
+The carrier masks come from the routing table, so adding an algorithm updates
+the macro role logic automatically. The generator reads the routing table's 300
+values and derives the carrier mask for each of the 15 algorithms from row 4.
 
 The member pool is the union of every member any algorithm can select. The
 runtime filters it with the current mask. That keeps the table algorithm
-independent and lets the editor draw the right members for the current algorithm.
+independent and lets the editor draw the right members for the current
+algorithm.
 
 ## The engine-side velocity source
 
 `engine/runtime/macro_apply.h` is the per-voice part of the macro layer. The
 plugin writes the knob, the CC, the wheel and the non-velocity offsets at part
-level. The velocity source needs each voice's own velocity, which only the engine
-has. The helper is
+level. The velocity source needs each voice's own velocity, which only the
+engine has. The helper is
 
 ```c
 p1_macro_velocity_role_offset(state, part, voice, op, span,
@@ -178,8 +180,8 @@ macro at rest, has no effective value and draws the stored value only.
 ## The tests
 
 `plugin_smoke` checks the macro target table, the generated member enum, the
-carrier and modulator rows, the source law, the destination clamp, the
-at-rest bit-exact render, the CC, wheel and velocity sources, the feedback,
-envelope rate and LFO rate targets, the morph target and the phase-map row. The
-`engine_parity` test checks the C carrier-match helper. `preset_smoke` checks the
-54-value macro block in the multi record.
+carrier and modulator rows, the source law, the destination clamp, the at-rest
+bit-exact render, the CC, wheel and velocity sources, the feedback, envelope
+rate and LFO rate targets, the morph target and the phase-map row. The
+`engine_parity` test checks the C carrier-match helper. `preset_smoke` checks
+the 54-value macro block in the multi record.
