@@ -18,10 +18,10 @@ This is the "two sources, two destinations" layout: either source can brighten
 either carrier, which makes the pair move together without a shared stack.
 
 ```text
-O1 ──┬──► O2 ──► out
-     └──► O4 ──► out
-O3 ──┬──► O2
-     └──► O4
+  O1   O3        modulators
+   │╲  │╲
+   ▼ ▼ ▼ ▼
+  O2   O4        carriers
 ```
 
 **Algorithm 8** — O1 feeds O2, while O3 feeds both O2 and O4. O2 and O4 are the
@@ -29,9 +29,10 @@ carriers. The asymmetry is the point: O1 only colours O2, and O3 colours the
 whole pair, so the two carriers can drift apart with one shared modulator.
 
 ```text
-O1 ──────► O2 ──► out
-O3 ──┬──► O2
-     └──► O4 ──► out
+  O1   O3        modulators
+   │   │╲
+   ▼   ▼ ▼
+  O2   O4        carriers
 ```
 
 **Algorithm 9** — O1 feeds O3, O3 feeds O2, and O2 and O4 are the carriers. O4
@@ -39,8 +40,10 @@ is left alone. This is a short chain into one carrier with a free second voice,
 useful when you want a moving timbre on one side and a clean tone on the other.
 
 ```text
-O1 ────► O3 ────► O2 ──► out
-                 O4 ──► out
+  O1 ──► O3     modulators
+          │
+          ▼
+  O2     O4     carriers
 ```
 
 ## The full set

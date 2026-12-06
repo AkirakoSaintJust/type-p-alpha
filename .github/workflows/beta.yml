@@ -465,6 +465,10 @@ jobs:
             - **9** runs O1 into O3 and O3 into O2, leaving O4 free. It is a
               short chain into one carrier with a clean second voice.
 
+            The three new tiles draw the carriers on the bottom row and the
+            modulators above them, so they read the same way as the older
+            diagrams.
+
             The all-carrier default is now 14. It is the same wiring as the old
             11, so the init patch and the engine reference sound the same. Old
             presets and projects shift a stored 7 to 11 by three on load

@@ -2355,12 +2355,12 @@ void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algo
         {{24, 78, 132, 78}, {10, 10, 10, 66}, {{0, 3}, {1, 3}, {2, 3}, {0, 0}}, 3, {3, 0, 0, 0}, 1},
         {{32, 32, 108, 108}, {10, 50, 10, 50}, {{0, 1}, {2, 3}, {0, 0}, {0, 0}}, 2, {1, 3, 0, 0}, 2},
         {{78, 28, 78, 128}, {10, 86, 48, 86}, {{0, 2}, {2, 1}, {2, 3}, {0, 0}}, 3, {1, 3, 0, 0}, 2},
-        /* 7: O1/O3 -> O2 and O4 */
-        {{20, 116, 20, 116}, {8, 8, 66, 66}, {{0, 1}, {0, 3}, {2, 1}, {2, 3}}, 4, {1, 3, 0, 0}, 2},
-        /* 8: O1 -> O2; O3 -> O2 and O4 */
-        {{20, 116, 20, 116}, {8, 8, 66, 66}, {{0, 1}, {2, 1}, {2, 3}, {0, 0}}, 3, {1, 3, 0, 0}, 2},
-        /* 9: O1 -> O3; O3 -> O2 */
-        {{20, 116, 20, 116}, {8, 8, 66, 66}, {{0, 2}, {2, 1}, {0, 0}, {0, 0}}, 2, {1, 3, 0, 0}, 2},
+        /* 7: O1/O3 -> O2 and O4, carriers on the bottom row */
+        {{32, 32, 108, 108}, {10, 50, 10, 50}, {{0, 1}, {0, 3}, {2, 1}, {2, 3}}, 4, {1, 3, 0, 0}, 2},
+        /* 8: O1 -> O2; O3 -> O2 and O4, carriers on the bottom row */
+        {{32, 32, 108, 108}, {10, 50, 10, 50}, {{0, 1}, {2, 1}, {2, 3}, {0, 0}}, 3, {1, 3, 0, 0}, 2},
+        /* 9: O1 -> O3; O3 -> O2, carriers on the bottom row */
+        {{32, 32, 108, 108}, {10, 50, 10, 50}, {{0, 2}, {2, 1}, {0, 0}, {0, 0}}, 2, {1, 3, 0, 0}, 2},
         {{28, 62, 96, 136}, {10, 58, 10, 58}, {{0, 1}, {2, 1}, {0, 0}, {0, 0}}, 2, {1, 3, 0, 0}, 2},
         {{80, 10, 80, 150}, {8, 58, 58, 58}, {{0, 1}, {0, 2}, {0, 3}, {0, 0}}, 3, {1, 2, 3, 0}, 3},
         {{57, 24, 90, 156}, {8, 58, 58, 58}, {{0, 1}, {0, 2}, {0, 0}, {0, 0}}, 2, {1, 2, 3, 0}, 3},
@@ -2437,8 +2437,16 @@ void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algo
             else if (from == 2 && to == 3)
                 tipX += 5.0f;
         }
-        const auto p1 = point(layout.x[from] + opw * 0.5f, layout.y[from] + oph);
-        const auto p2 = point(tipX, layout.y[to]);
+        const bool horizontal =
+            std::abs(layout.y[from] - layout.y[to]) < 1.0f &&
+            layout.x[from] < layout.x[to];
+        const auto p1 =
+            horizontal
+                ? point(layout.x[from] + opw, layout.y[from] + oph * 0.5f)
+                : point(layout.x[from] + opw * 0.5f, layout.y[from] + oph);
+        const auto p2 = horizontal
+                            ? point(layout.x[to], layout.y[to] + oph * 0.5f)
+                            : point(tipX, layout.y[to]);
         g.setColour(colour(0xff666666));
         g.drawLine({p1, p2}, 1.2f * scale);
         const auto angle = std::atan2(p2.y - p1.y, p2.x - p1.x);
