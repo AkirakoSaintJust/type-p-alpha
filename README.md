@@ -50,9 +50,7 @@ path to the plugin.
 ## Current synth architecture
 
 **Type P.α** gives you 24 voices, split across two parts of four operators each.
-Fifteen algorithms decide how those four operators are wired together, and the
-picker lays them out as three rows of five. Algorithms 7–9 are the new ones; the
-old 7–11 became 10–14. Each operator has:
+Fifteen algorithms decide how those four operators are wired together.
 
 - The usual output level, frequency ratio and detune controls.
 - Bipolar phase modulation feedback, with a dedicated LFO and envelope.
@@ -69,7 +67,7 @@ old 7–11 became 10–14. Each operator has:
   arrive after the note starts.
 - Phaseshaping for PWM and phase distortion.
 - Stochastic phaseshaping inspired by Xenakis.
-- Yamaha CSM-style oscillator sync.
+- Yamaha CSM-style oscillator sync (special thanks to GENATARI for the OPN2 CSM tutorial!)
 
 Each part has:
 
@@ -132,11 +130,12 @@ I haven't designed a listening test.
 
 ## Potential things I'm considering
 
-1. A sustain stage on the LFO rate and depth fades?
+1. A sustain and a release stage for the LFO rate and depth fades?
 2. Documentation and graphic design. The panel is mostly okay, but I'd like to work
-   on the wordmark, a nicely designed and genuinely human-written manual, and
+   on the wordmark, a nicely designed and human-written manual, and
    complementary materials such as posters and web graphics. And refine the panel,
    obviously.
+3. Optimisation? The 96kHz core works fine on my machine, but it is CPU-heavy.
 
 ## Done
 
@@ -193,16 +192,16 @@ I haven't designed a listening test.
 18. More envelope loop modes, and refining the rate behaviour so that flat stages
     aren't skipped.
 19. Three more algorithms (7–9) and the old 7–11 renumbered to 10–14, with the
-    picker laid out as three rows of five; preset 25 and state 19 shift the old
+    picker laid out as three rows of five. Preset 25 and state 19 shift the old
     algorithm values on load. See [the algorithm
     page](docs/code/architecture/algorithms.md).
 
 ## Empyrical stuff I'd like to try
 
 1. Replicating DX7 patches to find the limitations of Type P.α's architecture in
-   comparison to 6-op architectures.
+   comparison to 6-op architectures. For the record, if you use both parts, only 5 algorithms out of the DX7's 32 aren't possible on Type P.alpha, but of course the phase modulation index is different.
 2. Having other people try the synth and provide feedback on UX and sound.
-3. Trying wild PM techniques from chiptune composers like blobnote.
+3. Trying wild PM techniques from chiptune composers like blobnote and GENATARI.
 4. Making more spectral patches and finding which other K5-style editing tools
    might be worth adding.
 5. Documenting the pseudo-virtual analogue experience.
