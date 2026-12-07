@@ -281,6 +281,11 @@ target_include_directories(engine_bench PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/engine")
 add_dependencies(engine_bench p1_params)
 
+if(P1_LTO)
+    set_property(TARGET p1_engine PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+    set_property(TARGET engine_bench PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+endif()
+
 add_executable(additive_bench tests/additive_bench.cpp)
 target_link_libraries(additive_bench PRIVATE p1_engine)
 target_include_directories(additive_bench PRIVATE "${P1_GENERATED_DIR}")

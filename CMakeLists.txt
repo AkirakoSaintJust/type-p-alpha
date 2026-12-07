@@ -10,6 +10,8 @@ if(P1_SANITIZERS)
     add_compile_options(-fsanitize=${P1_SANITIZERS} -fno-omit-frame-pointer)
     add_link_options(-fsanitize=${P1_SANITIZERS})
 endif()
+set(P1_LTO OFF CACHE BOOL
+    "Enable interprocedural optimisation for the engine and benches")
 set(P1_MODERN OFF CACHE BOOL
     "Build with the modern CPU instruction set (AVX2 or the arm64 tune)")
 if(P1_MODERN)

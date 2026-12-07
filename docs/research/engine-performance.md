@@ -80,6 +80,23 @@ work even when three operators are silent.
    blocks SIMD across voices. A sample-outer, 8-voice AVX2 layout is the largest
    possible win and the largest rewrite.
 
+## LTO experiment
+
+`P1_LTO=ON` adds interprocedural optimisation to `p1_engine` and the bench.
+With `P1_MODERN=ON`:
+
+| Case | Mean | % realtime |
+| --- | ---: | ---: |
+| Four operators | 79.5 us | 11.9% |
+| One carrier | 75.9 us | 11.4% |
+| All muted | 81.0 us | 12.2% |
+| Spectral four ops | 103.8 us | 15.6% |
+| Bridge 192 kHz | 426 us/block | 16.0% |
+
+That is roughly 3–4% off the core cases and keeps the output semantics
+unchanged. The gain is real but modest; it should be combined with a structural
+change rather than presented as the main fix.
+
 ## Proposed branches
 
 Create these from `experiment/engine-performance`, one experiment each:
