@@ -80,6 +80,23 @@ work even when three operators are silent.
    blocks SIMD across voices. A sample-outer, 8-voice AVX2 layout is the largest
    possible win and the largest rewrite.
 
+## Silent release-tail experiment
+
+A released voice whose four amp envelopes are zero, with no pending note or
+steal fade, cannot sound again before it is reused. The experiment skips its
+audio path while the release countdown finishes:
+
+| Case | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Release tail | 82.4 us | 28.0 us | −66% |
+| Four operators | 79.0 us | 79.0 us | unchanged |
+| One carrier | 75.5 us | 75.5 us | unchanged |
+
+Full release suite: **24/24 passed**, including `voice_alloc`, the editor
+snapshots and the audio tests. This is the first safe candidate: it does not
+touch a sound that can still be heard, and note-on resets the voice before it
+can produce audio again.
+
 ## Proposed branches
 
 Create these from `experiment/engine-performance`, one experiment each:
