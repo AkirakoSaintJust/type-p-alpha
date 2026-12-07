@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* A separate process for the library concurrency test. It loads the shared
- * library, saves one part, waits briefly so two workers reach the save together,
- * then runs the real read-merge-write transaction. `--verify` reloads the file
- * and checks that every named part survived. */
+ * library, saves one part, signals a file barrier so both workers have loaded
+ * the same revision, then runs the real read-merge-write transaction. `--verify`
+ * reloads the file and checks that every named part survived. */
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -43,7 +43,24 @@ int main(int argc, char** argv)
         static_cast<std::size_t>(kP1PartParamCount), 0);
     if (!processor.presets().savePart(slot, mode.toStdString(), params))
         return 3;
-    std::this_thread::sleep_for(std::chrono::milliseconds(25));
+    if (argc >= 5) {
+        const juce::File barrier{juce::String(argv[4])};
+        barrier.createDirectory();
+        const juce::File ready =
+            barrier.getChildFile(juce::String("ready-") + mode);
+        if (!ready.replaceWithText("ready"))
+            return 5;
+        const juce::File go = barrier.getChildFile("go");
+        const auto deadline = std::chrono::steady_clock::now() +
+                              std::chrono::seconds(30);
+        while (!go.existsAsFile() &&
+               std::chrono::steady_clock::now() < deadline)
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        if (!go.existsAsFile())
+            return 6;
+    } else {
+        std::this_thread::sleep_for(std::chrono::milliseconds(25));
+    }
     const auto result = processor.saveLibrary();
     return result.written ? 0 : 4;
 }
