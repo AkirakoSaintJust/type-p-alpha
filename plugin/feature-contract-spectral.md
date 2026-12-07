@@ -12,9 +12,10 @@
   [`../design/juce.md`](../design/juce.md).
 - **Owner / date:** P1Onken, 2026-11-13.
 - **Disposition:** complete for the engine and the seven-tab editor pages. Each
-  row loads a wave analysis through its `load spectrum template...` button, the
-  wave select is the only mode switch, and the morph envelope switch or a morph
-  LFO depth moved away from zero also selects `spectrum`. The cold commit and the
+  row loads a wave analysis through its `load spectrum template...` button, and
+  the menu lists all fourteen analysed waves, including saw. The wave select is
+  the only mode switch, and the morph envelope switch or a morph LFO depth moved
+  away from zero also selects `spectrum`. The cold commit and the
   crossfade direction are in, with the schedule bench in
   `plugin/tests/spectral_bench.cpp`, and the Linux snapshot goldens were
   regenerated for the 64-bar bands, the new header and toolbar text, the envelope
@@ -40,14 +41,19 @@
   the live or dead mask for both the springs and the freehand editor, and it is
   editor state, so it adds no manifest parameters. The freehand editor refuses a
   bar outside the window, group or mask. `tilt` ramps its gain across the selected
-  group, mask and window from the first selected harmonic to the last: the start
-  sits at `1 - amount` and the end at `1 + amount`, so a window in one half still
-  tilts across its own range instead of pivoting on the whole 64-bar display. A
+  group, mask and window from the first selected harmonic to the last. A positive
+  amount attenuates from the first harmonic toward the last; a negative amount
+  attenuates from the last harmonic back toward the first. The opposite edge stays
+  at unity, so the next harmonic in is reduced less than the anchor. A window in
+  one half still tilts across its own range instead of pivoting on the whole
+  64-bar display. A
   template load does not change the waveform, whilst the wave select, a spectrum
   paste, or the morph envelope switch or a morph LFO depth moved away from zero
   selects `spectrum`. The mode switch crossfades over 10 ms, a silent part commits
   a new spectrum at once so its next note starts on the new table, and an audible
-  part ramps from the old table to the new one. The mod display reads the morph
+  part ramps from the old table to the new one. The tick is guarded by the
+  control-block serial rather than voice 0, so any active voice advances the bank.
+  The mod display reads the morph
   the newest rendering voice wrote, so its waveform and cursor follow the envelope
   and the LFO without jumping between chord voices.
 - **Failure mode:** the additive table clips, the morph leaks between voices, a

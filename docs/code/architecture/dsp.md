@@ -226,8 +226,10 @@ spectrum is generated into the shadow table. If the part has been read since the
 last tick, the new table crossfades over 256 units at 17 per tick, about 15
 control ticks or 10 ms. If the part has not been read, the shadow is copied
 straight into place, so a cold operator has the new spectrum before its next
-note. The read path sets the `USED` flag on every sample, and `p1_spectral_read`
-blends the a and b tables with the per-voice morph.
+note. The bank stores the control-block serial that last ran the tick, so any
+active voice advances it; the update no longer depends on voice 0 being
+allocated. The read path sets the `USED` flag on every sample, and
+`p1_spectral_read` blends the a and b tables with the per-voice morph.
 
 The morph is `p1_spectral_clamp99(position + lfo)`. The position is the morph
 knob or the absolute morph envelope. The LFO is already in panel units. The

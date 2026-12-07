@@ -110,8 +110,10 @@ public:
     void togglePartMute(int part, bool muted);
     void savePartToSlot(int part, int slot);
     void loadPartFromSlot(int part, int slot);
+    void deletePartFromSlot(int slot);
     void savePatchToSlot(int slot, int mode = 0);
     void loadPatchFromSlot(int slot);
+    void deleteMultiFromSlot(int slot);
     void showConfirm(const juce::String& message, std::function<void()> onConfirm,
                      const juce::String& title = "confirm save",
                      const juce::String& confirm = "save");

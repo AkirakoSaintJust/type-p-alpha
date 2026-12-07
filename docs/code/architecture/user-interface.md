@@ -299,7 +299,8 @@ select, the group select, the mask switch, the selection window, the `norm`, `to
 b` or `to a` buttons, copy and paste, and the `load spectrum template...`
 button. The bars support a freehand drag, a spring/tilt/formant gesture and a
 group edit. The selection window, group and live/dead mask all gate the freehand
-drag; `tilt` ramps across the first selected harmonic to the last. The analysis
+drag; `tilt` attenuates from the first selected harmonic for a positive amount,
+and from the last for a negative one, leaving the opposite edge at unity. The analysis
 uses `analyseWaveTable` from `plugin/ui/SpectrumAnalysis.cpp`, which reads the
 mip-0 wavetable and returns 64 harmonic magnitudes.
 
@@ -336,11 +337,15 @@ title, a close cross and a row of buttons. The dialog body is any
 32px for each extra row. A second constructor takes a caller-laid-out footer,
 which the library browsers use. The dialog is centred in the canvas.
 
-The single-part library footer has four button columns: init part 1/2, rename
-part 1/2, load part 1/2 and save part 1/2. Import library and export library sit
-at the bottom left and cancel at the bottom right. The multi-patch footer uses
-one row of init multi, rename multi, load multi and save multi above the same
-bottom row.
+The single-part library footer has five button columns: init part 1/2, rename
+part 1/2, load part 1/2, save part 1/2 and delete part. Import library and
+export library sit at the bottom left and cancel at the bottom right. The
+multi-patch footer uses one row of init multi, rename multi, load multi, save
+multi and delete multi above the same bottom row. Both delete actions remove the
+selected library slot after a confirmation naming the slot and the part or
+patch, and the change goes through the same read-merge-write save as an edit.
+Deleting a part also deletes the multi-patches that refer to it, because a patch
+may not point at an empty part slot.
 
 The editor uses dialogs for:
 
@@ -368,8 +373,9 @@ The editor keeps four clipboards:
 
 A section copy reads the parameter ids from `sectionParamIDs` and stores their
 current values. A paste writes them back through `setParam`. The spectrum paste
-also forces the waveform to 14 so the pasted levels are audible. The whole part
-copy includes the part parameters and the five routing values.
+also forces the waveform to 14 so the pasted levels are audible, and a spectrum
+copied from a can be pasted into b or the other way round. The whole part copy
+includes the part parameters and the five routing values.
 
 ## Refresh and redraw
 

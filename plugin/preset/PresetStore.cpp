@@ -297,6 +297,47 @@ bool PresetStore::savePart(int slot, const std::string& name,
     return true;
 }
 
+std::vector<int> PresetStore::multiSlotsUsingPart(int partSlot) const
+{
+    std::vector<int> out;
+    if (partSlot < 0 || partSlot >= kPartSlots)
+        return out;
+    const auto wanted = static_cast<uint8_t>(partSlot);
+    for (int slot = 0; slot < kMultiSlots; ++slot) {
+        if (!multiUsed(slot))
+            continue;
+        const auto& slots = multis_[static_cast<std::size_t>(slot)].partSlot;
+        if (std::find(slots.begin(), slots.end(), wanted) != slots.end())
+            out.push_back(slot);
+    }
+    return out;
+}
+
+bool PresetStore::deletePart(int slot)
+{
+    if (slot < 0 || slot >= kPartSlots)
+        return false;
+    auto& part = parts_[static_cast<std::size_t>(slot)];
+    if (!part.used)
+        return false;
+    const auto dependentMultis = multiSlotsUsingPart(slot);
+    if (!dirtyParts_[static_cast<std::size_t>(slot)]) {
+        baseParts_[static_cast<std::size_t>(slot)] = part;
+        dirtyParts_[static_cast<std::size_t>(slot)] = true;
+    }
+    part = Part{};
+    part.params = defaults_;
+    for (int source = 0; source < partCount_; ++source) {
+        if (partSource_[static_cast<std::size_t>(source)] == slot)
+            partSource_[static_cast<std::size_t>(source)] = -1;
+    }
+    /* A multi-patch may not point at an empty part, so remove the patches that
+     * used this slot as well. */
+    for (int multi : dependentMultis)
+        deleteMulti(multi);
+    return true;
+}
+
 bool PresetStore::loadPart(int slot, std::string& name,
                            std::vector<int32_t>& params) const
 {
@@ -360,6 +401,29 @@ bool PresetStore::saveMulti(int slot, const std::string& name,
     multi.high = high;
     multi.macro = macro;
     multi.macroNames = macroNames;
+    return true;
+}
+
+bool PresetStore::deleteMulti(int slot)
+{
+    if (slot < 0 || slot >= kMultiSlots)
+        return false;
+    auto& multi = multis_[static_cast<std::size_t>(slot)];
+    if (!multi.used)
+        return false;
+    if (!dirtyMultis_[static_cast<std::size_t>(slot)]) {
+        baseMultis_[static_cast<std::size_t>(slot)] = multi;
+        dirtyMultis_[static_cast<std::size_t>(slot)] = true;
+    }
+    multi = Multi{};
+    multi.partSlot.assign(static_cast<std::size_t>(partCount_), 0xFF);
+    multi.level.assign(static_cast<std::size_t>(partCount_), 0);
+    multi.delay.assign(static_cast<std::size_t>(partCount_), 0);
+    multi.channel.assign(static_cast<std::size_t>(partCount_), 0);
+    multi.low.assign(static_cast<std::size_t>(partCount_), 0);
+    multi.high.assign(static_cast<std::size_t>(partCount_), 127);
+    if (currentMulti_ == slot)
+        currentMulti_ = -1;
     return true;
 }
 

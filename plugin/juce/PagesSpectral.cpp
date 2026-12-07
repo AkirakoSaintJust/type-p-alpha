@@ -572,9 +572,10 @@ private:
         if (snapshot_.empty())
             return;
         /* The ramp spans the selected group, mask and window from its first
-         * selected harmonic to its last, rather than pivoting on the whole
-         * 64-bar display. A window in the lower half therefore still tilts
-         * across its own range. */
+         * selected harmonic to its last. A positive tilt attenuates from the
+         * first harmonic toward the last; a negative tilt attenuates from the
+         * last harmonic back toward the first. The opposite edge is left at
+         * unity, so the next harmonic in is reduced less than the anchor. */
         int first = -1;
         int last = -1;
         for (int i = 0; i < static_cast<int>(snapshot_.size()); ++i) {
@@ -592,7 +593,9 @@ private:
             if (!selected(i))
                 continue;
             const double t = static_cast<double>(i - first) / span;
-            const double gain = 1.0 + amount * (2.0 * t - 1.0);
+            const double gain = amount >= 0.0
+                                    ? 1.0 - amount * (1.0 - t)
+                                    : 1.0 + amount * t;
             levels[static_cast<std::size_t>(i)] = juce::jlimit(
                 0.0, 99.0, levels[static_cast<std::size_t>(i)] * gain);
         }
@@ -664,7 +667,9 @@ private:
     {
         juce::PopupMenu menu;
         const auto names = params::waveNames();
-        for (int i = 0; i < 13 && i < names.size(); ++i)
+        /* Wave 14 is the spectrum itself; the other fourteen are analysis
+         * sources. Saw is wave 13, so it belongs in the menu too. */
+        for (int i = 0; i < 14 && i < names.size(); ++i)
             menu.addItem(i + 1, names[i]);
         menu.showMenuAsync(
             juce::PopupMenu::Options().withTargetComponent(&template_)
@@ -690,7 +695,15 @@ private:
     {
         const int first = firstHarmonic();
         const int group = group_.getSelectedItemIndex();
-        juce::String text(kSpectrumGroupNames[group]);
+        juce::String text;
+        const int wave = juce::jlimit(
+            0, 14, static_cast<int>(std::lround(
+                       getParam(editor_, params::opWaveform(op_, part_)))));
+        if (wave != 14) {
+            text << "wave is " << params::waveNames()[wave]
+                 << ", not spectrum \xc2\xb7 ";
+        }
+        text << kSpectrumGroupNames[group];
         text << " \xc2\xb7 " << kSpectrumMaskNames[mask_.index()];
         const auto [winFirst, winLast] = windowFor(selection_.getSelectedItemIndex());
         text << " \xc2\xb7 edit " << winFirst << "-" << winLast;

@@ -38,6 +38,9 @@
 #define P1_SPEC_HASH 4
 #define P1_SPEC_TARGET_HASH 8
 #define P1_SPEC_USED 12
+/* The control-block serial that last ran the tick. The bank is shared by the
+ * voices, so any active voice can run the update once, not only voice 0. */
+#define P1_SPEC_SERIAL 14
 
 static inline int16_t p1_spectral_clamp16(int32_t v)
 {

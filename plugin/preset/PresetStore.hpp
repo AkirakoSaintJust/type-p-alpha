@@ -51,10 +51,14 @@ public:
 
     bool savePart(int slot, const std::string& name,
                   const std::vector<int32_t>& params);
+    bool deletePart(int slot);
     bool loadPart(int slot, std::string& name, std::vector<int32_t>& params) const;
     bool partUsed(int slot) const;
     std::string partName(int slot) const;
     const std::vector<int32_t>& partParams(int slot) const;
+    /* The used multi-patches that refer to this part slot. Deleting the part
+     * also deletes them, because a patch may not point at an empty slot. */
+    std::vector<int> multiSlotsUsingPart(int partSlot) const;
 
     bool saveMulti(int slot, const std::string& name,
                    const std::vector<uint8_t>& partSlot,
@@ -65,6 +69,7 @@ public:
                    const std::vector<int32_t>& high,
                    const std::vector<int32_t>& macro = {},
                    const std::array<std::string, kMacroCount>& macroNames = {});
+    bool deleteMulti(int slot);
     bool loadMulti(int slot, Multi& out) const;
     bool multiUsed(int slot) const;
     std::string multiName(int slot) const;

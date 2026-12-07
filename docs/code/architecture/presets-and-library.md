@@ -189,8 +189,11 @@ A `Part` has `used`, `name` and `params`. A `Multi` has `used`, `name`, the two
 part slots and the five per-part routing arrays, plus the macro block and names.
 
 `savePart` truncates the name to 32 characters and stores the parameter vector.
-`loadPart` returns the stored vector. `partRecordSize` and `multiRecordSize`
-return the byte sizes for the current part count.
+`loadPart` returns the stored vector. `deletePart` marks the slot unused and
+dirty, clears any part source that pointed at it, and deletes the multi-patches
+that refer to it. `deleteMulti` does the same for a multi-patch and its
+current-multi marker. `partRecordSize` and `multiRecordSize` return the byte
+sizes for the current part count.
 
 `packPartBank` writes all 128 records with `preset_part_pack` and leaves unused
 slots at `0xFF`. `loadPartBank` accepts the current size or an older size. An
@@ -220,7 +223,9 @@ a merge can tell a local edit from a change that arrived on disk.
 base, the local edit is copied to the disk store. If the disk slot changed, the
 slot is a conflict and is left out. The local store keeps its value and clears
 the dirty flag, so the player can save the edit to another slot. The result is a
-list of conflicts with the bank, the slot and the local name.
+list of conflicts with the bank, the slot and the local name. A delete is just a
+dirty slot whose local value is unused, so the same rule removes the disk slot
+when it still matches the base.
 
 `adoptLibrary(other)` replaces the banks with the merged disk banks but keeps
 the current multi-patch and the two part sources. That is the routing state the

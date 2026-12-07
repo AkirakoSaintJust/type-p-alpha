@@ -1121,6 +1121,91 @@ int main()
               "version 25 rate values are preserved");
     }
 
+    /* A deleted library slot must stay deleted through the read-merge-write, or
+     * the disk copy would bring the part or multi back. */
+    {
+        p1::PresetStore seed{kP1PartParamCount, kP1PartCount,
+                             p1::partParamDefaults()};
+        check(seed.savePart(3, "delete me", pattern(7)),
+              "save a part to delete");
+        const auto bytes = seed.packLibrary();
+        p1::PresetStore local{kP1PartParamCount, kP1PartCount,
+                              p1::partParamDefaults()};
+        p1::PresetStore disk{kP1PartParamCount, kP1PartCount,
+                             p1::partParamDefaults()};
+        check(local.loadLibrary(bytes.data(), bytes.size()),
+              "load the library to delete from");
+        check(disk.loadLibrary(bytes.data(), bytes.size()),
+              "load a second copy for the merge");
+        check(local.deletePart(3), "delete a part slot");
+        check(!local.partUsed(3), "the deleted part slot is empty");
+        const auto conflicts = local.mergeInto(disk);
+        check(conflicts.empty() && !disk.partUsed(3),
+              "the merge does not resurrect a deleted part");
+        check(!local.deletePart(3), "deleting an empty part slot is rejected");
+    }
+    {
+        p1::PresetStore seed{kP1PartParamCount, kP1PartCount,
+                             p1::partParamDefaults()};
+        const auto count = static_cast<std::size_t>(kP1PartCount);
+        check(seed.savePart(0, "multi part a", pattern(1)) &&
+                  seed.savePart(1, "multi part b", pattern(2)),
+              "save the parts a multi refers to");
+        std::vector<uint8_t> slots(count, 0xFF);
+        slots[0] = 0;
+        slots[1] = 1;
+        check(seed.saveMulti(2, "delete multi", slots,
+                             std::vector<int32_t>(count, 99),
+                             std::vector<int32_t>(count, 0),
+                             std::vector<int32_t>(count, 0),
+                             std::vector<int32_t>(count, 0),
+                             std::vector<int32_t>(count, 127)),
+              "save a multi to delete");
+        const auto bytes = seed.packLibrary();
+        p1::PresetStore local{kP1PartParamCount, kP1PartCount,
+                              p1::partParamDefaults()};
+        p1::PresetStore disk{kP1PartParamCount, kP1PartCount,
+                             p1::partParamDefaults()};
+        check(local.loadLibrary(bytes.data(), bytes.size()),
+              "load the multi library to delete from");
+        check(disk.loadLibrary(bytes.data(), bytes.size()),
+              "load a second multi copy for the merge");
+        check(local.deleteMulti(2), "delete a multi slot");
+        check(!local.multiUsed(2), "the deleted multi slot is empty");
+        const auto conflicts = local.mergeInto(disk);
+        check(conflicts.empty() && !disk.multiUsed(2),
+              "the merge does not resurrect a deleted multi");
+    }
+    {
+        p1::PresetStore seed{kP1PartParamCount, kP1PartCount,
+                             p1::partParamDefaults()};
+        const auto count = static_cast<std::size_t>(kP1PartCount);
+        check(seed.savePart(0, "cascade part a", pattern(3)) &&
+                  seed.savePart(1, "cascade part b", pattern(4)),
+              "save the parts for a cascaded delete");
+        std::vector<uint8_t> slots(count, 0xFF);
+        slots[0] = 0;
+        slots[1] = 1;
+        check(seed.saveMulti(3, "cascade multi", slots,
+                             std::vector<int32_t>(count, 99),
+                             std::vector<int32_t>(count, 0),
+                             std::vector<int32_t>(count, 0),
+                             std::vector<int32_t>(count, 0),
+                             std::vector<int32_t>(count, 127)),
+              "save the multi that uses part 0");
+        const auto users = seed.multiSlotsUsingPart(0);
+        check(static_cast<int>(users.size()) == 1 && users[0] == 3,
+              "find the multi that uses the part");
+        check(seed.deletePart(0), "delete a part that a multi uses");
+        check(!seed.partUsed(0) && !seed.multiUsed(3) && seed.partUsed(1),
+              "deleting the part also deletes the multi");
+        const auto bytes = seed.packLibrary();
+        p1::PresetStore reload{kP1PartParamCount, kP1PartCount,
+                               p1::partParamDefaults()};
+        check(reload.loadLibrary(bytes.data(), bytes.size()),
+              "the library loads after a cascaded part delete");
+    }
+
     std::printf("preset: %s\n", failures ? "FAILED" : "passed");
     return failures ? 1 : 0;
 }

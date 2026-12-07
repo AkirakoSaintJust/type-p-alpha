@@ -1153,8 +1153,42 @@ void PluginEditor::showSinglePartsBrowser()
             {"load part 2", [this, load] { load(1); }},
             {"save part 1", [this, save] { save(0); }},
             {"save part 2", [this, save] { save(1); }},
+            {"delete part",
+             [this, bodyPtr] {
+                 const int slot = bodyPtr->selected();
+                 if (!processor_.presets().partUsed(slot))
+                     return;
+                 const juce::String name =
+                     juce::String(processor_.presets().partName(slot));
+                 const auto dependents =
+                     processor_.presets().multiSlotsUsingPart(slot);
+                 closeDialog();
+                 juce::String message =
+                     "delete part slot " +
+                     juce::String(slot + 1).paddedLeft('0', 2) + " \"" +
+                     name + "\"?";
+                 if (dependents.empty()) {
+                     message << " this removes it from the library.";
+                 } else {
+                     message << " " << static_cast<int>(dependents.size())
+                             << " multi-patch"
+                             << (dependents.size() == 1 ? "" : "es")
+                             << " use it and will be deleted too.";
+                 }
+                 showConfirm(
+                     message,
+                     [this, slot] {
+                         deletePartFromSlot(slot);
+                         juce::Component::SafePointer<PluginEditor> safe(this);
+                         juce::MessageManager::callAsync([safe] {
+                             if (safe != nullptr)
+                                 safe->showSinglePartsBrowser();
+                         });
+                     },
+                     "delete single part", "delete");
+             }},
         },
-        4,
+        5,
         LibraryFooter::Item{"import library",
                             [this] {
                                 closeDialog();
@@ -1546,8 +1580,15 @@ void PluginEditor::copyOperatorSection(int op, int part,
 void PluginEditor::pasteOperatorSection(int op, int part,
                                         OperatorSection section)
 {
+    const bool spectrumSource =
+        operatorSectionClipboardKind_ == OperatorSection::spectrumA ||
+        operatorSectionClipboardKind_ == OperatorSection::spectrumB;
+    const bool spectrumTarget =
+        section == OperatorSection::spectrumA ||
+        section == OperatorSection::spectrumB;
     if (!operatorSectionClipboardValid_ ||
-        operatorSectionClipboardKind_ != section ||
+        (operatorSectionClipboardKind_ != section &&
+         !(spectrumSource && spectrumTarget)) ||
         operatorSectionClipboard_.empty())
         return;
     const auto ids = sectionParamIDs(op, part, section);
@@ -1780,6 +1821,13 @@ void PluginEditor::loadPartFromSlot(int part, int slot)
     refreshNames();
 }
 
+void PluginEditor::deletePartFromSlot(int slot)
+{
+    if (!processor_.presets().deletePart(slot))
+        return;
+    reportLibrarySave(processor_.saveLibrary());
+}
+
 void PluginEditor::savePatchToSlot(int slot, int mode)
 {
     auto& store = processor_.presets();
@@ -1891,6 +1939,13 @@ void PluginEditor::loadPatchFromSlot(int slot)
     refreshNames();
 }
 
+void PluginEditor::deleteMultiFromSlot(int slot)
+{
+    if (!processor_.presets().deleteMulti(slot))
+        return;
+    reportLibrarySave(processor_.saveLibrary());
+}
+
 void PluginEditor::showConfirm(const juce::String& message,
                                std::function<void()> onConfirm,
                                const juce::String& title,
@@ -1951,8 +2006,30 @@ void PluginEditor::showPatchBrowser()
                  closeDialog();
                  showPatchSaveMode(slot);
              }},
+            {"delete multi",
+             [this, bodyPtr] {
+                 const int slot = bodyPtr->selected();
+                 if (!processor_.presets().multiUsed(slot))
+                     return;
+                 const juce::String name =
+                     juce::String(processor_.presets().multiName(slot));
+                 closeDialog();
+                 showConfirm(
+                     "delete multi-patch slot " +
+                         juce::String(slot + 1).paddedLeft('0', 2) + " \"" +
+                         name + "\"? this removes it from the library.",
+                     [this, slot] {
+                         deleteMultiFromSlot(slot);
+                         juce::Component::SafePointer<PluginEditor> safe(this);
+                         juce::MessageManager::callAsync([safe] {
+                             if (safe != nullptr)
+                                 safe->showPatchBrowser();
+                         });
+                     },
+                     "delete multi-patch", "delete");
+             }},
         },
-        4,
+        5,
         LibraryFooter::Item{"import library",
                             [this] {
                                 closeDialog();

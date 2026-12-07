@@ -307,6 +307,49 @@ bool checkCrossfadeDirection()
     return true;
 }
 
+bool checkTickWithVoiceZeroIdle()
+{
+    p1::Engine engine;
+    engine.reset();
+    if (!setupCarrier(engine))
+        return false;
+    if (!setAll(engine, {
+            {"op1_spec_a1.p0", 99}, {"op1_spec_a2.p0", 0},
+            {"op1_spec_b1.p0", 0}, {"op1_spec_b2.p0", 0},
+            {"op1_spec_morph.p0", 0},
+        })) {
+        return false;
+    }
+    engine.noteOn(60, 100, 0);
+    engine.noteOn(64, 100, 0);
+    auto* state = engine.state();
+    if (state == nullptr || !state->voice_gate[1] ||
+        state->voice_note[1] != 64) {
+        std::printf("spectral: the second note did not take voice 1\n");
+        return false;
+    }
+    render(engine, 8192);
+    /* Keep voice 1 sounding but make voice 0 idle. The tick used to run only
+     * for v == 0, so it would stop updating the bank here. */
+    state->voice_gate[0] = 0;
+    state->voice_rel[0] = 0;
+    if (!setAll(engine, {
+            {"op1_spec_a1.p0", 0}, {"op1_spec_a2.p0", 99},
+        })) {
+        return false;
+    }
+    const auto out = render(engine, 8192);
+    const double f = kF0 * std::exp2(4.0 / 12.0);
+    const double h1 = magnitude(out, 4096, 4096, f);
+    const double h2 = magnitude(out, 4096, 4096, 2.0 * f);
+    if (!(h2 > h1 * 2.0)) {
+        std::printf("spectral: the bank did not update with voice 0 idle "
+                    "(h1 %.2f, h2 %.2f)\n", h1, h2);
+        return false;
+    }
+    return true;
+}
+
 } // namespace
 
 bool checkTable()
@@ -375,7 +418,7 @@ bool checkRange()
 int main()
 {
     if (!checkTable() || !checkMip() || !checkRange() || !checkColdCommit() ||
-        !checkCrossfadeDirection())
+        !checkCrossfadeDirection() || !checkTickWithVoiceZeroIdle())
         return 1;
     if (!checkMorph() || !checkMorphEnvelope() || !checkMorphLfo())
         return 1;
