@@ -11085,7 +11085,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         /* control-rate summer: add the two control inputs. */
         psum_cv_x[v] = plfo_cv_x[v] + penv_cv_x[v];
         /* the FM algorithm selector (control rate): echo the algorithm for the router.
-           The 12 shipped routings clamp at 11. */
+           The 15 shipped routings clamp at 14. */
         uint32_t alg = algo_algorithm[voice_part[v]] > 14u ? 14u : algo_algorithm[voice_part[v]];
         algo_alg_x[v] = (int32_t)alg;
         /* Per-part signed phase envelope. The pool is one per operator, indexed by the
