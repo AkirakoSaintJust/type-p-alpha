@@ -80,6 +80,21 @@ work even when three operators are silent.
    blocks SIMD across voices. A sample-outer, 8-voice AVX2 layout is the largest
    possible win and the largest rewrite.
 
+## Rate-bridge experiment
+
+The bridge now uses a mirrored float ring and a contiguous 128-tap fast path.
+The accumulation order is unchanged, and `rate_bridge` still passes every
+bit-exact history check.
+
+| Host rate | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| 44.1 kHz | 1606 us/block | 1529 us/block | −4.8% |
+| 48 kHz | 1472 us/block | 1411 us/block | −4.1% |
+| 192 kHz | 444 us/block | 383 us/block | −13.7% |
+
+The bridge is still core-bound at 44.1/48 kHz, but the 192 kHz output path gains
+meaningfully without touching the kernel or the sound.
+
 ## Proposed branches
 
 Create these from `experiment/engine-performance`, one experiment each:
