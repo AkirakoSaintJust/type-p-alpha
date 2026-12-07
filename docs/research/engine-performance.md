@@ -1,0 +1,93 @@
+# Engine performance: baseline and branches
+
+This is an experiment branch, not a product change. The goal is to make the
+96 kHz engine cheaper without changing the output or giving up a feature.
+
+## Measurement setup
+
+- Release build, Linux x86_64, 24 voices.
+- 96 kHz core, 64-sample control block.
+- 10 seconds of a sustained 24-note chord, measured per control block.
+- Every figure is the time spent rendering, not wall time including the host.
+- The rate-bridge rows use a 512-sample host block at 44.1, 48 and 192 kHz.
+
+The bench is `plugin/tests/engine_bench.cpp`; build the `engine_bench` target and
+run it with the release build.
+
+## Baseline
+
+First run on this machine, with another sanitizer build running in the
+background:
+
+| Case | Mean | p95 | Max | % realtime |
+| --- | ---: | ---: | ---: | ---: |
+| Four operators, 24 voices | 94.8 us | 105.9 us | 236.4 us | 14.2% |
+| One carrier, 24 voices | 102.7 us | 134.8 us | 1604.7 us | 15.4% |
+| All four operators muted | 95.4 us | 107.4 us | 302.5 us | 14.3% |
+| No voices | 0.5 us | 0.5 us | 40.2 us | 0.08% |
+| Release tail | 104.0 us | 128.5 us | 1365.7 us | 15.6% |
+| Four spectral operators | 125.9 us | 154.8 us | 771.6 us | 18.9% |
+| Bridge 44.1 kHz | 1803 us | 1938 us | 2405 us | 15.5% |
+| Bridge 48 kHz | 1735 us | 2391 us | 2763 us | 16.2% |
+| Bridge 192 kHz | 583 us | 683 us | 941 us | 21.9% |
+
+The mean figures are already useful; the max values are polluted by the
+background build. Rerun on an idle machine before trusting the tail.
+
+The important result is the first three rows: four operators, one carrier and
+all-muted cost essentially the same. The engine is doing the full four-operator
+work even when three operators are silent.
+
+## What to look at first
+
+1. **Muted and zero-level operators still run.** The mute is applied at the
+   output stage, so a muted operator's oscillator, envelope, filter and feedback
+   are already computed. The same is true for level 0. A sparse patch should not
+   cost the same as four full operators.
+2. **Released voices stay in the voice loop for the full release-tail countdown**
+   even after their amp envelope is silent. A released voice can probably stop
+   rendering audio once all its carriers are at zero, while still allowing the
+   envelope and modulation state to finish.
+3. **The rate bridge is a 128-tap polyphase FIR per output sample.** For 44.1,
+   48 and 192 kHz hosts this is paid on top of the 96 kHz core. It is the first
+   place to look for non-96 kHz users.
+4. **`syncParams` walks all 2,355 parameters every control block.** That is a
+   wrapper cost rather than an engine cost, but it is paid 1,500 times a second.
+5. **The control prologue is block-rate and largely independent per voice.** It
+   is a good candidate for SIMD across voices, unlike the per-sample audio loop.
+6. **The audio loop is voice-outer, sample-inner.** It is cache-friendly but
+   blocks SIMD across voices. A sample-outer, 8-voice AVX2 layout is the largest
+   possible win and the largest rewrite.
+
+## Proposed branches
+
+Create these from `experiment/engine-performance`, one experiment each:
+
+| Branch | Change | Risk |
+| --- | --- | --- |
+| `experiment/engine-perf-flags` | LTO, `restrict`, alignment, PGO experiment | Low |
+| `experiment/engine-perf-sync` | Dirty-parameter set instead of walking all parameters | Low |
+| `experiment/engine-perf-active-ops` | Skip muted/zero-level carriers and silent released voices | Medium |
+| `experiment/engine-perf-control-simd` | Vectorise the block-rate control prologue across voices | Medium |
+| `experiment/engine-perf-bridge` | SIMD/polyphase rate bridge, or a shorter kernel with a null test | Medium |
+| `experiment/engine-perf-sample-simd` | Sample-outer AVX2 across voice groups | High |
+
+## Quality gate
+
+A performance branch only counts if it passes:
+
+- `engine_parity` and `beta4_engine`, bit-exact against the current engine,
+- `spectral`, `rate_bridge`, `preset_smoke`, `plugin_smoke`,
+- the full 24-test suite and the editor snapshots,
+- a null test against `main` at 96 kHz for the core-only branches,
+- the rate-bridge null test at 44.1, 48, 88.2 and 192 kHz for bridge changes.
+
+Do not use `-ffast-math` or relax fixed-point rounding. The engine is integer;
+the bridge is the only float path that matters for audio quality.
+
+## First recommendation
+
+Start with the low-risk group: `engine-perf-flags`, `engine-perf-sync` and
+`engine-perf-active-ops`. Then measure `engine-perf-control-simd`. Only attempt
+the sample-outer AVX2 rewrite if the first three leave a meaningful gap and the
+worst-case block time is still the limiting factor.

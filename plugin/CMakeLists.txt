@@ -274,6 +274,13 @@ target_link_libraries(spectral_bench PRIVATE p1_engine)
 target_include_directories(spectral_bench PRIVATE "${P1_GENERATED_DIR}")
 add_dependencies(spectral_bench p1_params)
 
+add_executable(engine_bench tests/engine_bench.cpp engine/RateBridge.cpp)
+target_link_libraries(engine_bench PRIVATE p1_engine)
+target_include_directories(engine_bench PRIVATE
+    "${P1_GENERATED_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/engine")
+add_dependencies(engine_bench p1_params)
+
 add_executable(additive_bench tests/additive_bench.cpp)
 target_link_libraries(additive_bench PRIVATE p1_engine)
 target_include_directories(additive_bench PRIVATE "${P1_GENERATED_DIR}")
