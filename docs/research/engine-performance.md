@@ -16,23 +16,19 @@ run it with the release build.
 
 ## Baseline
 
-Release build with `P1_MODERN=ON`, first run on this machine, with another
-sanitizer build running in the background:
+Release build with `P1_MODERN=ON`, idle machine:
 
 | Case | Mean | p95 | Max | % realtime |
 | --- | ---: | ---: | ---: | ---: |
-| Four operators, 24 voices | 102.0 us | 119.6 us | 336.3 us | 15.3% |
-| One carrier, 24 voices | 99.5 us | 133.5 us | 302.5 us | 14.9% |
-| All four operators muted | 106.8 us | 145.1 us | 356.2 us | 16.0% |
-| No voices | 0.6 us | 0.7 us | 39.5 us | 0.09% |
-| Release tail | 103.7 us | 124.7 us | 242.8 us | 15.6% |
-| Four spectral operators | 130.6 us | 156.1 us | 289.7 us | 19.6% |
-| Bridge 44.1 kHz | 2022 us | 2683 us | 3211 us | 17.4% |
-| Bridge 48 kHz | 1746 us | 1826 us | 2180 us | 16.3% |
-| Bridge 192 kHz | 544 us | 689 us | 1374 us | 20.4% |
-
-The mean figures are already useful; the max values are polluted by the
-background build. Rerun on an idle machine before trusting the tail.
+| Four operators, 24 voices | 82.1 us | 90.2 us | 473.8 us | 12.3% |
+| One carrier, 24 voices | 79.0 us | 88.8 us | 259.4 us | 11.9% |
+| All four operators muted | 82.6 us | 89.9 us | 448.3 us | 12.4% |
+| No voices | 0.4 us | 0.4 us | 9.1 us | 0.07% |
+| Release tail | 82.4 us | 89.4 us | 198.1 us | 12.4% |
+| Four spectral operators | 104.4 us | 113.0 us | 414.7 us | 15.7% |
+| Bridge 44.1 kHz | 1606 us | 1721 us | 3049 us | 13.8% |
+| Bridge 48 kHz | 1472 us | 1545 us | 1907 us | 13.8% |
+| Bridge 192 kHz | 444 us | 485 us | 1100 us | 16.6% |
 
 The first three rows are the important result: four operators, one carrier and
 all-muted cost essentially the same. The engine is doing the full four-operator
