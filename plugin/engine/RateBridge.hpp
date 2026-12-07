@@ -48,7 +48,8 @@ private:
     double hostRate_ = 96000.0;
     double ratio_ = 1.0;
     int ringSize_ = 0;
-    std::vector<int32_t> ring_;
+    std::vector<float> ringLeft_;
+    std::vector<float> ringRight_;
     std::vector<float> kernel_;
     int64_t coreGenerated_ = 0;
     int64_t outputIndex_ = 0;
