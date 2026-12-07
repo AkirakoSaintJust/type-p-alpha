@@ -1081,6 +1081,46 @@ int main()
               "the version 22 LFO switches default on");
     }
 
+    /* The version 24 conversion already halved the 48 kHz Q32 rate values.
+     * Loading a version 24 record must not halve them again, while a version 23
+     * record still needs the conversion. */
+    {
+        const int rate = specIndex("op1_trem_rate.p0");
+        check(rate > 0, "find a rate slot for the migration boundary");
+        const int32_t converted = 178957;
+        const auto loadRate = [&](uint8_t version) {
+            const auto record =
+                PP_RECORD(static_cast<uint32_t>(kP1PartParamCount));
+            std::vector<uint8_t> bank(
+                static_cast<std::size_t>(record) *
+                    p1::PresetStore::kPartSlots,
+                0xFF);
+            std::vector<int32_t> params(
+                static_cast<std::size_t>(kP1PartParamCount), 0);
+            params[static_cast<std::size_t>(rate)] = converted;
+            preset_part_pack(bank.data(), "rate boundary", params.data(),
+                             static_cast<uint32_t>(kP1PartParamCount));
+            setRecordVersion(bank.data(),
+                             static_cast<uint32_t>(kP1PartParamCount),
+                             version);
+            p1::PresetStore store{kP1PartParamCount, kP1PartCount,
+                                  p1::partParamDefaults()};
+            store.setRateIndices(rateIndices());
+            if (!store.loadPartBank(bank.data(), bank.size()))
+                return int32_t{-1};
+            const auto& loaded = store.partParams(0);
+            if (loaded.size() <= static_cast<std::size_t>(rate))
+                return int32_t{-1};
+            return loaded[static_cast<std::size_t>(rate)];
+        };
+        check(loadRate(23) == (converted + 1) / 2,
+              "version 23 rate values are halved");
+        check(loadRate(24) == converted,
+              "version 24 rate values are preserved");
+        check(loadRate(25) == converted,
+              "version 25 rate values are preserved");
+    }
+
     std::printf("preset: %s\n", failures ? "FAILED" : "passed");
     return failures ? 1 : 0;
 }

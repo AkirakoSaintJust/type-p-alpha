@@ -13,6 +13,11 @@ namespace p1 {
 
 namespace {
 
+/* Version 24 converted the Q32 rate values from the old 48 kHz base to 96 kHz.
+ * A version 24 record already holds the converted values, so the halving step
+ * must stop there rather than at the current preset version. */
+constexpr uint8_t kRateMigrationVersion = 24u;
+
 /* The version 16 phase block: 29 parameters for each of the four operators. */
 constexpr int kPhaseParamsPerPart = 116;
 
@@ -238,7 +243,7 @@ void remapInsertionValues(std::vector<int32_t>& params, uint8_t version,
 void PresetStore::remapRateValues(std::vector<int32_t>& params,
                                   uint8_t version) const
 {
-    if (version >= PRESET_VERSION)
+    if (version >= kRateMigrationVersion)
         return;
     for (const RateIndex& entry : rateIndices_) {
         if (version < entry.minVersion)
