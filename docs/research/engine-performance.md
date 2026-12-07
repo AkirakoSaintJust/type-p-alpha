@@ -16,23 +16,48 @@ run it with the release build.
 
 ## Baseline
 
-First run on this machine, with another sanitizer build running in the
-background:
+Release build with `P1_MODERN=ON`, first run on this machine, with another
+sanitizer build running in the background:
 
 | Case | Mean | p95 | Max | % realtime |
 | --- | ---: | ---: | ---: | ---: |
-| Four operators, 24 voices | 94.8 us | 105.9 us | 236.4 us | 14.2% |
-| One carrier, 24 voices | 102.7 us | 134.8 us | 1604.7 us | 15.4% |
-| All four operators muted | 95.4 us | 107.4 us | 302.5 us | 14.3% |
-| No voices | 0.5 us | 0.5 us | 40.2 us | 0.08% |
-| Release tail | 104.0 us | 128.5 us | 1365.7 us | 15.6% |
-| Four spectral operators | 125.9 us | 154.8 us | 771.6 us | 18.9% |
-| Bridge 44.1 kHz | 1803 us | 1938 us | 2405 us | 15.5% |
-| Bridge 48 kHz | 1735 us | 2391 us | 2763 us | 16.2% |
-| Bridge 192 kHz | 583 us | 683 us | 941 us | 21.9% |
+| Four operators, 24 voices | 102.0 us | 119.6 us | 336.3 us | 15.3% |
+| One carrier, 24 voices | 99.5 us | 133.5 us | 302.5 us | 14.9% |
+| All four operators muted | 106.8 us | 145.1 us | 356.2 us | 16.0% |
+| No voices | 0.6 us | 0.7 us | 39.5 us | 0.09% |
+| Release tail | 103.7 us | 124.7 us | 242.8 us | 15.6% |
+| Four spectral operators | 130.6 us | 156.1 us | 289.7 us | 19.6% |
+| Bridge 44.1 kHz | 2022 us | 2683 us | 3211 us | 17.4% |
+| Bridge 48 kHz | 1746 us | 1826 us | 2180 us | 16.3% |
+| Bridge 192 kHz | 544 us | 689 us | 1374 us | 20.4% |
 
 The mean figures are already useful; the max values are polluted by the
 background build. Rerun on an idle machine before trusting the tail.
+
+The first three rows are the important result: four operators, one carrier and
+all-muted cost essentially the same. The engine is doing the full four-operator
+work even when three operators are silent. The AVX2 release flags do not change
+the picture; the generated audio loop is scalar and dependency-bound.
+
+## What the baseline says
+
+- **Sparse patches are not cheaper.** A one-carrier patch and an all-muted patch
+  cost about the same as four operators. Active-operator skipping is the highest
+  value change, provided phase and envelope state still advance while an
+  operator is inaudible.
+- **Release tails are not cheaper.** A released voice keeps rendering the full
+  chain for the release countdown even after its carriers are silent. Early
+  release only after a zero-level threshold should cut this; verify the tail
+  with a null test.
+- **AVX2 flags alone are not enough.** `P1_MODERN=ON` changes little because the
+  hot loop is serial per voice. Control-rate SIMD is easier than audio-rate SIMD;
+  audio-rate SIMD needs the sample-outer rewrite.
+- **Spectral mode costs more at the read path.** Four spectral operators cost
+  about 4–5 percentage points more than four wavetable operators; the table
+  regeneration itself is not the main cost when the pitch is steady.
+- **The bridge is visible.** 192 kHz hosts pay the 128-tap FIR at every output
+  sample; 44.1/48 kHz pay it at lower rates. This is the first target for
+  non-96 kHz users.
 
 The important result is the first three rows: four operators, one carrier and
 all-muted cost essentially the same. The engine is doing the full four-operator
