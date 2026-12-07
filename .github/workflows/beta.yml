@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example 0.1.0-beta.7"
+        description: "Release version, for example 0.1.0-beta.8"
         required: true
-        default: "0.1.0-beta.7"
+        default: "0.1.0-beta.8"
       prerelease:
         description: "Mark the release as a pre-release"
         type: boolean
@@ -445,173 +445,35 @@ jobs:
             artifacts/*
             SHA256SUMS.txt
           body: |
-            **Beta 7.** This is an early build, shared for testing. Presets, the
+            **Beta 8.** This is an early build, shared for testing. Presets, the
             parameter layout and the preset file format can still change before
             1.0.
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
             synthesizer with 24 voices at a fixed 96 kHz core.
 
-            ## Since beta 6
+            ## Since beta 7
 
-            The algorithm picker is now three rows of five. I added three new
-            ways to wire the four operators and moved the old 7 to 11 up to 10 to
-            14 to make room. The new ones sit right after the sixth:
+            This beta fixes the version 24 preset migration, so presets saved with
+            the 96 kHz values keep their LFO and phase-clock speeds instead of being
+            halved again.
 
-            - **7** lets O1 and O3 feed both O2 and O4. Either source can
-              brighten either carrier, so the pair moves together.
-            - **8** lets O1 feed O2 while O3 feeds O2 and O4. O1 only colours one
-              carrier; O3 colours both.
-            - **9** runs O1 into O3 and O3 into O2, leaving O4 free. It is a short
-              chain into one carrier, with a clean second voice.
+            Spectral editing is more reliable. The additive bank now updates from
+            any active voice, so edits no longer wait for voice 0 to play. The
+            spectrograms use the correct sample rate, a larger FFT and a dB scale,
+            with a frequency and level readout when you hover over a bar.
 
-            Algorithms 7 and 8 keep the carriers on the bottom row with the
-            modulators above them. Algorithm 9 is a vertical stack: O1 at the top,
-            O3 in the middle, and O2 at the bottom beside O4, so the chain reads
-            from top to bottom. All three follow the same visual language as the
-            older diagrams.
+            The spectrum editor now includes saw in the template menu, tilts from
+            the first or last selected harmonic, allows A to B and B to A pastes, and
+            shows the live A/B blend with a hold-to-audition button. A legend warns
+            when the operator is not in spectrum mode.
 
-            The all-carrier default is now 14. It is the same wiring as the old 11,
-            so the init patch and the engine reference sound the same. Old presets
-            and projects shift a stored 7 to 11 by three on load (preset 25, state
-            19); 0 to 6 do not move.
-
-            I also refreshed the editor goldens for the new diagrams and the
-            twelve-tab layout, and added a separate-process library test. The test
-            caught a real merge bug: an empty slot from a freshly constructed store
-            and an empty slot loaded from disk had different parameter buffers, so
-            the merge treated them as a conflict and could drop a part another
-            process had just saved. Empty slots now compare as empty.
-
-            ## Since beta 5
-
-            The output rate bridge now reserves a control block of ring history.
-            The last 64-sample render chunk can run past the host block, and
-            without that headroom it could overwrite the oldest FIR taps that the
-            first output sample still reads. A new regression test runs the
-            chunked process path at 44.1, 48, 88.2 and 192 kHz.
-
-            The editor's page clamp is now a shared twelve-page count. The three
-            spectral pages (9–11) were unreachable and collapsed onto op sync; they
-            now select normally, and a navigation test selects every tab and
-            rebuilds the editor.
-
-            The version 24 preset migration is version-aware. It only halves the
-            Q32 LFO and clock rates that were present in the old record; the phase
-            rates appended to a version 15 record keep their current defaults
-            instead of being halved a second time.
-
-            The README and the preset, library and sample-rate-bridge architecture
-            docs now match preset version 24, state version 18 and the 96 kHz/64-
-            sample core.
-
-            ## Since beta 4
-
-            The engine core now runs at 96 kHz instead of 48 kHz. A 96 kHz host
-            receives the core output untouched; 44.1, 48 and 192 kHz hosts are
-            resampled at the output boundary. This removes a large class of
-            aliasing from hard sync, feedback and bright FM. In the hi-res
-            experiment the difference measured 44–49 dB on a bright FM patch and
-            53–61 dB on a hard-synced sine with a formant sweep.
-
-            Every rate-derived value was regenerated: the note increment table, the
-            filter cutoff table, the LFO and phase-clock defaults and range, the DC
-            blocker, the part-delay scale, the tempo-sync divisor and the
-            voice-steal fade. Envelope times, LFO rates, delays and filter cutoffs
-            keep their displayed values.
-
-            The control block is now 64 samples, so the control tick stays at
-            32/48,000 s and the envelope and modulation timing are unchanged.
-
-            Preset version 24 and state version 18 are current. Older presets and
-            projects load with the LFO and phase-clock rates halved, so they keep
-            their speed. CPU use roughly doubles for the core; the output bridge is
-            still the same 128-tap design.
-
-            ## Since beta 3
-
-            Each operator now has CSM sync. A timer follows the played pitch and
-            resets the operator phase, with a sync ratio and a formant-width decay
-            that runs before the amplitude envelope and the feedback path. Every
-            operator has its own on/off switch, and a ratio of 0 stops the timer.
-
-            There is also a per-operator frequency envelope. It starts at the
-            operator's ratio, or at its fixed frequency, and its three levels and
-            release are absolute: a ratio when fixed is off, Hz when fixed is on.
-            It uses the same eight envelope modes as the other envelopes.
-
-            The envelope modes are now sustain off, sustain on, loop1, loop2, loop3,
-            and loop1/2/3 through the release. loop3 also visits the maximum level,
-            and the through-release modes finish the current stage before fading.
-            All envelope cards show the loop paths and the release shape, and the
-            release controls read `rr`/`rl`. The through-release modes keep their
-            loop running on key-off and fade the live loop to its final level.
-
-            The stochastic phase map now chooses an exact number of spans to flip
-            or reorder: the rounded-up percentage of the unlocked spans. Flip is a
-            state rather than a toggle, and reorder treats the jump as a maximum
-            random distance with reflection. A separate random on/off freezes the
-            events, and the shape and random wipes are separate.
-
-            The tabs are now `multi` (was patch settings), `part mod` (was part
-            params), `op phase` (was op phasemap), then `op phase envs`, `op phase
-            lfos` and `op sync`. The frequency LFO moved to `op sync`, and the op
-            LFOs page keeps the amplitude and feedback LFOs.
-
-            Switching an operator between ratio and fixed now converts the
-            frequency-envelope levels so the absolute frequency at C4 stays the
-            same. Preset version 23, state version 17 and UI layout 6 are current;
-            older projects and libraries load with the new defaults.
-
-            ## Since beta 2
-
-            Envelope stages whose target matches their starting level now hold for
-            the stage's rate. Equal levels therefore produce a genuinely flat stage
-            instead of finishing instantly.
-
-            The morph envelope rates and its gated release work properly now:
-            note-off enters the release stage.
-
-            The spectrum tilt now ramps across the selected group, mask and window,
-            and the group mask gates freehand editing and the formant spring.
-
-            A stolen poly voice fades the old note for about 1 ms and then restarts
-            the new note from zero, so slow attacks are no longer skipped. A silent
-            part also no longer takes a voice from the audible part, which keeps
-            the full pool available to part 1 in the init patch.
-
-            ## Since beta 1
-
-            The first beta had a few rough edges. Notes now retrigger properly in
-            mono mode and when a voice is stolen, so repeated playing no longer
-            swallows the start of a note.
-
-            The GUI has had a lot of small adjustments and renames. It is not
-            perfect, but the busiest tabs should feel a little less cramped.
-
-            Operators can now be fixed in frequency. At 0 Hz the output is the
-            amplitude envelope shape: a modulator becomes a phase shaper, and a
-            carrier becomes a DC offset you can use for ring modulation. Fixed
-            operators ignore the part-level pitch envelope and pitch LFO, but they
-            still follow their own frequency LFO.
-
-            The init patch is more of a blank slate. LFOs and the stochastic reroll
-            rate can sync to the host tempo, a manually entered BPM, or incoming
-            MIDI clock, and every LFO now has an on/off switch.
-
-            There are twelve algorithms. I could add three more without
-            introducing modulation loops, operators that only modulate, or
-            operators that are both carriers and modulators, but I am wary of
-            making an already complex synth more complicated. I will probably try
-            a matrix instead of a fixed set of algorithms at some point, since
-            that would handle loops and audible modulators better.
-
-            The filter cutoff now reaches 20 kHz, and saved patches should still
-            load. The detune LFO is now the frequency LFO: the range is wider
-            (±48.00 st), and a small green label shows what the setting means in
-            operator ratios, or in Hz for fixed operators. Grey text is brighter,
-            because several people reported that it was hard to read on older
-            screens.
+            The libraries can delete single parts and multi-patches after a
+            confirmation; deleting a part also removes the multi-patches that use
+            it. MIDI now has channel pressure as a macro source and optional
+            program-change recall for multi-patch slots. Program change is enabled
+            by default in the standalone and off in plug-ins, with a switch in the
+            multi-patch library.
 
             ## Downloads
 
