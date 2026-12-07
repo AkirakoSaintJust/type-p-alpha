@@ -9,6 +9,7 @@
 #include <vector>
 
 #include <juce_audio_processors/juce_audio_processors.h>
+#include <juce_events/juce_events.h>
 
 #include "Engine.hpp"
 #include "ChunkNoteSet.h"
@@ -51,7 +52,8 @@ struct LibrarySaveResult {
     std::string name;
 };
 
-class TypePAlphaAudioProcessor : public juce::AudioProcessor {
+class TypePAlphaAudioProcessor : public juce::AudioProcessor,
+                                 private juce::AsyncUpdater {
 public:
     TypePAlphaAudioProcessor();
     ~TypePAlphaAudioProcessor() override = default;
@@ -93,6 +95,20 @@ public:
     p1::PresetStore& presets() { return presets_; }
     const p1::PresetStore& presets() const { return presets_; }
 
+    /* MIDI program change recall is opt-in; the multi-patch browser exposes
+     * the switch and the state stores it. */
+    bool midiProgramChange() const
+    {
+        return midiProgramChange_.load(std::memory_order_relaxed);
+    }
+    void setMidiProgramChange(bool on)
+    {
+        midiProgramChange_.store(on, std::memory_order_relaxed);
+    }
+    /* Load a multi-patch slot on the message thread. Used by the browser and
+     * by a queued program change. */
+    bool loadMultiSlot(int slot);
+
     void readOutputScope(float* destination, int count);
     void readTapScope(int channel, float* destination, int count);
     /* The live morph for an operator and part, 0 to 1, or -1 when the operator
@@ -132,6 +148,11 @@ public:
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message);
+    void handleAsyncUpdate() override;
+    void captureProgramChange(const juce::MidiMessage& message);
+    void applyPartParams(int part, const std::vector<int32_t>& params);
+    void applyRouting(int field, int part, int value);
+    void applyMacroParams(const std::vector<int32_t>& params);
     void syncParams();
     void syncMacros();
     /* Resolve the host, clock and manual tempo and write it to the engine. */
@@ -163,6 +184,9 @@ private:
     std::array<std::atomic<int>, 6> macroCc_{};
     std::atomic<int> modWheel_{0};
     std::atomic<int> noteVelocity_{0};
+    std::atomic<int> channelPressure_{0};
+    std::atomic<bool> midiProgramChange_{false};
+    std::atomic<int> pendingProgramChange_{-1};
     std::array<std::atomic<float>*, 2> algorithmValues_{};
     std::vector<int32_t> macroMemberIds_;
     std::vector<juce::RangedAudioParameter*> macroMemberParams_;

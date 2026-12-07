@@ -228,6 +228,98 @@ private:
     int index_ = 2;
 };
 
+class P1MorphMeter : public juce::Component {
+public:
+    P1MorphMeter() { setInterceptsMouseClicks(false, false); }
+
+    void setMorph(double morph)
+    {
+        if (morph < 0.0)
+            morph = -1.0;
+        else
+            morph = juce::jlimit(0.0, 1.0, morph);
+        if (std::abs(morph - morph_) < 0.001)
+            return;
+        morph_ = morph;
+        repaint();
+    }
+
+    void paint(juce::Graphics& g) override
+    {
+        auto area = getLocalBounds();
+        auto bar = area.removeFromRight(88).reduced(0, 3);
+        g.setFont(uiFont(tokens::textLegend));
+        g.setColour(colour(tokens::dim));
+        if (morph_ < 0.0) {
+            g.drawText("live --", area, juce::Justification::centredLeft, false);
+            g.setColour(colour(tokens::lineStrong));
+            g.drawRect(bar, 1);
+            return;
+        }
+        const int a = static_cast<int>(std::lround((1.0 - morph_) * 100.0));
+        const int b = static_cast<int>(std::lround(morph_ * 100.0));
+        g.drawText("a " + juce::String(a) + " \xc2\xb7 b " + juce::String(b),
+                   area, juce::Justification::centredLeft, false);
+        g.setColour(colour(tokens::bg));
+        g.fillRect(bar);
+        const int split = bar.getX() + static_cast<int>(
+                                         std::lround(bar.getWidth() * morph_));
+        g.setColour(colour(tokens::purple));
+        g.fillRect(bar.withRight(split));
+        g.setColour(colour(tokens::pink));
+        g.fillRect(bar.withLeft(split));
+        g.setColour(colour(tokens::lineStrong));
+        g.drawRect(bar, 1);
+        g.setColour(colour(tokens::white));
+        g.drawVerticalLine(split, static_cast<float>(bar.getY()),
+                           static_cast<float>(bar.getBottom()));
+    }
+
+private:
+    double morph_ = -1.0;
+};
+
+class AuditionButton : public P1Button {
+public:
+    AuditionButton() : P1Button("", true)
+    {
+        setMouseCursor(juce::MouseCursor::PointingHandCursor);
+    }
+
+    void mouseDown(const juce::MouseEvent&) override
+    {
+        if (!isEnabled())
+            return;
+        active_ = true;
+        if (onStart)
+            onStart();
+    }
+
+    void mouseUp(const juce::MouseEvent&) override
+    {
+        if (!active_)
+            return;
+        active_ = false;
+        if (onEnd)
+            onEnd();
+    }
+
+    void mouseExit(const juce::MouseEvent&) override
+    {
+        if (!active_ || isMouseButtonDown())
+            return;
+        active_ = false;
+        if (onEnd)
+            onEnd();
+    }
+
+    std::function<void()> onStart;
+    std::function<void()> onEnd;
+
+private:
+    bool active_ = false;
+};
+
 class MorphEnvelopeCard : public P1Card {
 public:
     MorphEnvelopeCard(PluginEditor& editor, int op, int part)
@@ -392,6 +484,10 @@ public:
         legend_.setMinimumHorizontalScale(0.6f);
         legend_.setInterceptsMouseClicks(false, false);
         addAndMakeVisible(legend_);
+        addAndMakeVisible(morph_);
+        addAndMakeVisible(audition_);
+        audition_.onStart = [this] { beginAudition(); };
+        audition_.onEnd = [this] { endAudition(); };
 
         group_.addItemList(
             juce::StringArray(kSpectrumGroupLabels, kSpectrumGroupCount), 1);
@@ -423,8 +519,25 @@ public:
         refreshLegend();
     }
 
+    ~SpectrumRow() override { endAudition(); }
+
     void tick()
     {
+        const int wave = static_cast<int>(std::lround(
+            getParam(editor_, params::opWaveform(op_, part_))));
+        const bool modulated =
+            getParam(editor_, params::opSpecEnvOn(op_, part_)) > 0.5 ||
+            getParam(editor_, params::opSpecLfoDepth(op_, part_)) > 0.5;
+        const bool canAudition = wave == 14 && !modulated;
+        audition_.setEnabled(canAudition);
+        audition_.setAlpha(canAudition ? 1.0f : 0.35f);
+        const juce::String auditionLabel =
+            wave != 14 ? "no spec"
+                       : (modulated ? "modulated"
+                                    : (isA_ ? "hear b" : "hear a"));
+        if (audition_.getButtonText() != auditionLabel)
+            audition_.setButtonText(auditionLabel);
+        morph_.setMorph(editor_.processor().specMorph(op_, part_));
         const int first = firstHarmonic();
         bars_.setFirstHarmonic(first);
         if (first != lastFirst_) {
@@ -442,6 +555,8 @@ public:
         /* Header controls sit to the left of the card's copy and paste pair. */
         auto header = getLocalBounds().removeFromTop(20).reduced(4, 1);
         header.removeFromRight(112);
+        audition_.setBounds(header.removeFromRight(64));
+        header.removeFromRight(4);
         toOther_.setBounds(header.removeFromRight(44));
         header.removeFromRight(4);
         norm_.setBounds(header.removeFromRight(44));
@@ -468,7 +583,9 @@ public:
         auto controls = area.removeFromRight(280);
         area.removeFromRight(8);
         bars_.setBounds(area.removeFromTop(82));
-        legend_.setBounds(area.removeFromTop(14));
+        auto legendRow = area.removeFromTop(14);
+        morph_.setBounds(legendRow.removeFromRight(190));
+        legend_.setBounds(legendRow);
         controls.removeFromTop(6);
         tilt_.setBounds(controls.removeFromLeft(84));
         controls.removeFromLeft(4);
@@ -691,6 +808,33 @@ private:
         bars_.repaint();
     }
 
+    void beginAudition()
+    {
+        if (auditioning_ || !audition_.isEnabled())
+            return;
+        const auto id = params::opSpecMorph(op_, part_);
+        if (auto* parameter = editor_.state().getParameter(id)) {
+            morphBeforeAudition_ = getParam(editor_, id);
+            parameter->beginChangeGesture();
+            parameter->setValueNotifyingHost(
+                parameter->convertTo0to1(isA_ ? 99.0f : 0.0f));
+            auditioning_ = true;
+        }
+    }
+
+    void endAudition()
+    {
+        if (!auditioning_)
+            return;
+        const auto id = params::opSpecMorph(op_, part_);
+        if (auto* parameter = editor_.state().getParameter(id)) {
+            parameter->setValueNotifyingHost(parameter->convertTo0to1(
+                static_cast<float>(morphBeforeAudition_)));
+            parameter->endChangeGesture();
+        }
+        auditioning_ = false;
+    }
+
     void refreshLegend()
     {
         const int first = firstHarmonic();
@@ -745,6 +889,10 @@ private:
     SpringSlider formant_;
     juce::ComboBox centre_;
     juce::Label legend_;
+    P1MorphMeter morph_;
+    AuditionButton audition_;
+    double morphBeforeAudition_ = 0.0;
+    bool auditioning_ = false;
     std::vector<double> snapshot_;
     int lastFirst_ = -1;
 };

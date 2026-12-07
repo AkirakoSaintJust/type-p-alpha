@@ -300,11 +300,14 @@ twelve phase clocks follow the same tempo and division model as the LFOs. The
 operator name sits at the top edge of the column, clear of the 30px scope and
 spectro pair that follows it. A `SpectrumRow` has 64 `P1SpectralBars`, the range
 select, the group select, the mask switch, the selection window, the `norm`, `to
-b` or `to a` buttons, copy and paste, and the `load spectrum template...`
-button. The bars support a freehand drag, a spring/tilt/formant gesture and a
-group edit. The selection window, group and live/dead mask all gate the freehand
-drag; `tilt` attenuates from the first selected harmonic for a positive amount,
-and from the last for a negative one, leaving the opposite edge at unity. The analysis
+b` or `to a` buttons, copy and paste, the `load spectrum template...` button, and
+a live A/B meter with a momentary audition button. The bars support a freehand
+drag, a spring/tilt/formant gesture and a group edit. The selection window, group
+and live/dead mask all gate the freehand drag; `tilt` attenuates from the first
+selected harmonic for a positive amount, and from the last for a negative one,
+leaving the opposite edge at unity. The audition button holds the morph at the
+other side while pressed and restores it on release; it is disabled when the
+wave is not `spectrum` or when the morph envelope or LFO is active. The analysis
 uses `analyseWaveTable` from `plugin/ui/SpectrumAnalysis.cpp`, which reads the
 mip-0 wavetable and returns 64 harmonic magnitudes.
 
@@ -345,11 +348,13 @@ The single-part library footer has five button columns: init part 1/2, rename
 part 1/2, load part 1/2, save part 1/2 and delete part. Import library and
 export library sit at the bottom left and cancel at the bottom right. The
 multi-patch footer uses one row of init multi, rename multi, load multi, save
-multi and delete multi above the same bottom row. Both delete actions remove the
-selected library slot after a confirmation naming the slot and the part or
-patch, and the change goes through the same read-merge-write save as an edit.
-Deleting a part also deletes the multi-patches that refer to it, because a patch
-may not point at an empty part slot.
+multi, delete multi and the `pc recall` switch above the same bottom row. Both
+delete actions remove the selected library slot after a confirmation naming the
+slot and the part or patch, and the change goes through the same read-merge-write
+save as an edit. Deleting a part also deletes the multi-patches that refer to it,
+because a patch may not point at an empty part slot. When `pc recall` is on,
+MIDI Program Change 0 to 63 loads multi slots 01 to 64; the switch is saved in
+the plugin state and defaults to off.
 
 The editor uses dialogs for:
 

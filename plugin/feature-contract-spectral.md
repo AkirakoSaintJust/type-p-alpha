@@ -46,7 +46,9 @@
   attenuates from the last harmonic back toward the first. The opposite edge stays
   at unity, so the next harmonic in is reduced less than the anchor. A window in
   one half still tilts across its own range instead of pivoting on the whole
-  64-bar display. A
+  64-bar display. Each row also shows the live A/B blend and a momentary audition
+  button; the button is disabled when the wave is not `spectrum` or when the
+  morph envelope or morph LFO is active. A
   template load does not change the waveform, whilst the wave select, a spectrum
   paste, or the morph envelope switch or a morph LFO depth moved away from zero
   selects `spectrum`. The mode switch crossfades over 10 ms, a silent part commits

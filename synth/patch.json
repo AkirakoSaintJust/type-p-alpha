@@ -2008,7 +2008,7 @@
     "macro1_midi": {
       "target": "macro.s1",
       "min": 0,
-      "max": 3,
+      "max": 4,
       "curve": "linear",
       "display": "raw",
       "automatable": false
@@ -2016,7 +2016,7 @@
     "macro2_midi": {
       "target": "macro.s2",
       "min": 0,
-      "max": 3,
+      "max": 4,
       "curve": "linear",
       "display": "raw",
       "automatable": false
@@ -2024,7 +2024,7 @@
     "macro3_midi": {
       "target": "macro.s3",
       "min": 0,
-      "max": 3,
+      "max": 4,
       "curve": "linear",
       "display": "raw",
       "automatable": false
@@ -2032,7 +2032,7 @@
     "macro4_midi": {
       "target": "macro.s4",
       "min": 0,
-      "max": 3,
+      "max": 4,
       "curve": "linear",
       "display": "raw",
       "automatable": false
@@ -2040,7 +2040,7 @@
     "macro5_midi": {
       "target": "macro.s5",
       "min": 0,
-      "max": 3,
+      "max": 4,
       "curve": "linear",
       "display": "raw",
       "automatable": false
@@ -2048,7 +2048,7 @@
     "macro6_midi": {
       "target": "macro.s6",
       "min": 0,
-      "max": 3,
+      "max": 4,
       "curve": "linear",
       "display": "raw",
       "automatable": false

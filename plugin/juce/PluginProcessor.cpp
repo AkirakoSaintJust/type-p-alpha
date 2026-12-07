@@ -246,7 +246,114 @@ double TypePAlphaAudioProcessor::macroEffectiveValue(int index) const
         sourceValue = modWheel_.load();
     else if (source == 3)
         sourceValue = noteVelocity_.load();
+    else if (source == 4)
+        sourceValue = channelPressure_.load();
     return p1::macroEffective(knob, sourceValue, range);
+}
+
+void TypePAlphaAudioProcessor::applyPartParams(
+    int part, const std::vector<int32_t>& params)
+{
+    part = juce::jlimit(0, kP1PartCount - 1, part);
+    const int count =
+        juce::jmin(kP1PartParamCount, static_cast<int>(params.size()));
+    for (int i = 0; i < count; ++i) {
+        const auto& spec = kP1ParamSpecs[static_cast<std::size_t>(
+            part * kP1PartParamCount + i)];
+        if (auto* parameter = apvts_.getParameter(spec.id)) {
+            parameter->setValueNotifyingHost(parameter->convertTo0to1(
+                static_cast<float>(params[static_cast<std::size_t>(i)])));
+        }
+    }
+}
+
+void TypePAlphaAudioProcessor::applyRouting(int field, int part, int value)
+{
+    const int id =
+        kP1RoutingBase + field * kP1PartCount + juce::jlimit(0, 1, part);
+    if (id < 0 || id >= kP1ParamCount)
+        return;
+    if (auto* parameter = apvts_.getParameter(
+            kP1ParamSpecs[static_cast<std::size_t>(id)].id)) {
+        parameter->setValueNotifyingHost(
+            parameter->convertTo0to1(static_cast<float>(value)));
+    }
+}
+
+void TypePAlphaAudioProcessor::applyMacroParams(
+    const std::vector<int32_t>& params)
+{
+    const bool current =
+        params.size() == static_cast<std::size_t>(kP1MacroParamCount);
+    for (int i = 0; i < kP1MacroParamCount; ++i) {
+        auto* parameter =
+            apvts_.getParameter(kP1MacroParamIDs[static_cast<std::size_t>(i)]);
+        if (parameter == nullptr)
+            continue;
+        const int value =
+            current
+                ? params[static_cast<std::size_t>(i)]
+                : static_cast<int>(std::lround(parameter->convertFrom0to1(
+                      parameter->getDefaultValue())));
+        parameter->setValueNotifyingHost(
+            parameter->convertTo0to1(static_cast<float>(value)));
+    }
+}
+
+bool TypePAlphaAudioProcessor::loadMultiSlot(int slot)
+{
+    p1::PresetStore::Multi multi;
+    if (!presets_.loadMulti(slot, multi))
+        return false;
+    setPatchName(juce::String(multi.name));
+    for (int part = 0; part < kP1PartCount; ++part) {
+        const int sourceSlot =
+            multi.partSlot[static_cast<std::size_t>(part)] <
+                    p1::PresetStore::kPartSlots
+                ? multi.partSlot[static_cast<std::size_t>(part)]
+                : -1;
+        presets_.setPartSource(part, sourceSlot);
+        if (sourceSlot >= 0) {
+            std::string name;
+            std::vector<int32_t> params;
+            if (presets_.loadPart(sourceSlot, name, params)) {
+                applyPartParams(part, params);
+                setPartName(part, juce::String(name));
+            }
+        }
+        applyRouting(0, part, multi.channel[static_cast<std::size_t>(part)]);
+        applyRouting(1, part, multi.low[static_cast<std::size_t>(part)]);
+        applyRouting(2, part, multi.high[static_cast<std::size_t>(part)]);
+        applyRouting(3, part, multi.level[static_cast<std::size_t>(part)]);
+        applyRouting(4, part, multi.delay[static_cast<std::size_t>(part)]);
+    }
+    applyMacroParams(multi.macro);
+    for (int i = 0; i < p1::PresetStore::kMacroCount; ++i)
+        setMacroName(i, juce::String(multi.macroNames[static_cast<std::size_t>(i)]));
+    presets_.setCurrentMulti(slot);
+    resetPhaseMaps();
+    return true;
+}
+
+void TypePAlphaAudioProcessor::captureProgramChange(
+    const juce::MidiMessage& message)
+{
+    if (!message.isProgramChange() ||
+        !midiProgramChange_.load(std::memory_order_relaxed))
+        return;
+    const int program = message.getProgramChangeNumber();
+    if (program < 0 || program >= p1::PresetStore::kMultiSlots)
+        return;
+    pendingProgramChange_.store(program, std::memory_order_relaxed);
+    triggerAsyncUpdate();
+}
+
+void TypePAlphaAudioProcessor::handleAsyncUpdate()
+{
+    const int slot = pendingProgramChange_.exchange(-1);
+    if (slot < 0 || !midiProgramChange_.load(std::memory_order_relaxed))
+        return;
+    loadMultiSlot(slot);
 }
 
 TypePAlphaAudioProcessor::MacroFeedback
@@ -334,6 +441,11 @@ TypePAlphaAudioProcessor::TypePAlphaAudioProcessor()
       apvts_(*this, nullptr, P1_STATE_TREE_ID, createLayout())
 {
     configurePresetStore(presets_);
+    /* A standalone rig usually wants program-change recall; a DAW may use PC
+     * for its own preset handling, so it stays opt-in there. A saved state
+     * overrides this default. */
+    midiProgramChange_.store(wrapperType == wrapperType_Standalone,
+                             std::memory_order_relaxed);
     lastParams_.fill(std::numeric_limits<int32_t>::min());
     for (int i = 0; i < kP1ParamCount; ++i)
         paramValues_[static_cast<std::size_t>(i)] =
@@ -881,6 +993,11 @@ void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer,
                            message.getVelocity() > 0) {
                     noteVelocity_.store(message.getVelocity(),
                                         std::memory_order_relaxed);
+                } else if (message.isChannelPressure()) {
+                    channelPressure_.store(message.getChannelPressureValue(),
+                                           std::memory_order_relaxed);
+                } else if (message.isProgramChange()) {
+                    captureProgramChange(message);
                 }
                 if (!isEngineMessage(message)) {
                     ++event;
@@ -961,6 +1078,11 @@ void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer,
             } else if (message.isNoteOn() && message.getVelocity() > 0) {
                 noteVelocity_.store(message.getVelocity(),
                                     std::memory_order_relaxed);
+            } else if (message.isChannelPressure()) {
+                channelPressure_.store(message.getChannelPressureValue(),
+                                       std::memory_order_relaxed);
+            } else if (message.isProgramChange()) {
+                captureProgramChange(message);
             }
             if (!isEngineMessage(message))
                 continue;
@@ -1164,6 +1286,9 @@ void TypePAlphaAudioProcessor::getStateInformation(juce::MemoryBlock& destData)
     state.setProperty("uiPage", uiPage_, nullptr);
     state.setProperty("uiPageLayout", kUiPageLayout, nullptr);
     state.setProperty("currentMulti", presets_.currentMulti(), nullptr);
+    state.setProperty(
+        "midiProgramChange",
+        midiProgramChange_.load(std::memory_order_relaxed) ? 1 : 0, nullptr);
     for (int part = 0; part < kP1PartCount; ++part) {
         state.setProperty("partSource" + juce::String(part),
                           presets_.partSource(part), nullptr);
@@ -1323,6 +1448,9 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
     }
     uiPage_ = juce::jlimit(0, kUiPageCount - 1, page);
     presets_.setCurrentMulti(static_cast<int>(state.getProperty("currentMulti", -1)));
+    midiProgramChange_.store(
+        static_cast<int>(state.getProperty("midiProgramChange", 0)) != 0,
+        std::memory_order_relaxed);
     for (int part = 0; part < kP1PartCount; ++part) {
         presets_.setPartSource(
             part, static_cast<int>(

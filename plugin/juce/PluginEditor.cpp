@@ -1758,45 +1758,17 @@ int PluginEditor::currentRouting(int field, int part)
     return 0;
 }
 
-void PluginEditor::applyRouting(int field, int part, int value)
-{
-    const int id = kP1RoutingBase + field * kP1PartCount + juce::jlimit(0, 1, part);
-    if (id < 0 || id >= kP1ParamCount)
-        return;
-    if (auto* parameter = state().getParameter(
-            kP1ParamSpecs[static_cast<std::size_t>(id)].id))
-        parameter->setValueNotifyingHost(
-            parameter->convertTo0to1(static_cast<float>(value)));
-}
-
 std::vector<int32_t> PluginEditor::currentMacroParams()
 {
     std::vector<int32_t> values(static_cast<std::size_t>(kP1MacroParamCount), 0);
     for (int i = 0; i < kP1MacroParamCount; ++i) {
         if (auto* value = state().getRawParameterValue(
-                kP1MacroParamIDs[static_cast<std::size_t>(i)]))
+                kP1MacroParamIDs[static_cast<std::size_t>(i)])) {
             values[static_cast<std::size_t>(i)] =
                 static_cast<int32_t>(std::lround(value->load()));
-    }
-    return values;
-}
-
-void PluginEditor::applyMacroParams(const std::vector<int32_t>& params)
-{
-    const bool current =
-        params.size() == static_cast<std::size_t>(kP1MacroParamCount);
-    for (int i = 0; i < kP1MacroParamCount; ++i) {
-        const auto* spec =
-            p1::ui::findSpec(kP1MacroParamIDs[static_cast<std::size_t>(i)]);
-        if (spec == nullptr)
-            continue;
-        if (auto* parameter = state().getParameter(spec->id)) {
-            const int value = current ? params[static_cast<std::size_t>(i)]
-                                      : spec->def;
-            parameter->setValueNotifyingHost(
-                parameter->convertTo0to1(static_cast<float>(value)));
         }
     }
+    return values;
 }
 
 void PluginEditor::savePartToSlot(int part, int slot)
@@ -1907,36 +1879,8 @@ void PluginEditor::reportLibrarySave(const LibrarySaveResult& result)
 
 void PluginEditor::loadPatchFromSlot(int slot)
 {
-    auto& store = processor_.presets();
-    p1::PresetStore::Multi multi;
-    if (!store.loadMulti(slot, multi))
+    if (!processor_.loadMultiSlot(slot))
         return;
-    processor_.setPatchName(juce::String(multi.name));
-    for (int part = 0; part < kP1PartCount; ++part) {
-        const int sourceSlot =
-            multi.partSlot[static_cast<std::size_t>(part)] <
-                    p1::PresetStore::kPartSlots
-                ? multi.partSlot[static_cast<std::size_t>(part)]
-                : -1;
-        store.setPartSource(part, sourceSlot);
-        if (sourceSlot >= 0) {
-            std::string name;
-            std::vector<int32_t> params;
-            if (store.loadPart(sourceSlot, name, params)) {
-                applyPartParams(part, params);
-                processor_.setPartName(part, juce::String(name));
-            }
-        }
-        applyRouting(0, part, multi.channel[static_cast<std::size_t>(part)]);
-        applyRouting(1, part, multi.low[static_cast<std::size_t>(part)]);
-        applyRouting(2, part, multi.high[static_cast<std::size_t>(part)]);
-        applyRouting(3, part, multi.level[static_cast<std::size_t>(part)]);
-        applyRouting(4, part, multi.delay[static_cast<std::size_t>(part)]);
-    }
-    applyMacroParams(multi.macro);
-    for (int i = 0; i < p1::PresetStore::kMacroCount; ++i)
-        processor_.setMacroName(i, juce::String(multi.macroNames[i]));
-    store.setCurrentMulti(slot);
     refreshNames();
 }
 
@@ -2029,8 +1973,20 @@ void PluginEditor::showPatchBrowser()
                      },
                      "delete multi-patch", "delete");
              }},
+              {"pc recall " +
+                   juce::String(processor_.midiProgramChange() ? "on" : "off"),
+               [this] {
+                   processor_.setMidiProgramChange(
+                       !processor_.midiProgramChange());
+                   closeDialog();
+                   juce::Component::SafePointer<PluginEditor> safe(this);
+                   juce::MessageManager::callAsync([safe] {
+                       if (safe != nullptr)
+                           safe->showPatchBrowser();
+                   });
+               }},
         },
-        5,
+        6,
         LibraryFooter::Item{"import library",
                             [this] {
                                 closeDialog();

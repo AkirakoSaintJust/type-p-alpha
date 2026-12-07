@@ -10,8 +10,8 @@ to [`../design/macros.md`](../design/macros.md), with the research in
 2026-11-23.
 
 The 54 parameters, the CC map, the automation flags, the multi record, the
-target table, the linear and log destination offsets, the relative CC, wheel and
-velocity sources, the per-voice velocity source on the operator levels,
+target table, the linear and log destination offsets, the relative CC, wheel, velocity and
+channel-pressure sources, the per-voice velocity source on the operator levels,
 feedbacks, morphs, envelope rates, LFO rates and LFO depths for the
 all-operator, carrier and modulator rows, the macros page and the
 target-parameter feedback are built. The rest of the per-voice layer is
@@ -50,16 +50,17 @@ a multi-patch is saved, or a source that fights host automation.
   multi size because the library header carries the multi bank size. The six
   values are saved in the APVTS state as well, like the routing parameters.
 - **MIDI/clock impact:** six CCs, appended to the generated map, which lands on
-  CC72 to CC77 after the current last CC of 71. The mod wheel is CC1 and needs its
-  own capture in the bridge. Velocity comes from the note-on, as it already does
-  for the follow cards.
+  CC72 to CC77 after the current last CC of 71. The mod wheel is CC1, velocity
+  comes from the note-on, and channel pressure is captured as the newest value.
+  All three need their own capture in the bridge. Program change is separate: it
+  recalls a multi-patch slot when the library switch is on.
 
 ## Parameter and event semantics
 
 | Parameter | Range | Default | Automatable |
 | --- | --- | --- | --- |
 | `macro1` to `macro6` | -100 to 100 | 0 | yes |
-| `macroN_midi` | 0 off, 1 cc, 2 wheel, 3 velocity | 1 | no |
+| `macroN_midi` | 0 off, 1 cc, 2 wheel, 3 velocity, 4 channel pressure | 1 | no |
 | `macroN_midi_range` | -100 to 100 | 0 | no |
 | `macroN_target1` to `macroN_target3` | the target enum, 0 is none | 0 | no |
 | `macroN_range1` to `macroN_range3` | -100 to 100 | 0 | no |
@@ -67,8 +68,7 @@ a multi-patch is saved, or a source that fights host automation.
 - The table is 54 parameters. The six values are the only automatable ones, and
   the other 48 use `AudioParameterIntAttributes::withAutomatable(false)`.
 - The effective macro is `clamp(knob + source * midi_range, -100, 100)`, where the
-  source is 0 to 1. The CC and the wheel are clamped to 0 to 1, and the velocity
-  is the note's velocity over 127.
+  source is 0 to 1. The CC, wheel, velocity and channel pressure are clamped to 0 to 1.
 - The source law is built. The six values are no longer in the generated CC map,
   and the processor captures CC72 to CC77, CC1 and the note-on velocity as live
   values. The source select and range are per macro, and a source at rest leaves

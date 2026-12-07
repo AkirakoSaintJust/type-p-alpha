@@ -257,9 +257,9 @@ The library path is
 
 `getStateInformation` embeds the packed part and multi banks as base64 in the
 project state. The banks are a portable snapshot, not the shared library. A
-project load restores the APVTS, the names, the UI page and the part sources,
-but it does not write the embedded banks to disk. That prevents an old project
-from replacing a newer shared library.
+project load restores the APVTS, the names, the UI page, the part sources and the
+program-change recall switch, but it does not write the embedded banks to disk.
+That prevents an old project from replacing a newer shared library.
 
 `setStateInformation` migrates the older state versions before restoring the
 APVTS:

@@ -167,7 +167,7 @@ public:
           knob_(editor.state(), params::macroValue(index), "", 92.0f),
           source_(editor.state(), params::macroMidi(index),
                   {"off", "cc " + juce::String(72 + index), "mod wheel",
-                   "velocity"}),
+                   "velocity", "channel pressure"}),
           midiRange_(editor.state(), params::macroMidiRange(index),
                      colour(tokens::green)),
           rename_("rename", true)

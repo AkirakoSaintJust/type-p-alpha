@@ -28,10 +28,11 @@ The source select chooses:
 | 1 | a MIDI CC (72 to 77 by default) |
 | 2 | the mod wheel (CC 1) |
 | 3 | note velocity |
+| 4 | channel pressure |
 
 The six macro CCs are `macroCc_` atomics. The audio thread writes them from
-`processBlock`. The mod wheel and the last note velocity are atomics too. The
-editor reads them for the feedback text.
+`processBlock`. The mod wheel, the last note velocity and the last channel
+pressure are atomics too. The editor reads them for the feedback text.
 
 ## The destination law
 

@@ -525,6 +525,10 @@ int main()
                     juce::MidiMessage::controllerEvent(1, controller,
                                                        controllerValue),
                     0);
+            } else if (source == 4) {
+                events.addEvent(
+                    juce::MidiMessage::channelPressureChange(1, controllerValue),
+                    0);
             }
             instance->processBlock(out, events);
             return out;
@@ -535,6 +539,10 @@ int main()
               "the cc source moves the macro");
         check(!matches(renderWithSource(2, 1, 127, 100), reference, kFrames),
               "the wheel source moves the macro");
+        check(matches(renderWithSource(4, -1, 0, 100), reference, kFrames),
+              "a channel pressure source at rest leaves the macro at the knob");
+        check(!matches(renderWithSource(4, -1, 100, 100), reference, kFrames),
+              "the channel pressure source moves the macro");
         check(!matches(renderWithSource(3, -1, 0, 100), reference, kFrames),
               "the velocity source moves the macro");
         check(!matches(renderWithSource(3, -1, 0, 100,
@@ -1128,6 +1136,42 @@ int main()
     }
 
     {
+        auto owner = std::make_unique<TypePAlphaAudioProcessor>();
+        auto& processor = *owner;
+        auto& store = processor.presets();
+        const auto* ratioSpec = p1::ui::findSpec("op1_ratio.p0");
+        check(ratioSpec != nullptr, "find the ratio parameter for a PC test");
+        const int ratioIndex =
+            ratioSpec != nullptr
+                ? static_cast<int>(ratioSpec - kP1ParamSpecs.data())
+                : 0;
+        std::vector<int32_t> part(static_cast<std::size_t>(kP1PartParamCount),
+                                  0);
+        part[static_cast<std::size_t>(ratioIndex)] = 131072;
+        check(store.savePart(7, "pc part", part),
+              "save a part for PC recall");
+        std::vector<uint8_t> slots(static_cast<std::size_t>(kP1PartCount), 0xFF);
+        slots[0] = 7;
+        std::vector<int32_t> level(static_cast<std::size_t>(kP1PartCount), 99);
+        std::vector<int32_t> zero(static_cast<std::size_t>(kP1PartCount), 0);
+        std::vector<int32_t> high(static_cast<std::size_t>(kP1PartCount), 127);
+        check(store.saveMulti(3, "pc patch", slots, level, zero, zero, zero,
+                              high),
+              "save a multi for PC recall");
+        check(processor.loadMultiSlot(3), "load a multi slot directly");
+        check(processor.getPatchName() == "pc patch" &&
+                  processor.getPartName(0) == "pc part",
+              "the multi load restores the patch and part names");
+        if (auto* ratio =
+                processor.parameters().getRawParameterValue("op1_ratio.p0")) {
+            check(static_cast<int>(std::lround(ratio->load())) == 131072,
+                  "the multi load applies the part parameters");
+        } else {
+            check(false, "the multi load has a ratio parameter");
+        }
+    }
+
+    {
         auto sourceOwner = std::make_unique<TypePAlphaAudioProcessor>();
     auto& source = *sourceOwner;
         auto restoredOwner = std::make_unique<TypePAlphaAudioProcessor>();
@@ -1141,13 +1185,18 @@ int main()
             sourceParameter->setValueNotifyingHost(
                 sourceParameter->convertTo0to1(static_cast<float>(middle)));
         }
-        juce::MemoryBlock fullState;
+        check(!source.midiProgramChange(),
+              "program change recall starts off");
         source.setMacroName(0, "macro test");
+        source.setMidiProgramChange(true);
+        juce::MemoryBlock fullState;
         source.getStateInformation(fullState);
         restored.setStateInformation(fullState.getData(),
                                      static_cast<int>(fullState.getSize()));
         check(restored.getMacroName(0) == "macro test",
               "the state restores a macro name");
+        check(restored.midiProgramChange(),
+              "the state restores the program change switch");
         bool allRestored = true;
         for (const auto& spec : kP1ParamSpecs) {
             auto* actual =
