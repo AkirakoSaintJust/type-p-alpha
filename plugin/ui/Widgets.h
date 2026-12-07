@@ -214,19 +214,33 @@ private:
 class P1Spectro : public juce::Component {
 public:
     P1Spectro();
+    /* The operator and part taps run at 96 kHz; the header output spectro
+     * overrides this with the host rate. */
+    void setSampleRate(double sampleRate);
     void setSamples(const float* samples, int count);
     void paint(juce::Graphics& g) override;
+    void mouseMove(const juce::MouseEvent& event) override;
+    void mouseExit(const juce::MouseEvent& event) override;
 
 private:
-    static constexpr int kWindow = 512;
+    void rebuildBars();
+    void updateHover(int x);
+    static constexpr int kFftOrder = 11;
+    static constexpr int kWindow = 1 << kFftOrder;
     static constexpr int kBars = 64;
     static constexpr double kMinHz = 40.0;
     static constexpr double kMaxHz = 20000.0;
-    juce::dsp::FFT fft_{9};
-    std::array<float, 1024> fftData_{};
+    juce::dsp::FFT fft_{kFftOrder};
+    std::array<float, 2 * kWindow> fftData_{};
     std::array<float, kWindow> window_{};
-    std::array<int, kBars> barBin_{};
+    std::array<int, kBars> barFirst_{};
+    std::array<int, kBars> barLast_{};
+    std::array<float, kBars> barHz_{};
+    std::array<float, kBars> lastDb_{};
     std::vector<float> samples_;
+    double sampleRate_ = 96000.0;
+    float windowSum_ = 1.0f;
+    int hoverBar_ = -1;
 };
 
 class P1SpectralBars : public juce::Component {

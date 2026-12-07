@@ -78,7 +78,7 @@ public:
     {
         editor_.processor().readTapScope(
             op_ * 2 + part_, scratch_.data(), static_cast<int>(scratch_.size()));
-        scope_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
+        scope_.setSamples(scratch_.data() + (scratch_.size() - 512), 512);
         spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
         amp_.tick();
         fb_.tick();
@@ -97,7 +97,7 @@ private:
     OscillatorCard osc_;
     AmplitudeEnvelopeCard amp_;
     FeedbackEnvelopeCard fb_;
-    std::array<float, 512> scratch_{};
+    std::array<float, 2048> scratch_{};
 };
 
 class OpLfoColumn : public juce::Component {

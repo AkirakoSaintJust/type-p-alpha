@@ -113,8 +113,12 @@ reflects the current ringmod state as well as the algorithm.
 The output section is a `scope` and `spectro` segmented control. The two
 `P1Scope` and `P1Spectro` components share the same 330 by 50 area and one is
 visible at a time. The scope draws the last samples from the output `ScopeRing`.
-The spectrogram computes a 512-sample FFT with `juce::dsp::FFT` and draws 64
-bars on a logarithmic 40 Hz to 20 kHz axis, with Hz labels along the bottom. The
+The spectrogram computes a 2,048-sample FFT with `juce::dsp::FFT` and draws 64
+bars on a logarithmic 40 Hz to 20 kHz axis, with Hz labels along the bottom.
+Each bar sums the bins between geometric edges, the level is mapped from a
+60 dB range, and hovering a bar shows its frequency and level. The tap
+spectrograms use the 96 kHz core rate; the header output spectrogram uses the
+host rate. The
 `volume` slider is `P1VolumeSlider`, which shows the fader position and the dB
 text from `VolumeLaw.h`.
 

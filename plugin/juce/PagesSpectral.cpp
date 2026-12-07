@@ -794,7 +794,7 @@ public:
         editor_.processor().readTapScope(
             op_ * 2 + part_, scratch_.data(),
             static_cast<int>(scratch_.size()));
-        scope_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
+        scope_.setSamples(scratch_.data() + (scratch_.size() - 512), 512);
         spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
         header_.tick();
         repaint();
@@ -820,7 +820,7 @@ private:
     P1Scope scope_;
     P1Spectro spectro_;
     OscillatorCard osc_;
-    std::array<float, 512> scratch_{};
+    std::array<float, 2048> scratch_{};
 };
 
 class SpectraModColumn : public juce::Component {

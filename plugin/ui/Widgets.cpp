@@ -978,21 +978,59 @@ void P1Scope::paint(juce::Graphics& g)
 
 P1Spectro::P1Spectro()
 {
-    setInterceptsMouseClicks(false, false);
+    /* The hover readout needs mouse moves; clicks do nothing. */
+    setInterceptsMouseClicks(true, false);
+    setMouseCursor(juce::MouseCursor::CrosshairCursor);
+    constexpr double twoPi = juce::MathConstants<double>::twoPi;
+    double sum = 0.0;
     for (int i = 0; i < kWindow; ++i) {
-        window_[static_cast<size_t>(i)] =
-            0.5f - 0.5f * std::cos(juce::MathConstants<float>::twoPi *
-                                  static_cast<float>(i) / 511.0f);
+        const double x = twoPi * static_cast<double>(i) /
+                         static_cast<double>(kWindow - 1);
+        const float w = static_cast<float>(
+            0.35875 - 0.48829 * std::cos(x) + 0.14128 * std::cos(2.0 * x) -
+            0.01168 * std::cos(3.0 * x));
+        window_[static_cast<size_t>(i)] = w;
+        sum += w;
     }
+    windowSum_ = static_cast<float>(juce::jmax(1.0, sum));
+    rebuildBars();
+}
+
+void P1Spectro::rebuildBars()
+{
     /* A logarithmic frequency axis gives the low end more bars and reaches
-     * 20 kHz at the right edge. The FFT bin is 48 kHz / 512. */
+     * 20 kHz at the right edge. The bar edges are geometric, and each bar
+     * sums the FFT bins between its edges instead of taking one bin. */
     const double ratio = kMaxHz / kMinHz;
+    const double binHz = sampleRate_ / static_cast<double>(kWindow);
     for (int i = 0; i < kBars; ++i) {
         const double f =
             kMinHz * std::pow(ratio, static_cast<double>(i) / (kBars - 1));
-        barBin_[static_cast<size_t>(i)] = juce::jlimit(
-            1, 255, static_cast<int>(std::lround(f / (48000.0 / 512.0))));
+        barHz_[static_cast<size_t>(i)] = static_cast<float>(f);
+        const double low =
+            i == 0 ? kMinHz
+                   : std::sqrt(static_cast<double>(barHz_[static_cast<size_t>(i - 1)]) * f);
+        const double high =
+            i == kBars - 1
+                ? kMaxHz
+                : std::sqrt(f * static_cast<double>(barHz_[static_cast<size_t>(i + 1)]));
+        int first = static_cast<int>(std::floor(low / binHz));
+        int last = static_cast<int>(std::ceil(high / binHz));
+        first = juce::jlimit(1, kWindow / 2 - 1, first);
+        last = juce::jlimit(first, kWindow / 2 - 1, last);
+        barFirst_[static_cast<size_t>(i)] = first;
+        barLast_[static_cast<size_t>(i)] = last;
     }
+    repaint();
+}
+
+void P1Spectro::setSampleRate(double sampleRate)
+{
+    if (sampleRate < 1000.0 ||
+        std::abs(sampleRate - sampleRate_) < 0.5)
+        return;
+    sampleRate_ = sampleRate;
+    rebuildBars();
 }
 
 void P1Spectro::setSamples(const float* samples, int count)
@@ -1019,21 +1057,48 @@ void P1Spectro::paint(juce::Graphics& g)
         static_cast<float>(getHeight() - labelHeight);
     const float barWidth = static_cast<float>(getWidth()) / kBars;
     for (int i = 0; i < kBars; ++i) {
-        const int bin = barBin_[static_cast<size_t>(i)];
-        float magnitude = 0.0f;
-        for (int k = bin; k < juce::jmin(256, bin + 3); ++k)
-            magnitude = juce::jmax(magnitude, fftData_[static_cast<size_t>(k)]);
-        magnitude = magnitude / 512.0f;
-        /* The same 4x as the scope, because the operator level curve leaves
-         * normal patches well below full scale. Lift the log argument to keep
-         * the bars readable. The clamp keeps a loud spectrum at full height. */
+        float power = 0.0f;
+        for (int k = barFirst_[static_cast<size_t>(i)];
+             k <= barLast_[static_cast<size_t>(i)]; ++k)
+            power += fftData_[static_cast<size_t>(k)] *
+                     fftData_[static_cast<size_t>(k)];
+        /* The transform returns bin magnitudes. Undo the window's coherent
+         * gain, and the factor 2 accounts for the single-sided spectrum. */
+        const float amplitude =
+            2.0f * std::sqrt(power) / windowSum_;
+        const float db = 20.0f * std::log10(juce::jmax(amplitude, 1.0e-6f));
+        lastDb_[static_cast<size_t>(i)] = db;
         const float level = juce::jlimit(
-            0.04f, 1.0f, std::log10(1.0f + magnitude * 360.0f));
+            0.0f, 1.0f, (db + 60.0f) / 60.0f);
         const float height = level * (barHeight - 1.0f);
         g.setColour(colour(i % 5 == 0 ? tokens::purple : tokens::pink));
         g.fillRect(static_cast<float>(i) * barWidth + 0.5f,
                    barHeight - height, juce::jmax(1.0f, barWidth - 1.0f),
                    height);
+    }
+    if (hoverBar_ >= 0 && hoverBar_ < kBars) {
+        const float x =
+            (static_cast<float>(hoverBar_) + 0.5f) * barWidth;
+        g.setColour(colour(tokens::white).withAlpha(0.45f));
+        g.drawVerticalLine(juce::roundToInt(x), 0.0f,
+                           static_cast<float>(getHeight()));
+        g.setColour(colour(tokens::bg).withAlpha(0.78f));
+        g.fillRect(0, 0, getWidth(), 11);
+        const float hz = barHz_[static_cast<size_t>(hoverBar_)];
+        juce::String text =
+            hz >= 1000.0f
+                ? juce::String(static_cast<double>(hz / 1000.0f), 2) + " kHz"
+                : juce::String(static_cast<double>(hz),
+                               hz < 100.0f ? 1 : 0) + " Hz";
+        text << "  "
+             << juce::String(
+                    static_cast<double>(lastDb_[static_cast<size_t>(hoverBar_)]),
+                    1)
+             << " dB";
+        g.setFont(uiFont(tokens::textLegend));
+        g.setColour(colour(tokens::white));
+        g.drawText(text, 4, 0, getWidth() - 8, 10,
+                   juce::Justification::centredLeft, false);
     }
     if (labelHeight > 0) {
         g.setFont(uiFont(tokens::textLegend));
@@ -1050,6 +1115,35 @@ void P1Spectro::paint(juce::Graphics& g)
             g.drawText(text, juce::roundToInt(x) - 16, getHeight() - labelHeight,
                        32, labelHeight, juce::Justification::centred, false);
         }
+    }
+}
+
+void P1Spectro::updateHover(int x)
+{
+    if (getWidth() <= 0) {
+        hoverBar_ = -1;
+        return;
+    }
+    const int bar = juce::jlimit(
+        0, kBars - 1,
+        static_cast<int>(static_cast<float>(x) /
+                         (static_cast<float>(getWidth()) / kBars)));
+    if (bar != hoverBar_) {
+        hoverBar_ = bar;
+        repaint();
+    }
+}
+
+void P1Spectro::mouseMove(const juce::MouseEvent& event)
+{
+    updateHover(event.x);
+}
+
+void P1Spectro::mouseExit(const juce::MouseEvent&)
+{
+    if (hoverBar_ >= 0) {
+        hoverBar_ = -1;
+        repaint();
     }
 }
 

@@ -212,14 +212,15 @@ public:
             repaint();
         }
         setPatchName(editor_.processor().getPatchName());
+        spectroView_.setSampleRate(editor_.processor().getSampleRate());
         editor_.processor().readOutputScope(scratch_.data(),
                                             static_cast<int>(scratch_.size()));
         if (!haveScratch_ ||
             !std::equal(scratch_.begin(), scratch_.end(), lastScratch_.begin())) {
             haveScratch_ = true;
             lastScratch_ = scratch_;
-            scopeView_.setSamples(scratch_.data(),
-                                  static_cast<int>(scratch_.size()));
+            scopeView_.setSamples(scratch_.data() + (scratch_.size() - 512),
+                                  512);
             spectroView_.setSamples(scratch_.data(),
                                     static_cast<int>(scratch_.size()));
         }
@@ -286,8 +287,8 @@ private:
     SegmentButton scopeSeg_{"scope"};
     SegmentButton spectroSeg_{"spectro"};
     bool spectroMode_ = false;
-    std::array<float, 512> scratch_{};
-    std::array<float, 512> lastScratch_{};
+    std::array<float, 2048> scratch_{};
+    std::array<float, 2048> lastScratch_{};
     bool haveScratch_ = false;
     juce::String multiName_{"init patch"};
 };

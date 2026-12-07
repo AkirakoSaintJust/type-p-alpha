@@ -139,9 +139,9 @@ I haven't designed a listening test.
 
 ## Done
 
-1. More precise spectrograms, with clear differentiation of odd and even harmonics,
-   and maybe some numbers for easier reading. Being able to reliably see the
-   spectra is essential for additive-style synthesis.
+1. More precise spectrograms: a 2,048-point FFT, a dB-scaled logarithmic axis
+   and a hover frequency/level readout. Being able to reliably see the spectra
+   is essential for additive-style synthesis.
 2. A 64-harmonic spectral oscillator per operator, with two editable spectra, a
    morph envelope and a morph LFO, and K5-style editing controls expanded and
    modified for the Type P (see the [additive synthesis
