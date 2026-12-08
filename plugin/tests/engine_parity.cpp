@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <memory>
+#include <string>
 
 #include "Engine.hpp"
 #include "MidiBridge.hpp"
@@ -401,6 +402,107 @@ void test_pan_envelope()
           "the release returns the pan to centre");
 }
 
+/* The operator ratio is a part parameter, but the voice increment used to be
+ * derived only at note-on. A held note therefore ignored the ratio knob. The
+ * pre-block now re-derives it every control block; verify both the live update
+ * and that an unchanged ratio does not drift. */
+void test_live_operator_ratio()
+{
+    p1::Engine engine;
+    engine.reset();
+    engine.setParam(param_id("level.p1"), 0);
+    engine.setParam(param_id("algorithm.p0"), 14);
+    for (int op = 1; op <= 4; ++op) {
+        const std::string prefix = "op" + std::to_string(op);
+        engine.setParam(param_id((prefix + "_level.p0").c_str()), 99);
+        engine.setParam(param_id((prefix + "_mute.p0").c_str()), 0);
+        engine.setParam(param_id((prefix + "_waveform.p0").c_str()), 0);
+    }
+    engine.setParam(param_id("op1_ratio.p0"), 65536);
+    engine.noteOn(60, 100);
+
+    int32_t buffer[128] = {};
+    engine.render(buffer, 64);
+    auto* state = engine.state();
+    int voice = -1;
+    for (int v = 0; v < NVOICE; ++v) {
+        if (state->voice_gate[v]) {
+            voice = v;
+            break;
+        }
+    }
+    check(voice >= 0, "live ratio: a voice is sounding");
+    if (voice < 0)
+        return;
+
+    const uint32_t base = static_cast<uint32_t>(
+        (static_cast<uint64_t>(state->voice_inc[voice]) *
+         static_cast<uint32_t>(state->part_bend_q16[state->voice_part[voice]])) >>
+        16);
+    const uint32_t one = static_cast<uint32_t>(
+        (static_cast<uint64_t>(base) * 65536u) >> 16);
+    check(state->op1_ph_inc[voice] == one,
+          "live ratio: the note-on increment uses the ratio");
+
+    engine.render(buffer, 64);
+    check(state->op1_ph_inc[voice] == one,
+          "live ratio: an unchanged ratio keeps the increment");
+
+    engine.setParam(param_id("op1_ratio.p0"), 131072);
+    engine.render(buffer, 64);
+    const uint32_t two = static_cast<uint32_t>(
+        (static_cast<uint64_t>(base) * 131072u) >> 16);
+    check(state->op1_ph_inc[voice] == two,
+          "live ratio: a held note follows the ratio knob");
+}
+
+/* Part transpose and fine tune were folded into the per-voice detune at
+ * note-on. The pre-block now folds the current tune in and rebuilds the target
+ * increment, so a held note follows both knobs. */
+void test_live_part_tuning()
+{
+    p1::Engine engine;
+    engine.reset();
+    engine.setParam(param_id("level.p1"), 0);
+    engine.setParam(param_id("algorithm.p0"), 14);
+    for (int op = 1; op <= 4; ++op) {
+        const std::string prefix = "op" + std::to_string(op);
+        engine.setParam(param_id((prefix + "_level.p0").c_str()), 99);
+        engine.setParam(param_id((prefix + "_mute.p0").c_str()), 0);
+        engine.setParam(param_id((prefix + "_waveform.p0").c_str()), 0);
+    }
+    engine.setParam(param_id("transpose.p0"), 0);
+    engine.setParam(param_id("detune.p0"), 0);
+    engine.noteOn(60, 100);
+
+    int32_t buffer[128] = {};
+    engine.render(buffer, 64);
+    auto* state = engine.state();
+    int voice = -1;
+    for (int v = 0; v < NVOICE; ++v) {
+        if (state->voice_gate[v]) {
+            voice = v;
+            break;
+        }
+    }
+    check(voice >= 0, "live tuning: a voice is sounding");
+    if (voice < 0)
+        return;
+
+    const uint32_t before = state->voice_inc[voice];
+    engine.setParam(param_id("transpose.p0"), 12);
+    engine.render(buffer, 64);
+    const uint32_t up = state->voice_inc[voice];
+    check(up > before * 19u / 10u && up < before * 21u / 10u,
+          "live tuning: an octave transpose moves a held voice");
+
+    engine.setParam(param_id("transpose.p0"), 0);
+    engine.setParam(param_id("detune.p0"), 50);
+    engine.render(buffer, 64);
+    check(state->voice_inc[voice] > before,
+          "live tuning: fine tune moves a held voice");
+}
+
 } // namespace
 
 int main(int argc, char** argv)
@@ -503,6 +605,8 @@ int main(int argc, char** argv)
     test_bend_per_part();
     test_pan_per_part();
     test_pan_envelope();
+    test_live_operator_ratio();
+    test_live_part_tuning();
     std::printf("engine: %s\n", failures ? "FAILED" : "passed");
     return failures ? 1 : 0;
 }

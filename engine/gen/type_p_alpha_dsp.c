@@ -625,9 +625,11 @@ typedef struct type_p_alpha_state {
     uint32_t voice_inc[NVOICE];
     uint32_t voice_target_inc[NVOICE];
     int32_t voice_detune[NVOICE];
+    int32_t voice_unison_detune[NVOICE];
     uint32_t voice_fade[NVOICE];
     int32_t voice_pending_velocity[NVOICE];
     int32_t voice_pending_detune[NVOICE];
+    int32_t voice_pending_unison_detune[NVOICE];
     uint32_t mono_order[N_PART][128];
     uint32_t mono_serial[N_PART];
     int32_t part_bend_q16[N_PART];
@@ -7424,9 +7426,11 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define voice_inc (S->voice_inc)
 #define voice_target_inc (S->voice_target_inc)
 #define voice_detune (S->voice_detune)
+#define voice_unison_detune (S->voice_unison_detune)
 #define voice_fade (S->voice_fade)
 #define voice_pending_velocity (S->voice_pending_velocity)
 #define voice_pending_detune (S->voice_pending_detune)
+#define voice_pending_unison_detune (S->voice_pending_unison_detune)
 #define mono_order (S->mono_order)
 #define mono_serial (S->mono_serial)
 #define part_bend_q16 (S->part_bend_q16)
@@ -8870,6 +8874,7 @@ P1_DSP_API void type_p_alpha_render_pre_block(void) {
         voice_age[v] = ++ages;
         voice_velocity[v] = voice_pending_velocity[v];
         voice_detune[v] = voice_pending_detune[v];
+        voice_unison_detune[v] = voice_pending_unison_detune[v];
         voice_delay[v] = 0u;
         voice_rel[v] = 0u;
         voice_gate[v] = 1u;
@@ -8972,6 +8977,17 @@ P1_DSP_API void type_p_alpha_render_pre_block(void) {
             voice_inc[v] = cur;
             type_p_alpha_note_derived(v);
         }
+    }
+    for (uint32_t v = 0; v < NVOICE; v++) {
+        if (!voice_gate[v]) continue;
+        const int32_t tune = p1_tune_q16(vm_transpose[voice_part[v]] / 12, vm_transpose[voice_part[v]] % 12, vm_detune[voice_part[v]]);
+        const int32_t det = p1_q16_mul(voice_unison_detune[v], tune);
+        if (det == voice_detune[v]) continue;
+        voice_detune[v] = det;
+        const uint32_t tgt = (uint32_t)(((uint64_t)note_to_inc(voice_note[v]) *
+            (uint32_t)det) >> 16);
+        voice_target_inc[v] = tgt;
+        if (vm_mode[voice_part[v]] != 1u || !vm_portamento[voice_part[v]]) voice_inc[v] = tgt;
     }
     for (uint32_t v = 0; v < NVOICE; v++)
         if (voice_gate[v]) type_p_alpha_note_derived(v);
@@ -21688,13 +21704,13 @@ P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_
                 chosen[mv] = 1;
                 voice_part[mv] = (uint8_t)p;
                 if (count <= 1u) {
-                    voice_detune[mv] = 65536;
+                    voice_unison_detune[mv] = 65536;
                 } else {
                     int32_t step = span / (int32_t)(count - 1u);
                     int32_t cents = -span / 2 + (int32_t)k * step;
-                    voice_detune[mv] = 65536 + cents * 38;
+                    voice_unison_detune[mv] = 65536 + cents * 38;
                 }
-                voice_detune[mv] = p1_q16_mul(voice_detune[mv],
+                voice_detune[mv] = p1_q16_mul(voice_unison_detune[mv],
                                               p1_tune_q16(vm_transpose[p] / 12, vm_transpose[p] % 12, vm_detune[p]));
                 voice_delay[mv] = (uint32_t)((part_delay[p] > 0 && !was) ? part_delay[p] * 96 : 0);
                 voice_note[mv] = (uint8_t)active;
@@ -21724,7 +21740,8 @@ P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_
                 if (score < best) { best = score; bp = v; }
             }
             chosen[bp] = 1;
-            const int32_t bp_detune = p1_q16_mul(65536, p1_tune_q16(vm_transpose[p] / 12, vm_transpose[p] % 12, vm_detune[p]));
+            const int32_t bp_unison = 65536;
+            const int32_t bp_detune = p1_q16_mul(bp_unison, p1_tune_q16(vm_transpose[p] / 12, vm_transpose[p] % 12, vm_detune[p]));
             if (voice_gate[bp] || voice_rel[bp] > 0u) {
                 /* Fade the old voice over 64 samples and apply the new
                  * note from zero after it. The old note keeps its
@@ -21734,10 +21751,12 @@ P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_
                 voice_pending_velocity[bp] = (int32_t)(velocity * 258u);
                 voice_pending_part[bp] = (uint8_t)p;
                 voice_pending_detune[bp] = bp_detune;
+                voice_pending_unison_detune[bp] = bp_unison;
                 voice_fade[bp] = 128u;
             } else {
                 voice_part[bp] = (uint8_t)p;
                 voice_detune[bp] = bp_detune;
+                voice_unison_detune[bp] = bp_unison;
                 voice_delay[bp] = (uint32_t)(part_delay[p] > 0 ? part_delay[p] * 96 : 0);
                 picked[npicked++] = bp;
             }
