@@ -8973,6 +8973,8 @@ P1_DSP_API void type_p_alpha_render_pre_block(void) {
             type_p_alpha_note_derived(v);
         }
     }
+    for (uint32_t v = 0; v < NVOICE; v++)
+        if (voice_gate[v]) type_p_alpha_note_derived(v);
 }
 
 P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames) {
