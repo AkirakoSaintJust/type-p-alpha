@@ -195,6 +195,31 @@ kernels are the next candidates, but they are already much smaller than the
 macro path was; splitting them into separate part-major loops is only worth it
 if a later profile shows one of them dominating again.
 
+## Part-invariant block fields
+
+The block-derived pass recomputes every voice-scaled value once per control
+block. 56 of its 347 fields depend only on the voice's part: the LFO bases,
+rate steps and depth steps, the oscillator wave selection, and the filter
+resonance constant. The generator now emits a small part-major pass that
+evaluates those 56 values once per part and broadcasts them to that part's
+voices, then runs the remaining per-voice fields in their original order. The
+spectral tick stays in the per-voice pass because it commits one bank per block
+and must keep its side effect.
+
+This is bit-exact: same fields, same values, same write set (the broadcast keeps
+the `gate || rel` guard), and the per-voice pass still runs after the broadcast
+so the oscillator table base can read the hoisted wave selection.
+
+A/B on the same host, alternating the old and new binaries:
+
+| Bench | Old | New |
+| --- | ---: | ---: |
+| engine, four operators | 79.5–83.5 us | 74.2–81.5 us |
+| engine, release tail | 21–22 us | 18.6–19.6 us |
+
+That is about **4%** off the engine path; the wrapper bench is within its own
+run-to-run noise. Correctness: full release suite **24/24 passed**.
+
 ## Proposed branches
 
 Create these from `experiment/engine-performance`, one experiment each:
@@ -207,7 +232,8 @@ Create these from `experiment/engine-performance`, one experiment each:
 | `experiment/engine-perf-active-ops` | Skip muted operators | Prototype rejected; state not preserved |
 | `experiment/engine-perf-sync` | Dirty-parameter set instead of walking all parameters | Merged; 24/24, 10–13% off the wrapper |
 | `experiment/engine-perf-control-simd` | Compiler vectorisation pragma on the voice prologue | Kept as evidence; Clang cannot vectorise the loop |
-| `experiment/engine-perf-control-kernels` | Split the macro kernel into an inline guard and an out-of-line slow path | Benchmarked; 24/24, merge candidate |
+| `experiment/engine-perf-control-kernels` | Split the macro kernel into an inline guard and an out-of-line slow path | Merged; 24/24, 12% off the engine |
+| `experiment/engine-perf-part-fields` | Hoist the part-invariant block-derived fields | 24/24, merge candidate; ~4% off the engine |
 | `experiment/engine-perf-sample-simd` | Sample-outer AVX2 across voice groups | Not started |
 
 ## Quality gate
