@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <limits>
 #include <string>
+#include <map>
 #include <vector>
 
 #include <juce_audio_processors/juce_audio_processors.h>
@@ -52,11 +53,13 @@ struct LibrarySaveResult {
     std::string name;
 };
 
-class TypePAlphaAudioProcessor : public juce::AudioProcessor,
-                                 private juce::AsyncUpdater {
+class TypePAlphaAudioProcessor
+    : public juce::AudioProcessor,
+      private juce::AsyncUpdater,
+      private juce::AudioProcessorValueTreeState::Listener {
 public:
     TypePAlphaAudioProcessor();
-    ~TypePAlphaAudioProcessor() override = default;
+    ~TypePAlphaAudioProcessor() override;
 
     void prepareToPlay(double sampleRate, int samplesPerBlock) override;
     void releaseResources() override;
@@ -149,6 +152,8 @@ private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     static void feedMessage(p1::MidiBridge& midi, const juce::MidiMessage& message);
     void handleAsyncUpdate() override;
+    void parameterChanged(const juce::String& parameterID, float) override;
+    void markAllParamsDirty();
     void captureProgramChange(const juce::MidiMessage& message);
     void applyPartParams(int part, const std::vector<int32_t>& params);
     void applyRouting(int field, int part, int value);
@@ -175,6 +180,9 @@ private:
     p1::RateBridge rateBridge_;
     juce::AudioProcessorValueTreeState apvts_;
     std::array<int32_t, kP1ParamCount> lastParams_{};
+    static constexpr int kParamDirtyWords = (kP1ParamCount + 31) / 32;
+    std::array<std::atomic<uint32_t>, kParamDirtyWords> paramDirty_{};
+    std::map<std::string, int, std::less<>> paramIndexById_;
     std::array<std::atomic<float>*, kP1ParamCount> paramValues_{};
     std::array<std::atomic<float>*, 6> macroValueValues_{};
     std::array<std::atomic<float>*, 6> macroMidiValues_{};

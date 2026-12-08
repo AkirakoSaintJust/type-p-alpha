@@ -129,6 +129,18 @@ snapshots and the audio tests. This is the first safe candidate: it does not
 touch a sound that can still be heard, and note-on resets the voice before it
 can produce audio again.
 
+## Dirty-parameter sync experiment
+
+`syncParams` used to load and compare all 2,355 parameters every control block.
+The branch registers an APVTS listener and sets one bit in a lock-free dirty
+word when a parameter changes. `syncParams` scans the 74 dirty words and only
+touches the parameters that changed. The map from parameter id to index is built
+once and is read-only afterwards.
+
+Correctness: full release suite **24/24 passed**, including state restore,
+automation-driven parameter changes and the editor snapshots. A direct
+wrapper-level benchmark is still needed before merging.
+
 ## Proposed branches
 
 Create these from `experiment/engine-performance`, one experiment each:

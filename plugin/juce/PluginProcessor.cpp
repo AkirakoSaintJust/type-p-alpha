@@ -2,6 +2,7 @@
 #include "PluginProcessor.h"
 
 #include <algorithm>
+#include <bit>
 #include <cmath>
 #include <limits>
 
@@ -447,9 +448,14 @@ TypePAlphaAudioProcessor::TypePAlphaAudioProcessor()
     midiProgramChange_.store(wrapperType == wrapperType_Standalone,
                              std::memory_order_relaxed);
     lastParams_.fill(std::numeric_limits<int32_t>::min());
-    for (int i = 0; i < kP1ParamCount; ++i)
+    for (int i = 0; i < kP1ParamCount; ++i) {
+        const auto& spec = kP1ParamSpecs[static_cast<std::size_t>(i)];
         paramValues_[static_cast<std::size_t>(i)] =
-            apvts_.getRawParameterValue(kP1ParamSpecs[static_cast<std::size_t>(i)].id);
+            apvts_.getRawParameterValue(spec.id);
+        paramIndexById_.emplace(spec.id, i);
+        apvts_.addParameterListener(spec.id, this);
+    }
+    markAllParamsDirty();
     outputVolume_ = apvts_.getRawParameterValue(p1::kVolumeParamID);
     tempoBpmValue_ = apvts_.getRawParameterValue(p1::kTempoParamID);
     tempoManualValue_ = apvts_.getRawParameterValue(p1::kTempoManualParamID);
@@ -631,6 +637,12 @@ TypePAlphaAudioProcessor::createLayout()
     return layout;
 }
 
+TypePAlphaAudioProcessor::~TypePAlphaAudioProcessor()
+{
+    for (const auto& spec : kP1ParamSpecs)
+        apvts_.removeParameterListener(spec.id, this);
+}
+
 void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)
 {
     hostRate_ = sampleRate;
@@ -658,6 +670,7 @@ void TypePAlphaAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBl
     }
     lastParams_.fill(std::numeric_limits<int32_t>::min());
     paramsDirty_.store(false, std::memory_order_relaxed);
+    markAllParamsDirty();
     macroApplied_ = false;
     syncParams();
     const int volumePosition = outputVolume_ != nullptr
@@ -680,23 +693,51 @@ bool TypePAlphaAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts
            out == juce::AudioChannelSet::mono();
 }
 
+void TypePAlphaAudioProcessor::markAllParamsDirty()
+{
+    for (auto& word : paramDirty_)
+        word.store(0xFFFFFFFFu, std::memory_order_relaxed);
+}
+
+void TypePAlphaAudioProcessor::parameterChanged(
+    const juce::String& parameterID, float)
+{
+    const auto found = paramIndexById_.find(parameterID.toRawUTF8());
+    if (found == paramIndexById_.end())
+        return;
+    const int index = found->second;
+    paramDirty_[static_cast<std::size_t>(index / 32)].fetch_or(
+        1u << (index % 32), std::memory_order_relaxed);
+}
+
 void TypePAlphaAudioProcessor::syncParams()
 {
-    for (int i = 0; i < kP1ParamCount; ++i) {
-        const auto* value = paramValues_[static_cast<std::size_t>(i)];
-        if (value == nullptr)
-            continue;
-        const auto next = static_cast<int32_t>(std::lround(value->load()));
-        const int32_t clamped = juce::jlimit(
-            static_cast<int32_t>(kP1ParamSpecs[static_cast<std::size_t>(i)].min),
-            static_cast<int32_t>(kP1ParamSpecs[static_cast<std::size_t>(i)].max),
-            next);
-        if (clamped != lastParams_[static_cast<std::size_t>(i)]) {
-            engine_.setParam(
-                static_cast<uint32_t>(
-                    kP1ParamSpecs[static_cast<std::size_t>(i)].engineId),
-                clamped);
-            lastParams_[static_cast<std::size_t>(i)] = clamped;
+    for (int word = 0; word < kParamDirtyWords; ++word) {
+        uint32_t bits = paramDirty_[static_cast<std::size_t>(word)].exchange(
+            0u, std::memory_order_relaxed);
+        while (bits != 0u) {
+            const int bit = std::countr_zero(bits);
+            bits &= bits - 1u;
+            const int i = word * 32 + bit;
+            if (i >= kP1ParamCount)
+                continue;
+            const auto* value = paramValues_[static_cast<std::size_t>(i)];
+            if (value == nullptr)
+                continue;
+            const auto next = static_cast<int32_t>(std::lround(value->load()));
+            const int32_t clamped = juce::jlimit(
+                static_cast<int32_t>(
+                    kP1ParamSpecs[static_cast<std::size_t>(i)].min),
+                static_cast<int32_t>(
+                    kP1ParamSpecs[static_cast<std::size_t>(i)].max),
+                next);
+            if (clamped != lastParams_[static_cast<std::size_t>(i)]) {
+                engine_.setParam(
+                    static_cast<uint32_t>(
+                        kP1ParamSpecs[static_cast<std::size_t>(i)].engineId),
+                    clamped);
+                lastParams_[static_cast<std::size_t>(i)] = clamped;
+            }
         }
     }
 }
@@ -955,8 +996,10 @@ void TypePAlphaAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer,
     if (frames == 0)
         return;
 
-    if (paramsDirty_.exchange(false, std::memory_order_relaxed))
+    if (paramsDirty_.exchange(false, std::memory_order_relaxed)) {
         lastParams_.fill(std::numeric_limits<int32_t>::min());
+        markAllParamsDirty();
+    }
 
     const int channels = buffer.getNumChannels();
     if (channels == 0) {
