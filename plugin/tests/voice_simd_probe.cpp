@@ -224,9 +224,9 @@ inline int32x4_t wave_atv(int32x4_t phase)
     return vld1q_s32(value);
 }
 
-void vector_block(State& s, int32_t* bus_l, int32_t* bus_r)
+static inline void neon_group(State& s, int v, int32_t* bus_l, int32_t* bus_r)
 {
-    for (int v = 0; v < kVoices; v += 4) {
+    {
         int32x4_t phase[kOps], step[kOps], level[kOps];
         for (int op = 0; op < kOps; ++op) {
             phase[op] = vld1q_s32(
@@ -281,6 +281,16 @@ void vector_block(State& s, int32_t* bus_l, int32_t* bus_r)
     }
 }
 
+void vector_block(State& s, int32_t* bus_l, int32_t* bus_r)
+{
+    /* Two independent 4-lane chains per iteration: 8 voices, matching the AVX2
+     * lane count, so the compiler can interleave the two dependency chains. */
+    for (int v = 0; v < kVoices; v += 8) {
+        neon_group(s, v, bus_l, bus_r);
+        neon_group(s, v + 4, bus_l, bus_r);
+    }
+}
+
 #endif
 
 void init_state(State& s)
@@ -314,7 +324,7 @@ const char* backend_name()
 #if defined(P1_SIMD_AVX2)
     return "avx2 (8 lanes)";
 #elif defined(P1_SIMD_NEON)
-    return "neon (4 lanes)";
+    return "neon (2x4 lanes)";
 #else
     return "scalar";
 #endif
