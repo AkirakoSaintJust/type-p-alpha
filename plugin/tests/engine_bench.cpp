@@ -55,6 +55,26 @@ void fourOperators(p1::Engine& engine)
     }
 }
 
+void fourOperatorsFilter(p1::Engine& engine)
+{
+    fourOperators(engine);
+    set(engine, "filter_on.p0", 1);
+}
+
+/* Same patches with the gated vector path disabled, so the bench reports the
+ * direct scalar/vector pair on the same build and host. */
+void fourOperatorsScalar(p1::Engine& engine)
+{
+    fourOperators(engine);
+    engine.state()->voice_simd = 0;
+}
+
+void fourOperatorsFilterScalar(p1::Engine& engine)
+{
+    fourOperatorsFilter(engine);
+    engine.state()->voice_simd = 0;
+}
+
 void oneCarrier(p1::Engine& engine)
 {
     fourOperators(engine);
@@ -191,6 +211,9 @@ int main()
     std::printf("engine bench: 96 kHz core, %d voices, %d-sample control block\n",
                 24, kBlock);
     benchCore("four operators", fourOperators, true, 10);
+    benchCore("four ops + filter", fourOperatorsFilter, true, 8);
+    benchCore("four ops scalar", fourOperatorsScalar, true, 6);
+    benchCore("four ops + filter scalar", fourOperatorsFilterScalar, true, 6);
     benchCore("one carrier", oneCarrier, true, 10);
     benchCore("all muted", mutedOperators, true, 10);
     benchCore("no voices", fourOperators, false, 5);

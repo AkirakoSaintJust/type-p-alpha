@@ -345,14 +345,15 @@ The Q15 helper is `(a*b + 2^14) >> 15`, matching `p1_q15_mul`, not the
 the engine form and the test reference follows it. The one-pole high multiply
 is the rounded `(a*b + 2^15) >> 16`.
 
-### Voice-vector milestone 1
+### Voice-vector path
 
-The first path is gated to the benchmark configuration, so it cannot change
-any other patch:
+The path is gated so it cannot change any patch outside its supported set:
 
-- algorithm 14 (four carriers) on every part that has an active voice,
-- all four operators on waveform 0, fixed off, phase map off, sync off,
-- ring modulation off, filter off,
+- any algorithm 0–14 on every part that has an active voice,
+- all four operators on waveforms 0–13 (wave 14, the spectral bank, is still
+  scalar),
+- filter on or off,
+- phase map off, sync off, fixed operators off, ring modulation off,
 - feedback level zero on every active voice.
 
 An idle part does not block the gate, so a single-part patch with the default
@@ -360,37 +361,39 @@ idle part 1 still takes the fast path. If the phase map was on in the previous
 block, the gate runs one scalar block first, so the scalar off path resets the
 map's `LASTON`/`SEEDED` state; the vector path resumes on the next block.
 
-In that configuration the per-sample chain is exactly the probe plus the
-envelope gain, and the sample order is:
+The sample order is:
 
-1. route and filter from the **delayed** operator outputs
-   (`ra = q15_mul(d1_out, 32767)`, and the four-carrier sum),
-2. vector operator stage over groups of `P1_V_LANES` voices: phase add,
-   int32 wavetable gather, Q15 amp/TL gain, mute, writing the per-voice
-   outputs,
-3. scalar mix and taps, folding the bus in voice order with the saturating
-   add, and updating the delay state.
+1. scalar router per voice from the **delayed** operator outputs (all 15
+   algorithms, ring off), with a shortcut when every active voice is on
+   algorithm 14,
+2. vector operator stage over groups of `P1_V_LANES` voices: phase add, the
+   FM offset (`q15(route_mod, vel_fm)` plus the feedback delay), int32
+   wavetable gather at the per-voice wave/mip base, Q15 amp/TL gain and mute,
+3. scalar filter (when enabled), mix and taps, folding the bus in voice order
+   with the saturating add and updating the delay state.
 
-The operator stage is the bulk; keeping route/mix scalar preserves the
-delay-one sample order and the saturating bus fold. The gate is checked once
-per control block and is false for every patch outside those conditions.
+The operator stage is the bulk; the router, filter and mix stay scalar so the
+delay-one sample order, the filter state and the saturating bus fold remain
+bit-exact. The gate is checked once per control block.
 
-**Landed.** `engine_parity` renders the same patch with the path off and on and
-compares the audio bit for bit; both AVX2 and NEON must pass. On the 96 kHz,
-24-voice bench:
+**Validated.** `engine_parity` renders the same patch with the path off and on
+across algorithms {0, 1, 5, 11, 14}, waveforms {0, 10, 13} and filter
+off/on, and compares the audio bit for bit; AVX2 and NEON must both pass. On
+the 96 kHz, 24-voice bench (same build, `voice_simd` toggled):
 
 | Case | Scalar | Vector | Change |
 | --- | ---: | ---: | ---: |
-| Four operators | ~78 us | ~46 us | **-41%** |
-| One carrier | ~70 us | ~46 us | **-34%** |
-| All muted | ~75 us | ~45 us | **-40%** |
+| Four operators | 77.2 us | 43.4 us | **-44%** |
+| Four ops + filter | 92.8 us | 64.6 us | **-30%** |
+| One carrier | ~70 us | ~44 us | -37% |
+| All muted | ~75 us | ~43 us | -43% |
 | Release tail | ~21 us | ~19 us | -10% |
-| Spectral four ops | ~105 us | unchanged | gate is false (wave 14) |
+| Spectral four ops | 105 us | unchanged | gate is false (wave 14) |
 
 The path is disabled by setting `state.voice_simd = 0`; the
 `state.voice_simd_blocks` counter lets the test prove it actually ran. The next
-widening step is the other algorithms and waveforms, then phase map/sync, then
-the filter and ring modulation.
+widening step is phase map, sync and fixed operators, then ring modulation,
+feedback and the spectral bank.
 
 ## Proposed branches
 
@@ -408,7 +411,7 @@ Create these from `experiment/engine-performance`, one experiment each:
 | `experiment/engine-perf-part-fields` | Hoist the part-invariant block-derived fields | 24/24, merge candidate; ~4% off the engine |
 | `experiment/engine-perf-sample-simd` | Sample-outer AVX2/NEON across voice groups | Probe merged; 2.9x bit-exact on the modelled chain |
 | `experiment/engine-perf-simd-portable` | Compile-time AVX2/NEON/scalar backends and CI probe | 25/25; ARM timings from the `simd probe` workflow |
-| `experiment/engine-perf-voice-vector` | Gated four-carrier vector operator path | Merged; 25/25, AVX2 and NEON bit-exact, ~40% on the gated cases |
+| `experiment/engine-perf-voice-vector` | Gated vector operator path (algorithms 0–14, waves 0–13, filter on/off) | Merged; 25/25, AVX2+NEON bit-exact, −44% / −30% |
 
 ## Quality gate
 

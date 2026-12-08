@@ -9017,19 +9017,19 @@ static int type_p_alpha_voice_vector_ok(void)
 {
     uint32_t ok_part[N_PART];
     for (uint32_t p = 0; p < N_PART; p++) {
-        ok_part[p] = (algo_algorithm[p] == 14 &&
-            op1_osc_waveform[p] == 0 && op2_osc_waveform[p] == 0 &&
-            op3_osc_waveform[p] == 0 && op4_osc_waveform[p] == 0 &&
+        ok_part[p] = (op1_osc_waveform[p] >= 0 &&
+            op1_osc_waveform[p] < 14 && op2_osc_waveform[p] >= 0 &&
+            op2_osc_waveform[p] < 14 && op3_osc_waveform[p] >= 0 &&
+            op3_osc_waveform[p] < 14 && op4_osc_waveform[p] >= 0 &&
+            op4_osc_waveform[p] < 14 &&
             !op1_phase_on[p] && !op2_phase_on[p] &&
             !op3_phase_on[p] && !op4_phase_on[p] &&
             !op1_sync_on[p] && !op2_sync_on[p] &&
             !op3_sync_on[p] && !op4_sync_on[p] &&
             !op1_ph_fixed[p] && !op2_ph_fixed[p] &&
             !op3_ph_fixed[p] && !op4_ph_fixed[p] &&
-            !lp_on[p] && !route_ring1_on[p] &&
-            !route_ring2_on[p] && !route_ring3_on[p] &&
-            route_car1_out[p] && route_car2_out[p] &&
-            route_car3_out[p] && route_car4_out[p]) ? 1u : 0u;
+            !route_ring1_on[p] &&
+            !route_ring2_on[p] && !route_ring3_on[p]) ? 1u : 0u;
         /* The scalar phase-map body resets its LASTON/SEEDED state when the
          * map is off. If the map was on in the previous block, run one scalar
          * block first so that reset still happens; the next block can take the
@@ -9084,8 +9084,26 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
     int32_t *dprev_p[4] = { d1_prev, d2_prev, d3_prev, d4_prev };
     int32_t *d1prev_p[4] = { op1_d1_prev, op2_d1_prev,
                              op3_d1_prev, op4_d1_prev };
+    const uint32_t *base_p[4] = { op1_osc_base, op2_osc_base,
+                                  op3_osc_base, op4_osc_base };
+    const uint32_t *bl_p[4] = { op1_osc_bl, op2_osc_bl,
+                                op3_osc_bl, op4_osc_bl };
+    const uint32_t *mip_p[4] = { op1_ph_mip, op2_ph_mip,
+                                 op3_ph_mip, op4_ph_mip };
+    const int32_t *vel_p[4] = { op1_velfm_cv_x, op2_velfm_cv_x,
+                                op3_velfm_cv_x, op4_velfm_cv_x };
+    int32_t base_eff[4][NVOICE];
+    int32_t fm_arr[3][NVOICE];
+    int32_t car_arr[NVOICE];
+    for (uint32_t v = 0; v < NVOICE; v++) {
+        for (int op = 0; op < 4; op++) {
+            base_eff[op][v] = (int32_t)(
+                base_p[op][v] + ((bl_p[op][v] ? mip_p[op][v] : 0u) << 10));
+        }
+    }
 
     int32_t any = 0;
+    int32_t fast14 = 1;
     for (uint32_t v = v0; v < v1; v++) {
         int32_t gate = voice_gate[v] != 0u;
         int32_t rel = voice_rel[v] != 0u;
@@ -9096,11 +9114,50 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             op3_eg_level[v] == 0 && op4_eg_level[v] == 0)
             continue;
         any = 1;
-        break;
+        if (algo_alg_x[v] != 14)
+            fast14 = 0;
     }
     if (!any)
         return;
     for (uint32_t f = b; f < b + CONTROL_BLOCK && f < frames; f++) {
+        /* The router is per voice and reads the delayed operator outputs. With
+         * ring modulation off its carrier/modulator terms simplify to the
+         * direct algorithm terms, which the scalar switch below reproduces.
+         * Algorithm 14 (all carriers, no modulators) keeps the cheaper inline
+         * path so the common case does not pay for the switch. */
+        if (!fast14) {
+        for (uint32_t v = v0; v < v1; v++) {
+            int32_t ra = p1_q15_mul(d1_prev[v], 32767);
+            int32_t rb = p1_q15_mul(d2_prev[v], 32767);
+            int32_t rc = p1_q15_mul(d3_prev[v], 32767);
+            int32_t rd = p1_q15_mul(d4_prev[v], 32767);
+            int32_t alg = algo_alg_x[v];
+            if (alg < 0) alg = 0;
+            if (alg > 14) alg = 14;
+            int32_t m2 = 0, m3 = 0, m4 = 0, car = 0;
+            switch (alg) {
+            case 0: m2 = ra * 2; m3 = rb * 2; m4 = rc * 2; car = rd; break;
+            case 1: m3 = (ra + rb) * 2; m4 = rc * 2; car = rd; break;
+            case 2: m3 = rb * 2; m4 = (ra + rc) * 2; car = rd; break;
+            case 3: m2 = ra * 2; m3 = ra * 2; m4 = (rb + rc) * 2; car = rd; break;
+            case 4: m4 = (ra + rb + rc) * 2; car = rd; break;
+            case 5: m2 = ra * 2; m4 = rc * 2; car = rb + rd; break;
+            case 6: m2 = rc * 2; m3 = ra * 2; m4 = rc * 2; car = rb + rd; break;
+            case 7: m2 = (ra + rc) * 2; m4 = (ra + rc) * 2; car = rb + rd; break;
+            case 8: m2 = (ra + rc) * 2; m4 = rc * 2; car = rb + rd; break;
+            case 9: m2 = rc * 2; m3 = ra * 2; car = rb + rd; break;
+            case 10: m2 = (ra + rc) * 2; car = rb + rd; break;
+            case 11: m2 = ra * 2; m3 = ra * 2; m4 = ra * 2; car = rb + rc + rd; break;
+            case 12: m2 = ra * 2; m3 = ra * 2; car = rb + rc + rd; break;
+            case 13: m2 = ra * 2; car = rb + rc + rd; break;
+            default: car = ra + rb + rc + rd; break;
+            }
+            fm_arr[0][v] = p1_q15_mul(m2, vel_p[1][v]);
+            fm_arr[1][v] = p1_q15_mul(m3, vel_p[2][v]);
+            fm_arr[2][v] = p1_q15_mul(m4, vel_p[3][v]);
+            car_arr[v] = car;
+        }
+        }
         for (uint32_t vg = v0; vg < v1; vg += P1_V_LANES) {
             int32_t act_l[P1_V_LANES];
             int32_t mute_l[4][P1_V_LANES];
@@ -9140,8 +9197,16 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             for (int op = 0; op < 4; op++) {
                 old[op] = ph[op];
                 ph[op] = p1_v_add(ph[op], st[op]);
-                p1_v32 w = p1_v_gather(type_p_alpha_wave32,
-                                       p1_v_shr_u(old[op], 22));
+                p1_v32 fm = zero;
+                if (!fast14 && op > 0)
+                    fm = p1_v_load(fm_arr[op - 1] + vg);
+                p1_v32 sum = p1_v_add(fm,
+                    p1_v_load(d1prev_p[op] + vg));
+                p1_v32 padd = p1_v_add(old[op], p1_v_shl(sum, 20));
+                p1_v32 idx = p1_v_add(
+                    p1_v_load(base_eff[op] + vg),
+                    p1_v_shr_u(padd, 22));
+                p1_v32 w = p1_v_gather(type_p_alpha_wave32, idx);
                 p1_v32 gain = p1_v_shr(
                     p1_v_gather(p1_level_gain, lvl[op]), 2);
                 p1_v32 tl = p1_v_q15(p1_v_q15(w, amp[op]), gain);
@@ -9165,9 +9230,59 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                 op3_eg_level[v] == 0 && op4_eg_level[v] == 0)
                 continue;
             uint32_t part = voice_part[v];
-            int32_t route = 0;
-            for (int op = 0; op < 4; op++)
-                route += p1_q15_mul(dprev_p[op][v], 32767);
+            int32_t route;
+            if (fast14) {
+                route = 0;
+                for (int op = 0; op < 4; op++)
+                    route += p1_q15_mul(dprev_p[op][v], 32767);
+            } else {
+                route = car_arr[v];
+            }
+            int32_t lp_out;
+            if (lp_on[part]) {
+                int32_t in_abs = route < 0 ? -route : route;
+                int32_t env = lp_env[v];
+                env += (in_abs - env) >> (in_abs > env ? 6 : 11);
+                lp_env[v] = env;
+                int32_t gate_target = env > 32 ? 32767 : 0;
+                int32_t gate = lp_gate[v];
+                gate += (gate_target - gate) >> (gate_target ? 4 : 9);
+                lp_gate[v] = gate;
+                int32_t fb = p1_q16_mul(lp_res_k[v], lp_z4[v]);
+                int32_t fbc;
+                if (fb > 32767) {
+                    fbc = 21845;
+                } else if (fb < -32767) {
+                    fbc = -21845;
+                } else {
+                    int32_t f2 = (fb * fb) >> 15;
+                    int32_t f3 = (f2 * fb) >> 15;
+                    fbc = fb - ((f3 * 21846) >> 16);
+                }
+                int32_t u = p1_soft_clip(route) - fbc;
+                int32_t d = u - lp_z1[v];
+                lp_z1[v] += p1_q16_mul(lp_fc[v], d);
+                d = lp_z1[v] - lp_z2[v];
+                lp_z2[v] += p1_q16_mul(lp_fc[v], d);
+                d = lp_z2[v] - lp_z3[v];
+                lp_z3[v] += p1_q16_mul(lp_fc[v], d);
+                d = lp_z3[v] - lp_z4[v];
+                lp_z4[v] += p1_q16_mul(lp_fc[v], d);
+                int32_t lp_lp2 = lp_z2[v];
+                int32_t lp_band = lp_z1[v] - lp_z2[v];
+                int32_t comp_q15 =
+                    lp_comp[part] < 0 ? 0 : lp_comp[part];
+                int32_t boost =
+                    p1_q16_mul(lp_res_k[v], comp_q15 << 1);
+                int32_t lp4 = lp_z4[v] + p1_q16_mul(lp_z4[v], boost);
+                int32_t hp = u - 2 * lp_z1[v] + lp_z2[v];
+                lp_out = (lp_mode[part] == 1u) ? lp_band
+                       : ((lp_mode[part] == 2u) ? hp : lp4);
+                lp_out = p1_q15_mul32(lp_out, gate);
+                (void)lp_lp2;
+            } else {
+                lp_out = route;
+            }
             uint32_t fade = voice_fade[v];
             int32_t voice_gain = 32768;
             if (fade > 0u) {
@@ -9177,7 +9292,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             } else if (voice_pending[v]) {
                 voice_gain = 0;
             }
-            int32_t mix = p1_q15_mul(route,
+            int32_t mix = p1_q15_mul(lp_out,
                                      p1_level_gain[part_level[part]]);
             mix = p1_q15_mul(mix, voice_gain);
             bus[f - b] = p1_sat_add32(
