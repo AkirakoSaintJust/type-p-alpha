@@ -243,41 +243,60 @@ the sample-outer AVX2 rewrite, which is a separate project with a high
 bit-exactness risk. Until that is taken on, the remaining cheap work is release
 engineering, not the control path.
 
-## Sample-outer AVX2 feasibility probe
+## Sample-outer SIMD feasibility probe
 
-`plugin/tests/avx2_probe.cpp` (target `avx2_probe`, not a ctest) models the
-dominant per-sample chain with the real wavetable: 24 voices, 64 samples and a
-four-operator serial chain (phase add, FM offset, table read, Q15 gain), a
-one-pole low pass and a panned stereo mix. The scalar path is the current
-voice-outer shape; the vector path processes eight voices per AVX2 register.
+`plugin/tests/voice_simd_probe.cpp` (target `voice_simd_probe`, not a ctest)
+models the dominant per-sample chain with the real wavetable: 24 voices, 64
+samples and a four-operator serial chain (phase add, FM offset, table read, Q15
+gain), a one-pole low pass and a panned stereo mix. The scalar path is the
+current voice-outer shape; the vector path processes `P1_SIMD_LANES` voices at
+a time.
+
+The backend is selected at compile time in `engine/hal/p1_simd.h`: AVX2
+(8 lanes) on x86-64, NEON (4 lanes) on aarch64, scalar elsewhere. Only the
+selected path is compiled; the others are preprocessed out.
+
+Local x86-64 result (AVX2):
 
 | Path | Time per block | Speedup | Bit-exact |
 | --- | ---: | ---: | --- |
-| Scalar | 22.0 us | 1.0x | — |
-| AVX2 | 8.1 us | **2.7x** | yes |
+| Scalar | 22.9 us | 1.0x | — |
+| AVX2 | 8.0 us | **2.9x** | yes |
 
-That is 2.7x on about 40% of the real audio loop (the loop is ~55 us), which
+The `simd probe` workflow (`.github/workflows/simd-probe.yml`) builds and runs
+the same file on `ubuntu-22.04` (x86_64 AVX2) and `ubuntu-24.04-arm` (aarch64
+NEON), three runs each, and writes the compiler, CPU and timings to the job
+summary. That is how the ARM column is measured from this AVX2 machine.
+
+That is 2.9x on about 40% of the real audio loop (the loop is ~55 us), which
 suggests a full vector path could remove roughly a quarter of the engine time.
 The probe also settled three integration constraints:
 
-- The wavetable is `int16_t`, and AVX2 has no 16-bit gather. Expand it once to a
-  parallel `int32_t` table (188 KB, L2-resident) so `vpgatherdd` reads it. The
-  values are sign-extended, so the result is unchanged.
+- The wavetable is `int16_t`, and neither AVX2 nor NEON has a 16-bit gather.
+  Expand it once to a parallel `int32_t` table (188 KB, L2-resident) so the
+  vector read is a plain gather (AVX2) or four scalar lanes (NEON). The values
+  are sign-extended, so the result is unchanged.
 - AVX2 has no 32-bit saturating add. Emulate it with an overflow sign test and a
-  blend; the probe uses it for the route sum and still reaches 2.7x.
+  blend; NEON has `vqaddq_s32` natively. The probe uses saturating adds for the
+  route sum and still reaches 2.9x.
+- The real one-pole multiplies a 32-bit difference by a coefficient up to 65536,
+  so it needs the high half of a 64-bit product. The probe uses a smaller
+  coefficient to keep `d * coeff` in 32 bits; the engine rewrite needs a
+  high-multiply step for the real range.
 - Saturating addition is not associative, so the bus and taps must be folded in
-  voice order. The probe stores the eight lane results and adds them back in
-  order instead of a horizontal reduction; this is what keeps it bit-exact.
+  voice order. The probe stores the lane results and adds them back in order
+  instead of a horizontal reduction; this is what keeps it bit-exact.
 
 The integration plan, in order:
 
 1. Add a generator voice-vector mode that emits
-   `for each group of eight voices { for each sample { SIMD } }`, with the
-   existing scalar loop as the fallback for fewer than eight voices and for
-   configurations the vector path does not cover yet.
+   `for each group of voices { for each sample { SIMD } }`, with the existing
+   scalar loop as the fallback for a partial group and for configurations the
+   vector path does not cover yet.
 2. Add the int32 wavetable at state init.
 3. Add the vector math layer: Q15 multiply, saturating add, gathers, per-voice
-   masks for the block-constant conditions.
+   masks for the block-constant conditions, with AVX2 and NEON behind
+   `p1_simd.h`.
 4. Vectorise the operator chain first, then the filter, then the mix and taps.
    Keep the bus/taps fold in voice order.
 5. Start with fixed-wave operators and no phase map, sync or spectral bank; the
@@ -300,7 +319,8 @@ Create these from `experiment/engine-performance`, one experiment each:
 | `experiment/engine-perf-control-simd` | Compiler vectorisation pragma on the voice prologue | Kept as evidence; Clang cannot vectorise the loop |
 | `experiment/engine-perf-control-kernels` | Split the macro kernel into an inline guard and an out-of-line slow path | Merged; 24/24, 12% off the engine |
 | `experiment/engine-perf-part-fields` | Hoist the part-invariant block-derived fields | 24/24, merge candidate; ~4% off the engine |
-| `experiment/engine-perf-sample-simd` | Sample-outer AVX2 across voice groups | Not started |
+| `experiment/engine-perf-sample-simd` | Sample-outer AVX2/NEON across voice groups | Probe merged; 2.9x bit-exact on the modelled chain |
+| `experiment/engine-perf-simd-portable` | Compile-time AVX2/NEON/scalar backends and CI probe | 24/24; ARM timings from the `simd probe` workflow |
 
 ## Quality gate
 

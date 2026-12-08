@@ -1,0 +1,60 @@
+name: simd probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - experiment/engine-perf-simd-portable
+    paths:
+      - "plugin/tests/voice_simd_probe.cpp"
+      - "engine/hal/p1_simd.h"
+      - "engine/gen/wavetable.h"
+      - ".github/workflows/simd-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  x86_64-avx2:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and run the AVX2 probe
+        run: |
+          set -eu
+          clang++ -O3 -mavx2 -std=c++17 \
+            -I engine/gen -I engine/hal \
+            plugin/tests/voice_simd_probe.cpp -o /tmp/voice_simd_probe
+          {
+            echo '### x86_64 (AVX2)'
+            echo
+            echo '```'
+            uname -m
+            clang++ --version | head -1
+            grep -m1 'model name' /proc/cpuinfo || true
+            for i in 1 2 3; do /tmp/voice_simd_probe; done
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  aarch64-neon:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and run the NEON probe
+        run: |
+          set -eu
+          clang++ -O3 -march=armv8-a+simd -std=c++17 \
+            -I engine/gen -I engine/hal \
+            plugin/tests/voice_simd_probe.cpp -o /tmp/voice_simd_probe
+          {
+            echo '### aarch64 (NEON)'
+            echo
+            echo '```'
+            uname -m
+            clang++ --version | head -1
+            grep -m1 -E 'model name|CPU part|CPU implementer' /proc/cpuinfo || true
+            for i in 1 2 3; do /tmp/voice_simd_probe; done
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
