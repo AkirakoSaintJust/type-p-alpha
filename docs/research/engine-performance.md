@@ -256,21 +256,29 @@ The backend is selected at compile time in `engine/hal/p1_simd.h`: AVX2
 (8 lanes) on x86-64, NEON (4 lanes) on aarch64, scalar elsewhere. Only the
 selected path is compiled; the others are preprocessed out.
 
-Local x86-64 result (AVX2):
-
-| Path | Time per block | Speedup | Bit-exact |
-| --- | ---: | ---: | --- |
-| Scalar | 22.9 us | 1.0x | — |
-| AVX2 | 8.0 us | **2.9x** | yes |
-
 The `simd probe` workflow (`.github/workflows/simd-probe.yml`) builds and runs
 the same file on `ubuntu-22.04` (x86_64 AVX2) and `ubuntu-24.04-arm` (aarch64
-NEON), three runs each, and writes the compiler, CPU and timings to the job
-summary. That is how the ARM column is measured from this AVX2 machine.
+NEON), three runs each. Both jobs pass. The numbers below are from that
+workflow, so they compare the same code and inputs on each architecture:
+
+| Arch | Path | Time per block | Speedup | Bit-exact |
+| --- | --- | ---: | ---: | --- |
+| x86-64 | scalar | 31.5 us | 1.0x | — |
+| x86-64 | AVX2 (8 lanes) | 10.9 us | **2.90x** | yes |
+| aarch64 | scalar | 23.4 us | 1.0x | — |
+| aarch64 | NEON (4 lanes) | 15.5 us | **1.51x** | yes |
+
+NEON gains less because it has 4 lanes instead of 8 and no hardware gather
+(the table read is four scalar lanes). It still removes a third of the modelled
+chain on ARM, so it is worth keeping in the same code path rather than falling
+back to scalar.
+
+Local x86-64 numbers on this machine are a little lower in absolute terms
+(22.9 us scalar, 8.0 us vector, 2.86x) but the same ratio.
 
 That is 2.9x on about 40% of the real audio loop (the loop is ~55 us), which
 suggests a full vector path could remove roughly a quarter of the engine time.
-The probe also settled three integration constraints:
+The probe also settled these integration constraints:
 
 - The wavetable is `int16_t`, and neither AVX2 nor NEON has a 16-bit gather.
   Expand it once to a parallel `int32_t` table (188 KB, L2-resident) so the
