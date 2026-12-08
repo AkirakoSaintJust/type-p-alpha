@@ -327,7 +327,15 @@ The integration plan, in order:
    phase map is off by default, so most patches take that path. Add the other
    paths only once the first one is bit-exact.
 6. Gate every step on `engine_parity`, `beta4_engine`, `spectral` and the full
-   24-test suite.
+   test suite.
+
+Steps 2 and 3 are in: `dsp_state_init` now builds a file-scope int32 copy of the
+wavetable (AVX2 has no 16-bit gather and NEON has no gather), and
+`engine/hal/p1_simd_math.h` carries the bit-exact vector primitives (Q15
+multiply, saturating add, gather, high multiply for the one-pole). The
+`simd_math` ctest checks every operation against a scalar int64 reference on
+the configured backend; the `simd probe` workflow runs it on x86_64 (AVX2) and
+aarch64 (NEON). The remaining step is the generator voice-vector mode.
 
 ## Proposed branches
 

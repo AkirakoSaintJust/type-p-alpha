@@ -6790,6 +6790,11 @@ static const type_p_alpha_slot_t type_p_alpha_slots[2355] = {
 _Static_assert(sizeof(type_p_alpha_state) % sizeof(uint32_t) == 0,
                "the engine state must be a whole number of words");
 
+/* The sample-outer SIMD path reads the wavetable as int32, because AVX2
+ * has no 16-bit gather and NEON has no gather at all. Build the wider
+ * copy once per state init; the scalar path keeps reading p1_wave. */
+static int32_t type_p_alpha_wave32[sizeof p1_wave / sizeof p1_wave[0]];
+
 static inline __attribute__((always_inline)) int32_t *
 type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id) {
     const type_p_alpha_slot_t *p = &type_p_alpha_slots[id];
@@ -6800,6 +6805,8 @@ type_p_alpha_param_slot(type_p_alpha_state *s, uint32_t id) {
 P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
     for (uint32_t i = 0; i < sizeof *s / sizeof(uint32_t); i++)
         ((volatile uint32_t *)s)[i] = 0u;
+    for (uint32_t i = 0; i < (uint32_t)(sizeof p1_wave / sizeof p1_wave[0]); i++)
+        type_p_alpha_wave32[i] = p1_wave[i];
     for (uint32_t i = 0; i < PARAM_COUNT; i++)
         *type_p_alpha_param_slot(s, i) = type_p_alpha_dsp_params[i].def;
     for (uint32_t p = 0; p < N_PART; p++) s->part_bend_q16[p] = 65536;

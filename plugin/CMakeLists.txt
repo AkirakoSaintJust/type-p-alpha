@@ -287,6 +287,10 @@ target_include_directories(voice_simd_probe PRIVATE
     "${P1_SYNTH_GEN}"
     "${P1_ENGINE}/hal")
 
+add_executable(simd_math tests/simd_math.cpp)
+target_include_directories(simd_math PRIVATE "${P1_ENGINE}/hal")
+add_test(NAME simd_math COMMAND simd_math)
+
 if(P1_LTO)
     set_property(TARGET p1_engine PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
     set_property(TARGET engine_bench PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
