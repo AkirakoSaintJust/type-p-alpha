@@ -133,14 +133,15 @@ can produce audio again.
 
 Create these from `experiment/engine-performance`, one experiment each:
 
-| Branch | Change | Risk |
+| Branch | Change | Status |
 | --- | --- | --- |
-| `experiment/engine-perf-flags` | LTO, `restrict`, alignment, PGO experiment | Low |
-| `experiment/engine-perf-sync` | Dirty-parameter set instead of walking all parameters | Low |
-| `experiment/engine-perf-active-ops` | Skip muted/zero-level carriers and silent released voices | Medium |
-| `experiment/engine-perf-control-simd` | Vectorise the block-rate control prologue across voices | Medium |
-| `experiment/engine-perf-bridge` | SIMD/polyphase rate bridge, or a shorter kernel with a null test | Medium |
-| `experiment/engine-perf-sample-simd` | Sample-outer AVX2 across voice groups | High |
+| `experiment/engine-perf-flags` | LTO, `restrict`, alignment, PGO experiment | LTO option merged; not enabled by default |
+| `experiment/engine-perf-bridge` | Mirrored ring and contiguous bridge path | Merged; bit-exact |
+| `experiment/engine-perf-release` | Skip silent released-voice audio | Merged; 24/24 |
+| `experiment/engine-perf-active-ops` | Skip muted operators | Prototype rejected; state not preserved |
+| `experiment/engine-perf-sync` | Dirty-parameter set instead of walking all parameters | Not started |
+| `experiment/engine-perf-control-simd` | Vectorise the block-rate control prologue across voices | Not started |
+| `experiment/engine-perf-sample-simd` | Sample-outer AVX2 across voice groups | Not started |
 
 ## Quality gate
 
@@ -155,9 +156,14 @@ A performance branch only counts if it passes:
 Do not use `-ffast-math` or relax fixed-point rounding. The engine is integer;
 the bridge is the only float path that matters for audio quality.
 
-## First recommendation
+## Current recommendation
 
-Start with the low-risk group: `engine-perf-flags`, `engine-perf-sync` and
-`engine-perf-active-ops`. Then measure `engine-perf-control-simd`. Only attempt
-the sample-outer AVX2 rewrite if the first three leave a meaningful gap and the
-worst-case block time is still the limiting factor.
+The merged pair is the bridge fast path and the silent release-tail skip. The
+LTO option is available but should be enabled only after the release builds are
+checked with it. The muted-operator prototype stays out until the silent path
+preserves filter and feedback state.
+
+The next useful experiment is the dirty-parameter sync, followed by the
+control-rate SIMD pass. Only attempt the sample-outer AVX2 rewrite if those
+leave a meaningful gap and the worst-case block time is still the limiting
+factor.
