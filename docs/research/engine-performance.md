@@ -243,6 +243,49 @@ the sample-outer AVX2 rewrite, which is a separate project with a high
 bit-exactness risk. Until that is taken on, the remaining cheap work is release
 engineering, not the control path.
 
+## Sample-outer AVX2 feasibility probe
+
+`plugin/tests/avx2_probe.cpp` (target `avx2_probe`, not a ctest) models the
+dominant per-sample chain with the real wavetable: 24 voices, 64 samples and a
+four-operator serial chain (phase add, FM offset, table read, Q15 gain), a
+one-pole low pass and a panned stereo mix. The scalar path is the current
+voice-outer shape; the vector path processes eight voices per AVX2 register.
+
+| Path | Time per block | Speedup | Bit-exact |
+| --- | ---: | ---: | --- |
+| Scalar | 22.0 us | 1.0x | — |
+| AVX2 | 8.1 us | **2.7x** | yes |
+
+That is 2.7x on about 40% of the real audio loop (the loop is ~55 us), which
+suggests a full vector path could remove roughly a quarter of the engine time.
+The probe also settled three integration constraints:
+
+- The wavetable is `int16_t`, and AVX2 has no 16-bit gather. Expand it once to a
+  parallel `int32_t` table (188 KB, L2-resident) so `vpgatherdd` reads it. The
+  values are sign-extended, so the result is unchanged.
+- AVX2 has no 32-bit saturating add. Emulate it with an overflow sign test and a
+  blend; the probe uses it for the route sum and still reaches 2.7x.
+- Saturating addition is not associative, so the bus and taps must be folded in
+  voice order. The probe stores the eight lane results and adds them back in
+  order instead of a horizontal reduction; this is what keeps it bit-exact.
+
+The integration plan, in order:
+
+1. Add a generator voice-vector mode that emits
+   `for each group of eight voices { for each sample { SIMD } }`, with the
+   existing scalar loop as the fallback for fewer than eight voices and for
+   configurations the vector path does not cover yet.
+2. Add the int32 wavetable at state init.
+3. Add the vector math layer: Q15 multiply, saturating add, gathers, per-voice
+   masks for the block-constant conditions.
+4. Vectorise the operator chain first, then the filter, then the mix and taps.
+   Keep the bus/taps fold in voice order.
+5. Start with fixed-wave operators and no phase map, sync or spectral bank; the
+   phase map is off by default, so most patches take that path. Add the other
+   paths only once the first one is bit-exact.
+6. Gate every step on `engine_parity`, `beta4_engine`, `spectral` and the full
+   24-test suite.
+
 ## Proposed branches
 
 Create these from `experiment/engine-performance`, one experiment each:

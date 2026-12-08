@@ -281,6 +281,11 @@ target_include_directories(engine_bench PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/engine")
 add_dependencies(engine_bench p1_params)
 
+add_executable(avx2_probe tests/avx2_probe.cpp)
+target_include_directories(avx2_probe PRIVATE
+    "${P1_GENERATED_DIR}"
+    "${P1_SYNTH_GEN}")
+
 if(P1_LTO)
     set_property(TARGET p1_engine PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
     set_property(TARGET engine_bench PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
