@@ -40,7 +40,12 @@ void RateBridge::prepare(double hostRate, int maxBlock)
         static_cast<double>(std::max(1, maxBlock)) * ratio_)) + 128 +
         CONTROL_BLOCK;
     ringSize_ = std::max(64, needed);
-    ring_.assign(static_cast<std::size_t>(ringSize_) * 2, 0);
+    /* Two copies of each channel. The second copy lets the 128-tap fast path
+     * read one contiguous run without wrapping or a modulo per tap. The
+     * samples are converted once on push, so the hot loop is float loads and
+     * multiplies in the same accumulation order as the reference path. */
+    ringLeft_.assign(static_cast<std::size_t>(ringSize_) * 2, 0.0f);
+    ringRight_.assign(static_cast<std::size_t>(ringSize_) * 2, 0.0f);
     kernel_.assign(static_cast<std::size_t>(kTaps) * kPhases, 0.0f);
 
     const double cutoff = std::min(1.0, hostRate_ / 96000.0);
@@ -78,7 +83,8 @@ void RateBridge::prepare(double hostRate, int maxBlock)
 
 void RateBridge::reset()
 {
-    std::fill(ring_.begin(), ring_.end(), 0);
+    std::fill(ringLeft_.begin(), ringLeft_.end(), 0.0f);
+    std::fill(ringRight_.begin(), ringRight_.end(), 0.0f);
     coreGenerated_ = 0;
     outputIndex_ = 0;
 }
@@ -88,9 +94,16 @@ void RateBridge::pushCore(const int32_t* interleaved, int frames)
     if (interleaved == nullptr || ringSize_ <= 0 || frames <= 0)
         return;
     for (int i = 0; i < frames; ++i) {
-        const int index = static_cast<int>(coreGenerated_ % ringSize_);
-        ring_[static_cast<std::size_t>(index) * 2] = interleaved[i * 2];
-        ring_[static_cast<std::size_t>(index) * 2 + 1] = interleaved[i * 2 + 1];
+        const std::size_t index =
+            static_cast<std::size_t>(coreGenerated_ % ringSize_);
+        const float l = static_cast<float>(interleaved[i * 2]);
+        const float r = static_cast<float>(interleaved[i * 2 + 1]);
+        ringLeft_[index] = l;
+        ringRight_[index] = r;
+        const std::size_t mirror =
+            index + static_cast<std::size_t>(ringSize_);
+        ringLeft_[mirror] = l;
+        ringRight_[mirror] = r;
         ++coreGenerated_;
     }
 }
@@ -115,14 +128,29 @@ void RateBridge::pull(float* left, float* right, int frames)
             kernel_.data() + static_cast<std::size_t>(phase) * kTaps;
         float l = 0.0f;
         float r = 0.0f;
-        for (int tap = 0; tap < kTaps; ++tap) {
-            const int64_t sample = n - (kTaps - 1) + tap;
-            if (sample < 0 || sample >= coreGenerated_)
-                continue;
-            const int index = static_cast<int>(sample % ringSize_);
-            const std::size_t offset = static_cast<std::size_t>(index) * 2;
-            l += static_cast<float>(ring_[offset]) * weights[tap];
-            r += static_cast<float>(ring_[offset + 1]) * weights[tap];
+        if (n >= kTaps - 1 && n < coreGenerated_) {
+            /* Every tap is valid, and the mirrored ring makes the run
+             * contiguous. The accumulation order is unchanged. */
+            const int start =
+                static_cast<int>((n - (kTaps - 1)) % ringSize_);
+            const float* leftSamples =
+                ringLeft_.data() + static_cast<std::size_t>(start);
+            const float* rightSamples =
+                ringRight_.data() + static_cast<std::size_t>(start);
+            for (int tap = 0; tap < kTaps; ++tap) {
+                l += leftSamples[tap] * weights[tap];
+                r += rightSamples[tap] * weights[tap];
+            }
+        } else {
+            for (int tap = 0; tap < kTaps; ++tap) {
+                const int64_t sample = n - (kTaps - 1) + tap;
+                if (sample < 0 || sample >= coreGenerated_)
+                    continue;
+                const std::size_t index = static_cast<std::size_t>(
+                    sample % ringSize_);
+                l += ringLeft_[index] * weights[tap];
+                r += ringRight_[index] * weights[tap];
+            }
         }
         const float lv = l * scale;
         const float rv = r * scale;
