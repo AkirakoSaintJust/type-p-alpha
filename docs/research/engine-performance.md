@@ -338,7 +338,37 @@ wavetable (AVX2 has no 16-bit gather and NEON has no gather), and
 multiply, saturating add, gather, high multiply for the one-pole). The
 `simd_math` ctest checks every operation against a scalar int64 reference on
 the configured backend; the `simd probe` workflow runs it on x86_64 (AVX2) and
-aarch64 (NEON). The remaining step is the generator voice-vector mode.
+aarch64 (NEON).
+
+The Q15 helper is `(a*b + 2^14) >> 15`, matching `p1_q15_mul`, not the
+`(a*b + 2^15) >> 16` form the probe used; the vector layer was corrected to
+the engine form and the test reference follows it. The one-pole high multiply
+is the rounded `(a*b + 2^15) >> 16`.
+
+### Voice-vector milestone 1
+
+The first path is gated to the benchmark configuration, so it cannot change
+any other patch:
+
+- algorithm 14 (four carriers) on both parts,
+- all four operators on waveform 0, fixed off, phase map off, sync off,
+- ring modulation off, filter off,
+- feedback level zero on every active voice.
+
+In that configuration the per-sample chain is exactly the probe plus the
+envelope gain, and the sample order is:
+
+1. route and filter from the **delayed** operator outputs
+   (`ra = q15_mul(d1_out, 32767)`, and the four-carrier sum),
+2. vector operator stage over groups of `P1_V_LANES` voices: phase add,
+   int32 wavetable gather, Q15 amp/TL gain, mute, writing the per-voice
+   outputs,
+3. scalar mix and taps, folding the bus in voice order with the saturating
+   add, and updating the delay state.
+
+The operator stage is the bulk; keeping route/mix scalar preserves the
+delay-one sample order and the saturating bus fold. The gate is checked once
+per control block and is false for every patch outside those conditions.
 
 ## Proposed branches
 
