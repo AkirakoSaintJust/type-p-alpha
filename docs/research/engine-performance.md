@@ -138,8 +138,16 @@ touches the parameters that changed. The map from parameter id to index is built
 once and is read-only afterwards.
 
 Correctness: full release suite **24/24 passed**, including state restore,
-automation-driven parameter changes and the editor snapshots. A direct
-wrapper-level benchmark is still needed before merging.
+automation-driven parameter changes and the editor snapshots.
+
+The wrapper bench (`p1_processor_bench`, 24 voices, 512-frame host blocks):
+
+| Build | Mean | p95 | % realtime |
+| --- | ---: | ---: | ---: |
+| Before | 740–767 us | 802–880 us | 13.9–14.4% |
+| Dirty sync | 649–692 us | 678–832 us | 12.2–13.0% |
+
+That is roughly **10–13%** off the wrapper path, with the same audio.
 
 ## Proposed branches
 
@@ -151,7 +159,7 @@ Create these from `experiment/engine-performance`, one experiment each:
 | `experiment/engine-perf-bridge` | Mirrored ring and contiguous bridge path | Merged; bit-exact |
 | `experiment/engine-perf-release` | Skip silent released-voice audio | Merged; 24/24 |
 | `experiment/engine-perf-active-ops` | Skip muted operators | Prototype rejected; state not preserved |
-| `experiment/engine-perf-sync` | Dirty-parameter set instead of walking all parameters | Not started |
+| `experiment/engine-perf-sync` | Dirty-parameter set instead of walking all parameters | Benchmarked; 24/24, merge candidate |
 | `experiment/engine-perf-control-simd` | Vectorise the block-rate control prologue across voices | Not started |
 | `experiment/engine-perf-sample-simd` | Sample-outer AVX2 across voice groups | Not started |
 
