@@ -129,6 +129,18 @@ target_compile_definitions(p1_smoke PRIVATE ${P1_JUCE_DEFINITIONS})
 add_dependencies(p1_smoke p1_params p1_tokens p1_macro_targets)
 add_test(NAME plugin_smoke COMMAND p1_smoke)
 
+juce_add_console_app(p1_processor_bench PRODUCT_NAME "p1_processor_bench")
+target_sources(p1_processor_bench PRIVATE PluginProcessor.cpp
+    ../tests/processor_bench.cpp)
+target_link_libraries(p1_processor_bench PRIVATE
+    p1_editor
+    juce::juce_audio_utils
+    juce::juce_recommended_config_flags
+    juce::juce_recommended_warning_flags
+)
+target_compile_definitions(p1_processor_bench PRIVATE ${P1_JUCE_DEFINITIONS})
+add_dependencies(p1_processor_bench p1_params p1_tokens p1_macro_targets)
+
 juce_add_console_app(p1_library_worker PRODUCT_NAME "p1_library_worker")
 target_sources(p1_library_worker PRIVATE PluginProcessor.cpp
     ../tests/library_worker.cpp)
