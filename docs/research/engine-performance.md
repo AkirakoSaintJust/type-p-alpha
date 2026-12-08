@@ -149,6 +149,52 @@ The wrapper bench (`p1_processor_bench`, 24 voices, 512-frame host blocks):
 
 That is roughly **10–13%** off the wrapper path, with the same audio.
 
+## Control-rate prologue: the macro kernel
+
+Instrumenting one control block (`clock_gettime` around the two halves of
+`type_alpha_render_voices_block`) showed the control prologue at **33%** of the
+voice-block time and the audio loop at 67%. Removing the block-derived pass (the
+per-voice level, rate, LFO and phase values) dropped the prologue from 2597 ms
+to 929 ms in the profile run, so that pass was about **two thirds of the
+prologue** and roughly **a fifth of the whole engine**.
+
+Ablating the named kernels one at a time gave: envelopes 600 ms, LFOs 334 ms,
+key/velocity scaling 156 ms, `key_apply` 125 ms. The surprise was the macro
+helpers: a constant-return ablation removed **1162 ms**, far more than any
+single envelope. The reason was in `engine/runtime/macro_apply.h`:
+`p1_macro_velocity_role_offset` was `static inline` but the compiler never
+inlined it (it is a 6x3 table walk), so the generated tail made about 62 real
+calls per voice per block even when every macro source was off.
+
+The fix keeps the same arithmetic and splits the helper into a tiny
+`always_inline` guard and an out-of-line slow path:
+
+- the guard loads the six source selectors and returns 0 when none is the
+  velocity source (the common case; the general path would sum to 0 anyway),
+- only a patch that actually uses the velocity macro enters the slow path,
+- the six typed macro helpers are `always_inline` so the guard is visible at
+  every call site.
+
+This is bit-exact for both the off and on cases.
+
+Measurements on the same host:
+
+| Bench | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| engine, four operators | 85–87 us | 74–76 us | -12% |
+| engine, one carrier | 81–83 us | 69–71 us | -14% |
+| engine, release tail | 30 us | 21–22 us | -28% |
+| control prologue (instrumented) | 2597 ms | 1548 ms | -40% |
+| wrapper, 24 voices x 512 frames | 649–692 us | 569–583 us | -15% |
+
+Correctness: full release suite **24/24 passed**, including `engine_parity`,
+`spectral`, `preset_smoke`, `plugin_smoke` and the editor snapshots.
+
+The remaining prologue is now about 15 us per block. The envelope and LFO
+kernels are the next candidates, but they are already much smaller than the
+macro path was; splitting them into separate part-major loops is only worth it
+if a later profile shows one of them dominating again.
+
 ## Proposed branches
 
 Create these from `experiment/engine-performance`, one experiment each:
@@ -159,8 +205,9 @@ Create these from `experiment/engine-performance`, one experiment each:
 | `experiment/engine-perf-bridge` | Mirrored ring and contiguous bridge path | Merged; bit-exact |
 | `experiment/engine-perf-release` | Skip silent released-voice audio | Merged; 24/24 |
 | `experiment/engine-perf-active-ops` | Skip muted operators | Prototype rejected; state not preserved |
-| `experiment/engine-perf-sync` | Dirty-parameter set instead of walking all parameters | Benchmarked; 24/24, merge candidate |
-| `experiment/engine-perf-control-simd` | Vectorise the block-rate control prologue across voices | Not started |
+| `experiment/engine-perf-sync` | Dirty-parameter set instead of walking all parameters | Merged; 24/24, 10–13% off the wrapper |
+| `experiment/engine-perf-control-simd` | Compiler vectorisation pragma on the voice prologue | Kept as evidence; Clang cannot vectorise the loop |
+| `experiment/engine-perf-control-kernels` | Split the macro kernel into an inline guard and an out-of-line slow path | Benchmarked; 24/24, merge candidate |
 | `experiment/engine-perf-sample-simd` | Sample-outer AVX2 across voice groups | Not started |
 
 ## Quality gate

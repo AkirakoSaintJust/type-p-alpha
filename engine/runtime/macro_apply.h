@@ -28,12 +28,17 @@ extern const int16_t table_routing[];
  * modulator, so a carrier row only reaches carriers and a modulator row only
  * reaches modulators. The all row reaches every operator. */
 
-static inline int32_t p1_macro_velocity_role_offset(
+/* The slow path rebuilds the source/target/range tables and walks all 18
+ * source-target slots. Only the velocity source reaches a voice, so most
+ * patches never get here: keep it out of line and let the inline guard below
+ * cover the common "all sources off" case with six loads and compares. */
+static __attribute__((noinline)) int32_t p1_macro_velocity_role_offset_slow(
     const type_p_alpha_state *state, uint32_t part, uint32_t voice, int32_t op,
     int32_t span, int32_t all, int32_t carrier, int32_t modulator)
 {
-    if (op < 1 || op > 4)
-        return 0;
+    const int32_t source[6] = {state->macro_s1, state->macro_s2,
+                               state->macro_s3, state->macro_s4,
+                               state->macro_s5, state->macro_s6};
     int32_t algorithm = state->algo_algorithm[part];
     if (algorithm < 0)
         algorithm = 0;
@@ -44,9 +49,6 @@ static inline int32_t p1_macro_velocity_role_offset(
 
     const int32_t gain[6] = {state->macro_g1, state->macro_g2, state->macro_g3,
                              state->macro_g4, state->macro_g5, state->macro_g6};
-    const int32_t source[6] = {state->macro_s1, state->macro_s2,
-                               state->macro_s3, state->macro_s4,
-                               state->macro_s5, state->macro_s6};
     const int32_t midiRange[6] = {
         state->macro_sr1, state->macro_sr2, state->macro_sr3,
         state->macro_sr4, state->macro_sr5, state->macro_sr6};
@@ -90,7 +92,21 @@ static inline int32_t p1_macro_velocity_role_offset(
     return (int32_t)sum;
 }
 
-static inline int32_t p1_macro_velocity_level(const type_p_alpha_state *state,
+static inline __attribute__((always_inline)) int32_t p1_macro_velocity_role_offset(
+    const type_p_alpha_state *state, uint32_t part, uint32_t voice, int32_t op,
+    int32_t span, int32_t all, int32_t carrier, int32_t modulator)
+{
+    if (op < 1 || op > 4)
+        return 0;
+    if (state->macro_s1 != 3 && state->macro_s2 != 3 &&
+        state->macro_s3 != 3 && state->macro_s4 != 3 &&
+        state->macro_s5 != 3 && state->macro_s6 != 3)
+        return 0;
+    return p1_macro_velocity_role_offset_slow(
+        state, part, voice, op, span, all, carrier, modulator);
+}
+
+static inline __attribute__((always_inline)) int32_t p1_macro_velocity_level(const type_p_alpha_state *state,
                                               uint32_t part, uint32_t voice,
                                               int32_t op)
 {
@@ -104,7 +120,7 @@ static inline int32_t p1_macro_velocity_level(const type_p_alpha_state *state,
                    : P1_MACRO_TARGET_P2_MODULATOR_LEVELS);
 }
 
-static inline int32_t p1_macro_velocity_feedback(const type_p_alpha_state *state,
+static inline __attribute__((always_inline)) int32_t p1_macro_velocity_feedback(const type_p_alpha_state *state,
                                                  uint32_t part, uint32_t voice,
                                                  int32_t op)
 {
@@ -118,7 +134,7 @@ static inline int32_t p1_macro_velocity_feedback(const type_p_alpha_state *state
                    : P1_MACRO_TARGET_P2_MODULATOR_FEEDBACKS);
 }
 
-static inline int32_t p1_macro_velocity_morph(const type_p_alpha_state *state,
+static inline __attribute__((always_inline)) int32_t p1_macro_velocity_morph(const type_p_alpha_state *state,
                                               uint32_t part, uint32_t voice,
                                               int32_t op)
 {
@@ -132,7 +148,7 @@ static inline int32_t p1_macro_velocity_morph(const type_p_alpha_state *state,
                    : P1_MACRO_TARGET_P2_MODULATOR_MORPHS);
 }
 
-static inline int32_t p1_macro_velocity_env_rate(const type_p_alpha_state *state,
+static inline __attribute__((always_inline)) int32_t p1_macro_velocity_env_rate(const type_p_alpha_state *state,
                                                  uint32_t part, uint32_t voice,
                                                  int32_t op)
 {
@@ -151,7 +167,7 @@ static inline int32_t p1_macro_velocity_env_rate(const type_p_alpha_state *state
  * delta. The base of the exponent is the panel's 223 Hz top over its 0.01 Hz
  * floor, the same ratio the parameter range uses. A zero offset returns unity
  * exactly, which keeps a macro at 0 bit-exact. */
-static inline uint32_t p1_macro_velocity_lfo_rate_ratio(
+static inline __attribute__((always_inline)) uint32_t p1_macro_velocity_lfo_rate_ratio(
     const type_p_alpha_state *state, uint32_t part, uint32_t voice, int32_t op)
 {
     const int32_t offset = p1_macro_velocity_role_offset(
@@ -172,7 +188,7 @@ static inline uint32_t p1_macro_velocity_lfo_rate_ratio(
     return (uint32_t)(scaled + 0.5);
 }
 
-static inline int32_t p1_macro_velocity_lfo_depth(const type_p_alpha_state *state,
+static inline __attribute__((always_inline)) int32_t p1_macro_velocity_lfo_depth(const type_p_alpha_state *state,
                                                   uint32_t part, uint32_t voice,
                                                   int32_t op, int32_t span)
 {
