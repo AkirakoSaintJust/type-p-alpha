@@ -200,8 +200,8 @@ static inline p1_v32 p1_v_sat_add(p1_v32 a, p1_v32 b)
 
 static inline p1_v32 p1_v_gather(const int32_t *base, p1_v32 index)
 {
-    alignas(16) int32_t idx[4];
-    alignas(16) int32_t value[4];
+    int32_t idx[4];
+    int32_t value[4];
     vst1q_s32(idx, index);
     for (int i = 0; i < 4; ++i)
         value[i] = base[idx[i]];
