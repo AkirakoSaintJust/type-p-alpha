@@ -33,8 +33,8 @@ reasons, and that being free from the FM1's limited screen, controls and CPU
 power allows for a kind of research into synthesis techniques that I really want
 to try.
 
-**Beta 8 is on the [releases
-page](https://github.com/AkirakoSaintJust/type-p-alpha/releases/tag/v0.1.0-beta.8)**
+**Beta 9 is on the [releases
+page](https://github.com/AkirakoSaintJust/type-p-alpha/releases/tag/v0.1.0-beta.9)**
 as Windows x86_64 and Linux x86_64/aarch64 VST3, CLAP and standalone builds,
 plus experimental macOS universal AU, CLAP and standalone builds.
 
