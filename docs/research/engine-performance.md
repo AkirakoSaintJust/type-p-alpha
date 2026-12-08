@@ -220,6 +220,29 @@ A/B on the same host, alternating the old and new binaries:
 That is about **4%** off the engine path; the wrapper bench is within its own
 run-to-run noise. Correctness: full release suite **24/24 passed**.
 
+## Re-profile after the macro and part passes
+
+Instrumenting the control block again after both passes puts the control
+prologue at **22%** of the voice-block time (it was 33% before the macro fix).
+The prologue now splits roughly as: block-derived values 600 ms, envelopes
+584 ms, LFOs 312 ms, and the rest of the control nodes. No single kernel
+dominates any more.
+
+The envelope bodies are a chain of `if (stage == N)` blocks. Converting them to
+a `switch` is not equivalent, because a stage can advance into the next stage in
+the same control tick (for example warm to surge to decay). The chain is also
+cheap next to the one-pole math inside the active stage, so stage dispatch is
+not worth a rewrite.
+
+Smaller ideas were tried and dropped: early-out branches for
+`p1_key_scale`/`p1_key_apply`/`p1_vel_scale` when the follow amount is zero
+measured neutral, because the branch costs as much as the multiply it skips.
+
+The audio loop is now **78%** of the voice-block time. The next large step is
+the sample-outer AVX2 rewrite, which is a separate project with a high
+bit-exactness risk. Until that is taken on, the remaining cheap work is release
+engineering, not the control path.
+
 ## Proposed branches
 
 Create these from `experiment/engine-performance`, one experiment each:
