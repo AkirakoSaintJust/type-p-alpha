@@ -350,10 +350,13 @@ is the rounded `(a*b + 2^15) >> 16`.
 The first path is gated to the benchmark configuration, so it cannot change
 any other patch:
 
-- algorithm 14 (four carriers) on both parts,
+- algorithm 14 (four carriers) on every part that has an active voice,
 - all four operators on waveform 0, fixed off, phase map off, sync off,
 - ring modulation off, filter off,
 - feedback level zero on every active voice.
+
+An idle part does not block the gate, so a single-part patch with the default
+idle part 1 still takes the fast path.
 
 In that configuration the per-sample chain is exactly the probe plus the
 envelope gain, and the sample order is:
@@ -369,6 +372,23 @@ envelope gain, and the sample order is:
 The operator stage is the bulk; keeping route/mix scalar preserves the
 delay-one sample order and the saturating bus fold. The gate is checked once
 per control block and is false for every patch outside those conditions.
+
+**Landed.** `engine_parity` renders the same patch with the path off and on and
+compares the audio bit for bit; both AVX2 and NEON must pass. On the 96 kHz,
+24-voice bench:
+
+| Case | Scalar | Vector | Change |
+| --- | ---: | ---: | ---: |
+| Four operators | ~78 us | ~46 us | **-41%** |
+| One carrier | ~70 us | ~46 us | **-34%** |
+| All muted | ~75 us | ~45 us | **-40%** |
+| Release tail | ~21 us | ~19 us | -10% |
+| Spectral four ops | ~105 us | unchanged | gate is false (wave 14) |
+
+The path is disabled by setting `state.voice_simd = 0`; the
+`state.voice_simd_blocks` counter lets the test prove it actually ran. The next
+widening step is the other algorithms and waveforms, then phase map/sync, then
+the filter and ring modulation.
 
 ## Proposed branches
 

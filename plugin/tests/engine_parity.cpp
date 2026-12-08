@@ -16,6 +16,7 @@
 #include "dsp.h"
 #include "engine_render_reference.h"
 #include "macro_apply.h"
+#include "p1_simd.h"
 
 extern "C" int midi_get(uint8_t*, uint8_t*, uint8_t*)
 {
@@ -503,6 +504,60 @@ void test_live_part_tuning()
           "live tuning: fine tune moves a held voice");
 }
 
+/* The sample-outer vector path is gated to the four-carrier, fixed-wave
+ * configuration. Render the same patch with the path off and on and compare
+ * the audio bit for bit. */
+void test_voice_vector_parity()
+{
+    auto setup = [](p1::Engine& engine) {
+        engine.reset();
+        /* Only part 0 is configured; part 1 keeps its defaults and has no
+         * voices, which also exercises the gate's per-active-part check. */
+        engine.setParam(param_id("algorithm.p0"), 14);
+        engine.setParam(param_id("filter_on.p0"), 0);
+        engine.setParam(param_id("level.p0"), 99);
+        for (int op = 1; op <= 4; ++op) {
+            const std::string prefix = "op" + std::to_string(op);
+            engine.setParam(param_id((prefix + "_level.p0").c_str()), 99);
+            engine.setParam(param_id((prefix + "_mute.p0").c_str()), 0);
+            engine.setParam(param_id((prefix + "_waveform.p0").c_str()), 0);
+            engine.setParam(param_id((prefix + "_feedback.p0").c_str()), 0);
+            engine.setParam(param_id((prefix + "_phase_on.p0").c_str()), 0);
+            engine.setParam(param_id((prefix + "_sync_on.p0").c_str()), 0);
+            engine.setParam(param_id((prefix + "_fixed.p0").c_str()), 0);
+        }
+    };
+
+    p1::Engine scalar;
+    p1::Engine vector;
+    setup(scalar);
+    setup(vector);
+    scalar.state()->voice_simd = 0;
+    vector.state()->voice_simd = 1;
+
+    for (int i = 0; i < 8; ++i) {
+        scalar.noteOn(48 + i, 100, 0);
+        vector.noteOn(48 + i, 100, 0);
+    }
+
+    bool same_audio = true;
+    int32_t a[256] = {};
+    int32_t b[256] = {};
+    for (int block = 0; block < 64; ++block) {
+        std::memset(a, 0, sizeof a);
+        std::memset(b, 0, sizeof b);
+        scalar.render(a, 256);
+        vector.render(b, 256);
+        if (std::memcmp(a, b, sizeof a) != 0)
+            same_audio = false;
+    }
+    check(same_audio, "voice vector path is bit-exact");
+#if defined(P1_SIMD_AVX2) || defined(P1_SIMD_NEON)
+    check(vector.state()->voice_simd_blocks > 0,
+          "voice vector path actually ran");
+#endif
+}
+
 } // namespace
 
 int main(int argc, char** argv)
@@ -607,6 +662,7 @@ int main(int argc, char** argv)
     test_pan_envelope();
     test_live_operator_ratio();
     test_live_part_tuning();
+    test_voice_vector_parity();
     std::printf("engine: %s\n", failures ? "FAILED" : "passed");
     return failures ? 1 : 0;
 }

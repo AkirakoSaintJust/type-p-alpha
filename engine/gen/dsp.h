@@ -1847,6 +1847,8 @@ typedef struct type_p_alpha_state {
     uint32_t patch_trig;
     int32_t dcr_x1;
     int32_t dcr_y1;
+    uint32_t voice_simd;
+    uint32_t voice_simd_blocks;
     int32_t vel_on_on_x[NVOICE];
     int32_t penv_vs_k_x[NVOICE];
     int32_t op4_level_vs_k_x[NVOICE];
