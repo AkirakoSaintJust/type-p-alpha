@@ -1,0 +1,180 @@
+{
+  "images": {
+    "editor-algorithm.png": {
+      "height": 985,
+      "sha256": "8416e367aafd5bd2ff7cc266a62fc1c0150ba36e64169798640eed0706986d39",
+      "width": 1240
+    },
+    "editor-confirm.png": {
+      "height": 985,
+      "sha256": "25abf9d8b99a36b2a7b760fb1c981e5126ae6032691829e53baa0df02afcfb27",
+      "width": 1240
+    },
+    "editor-envelope-loops.png": {
+      "height": 985,
+      "sha256": "63feea261d53f4f763dfa99ef0c3a10b0185368789dddf4c859fd79e8e616754",
+      "width": 1240
+    },
+    "editor-half.png": {
+      "height": 493,
+      "sha256": "9ed0c45863f6e7d8cea5d4c6fa993acefe50b57c0355432d44dbe4576485706c",
+      "width": 620
+    },
+    "editor-long-name.png": {
+      "height": 985,
+      "sha256": "0e0c4c336a7fca8d1fe9ee98b3719f86a6795b3f9e0abac09abbac2c45816e4b",
+      "width": 1240
+    },
+    "editor-macros-live.png": {
+      "height": 985,
+      "sha256": "e77039e95753fa99badc2ef18f2f3cc1948d09b238cedc85d3de4ac495a9aef0",
+      "width": 1240
+    },
+    "editor-macros-targets.png": {
+      "height": 985,
+      "sha256": "36ddfae62d78720cb5e150b8059a47dd9a1fdf8e51ba1fde3c0a3df413dd4fbc",
+      "width": 1240
+    },
+    "editor-macros.png": {
+      "height": 985,
+      "sha256": "10941e52680cce4552d3d4f97139fd441d2bc14abf9876338c1b5eda46213ac8",
+      "width": 1240
+    },
+    "editor-op-phase-envs.png": {
+      "height": 985,
+      "sha256": "43d56782b3e1db83adc37eb28592ad421101ed4ca0500b9ec1f062d898bb2e88",
+      "width": 1240
+    },
+    "editor-op-phase-lfos.png": {
+      "height": 985,
+      "sha256": "a67434755ae49a57147a033017592b66700c0817871904f25ee1d072eaec456f",
+      "width": 1240
+    },
+    "editor-op-phasemap-live.png": {
+      "height": 985,
+      "sha256": "50d45170c824be5c063ffffb64dd1abbac0e482525e31325b2f445f9571f172a",
+      "width": 1240
+    },
+    "editor-op-phasemap.png": {
+      "height": 985,
+      "sha256": "5ec6dd12ce9d928a7e086c070d7a38f0ea06cb6356da128d86232a667cec09db",
+      "width": 1240
+    },
+    "editor-op-spectra-mod-levels.png": {
+      "height": 985,
+      "sha256": "b34f07e723cf673c57340d23e40fcb5ae4e221f99af289e72a3598b5d9e97fa7",
+      "width": 1240
+    },
+    "editor-op-spectra-mod-ranges.png": {
+      "height": 985,
+      "sha256": "1f56e273d49ceb589c1fd051c2551cf439aadaa458292f74a10e8beebb913ef2",
+      "width": 1240
+    },
+    "editor-op-spectra-mod.png": {
+      "height": 985,
+      "sha256": "f3a980ad676d97b158ad07cea8a39f1f7cf377bb495f7ab22626434f50c579a1",
+      "width": 1240
+    },
+    "editor-op-sync.png": {
+      "height": 985,
+      "sha256": "4ec053f049c00ea4ef9880790cc565f05adb772d1e6ca95a886b1dc1bb60186c",
+      "width": 1240
+    },
+    "editor-operator-envs.png": {
+      "height": 985,
+      "sha256": "d8c14c6bbda8e449b69b322b2d53e3239b0446a2f5f895596df6aa2b00efdb90",
+      "width": 1240
+    },
+    "editor-operator-lfos-fades.png": {
+      "height": 985,
+      "sha256": "16c7b6bdc9e1334ff554d2bd2fbd21984d24584fbe2d8bf22858775fcfc689d5",
+      "width": 1240
+    },
+    "editor-operator-lfos-freq.png": {
+      "height": 985,
+      "sha256": "99323eff247f514943db43988e46f4d7753aa738b47959de507b4b855b161402",
+      "width": 1240
+    },
+    "editor-operator-lfos.png": {
+      "height": 985,
+      "sha256": "1120ed3c095c9c96529a5362922b2bb66760ab2bd69eba52f455d129bec8e59d",
+      "width": 1240
+    },
+    "editor-operator-spectra-b.png": {
+      "height": 985,
+      "sha256": "136ee185764a82ed82615da0136ef95eea4f1e1f97035508ffe3cf48bbbc52aa",
+      "width": 1240
+    },
+    "editor-operator-spectra-levels.png": {
+      "height": 985,
+      "sha256": "7ba22064d8bdcb2400bc974a43b2af4057e89e5ae87fbe587e526cd956523c66",
+      "width": 1240
+    },
+    "editor-operator-spectra.png": {
+      "height": 985,
+      "sha256": "c2ff4f78c00fc1a2d54cd2a9248593dc22d330931b7ca51ddb48484c37a94223",
+      "width": 1240
+    },
+    "editor-part-params-loops.png": {
+      "height": 985,
+      "sha256": "5a736f68d3196b7de1c3d04d8bb4339948c2b880c66f91bdb4c31b63a4aeb5ac",
+      "width": 1240
+    },
+    "editor-part-params-macros.png": {
+      "height": 985,
+      "sha256": "c47a655a54d21252ab5d35e76542e16eedf8779c6a97b0c0f74d8218a733bae6",
+      "width": 1240
+    },
+    "editor-part-params-ringmod-empty.png": {
+      "height": 985,
+      "sha256": "0934a4802dea6df105c564487b95fbe08af9558f50fd705f2c764dd6e733425f",
+      "width": 1240
+    },
+    "editor-part-params-ringmod-mid.png": {
+      "height": 985,
+      "sha256": "2374af2c5bcb84f4a834b939964434f403ab804cab4a42c17a2159c8c13a2274",
+      "width": 1240
+    },
+    "editor-part-params-ringmod.png": {
+      "height": 985,
+      "sha256": "0d834ff6d729964c52b331cfc869ccc922e18389956654fd28f21f4fd7cb462c",
+      "width": 1240
+    },
+    "editor-part-params.png": {
+      "height": 985,
+      "sha256": "e8c5b7d29fe2e01d9817c0ee3c4e1f8485571cc7df1b6c18fccc7d0d8a200675",
+      "width": 1240
+    },
+    "editor-part2.png": {
+      "height": 985,
+      "sha256": "6c7db3fa39c740176696dd5a15ba73c5ba8e2a4ad6c6948d0518f0f5490188e8",
+      "width": 1240
+    },
+    "editor-patch.png": {
+      "height": 985,
+      "sha256": "28292fda7368257ce46b98edec99c2bdda70046d15aa82406f35421652d74b05",
+      "width": 1240
+    },
+    "editor-patches.png": {
+      "height": 985,
+      "sha256": "9428763ee0e4959721597fa137d29dbc552ed1d784a1e1d58edc33ba91804d00",
+      "width": 1240
+    },
+    "editor-rename.png": {
+      "height": 985,
+      "sha256": "8f81b6a0a5e03dd625e17a6b0c691dc26fafbd0c12e6a447c72aa6cb088a006d",
+      "width": 1240
+    },
+    "editor-save-mode.png": {
+      "height": 985,
+      "sha256": "23f7fd5b6efa2acd8e6eebe0b33624c1939ddb3f32372962030399cf6a25027b",
+      "width": 1240
+    },
+    "editor-single-parts.png": {
+      "height": 985,
+      "sha256": "4c7198028ac28eee167e97fe7f974a48a50740579cc302107dd5f95857473d94",
+      "width": 1240
+    }
+  },
+  "platform": "linux-x86_64-modern"
+}

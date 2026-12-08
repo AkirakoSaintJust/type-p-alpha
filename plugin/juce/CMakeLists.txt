@@ -209,13 +209,21 @@ endif()
 
 # The golden set is pinned to the Linux container because font rasterisation
 # differs on other hosts. On Windows the snapshot binary still writes images,
-# but the gate is not registered.
+# but the gate is not registered. The modern build uses AVX2/FMA in the
+# renderer and rounds a few pixels differently, so it has its own pinned set.
 if(UNIX AND NOT APPLE)
+    if(P1_MODERN)
+        set(P1_SNAPSHOT_GOLDEN
+            "${CMAKE_CURRENT_SOURCE_DIR}/../tests/snapshots/linux-x86_64-modern")
+    else()
+        set(P1_SNAPSHOT_GOLDEN
+            "${CMAKE_CURRENT_SOURCE_DIR}/../tests/snapshots/linux-x86_64")
+    endif()
     add_test(NAME plugin_editor_snapshot_diff
              COMMAND ${Python3_EXECUTABLE}
                      "${CMAKE_CURRENT_SOURCE_DIR}/../tools/snapshot_check.py"
                      --actual "${CMAKE_CURRENT_BINARY_DIR}/snapshots"
-                     --golden "${CMAKE_CURRENT_SOURCE_DIR}/../tests/snapshots/linux-x86_64"
+                     --golden "${P1_SNAPSHOT_GOLDEN}"
                      --diff "${CMAKE_CURRENT_BINARY_DIR}/snapshot-diff")
     set_tests_properties(plugin_editor_snapshot_diff PROPERTIES
                          DEPENDS plugin_editor_snapshot
