@@ -225,12 +225,16 @@ the bridge is the only float path that matters for audio quality.
 
 ## Current recommendation
 
-The merged pair is the bridge fast path and the silent release-tail skip. The
-LTO option is available but should be enabled only after the release builds are
-checked with it. The muted-operator prototype stays out until the silent path
-preserves filter and feedback state.
+The merged performance work is the bridge fast path, the silent release-tail
+skip, the dirty-parameter sync and the macro inline guard. The LTO option is
+available but should be enabled only after the release builds are checked with
+it. The muted-operator prototype stays out until the silent path preserves
+filter and feedback state.
 
-The next useful experiment is the dirty-parameter sync, followed by the
-control-rate SIMD pass. Only attempt the sample-outer AVX2 rewrite if those
+The control prologue is now much smaller, and the block-derived pass is the
+place to look next: hoisting its part-invariant values (LFO bases and steps,
+oscillator wave selection) into a per-part kernel is the cheapest remaining
+step. Split the envelope and LFO state machines only if a new profile shows one
+of them dominating again. Only attempt the sample-outer AVX2 rewrite if those
 leave a meaningful gap and the worst-case block time is still the limiting
 factor.
