@@ -284,10 +284,13 @@ workflow, so they compare the same code and inputs on each architecture:
 | aarch64 | scalar | 23.4 us | 1.0x | — |
 | aarch64 | NEON (4 lanes) | 15.5 us | **1.51x** | yes |
 
-NEON gains less because it has 4 lanes instead of 8 and no hardware gather
-(the table read is four scalar lanes). It still removes a third of the modelled
-chain on ARM, so it is worth keeping in the same code path rather than falling
-back to scalar.
+NEON gains less because it has no hardware gather (the table read is four
+scalar lane loads). It still removes a third of the modelled chain on ARM, so
+it is worth keeping in the same code path rather than falling back to scalar.
+Unrolling NEON to two 4-lane chains per iteration was measured at 1.52x, the
+same as the single 4-lane chain (1.51x): the lane count is not the limit on
+ARM, the scalar gather is. A wider unroll will not help; reducing the gather
+cost will.
 
 Local x86-64 numbers on this machine are a little lower in absolute terms
 (22.9 us scalar, 8.0 us vector, 2.86x) but the same ratio.
