@@ -356,7 +356,9 @@ any other patch:
 - feedback level zero on every active voice.
 
 An idle part does not block the gate, so a single-part patch with the default
-idle part 1 still takes the fast path.
+idle part 1 still takes the fast path. If the phase map was on in the previous
+block, the gate runs one scalar block first, so the scalar off path resets the
+map's `LASTON`/`SEEDED` state; the vector path resumes on the next block.
 
 In that configuration the per-sample chain is exactly the probe plus the
 envelope gain, and the sample order is:
@@ -405,7 +407,8 @@ Create these from `experiment/engine-performance`, one experiment each:
 | `experiment/engine-perf-control-kernels` | Split the macro kernel into an inline guard and an out-of-line slow path | Merged; 24/24, 12% off the engine |
 | `experiment/engine-perf-part-fields` | Hoist the part-invariant block-derived fields | 24/24, merge candidate; ~4% off the engine |
 | `experiment/engine-perf-sample-simd` | Sample-outer AVX2/NEON across voice groups | Probe merged; 2.9x bit-exact on the modelled chain |
-| `experiment/engine-perf-simd-portable` | Compile-time AVX2/NEON/scalar backends and CI probe | 24/24; ARM timings from the `simd probe` workflow |
+| `experiment/engine-perf-simd-portable` | Compile-time AVX2/NEON/scalar backends and CI probe | 25/25; ARM timings from the `simd probe` workflow |
+| `experiment/engine-perf-voice-vector` | Gated four-carrier vector operator path | Merged; 25/25, AVX2 and NEON bit-exact, ~40% on the gated cases |
 
 ## Quality gate
 
