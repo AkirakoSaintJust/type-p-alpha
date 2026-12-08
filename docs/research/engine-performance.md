@@ -112,6 +112,23 @@ bit-exact history check.
 The bridge is still core-bound at 44.1/48 kHz, but the 192 kHz output path gains
 meaningfully without touching the kernel or the sound.
 
+## Silent release-tail experiment
+
+A released voice whose four amp envelopes are zero, with no pending note or
+steal fade, cannot sound again before it is reused. The experiment skips its
+audio path while the release countdown finishes:
+
+| Case | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Release tail | 82.4 us | 28.0 us | −66% |
+| Four operators | 79.0 us | 79.0 us | unchanged |
+| One carrier | 75.5 us | 75.5 us | unchanged |
+
+Full release suite: **24/24 passed**, including `voice_alloc`, the editor
+snapshots and the audio tests. This is the first safe candidate: it does not
+touch a sound that can still be heard, and note-on resets the voice before it
+can produce audio again.
+
 ## Proposed branches
 
 Create these from `experiment/engine-performance`, one experiment each:

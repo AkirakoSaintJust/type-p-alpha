@@ -17685,6 +17685,12 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
     for (uint32_t i = 0; i < 64u; i++) bus_r[i] = 0;
     for (uint32_t v = v0; v < v1; v++) {
         if (!voice_gate[v] && !voice_rel[v]) continue;
+        /* A released voice whose four amp envelopes are silent cannot produce
+         * audio again; skip its audio path until the tail countdown frees it. */
+        if (!voice_gate[v] && !voice_pending[v] && voice_fade[v] == 0u &&
+            op1_eg_level[v] == 0 && op2_eg_level[v] == 0 &&
+            op3_eg_level[v] == 0 && op4_eg_level[v] == 0)
+            continue;
         for (uint32_t f = b; f < b + 64u && f < frames; f++) {
             uint32_t _fade = voice_fade[v];
             int32_t _voice_gain = 32768;
