@@ -9030,6 +9030,21 @@ static int type_p_alpha_voice_vector_ok(void)
             !route_ring2_on[p] && !route_ring3_on[p] &&
             route_car1_out[p] && route_car2_out[p] &&
             route_car3_out[p] && route_car4_out[p]) ? 1u : 0u;
+        /* The scalar phase-map body resets its LASTON/SEEDED state when the
+         * map is off. If the map was on in the previous block, run one scalar
+         * block first so that reset still happens; the next block can take the
+         * vector path. The pool stride is fixed by the phase-map contract and
+         * is asserted against P1_PM_WORDS_EXPECTED in the generated body. */
+#ifdef P1_PM_WORDS_EXPECTED
+        if (ok_part[p]) {
+            const uint32_t *pm =
+                (const uint32_t *)(const void *)op1_phase_map;
+            if (pm[(uint32_t)p * (uint32_t)P1_PM_WORDS_EXPECTED + 2414u] != 0u)
+                ok_part[p] = 0u;
+        }
+#else
+        ok_part[p] = 0u;
+#endif
     }
     for (uint32_t v = 0; v < NVOICE; v++) {
         if (!voice_gate[v] && !voice_rel[v])
