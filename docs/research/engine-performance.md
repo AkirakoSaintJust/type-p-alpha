@@ -97,6 +97,22 @@ That is roughly 3–4% off the core cases and keeps the output semantics
 unchanged. The gain is real but modest; it should be combined with a structural
 change rather than presented as the main fix.
 
+A fresh eight-pair A/B on the current host is noisier: four operators averaged
+77.7 us with LTO and 78.7 us without, so expect low single digits rather than a
+fixed percentage.
+
+The earlier blocker was tooling, not code: the CI image had no `llvm-ar`, so
+CMake fell back to `CMAKE_CXX_COMPILER_AR-NOTFOUND`. `docker/Dockerfile` now
+installs the `llvm` package, which provides `llvm-ar` and `llvm-ranlib`. LTO is
+enabled for release builds in `beta.yml` (Linux x86_64/aarch64 and macOS) and
+through `windows/build.ps1 -Lto` on Windows.
+
+Bit-exactness: an LTO build and a non-LTO build with the same `P1_MODERN=ON`
+produce **byte-identical** editor snapshots. The 23 images that differ from the
+checked-in goldens differ in exactly the same way in both, so the cause is
+`P1_MODERN=ON` (which the release already used), not LTO. The `lto check`
+workflow builds and runs the suite with LTO on x86_64 and aarch64.
+
 ## Rate-bridge experiment
 
 The bridge now uses a mirrored float ring and a contiguous 128-tap fast path.

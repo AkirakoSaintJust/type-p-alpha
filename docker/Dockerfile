@@ -9,7 +9,7 @@ FROM debian:trixie-slim
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential clang lld libclang-rt-dev clang-tidy clang-format \
+        build-essential clang lld llvm libclang-rt-dev clang-tidy clang-format \
         cmake ninja-build git python3 pkg-config zip ca-certificates \
         xvfb xauth libgl1-mesa-dri \
         libasound2-dev libfreetype-dev libfontconfig1-dev \

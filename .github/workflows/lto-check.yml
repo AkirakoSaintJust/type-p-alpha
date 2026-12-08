@@ -1,0 +1,56 @@
+name: lto check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - experiment/engine-perf-lto
+    paths:
+      - "docker/Dockerfile"
+      - "plugin/CMakeLists.txt"
+      - "windows/build.ps1"
+      - ".github/workflows/lto-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  linux-x86_64-lto:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the Debian trixie image
+        run: docker build -f docker/Dockerfile -t type-p-alpha-build:lto .
+      - name: Configure, build and test with LTO
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work type-p-alpha-build:lto sh -c '
+            cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+              -DP1_MODERN=ON -DP1_LTO=ON \
+              -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
+              -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+              -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld \
+              -DCMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld &&
+            cmake --build build &&
+            ctest --test-dir build --output-on-failure \
+              -E "linux_daws|plugin_editor_snapshot|plugin_editor_snapshot_diff"'
+
+  linux-aarch64-lto:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the Debian trixie image
+        run: docker build -f docker/Dockerfile -t type-p-alpha-build:lto .
+      - name: Configure, build and test with LTO
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work type-p-alpha-build:lto sh -c '
+            cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+              -DP1_LTO=ON \
+              -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
+              -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+              -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld \
+              -DCMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld &&
+            cmake --build build &&
+            ctest --test-dir build --output-on-failure \
+              -E "linux_daws|plugin_editor_snapshot|plugin_editor_snapshot_diff"'

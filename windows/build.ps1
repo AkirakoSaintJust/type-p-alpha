@@ -1,7 +1,8 @@
 param(
     [ValidateSet("lld", "msvc")][string]$Linker = "lld",
     [string]$Sanitizers = "",
-    [switch]$Modern
+    [switch]$Modern,
+    [switch]$Lto
 )
 
 $ErrorActionPreference = "Stop"
@@ -80,6 +81,7 @@ if ($root -match '[^\x00-\x7F]') {
 }
 $build = "build/windows-clangcl-$Linker"
 if ($Modern) { $build += "-modern" }
+if ($Lto) { $build += "-lto" }
 if ($Sanitizers) { $build += "-sanitize" }
 
 $cmakeArgs = @(
@@ -94,6 +96,7 @@ $cmakeArgs = @(
     "-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=$linkerFlag"
 )
 if ($Modern) { $cmakeArgs += "-DP1_MODERN=ON" }
+if ($Lto) { $cmakeArgs += "-DP1_LTO=ON" }
 if ($Sanitizers) { $cmakeArgs += "-DP1_SANITIZERS=$Sanitizers" }
 
 Push-Location $root
