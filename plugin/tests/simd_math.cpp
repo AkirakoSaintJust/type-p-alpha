@@ -34,7 +34,7 @@ int32_t next_random()
 int32_t ref_q15(int32_t a, int32_t b)
 {
     return static_cast<int32_t>(
-        (static_cast<int64_t>(a) * b + (1 << 15)) >> 16);
+        (static_cast<int64_t>(a) * b + (1 << 14)) >> 15);
 }
 
 int32_t ref_mul(int32_t a, int32_t b)

@@ -6,7 +6,7 @@
  * operations the operator chain needs, with the same fixed-point semantics as
  * the scalar helpers in `p1_math.h`:
  *
- *   p1_v_q15          (a*b + 2^15) >> 16          (p1_q15_mul)
+ *   p1_v_q15          (a*b + 2^14) >> 15          (p1_q15_mul)
  *   p1_v_mulshr16     (a*b) >> 16, low 32         (the one-pole shift)
  *   p1_v_mulshr16_rnd (a*b + 2^15) >> 16, low 32  (the one-pole rounding)
  *   p1_v_sat_add      signed 32-bit saturating add
@@ -76,7 +76,7 @@ static inline p1_v32 p1_v_q15(p1_v32 a, p1_v32 b)
 {
     const p1_v32 prod = _mm256_mullo_epi32(a, b);
     return _mm256_srai_epi32(
-        _mm256_add_epi32(prod, _mm256_set1_epi32(1 << 15)), 16);
+        _mm256_add_epi32(prod, _mm256_set1_epi32(1 << 14)), 15);
 }
 
 /* AVX2 has no 32-bit saturating add; emulate it with the overflow sign test. */
@@ -184,7 +184,7 @@ static inline p1_v32 p1_v_shr_u(p1_v32 v, int n)
 static inline p1_v32 p1_v_q15(p1_v32 a, p1_v32 b)
 {
     return vshrq_n_s32(
-        vaddq_s32(vmulq_s32(a, b), vdupq_n_s32(1 << 15)), 16);
+        vaddq_s32(vmulq_s32(a, b), vdupq_n_s32(1 << 14)), 15);
 }
 
 static inline p1_v32 p1_v_sat_add(p1_v32 a, p1_v32 b)
@@ -292,7 +292,7 @@ static inline p1_v32 p1_v_shr_u(p1_v32 v, int n)
 static inline p1_v32 p1_v_q15(p1_v32 a, p1_v32 b)
 {
     p1_v32 r;
-    r.v[0] = (int32_t)(((int64_t)a.v[0] * b.v[0] + (1 << 15)) >> 16);
+    r.v[0] = (int32_t)(((int64_t)a.v[0] * b.v[0] + (1 << 14)) >> 15);
     return r;
 }
 
