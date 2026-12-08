@@ -59,17 +59,17 @@ static inline p1_v32 p1_v_mul(p1_v32 a, p1_v32 b)
 
 static inline p1_v32 p1_v_shl(p1_v32 v, int n)
 {
-    return _mm256_slli_epi32(v, n);
+    return _mm256_sllv_epi32(v, _mm256_set1_epi32(n));
 }
 
 static inline p1_v32 p1_v_shr(p1_v32 v, int n)
 {
-    return _mm256_srai_epi32(v, n);
+    return _mm256_srav_epi32(v, _mm256_set1_epi32(n));
 }
 
 static inline p1_v32 p1_v_shr_u(p1_v32 v, int n)
 {
-    return _mm256_srli_epi32(v, n);
+    return _mm256_srlv_epi32(v, _mm256_set1_epi32(n));
 }
 
 static inline p1_v32 p1_v_q15(p1_v32 a, p1_v32 b)
@@ -167,18 +167,18 @@ static inline p1_v32 p1_v_mul(p1_v32 a, p1_v32 b)
 
 static inline p1_v32 p1_v_shl(p1_v32 v, int n)
 {
-    return vshlq_n_s32(v, n);
+    return vshlq_s32(v, vdupq_n_s32(n));
 }
 
 static inline p1_v32 p1_v_shr(p1_v32 v, int n)
 {
-    return vshrq_n_s32(v, n);
+    return vshlq_s32(v, vdupq_n_s32(-n));
 }
 
 static inline p1_v32 p1_v_shr_u(p1_v32 v, int n)
 {
     return vreinterpretq_s32_u32(
-        vshrq_n_u32(vreinterpretq_u32_s32(v), n));
+        vshlq_u32(vreinterpretq_u32_s32(v), vdupq_n_s32(-n)));
 }
 
 static inline p1_v32 p1_v_q15(p1_v32 a, p1_v32 b)
