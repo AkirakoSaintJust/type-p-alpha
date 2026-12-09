@@ -9018,10 +9018,10 @@ static int type_p_alpha_voice_vector_ok(void)
     uint32_t ok_part[N_PART];
     for (uint32_t p = 0; p < N_PART; p++) {
         ok_part[p] = (op1_osc_waveform[p] >= 0 &&
-            op1_osc_waveform[p] < 14 && op2_osc_waveform[p] >= 0 &&
-            op2_osc_waveform[p] < 14 && op3_osc_waveform[p] >= 0 &&
-            op3_osc_waveform[p] < 14 && op4_osc_waveform[p] >= 0 &&
-            op4_osc_waveform[p] < 14 &&
+            op1_osc_waveform[p] <= 14 && op2_osc_waveform[p] >= 0 &&
+            op2_osc_waveform[p] <= 14 && op3_osc_waveform[p] >= 0 &&
+            op3_osc_waveform[p] <= 14 && op4_osc_waveform[p] >= 0 &&
+            op4_osc_waveform[p] <= 14 &&
             !op1_phase_on[p] && !op2_phase_on[p] &&
             !op3_phase_on[p] && !op4_phase_on[p]) ? 1u : 0u;
         /* The scalar phase-map body resets its LASTON/SEEDED state when the
@@ -9079,8 +9079,10 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                                   op3_osc_base, op4_osc_base };
     const uint32_t *bl_p[4] = { op1_osc_bl, op2_osc_bl,
                                 op3_osc_bl, op4_osc_bl };
-    const uint32_t *mip_p[4] = { op1_ph_mip, op2_ph_mip,
-                                 op3_ph_mip, op4_ph_mip };
+    const int32_t *mip_p[4] = { (const int32_t *)op1_ph_mip,
+                                (const int32_t *)op2_ph_mip,
+                                (const int32_t *)op3_ph_mip,
+                                (const int32_t *)op4_ph_mip };
     const int32_t *vel_p[4] = { op1_velfm_cv_x, op2_velfm_cv_x,
                                 op3_velfm_cv_x, op4_velfm_cv_x };
     const int32_t *fixed_p[4] = { op1_ph_fixed, op2_ph_fixed,
@@ -9113,6 +9115,26 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                                  (int32_t *)op4_sync_phase };
     int32_t *sync_gain_p[4] = { op1_sync_gain, op2_sync_gain,
                                 op3_sync_gain, op4_sync_gain };
+    const int32_t *waveform_p[4] = { op1_osc_waveform, op2_osc_waveform,
+                                     op3_osc_waveform, op4_osc_waveform };
+    int16_t *bank_p[4] = { op1_osc_bank, op2_osc_bank,
+                           op3_osc_bank, op4_osc_bank };
+    const int32_t *spec_active_p[4] = { op1_specenv_active_x,
+                                        op2_specenv_active_x,
+                                        op3_specenv_active_x,
+                                        op4_specenv_active_x };
+    const int32_t *spec_cv_p[4] = { op1_specenv_cv_x, op2_specenv_cv_x,
+                                    op3_specenv_cv_x, op4_specenv_cv_x };
+    const int32_t *morphbase_p[4] = { op1_morphbase_out_x,
+                                      op2_morphbase_out_x,
+                                      op3_morphbase_out_x,
+                                      op4_morphbase_out_x };
+    const int32_t *morph_macro_p[4] = { op1_osc_morph_macro,
+                                        op2_osc_morph_macro,
+                                        op3_osc_morph_macro,
+                                        op4_osc_morph_macro };
+    const int32_t *speclfo_p[4] = { op1_speclfo_cv_x, op2_speclfo_cv_x,
+                                    op3_speclfo_cv_x, op4_speclfo_cv_x };
     int32_t base_eff[4][NVOICE];
     int32_t fm_arr[3][NVOICE];
     int32_t car_arr[NVOICE];
@@ -9344,6 +9366,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             int32_t son_l[4][P1_V_LANES];
             int32_t sw_l[4][P1_V_LANES];
             int32_t trig_l[P1_V_LANES];
+            int32_t spec_l[4][P1_V_LANES];
             for (int i = 0; i < P1_V_LANES; i++) {
                 uint32_t v = vg + (uint32_t)i;
                 int32_t gate = voice_gate[v] != 0u;
@@ -9358,8 +9381,10 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                 }
                 act_l[i] = act;
                 uint32_t part = voice_part[v];
-                for (int op = 0; op < 4; op++)
+                for (int op = 0; op < 4; op++) {
                     mute_l[op][i] = mute_p[op][part] ? -1 : 0;
+                    spec_l[op][i] = waveform_p[op][part] == 14 ? -1 : 0;
+                }
                 if (full) {
                     trig_l[i] = voice_trig[v] != 0u ? -1 : 0;
                     for (int op = 0; op < 4; op++) {
@@ -9383,12 +9408,14 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             p1_v32 dc[4], has[4], neg[4], fl[4], fp[4], fs[4];
             p1_v32 son[4], sw[4], sstep[4], scoeff[4], sphase[4], sgain[4];
             p1_v32 strig;
+            p1_v32 spec[4], live_v[4];
             for (int op = 0; op < 4; op++) {
                 ph[op] = p1_v_load(phase_p[op] + vg);
                 st[op] = p1_v_load(step_p[op] + vg);
                 amp[op] = p1_v_load(amp_p[op] + vg);
                 lvl[op] = p1_v_load(lvl_p[op] + vg);
                 m[op] = p1_v_load(mute_l[op]);
+                spec[op] = p1_v_load(spec_l[op]);
             }
             if (full) {
                 strig = p1_v_load(trig_l);
@@ -9448,6 +9475,41 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                     p1_v_load(base_eff[op] + vg),
                     p1_v_shr_u(padd, 22));
                 p1_v32 w = p1_v_gather(type_p_alpha_wave32, idx);
+                p1_v32 livev = p1_v_set1(-1);
+                {
+                    int32_t padd_l[P1_V_LANES];
+                    int32_t mip_l[P1_V_LANES];
+                    int32_t w_l[P1_V_LANES];
+                    int32_t live_l[P1_V_LANES];
+                    p1_v_store(padd_l, padd);
+                    p1_v_store(mip_l, p1_v_load(mip_p[op] + vg));
+                    p1_v_store(w_l, w);
+                    int32_t spec_any = 0;
+                    for (int i = 0; i < P1_V_LANES; i++) {
+                        live_l[i] = -1;
+                        uint32_t vv = vg + (uint32_t)i;
+                        if (spec_l[op][i]) {
+                            int32_t pos = spec_active_p[op][vv]
+                                ? spec_cv_p[op][vv]
+                                : p1_clamp(
+                                      morphbase_p[op][vv] +
+                                      morph_macro_p[op][vv], 0, 99);
+                            int32_t morph = p1_spectral_morph(
+                                pos, speclfo_p[op][vv]);
+                            w_l[i] = p1_spectral_read(
+                                bank_p[op], (int)voice_part[vv],
+                                (uint32_t)padd_l[i], (uint32_t)mip_l[i],
+                                morph);
+                            live_l[i] = morph;
+                            spec_any = 1;
+                        }
+                    }
+                    if (spec_any) {
+                        w = p1_v_load(w_l);
+                        livev = p1_v_load(live_l);
+                    }
+                }
+                live_v[op] = livev;
                 p1_v32 gain = p1_v_shr(
                     p1_v_gather(p1_level_gain, lvl[op]), 2);
                 if (full) {
@@ -9484,7 +9546,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                            p1_v_select(active, ph[op], old[op]));
                 p1_v32 live = p1_v_load(live_p[op] + vg);
                 p1_v_store(live_p[op] + vg,
-                           p1_v_select(active, p1_v_set1(-1), live));
+                           p1_v_select(active, live_v[op], live));
             }
         }
         for (uint32_t v = v0; v < v1; v++) {

@@ -529,8 +529,9 @@ void test_voice_vector_parity()
             const std::string prefix = "op" + std::to_string(op);
             engine.setParam(param_id((prefix + "_level.p0").c_str()), 99);
             engine.setParam(param_id((prefix + "_mute.p0").c_str()), 0);
+            const int op_wave = (wave == 14) ? 14 : ((wave + op) % 14);
             engine.setParam(param_id((prefix + "_waveform.p0").c_str()),
-                             (wave + op) % 14);
+                             op_wave);
             engine.setParam(param_id((prefix + "_feedback.p0").c_str()),
                              feedback);
             engine.setParam(param_id((prefix + "_phase_on.p0").c_str()), 0);
@@ -593,6 +594,10 @@ void test_voice_vector_parity()
     run_case(14, 0, 0, 0, 0, 0, 0, 1);
     run_case(5, 13, 1, 1, 440, 75, 1, 1);
     run_case(11, 0, 0, 0, 0, 50, 0, 1);
+    /* Spectral bank (wave 14), alone and with the other features. */
+    run_case(0, 14, 0, 0, 0, 0, 0, 0);
+    run_case(14, 14, 1, 0, 0, 50, 1, 0);
+    run_case(5, 14, 0, 1, 0, 75, 0, 1);
 
     check(same_audio, "voice vector path is bit-exact");
 #if defined(P1_SIMD_AVX2) || defined(P1_SIMD_NEON)
