@@ -9026,8 +9026,6 @@ static int type_p_alpha_voice_vector_ok(void)
             !op3_phase_on[p] && !op4_phase_on[p] &&
             !op1_sync_on[p] && !op2_sync_on[p] &&
             !op3_sync_on[p] && !op4_sync_on[p] &&
-            !op1_ph_fixed[p] && !op2_ph_fixed[p] &&
-            !op3_ph_fixed[p] && !op4_ph_fixed[p] &&
             !route_ring1_on[p] &&
             !route_ring2_on[p] && !route_ring3_on[p]) ? 1u : 0u;
         /* The scalar phase-map body resets its LASTON/SEEDED state when the
@@ -9050,9 +9048,6 @@ static int type_p_alpha_voice_vector_ok(void)
         if (!voice_gate[v] && !voice_rel[v])
             continue;
         if (!ok_part[voice_part[v]])
-            return 0;
-        if (op1_fb_level_eff[v] || op2_fb_level_eff[v] ||
-            op3_fb_level_eff[v] || op4_fb_level_eff[v])
             return 0;
     }
     return 1;
@@ -9092,9 +9087,22 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                                  op3_ph_mip, op4_ph_mip };
     const int32_t *vel_p[4] = { op1_velfm_cv_x, op2_velfm_cv_x,
                                 op3_velfm_cv_x, op4_velfm_cv_x };
+    const int32_t *fixed_p[4] = { op1_ph_fixed, op2_ph_fixed,
+                                  op3_ph_fixed, op4_ph_fixed };
+    const int32_t *fixed_hz_p[4] = { op1_ph_fixed_hz, op2_ph_fixed_hz,
+                                     op3_ph_fixed_hz, op4_ph_fixed_hz };
+    const int32_t *fb_lvl_p[4] = { op1_fb_level_eff, op2_fb_level_eff,
+                                   op3_fb_level_eff, op4_fb_level_eff };
+    const uint32_t *fb_neg_p[4] = { op1_fb_negative, op2_fb_negative,
+                                    op3_fb_negative, op4_fb_negative };
+    int32_t *fb_prev_p[4] = { op1_fb_prev, op2_fb_prev,
+                              op3_fb_prev, op4_fb_prev };
+    int32_t *fb_shaped_p[4] = { op1_fb_shaped, op2_fb_shaped,
+                                op3_fb_shaped, op4_fb_shaped };
     int32_t base_eff[4][NVOICE];
     int32_t fm_arr[3][NVOICE];
     int32_t car_arr[NVOICE];
+    int32_t fb_arr[4][NVOICE];
     for (uint32_t v = 0; v < NVOICE; v++) {
         for (int op = 0; op < 4; op++) {
             base_eff[op][v] = (int32_t)(
@@ -9104,6 +9112,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
 
     int32_t any = 0;
     int32_t fast14 = 1;
+    int32_t full = 0;
     for (uint32_t v = v0; v < v1; v++) {
         int32_t gate = voice_gate[v] != 0u;
         int32_t rel = voice_rel[v] != 0u;
@@ -9116,6 +9125,13 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
         any = 1;
         if (algo_alg_x[v] != 14)
             fast14 = 0;
+        for (int op = 0; op < 4; op++) {
+            if (fb_lvl_p[op][v] != 0)
+                full = 1;
+            uint32_t p = voice_part[v];
+            if (fixed_p[op][p] != 0 && fixed_hz_p[op][p] == 0)
+                full = 1;
+        }
     }
     if (!any)
         return;
@@ -9161,6 +9177,9 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
         for (uint32_t vg = v0; vg < v1; vg += P1_V_LANES) {
             int32_t act_l[P1_V_LANES];
             int32_t mute_l[4][P1_V_LANES];
+            int32_t dc_l[4][P1_V_LANES];
+            int32_t has_l[4][P1_V_LANES];
+            int32_t neg_l[4][P1_V_LANES];
             for (int i = 0; i < P1_V_LANES; i++) {
                 uint32_t v = vg + (uint32_t)i;
                 int32_t gate = voice_gate[v] != 0u;
@@ -9177,6 +9196,14 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                 uint32_t part = voice_part[v];
                 for (int op = 0; op < 4; op++)
                     mute_l[op][i] = mute_p[op][part] ? -1 : 0;
+                if (full) {
+                    for (int op = 0; op < 4; op++) {
+                        dc_l[op][i] = (fixed_p[op][part] != 0 &&
+                                       fixed_hz_p[op][part] == 0) ? -1 : 0;
+                        has_l[op][i] = fb_lvl_p[op][v] != 0 ? -1 : 0;
+                        neg_l[op][i] = fb_neg_p[op][v] ? -1 : 0;
+                    }
+                }
             }
             int32_t any_active = 0;
             for (int i = 0; i < P1_V_LANES; i++)
@@ -9186,12 +9213,23 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             p1_v32 active = p1_v_load(act_l);
             p1_v32 zero = p1_v_set1(0);
             p1_v32 ph[4], st[4], amp[4], lvl[4], m[4];
+            p1_v32 dc[4], has[4], neg[4], fl[4], fp[4], fs[4];
             for (int op = 0; op < 4; op++) {
                 ph[op] = p1_v_load(phase_p[op] + vg);
                 st[op] = p1_v_load(step_p[op] + vg);
                 amp[op] = p1_v_load(amp_p[op] + vg);
                 lvl[op] = p1_v_load(lvl_p[op] + vg);
                 m[op] = p1_v_load(mute_l[op]);
+            }
+            if (full) {
+                for (int op = 0; op < 4; op++) {
+                    dc[op] = p1_v_load(dc_l[op]);
+                    has[op] = p1_v_load(has_l[op]);
+                    neg[op] = p1_v_load(neg_l[op]);
+                    fl[op] = p1_v_load(fb_lvl_p[op] + vg);
+                    fp[op] = p1_v_load(fb_prev_p[op] + vg);
+                    fs[op] = p1_v_load(fb_shaped_p[op] + vg);
+                }
             }
             p1_v32 old[4];
             for (int op = 0; op < 4; op++) {
@@ -9209,8 +9247,33 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                 p1_v32 w = p1_v_gather(type_p_alpha_wave32, idx);
                 p1_v32 gain = p1_v_shr(
                     p1_v_gather(p1_level_gain, lvl[op]), 2);
-                p1_v32 tl = p1_v_q15(p1_v_q15(w, amp[op]), gain);
-                p1_v_store(&stg[op][vg], p1_v_select(m[op], zero, tl));
+                if (full) {
+                    p1_v32 dcsrc = p1_v_select(dc[op],
+                                               p1_v_set1(32768), w);
+                    p1_v32 tl = p1_v_q15(p1_v_q15(dcsrc, amp[op]), gain);
+                    p1_v32 shaped = p1_v_select(
+                        neg[op], p1_v_sub(zero, p1_v_abs(tl)), tl);
+                    p1_v32 fbv = p1_v_select(
+                        has[op],
+                        p1_v_shr(
+                            p1_v_mul(p1_v_add(shaped, fp[op]), fl[op]), 16),
+                        zero);
+                    p1_v32 ah = p1_v_and(active, has[op]);
+                    p1_v32 ahn = p1_v_and(ah, neg[op]);
+                    p1_v_store(fb_prev_p[op] + vg,
+                               p1_v_select(ah, shaped, fp[op]));
+                    p1_v_store(fb_shaped_p[op] + vg,
+                               p1_v_select(ahn, shaped, fs[op]));
+                    p1_v_store(&fb_arr[op][vg], fbv);
+                    p1_v32 dcbias = p1_v_select(
+                        dc[op], p1_v_sat_add(tl, fbv), tl);
+                    p1_v_store(&stg[op][vg],
+                               p1_v_select(m[op], zero, dcbias));
+                } else {
+                    p1_v32 tl = p1_v_q15(p1_v_q15(w, amp[op]), gain);
+                    p1_v_store(&stg[op][vg],
+                               p1_v_select(m[op], zero, tl));
+                }
             }
             for (int op = 0; op < 4; op++) {
                 p1_v_store(phase_p[op] + vg,
@@ -9313,7 +9376,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             }
             for (int op = 0; op < 4; op++) {
                 dprev_p[op][v] = stg[op][v];
-                d1prev_p[op][v] = 0;
+                d1prev_p[op][v] = full ? fb_arr[op][v] : 0;
             }
         }
     }

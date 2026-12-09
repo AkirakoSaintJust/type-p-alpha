@@ -510,7 +510,8 @@ void test_live_part_tuning()
  * audio bit for bit. */
 void test_voice_vector_parity()
 {
-    auto setup = [](p1::Engine& engine, int alg, int wave, int filter_on) {
+    auto setup = [](p1::Engine& engine, int alg, int wave, int filter_on,
+                    int fixed, int fixed_hz, int feedback) {
         engine.reset();
         /* Only part 0 is configured; part 1 keeps its defaults and has no
          * voices, which also exercises the gate's per-active-part check. */
@@ -523,48 +524,58 @@ void test_voice_vector_parity()
             engine.setParam(param_id((prefix + "_mute.p0").c_str()), 0);
             engine.setParam(param_id((prefix + "_waveform.p0").c_str()),
                              (wave + op) % 14);
-            engine.setParam(param_id((prefix + "_feedback.p0").c_str()), 0);
+            engine.setParam(param_id((prefix + "_feedback.p0").c_str()),
+                             feedback);
             engine.setParam(param_id((prefix + "_phase_on.p0").c_str()), 0);
             engine.setParam(param_id((prefix + "_sync_on.p0").c_str()), 0);
-            engine.setParam(param_id((prefix + "_fixed.p0").c_str()), 0);
+            engine.setParam(param_id((prefix + "_fixed.p0").c_str()), fixed);
+            engine.setParam(param_id((prefix + "_fixed_hz.p0").c_str()),
+                             fixed_hz);
         }
     };
 
     bool same_audio = true;
     bool ran = false;
+    auto run_case = [&](int alg, int wave, int filter_on, int fixed,
+                        int fixed_hz, int feedback) {
+        p1::Engine scalar;
+        p1::Engine vector;
+        setup(scalar, alg, wave, filter_on, fixed, fixed_hz, feedback);
+        setup(vector, alg, wave, filter_on, fixed, fixed_hz, feedback);
+        scalar.state()->voice_simd = 0;
+        vector.state()->voice_simd = 1;
+
+        for (int i = 0; i < 6; ++i) {
+            scalar.noteOn(48 + i, 100, 0);
+            vector.noteOn(48 + i, 100, 0);
+        }
+
+        int32_t a[512] = {};
+        int32_t b[512] = {};
+        for (int block = 0; block < 24; ++block) {
+            std::memset(a, 0, sizeof a);
+            std::memset(b, 0, sizeof b);
+            scalar.render(a, 256);
+            vector.render(b, 256);
+            if (std::memcmp(a, b, sizeof a) != 0)
+                same_audio = false;
+        }
+        if (vector.state()->voice_simd_blocks > 0)
+            ran = true;
+    };
+
     static const int algorithms[] = {0, 1, 5, 11, 14};
     static const int waveforms[] = {0, 10, 13};
     static const int filters[] = {0, 1};
-    for (int alg : algorithms) {
-        for (int wave : waveforms) {
-            for (int filt : filters) {
-            p1::Engine scalar;
-            p1::Engine vector;
-            setup(scalar, alg, wave, filt);
-            setup(vector, alg, wave, filt);
-            scalar.state()->voice_simd = 0;
-            vector.state()->voice_simd = 1;
+    for (int alg : algorithms)
+        for (int wave : waveforms)
+            for (int filt : filters)
+                run_case(alg, wave, filt, 0, 0, 0);
+    /* Fixed operators (DC and Hz), and feedback at a few levels. */
+    run_case(0, 0, 0, 1, 0, 50);
+    run_case(5, 13, 1, 1, 440, 75);
+    run_case(14, 0, 0, 0, 0, 100);
 
-            for (int i = 0; i < 6; ++i) {
-                scalar.noteOn(48 + i, 100, 0);
-                vector.noteOn(48 + i, 100, 0);
-            }
-
-            int32_t a[256] = {};
-            int32_t b[256] = {};
-            for (int block = 0; block < 24; ++block) {
-                std::memset(a, 0, sizeof a);
-                std::memset(b, 0, sizeof b);
-                scalar.render(a, 256);
-                vector.render(b, 256);
-                if (std::memcmp(a, b, sizeof a) != 0)
-                    same_audio = false;
-            }
-            if (vector.state()->voice_simd_blocks > 0)
-                ran = true;
-            }
-        }
-    }
     check(same_audio, "voice vector path is bit-exact");
 #if defined(P1_SIMD_AVX2) || defined(P1_SIMD_NEON)
     check(ran, "voice vector path actually ran");

@@ -103,6 +103,16 @@ static inline p1_v32 p1_v_select(p1_v32 mask, p1_v32 if_true, p1_v32 if_false)
     return _mm256_blendv_epi8(if_false, if_true, mask);
 }
 
+static inline p1_v32 p1_v_abs(p1_v32 v)
+{
+    return _mm256_abs_epi32(v);
+}
+
+static inline p1_v32 p1_v_and(p1_v32 a, p1_v32 b)
+{
+    return _mm256_and_si256(a, b);
+}
+
 /* (int64)a*b >> 16, keeping the low 32 bits. The even 32-bit lanes are the low
  * halves of the 64-bit products, the odd lanes the high halves. A logical right
  * shift is enough because only the low 32 bits of the result are kept. */
@@ -211,6 +221,17 @@ static inline p1_v32 p1_v_gather(const int32_t *base, p1_v32 index)
 static inline p1_v32 p1_v_select(p1_v32 mask, p1_v32 if_true, p1_v32 if_false)
 {
     return vbslq_s32(vreinterpretq_u32_s32(mask), if_true, if_false);
+}
+
+static inline p1_v32 p1_v_abs(p1_v32 v)
+{
+    return vabsq_s32(v);
+}
+
+static inline p1_v32 p1_v_and(p1_v32 a, p1_v32 b)
+{
+    return vreinterpretq_s32_u32(
+        vandq_u32(vreinterpretq_u32_s32(a), vreinterpretq_u32_s32(b)));
 }
 
 static inline p1_v32 p1_v_mulshr16(p1_v32 a, p1_v32 b)
@@ -327,6 +348,20 @@ static inline p1_v32 p1_v_select(p1_v32 mask, p1_v32 if_true, p1_v32 if_false)
 {
     p1_v32 r;
     r.v[0] = mask.v[0] ? if_true.v[0] : if_false.v[0];
+    return r;
+}
+
+static inline p1_v32 p1_v_abs(p1_v32 v)
+{
+    p1_v32 r;
+    r.v[0] = v.v[0] < 0 ? -v.v[0] : v.v[0];
+    return r;
+}
+
+static inline p1_v32 p1_v_and(p1_v32 a, p1_v32 b)
+{
+    p1_v32 r;
+    r.v[0] = a.v[0] & b.v[0];
     return r;
 }
 
