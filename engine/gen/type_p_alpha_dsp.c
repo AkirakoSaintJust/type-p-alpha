@@ -9023,11 +9023,7 @@ static int type_p_alpha_voice_vector_ok(void)
             op3_osc_waveform[p] < 14 && op4_osc_waveform[p] >= 0 &&
             op4_osc_waveform[p] < 14 &&
             !op1_phase_on[p] && !op2_phase_on[p] &&
-            !op3_phase_on[p] && !op4_phase_on[p] &&
-            !op1_sync_on[p] && !op2_sync_on[p] &&
-            !op3_sync_on[p] && !op4_sync_on[p] &&
-            !route_ring1_on[p] &&
-            !route_ring2_on[p] && !route_ring3_on[p]) ? 1u : 0u;
+            !op3_phase_on[p] && !op4_phase_on[p]) ? 1u : 0u;
         /* The scalar phase-map body resets its LASTON/SEEDED state when the
          * map is off. If the map was on in the previous block, run one scalar
          * block first so that reset still happens; the next block can take the
@@ -9099,6 +9095,24 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                               op3_fb_prev, op4_fb_prev };
     int32_t *fb_shaped_p[4] = { op1_fb_shaped, op2_fb_shaped,
                                 op3_fb_shaped, op4_fb_shaped };
+    const int32_t *sync_on_p[4] = { op1_sync_on, op2_sync_on,
+                                    op3_sync_on, op4_sync_on };
+    const int32_t *sync_width_p[4] = { op1_sync_width, op2_sync_width,
+                                       op3_sync_width, op4_sync_width };
+    const int32_t *sync_step_p[4] = { (const int32_t *)op1_sync_step,
+                                      (const int32_t *)op2_sync_step,
+                                      (const int32_t *)op3_sync_step,
+                                      (const int32_t *)op4_sync_step };
+    const int32_t *sync_coeff_p[4] = { (const int32_t *)op1_sync_coeff,
+                                       (const int32_t *)op2_sync_coeff,
+                                       (const int32_t *)op3_sync_coeff,
+                                       (const int32_t *)op4_sync_coeff };
+    int32_t *sync_phase_p[4] = { (int32_t *)op1_sync_phase,
+                                 (int32_t *)op2_sync_phase,
+                                 (int32_t *)op3_sync_phase,
+                                 (int32_t *)op4_sync_phase };
+    int32_t *sync_gain_p[4] = { op1_sync_gain, op2_sync_gain,
+                                op3_sync_gain, op4_sync_gain };
     int32_t base_eff[4][NVOICE];
     int32_t fm_arr[3][NVOICE];
     int32_t car_arr[NVOICE];
@@ -9125,16 +9139,39 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
         any = 1;
         if (algo_alg_x[v] != 14)
             fast14 = 0;
+        uint32_t vp = voice_part[v];
+        if (route_ring1_on[vp] || route_ring2_on[vp] ||
+            route_ring3_on[vp])
+            fast14 = 0;
         for (int op = 0; op < 4; op++) {
             if (fb_lvl_p[op][v] != 0)
                 full = 1;
-            uint32_t p = voice_part[v];
+            uint32_t p = vp;
             if (fixed_p[op][p] != 0 && fixed_hz_p[op][p] == 0)
+                full = 1;
+            if (sync_on_p[op][p] != 0 && sync_step_p[op][v] != 0)
                 full = 1;
         }
     }
     if (!any)
         return;
+    if (!full) {
+        /* Sync is off: the scalar body keeps the per-voice sync gain at unity
+         * every block. Hold that state here too so a later sync-on block
+         * starts from the same value. */
+        for (uint32_t v = v0; v < v1; v++) {
+            int32_t gate = voice_gate[v] != 0u;
+            int32_t rel = voice_rel[v] != 0u;
+            if (!gate && !rel)
+                continue;
+            if (!gate && voice_pending[v] == 0u && voice_fade[v] == 0u &&
+                op1_eg_level[v] == 0 && op2_eg_level[v] == 0 &&
+                op3_eg_level[v] == 0 && op4_eg_level[v] == 0)
+                continue;
+            for (int op = 0; op < 4; op++)
+                sync_gain_p[op][v] = 32768;
+        }
+    }
     for (uint32_t f = b; f < b + CONTROL_BLOCK && f < frames; f++) {
         /* The router is per voice and reads the delayed operator outputs. With
          * ring modulation off its carrier/modulator terms simplify to the
@@ -9150,23 +9187,147 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             int32_t alg = algo_alg_x[v];
             if (alg < 0) alg = 0;
             if (alg > 14) alg = 14;
+            const uint32_t part = voice_part[v];
             int32_t m2 = 0, m3 = 0, m4 = 0, car = 0;
+            const int32_t lv1 = p1_level_gain[route_ring1_level[part]];
+            const int32_t lv2 = p1_level_gain[route_ring2_level[part]];
+            const int32_t lv3 = p1_level_gain[route_ring3_level[part]];
+            int32_t rm1 = 0, rm2 = 0, rm3 = 0;
             switch (alg) {
             case 0: m2 = ra * 2; m3 = rb * 2; m4 = rc * 2; car = rd; break;
             case 1: m3 = (ra + rb) * 2; m4 = rc * 2; car = rd; break;
             case 2: m3 = rb * 2; m4 = (ra + rc) * 2; car = rd; break;
             case 3: m2 = ra * 2; m3 = ra * 2; m4 = (rb + rc) * 2; car = rd; break;
             case 4: m4 = (ra + rb + rc) * 2; car = rd; break;
-            case 5: m2 = ra * 2; m4 = rc * 2; car = rb + rd; break;
-            case 6: m2 = rc * 2; m3 = ra * 2; m4 = rc * 2; car = rb + rd; break;
-            case 7: m2 = (ra + rc) * 2; m4 = (ra + rc) * 2; car = rb + rd; break;
-            case 8: m2 = (ra + rc) * 2; m4 = rc * 2; car = rb + rd; break;
-            case 9: m2 = rc * 2; m3 = ra * 2; car = rb + rd; break;
-            case 10: m2 = (ra + rc) * 2; car = rb + rd; break;
-            case 11: m2 = ra * 2; m3 = ra * 2; m4 = ra * 2; car = rb + rc + rd; break;
-            case 12: m2 = ra * 2; m3 = ra * 2; car = rb + rc + rd; break;
-            case 13: m2 = ra * 2; car = rb + rc + rd; break;
-            default: car = ra + rb + rc + rd; break;
+            case 5:
+                m2 = ra * 2; m4 = rc * 2;
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_prev[v], d4_prev[v]),
+                                     lv1) * 64;
+                car = ((!route_ring1_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] ||
+                        route_car4_out[part]) ? rd : 0) + rm1;
+                break;
+            case 6:
+                m2 = rc * 2; m3 = ra * 2; m4 = rc * 2;
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_prev[v], d4_prev[v]),
+                                     lv1) * 64;
+                car = ((!route_ring1_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] ||
+                        route_car4_out[part]) ? rd : 0) + rm1;
+                break;
+            case 7:
+                m2 = (ra + rc) * 2; m4 = (ra + rc) * 2;
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_prev[v], d4_prev[v]),
+                                     lv1) * 64;
+                car = ((!route_ring1_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] ||
+                        route_car4_out[part]) ? rd : 0) + rm1;
+                break;
+            case 8:
+                m2 = (ra + rc) * 2; m4 = rc * 2;
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_prev[v], d4_prev[v]),
+                                     lv1) * 64;
+                car = ((!route_ring1_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] ||
+                        route_car4_out[part]) ? rd : 0) + rm1;
+                break;
+            case 9:
+                m2 = rc * 2; m3 = ra * 2;
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_prev[v], d4_prev[v]),
+                                     lv1) * 64;
+                car = ((!route_ring1_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] ||
+                        route_car4_out[part]) ? rd : 0) + rm1;
+                break;
+            case 10:
+                m2 = (ra + rc) * 2;
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_prev[v], d4_prev[v]),
+                                     lv1) * 64;
+                car = ((!route_ring1_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] ||
+                        route_car4_out[part]) ? rd : 0) + rm1;
+                break;
+            case 11:
+                m2 = ra * 2; m3 = ra * 2; m4 = ra * 2;
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_prev[v], d3_prev[v]),
+                                     lv1) * 64;
+                if (route_ring2_on[part])
+                    rm2 = p1_q15_mul(p1_q15_mul(d3_prev[v], d4_prev[v]),
+                                     lv2) * 64;
+                car = ((!route_ring1_on[part] && !route_ring2_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] && !route_ring2_on[part] ||
+                        route_car3_out[part]) ? rc : 0) +
+                      ((!route_ring1_on[part] && !route_ring2_on[part] ||
+                        route_car4_out[part]) ? rd : 0) + rm1 + rm2;
+                break;
+            case 12:
+                m2 = ra * 2; m3 = ra * 2;
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_prev[v], d3_prev[v]),
+                                     lv1) * 64;
+                if (route_ring2_on[part])
+                    rm2 = p1_q15_mul(p1_q15_mul(d3_prev[v], d4_prev[v]),
+                                     lv2) * 64;
+                car = ((!route_ring1_on[part] && !route_ring2_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] && !route_ring2_on[part] ||
+                        route_car3_out[part]) ? rc : 0) +
+                      ((!route_ring1_on[part] && !route_ring2_on[part] ||
+                        route_car4_out[part]) ? rd : 0) + rm1 + rm2;
+                break;
+            case 13:
+                m2 = ra * 2;
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d2_prev[v], d3_prev[v]),
+                                     lv1) * 64;
+                if (route_ring2_on[part])
+                    rm2 = p1_q15_mul(p1_q15_mul(d3_prev[v], d4_prev[v]),
+                                     lv2) * 64;
+                car = ((!route_ring1_on[part] && !route_ring2_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] && !route_ring2_on[part] ||
+                        route_car3_out[part]) ? rc : 0) +
+                      ((!route_ring1_on[part] && !route_ring2_on[part] ||
+                        route_car4_out[part]) ? rd : 0) + rm1 + rm2;
+                break;
+            default:
+                if (route_ring1_on[part])
+                    rm1 = p1_q15_mul(p1_q15_mul(d1_prev[v], d2_prev[v]),
+                                     lv1) * 64;
+                if (route_ring2_on[part])
+                    rm2 = p1_q15_mul(p1_q15_mul(d2_prev[v], d3_prev[v]),
+                                     lv2) * 64;
+                if (route_ring3_on[part])
+                    rm3 = p1_q15_mul(p1_q15_mul(d3_prev[v], d4_prev[v]),
+                                     lv3) * 64;
+                car = ((!route_ring1_on[part] && !route_ring2_on[part] &&
+                        !route_ring3_on[part] ||
+                        route_car1_out[part]) ? ra : 0) +
+                      ((!route_ring1_on[part] && !route_ring2_on[part] &&
+                        !route_ring3_on[part] ||
+                        route_car2_out[part]) ? rb : 0) +
+                      ((!route_ring1_on[part] && !route_ring2_on[part] &&
+                        !route_ring3_on[part] ||
+                        route_car3_out[part]) ? rc : 0) +
+                      ((!route_ring1_on[part] && !route_ring2_on[part] &&
+                        !route_ring3_on[part] ||
+                        route_car4_out[part]) ? rd : 0) +
+                      rm1 + rm2 + rm3;
+                break;
             }
             fm_arr[0][v] = p1_q15_mul(m2, vel_p[1][v]);
             fm_arr[1][v] = p1_q15_mul(m3, vel_p[2][v]);
@@ -9180,6 +9341,9 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             int32_t dc_l[4][P1_V_LANES];
             int32_t has_l[4][P1_V_LANES];
             int32_t neg_l[4][P1_V_LANES];
+            int32_t son_l[4][P1_V_LANES];
+            int32_t sw_l[4][P1_V_LANES];
+            int32_t trig_l[P1_V_LANES];
             for (int i = 0; i < P1_V_LANES; i++) {
                 uint32_t v = vg + (uint32_t)i;
                 int32_t gate = voice_gate[v] != 0u;
@@ -9197,11 +9361,14 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                 for (int op = 0; op < 4; op++)
                     mute_l[op][i] = mute_p[op][part] ? -1 : 0;
                 if (full) {
+                    trig_l[i] = voice_trig[v] != 0u ? -1 : 0;
                     for (int op = 0; op < 4; op++) {
                         dc_l[op][i] = (fixed_p[op][part] != 0 &&
                                        fixed_hz_p[op][part] == 0) ? -1 : 0;
                         has_l[op][i] = fb_lvl_p[op][v] != 0 ? -1 : 0;
                         neg_l[op][i] = fb_neg_p[op][v] ? -1 : 0;
+                        son_l[op][i] = sync_on_p[op][part] ? -1 : 0;
+                        sw_l[op][i] = sync_width_p[op][part] ? -1 : 0;
                     }
                 }
             }
@@ -9214,6 +9381,8 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
             p1_v32 zero = p1_v_set1(0);
             p1_v32 ph[4], st[4], amp[4], lvl[4], m[4];
             p1_v32 dc[4], has[4], neg[4], fl[4], fp[4], fs[4];
+            p1_v32 son[4], sw[4], sstep[4], scoeff[4], sphase[4], sgain[4];
+            p1_v32 strig;
             for (int op = 0; op < 4; op++) {
                 ph[op] = p1_v_load(phase_p[op] + vg);
                 st[op] = p1_v_load(step_p[op] + vg);
@@ -9222,6 +9391,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                 m[op] = p1_v_load(mute_l[op]);
             }
             if (full) {
+                strig = p1_v_load(trig_l);
                 for (int op = 0; op < 4; op++) {
                     dc[op] = p1_v_load(dc_l[op]);
                     has[op] = p1_v_load(has_l[op]);
@@ -9229,18 +9399,51 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                     fl[op] = p1_v_load(fb_lvl_p[op] + vg);
                     fp[op] = p1_v_load(fb_prev_p[op] + vg);
                     fs[op] = p1_v_load(fb_shaped_p[op] + vg);
+                    son[op] = p1_v_load(son_l[op]);
+                    sw[op] = p1_v_load(sw_l[op]);
+                    sstep[op] = p1_v_load(sync_step_p[op] + vg);
+                    scoeff[op] = p1_v_load(sync_coeff_p[op] + vg);
+                    sphase[op] = p1_v_load(sync_phase_p[op] + vg);
+                    sgain[op] = p1_v_load(sync_gain_p[op] + vg);
                 }
             }
             p1_v32 old[4];
             for (int op = 0; op < 4; op++) {
                 old[op] = ph[op];
-                ph[op] = p1_v_add(ph[op], st[op]);
+                p1_v32 acc = old[op];
+                p1_v32 sgx = p1_v_set1(32768);
+                if (full) {
+                    p1_v32 srun = p1_v_and(son[op],
+                        p1_v_cmpgt_u(sstep[op], zero));
+                    p1_v32 sact = p1_v_and(srun, active);
+                    p1_v32 next = p1_v_add(sphase[op], sstep[op]);
+                    p1_v32 wrap = p1_v_cmpgt_u(sphase[op], next);
+                    p1_v32 reset = p1_v_and(sact, p1_v_or(strig, wrap));
+                    p1_v32 g0 = p1_v_select(reset, p1_v_set1(32768),
+                                            sgain[op]);
+                    p1_v32 decay = p1_v_and(p1_v_and(sact, sw[op]),
+                        p1_v_cmpgt_u(scoeff[op], zero));
+                    p1_v32 g1 = p1_v_select(decay,
+                        p1_v_max(zero, p1_v_sub(g0,
+                            p1_v_mulshr16(g0, scoeff[op]))),
+                        g0);
+                    p1_v32 gfin = p1_v_select(srun, g1,
+                                              p1_v_set1(32768));
+                    p1_v32 pnew = p1_v_select(reset, zero, next);
+                    p1_v_store(sync_phase_p[op] + vg,
+                               p1_v_select(sact, pnew, sphase[op]));
+                    p1_v_store(sync_gain_p[op] + vg,
+                               p1_v_select(active, gfin, sgain[op]));
+                    sgx = gfin;
+                    acc = p1_v_select(reset, zero, old[op]);
+                }
+                ph[op] = p1_v_add(acc, st[op]);
                 p1_v32 fm = zero;
                 if (!fast14 && op > 0)
                     fm = p1_v_load(fm_arr[op - 1] + vg);
                 p1_v32 sum = p1_v_add(fm,
                     p1_v_load(d1prev_p[op] + vg));
-                p1_v32 padd = p1_v_add(old[op], p1_v_shl(sum, 20));
+                p1_v32 padd = p1_v_add(acc, p1_v_shl(sum, 20));
                 p1_v32 idx = p1_v_add(
                     p1_v_load(base_eff[op] + vg),
                     p1_v_shr_u(padd, 22));
@@ -9248,8 +9451,9 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                 p1_v32 gain = p1_v_shr(
                     p1_v_gather(p1_level_gain, lvl[op]), 2);
                 if (full) {
+                    p1_v32 syncgain = p1_v_q15(w, sgx);
                     p1_v32 dcsrc = p1_v_select(dc[op],
-                                               p1_v_set1(32768), w);
+                                               p1_v_set1(32768), syncgain);
                     p1_v32 tl = p1_v_q15(p1_v_q15(dcsrc, amp[op]), gain);
                     p1_v32 shaped = p1_v_select(
                         neg[op], p1_v_sub(zero, p1_v_abs(tl)), tl);

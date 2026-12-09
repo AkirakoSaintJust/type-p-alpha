@@ -511,13 +511,20 @@ void test_live_part_tuning()
 void test_voice_vector_parity()
 {
     auto setup = [](p1::Engine& engine, int alg, int wave, int filter_on,
-                    int fixed, int fixed_hz, int feedback) {
+                    int fixed, int fixed_hz, int feedback, int sync,
+                    int ring) {
         engine.reset();
         /* Only part 0 is configured; part 1 keeps its defaults and has no
          * voices, which also exercises the gate's per-active-part check. */
         engine.setParam(param_id("algorithm.p0"), alg);
         engine.setParam(param_id("filter_on.p0"), filter_on);
         engine.setParam(param_id("level.p0"), 99);
+        engine.setParam(param_id("ring1_on.p0"), ring);
+        engine.setParam(param_id("ring1_level.p0"), ring ? 60 : 0);
+        engine.setParam(param_id("ring2_on.p0"), ring);
+        engine.setParam(param_id("ring2_level.p0"), ring ? 60 : 0);
+        engine.setParam(param_id("ring3_on.p0"), ring);
+        engine.setParam(param_id("ring3_level.p0"), ring ? 60 : 0);
         for (int op = 1; op <= 4; ++op) {
             const std::string prefix = "op" + std::to_string(op);
             engine.setParam(param_id((prefix + "_level.p0").c_str()), 99);
@@ -527,7 +534,9 @@ void test_voice_vector_parity()
             engine.setParam(param_id((prefix + "_feedback.p0").c_str()),
                              feedback);
             engine.setParam(param_id((prefix + "_phase_on.p0").c_str()), 0);
-            engine.setParam(param_id((prefix + "_sync_on.p0").c_str()), 0);
+            engine.setParam(param_id((prefix + "_sync_on.p0").c_str()), sync);
+            engine.setParam(param_id((prefix + "_sync_width.p0").c_str()),
+                             sync ? 50 : 0);
             engine.setParam(param_id((prefix + "_fixed.p0").c_str()), fixed);
             engine.setParam(param_id((prefix + "_fixed_hz.p0").c_str()),
                              fixed_hz);
@@ -537,11 +546,13 @@ void test_voice_vector_parity()
     bool same_audio = true;
     bool ran = false;
     auto run_case = [&](int alg, int wave, int filter_on, int fixed,
-                        int fixed_hz, int feedback) {
+                        int fixed_hz, int feedback, int sync, int ring) {
         p1::Engine scalar;
         p1::Engine vector;
-        setup(scalar, alg, wave, filter_on, fixed, fixed_hz, feedback);
-        setup(vector, alg, wave, filter_on, fixed, fixed_hz, feedback);
+        setup(scalar, alg, wave, filter_on, fixed, fixed_hz, feedback, sync,
+              ring);
+        setup(vector, alg, wave, filter_on, fixed, fixed_hz, feedback, sync,
+              ring);
         scalar.state()->voice_simd = 0;
         vector.state()->voice_simd = 1;
 
@@ -570,11 +581,18 @@ void test_voice_vector_parity()
     for (int alg : algorithms)
         for (int wave : waveforms)
             for (int filt : filters)
-                run_case(alg, wave, filt, 0, 0, 0);
-    /* Fixed operators (DC and Hz), and feedback at a few levels. */
-    run_case(0, 0, 0, 1, 0, 50);
-    run_case(5, 13, 1, 1, 440, 75);
-    run_case(14, 0, 0, 0, 0, 100);
+                run_case(alg, wave, filt, 0, 0, 0, 0, 0);
+    /* Fixed operators (DC and Hz), feedback, and sync. */
+    run_case(0, 0, 0, 1, 0, 50, 0, 0);
+    run_case(5, 13, 1, 1, 440, 75, 0, 0);
+    run_case(14, 0, 0, 0, 0, 100, 0, 0);
+    run_case(0, 0, 0, 0, 0, 0, 1, 0);
+    run_case(14, 0, 0, 0, 0, 50, 1, 0);
+    run_case(5, 13, 1, 1, 440, 75, 1, 0);
+    /* Ring modulation alone and with the other features. */
+    run_case(14, 0, 0, 0, 0, 0, 0, 1);
+    run_case(5, 13, 1, 1, 440, 75, 1, 1);
+    run_case(11, 0, 0, 0, 0, 50, 0, 1);
 
     check(same_audio, "voice vector path is bit-exact");
 #if defined(P1_SIMD_AVX2) || defined(P1_SIMD_NEON)

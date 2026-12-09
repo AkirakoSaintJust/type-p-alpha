@@ -113,6 +113,23 @@ static inline p1_v32 p1_v_and(p1_v32 a, p1_v32 b)
     return _mm256_and_si256(a, b);
 }
 
+static inline p1_v32 p1_v_cmpgt_u(p1_v32 a, p1_v32 b)
+{
+    const p1_v32 sign = _mm256_set1_epi32(INT32_MIN);
+    return _mm256_cmpgt_epi32(_mm256_xor_si256(a, sign),
+                              _mm256_xor_si256(b, sign));
+}
+
+static inline p1_v32 p1_v_or(p1_v32 a, p1_v32 b)
+{
+    return _mm256_or_si256(a, b);
+}
+
+static inline p1_v32 p1_v_max(p1_v32 a, p1_v32 b)
+{
+    return _mm256_max_epi32(a, b);
+}
+
 /* (int64)a*b >> 16, keeping the low 32 bits. The even 32-bit lanes are the low
  * halves of the 64-bit products, the odd lanes the high halves. A logical right
  * shift is enough because only the low 32 bits of the result are kept. */
@@ -232,6 +249,23 @@ static inline p1_v32 p1_v_and(p1_v32 a, p1_v32 b)
 {
     return vreinterpretq_s32_u32(
         vandq_u32(vreinterpretq_u32_s32(a), vreinterpretq_u32_s32(b)));
+}
+
+static inline p1_v32 p1_v_cmpgt_u(p1_v32 a, p1_v32 b)
+{
+    return vreinterpretq_s32_u32(
+        vcgtq_u32(vreinterpretq_u32_s32(a), vreinterpretq_u32_s32(b)));
+}
+
+static inline p1_v32 p1_v_or(p1_v32 a, p1_v32 b)
+{
+    return vreinterpretq_s32_u32(
+        vorrq_u32(vreinterpretq_u32_s32(a), vreinterpretq_u32_s32(b)));
+}
+
+static inline p1_v32 p1_v_max(p1_v32 a, p1_v32 b)
+{
+    return vmaxq_s32(a, b);
 }
 
 static inline p1_v32 p1_v_mulshr16(p1_v32 a, p1_v32 b)
@@ -362,6 +396,27 @@ static inline p1_v32 p1_v_and(p1_v32 a, p1_v32 b)
 {
     p1_v32 r;
     r.v[0] = a.v[0] & b.v[0];
+    return r;
+}
+
+static inline p1_v32 p1_v_cmpgt_u(p1_v32 a, p1_v32 b)
+{
+    p1_v32 r;
+    r.v[0] = (uint32_t)a.v[0] > (uint32_t)b.v[0] ? -1 : 0;
+    return r;
+}
+
+static inline p1_v32 p1_v_or(p1_v32 a, p1_v32 b)
+{
+    p1_v32 r;
+    r.v[0] = a.v[0] | b.v[0];
+    return r;
+}
+
+static inline p1_v32 p1_v_max(p1_v32 a, p1_v32 b)
+{
+    p1_v32 r;
+    r.v[0] = a.v[0] > b.v[0] ? a.v[0] : b.v[0];
     return r;
 }
 
