@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example 0.1.0-beta.9"
+        description: "Release version, for example 0.1.0-beta.10"
         required: true
-        default: "0.1.0-beta.9"
+        default: "0.1.0-beta.10"
       prerelease:
         description: "Mark the release as a pre-release"
         type: boolean
@@ -449,33 +449,40 @@ jobs:
             artifacts/*
             SHA256SUMS.txt
           body: |
-            **Beta 9.** This is an early build, shared for testing. Presets, the
+            **Beta 10.** This is an early build, shared for testing. Presets, the
             parameter layout and the preset file format can still change before
             1.0.
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
             synthesizer with 24 voices at a fixed 96 kHz core.
 
-            ## Since beta 8
+            ## Since beta 9
 
-            This beta is a performance release. The audio path, the presets and
-            the parameter layout are unchanged, and the parity and spectral tests
-            are bit-exact against beta 8.
+            This beta is a performance and playability release. The audio and the
+            preset format are unchanged; the parity and spectral tests are
+            bit-exact against beta 9.
 
-            Released voices now stop rendering once their tail is silent, which
-            cuts the cost of a drained release by about two thirds. The rate
-            bridge between the 96 kHz core and the host rate uses a mirrored ring,
-            so 44.1, 48 and 192 kHz sessions need less CPU. Parameter changes are
-            tracked with a dirty set instead of rescanning every parameter on
-            each control block, so automation is cheaper.
+            Held notes now follow the operator ratio and the part transpose / fine
+            tune knobs. Before, those values were fixed at note-on, so turning the
+            knobs did nothing until the next note. Operator detune and fixed
+            frequency already moved held notes and still do. The update is at
+            control rate, and portamento voices glide to the new pitch.
 
-            On the engine side, the velocity macro path is inlined when no macro
-            source is routed to velocity, and block values that only depend on
-            the part are computed once per part instead of once per voice. Both
-            are bit-exact and together remove a large part of the per-block
-            control work.
+            The main performance change is a sample-outer voice path: eight voices
+            per AVX2 vector on x86-64 and four per NEON vector on ARM. It covers
+            the operator chain for every algorithm, every waveform including the
+            spectral bank, the filter, fixed operators, feedback, sync and ring
+            modulation; the phase map stays on the original scalar path and the
+            engine falls back to it automatically. On the 96 kHz bench the covered
+            cases use about 44% less engine CPU (about 32% with the filter, 20%
+            with the spectral bank), and the audio is bit-exact against the scalar
+            path.
 
-            The download assets and install steps are the same as beta 8.
+            Release builds now use link-time optimisation on all platforms. The
+            engine output and the editor snapshots are identical to a non-LTO
+            build.
+
+            The download assets and install steps are the same as beta 9.
 
             ## Downloads
 
