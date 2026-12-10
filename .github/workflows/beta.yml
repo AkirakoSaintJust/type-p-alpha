@@ -455,49 +455,44 @@ jobs:
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
             synthesizer with 24 voices at a fixed 96 kHz core.
-
+            
             ## Since beta 9
 
             This beta is a performance and playability release. The audio and the
-            preset format are unchanged; the parity and spectral tests are
-            bit-exact against beta 9.
-
-            Held notes now follow the operator ratio and the part transpose / fine
-            tune knobs. Before, those values were fixed at note-on, so turning the
-            knobs did nothing until the next note. Operator detune and fixed
-            frequency already moved held notes and still do. The update is at
-            control rate, and portamento voices glide to the new pitch.
-
-            The main performance change is a sample-outer voice path: eight voices
-            per AVX2 vector on x86-64 and four per NEON vector on ARM. It covers
+            preset format are unchanged from beta 9.
+            
+            Operator ratio and part tuning knobs now affect live voices, updated at control rate (thanks to a suggestion from j bowman)
+            instead of being fixed at note-on. Operator detune and fixed
+            frequency already affected live voices, so no change there. If portamento is on, voices will glide to the new pitch.
+            
+            The main performance change is hand-written SIMD: eight voices
+            per AVX2 vector on x86-64 and four per NEON vector on ARM. It spans
             the operator chain for every algorithm, every waveform including the
             spectral bank, the filter, fixed operators, feedback, sync and ring
-            modulation; the phase map stays on the original scalar path and the
-            engine falls back to it automatically. On the 96 kHz bench the covered
-            cases use about 44% less engine CPU (about 32% with the filter, 20%
-            with the spectral bank), and the audio is bit-exact against the scalar
-            path.
-
+            modulation. The phasemap is still scalar (or whatever the compiler does with it) because of its stochastic and recursive nature.
+            On benchmarks the covered parts of the engine now take about 44% less CPU usage, about 32% less with the filter on, 20%
+            with spectral oscillators. Audio is unchanged, bit-exact in comparison to beta 9.
+            
             Release builds now use link-time optimisation on all platforms. The
-            engine output and the editor snapshots are identical to a non-LTO
+            engine output and editor snapshots are identical to a non-LTO
             build.
-
+            
             The download assets and install steps are the same as beta 9.
-
+            
             ## Downloads
-
+            
             | Platform | Formats | CPU |
             | --- | --- | --- |
             | Windows x86_64 | VST3, CLAP, standalone | AVX2 |
             | Linux x86_64 | VST3, CLAP, standalone | AVX2 |
             | Linux aarch64 | VST3, CLAP, standalone | ARMv8 |
             | macOS universal | AU, CLAP, standalone | arm64 + Intel AVX2, experimental |
-
+            
             Each zip contains the plugin or app, `INSTALL.txt`, `LICENSE`,
             `LICENSING.md` and the third-party licence texts.
-
+            
             ## Install
-
+            
             - **Windows VST3:** copy `Type P.alpha.vst3` into
               `C:\Program Files\Common Files\VST3`.
             - **Windows CLAP:** copy `Type P.alpha.clap` into
@@ -513,40 +508,37 @@ jobs:
               `~/Library/Audio/Plug-Ins/CLAP/`.
             - **macOS standalone:** open `Type P.alpha.app` from the unzipped
               folder, or drag it to Applications.
-
+            
             Rescan the plugins in your host after copying.
-
+            
             ## macOS is experimental
-
+            
             **P1Onken does not have access to a Mac.** The macOS packages are
             built and checked by CI on GitHub's macOS runners, but nobody here has
-            opened them in a DAW or played a note with them. Treat them as an
-            experiment, not as a supported build.
-
-            - The builds are unsigned and not notarised. macOS will quarantine
-              them. If your host does not see the plugin, clear the attribute,
-              using `$HOME` rather than `~` inside the quotes:
-              `xattr -dr com.apple.quarantine "$HOME/Library/Audio/Plug-Ins/Components/Type P.alpha.component"`
-            - If you type the path yourself, remember to escape it: the `/`
-              separators stay as they are, and the space in `Type P.alpha`
-              becomes a backslash-space (`Type\ P.alpha`).
-            - The AU, CLAP and standalone are universal: arm64 and x86_64. The
-              x86_64 slice is built with the x86-64-v3 instruction set (AVX2).
-            - The AU passes `auval` in CI. That proves the component loads, not
-              that it behaves in a particular host.
-            - Please report what happens, broken or working.
-
+            opened them in a DAW or played a single note on them, so we can't call them anything but experimental.
+            
+            - The builds are unsigned and not notarised, so macOS will quarantine
+              them. If your host does not see the plugin, clear the quarantine attribute,
+              using `$HOME` rather than `~` :
+              `xattr -dr com.apple.quarantine "$HOME/Library/Audio/Plug-Ins/Components/Type\ P.alpha.component"`
+            - Remember to escape the space in `Type P.alpha` as `Type\ P.alpha`.
+            - The AU, CLAP and standalone are universal, arm64 and x86_64. The
+              x86_64 binary is built with the x86-64-v3 instruction set (AVX2), and the arm64 uses NEON.
+            - The AU passes `auval` in CI. That proves the component loads, but behaviour is still untested.
+            - Please report what happens, broken or working! We are thankful for any user feedback.
+            
             ## Notes
-
-            - The Windows and Linux x86_64 packages are compiled with the
+            
+            - The Windows and Linux x86_64 packages and the x86_64 part of the Mac universal binary are compiled with the
               x86-64-v3 instruction set, so the CPU must support AVX2.
             - The Linux packages are built inside the project's Debian trixie
-              container. A distribution older than that can miss the C library
+              container. A distribution older than that might miss the C library
               symbols.
             - `SHA256SUMS.txt` covers every asset in this release.
             - The source archive is attached as well.
-
+            
             ## Licence
-
+            
             GPL-3.0-only. See `LICENSE`, `LICENSING.md` and the `licences`
             folder in each zip.
+
