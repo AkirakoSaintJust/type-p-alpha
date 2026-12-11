@@ -186,6 +186,11 @@ target_include_directories(pitch_envelope PRIVATE "${P1_GENERATED_DIR}")
 add_dependencies(pitch_envelope p1_params)
 add_test(NAME pitch_envelope COMMAND pitch_envelope)
 
+add_executable(pitch_scale tests/pitch_scale.cpp)
+target_include_directories(pitch_scale PRIVATE
+    "${P1_ENGINE}/hal" "${P1_SYNTH_GEN}")
+add_test(NAME pitch_scale COMMAND pitch_scale)
+
 add_executable(fixed_operator tests/fixed_operator.cpp)
 target_link_libraries(fixed_operator PRIVATE p1_engine)
 target_include_directories(fixed_operator PRIVATE "${P1_GENERATED_DIR}")

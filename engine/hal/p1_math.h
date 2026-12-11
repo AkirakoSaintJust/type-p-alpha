@@ -328,7 +328,8 @@ P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t
 }
 
 /* p1_exp2_q16[i] = 2^(-i/256) in Q16  (exponential decay: envelopes, note-to-inc).
- * p1_log2_q16[i] = log2(1 + i/256) in Q16  (log-domain FM). Both indexed directly. */
+ * p1_exp2_oct_q16[i] = 2^(i/256) in Q16  (the phasor pitch scale).
+ * p1_log2_q16[i] = log2(1 + i/256) in Q16  (log-domain FM). All indexed directly. */
 
 /* The VCF's per-stage coefficient from the log cutoff position. The 257-entry
  * table is the exact 96 kHz one-pole transform at every 1/256 of the 12.48-octave
@@ -362,6 +363,41 @@ P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)
     r = (int32_t)(((int64_t)r * p1_cent_q16[rem % 100]) >> 16);
     if (oct >= 0) return (int32_t)((uint32_t)r << oct);
     return (int32_t)((uint32_t)r >> (-oct));
+}
+
+/* 2^(octave) in Q16 for a Q15 octave offset: 32768 = one octave. The phasor's
+ * pitch inputs are octave offsets, so this is the whole pitch scale (the
+ * frequency LFO's documented +/-48 st is +/-4 octaves). The offset is clamped to
+ * +/-4 octaves, the frequency LFO's own extreme, so the part pitch LFO and the
+ * frequency LFO cannot stack past 16x. The fraction uses the positive
+ * 1/256-octave table with linear interpolation and the integer octave is a
+ * shift, so 0 returns exactly unity (65536). */
+P1_MATH_INLINE int32_t p1_pitch_ratio_q16(int32_t oct_q15)
+{
+    if (oct_q15 < -131072) oct_q15 = -131072;
+    else if (oct_q15 > 131072) oct_q15 = 131072;
+    const int32_t whole = oct_q15 >> 15;
+    const uint32_t frac = (uint32_t)(oct_q15 & 32767);
+    const uint32_t index = frac >> 7;
+    const uint32_t rem = frac & 127u;
+    const int32_t a = p1_exp2_oct_q16[index];
+    const int32_t b = p1_exp2_oct_q16[index + 1u];
+    const int32_t base = a + (int32_t)(((int64_t)(b - a) * rem) >> 7);
+    if (whole >= 0)
+        return base << whole;
+    return base >> (-whole);
+}
+
+/* One phasor step: the base increment tuned by the exponential pitch offset
+ * (`oct_q15`, the part pitch and frequency LFO in 1/32768 octave), then the
+ * operator detune as its own exact ratio. The multiplies are kept apart so a
+ * zero pitch offset is bit-exact to the pre-exponential path: ratio 65536
+ * returns the base unchanged and the detune multiply is the old one. */
+P1_MATH_INLINE uint32_t p1_pitch_step_q32(uint32_t base, int32_t oct_q15,
+                                          int32_t detune_q15)
+{
+    const int64_t tuned = ((int64_t)base * p1_pitch_ratio_q16(oct_q15)) >> 16;
+    return (uint32_t)((tuned * (int64_t)(32768 + detune_q15)) >> 15);
 }
 
 /* The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins

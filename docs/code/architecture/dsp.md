@@ -61,7 +61,7 @@ op1_ph_inc[v] = (voice_inc[v] * op1_ph_inc_ratio[part]) >> 16;
 
 where `voice_inc` is the note increment after the part bend, transpose and
 detune. The phasor node turns the increment into a per-sample step from the
-operator pitch LFO:
+part pitch LFO, the pitch envelope and the operator frequency LFO:
 
 ```c
 op4_ph_acc_x = op4_ph_phase[v];
@@ -82,9 +82,12 @@ acc += step
 Accumulating the modulator instead would integrate it into the frequency and
 turn any modulator DC into a detune.
 
-`ph_step` is block-derived from the base increment and the pitch LFO. The
-per-sample body is one add. The selected mip is also block-derived and copied to
-the oscillator. The phasor's own `ph_phase_x` (the unmapped sum) is left unused
+`ph_step` is block-derived from the base increment and the pitch inputs. The
+pitch inputs are Q15 octave offsets, so the step is
+`base × 2^(pitch/32768)`; the operator detune is a separate exact ratio from
+`p1_detune_pitch`, and a zero offset returns the base unchanged. The per-sample
+body is one add. The selected mip is also block-derived and copied to the
+oscillator. The phasor's own `ph_phase_x` (the unmapped sum) is left unused
 in the shipped graph, and the generated line is cast to `(void)`.
 
 ## Fixed operators
@@ -378,7 +381,9 @@ process. The three clocks are independent, so a map can flip on 1/8, reorder on
 The per-operator frequency LFO is one of the 21 and remains on the phasor's
 `dlfo` input, so it syncs without touching the note-derived pitch path. Its
 depth is ±48 st, so the peak is a 16x ratio above or a 1/16 ratio below the
-operator's base ratio or fixed frequency.
+operator's base ratio or fixed frequency. The pitch and frequency LFOs share
+the octave scale: their sum is clamped to ±4 octaves before the exponential
+step, so the two cannot stack past the same 16x/1/16x bound.
 
 ## The filter
 

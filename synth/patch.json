@@ -90,8 +90,8 @@
     "penv_r1": 80,
     "penv_r2": 60,
     "penv_r3": 50,
-    "penv_l1": 5461,
-    "penv_l2": 2731,
+    "penv_l1": 7287,
+    "penv_l2": 3784,
     "penv_l3": 0,
     "penv_relr": 80,
     "penv_rell": 0,
@@ -1561,8 +1561,8 @@
     },
     "pitch_depth": {
       "target": "plfo.depth",
-      "min": -32768,
-      "max": 32768,
+      "min": -65536,
+      "max": 65536,
       "curve": "linear",
       "display": "semi_lfo"
     },
@@ -8260,8 +8260,8 @@
           "r1": 80,
           "r2": 60,
           "r3": 50,
-          "l1": 5461,
-          "l2": 2731,
+          "l1": 7287,
+          "l2": 3784,
           "l3": 0,
           "relr": 80,
           "rell": 0,
@@ -8292,7 +8292,7 @@
         "type": "lfo",
         "params": {
           "rate": 447392,
-          "depth": 273,
+          "depth": 392,
           "wave": 0,
           "mode": 1
         }

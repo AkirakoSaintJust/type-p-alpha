@@ -19,7 +19,7 @@ namespace {
 
 constexpr double kCoreRate = 96000.0;
 constexpr int kControlBlock = 64;
-constexpr int kStateVersion = 19;
+constexpr int kStateVersion = 20;
 /* Layout 6 inserts the phase envs, phase lfos and sync pages after op phase,
  * so the three spectral pages move from 6/7/8 to 9/10/11. */
 constexpr int kUiPageLayout = 6;
@@ -33,6 +33,9 @@ constexpr int kInsertionStateVersion = 15;
 /* The state version whose algorithm values are in the 12-algorithm order. A
  * later version bump must not shift them again. */
 constexpr int kAlgorithmStateVersion = 16;
+/* The state version that rewrote the pitch inputs from the linear frequency
+ * offset to the octave scale. */
+constexpr int kPitchStateVersion = 20;
 
 bool isEngineMessage(const juce::MidiMessage& message)
 {
@@ -112,6 +115,23 @@ std::array<int, 4> feedbackEnvelopeIndices()
  * the remaps. The in-memory store used to get these, whilst the temporary disk
  * store in saveLibrary did not, so an old record was migrated with -1 bases and
  * then written back corrupted. Configure both through this one function. */
+std::vector<p1::PresetStore::PitchIndex> pitchParamIndices()
+{
+    std::vector<p1::PresetStore::PitchIndex> out;
+    for (int i = 0; i < kP1PartParamCount; ++i) {
+        const auto& spec = kP1ParamSpecs[static_cast<std::size_t>(i)];
+        const std::string id = spec.id;
+        const bool dlfo = id.find("_dlfo_depth.") != std::string::npos;
+        const bool other =
+            id.rfind("pitch_depth.", 0) == 0 ||
+            id.rfind("penv_l1.", 0) == 0 || id.rfind("penv_l2.", 0) == 0 ||
+            id.rfind("penv_l3.", 0) == 0 || id.rfind("penv_rell.", 0) == 0;
+        if (dlfo || other)
+            out.push_back({i, spec.min, spec.max, dlfo});
+    }
+    return out;
+}
+
 void configurePresetStore(p1::PresetStore& store)
 {
     store.setOperatorEnvelopeIndices(operatorEnvelopeIndices());
@@ -159,6 +179,10 @@ void configurePresetStore(p1::PresetStore& store)
         rateIndices.push_back({i, minVersion});
     }
     store.setRateIndices(rateIndices);
+    /* The version 26 pitch migration: the part pitch LFO, the pitch envelope
+     * levels and the per-operator frequency LFO. The frequency LFO was clamped
+     * at +/-32768 before the exponential scale, so it is clamped first. */
+    store.setPitchIndices(pitchParamIndices());
 }
 
 } // namespace
@@ -1445,6 +1469,32 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
             const int old = static_cast<int>(child.getProperty("value"));
             child.setProperty("value",
                               old >= 7 && old <= 11 ? old + 3 : old, nullptr);
+        }
+    }
+    if (loadedVersion < kPitchStateVersion) {
+        /* Version 20 rewrites the pitch inputs from the linear frequency
+         * offset to the octave scale. A state blob stores the raw parameter
+         * values, so the same conversion as the preset records applies. */
+        const auto pitchIndices = pitchParamIndices();
+        for (int i = 0; i < state.getNumChildren(); ++i) {
+            auto child = state.getChild(i);
+            if (!child.hasType("PARAM"))
+                continue;
+            const auto id = child.getProperty("id").toString().toStdString();
+            for (const auto& entry : pitchIndices) {
+                std::string specId =
+                    kP1ParamSpecs[static_cast<std::size_t>(entry.index)].id;
+                std::string otherId = specId;
+                if (!otherId.empty())
+                    otherId.back() = '1';
+                if (id != specId && id != otherId)
+                    continue;
+                const int old = static_cast<int>(child.getProperty("value"));
+                child.setProperty(
+                    "value",
+                    p1::PresetStore::migratePitchValue(entry, old), nullptr);
+                break;
+            }
         }
     }
     patchName_ = state.getProperty("patchName", "init patch").toString();

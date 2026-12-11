@@ -91,6 +91,23 @@ std::vector<p1::PresetStore::RateIndex> rateIndices()
     return out;
 }
 
+std::vector<p1::PresetStore::PitchIndex> pitchIndices()
+{
+    std::vector<p1::PresetStore::PitchIndex> out;
+    for (int i = 0; i < kP1PartParamCount; ++i) {
+        const auto& spec = kP1ParamSpecs[static_cast<std::size_t>(i)];
+        const std::string id = spec.id;
+        const bool dlfo = id.find("_dlfo_depth.") != std::string::npos;
+        const bool other =
+            id.rfind("pitch_depth.", 0) == 0 ||
+            id.rfind("penv_l1.", 0) == 0 || id.rfind("penv_l2.", 0) == 0 ||
+            id.rfind("penv_l3.", 0) == 0 || id.rfind("penv_rell.", 0) == 0;
+        if (dlfo || other)
+            out.push_back({i, spec.min, spec.max, dlfo});
+    }
+    return out;
+}
+
 } // namespace
 
 int main()
@@ -353,6 +370,7 @@ int main()
              indexOf("op3_spec_env_on.p0"), indexOf("op4_spec_env_on.p0")});
         expanded.setLfoFadeIndices(fades);
         expanded.setRateIndices(rateIndices());
+        expanded.setPitchIndices(pitchIndices());
         check(expanded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load a version 10 library");
         check(expanded.revision() == 9,
@@ -407,6 +425,7 @@ int main()
         p1::PresetStore imported{kP1PartParamCount, kP1PartCount,
                                  p1::partParamDefaults()};
         imported.setRateIndices(rateIndices());
+        imported.setPitchIndices(pitchIndices());
         check(imported.loadPartBank(bank.data(), bank.size()),
               "import a version 16 part bank");
         check(imported.partUsed(6) && imported.partName(6) == "v16 part",
@@ -459,6 +478,7 @@ int main()
         p1::PresetStore fromLibrary{kP1PartParamCount, kP1PartCount,
                                     p1::partParamDefaults()};
         fromLibrary.setRateIndices(rateIndices());
+        fromLibrary.setPitchIndices(pitchIndices());
         check(fromLibrary.loadLibrary(library.data(), library.size()),
               "load a version 16 library");
         check(fromLibrary.partUsed(6) &&
@@ -496,6 +516,7 @@ int main()
         p1::PresetStore loaded15{kP1PartParamCount, kP1PartCount,
                                  p1::partParamDefaults()};
         loaded15.setRateIndices(rateIndices());
+        loaded15.setPitchIndices(pitchIndices());
         check(loaded15.loadPartBank(bank.data(), bank.size()),
               "import a version 15 part bank");
         const auto& grown = loaded15.partParams(4);
@@ -586,6 +607,7 @@ int main()
             {absBases[1], absBases[2], absBases[3], absBases[4]});
         loaded.setLfoFadeIndices(fades);
         loaded.setRateIndices(rateIndices());
+        loaded.setPitchIndices(pitchIndices());
         check(loaded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load a version 12 library");
         const auto& grown = loaded.partParams(5);
@@ -601,7 +623,9 @@ int main()
                   grown[static_cast<std::size_t>(bases[0]) + 9u] == 1,
               "the feedback envelope maps r4 to the release rate and l4 to the release level");
         check(grown[static_cast<std::size_t>(bases[4]) + 7u] == 34 &&
-                  grown[static_cast<std::size_t>(bases[4]) + 8u] == 38 &&
+                  /* The old release level 38 is a linear pitch offset; version
+                   * 26 converts it to 55 on the octave scale. */
+                  grown[static_cast<std::size_t>(bases[4]) + 8u] == 55 &&
                   grown[static_cast<std::size_t>(bases[4]) + 9u] == 1,
               "the pitch envelope gains a release level and a sustain mode");
         check(grown[static_cast<std::size_t>(panBase)] == 1 &&
@@ -677,6 +701,7 @@ int main()
             {absBases[1], absBases[2], absBases[3], absBases[4]});
         loaded.setLfoFadeIndices(fades);
         loaded.setRateIndices(rateIndices());
+        loaded.setPitchIndices(pitchIndices());
         check(loaded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load a version 13 library");
         const auto& grown = loaded.partParams(5);
@@ -762,6 +787,7 @@ int main()
              indexOf("op3_spec_env_on.p0"), indexOf("op4_spec_env_on.p0")});
         loaded.setLfoFadeIndices(fades);
         loaded.setRateIndices(rateIndices());
+        loaded.setPitchIndices(pitchIndices());
         check(loaded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load the intermediate version 14 library");
         const auto& grown = loaded.partParams(7);
@@ -1023,6 +1049,7 @@ int main()
                             p1::partParamDefaults()};
         v18.setInsertionIndices(algorithm, waves);
         v18.setRateIndices(rateIndices());
+        v18.setPitchIndices(pitchIndices());
         check(v18.loadPartBank(oldBank.data(), oldBank.size()),
               "load a version 18 part bank");
         const auto& params = v18.partParams(0);
@@ -1063,6 +1090,7 @@ int main()
                         specIndex("op3_waveform.p0"),
                         specIndex("op4_waveform.p0")});
         v19.setRateIndices(rateIndices());
+        v19.setPitchIndices(pitchIndices());
         check(v19.loadPartBank(bank.data(), bank.size()),
               "load a version 19 part bank");
         const auto& grown = v19.partParams(5);
@@ -1106,6 +1134,7 @@ int main()
             p1::PresetStore store{kP1PartParamCount, kP1PartCount,
                                   p1::partParamDefaults()};
             store.setRateIndices(rateIndices());
+            store.setPitchIndices(pitchIndices());
             if (!store.loadPartBank(bank.data(), bank.size()))
                 return int32_t{-1};
             const auto& loaded = store.partParams(0);
@@ -1204,6 +1233,53 @@ int main()
                                p1::partParamDefaults()};
         check(reload.loadLibrary(bytes.data(), bytes.size()),
               "the library loads after a cascaded part delete");
+    }
+
+    {
+        /* Version 26 rewrote the pitch inputs from linear frequency to
+         * octaves. A v25 record keeps what it sounded like: the part pitch LFO
+         * 32768 (2x) stays 32768, the pitch envelope 16384 (1.5x) becomes
+         * 19168, and the frequency LFO 131072 was clamped to 32768 (2x) before
+         * the conversion, so it becomes 32768 rather than +4 octaves. */
+        const int depth = specIndex("pitch_depth.p0");
+        const int penv = specIndex("penv_l1.p0");
+        const int dlfo = specIndex("op1_dlfo_depth.p0");
+        std::vector<int32_t> old = pattern(7);
+        if (depth >= 0) old[static_cast<std::size_t>(depth)] = 32768;
+        if (penv >= 0) old[static_cast<std::size_t>(penv)] = 16384;
+        if (dlfo >= 0) old[static_cast<std::size_t>(dlfo)] = 131072;
+        p1::PresetStore seed{kP1PartParamCount, kP1PartCount,
+                             p1::partParamDefaults()};
+        check(seed.savePart(0, "pitch v25", old), "save a v25 pitch record");
+        auto bank = seed.packPartBank();
+        setRecordVersion(bank.data(), static_cast<uint32_t>(kP1PartParamCount),
+                         25u);
+        p1::PresetStore loaded{kP1PartParamCount, kP1PartCount,
+                               p1::partParamDefaults()};
+        loaded.setPitchIndices(pitchIndices());
+        check(loaded.loadPartBank(bank.data(), bank.size()),
+              "load the v25 pitch record");
+        const auto& grown = loaded.partParams(0);
+        check(depth >= 0 && grown[static_cast<std::size_t>(depth)] == 32768,
+              "the pitch LFO depth keeps its 2x ratio");
+        check(penv >= 0 && grown[static_cast<std::size_t>(penv)] == 19168,
+              "the pitch envelope level becomes its octave value");
+        check(dlfo >= 0 && grown[static_cast<std::size_t>(dlfo)] == 32768,
+              "the clamped frequency LFO keeps its 2x ratio");
+
+        p1::PresetStore current{kP1PartParamCount, kP1PartCount,
+                                p1::partParamDefaults()};
+        check(current.savePart(0, "pitch v26", old),
+              "save a current pitch record");
+        auto currentBank = current.packPartBank();
+        p1::PresetStore currentLoaded{kP1PartParamCount, kP1PartCount,
+                                      p1::partParamDefaults()};
+        currentLoaded.setPitchIndices(pitchIndices());
+        check(currentLoaded.loadPartBank(currentBank.data(), currentBank.size()) &&
+                  penv >= 0 &&
+                  currentLoaded.partParams(0)[static_cast<std::size_t>(penv)] ==
+                      16384,
+              "a current record is not converted twice");
     }
 
     std::printf("preset: %s\n", failures ? "FAILED" : "passed");

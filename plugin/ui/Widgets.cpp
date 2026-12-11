@@ -438,7 +438,15 @@ ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label,
     slider_.setRotaryParameters(juce::MathConstants<float>::pi * 1.25f,
                                 juce::MathConstants<float>::pi * 2.75f, true);
     slider_.setLookAndFeel(&knobLookAndFeel());
-    slider_.setMouseDragSensitivity(220);
+    /* The LFO depth knobs cover the destination's full range, so the standard
+     * 220 px drag moves them in audible steps at the bottom of the range. Give
+     * the depth knobs three times the travel; the raw step is finer than one
+     * pixel either way, and the fades keep the standard feel. */
+    const bool depthKnob =
+        spec_ != nullptr &&
+        juce::String(spec_->id).contains("_depth.") &&
+        !juce::String(spec_->id).contains("_fade");
+    slider_.setMouseDragSensitivity(depthKnob ? 660 : 220);
     slider_.onDetentKey = [this](const juce::KeyPress& key) {
         return stepRatio(key);
     };

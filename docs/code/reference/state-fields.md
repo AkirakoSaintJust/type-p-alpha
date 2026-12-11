@@ -619,9 +619,11 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `voice_inc` | `uint32_t voice_inc[NVOICE];` |
 | `voice_target_inc` | `uint32_t voice_target_inc[NVOICE];` |
 | `voice_detune` | `int32_t voice_detune[NVOICE];` |
+| `voice_unison_detune` | `int32_t voice_unison_detune[NVOICE];` |
 | `voice_fade` | `uint32_t voice_fade[NVOICE];` |
 | `voice_pending_velocity` | `int32_t voice_pending_velocity[NVOICE];` |
 | `voice_pending_detune` | `int32_t voice_pending_detune[NVOICE];` |
+| `voice_pending_unison_detune` | `int32_t voice_pending_unison_detune[NVOICE];` |
 | `mono_serial` | `uint32_t mono_serial[N_PART];` |
 | `part_bend_q16` | `int32_t part_bend_q16[N_PART];` |
 | `pan_l_q16` | `int32_t pan_l_q16[N_PART];` |
@@ -1838,6 +1840,8 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `patch_trig` | `uint32_t patch_trig;` |
 | `dcr_x1` | `int32_t dcr_x1;` |
 | `dcr_y1` | `int32_t dcr_y1;` |
+| `voice_simd` | `uint32_t voice_simd;` |
+| `voice_simd_blocks` | `uint32_t voice_simd_blocks;` |
 | `vel_on_on_x` | `int32_t vel_on_on_x[NVOICE];` |
 | `penv_vs_k_x` | `int32_t penv_vs_k_x[NVOICE];` |
 | `op4_level_vs_k_x` | `int32_t op4_level_vs_k_x[NVOICE];` |

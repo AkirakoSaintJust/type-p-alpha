@@ -935,8 +935,8 @@ offset by 1,145.
 | 924 | `penv_r1.p0` | `penv.r1.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 925 | `penv_r2.p0` | `penv.r2.p0` | 0..99 | 60 | linear | block | raw | yes | no |
 | 926 | `penv_r3.p0` | `penv.r3.p0` | 0..99 | 50 | linear | block | raw | yes | no |
-| 927 | `penv_l1.p0` | `penv.l1.p0` | -32768..32767 | 5461 | linear | block | semi_fine | yes | no |
-| 928 | `penv_l2.p0` | `penv.l2.p0` | -32768..32767 | 2731 | linear | block | semi_fine | yes | no |
+| 927 | `penv_l1.p0` | `penv.l1.p0` | -32768..32767 | 7287 | linear | block | semi_fine | yes | no |
+| 928 | `penv_l2.p0` | `penv.l2.p0` | -32768..32767 | 3784 | linear | block | semi_fine | yes | no |
 | 929 | `penv_l3.p0` | `penv.l3.p0` | -32768..32767 | 0 | linear | block | semi_fine | yes | no |
 | 930 | `penv_relr.p0` | `penv.relr.p0` | 0..99 | 80 | linear | block | raw | yes | no |
 | 931 | `penv_rell.p0` | `penv.rell.p0` | -32768..32767 | 0 | linear | block | semi_fine | yes | no |
@@ -947,7 +947,7 @@ offset by 1,145.
 | 936 | `pitch_rate.p0` | `plfo.rate.p0` | 0..10000000 | 0 | log | block | hz | yes | no |
 | 937 | `pitch_sync.p0` | `plfo.sync.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 938 | `pitch_division.p0` | `plfo.division.p0` | 0..26 | 9 | linear | block | division | yes | no |
-| 939 | `pitch_depth.p0` | `plfo.depth.p0` | -32768..32768 | 0 | linear | block | semi_lfo | yes | no |
+| 939 | `pitch_depth.p0` | `plfo.depth.p0` | -65536..65536 | 0 | linear | block | semi_lfo | yes | no |
 | 940 | `pitch_wave.p0` | `plfo.wave.p0` | 0..11 | 0 | linear | block | wave | yes | no |
 | 941 | `pitch_mode.p0` | `plfo.mode.p0` | 0..1 | 1 | linear | block | onoff | yes | no |
 | 942 | `pitch_rate_fade.p0` | `plfo.rate_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |

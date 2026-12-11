@@ -78,6 +78,9 @@ bool setup(p1::Engine& engine, int32_t feedback, int32_t envLevel)
     ok &= set_param(engine, "op1.eg.d2l.p0", 99);
     ok &= set_param(engine, "op1.eg.d2l.p0", 99);
     ok &= set_param(engine, "op1_trem_depth.p0", 0);
+    /* The feedback family is chaotic; isolate it from the factory patch's
+     * part pitch LFO so the orbit is reproducible. */
+    ok &= set_param(engine, "pitch_depth.p0", 0);
     ok &= set_param(engine, "filter_on.p0", 0);
     return ok;
 }
@@ -194,11 +197,12 @@ int main()
 
     /* These are the 96 kHz capture. At 48 kHz the positive half measured
      * A3/A1 0.090 with hf between 480 and 620, and the negative 50 percent
-     * ratio was 0.418. The 96 kHz orbit sits at about 0.056/690 positive and
-     * 0.450/346 negative. The feedback loop is chaotic, so these guard the
-     * family behaviour, not a bit-exact orbit. */
-    check(std::abs(ratio(positive[1], 3, 1) - 0.056) < 0.03 &&
-              positive[1].hf > 550.0 && positive[1].hf < 900.0,
+     * ratio was 0.418. The 96 kHz orbit sits at about 0.028/450 positive and
+     * 0.450/360 negative with the factory pitch LFO disabled (the setup now
+     * pins it off so the chaotic orbit is reproducible). The feedback loop is
+     * chaotic, so these guard the family behaviour, not a bit-exact orbit. */
+    check(std::abs(ratio(positive[1], 3, 1) - 0.028) < 0.03 &&
+              positive[1].hf > 400.0 && positive[1].hf < 900.0,
           "the positive 50 percent half matches the current path");
     check(negative[1].hf > 250.0 && negative[1].hf < positive[1].hf * 1.25,
           "the negative half is the unruly abs family");

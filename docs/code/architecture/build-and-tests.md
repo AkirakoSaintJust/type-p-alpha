@@ -81,8 +81,8 @@ Xvfb, so the editor snapshot test and the validators can run inside it.
 
 ## The tests
 
-On Linux the full local set registers 24 tests. The release set drops the two
-editor snapshot tests and runs the other 22; the ASAN/UBSAN job passes 22/22
+On Linux the full local set registers 25 tests. The release set drops the two
+editor snapshot tests and runs the other 23; the ASAN/UBSAN job passes 23/23
 against that set. The test targets are:
 
 | Test | Source | What it proves |
@@ -91,6 +91,7 @@ against that set. The test targets are:
 | `feedback_envelope` | `plugin/tests/feedback_envelope.cpp` | the signed feedback envelope changes the positive and negative families |
 | `feedback_bipolar` | `plugin/tests/feedback_bipolar.cpp` | the bipolar feedback law and the negative pulse family |
 | `pitch_envelope` | `plugin/tests/pitch_envelope.cpp` | the pitch envelope and its mode |
+| `pitch_scale` | `plugin/tests/pitch_scale.cpp` | the exponential pitch scale, its clamp, the migration and the detune path |
 | `fixed_operator` | `plugin/tests/fixed_operator.cpp` | the fixed frequency, the ignored pitch controls, the frequency LFO, the 0 Hz phase signal and the feedback bias |
 | `tempo_sync` | `plugin/tests/tempo_sync.cpp` | the tempo field, the 27 divisions and the LFO rate at 60 and 120 BPM |
 | `tempo_tracker` | `plugin/tests/tempo_tracker.cpp` | the host, MIDI-clock and manual tempo resolution |

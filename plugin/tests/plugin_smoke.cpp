@@ -872,6 +872,43 @@ int main()
     }
 
     {
+        /* A version 19 state still stores the pitch values on the linear
+         * frequency scale. The loader converts them to octaves: 16384 (1.5x)
+         * becomes 19168, and the frequency LFO 131072 is clamped to 32768 (the
+         * old 2x) before the conversion. */
+        std::unique_ptr<juce::XmlElement> oldXml(processor.getXmlFromBinary(
+            state.getData(), static_cast<int>(state.getSize())));
+        if (oldXml != nullptr) {
+            auto tree = juce::ValueTree::fromXml(*oldXml);
+            tree.setProperty("stateVersion", 19, nullptr);
+            for (int i = 0; i < tree.getNumChildren(); ++i) {
+                auto child = tree.getChild(i);
+                if (!child.hasType("PARAM"))
+                    continue;
+                const auto id = child.getProperty("id").toString();
+                if (id == "penv_l1.p0")
+                    child.setProperty("value", 16384, nullptr);
+                else if (id == "op1_dlfo_depth.p0")
+                    child.setProperty("value", 131072, nullptr);
+            }
+            juce::MemoryBlock older;
+            processor.copyXmlToBinary(*tree.createXml(), older);
+            processor.setStateInformation(older.getData(),
+                                          static_cast<int>(older.getSize()));
+            auto* penv =
+                processor.parameters().getRawParameterValue("penv_l1.p0");
+            auto* dlfo =
+                processor.parameters().getRawParameterValue("op1_dlfo_depth.p0");
+            check(penv != nullptr && dlfo != nullptr &&
+                      std::lround(penv->load()) == 19168 &&
+                      std::lround(dlfo->load()) == 32768,
+                  "an old state converts the pitch values to octaves");
+            processor.setStateInformation(state.getData(),
+                                          static_cast<int>(state.getSize()));
+        }
+    }
+
+    {
         const std::vector<int32_t> params(
             static_cast<std::size_t>(kP1PartParamCount), 7);
         processor.presets().savePart(3, "smoke", params);

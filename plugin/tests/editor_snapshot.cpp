@@ -196,7 +196,7 @@ int main(int argc, char** argv)
                           directory.getChildFile("editor-part-params-loops.png")) &&
              ok;
         const std::array<std::pair<const char*, float>, 11> restore{{
-            {"penv_l1.p0", 5461.0f}, {"penv_l2.p0", 2731.0f},
+            {"penv_l1.p0", 7287.0f}, {"penv_l2.p0", 3784.0f},
             {"penv_l3.p0", 0.0f}, {"penv_rell.p0", 0.0f},
             {"penv_mode.p0", 1.0f},
             {"pan_env_l1.p0", 0.0f}, {"pan_env_l2.p0", 0.0f},

@@ -230,7 +230,9 @@ envelope, key follow, velocity follow and ring modulation. Each card is a
 resonance, type and on. The filter envelope card has the on switch, the graph,
 three rates and levels, the release rate and level, and the mode. The pitch LFO
 card has rate, depth, rate fade, depth fade, wave and bipolar, plus a sync
-toggle in its header that swaps the rate knob for a division. The pitch envelope
+toggle in its header that swaps the rate knob for a division. The depth reaches
+±24 st and, like the pitch envelope and the frequency LFO, is an octave offset
+(`2^(value/32768)`), so ±12 st is a true octave. The pitch envelope
 card has the same envelope shape. The pan envelope card has the pan graph and
 the same envelope controls. The key follow and velocity follow cards have the
 target choice, the breakpoint or the amount, and the two or one value knobs. The

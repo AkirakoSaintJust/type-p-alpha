@@ -98,6 +98,7 @@ def build(rate: float, block: int) -> dict[str, list[int]]:
     n = 256
     sin_q15 = [q15(math.sin(math.pi / 2.0 * i / n)) for i in range(n)]
     exp2_q16 = [q16(2.0 ** (-i / n)) for i in range(n)]
+    exp2_oct_q16 = [q16(2.0 ** (i / n)) for i in range(n + 1)]
     log2_q16 = [q16(math.log2(1.0 + i / n)) for i in range(n)]
     semi_q16 = [q16(2.0 ** (i / 12.0)) for i in range(12)]
     cent_q16 = [q16(2.0 ** (i / 1200.0)) for i in range(100)]
@@ -116,6 +117,7 @@ def build(rate: float, block: int) -> dict[str, list[int]]:
     return {
         "sin_q15": sin_q15,
         "exp2_q16": exp2_q16,
+        "exp2_oct_q16": exp2_oct_q16,
         "log2_q16": log2_q16,
         "semi_q16": semi_q16,
         "cent_q16": cent_q16,
@@ -142,6 +144,8 @@ def render(rate: float, block: int) -> str:
     lines += c_array("int16_t", "p1_sin_q15", tables["sin_q15"], 16)
     lines += [""]
     lines += c_array("int32_t", "p1_exp2_q16", tables["exp2_q16"], 8)
+    lines += [""]
+    lines += c_array("int32_t", "p1_exp2_oct_q16", tables["exp2_oct_q16"], 8)
     lines += [""]
     lines += c_array("int32_t", "p1_log2_q16", tables["log2_q16"], 8)
     lines += [""]

@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -174,6 +175,43 @@ public:
         rateIndices_ = indices;
     }
 
+    /* The part-block indices whose raw value is an octave-domain pitch offset.
+     * The engine used to scale the pitch inputs linearly in frequency
+     * (1 + raw/32768); the exponential scale makes 32768 exactly one octave, so
+     * an older record's raw value is converted with 32768 * log2(1 + raw/32768).
+     * The frequency LFO (dlfo) used to be clamped at +/-32768, so its audible
+     * value is clamped before the conversion; `min`/`max` bound the result to
+     * the parameter's current range. */
+    struct PitchIndex {
+        int index = -1;
+        int32_t min = -32768;
+        int32_t max = 32767;
+        bool clamp_source = false;
+    };
+    /* Convert one old linear-frequency pitch value to the octave scale. The
+     * plugin state and the record migration share this exact formula. */
+    static int32_t migratePitchValue(const PitchIndex& entry, int32_t value)
+    {
+        if (value == 0)
+            return 0;
+        int64_t source = value;
+        if (entry.clamp_source) {
+            if (source > 32768) source = 32768;
+            else if (source < -32768) source = -32768;
+        }
+        const double ratio = 1.0 + static_cast<double>(source) / 32768.0;
+        int64_t converted = -2147483647LL;
+        if (ratio > 0.0)
+            converted = std::llround(32768.0 * std::log2(ratio));
+        if (converted < entry.min) converted = entry.min;
+        else if (converted > entry.max) converted = entry.max;
+        return static_cast<int32_t>(converted);
+    }
+    void setPitchIndices(const std::vector<PitchIndex>& indices)
+    {
+        pitchIndices_ = indices;
+    }
+
     /* Drop the queued changes after the file holds them. */
     void markSaved();
 
@@ -214,6 +252,9 @@ private:
                          std::vector<uint8_t>& out) const;
     /* Halve the Q32 LFO/clock rate values of a pre-version-24 record. */
     void remapRateValues(std::vector<int32_t>& params, uint8_t version) const;
+    /* Convert the linear-frequency pitch offsets of a pre-version-26 record to
+     * the exponential octave scale. */
+    void remapPitchValues(std::vector<int32_t>& params, uint8_t version) const;
 
     int partParamCount_ = 0;
     int partCount_ = 0;
@@ -241,6 +282,7 @@ private:
     int algorithmIndex_ = -1;
     std::array<int, 4> waveIndices_{{ -1, -1, -1, -1 }};
     std::vector<RateIndex> rateIndices_{};
+    std::vector<PitchIndex> pitchIndices_{};
 };
 
 } // namespace p1
