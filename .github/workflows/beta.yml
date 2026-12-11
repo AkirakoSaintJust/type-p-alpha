@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, for example 0.1.0-beta.10"
+        description: "Release version, for example 0.1.0-beta.11"
         required: true
-        default: "0.1.0-beta.10"
+        default: "0.1.0-beta.11"
       prerelease:
         description: "Mark the release as a pre-release"
         type: boolean
@@ -449,35 +449,36 @@ jobs:
             artifacts/*
             SHA256SUMS.txt
           body: |
-            **Beta 10.** This is an early build, shared for testing. Presets, the
+            **Beta 11.** This is an early build, shared for testing. Presets, the
             parameter layout and the preset file format can still change before
             1.0.
 
             Type P.alpha is a two-part, four-operator FM and phase-shaping
             synthesizer with 24 voices at a fixed 96 kHz core.
-            
-            ## Since beta 9
 
-            This beta is a performance and playability release. The audio and the
-            preset format are unchanged from beta 9.
-            
-            Operator ratio and part tuning knobs now affect live voices, updated at control rate (thanks to a suggestion from j bowman)
-            instead of being fixed at note-on. Operator detune and fixed
-            frequency already affected live voices, so no change there. If portamento is on, voices will glide to the new pitch.
-            
-            The main performance change is hand-written SIMD: eight voices
-            per AVX2 vector on x86-64 and four per NEON vector on ARM. It spans
-            the operator chain for every algorithm, every waveform including the
-            spectral bank, the filter, fixed operators, feedback, sync and ring
-            modulation. The phasemap is still scalar (or whatever the compiler does with it) because of its stochastic and recursive nature.
-            On benchmarks the covered parts of the engine now take about 44% less CPU usage, about 32% less with the filter on, 20%
-            with spectral oscillators. Audio is unchanged, bit-exact in comparison to beta 9.
-            
-            Release builds now use link-time optimisation on all platforms. The
-            engine output and editor snapshots are identical to a non-LTO
-            build.
-            
-            The download assets and install steps are the same as beta 9.
+            ## Since beta 10
+
+            Pitch modulation now uses a true semitone scale. The part pitch LFO
+            reaches ±24 st, the per-operator frequency LFO reaches ±48 st (16x
+            either way), and a pitch-envelope level of ±12 st is a real octave
+            instead of a drop to silence. Older presets and project states are
+            migrated on load and keep the sound they had; their depth labels now
+            show the true semitones, so a factory pitch-envelope level that used
+            to read +2.00 st reads +2.67 st.
+
+            The LFO depth knobs are finer without losing range. The amplitude
+            and spectral LFO depth now steps in hundredths of a level or morph
+            step and the phase LFO depth in 0.1% of the breakpoint field; the
+            depth knobs show a two-decimal percentage and move three times
+            slower with the mouse. The preset format moved to version 27 and the
+            plugin state to version 21; older records are scaled to the new
+            units and keep their depth.
+
+            The amplitude path no longer gathers the level-gain table per
+            sample in the vector engine, and the cached gain is interpolated at
+            the finer level.
+
+            The download assets and install steps are the same as beta 10.
             
             ## Downloads
             
