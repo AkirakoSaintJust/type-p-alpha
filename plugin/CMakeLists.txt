@@ -191,6 +191,11 @@ target_include_directories(pitch_scale PRIVATE
     "${P1_ENGINE}/hal" "${P1_SYNTH_GEN}")
 add_test(NAME pitch_scale COMMAND pitch_scale)
 
+add_executable(depth_scale tests/depth_scale.cpp)
+target_link_libraries(depth_scale PRIVATE p1_engine)
+target_include_directories(depth_scale PRIVATE "${P1_ENGINE}/hal")
+add_test(NAME depth_scale COMMAND depth_scale)
+
 add_executable(fixed_operator tests/fixed_operator.cpp)
 target_link_libraries(fixed_operator PRIVATE p1_engine)
 target_include_directories(fixed_operator PRIVATE "${P1_GENERATED_DIR}")

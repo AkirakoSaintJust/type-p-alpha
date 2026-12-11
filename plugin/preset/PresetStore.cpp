@@ -23,6 +23,10 @@ constexpr uint8_t kRateMigrationVersion = 24u;
  * (1 + raw/32768) to an exponential octave scale (2^(raw/32768)). */
 constexpr uint8_t kPitchMigrationVersion = 26u;
 
+/* Version 27 moved the amplitude, spectral and phase LFO depths to finer
+ * destination units. */
+constexpr uint8_t kDepthMigrationVersion = 27u;
+
 /* The version 16 phase block: 29 parameters for each of the four operators. */
 constexpr int kPhaseParamsPerPart = 116;
 
@@ -276,6 +280,21 @@ void PresetStore::remapPitchValues(std::vector<int32_t>& params,
     }
 }
 
+void PresetStore::remapDepthValues(std::vector<int32_t>& params,
+                                   uint8_t version) const
+{
+    if (version >= kDepthMigrationVersion)
+        return;
+    for (const DepthIndex& entry : depthIndices_) {
+        if (entry.index < 0 ||
+            entry.index >= static_cast<int>(params.size()))
+            continue;
+        const int32_t value = params[static_cast<std::size_t>(entry.index)];
+        params[static_cast<std::size_t>(entry.index)] =
+            migrateDepthValue(entry, value);
+    }
+}
+
 PresetStore::PresetStore(int partParamCount, int partCount,
                          std::vector<int32_t> defaults)
     : partParamCount_(std::max(0, partParamCount)),
@@ -526,6 +545,7 @@ bool PresetStore::loadPartBank(const uint8_t* data, std::size_t size)
             remapInsertionValues(params, raw[0], algorithmIndex_, waveIndices_);
             remapRateValues(params, raw[0]);
             remapPitchValues(params, raw[0]);
+            remapDepthValues(params, raw[0]);
             part.used = true;
             part.name = shortName(name);
             part.params = std::move(params);
@@ -1198,6 +1218,7 @@ bool PresetStore::migratePartBank(const uint8_t* data, uint32_t oldCount,
         remapInsertionValues(grown, raw[0], algorithmIndex_, waveIndices_);
         remapRateValues(grown, raw[0]);
         remapPitchValues(grown, raw[0]);
+        remapDepthValues(grown, raw[0]);
         preset_part_pack(out.data() + static_cast<std::size_t>(slot) * newRecord,
                          name, grown.data(),
                          static_cast<uint32_t>(partParamCount_));

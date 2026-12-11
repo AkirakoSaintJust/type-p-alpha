@@ -110,8 +110,10 @@ static inline __attribute__((always_inline)) int32_t p1_macro_velocity_level(con
                                               uint32_t part, uint32_t voice,
                                               int32_t op)
 {
+    /* The level is stored in hundredths of a level (0..9900), so the macro
+     * spans the same full level range. */
     return p1_macro_velocity_role_offset(
-        state, part, voice, op, 99,
+        state, part, voice, op, 9900,
         part == 0u ? P1_MACRO_TARGET_P1_OP_LEVELS
                    : P1_MACRO_TARGET_P2_OP_LEVELS,
         part == 0u ? P1_MACRO_TARGET_P1_CARRIER_LEVELS

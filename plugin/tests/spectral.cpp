@@ -213,7 +213,7 @@ bool checkMorphLfo()
             {"op1_spec_a1.p0", 99}, {"op1_spec_a2.p0", 0},
             {"op1_spec_b1.p0", 0}, {"op1_spec_b2.p0", 99},
             {"op1_spec_morph.p0", 0},
-            {"op1_spec_lfo_depth.p0", 50},
+            {"op1_spec_lfo_depth.p0", 5000},
             {"op1_spec_lfo_wave.p0", 0},
             {"op1_spec_lfo_mode.p0", 1},
         })) {

@@ -400,6 +400,21 @@ P1_MATH_INLINE uint32_t p1_pitch_step_q32(uint32_t base, int32_t oct_q15,
     return (uint32_t)((tuned * (int64_t)(32768 + detune_q15)) >> 15);
 }
 
+/* The 0..99 level gain at 1/100 resolution. `p1_level_gain` is 0.75 dB per
+ * step, so a level stored in hundredths is a linear interpolation between the
+ * two neighbouring table entries. At a multiple of 100 this returns the entry
+ * exactly, which keeps an integer level bit-exact. */
+P1_MATH_INLINE int32_t p1_level_gain100(uint32_t level100)
+{
+    if (level100 >= 9900u)
+        return p1_level_gain[99];
+    const uint32_t index = level100 / 100u;
+    const uint32_t frac = level100 - index * 100u;
+    const int32_t a = p1_level_gain[index];
+    const int32_t b = p1_level_gain[index + 1u];
+    return a + (int32_t)(((int64_t)(b - a) * frac) / 100);
+}
+
 /* The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins
  * Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to
  * layer on the naive waveform around its discontinuity. `p` is the Q32 phase

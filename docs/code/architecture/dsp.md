@@ -234,10 +234,11 @@ active voice advances it; the update no longer depends on voice 0 being
 allocated. The read path sets the `USED` flag on every sample, and
 `p1_spectral_read` blends the a and b tables with the per-voice morph.
 
-The morph is `p1_spectral_clamp99(position + lfo)`. The position is the morph
-knob or the absolute morph envelope. The LFO is already in panel units. The
-blend weight is `morph * 331`, which maps 99 to 32769 and the Q15 blend to
-unity.
+The morph is `p1_spectral_clamp9900(position * 100 + lfo)`. The position is the
+morph knob or the absolute morph envelope (0..99), scaled to hundredths; the LFO
+is already in hundredths, so the spectral LFO depth can be finer than one panel
+step. The blend weight is `morph * 331 / 100`, which maps 9900 to 32769 and the
+Q15 blend to unity; an integer morph value returns the old weight exactly.
 
 ## The amplitude envelope
 
@@ -346,8 +347,9 @@ The phase LFO and phase envelope are per part, not per voice. The first active
 voice advances the phase LFO once per control block, and every voice reads the
 held value. The phase envelope is per part and per operator, with one state for
 all voices. A note trigger on any voice restarts it, and the release starts when
-the part's last gate falls. The phase map uses these values as breakpoint
-modulators.
+the part's last gate falls. The LFO depth and the envelope output are in tenths
+of a percent of the breakpoint field, so the phase map's breakpoint moves in its
+native 0.1% steps. The phase map uses these values as breakpoint modulators.
 
 ## Tempo and sync
 

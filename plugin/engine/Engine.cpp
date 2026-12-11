@@ -250,7 +250,9 @@ int Engine::specMorph(int op, int part) const
     }
     if (newest < 0)
         return -1;
-    return live[newest] >= 0 ? live[newest] : -1;
+    /* The oscillator stores the live morph in hundredths of a panel step; the
+     * accessor keeps the 0..99 panel scale the editor uses. */
+    return live[newest] >= 0 ? live[newest] / 100 : -1;
 }
 
 P1_STATE* Engine::state()

@@ -360,7 +360,7 @@ int main()
             return 1;
         }
         set_param(engine, "op1_phase_lfo_rate.p0", 2000000);
-        set_param(engine, "op1_phase_lfo_depth.p0", 100);
+        set_param(engine, "op1_phase_lfo_depth.p0", 1000);
         set_param(engine, "op1_phase_lfo_wave.p0", 2);
         set_param(engine, "op1_phase_lfo_mode.p0", 1);
         engine.noteOn(60, 100, 0);
@@ -621,7 +621,7 @@ int main()
                 return 1;
             }
             set_param(engine, "op1_phase_lfo_rate.p0", 500000);
-            set_param(engine, "op1_phase_lfo_depth.p0", sign ? -50 : 50);
+            set_param(engine, "op1_phase_lfo_depth.p0", sign ? -500 : 500);
             set_param(engine, "op1_phase_lfo_mode.p0", 1);
             engine.noteOn(60, 100, 0);
             for (int t = 0; t < 64; ++t) {

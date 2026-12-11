@@ -334,7 +334,7 @@ int main()
         std::vector<int32_t> pcmRate;
         p1::Engine engine;
         engine.reset();
-        if (!trem_setup(engine, 60, 0, 0)) {
+        if (!trem_setup(engine, 6000, 0, 0)) {
             std::printf("fades: setup failed\n");
             return 1;
         }
@@ -342,7 +342,7 @@ int main()
         render(engine, 57600, pcmOff);
 
         engine.reset();
-        if (!trem_setup(engine, 60, 0, 70)) {
+        if (!trem_setup(engine, 6000, 0, 70)) {
             std::printf("fades: setup failed\n");
             return 1;
         }
@@ -350,7 +350,7 @@ int main()
         render(engine, 57600, pcmDepth);
 
         engine.reset();
-        if (!trem_setup(engine, 60, 70, 0)) {
+        if (!trem_setup(engine, 6000, 70, 0)) {
             std::printf("fades: setup failed\n");
             return 1;
         }
@@ -384,14 +384,14 @@ int main()
         std::vector<int32_t> negative;
         p1::Engine engine;
         engine.reset();
-        if (!trem_setup(engine, 60, 50, 50)) {
+        if (!trem_setup(engine, 6000, 50, 50)) {
             std::printf("fades: setup failed\n");
             return 1;
         }
         engine.noteOn(60, 100, 0);
         render(engine, 48000, positive);
         engine.reset();
-        if (!trem_setup(engine, -60, 50, 50)) {
+        if (!trem_setup(engine, -6000, 50, 50)) {
             std::printf("fades: setup failed\n");
             return 1;
         }

@@ -107,6 +107,7 @@ typedef struct type_p_alpha_state {
     uint32_t op1_dlfo_rate_ratio[NVOICE];
     int32_t op1_dlfo_depth_macro[NVOICE];
     uint32_t op1_tl_level_eff[NVOICE];
+    uint32_t op1_tl_gain[NVOICE];
     int32_t op1_fb_signed[NVOICE];
     int32_t op1_fb_level_eff[NVOICE];
     uint32_t op1_fb_negative[NVOICE];
@@ -243,6 +244,7 @@ typedef struct type_p_alpha_state {
     uint32_t op2_dlfo_rate_ratio[NVOICE];
     int32_t op2_dlfo_depth_macro[NVOICE];
     uint32_t op2_tl_level_eff[NVOICE];
+    uint32_t op2_tl_gain[NVOICE];
     int32_t op2_fb_signed[NVOICE];
     int32_t op2_fb_level_eff[NVOICE];
     uint32_t op2_fb_negative[NVOICE];
@@ -379,6 +381,7 @@ typedef struct type_p_alpha_state {
     uint32_t op3_dlfo_rate_ratio[NVOICE];
     int32_t op3_dlfo_depth_macro[NVOICE];
     uint32_t op3_tl_level_eff[NVOICE];
+    uint32_t op3_tl_gain[NVOICE];
     int32_t op3_fb_signed[NVOICE];
     int32_t op3_fb_level_eff[NVOICE];
     uint32_t op3_fb_negative[NVOICE];
@@ -515,6 +518,7 @@ typedef struct type_p_alpha_state {
     uint32_t op4_dlfo_rate_ratio[NVOICE];
     int32_t op4_dlfo_depth_macro[NVOICE];
     uint32_t op4_tl_level_eff[NVOICE];
+    uint32_t op4_tl_gain[NVOICE];
     int32_t op4_fb_signed[NVOICE];
     int32_t op4_fb_level_eff[NVOICE];
     uint32_t op4_fb_negative[NVOICE];

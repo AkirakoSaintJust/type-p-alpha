@@ -101,6 +101,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op1_dlfo_rate_ratio` | `uint32_t op1_dlfo_rate_ratio[NVOICE];` |
 | `op1_dlfo_depth_macro` | `int32_t op1_dlfo_depth_macro[NVOICE];` |
 | `op1_tl_level_eff` | `uint32_t op1_tl_level_eff[NVOICE];` |
+| `op1_tl_gain` | `uint32_t op1_tl_gain[NVOICE];` |
 | `op1_fb_signed` | `int32_t op1_fb_signed[NVOICE];` |
 | `op1_fb_level_eff` | `int32_t op1_fb_level_eff[NVOICE];` |
 | `op1_fb_negative` | `uint32_t op1_fb_negative[NVOICE];` |
@@ -237,6 +238,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op2_dlfo_rate_ratio` | `uint32_t op2_dlfo_rate_ratio[NVOICE];` |
 | `op2_dlfo_depth_macro` | `int32_t op2_dlfo_depth_macro[NVOICE];` |
 | `op2_tl_level_eff` | `uint32_t op2_tl_level_eff[NVOICE];` |
+| `op2_tl_gain` | `uint32_t op2_tl_gain[NVOICE];` |
 | `op2_fb_signed` | `int32_t op2_fb_signed[NVOICE];` |
 | `op2_fb_level_eff` | `int32_t op2_fb_level_eff[NVOICE];` |
 | `op2_fb_negative` | `uint32_t op2_fb_negative[NVOICE];` |
@@ -373,6 +375,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op3_dlfo_rate_ratio` | `uint32_t op3_dlfo_rate_ratio[NVOICE];` |
 | `op3_dlfo_depth_macro` | `int32_t op3_dlfo_depth_macro[NVOICE];` |
 | `op3_tl_level_eff` | `uint32_t op3_tl_level_eff[NVOICE];` |
+| `op3_tl_gain` | `uint32_t op3_tl_gain[NVOICE];` |
 | `op3_fb_signed` | `int32_t op3_fb_signed[NVOICE];` |
 | `op3_fb_level_eff` | `int32_t op3_fb_level_eff[NVOICE];` |
 | `op3_fb_negative` | `uint32_t op3_fb_negative[NVOICE];` |
@@ -509,6 +512,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_dlfo_rate_ratio` | `uint32_t op4_dlfo_rate_ratio[NVOICE];` |
 | `op4_dlfo_depth_macro` | `int32_t op4_dlfo_depth_macro[NVOICE];` |
 | `op4_tl_level_eff` | `uint32_t op4_tl_level_eff[NVOICE];` |
+| `op4_tl_gain` | `uint32_t op4_tl_gain[NVOICE];` |
 | `op4_fb_signed` | `int32_t op4_fb_signed[NVOICE];` |
 | `op4_fb_level_eff` | `int32_t op4_fb_level_eff[NVOICE];` |
 | `op4_fb_negative` | `uint32_t op4_fb_negative[NVOICE];` |

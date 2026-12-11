@@ -212,6 +212,28 @@ public:
         pitchIndices_ = indices;
     }
 
+    /* The part-block indices whose raw depth moved to a finer destination unit.
+     * Version 27 stores the amplitude and spectral LFO depth in hundredths and
+     * the phase LFO depth in tenths, so an older record is multiplied by
+     * `scale` and bounded by the current range. */
+    struct DepthIndex {
+        int index = -1;
+        int32_t scale = 1;
+        int32_t min = -32768;
+        int32_t max = 32767;
+    };
+    static int32_t migrateDepthValue(const DepthIndex& entry, int32_t value)
+    {
+        int64_t scaled = static_cast<int64_t>(value) * entry.scale;
+        if (scaled < entry.min) scaled = entry.min;
+        else if (scaled > entry.max) scaled = entry.max;
+        return static_cast<int32_t>(scaled);
+    }
+    void setDepthIndices(const std::vector<DepthIndex>& indices)
+    {
+        depthIndices_ = indices;
+    }
+
     /* Drop the queued changes after the file holds them. */
     void markSaved();
 
@@ -255,6 +277,8 @@ private:
     /* Convert the linear-frequency pitch offsets of a pre-version-26 record to
      * the exponential octave scale. */
     void remapPitchValues(std::vector<int32_t>& params, uint8_t version) const;
+    /* Scale the finer-depth LFO values of a pre-version-27 record. */
+    void remapDepthValues(std::vector<int32_t>& params, uint8_t version) const;
 
     int partParamCount_ = 0;
     int partCount_ = 0;
@@ -283,6 +307,7 @@ private:
     std::array<int, 4> waveIndices_{{ -1, -1, -1, -1 }};
     std::vector<RateIndex> rateIndices_{};
     std::vector<PitchIndex> pitchIndices_{};
+    std::vector<DepthIndex> depthIndices_{};
 };
 
 } // namespace p1

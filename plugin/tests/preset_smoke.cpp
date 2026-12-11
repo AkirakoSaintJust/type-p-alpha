@@ -108,6 +108,24 @@ std::vector<p1::PresetStore::PitchIndex> pitchIndices()
     return out;
 }
 
+std::vector<p1::PresetStore::DepthIndex> depthIndices()
+{
+    std::vector<p1::PresetStore::DepthIndex> out;
+    for (int i = 0; i < kP1PartParamCount; ++i) {
+        const auto& spec = kP1ParamSpecs[static_cast<std::size_t>(i)];
+        const std::string id = spec.id;
+        int32_t scale = 0;
+        if (id.find("_trem_depth.") != std::string::npos ||
+            id.find("_spec_lfo_depth.") != std::string::npos)
+            scale = 100;
+        else if (id.find("_phase_lfo_depth.") != std::string::npos)
+            scale = 10;
+        if (scale != 0)
+            out.push_back({i, scale, spec.min, spec.max});
+    }
+    return out;
+}
+
 } // namespace
 
 int main()
@@ -371,6 +389,7 @@ int main()
         expanded.setLfoFadeIndices(fades);
         expanded.setRateIndices(rateIndices());
         expanded.setPitchIndices(pitchIndices());
+        expanded.setDepthIndices(depthIndices());
         check(expanded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load a version 10 library");
         check(expanded.revision() == 9,
@@ -426,6 +445,7 @@ int main()
                                  p1::partParamDefaults()};
         imported.setRateIndices(rateIndices());
         imported.setPitchIndices(pitchIndices());
+        imported.setDepthIndices(depthIndices());
         check(imported.loadPartBank(bank.data(), bank.size()),
               "import a version 16 part bank");
         check(imported.partUsed(6) && imported.partName(6) == "v16 part",
@@ -479,6 +499,7 @@ int main()
                                     p1::partParamDefaults()};
         fromLibrary.setRateIndices(rateIndices());
         fromLibrary.setPitchIndices(pitchIndices());
+        fromLibrary.setDepthIndices(depthIndices());
         check(fromLibrary.loadLibrary(library.data(), library.size()),
               "load a version 16 library");
         check(fromLibrary.partUsed(6) &&
@@ -517,6 +538,7 @@ int main()
                                  p1::partParamDefaults()};
         loaded15.setRateIndices(rateIndices());
         loaded15.setPitchIndices(pitchIndices());
+        loaded15.setDepthIndices(depthIndices());
         check(loaded15.loadPartBank(bank.data(), bank.size()),
               "import a version 15 part bank");
         const auto& grown = loaded15.partParams(4);
@@ -608,6 +630,7 @@ int main()
         loaded.setLfoFadeIndices(fades);
         loaded.setRateIndices(rateIndices());
         loaded.setPitchIndices(pitchIndices());
+        loaded.setDepthIndices(depthIndices());
         check(loaded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load a version 12 library");
         const auto& grown = loaded.partParams(5);
@@ -702,6 +725,7 @@ int main()
         loaded.setLfoFadeIndices(fades);
         loaded.setRateIndices(rateIndices());
         loaded.setPitchIndices(pitchIndices());
+        loaded.setDepthIndices(depthIndices());
         check(loaded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load a version 13 library");
         const auto& grown = loaded.partParams(5);
@@ -788,6 +812,7 @@ int main()
         loaded.setLfoFadeIndices(fades);
         loaded.setRateIndices(rateIndices());
         loaded.setPitchIndices(pitchIndices());
+        loaded.setDepthIndices(depthIndices());
         check(loaded.loadLibrary(oldLibrary.data(), oldLibrary.size()),
               "load the intermediate version 14 library");
         const auto& grown = loaded.partParams(7);
@@ -1050,6 +1075,7 @@ int main()
         v18.setInsertionIndices(algorithm, waves);
         v18.setRateIndices(rateIndices());
         v18.setPitchIndices(pitchIndices());
+        v18.setDepthIndices(depthIndices());
         check(v18.loadPartBank(oldBank.data(), oldBank.size()),
               "load a version 18 part bank");
         const auto& params = v18.partParams(0);
@@ -1091,6 +1117,7 @@ int main()
                         specIndex("op4_waveform.p0")});
         v19.setRateIndices(rateIndices());
         v19.setPitchIndices(pitchIndices());
+        v19.setDepthIndices(depthIndices());
         check(v19.loadPartBank(bank.data(), bank.size()),
               "load a version 19 part bank");
         const auto& grown = v19.partParams(5);
@@ -1135,6 +1162,7 @@ int main()
                                   p1::partParamDefaults()};
             store.setRateIndices(rateIndices());
             store.setPitchIndices(pitchIndices());
+            store.setDepthIndices(depthIndices());
             if (!store.loadPartBank(bank.data(), bank.size()))
                 return int32_t{-1};
             const auto& loaded = store.partParams(0);
@@ -1257,6 +1285,7 @@ int main()
         p1::PresetStore loaded{kP1PartParamCount, kP1PartCount,
                                p1::partParamDefaults()};
         loaded.setPitchIndices(pitchIndices());
+        loaded.setDepthIndices(depthIndices());
         check(loaded.loadPartBank(bank.data(), bank.size()),
               "load the v25 pitch record");
         const auto& grown = loaded.partParams(0);
@@ -1275,11 +1304,57 @@ int main()
         p1::PresetStore currentLoaded{kP1PartParamCount, kP1PartCount,
                                       p1::partParamDefaults()};
         currentLoaded.setPitchIndices(pitchIndices());
+        currentLoaded.setDepthIndices(depthIndices());
         check(currentLoaded.loadPartBank(currentBank.data(), currentBank.size()) &&
                   penv >= 0 &&
                   currentLoaded.partParams(0)[static_cast<std::size_t>(penv)] ==
                       16384,
               "a current record is not converted twice");
+    }
+
+    {
+        /* Version 27 moved the amplitude and spectral depth to hundredths and
+         * the phase depth to tenths, so a v26 record scales by 100, 100 and
+         * 10. */
+        const int trem = specIndex("op1_trem_depth.p0");
+        const int spec = specIndex("op1_spec_lfo_depth.p0");
+        const int phase = specIndex("op1_phase_lfo_depth.p0");
+        std::vector<int32_t> old = pattern(7);
+        if (trem >= 0) old[static_cast<std::size_t>(trem)] = 50;
+        if (spec >= 0) old[static_cast<std::size_t>(spec)] = -25;
+        if (phase >= 0) old[static_cast<std::size_t>(phase)] = 10;
+        p1::PresetStore seed{kP1PartParamCount, kP1PartCount,
+                             p1::partParamDefaults()};
+        check(seed.savePart(0, "depth v26", old), "save a v26 depth record");
+        auto bank = seed.packPartBank();
+        setRecordVersion(bank.data(), static_cast<uint32_t>(kP1PartParamCount),
+                         26u);
+        p1::PresetStore loaded{kP1PartParamCount, kP1PartCount,
+                               p1::partParamDefaults()};
+        loaded.setDepthIndices(depthIndices());
+        check(loaded.loadPartBank(bank.data(), bank.size()),
+              "load the v26 depth record");
+        const auto& grown = loaded.partParams(0);
+        check(trem >= 0 && spec >= 0 && phase >= 0 &&
+                  grown[static_cast<std::size_t>(trem)] == 5000 &&
+                  grown[static_cast<std::size_t>(spec)] == -2500 &&
+                  grown[static_cast<std::size_t>(phase)] == 100,
+              "the fine LFO depths are scaled to their new units");
+
+        p1::PresetStore current{kP1PartParamCount, kP1PartCount,
+                                p1::partParamDefaults()};
+        check(current.savePart(0, "depth v27", old),
+              "save a current depth record");
+        auto currentBank = current.packPartBank();
+        p1::PresetStore currentLoaded{kP1PartParamCount, kP1PartCount,
+                                      p1::partParamDefaults()};
+        currentLoaded.setDepthIndices(depthIndices());
+        check(currentLoaded.loadPartBank(currentBank.data(),
+                                         currentBank.size()) &&
+                  trem >= 0 &&
+                  currentLoaded.partParams(0)[static_cast<std::size_t>(trem)] ==
+                      50,
+              "a current depth record is not scaled twice");
     }
 
     std::printf("preset: %s\n", failures ? "FAILED" : "passed");

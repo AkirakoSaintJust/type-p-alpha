@@ -258,7 +258,10 @@ feedback LFO cards. The frequency LFO moved to `op sync`. The larger height lets
 the LFO cards keep 44px dials and their sync row. The frequency LFO has a
 `semi_lfo` display and reaches ±48 st; a green line under its depth knob shows
 the absolute ratio at the depth extreme including the operator detune, or the
-fixed Hz in fixed mode.
+fixed Hz in fixed mode. The amplitude, spectral and phase depth knobs show a
+bipolar percentage with two decimals; the amplitude depth resolves 0.01 level
+(about 0.0075 dB), the spectral depth 0.01 morph step and the phase depth 0.1%.
+The page's depth knobs use three times the standard drag travel.
 
 Each LFO card has an on/off toggle in its header to the right of copy and paste.
 The LFO nodes gate their output when it is off, so the saved rate and depth stay

@@ -570,7 +570,7 @@ std::vector<Scenario> buildScenarios()
         for (int wave : {0, 2, 4}) {
             Scenario s;
             s.id = named("lfo-hz%d-w%d", rate, wave);
-            s.lfoDepth = 50;
+            s.lfoDepth = 500;
             s.lfoHz = rate;
             s.lfoWave = wave;
             s.lfoMode = 0;

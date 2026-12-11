@@ -7,12 +7,12 @@ field index in `state-fields.md`.
 | Type | Kind | File:Line | Fields | Description |
 | --- | --- | --- | ---: | --- |
 | `type_p_alpha_state` | typedef | `engine/gen/dsp.h:13` | 1 | The generated engine state. One instance per plugin instance. |
-| `type_p_alpha_init_entry` | typedef | `engine/gen/dsp.h:2023` | 1 |  |
+| `type_p_alpha_init_entry` | typedef | `engine/gen/dsp.h:2027` | 1 |  |
 | `type_p_alpha_state` | typedef | `engine/gen/type_p_alpha_dsp.c:14` | 1 | The generated engine state. One instance per plugin instance. |
-| `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:2076` | 1 |  |
-| `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4435` | 1 |  |
-| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:440` | 1 |  |
-| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:441` | 1 |  |
+| `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:2080` | 1 |  |
+| `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4439` | 1 |  |
+| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:455` | 1 |  |
+| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:456` | 1 |  |
 | `p1_v32` | typedef | `engine/hal/p1_simd_math.h:27` | 1 |  |
 | `p1_v32` | typedef | `engine/hal/p1_simd_math.h:168` | 1 |  |
 | `p1_v32` | typedef | `engine/hal/p1_simd_math.h:292` | 1 | One-lane fallback so the layer and its test build without SIMD. The engine itself uses the existing scalar loop in this configuration. |
@@ -109,20 +109,21 @@ field index in `state-fields.md`.
 | `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 75 | The JUCE editor for the whole panel. |
 | `PartFxSection` | enum | `plugin/juce/PluginEditor.h:36` | 7 |  |
 | `OperatorSection` | enum | `plugin/juce/PluginEditor.h:46` | 16 |  |
-| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1278` | 1 |  |
+| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1300` | 1 |  |
 | `ScopeRing` | class | `plugin/juce/PluginProcessor.h:29` | 6 | The single-producer/single-consumer scope ring. |
 | `LibrarySaveResult` | struct | `plugin/juce/PluginProcessor.h:46` | 7 | The outcome of a library save. A conflict means another instance wrote the slot first, so the disk version stayed and the local edit is still only in memory. `unreadable` means the file exists but could not be parsed, so nothing was written over it. |
 | `TypePAlphaAudioProcessor` | class | `plugin/juce/PluginProcessor.h:56` | 100 | The JUCE audio processor and the host-facing plugin object. |
 | `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:137` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
 | `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:173` | 2 |  |
 | `TempoTracker` | class | `plugin/juce/TempoTracker.h:16` | 6 | Resolves the effective tempo once per block. The host playhead is first, an incoming MIDI clock is the fallback when the host gives no tempo, and the manual BPM is the last resort. The manual switch forces the manual value, so a DAW that reports a tempo cannot overwrite a deliberate setting. |
-| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:895` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
-| `PresetStore` | class | `plugin/preset/PresetStore.hpp:16` | 70 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
+| `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:915` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
+| `PresetStore` | class | `plugin/preset/PresetStore.hpp:16` | 73 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
 | `Part` | struct | `plugin/preset/PresetStore.hpp:24` | 3 | One part record in the preset store. |
 | `Multi` | struct | `plugin/preset/PresetStore.hpp:30` | 10 | One multi-patch record in the preset store. |
 | `Conflict` | struct | `plugin/preset/PresetStore.hpp:93` | 3 | A slot that changed on disk since this instance loaded it. `multi` says which bank, and the name is the local name so the message can quote it. |
 | `RateIndex` | struct | `plugin/preset/PresetStore.hpp:169` | 2 | The part-block indices whose raw value is a Q32 LFO/clock phase increment. Version 24 moves the core to 96 kHz, so an older record's raw rate is halved to keep the same displayed Hz. `minVersion` is the preset version that introduced the parameter: a record older than that only gained the slot from the current defaults, so its value must not be halved a second time. |
 | `PitchIndex` | struct | `plugin/preset/PresetStore.hpp:185` | 4 | The part-block indices whose raw value is an octave-domain pitch offset. The engine used to scale the pitch inputs linearly in frequency (1 + raw/32768); the exponential scale makes 32768 exactly one octave, so an older record's raw value is converted with 32768 * log2(1 + raw/32768). The frequency LFO (dlfo) used to be clamped at +/-32768, so its audible value is clamped before the conversion; `min`/`max` bound the result to the parameter's current range. |
+| `DepthIndex` | struct | `plugin/preset/PresetStore.hpp:219` | 4 | The part-block indices whose raw depth moved to a finer destination unit. Version 27 stores the amplitude and spectral LFO depth in hundredths and the phase LFO depth in tenths, so an older record is multiplied by `scale` and bounded by the current range. |
 | `WaveTable` | struct | `plugin/tests/additive_bench.cpp:245` | 3 |  |
 | `Stats` | struct | `plugin/tests/engine_bench.cpp:103` | 5 |  |
 | `Spectrum` | struct | `plugin/tests/feedback_bipolar.cpp:88` | 4 |  |
@@ -150,9 +151,9 @@ field index in `state-fields.md`.
 | `FollowTarget` | struct | `plugin/ui/ParamIDs.h:381` | 4 |  |
 | `P1LookAndFeel` | class | `plugin/ui/Theme.h:31` | 5 |  |
 | `KnobLookAndFeel` | class | `plugin/ui/Theme.h:53` | 1 |  |
-| `Item` | struct | `plugin/ui/Widgets.cpp:2392` | 2 |  |
-| `Layout` | struct | `plugin/ui/Widgets.cpp:2444` | 6 |  |
-| `RingBox` | struct | `plugin/ui/Widgets.cpp:2475` | 4 |  |
+| `Item` | struct | `plugin/ui/Widgets.cpp:2404` | 2 |  |
+| `Layout` | struct | `plugin/ui/Widgets.cpp:2456` | 6 |  |
+| `RingBox` | struct | `plugin/ui/Widgets.cpp:2487` | 4 |  |
 | `MacroFeedbackTarget` | class | `plugin/ui/Widgets.h:35` | 2 | A control whose parameter can be a macro destination. The editor asks the processor once per refresh and the control draws the stored value with the effective value beside it while a macro deviates. |
 | `ParamValueLabel` | class | `plugin/ui/Widgets.h:46` | 6 | The value line of a knob. A plain value draws in its stored colour. When a targeted parameter has an effective value, the stored value keeps its unit and the effective value follows in smaller green type without a unit. |
 | `ParamKnob` | class | `plugin/ui/Widgets.h:59` | 31 | A parameter-bound rotary knob with a value line and macro feedback. |
@@ -184,7 +185,7 @@ field index in `state-fields.md`.
 
 ### `type_p_alpha_state`
 
-`typedef` at `engine/gen/dsp.h:13` through line 2004.
+`typedef` at `engine/gen/dsp.h:13` through line 2008.
 
 The generated engine state. One instance per plugin instance.
 
@@ -194,7 +195,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_init_entry`
 
-`typedef` at `engine/gen/dsp.h:2023` through line 2023.
+`typedef` at `engine/gen/dsp.h:2027` through line 2027.
 
 Fields and enumerators:
 
@@ -202,7 +203,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_state`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:14` through line 2005.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:14` through line 2009.
 
 The generated engine state. One instance per plugin instance.
 
@@ -212,7 +213,7 @@ Fields and enumerators:
 
 ### `dsp_param`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:2076` through line 2077.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:2080` through line 2081.
 
 Fields and enumerators:
 
@@ -220,7 +221,7 @@ Fields and enumerators:
 
 ### `type_p_alpha_slot_t`
 
-`typedef` at `engine/gen/type_p_alpha_dsp.c:4435` through line 4435.
+`typedef` at `engine/gen/type_p_alpha_dsp.c:4439` through line 4439.
 
 Fields and enumerators:
 
@@ -228,7 +229,7 @@ Fields and enumerators:
 
 ### `p1_fft_cfg`
 
-`typedef` at `engine/hal/p1_math.h:440` through line 440.
+`typedef` at `engine/hal/p1_math.h:455` through line 455.
 
 Fields and enumerators:
 
@@ -236,7 +237,7 @@ Fields and enumerators:
 
 ### `p1_fft_cpx`
 
-`typedef` at `engine/hal/p1_math.h:441` through line 441.
+`typedef` at `engine/hal/p1_math.h:456` through line 456.
 
 Fields and enumerators:
 
@@ -1938,7 +1939,7 @@ Fields and enumerators:
 
 ### `LockRelease`
 
-`struct` at `plugin/juce/PluginProcessor.cpp:1278` through line 1281.
+`struct` at `plugin/juce/PluginProcessor.cpp:1300` through line 1303.
 
 Fields and enumerators:
 
@@ -2106,7 +2107,7 @@ Methods:
 
 ### `SpecBlock`
 
-`struct` at `plugin/preset/PresetStore.cpp:895` through line 899.
+`struct` at `plugin/preset/PresetStore.cpp:915` through line 919.
 
 The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth.
 
@@ -2118,7 +2119,7 @@ Fields and enumerators:
 
 ### `PresetStore`
 
-`class` at `plugin/preset/PresetStore.hpp:16` through line 286.
+`class` at `plugin/preset/PresetStore.hpp:16` through line 311.
 
 The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device.
 
@@ -2156,6 +2157,7 @@ Fields and enumerators:
 - `void adoptLibrary(const PresetStore& other);`
 - `struct RateIndex { int index = -1; uint8_t minVersion = 0; };`
 - `struct PitchIndex { int index = -1; int32_t min = -32768; int32_t max = 32767; bool clamp_source = false; };`
+- `struct DepthIndex { int index = -1; int32_t scale = 1; int32_t min = -32768; int32_t max = 32767; };`
 - `void markSaved();`
 - `bool hasChanges() const;`
 - `int findFreePartSlot() const;`
@@ -2163,8 +2165,7 @@ Fields and enumerators:
 - `void setCurrentMulti(int slot);`
 - `int partSource(int part) const;`
 - `void setPartSource(int part, int slot);`
-- `static std::string shortName(const std::string& name);`
-- ... and 30 more fields.
+- ... and 33 more fields.
 
 Methods:
 
@@ -2181,6 +2182,8 @@ Methods:
 - `void setRateIndices(const std::vector<RateIndex>& indices)`
 - `static int32_t migratePitchValue(const PitchIndex& entry, int32_t value)`
 - `void setPitchIndices(const std::vector<PitchIndex>& indices)`
+- `static int32_t migrateDepthValue(const DepthIndex& entry, int32_t value)`
+- `void setDepthIndices(const std::vector<DepthIndex>& indices)`
 - `int currentMulti() const`
 
 ### `Part`
@@ -2249,6 +2252,19 @@ Fields and enumerators:
 - `int32_t min = -32768;`
 - `int32_t max = 32767;`
 - `bool clamp_source = false;`
+
+### `DepthIndex`
+
+`struct` at `plugin/preset/PresetStore.hpp:219` through line 224.
+
+The part-block indices whose raw depth moved to a finer destination unit. Version 27 stores the amplitude and spectral LFO depth in hundredths and the phase LFO depth in tenths, so an older record is multiplied by `scale` and bounded by the current range.
+
+Fields and enumerators:
+
+- `int index = -1;`
+- `int32_t scale = 1;`
+- `int32_t min = -32768;`
+- `int32_t max = 32767;`
 
 ### `WaveTable`
 
@@ -2577,7 +2593,7 @@ Fields and enumerators:
 
 ### `Item`
 
-`struct` at `plugin/ui/Widgets.cpp:2392` through line 2395.
+`struct` at `plugin/ui/Widgets.cpp:2404` through line 2407.
 
 Fields and enumerators:
 
@@ -2586,7 +2602,7 @@ Fields and enumerators:
 
 ### `Layout`
 
-`struct` at `plugin/ui/Widgets.cpp:2444` through line 2451.
+`struct` at `plugin/ui/Widgets.cpp:2456` through line 2463.
 
 Fields and enumerators:
 
@@ -2599,7 +2615,7 @@ Fields and enumerators:
 
 ### `RingBox`
 
-`struct` at `plugin/ui/Widgets.cpp:2475` through line 2480.
+`struct` at `plugin/ui/Widgets.cpp:2487` through line 2492.
 
 Fields and enumerators:
 

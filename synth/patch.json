@@ -494,13 +494,13 @@
     "pitch_depth": 32767,
     "penv_on": 0,
     "op1_trem_rate": 178957,
-    "op1_trem_depth": 99,
+    "op1_trem_depth": 9900,
     "op2_trem_rate": 223696,
-    "op2_trem_depth": 99,
+    "op2_trem_depth": 9900,
     "op3_trem_rate": 146087,
-    "op3_trem_depth": 99,
+    "op3_trem_depth": 9900,
     "op4_trem_rate": 170435,
-    "op4_trem_depth": 99
+    "op4_trem_depth": 9900
   },
   "params": {
     "algorithm": {
@@ -1682,10 +1682,10 @@
     },
     "op1_trem_depth": {
       "target": "op1.lfo.depth",
-      "min": -99,
-      "max": 99,
+      "min": -9900,
+      "max": 9900,
       "curve": "linear",
-      "display": "raw"
+      "display": "pct_bip2"
     },
     "op1_trem_wave": {
       "target": "op1.lfo.wave",
@@ -1738,10 +1738,10 @@
     },
     "op2_trem_depth": {
       "target": "op2.lfo.depth",
-      "min": -99,
-      "max": 99,
+      "min": -9900,
+      "max": 9900,
       "curve": "linear",
-      "display": "raw"
+      "display": "pct_bip2"
     },
     "op2_trem_wave": {
       "target": "op2.lfo.wave",
@@ -1794,10 +1794,10 @@
     },
     "op3_trem_depth": {
       "target": "op3.lfo.depth",
-      "min": -99,
-      "max": 99,
+      "min": -9900,
+      "max": 9900,
       "curve": "linear",
-      "display": "raw"
+      "display": "pct_bip2"
     },
     "op3_trem_wave": {
       "target": "op3.lfo.wave",
@@ -1850,10 +1850,10 @@
     },
     "op4_trem_depth": {
       "target": "op4.lfo.depth",
-      "min": -99,
-      "max": 99,
+      "min": -9900,
+      "max": 9900,
       "curve": "linear",
-      "display": "raw"
+      "display": "pct_bip2"
     },
     "op4_trem_wave": {
       "target": "op4.lfo.wave",
@@ -3576,9 +3576,10 @@
     },
     "op1_spec_lfo_depth": {
       "target": "op1.speclfo.depth",
-      "min": -99,
-      "max": 99,
-      "curve": "linear"
+      "min": -9900,
+      "max": 9900,
+      "curve": "linear",
+      "display": "pct_bip2"
     },
     "op1_spec_lfo_wave": {
       "target": "op1.speclfo.wave",
@@ -4480,9 +4481,10 @@
     },
     "op2_spec_lfo_depth": {
       "target": "op2.speclfo.depth",
-      "min": -99,
-      "max": 99,
-      "curve": "linear"
+      "min": -9900,
+      "max": 9900,
+      "curve": "linear",
+      "display": "pct_bip2"
     },
     "op2_spec_lfo_wave": {
       "target": "op2.speclfo.wave",
@@ -5384,9 +5386,10 @@
     },
     "op3_spec_lfo_depth": {
       "target": "op3.speclfo.depth",
-      "min": -99,
-      "max": 99,
-      "curve": "linear"
+      "min": -9900,
+      "max": 9900,
+      "curve": "linear",
+      "display": "pct_bip2"
     },
     "op3_spec_lfo_wave": {
       "target": "op3.speclfo.wave",
@@ -6288,9 +6291,10 @@
     },
     "op4_spec_lfo_depth": {
       "target": "op4.speclfo.depth",
-      "min": -99,
-      "max": 99,
-      "curve": "linear"
+      "min": -9900,
+      "max": 9900,
+      "curve": "linear",
+      "display": "pct_bip2"
     },
     "op4_spec_lfo_wave": {
       "target": "op4.speclfo.wave",
@@ -6469,10 +6473,10 @@
     },
     "op1_phase_lfo_depth": {
       "target": "op1.phase_lfo.depth",
-      "min": -100,
-      "max": 100,
+      "min": -1000,
+      "max": 1000,
       "curve": "linear",
-      "display": "pct_bip"
+      "display": "pct_bip2"
     },
     "op1_phase_lfo_wave": {
       "target": "op1.phase_lfo.wave",
@@ -6728,10 +6732,10 @@
     },
     "op2_phase_lfo_depth": {
       "target": "op2.phase_lfo.depth",
-      "min": -100,
-      "max": 100,
+      "min": -1000,
+      "max": 1000,
       "curve": "linear",
-      "display": "pct_bip"
+      "display": "pct_bip2"
     },
     "op2_phase_lfo_wave": {
       "target": "op2.phase_lfo.wave",
@@ -6987,10 +6991,10 @@
     },
     "op3_phase_lfo_depth": {
       "target": "op3.phase_lfo.depth",
-      "min": -100,
-      "max": 100,
+      "min": -1000,
+      "max": 1000,
       "curve": "linear",
-      "display": "pct_bip"
+      "display": "pct_bip2"
     },
     "op3_phase_lfo_wave": {
       "target": "op3.phase_lfo.wave",
@@ -7246,10 +7250,10 @@
     },
     "op4_phase_lfo_depth": {
       "target": "op4.phase_lfo.depth",
-      "min": -100,
-      "max": 100,
+      "min": -1000,
+      "max": 1000,
       "curve": "linear",
-      "display": "pct_bip"
+      "display": "pct_bip2"
     },
     "op4_phase_lfo_wave": {
       "target": "op4.phase_lfo.wave",

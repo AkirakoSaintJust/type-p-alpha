@@ -78,7 +78,7 @@ bool base(p1::Engine& engine)
     ok &= set_param(engine, "filter_on.p0", 0);
     ok &= set_param(engine, "op1_trem_wave.p0", 0);
     ok &= set_param(engine, "op1_trem_mode.p0", 0);
-    ok &= set_param(engine, "op1_trem_depth.p0", -50);
+    ok &= set_param(engine, "op1_trem_depth.p0", -5000);
     return ok;
 }
 

@@ -19,7 +19,7 @@ namespace {
 
 constexpr double kCoreRate = 96000.0;
 constexpr int kControlBlock = 64;
-constexpr int kStateVersion = 20;
+constexpr int kStateVersion = 21;
 /* Layout 6 inserts the phase envs, phase lfos and sync pages after op phase,
  * so the three spectral pages move from 6/7/8 to 9/10/11. */
 constexpr int kUiPageLayout = 6;
@@ -36,6 +36,9 @@ constexpr int kAlgorithmStateVersion = 16;
 /* The state version that rewrote the pitch inputs from the linear frequency
  * offset to the octave scale. */
 constexpr int kPitchStateVersion = 20;
+/* The state version that moved the amplitude/spectral/phase LFO depths to
+ * finer destination units. */
+constexpr int kDepthStateVersion = 21;
 
 bool isEngineMessage(const juce::MidiMessage& message)
 {
@@ -132,6 +135,24 @@ std::vector<p1::PresetStore::PitchIndex> pitchParamIndices()
     return out;
 }
 
+std::vector<p1::PresetStore::DepthIndex> depthParamIndices()
+{
+    std::vector<p1::PresetStore::DepthIndex> out;
+    for (int i = 0; i < kP1PartParamCount; ++i) {
+        const auto& spec = kP1ParamSpecs[static_cast<std::size_t>(i)];
+        const std::string id = spec.id;
+        int32_t scale = 0;
+        if (id.find("_trem_depth.") != std::string::npos ||
+            id.find("_spec_lfo_depth.") != std::string::npos)
+            scale = 100;
+        else if (id.find("_phase_lfo_depth.") != std::string::npos)
+            scale = 10;
+        if (scale != 0)
+            out.push_back({i, scale, spec.min, spec.max});
+    }
+    return out;
+}
+
 void configurePresetStore(p1::PresetStore& store)
 {
     store.setOperatorEnvelopeIndices(operatorEnvelopeIndices());
@@ -183,6 +204,7 @@ void configurePresetStore(p1::PresetStore& store)
      * levels and the per-operator frequency LFO. The frequency LFO was clamped
      * at +/-32768 before the exponential scale, so it is clamped first. */
     store.setPitchIndices(pitchParamIndices());
+    store.setDepthIndices(depthParamIndices());
 }
 
 } // namespace
@@ -1493,6 +1515,31 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
                 child.setProperty(
                     "value",
                     p1::PresetStore::migratePitchValue(entry, old), nullptr);
+                break;
+            }
+        }
+    }
+    if (loadedVersion < kDepthStateVersion) {
+        /* Version 21 stores the amplitude, spectral and phase LFO depths in
+         * finer destination units; a state blob keeps the raw values. */
+        const auto depthIndices = depthParamIndices();
+        for (int i = 0; i < state.getNumChildren(); ++i) {
+            auto child = state.getChild(i);
+            if (!child.hasType("PARAM"))
+                continue;
+            const auto id = child.getProperty("id").toString().toStdString();
+            for (const auto& entry : depthIndices) {
+                std::string specId =
+                    kP1ParamSpecs[static_cast<std::size_t>(entry.index)].id;
+                std::string otherId = specId;
+                if (!otherId.empty())
+                    otherId.back() = '1';
+                if (id != specId && id != otherId)
+                    continue;
+                const int old = static_cast<int>(child.getProperty("value"));
+                child.setProperty(
+                    "value",
+                    p1::PresetStore::migrateDepthValue(entry, old), nullptr);
                 break;
             }
         }

@@ -69,7 +69,7 @@ position and an old record reads without a remap.
 
 ## The version chain
 
-`PRESET_VERSION` is 26. The record version byte is the first byte of every part
+`PRESET_VERSION` is 27. The record version byte is the first byte of every part
 record. The migration chain in `PresetStore::migratePartBank` reads the version
 and the record size and applies the steps in order.
 
@@ -94,6 +94,7 @@ and the record size and applies the steps in order.
 | 24 | the 96 kHz rate conversion; no record length change |
 | 25 | the three new algorithms after 6; old 7 to 11 move to 10 to 14 |
 | 26 | the pitch inputs become octaves; no record length change |
+| 27 | the amplitude, spectral and phase LFO depths move to finer units |
 
 The current part record is 1,145 values. The version 20 step appends 74
 defaults: four fixed/Hz pairs, 21 LFO sync/division pairs (the amplitude,
@@ -136,6 +137,13 @@ the four per-operator frequency LFO depths. The frequency LFO was clamped at
 ±32768 before that conversion, so its stored value is clamped first to keep
 what the old engine produced; the new raw is `32768 * log2(1 + raw/32768)` and
 is bounded by the parameter's current range.
+
+The version 27 step keeps the length too. It scales the per-operator amplitude
+and spectral LFO depths by 100 (they are stored in hundredths of a level or a
+morph step) and the phase LFO depth by 10 (tenths of a percent, the phase map's
+0.1% breakpoint step). Zero stays zero and the result is bounded by the new
+parameter ranges, so an older record keeps the depth it had at the old
+resolution.
 
 The version 25 step also keeps the record length. It inserts the three new
 algorithms after 6, so a stored algorithm from 7 to 11 gets three added and 0 to
@@ -280,11 +288,13 @@ APVTS:
 - version 19 remaps the inserted algorithms,
 - version 20 converts the pitch values from the linear frequency offset to the
   octave scale,
+- version 21 scales the amplitude, spectral and phase LFO depths to their finer
+  units,
 - the `uiPageLayout` property remaps the page index for layouts 2, 3, 4, 5 and 6.
 
-The state version is 20. The `kStateVersion`, `kInsertionStateVersion`,
-`kAlgorithmStateVersion` and `kPitchStateVersion` constants are in
-`PluginProcessor.cpp`.
+The state version is 21. The `kStateVersion`, `kInsertionStateVersion`,
+`kAlgorithmStateVersion`, `kPitchStateVersion` and `kDepthStateVersion`
+constants are in `PluginProcessor.cpp`.
 
 ## The tests
 

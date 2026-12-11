@@ -184,6 +184,12 @@ juce::String formatParamValue(const P1ParamSpec& spec, double value)
             range > 0.0 ? 200.0 * (value - spec.min) / range - 100.0 : 0.0;
         return signedNumber(static_cast<int>(std::lround(percent))) + "%";
     }
+    if (display == "pct_bip2") {
+        const double range = static_cast<double>(spec.max - spec.min);
+        const double percent =
+            range > 0.0 ? 200.0 * (value - spec.min) / range - 100.0 : 0.0;
+        return (percent > 0.0 ? "+" : "") + juce::String(percent, 2) + "%";
+    }
     if (display == "fade") {
         /* The fade is a rate: 1 is the slowest, 99 is the fastest. Show the
          * rate itself so the value rises with the dial. The two-line graph
@@ -334,6 +340,12 @@ double parseParamValue(const P1ParamSpec& spec, const juce::String& text)
         return juce::jlimit(static_cast<double>(spec.min),
                             static_cast<double>(spec.max),
                             spec.max - v * range / 100.0);
+    }
+    if (display == "pct_bip2") {
+        const double range = static_cast<double>(spec.max - spec.min);
+        return juce::jlimit(static_cast<double>(spec.min),
+                            static_cast<double>(spec.max),
+                            spec.min + (v + 100.0) * range / 200.0);
     }
     if (display == "pct_bip") {
         const double range = static_cast<double>(spec.max - spec.min);

@@ -909,6 +909,47 @@ int main()
     }
 
     {
+        /* A version 20 state stores the amplitude and spectral depth in whole
+         * units and the phase depth in percent. The loader scales them to the
+         * finer units. */
+        std::unique_ptr<juce::XmlElement> oldXml(processor.getXmlFromBinary(
+            state.getData(), static_cast<int>(state.getSize())));
+        if (oldXml != nullptr) {
+            auto tree = juce::ValueTree::fromXml(*oldXml);
+            tree.setProperty("stateVersion", 20, nullptr);
+            for (int i = 0; i < tree.getNumChildren(); ++i) {
+                auto child = tree.getChild(i);
+                if (!child.hasType("PARAM"))
+                    continue;
+                const auto id = child.getProperty("id").toString();
+                if (id == "op1_trem_depth.p0")
+                    child.setProperty("value", 50, nullptr);
+                else if (id == "op1_spec_lfo_depth.p0")
+                    child.setProperty("value", -25, nullptr);
+                else if (id == "op1_phase_lfo_depth.p0")
+                    child.setProperty("value", 10, nullptr);
+            }
+            juce::MemoryBlock older;
+            processor.copyXmlToBinary(*tree.createXml(), older);
+            processor.setStateInformation(older.getData(),
+                                          static_cast<int>(older.getSize()));
+            auto* trem = processor.parameters().getRawParameterValue(
+                "op1_trem_depth.p0");
+            auto* spec = processor.parameters().getRawParameterValue(
+                "op1_spec_lfo_depth.p0");
+            auto* phase = processor.parameters().getRawParameterValue(
+                "op1_phase_lfo_depth.p0");
+            check(trem != nullptr && spec != nullptr && phase != nullptr &&
+                      std::lround(trem->load()) == 5000 &&
+                      std::lround(spec->load()) == -2500 &&
+                      std::lround(phase->load()) == 100,
+                  "an old state scales the fine LFO depths");
+            processor.setStateInformation(state.getData(),
+                                          static_cast<int>(state.getSize()));
+        }
+    }
+
+    {
         const std::vector<int32_t> params(
             static_cast<std::size_t>(kP1PartParamCount), 7);
         processor.presets().savePart(3, "smoke", params);

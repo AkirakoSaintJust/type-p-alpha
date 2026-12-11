@@ -108,6 +108,7 @@ typedef struct type_p_alpha_state {
     uint32_t op1_dlfo_rate_ratio[NVOICE];
     int32_t op1_dlfo_depth_macro[NVOICE];
     uint32_t op1_tl_level_eff[NVOICE];
+    uint32_t op1_tl_gain[NVOICE];
     int32_t op1_fb_signed[NVOICE];
     int32_t op1_fb_level_eff[NVOICE];
     uint32_t op1_fb_negative[NVOICE];
@@ -244,6 +245,7 @@ typedef struct type_p_alpha_state {
     uint32_t op2_dlfo_rate_ratio[NVOICE];
     int32_t op2_dlfo_depth_macro[NVOICE];
     uint32_t op2_tl_level_eff[NVOICE];
+    uint32_t op2_tl_gain[NVOICE];
     int32_t op2_fb_signed[NVOICE];
     int32_t op2_fb_level_eff[NVOICE];
     uint32_t op2_fb_negative[NVOICE];
@@ -380,6 +382,7 @@ typedef struct type_p_alpha_state {
     uint32_t op3_dlfo_rate_ratio[NVOICE];
     int32_t op3_dlfo_depth_macro[NVOICE];
     uint32_t op3_tl_level_eff[NVOICE];
+    uint32_t op3_tl_gain[NVOICE];
     int32_t op3_fb_signed[NVOICE];
     int32_t op3_fb_level_eff[NVOICE];
     uint32_t op3_fb_negative[NVOICE];
@@ -516,6 +519,7 @@ typedef struct type_p_alpha_state {
     uint32_t op4_dlfo_rate_ratio[NVOICE];
     int32_t op4_dlfo_depth_macro[NVOICE];
     uint32_t op4_tl_level_eff[NVOICE];
+    uint32_t op4_tl_gain[NVOICE];
     int32_t op4_fb_signed[NVOICE];
     int32_t op4_fb_level_eff[NVOICE];
     uint32_t op4_fb_negative[NVOICE];
@@ -2236,7 +2240,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 157u, "op1_trem_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 158u, "op1_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 159u, "op1_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 160u, "op1_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 160u, "op1_trem_depth.p0", -9900, 9900, 0, 0u, 0u, "" },
     { 161u, "op1_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
     { 162u, "op1_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 163u, "op1_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -2298,7 +2302,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 219u, "op1_spec_lfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 220u, "op1_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 221u, "op1_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 222u, "op1_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 222u, "op1_spec_lfo_depth.p0", -9900, 9900, 0, 0u, 0u, "" },
     { 223u, "op1_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
     { 224u, "op1_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 225u, "op1_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -2464,7 +2468,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 385u, "op2_trem_rate.p0", 0, 10000000, 223696, 1u, 0u, "" },
     { 386u, "op2_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 387u, "op2_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 388u, "op2_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 388u, "op2_trem_depth.p0", -9900, 9900, 0, 0u, 0u, "" },
     { 389u, "op2_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
     { 390u, "op2_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 391u, "op2_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -2526,7 +2530,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 447u, "op2_spec_lfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 448u, "op2_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 449u, "op2_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 450u, "op2_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 450u, "op2_spec_lfo_depth.p0", -9900, 9900, 0, 0u, 0u, "" },
     { 451u, "op2_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
     { 452u, "op2_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 453u, "op2_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -2692,7 +2696,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 613u, "op3_trem_rate.p0", 0, 10000000, 146087, 1u, 0u, "" },
     { 614u, "op3_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 615u, "op3_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 616u, "op3_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 616u, "op3_trem_depth.p0", -9900, 9900, 0, 0u, 0u, "" },
     { 617u, "op3_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
     { 618u, "op3_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 619u, "op3_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -2754,7 +2758,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 675u, "op3_spec_lfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 676u, "op3_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 677u, "op3_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 678u, "op3_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 678u, "op3_spec_lfo_depth.p0", -9900, 9900, 0, 0u, 0u, "" },
     { 679u, "op3_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
     { 680u, "op3_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 681u, "op3_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -2920,7 +2924,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 841u, "op4_trem_rate.p0", 0, 10000000, 170435, 1u, 0u, "" },
     { 842u, "op4_trem_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 843u, "op4_trem_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 844u, "op4_trem_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 844u, "op4_trem_depth.p0", -9900, 9900, 0, 0u, 0u, "" },
     { 845u, "op4_trem_wave.p0", 0, 11, 0, 0u, 0u, "" },
     { 846u, "op4_trem_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 847u, "op4_trem_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -2982,7 +2986,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 903u, "op4_spec_lfo_rate.p0", 0, 10000000, 178957, 1u, 0u, "" },
     { 904u, "op4_spec_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 905u, "op4_spec_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 906u, "op4_spec_lfo_depth.p0", -99, 99, 0, 0u, 0u, "" },
+    { 906u, "op4_spec_lfo_depth.p0", -9900, 9900, 0, 0u, 0u, "" },
     { 907u, "op4_spec_lfo_wave.p0", 0, 11, 0, 0u, 0u, "" },
     { 908u, "op4_spec_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 909u, "op4_spec_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -3088,7 +3092,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1009u, "op1_phase_lfo_rate.p0", 0, 10000000, 22369, 1u, 0u, "" },
     { 1010u, "op1_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1011u, "op1_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1012u, "op1_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1012u, "op1_phase_lfo_depth.p0", -1000, 1000, 0, 0u, 0u, "" },
     { 1013u, "op1_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
     { 1014u, "op1_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 1015u, "op1_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -3127,7 +3131,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1048u, "op2_phase_lfo_rate.p0", 0, 10000000, 22369, 1u, 0u, "" },
     { 1049u, "op2_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1050u, "op2_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1051u, "op2_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1051u, "op2_phase_lfo_depth.p0", -1000, 1000, 0, 0u, 0u, "" },
     { 1052u, "op2_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
     { 1053u, "op2_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 1054u, "op2_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -3166,7 +3170,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1087u, "op3_phase_lfo_rate.p0", 0, 10000000, 22369, 1u, 0u, "" },
     { 1088u, "op3_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1089u, "op3_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1090u, "op3_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1090u, "op3_phase_lfo_depth.p0", -1000, 1000, 0, 0u, 0u, "" },
     { 1091u, "op3_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
     { 1092u, "op3_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 1093u, "op3_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -3205,7 +3209,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1126u, "op4_phase_lfo_rate.p0", 0, 10000000, 22369, 1u, 0u, "" },
     { 1127u, "op4_phase_lfo_sync.p0", 0, 1, 0, 0u, 0u, "" },
     { 1128u, "op4_phase_lfo_division.p0", 0, 26, 9, 0u, 0u, "" },
-    { 1129u, "op4_phase_lfo_depth.p0", -100, 100, 0, 0u, 0u, "" },
+    { 1129u, "op4_phase_lfo_depth.p0", -1000, 1000, 0, 0u, 0u, "" },
     { 1130u, "op4_phase_lfo_wave.p0", 0, 5, 0, 0u, 0u, "" },
     { 1131u, "op4_phase_lfo_mode.p0", 0, 1, 1, 0u, 0u, "" },
     { 1132u, "op4_phase_lfo_rate_fade.p0", 0, 99, 0, 0u, 0u, "" },
@@ -3381,7 +3385,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1302u, "op1_trem_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1303u, "op1_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1304u, "op1_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1305u, "op1_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1305u, "op1_trem_depth.p1", -9900, 9900, 0, 0u, 0u, "" },
     { 1306u, "op1_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
     { 1307u, "op1_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 1308u, "op1_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -3443,7 +3447,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1364u, "op1_spec_lfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1365u, "op1_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1366u, "op1_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1367u, "op1_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1367u, "op1_spec_lfo_depth.p1", -9900, 9900, 0, 0u, 0u, "" },
     { 1368u, "op1_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
     { 1369u, "op1_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 1370u, "op1_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -3609,7 +3613,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1530u, "op2_trem_rate.p1", 0, 10000000, 223696, 1u, 0u, "" },
     { 1531u, "op2_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1532u, "op2_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1533u, "op2_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1533u, "op2_trem_depth.p1", -9900, 9900, 0, 0u, 0u, "" },
     { 1534u, "op2_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
     { 1535u, "op2_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 1536u, "op2_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -3671,7 +3675,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1592u, "op2_spec_lfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1593u, "op2_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1594u, "op2_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1595u, "op2_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1595u, "op2_spec_lfo_depth.p1", -9900, 9900, 0, 0u, 0u, "" },
     { 1596u, "op2_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
     { 1597u, "op2_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 1598u, "op2_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -3837,7 +3841,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1758u, "op3_trem_rate.p1", 0, 10000000, 146087, 1u, 0u, "" },
     { 1759u, "op3_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1760u, "op3_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1761u, "op3_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1761u, "op3_trem_depth.p1", -9900, 9900, 0, 0u, 0u, "" },
     { 1762u, "op3_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
     { 1763u, "op3_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 1764u, "op3_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -3899,7 +3903,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1820u, "op3_spec_lfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 1821u, "op3_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1822u, "op3_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1823u, "op3_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1823u, "op3_spec_lfo_depth.p1", -9900, 9900, 0, 0u, 0u, "" },
     { 1824u, "op3_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
     { 1825u, "op3_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 1826u, "op3_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -4065,7 +4069,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1986u, "op4_trem_rate.p1", 0, 10000000, 170435, 1u, 0u, "" },
     { 1987u, "op4_trem_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 1988u, "op4_trem_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 1989u, "op4_trem_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 1989u, "op4_trem_depth.p1", -9900, 9900, 0, 0u, 0u, "" },
     { 1990u, "op4_trem_wave.p1", 0, 11, 0, 0u, 0u, "" },
     { 1991u, "op4_trem_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 1992u, "op4_trem_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -4127,7 +4131,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2048u, "op4_spec_lfo_rate.p1", 0, 10000000, 178957, 1u, 0u, "" },
     { 2049u, "op4_spec_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2050u, "op4_spec_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2051u, "op4_spec_lfo_depth.p1", -99, 99, 0, 0u, 0u, "" },
+    { 2051u, "op4_spec_lfo_depth.p1", -9900, 9900, 0, 0u, 0u, "" },
     { 2052u, "op4_spec_lfo_wave.p1", 0, 11, 0, 0u, 0u, "" },
     { 2053u, "op4_spec_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 2054u, "op4_spec_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -4233,7 +4237,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2154u, "op1_phase_lfo_rate.p1", 0, 10000000, 22369, 1u, 0u, "" },
     { 2155u, "op1_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2156u, "op1_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2157u, "op1_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2157u, "op1_phase_lfo_depth.p1", -1000, 1000, 0, 0u, 0u, "" },
     { 2158u, "op1_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
     { 2159u, "op1_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 2160u, "op1_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -4272,7 +4276,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2193u, "op2_phase_lfo_rate.p1", 0, 10000000, 22369, 1u, 0u, "" },
     { 2194u, "op2_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2195u, "op2_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2196u, "op2_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2196u, "op2_phase_lfo_depth.p1", -1000, 1000, 0, 0u, 0u, "" },
     { 2197u, "op2_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
     { 2198u, "op2_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 2199u, "op2_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -4311,7 +4315,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2232u, "op3_phase_lfo_rate.p1", 0, 10000000, 22369, 1u, 0u, "" },
     { 2233u, "op3_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2234u, "op3_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2235u, "op3_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2235u, "op3_phase_lfo_depth.p1", -1000, 1000, 0, 0u, 0u, "" },
     { 2236u, "op3_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
     { 2237u, "op3_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 2238u, "op3_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -4350,7 +4354,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 2271u, "op4_phase_lfo_rate.p1", 0, 10000000, 22369, 1u, 0u, "" },
     { 2272u, "op4_phase_lfo_sync.p1", 0, 1, 0, 0u, 0u, "" },
     { 2273u, "op4_phase_lfo_division.p1", 0, 26, 9, 0u, 0u, "" },
-    { 2274u, "op4_phase_lfo_depth.p1", -100, 100, 0, 0u, 0u, "" },
+    { 2274u, "op4_phase_lfo_depth.p1", -1000, 1000, 0, 0u, 0u, "" },
     { 2275u, "op4_phase_lfo_wave.p1", 0, 5, 0, 0u, 0u, "" },
     { 2276u, "op4_phase_lfo_mode.p1", 0, 1, 1, 0u, 0u, "" },
     { 2277u, "op4_phase_lfo_rate_fade.p1", 0, 99, 0, 0u, 0u, "" },
@@ -6919,6 +6923,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op1_dlfo_rate_ratio (S->op1_dlfo_rate_ratio)
 #define op1_dlfo_depth_macro (S->op1_dlfo_depth_macro)
 #define op1_tl_level_eff (S->op1_tl_level_eff)
+#define op1_tl_gain (S->op1_tl_gain)
 #define op1_fb_signed (S->op1_fb_signed)
 #define op1_fb_level_eff (S->op1_fb_level_eff)
 #define op1_fb_negative (S->op1_fb_negative)
@@ -7055,6 +7060,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op2_dlfo_rate_ratio (S->op2_dlfo_rate_ratio)
 #define op2_dlfo_depth_macro (S->op2_dlfo_depth_macro)
 #define op2_tl_level_eff (S->op2_tl_level_eff)
+#define op2_tl_gain (S->op2_tl_gain)
 #define op2_fb_signed (S->op2_fb_signed)
 #define op2_fb_level_eff (S->op2_fb_level_eff)
 #define op2_fb_negative (S->op2_fb_negative)
@@ -7191,6 +7197,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op3_dlfo_rate_ratio (S->op3_dlfo_rate_ratio)
 #define op3_dlfo_depth_macro (S->op3_dlfo_depth_macro)
 #define op3_tl_level_eff (S->op3_tl_level_eff)
+#define op3_tl_gain (S->op3_tl_gain)
 #define op3_fb_signed (S->op3_fb_signed)
 #define op3_fb_level_eff (S->op3_fb_level_eff)
 #define op3_fb_negative (S->op3_fb_negative)
@@ -7327,6 +7334,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_dlfo_rate_ratio (S->op4_dlfo_rate_ratio)
 #define op4_dlfo_depth_macro (S->op4_dlfo_depth_macro)
 #define op4_tl_level_eff (S->op4_tl_level_eff)
+#define op4_tl_gain (S->op4_tl_gain)
 #define op4_fb_signed (S->op4_fb_signed)
 #define op4_fb_level_eff (S->op4_fb_level_eff)
 #define op4_fb_negative (S->op4_fb_negative)
@@ -9062,10 +9070,10 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                                  (const int32_t *)op2_ph_step,
                                  (const int32_t *)op3_ph_step,
                                  (const int32_t *)op4_ph_step };
-    const int32_t *lvl_p[4] = { (const int32_t *)op1_tl_level_eff,
-                                (const int32_t *)op2_tl_level_eff,
-                                (const int32_t *)op3_tl_level_eff,
-                                (const int32_t *)op4_tl_level_eff };
+    const int32_t *gain_p[4] = { (const int32_t *)op1_tl_gain,
+                                 (const int32_t *)op2_tl_gain,
+                                 (const int32_t *)op3_tl_gain,
+                                 (const int32_t *)op4_tl_gain };
     const int32_t *amp_p[4] = { op1_ampvel_cv_x, op2_ampvel_cv_x,
                                 op3_ampvel_cv_x, op4_ampvel_cv_x };
     const int32_t *mute_p[4] = { op1_mute_mute, op2_mute_mute,
@@ -9404,7 +9412,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                 continue;
             p1_v32 active = p1_v_load(act_l);
             p1_v32 zero = p1_v_set1(0);
-            p1_v32 ph[4], st[4], amp[4], lvl[4], m[4];
+            p1_v32 ph[4], st[4], amp[4], gv[4], m[4];
             p1_v32 dc[4], has[4], neg[4], fl[4], fp[4], fs[4];
             p1_v32 son[4], sw[4], sstep[4], scoeff[4], sphase[4], sgain[4];
             p1_v32 strig;
@@ -9413,7 +9421,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                 ph[op] = p1_v_load(phase_p[op] + vg);
                 st[op] = p1_v_load(step_p[op] + vg);
                 amp[op] = p1_v_load(amp_p[op] + vg);
-                lvl[op] = p1_v_load(lvl_p[op] + vg);
+                gv[op] = p1_v_load(gain_p[op] + vg);
                 m[op] = p1_v_load(mute_l[op]);
                 spec[op] = p1_v_load(spec_l[op]);
             }
@@ -9495,7 +9503,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                                       morphbase_p[op][vv] +
                                       morph_macro_p[op][vv], 0, 99);
                             int32_t morph = p1_spectral_morph(
-                                pos, speclfo_p[op][vv]);
+                                pos * 100, speclfo_p[op][vv]);
                             w_l[i] = p1_spectral_read(
                                 bank_p[op], (int)voice_part[vv],
                                 (uint32_t)padd_l[i], (uint32_t)mip_l[i],
@@ -9510,8 +9518,7 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
                     }
                 }
                 live_v[op] = livev;
-                p1_v32 gain = p1_v_shr(
-                    p1_v_gather(p1_level_gain, lvl[op]), 2);
+                p1_v32 gain = p1_v_shr(gv[op], 2);
                 if (full) {
                     p1_v32 syncgain = p1_v_q15(w, sgx);
                     p1_v32 dcsrc = p1_v_select(dc[op],
@@ -12093,7 +12100,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_RELPROG] = relprog;
                     pm[P1_PE_OUT] = (uint32_t)out;
                 }
-                op4_phase_env_cv_x[v] = op4_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] : 0;
+                op4_phase_env_cv_x[v] = op4_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] * 10 : 0;
             }
         }
         /* Per-part phase LFO. The pool is one per operator, indexed by the part. The
@@ -12182,8 +12189,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (wave == 3u) w = -w;
                     }
                     int32_t depth = (int32_t)op4_phase_lfo_depth[voice_part[v]];
-                    if (depth < -100) depth = -100;
-                    if (depth > 100) depth = 100;
+                    if (depth < -1000) depth = -1000;
+                    if (depth > 1000) depth = 1000;
                     depth = (int32_t)(((int64_t)depth *
                         (int32_t)(pm[P1_PL_DEPTH_LEVEL] >> 15)) >> 16);
                     pm[P1_PL_VALUE] = (uint32_t)(op4_phase_lfo_mode[voice_part[v]]
@@ -12235,8 +12242,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op4_speclfo_w[v] = p1_wave[op4_speclfo_base[v] + (op4_speclfo_phase[v] >> 22)];
         {
             int32_t depth_eff = op4_speclfo_depth[voice_part[v]] + op4_speclfo_depth_macro[v];
-            if (198) {
-                const int32_t limit = 198 / 2;
+            if (19800) {
+                const int32_t limit = 19800 / 2;
                 if (depth_eff > limit) depth_eff = limit;
                 else if (depth_eff < -limit) depth_eff = -limit;
             }
@@ -12999,8 +13006,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op4_lfo_w[v] = p1_wave[op4_lfo_base[v] + (op4_lfo_phase[v] >> 22)];
         {
             int32_t depth_eff = op4_lfo_depth[voice_part[v]] + op4_lfo_depth_macro[v];
-            if (198) {
-                const int32_t limit = 198 / 2;
+            if (19800) {
+                const int32_t limit = 19800 / 2;
                 if (depth_eff > limit) depth_eff = limit;
                 else if (depth_eff < -limit) depth_eff = -limit;
             }
@@ -13653,7 +13660,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_RELPROG] = relprog;
                     pm[P1_PE_OUT] = (uint32_t)out;
                 }
-                op3_phase_env_cv_x[v] = op3_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] : 0;
+                op3_phase_env_cv_x[v] = op3_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] * 10 : 0;
             }
         }
         /* Per-part phase LFO. The pool is one per operator, indexed by the part. The
@@ -13742,8 +13749,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (wave == 3u) w = -w;
                     }
                     int32_t depth = (int32_t)op3_phase_lfo_depth[voice_part[v]];
-                    if (depth < -100) depth = -100;
-                    if (depth > 100) depth = 100;
+                    if (depth < -1000) depth = -1000;
+                    if (depth > 1000) depth = 1000;
                     depth = (int32_t)(((int64_t)depth *
                         (int32_t)(pm[P1_PL_DEPTH_LEVEL] >> 15)) >> 16);
                     pm[P1_PL_VALUE] = (uint32_t)(op3_phase_lfo_mode[voice_part[v]]
@@ -13795,8 +13802,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op3_speclfo_w[v] = p1_wave[op3_speclfo_base[v] + (op3_speclfo_phase[v] >> 22)];
         {
             int32_t depth_eff = op3_speclfo_depth[voice_part[v]] + op3_speclfo_depth_macro[v];
-            if (198) {
-                const int32_t limit = 198 / 2;
+            if (19800) {
+                const int32_t limit = 19800 / 2;
                 if (depth_eff > limit) depth_eff = limit;
                 else if (depth_eff < -limit) depth_eff = -limit;
             }
@@ -14559,8 +14566,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op3_lfo_w[v] = p1_wave[op3_lfo_base[v] + (op3_lfo_phase[v] >> 22)];
         {
             int32_t depth_eff = op3_lfo_depth[voice_part[v]] + op3_lfo_depth_macro[v];
-            if (198) {
-                const int32_t limit = 198 / 2;
+            if (19800) {
+                const int32_t limit = 19800 / 2;
                 if (depth_eff > limit) depth_eff = limit;
                 else if (depth_eff < -limit) depth_eff = -limit;
             }
@@ -15213,7 +15220,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_RELPROG] = relprog;
                     pm[P1_PE_OUT] = (uint32_t)out;
                 }
-                op2_phase_env_cv_x[v] = op2_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] : 0;
+                op2_phase_env_cv_x[v] = op2_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] * 10 : 0;
             }
         }
         /* Per-part phase LFO. The pool is one per operator, indexed by the part. The
@@ -15302,8 +15309,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (wave == 3u) w = -w;
                     }
                     int32_t depth = (int32_t)op2_phase_lfo_depth[voice_part[v]];
-                    if (depth < -100) depth = -100;
-                    if (depth > 100) depth = 100;
+                    if (depth < -1000) depth = -1000;
+                    if (depth > 1000) depth = 1000;
                     depth = (int32_t)(((int64_t)depth *
                         (int32_t)(pm[P1_PL_DEPTH_LEVEL] >> 15)) >> 16);
                     pm[P1_PL_VALUE] = (uint32_t)(op2_phase_lfo_mode[voice_part[v]]
@@ -15355,8 +15362,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op2_speclfo_w[v] = p1_wave[op2_speclfo_base[v] + (op2_speclfo_phase[v] >> 22)];
         {
             int32_t depth_eff = op2_speclfo_depth[voice_part[v]] + op2_speclfo_depth_macro[v];
-            if (198) {
-                const int32_t limit = 198 / 2;
+            if (19800) {
+                const int32_t limit = 19800 / 2;
                 if (depth_eff > limit) depth_eff = limit;
                 else if (depth_eff < -limit) depth_eff = -limit;
             }
@@ -16119,8 +16126,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op2_lfo_w[v] = p1_wave[op2_lfo_base[v] + (op2_lfo_phase[v] >> 22)];
         {
             int32_t depth_eff = op2_lfo_depth[voice_part[v]] + op2_lfo_depth_macro[v];
-            if (198) {
-                const int32_t limit = 198 / 2;
+            if (19800) {
+                const int32_t limit = 19800 / 2;
                 if (depth_eff > limit) depth_eff = limit;
                 else if (depth_eff < -limit) depth_eff = -limit;
             }
@@ -16773,7 +16780,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     pm[P1_PE_RELPROG] = relprog;
                     pm[P1_PE_OUT] = (uint32_t)out;
                 }
-                op1_phase_env_cv_x[v] = op1_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] : 0;
+                op1_phase_env_cv_x[v] = op1_phase_env_on[voice_part[v]] ? (int32_t)pm[P1_PE_OUT] * 10 : 0;
             }
         }
         /* Per-part phase LFO. The pool is one per operator, indexed by the part. The
@@ -16862,8 +16869,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (wave == 3u) w = -w;
                     }
                     int32_t depth = (int32_t)op1_phase_lfo_depth[voice_part[v]];
-                    if (depth < -100) depth = -100;
-                    if (depth > 100) depth = 100;
+                    if (depth < -1000) depth = -1000;
+                    if (depth > 1000) depth = 1000;
                     depth = (int32_t)(((int64_t)depth *
                         (int32_t)(pm[P1_PL_DEPTH_LEVEL] >> 15)) >> 16);
                     pm[P1_PL_VALUE] = (uint32_t)(op1_phase_lfo_mode[voice_part[v]]
@@ -16915,8 +16922,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_speclfo_w[v] = p1_wave[op1_speclfo_base[v] + (op1_speclfo_phase[v] >> 22)];
         {
             int32_t depth_eff = op1_speclfo_depth[voice_part[v]] + op1_speclfo_depth_macro[v];
-            if (198) {
-                const int32_t limit = 198 / 2;
+            if (19800) {
+                const int32_t limit = 19800 / 2;
                 if (depth_eff > limit) depth_eff = limit;
                 else if (depth_eff < -limit) depth_eff = -limit;
             }
@@ -17679,8 +17686,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_lfo_w[v] = p1_wave[op1_lfo_base[v] + (op1_lfo_phase[v] >> 22)];
         {
             int32_t depth_eff = op1_lfo_depth[voice_part[v]] + op1_lfo_depth_macro[v];
-            if (198) {
-                const int32_t limit = 198 / 2;
+            if (19800) {
+                const int32_t limit = 19800 / 2;
                 if (depth_eff > limit) depth_eff = limit;
                 else if (depth_eff < -limit) depth_eff = -limit;
             }
@@ -18222,7 +18229,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_sync_coeff[v] = ((uint32_t)op1_sync_width[voice_part[v]] && op1_sync_step[v]) ? (((((uint64_t)op1_sync_width[voice_part[v]] * 5300u * (uint64_t)op1_sync_step[v]) >> 32) > 65536u) ? 65536u : (uint32_t)(((uint64_t)op1_sync_width[voice_part[v]] * 5300u * (uint64_t)op1_sync_step[v]) >> 32)) : 0u;
         lp_fc[v] = p1_filter_coeff_q16(fenv_active_x[v] ? p1_clamp16_max((int32_t)(((int64_t)fenv_cv_x[v] * 55296 + 49) / 99), 55296) : cutoff_pos_f_x[v]);
         op4_speclfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 4) : 65536u);
-        op4_speclfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 4, 198) : 0);
+        op4_speclfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 4, 19800) : 0);
         op4_eg_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 4) : 0);
         op4_eg_warm_base[v] = p1_clamp(op4_eg_warm[voice_part[v]] + op4_eg_rate_macro[v], 0, 99);
         op4_eg_surge_base[v] = p1_clamp(op4_eg_surge[voice_part[v]] + op4_eg_rate_macro[v], 0, 99);
@@ -18250,7 +18257,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op4_fbenv_r3_eff[v] = (uint32_t)p1_key_apply(op4_fbenv_r3_base[v], p1_key_add(0, 0), 0, 99);
         op4_fbenv_r4_eff[v] = (uint32_t)p1_key_apply(op4_fbenv_relr_base[v], p1_key_add(0, 0), 0, 99);
         op4_lfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 4) : 65536u);
-        op4_lfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 4, 198) : 0);
+        op4_lfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 4, 19800) : 0);
         op4_specenv_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 4) : 0);
         op4_specenv_r1_base[v] = p1_clamp(op4_specenv_r1[voice_part[v]] + op4_specenv_rate_macro[v], 0, 99);
         op4_specenv_r2_base[v] = p1_clamp(op4_specenv_r2[voice_part[v]] + op4_specenv_rate_macro[v], 0, 99);
@@ -18264,14 +18271,15 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op4_osc_bl[v] = ((op4_osc_wave[v] >= 10u && op4_osc_wave[v] <= 13u) ? 1u : 0u);
         op4_osc_morph_macro[v] = p1_macro_velocity_morph(S, voice_part[v], v, 4);
         op4_osc_tick[v] = ((op4_osc_bank[P1_SPEC_SERIAL] != (int16_t)ctrl_serial) ? (op4_osc_bank[P1_SPEC_SERIAL] = (int16_t)ctrl_serial, p1_spectral_tick(op4_osc_bank, op4_osc_waveform, op4_osc_spec_range_a, op4_osc_spec_range_b, op4_osc_spec_a1, op4_osc_spec_a2, op4_osc_spec_a3, op4_osc_spec_a4, op4_osc_spec_a5, op4_osc_spec_a6, op4_osc_spec_a7, op4_osc_spec_a8, op4_osc_spec_a9, op4_osc_spec_a10, op4_osc_spec_a11, op4_osc_spec_a12, op4_osc_spec_a13, op4_osc_spec_a14, op4_osc_spec_a15, op4_osc_spec_a16, op4_osc_spec_a17, op4_osc_spec_a18, op4_osc_spec_a19, op4_osc_spec_a20, op4_osc_spec_a21, op4_osc_spec_a22, op4_osc_spec_a23, op4_osc_spec_a24, op4_osc_spec_a25, op4_osc_spec_a26, op4_osc_spec_a27, op4_osc_spec_a28, op4_osc_spec_a29, op4_osc_spec_a30, op4_osc_spec_a31, op4_osc_spec_a32, op4_osc_spec_a33, op4_osc_spec_a34, op4_osc_spec_a35, op4_osc_spec_a36, op4_osc_spec_a37, op4_osc_spec_a38, op4_osc_spec_a39, op4_osc_spec_a40, op4_osc_spec_a41, op4_osc_spec_a42, op4_osc_spec_a43, op4_osc_spec_a44, op4_osc_spec_a45, op4_osc_spec_a46, op4_osc_spec_a47, op4_osc_spec_a48, op4_osc_spec_a49, op4_osc_spec_a50, op4_osc_spec_a51, op4_osc_spec_a52, op4_osc_spec_a53, op4_osc_spec_a54, op4_osc_spec_a55, op4_osc_spec_a56, op4_osc_spec_a57, op4_osc_spec_a58, op4_osc_spec_a59, op4_osc_spec_a60, op4_osc_spec_a61, op4_osc_spec_a62, op4_osc_spec_a63, op4_osc_spec_a64, op4_osc_spec_b1, op4_osc_spec_b2, op4_osc_spec_b3, op4_osc_spec_b4, op4_osc_spec_b5, op4_osc_spec_b6, op4_osc_spec_b7, op4_osc_spec_b8, op4_osc_spec_b9, op4_osc_spec_b10, op4_osc_spec_b11, op4_osc_spec_b12, op4_osc_spec_b13, op4_osc_spec_b14, op4_osc_spec_b15, op4_osc_spec_b16, op4_osc_spec_b17, op4_osc_spec_b18, op4_osc_spec_b19, op4_osc_spec_b20, op4_osc_spec_b21, op4_osc_spec_b22, op4_osc_spec_b23, op4_osc_spec_b24, op4_osc_spec_b25, op4_osc_spec_b26, op4_osc_spec_b27, op4_osc_spec_b28, op4_osc_spec_b29, op4_osc_spec_b30, op4_osc_spec_b31, op4_osc_spec_b32, op4_osc_spec_b33, op4_osc_spec_b34, op4_osc_spec_b35, op4_osc_spec_b36, op4_osc_spec_b37, op4_osc_spec_b38, op4_osc_spec_b39, op4_osc_spec_b40, op4_osc_spec_b41, op4_osc_spec_b42, op4_osc_spec_b43, op4_osc_spec_b44, op4_osc_spec_b45, op4_osc_spec_b46, op4_osc_spec_b47, op4_osc_spec_b48, op4_osc_spec_b49, op4_osc_spec_b50, op4_osc_spec_b51, op4_osc_spec_b52, op4_osc_spec_b53, op4_osc_spec_b54, op4_osc_spec_b55, op4_osc_spec_b56, op4_osc_spec_b57, op4_osc_spec_b58, op4_osc_spec_b59, op4_osc_spec_b60, op4_osc_spec_b61, op4_osc_spec_b62, op4_osc_spec_b63, op4_osc_spec_b64), 0u) : 0u);
-        op4_tl_level_eff[v] = (uint32_t)p1_key_apply(p1_clamp((int32_t)op4_tl_level[voice_part[v]] + op4_lfo_cv_x[v] + p1_macro_velocity_level(S, voice_part[v], v, 4), 0, 99), p1_key_add(op4_level_ks_k_x[v], op4_level_vs_k_x[v]), 0, 99);
+        op4_tl_level_eff[v] = (uint32_t)p1_key_apply(p1_clamp((int32_t)op4_tl_level[voice_part[v]] * 100 + op4_lfo_cv_x[v] + p1_macro_velocity_level(S, voice_part[v], v, 4), 0, 9900), p1_key_add(op4_level_ks_k_x[v], op4_level_vs_k_x[v]), 0, 9900);
+        op4_tl_gain[v] = p1_level_gain100(op4_tl_level_eff[v]);
         op4_fb_macro[v] = p1_macro_velocity_feedback(S, voice_part[v], v, 4);
         op4_fb_level_macro[v] = p1_clamp(op4_fb_level[voice_part[v]] + op4_fb_macro[v], -32767, 32767);
         op4_fb_signed[v] = ((op4_fb_level_macro[v] < 0 ? -1 : 1) * p1_key_apply(op4_fb_level_macro[v] < 0 ? -op4_fb_level_macro[v] : op4_fb_level_macro[v], p1_key_add(op4_fb_ks_k_x[v], op4_fb_vs_k_x[v]), 0, 32767)) + op4_fbenv_cv_x[v] + op4_fblfo_cv_x[v];
         op4_fb_level_eff[v] = p1_clamp(op4_fb_signed[v] < 0 ? -op4_fb_signed[v] : op4_fb_signed[v], 0, 32767);
         op4_fb_negative[v] = (op4_fb_signed[v] < 0) ? 1u : 0u;
         op3_speclfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 3) : 65536u);
-        op3_speclfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 3, 198) : 0);
+        op3_speclfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 3, 19800) : 0);
         op3_eg_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 3) : 0);
         op3_eg_warm_base[v] = p1_clamp(op3_eg_warm[voice_part[v]] + op3_eg_rate_macro[v], 0, 99);
         op3_eg_surge_base[v] = p1_clamp(op3_eg_surge[voice_part[v]] + op3_eg_rate_macro[v], 0, 99);
@@ -18299,7 +18307,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op3_fbenv_r3_eff[v] = (uint32_t)p1_key_apply(op3_fbenv_r3_base[v], p1_key_add(0, 0), 0, 99);
         op3_fbenv_r4_eff[v] = (uint32_t)p1_key_apply(op3_fbenv_relr_base[v], p1_key_add(0, 0), 0, 99);
         op3_lfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 3) : 65536u);
-        op3_lfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 3, 198) : 0);
+        op3_lfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 3, 19800) : 0);
         op3_specenv_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 3) : 0);
         op3_specenv_r1_base[v] = p1_clamp(op3_specenv_r1[voice_part[v]] + op3_specenv_rate_macro[v], 0, 99);
         op3_specenv_r2_base[v] = p1_clamp(op3_specenv_r2[voice_part[v]] + op3_specenv_rate_macro[v], 0, 99);
@@ -18313,14 +18321,15 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op3_osc_bl[v] = ((op3_osc_wave[v] >= 10u && op3_osc_wave[v] <= 13u) ? 1u : 0u);
         op3_osc_morph_macro[v] = p1_macro_velocity_morph(S, voice_part[v], v, 3);
         op3_osc_tick[v] = ((op3_osc_bank[P1_SPEC_SERIAL] != (int16_t)ctrl_serial) ? (op3_osc_bank[P1_SPEC_SERIAL] = (int16_t)ctrl_serial, p1_spectral_tick(op3_osc_bank, op3_osc_waveform, op3_osc_spec_range_a, op3_osc_spec_range_b, op3_osc_spec_a1, op3_osc_spec_a2, op3_osc_spec_a3, op3_osc_spec_a4, op3_osc_spec_a5, op3_osc_spec_a6, op3_osc_spec_a7, op3_osc_spec_a8, op3_osc_spec_a9, op3_osc_spec_a10, op3_osc_spec_a11, op3_osc_spec_a12, op3_osc_spec_a13, op3_osc_spec_a14, op3_osc_spec_a15, op3_osc_spec_a16, op3_osc_spec_a17, op3_osc_spec_a18, op3_osc_spec_a19, op3_osc_spec_a20, op3_osc_spec_a21, op3_osc_spec_a22, op3_osc_spec_a23, op3_osc_spec_a24, op3_osc_spec_a25, op3_osc_spec_a26, op3_osc_spec_a27, op3_osc_spec_a28, op3_osc_spec_a29, op3_osc_spec_a30, op3_osc_spec_a31, op3_osc_spec_a32, op3_osc_spec_a33, op3_osc_spec_a34, op3_osc_spec_a35, op3_osc_spec_a36, op3_osc_spec_a37, op3_osc_spec_a38, op3_osc_spec_a39, op3_osc_spec_a40, op3_osc_spec_a41, op3_osc_spec_a42, op3_osc_spec_a43, op3_osc_spec_a44, op3_osc_spec_a45, op3_osc_spec_a46, op3_osc_spec_a47, op3_osc_spec_a48, op3_osc_spec_a49, op3_osc_spec_a50, op3_osc_spec_a51, op3_osc_spec_a52, op3_osc_spec_a53, op3_osc_spec_a54, op3_osc_spec_a55, op3_osc_spec_a56, op3_osc_spec_a57, op3_osc_spec_a58, op3_osc_spec_a59, op3_osc_spec_a60, op3_osc_spec_a61, op3_osc_spec_a62, op3_osc_spec_a63, op3_osc_spec_a64, op3_osc_spec_b1, op3_osc_spec_b2, op3_osc_spec_b3, op3_osc_spec_b4, op3_osc_spec_b5, op3_osc_spec_b6, op3_osc_spec_b7, op3_osc_spec_b8, op3_osc_spec_b9, op3_osc_spec_b10, op3_osc_spec_b11, op3_osc_spec_b12, op3_osc_spec_b13, op3_osc_spec_b14, op3_osc_spec_b15, op3_osc_spec_b16, op3_osc_spec_b17, op3_osc_spec_b18, op3_osc_spec_b19, op3_osc_spec_b20, op3_osc_spec_b21, op3_osc_spec_b22, op3_osc_spec_b23, op3_osc_spec_b24, op3_osc_spec_b25, op3_osc_spec_b26, op3_osc_spec_b27, op3_osc_spec_b28, op3_osc_spec_b29, op3_osc_spec_b30, op3_osc_spec_b31, op3_osc_spec_b32, op3_osc_spec_b33, op3_osc_spec_b34, op3_osc_spec_b35, op3_osc_spec_b36, op3_osc_spec_b37, op3_osc_spec_b38, op3_osc_spec_b39, op3_osc_spec_b40, op3_osc_spec_b41, op3_osc_spec_b42, op3_osc_spec_b43, op3_osc_spec_b44, op3_osc_spec_b45, op3_osc_spec_b46, op3_osc_spec_b47, op3_osc_spec_b48, op3_osc_spec_b49, op3_osc_spec_b50, op3_osc_spec_b51, op3_osc_spec_b52, op3_osc_spec_b53, op3_osc_spec_b54, op3_osc_spec_b55, op3_osc_spec_b56, op3_osc_spec_b57, op3_osc_spec_b58, op3_osc_spec_b59, op3_osc_spec_b60, op3_osc_spec_b61, op3_osc_spec_b62, op3_osc_spec_b63, op3_osc_spec_b64), 0u) : 0u);
-        op3_tl_level_eff[v] = (uint32_t)p1_key_apply(p1_clamp((int32_t)op3_tl_level[voice_part[v]] + op3_lfo_cv_x[v] + p1_macro_velocity_level(S, voice_part[v], v, 3), 0, 99), p1_key_add(op3_level_ks_k_x[v], op3_level_vs_k_x[v]), 0, 99);
+        op3_tl_level_eff[v] = (uint32_t)p1_key_apply(p1_clamp((int32_t)op3_tl_level[voice_part[v]] * 100 + op3_lfo_cv_x[v] + p1_macro_velocity_level(S, voice_part[v], v, 3), 0, 9900), p1_key_add(op3_level_ks_k_x[v], op3_level_vs_k_x[v]), 0, 9900);
+        op3_tl_gain[v] = p1_level_gain100(op3_tl_level_eff[v]);
         op3_fb_macro[v] = p1_macro_velocity_feedback(S, voice_part[v], v, 3);
         op3_fb_level_macro[v] = p1_clamp(op3_fb_level[voice_part[v]] + op3_fb_macro[v], -32767, 32767);
         op3_fb_signed[v] = ((op3_fb_level_macro[v] < 0 ? -1 : 1) * p1_key_apply(op3_fb_level_macro[v] < 0 ? -op3_fb_level_macro[v] : op3_fb_level_macro[v], p1_key_add(op3_fb_ks_k_x[v], op3_fb_vs_k_x[v]), 0, 32767)) + op3_fbenv_cv_x[v] + op3_fblfo_cv_x[v];
         op3_fb_level_eff[v] = p1_clamp(op3_fb_signed[v] < 0 ? -op3_fb_signed[v] : op3_fb_signed[v], 0, 32767);
         op3_fb_negative[v] = (op3_fb_signed[v] < 0) ? 1u : 0u;
         op2_speclfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 2) : 65536u);
-        op2_speclfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 2, 198) : 0);
+        op2_speclfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 2, 19800) : 0);
         op2_eg_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 2) : 0);
         op2_eg_warm_base[v] = p1_clamp(op2_eg_warm[voice_part[v]] + op2_eg_rate_macro[v], 0, 99);
         op2_eg_surge_base[v] = p1_clamp(op2_eg_surge[voice_part[v]] + op2_eg_rate_macro[v], 0, 99);
@@ -18348,7 +18357,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op2_fbenv_r3_eff[v] = (uint32_t)p1_key_apply(op2_fbenv_r3_base[v], p1_key_add(0, 0), 0, 99);
         op2_fbenv_r4_eff[v] = (uint32_t)p1_key_apply(op2_fbenv_relr_base[v], p1_key_add(0, 0), 0, 99);
         op2_lfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 2) : 65536u);
-        op2_lfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 2, 198) : 0);
+        op2_lfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 2, 19800) : 0);
         op2_specenv_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 2) : 0);
         op2_specenv_r1_base[v] = p1_clamp(op2_specenv_r1[voice_part[v]] + op2_specenv_rate_macro[v], 0, 99);
         op2_specenv_r2_base[v] = p1_clamp(op2_specenv_r2[voice_part[v]] + op2_specenv_rate_macro[v], 0, 99);
@@ -18362,14 +18371,15 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op2_osc_bl[v] = ((op2_osc_wave[v] >= 10u && op2_osc_wave[v] <= 13u) ? 1u : 0u);
         op2_osc_morph_macro[v] = p1_macro_velocity_morph(S, voice_part[v], v, 2);
         op2_osc_tick[v] = ((op2_osc_bank[P1_SPEC_SERIAL] != (int16_t)ctrl_serial) ? (op2_osc_bank[P1_SPEC_SERIAL] = (int16_t)ctrl_serial, p1_spectral_tick(op2_osc_bank, op2_osc_waveform, op2_osc_spec_range_a, op2_osc_spec_range_b, op2_osc_spec_a1, op2_osc_spec_a2, op2_osc_spec_a3, op2_osc_spec_a4, op2_osc_spec_a5, op2_osc_spec_a6, op2_osc_spec_a7, op2_osc_spec_a8, op2_osc_spec_a9, op2_osc_spec_a10, op2_osc_spec_a11, op2_osc_spec_a12, op2_osc_spec_a13, op2_osc_spec_a14, op2_osc_spec_a15, op2_osc_spec_a16, op2_osc_spec_a17, op2_osc_spec_a18, op2_osc_spec_a19, op2_osc_spec_a20, op2_osc_spec_a21, op2_osc_spec_a22, op2_osc_spec_a23, op2_osc_spec_a24, op2_osc_spec_a25, op2_osc_spec_a26, op2_osc_spec_a27, op2_osc_spec_a28, op2_osc_spec_a29, op2_osc_spec_a30, op2_osc_spec_a31, op2_osc_spec_a32, op2_osc_spec_a33, op2_osc_spec_a34, op2_osc_spec_a35, op2_osc_spec_a36, op2_osc_spec_a37, op2_osc_spec_a38, op2_osc_spec_a39, op2_osc_spec_a40, op2_osc_spec_a41, op2_osc_spec_a42, op2_osc_spec_a43, op2_osc_spec_a44, op2_osc_spec_a45, op2_osc_spec_a46, op2_osc_spec_a47, op2_osc_spec_a48, op2_osc_spec_a49, op2_osc_spec_a50, op2_osc_spec_a51, op2_osc_spec_a52, op2_osc_spec_a53, op2_osc_spec_a54, op2_osc_spec_a55, op2_osc_spec_a56, op2_osc_spec_a57, op2_osc_spec_a58, op2_osc_spec_a59, op2_osc_spec_a60, op2_osc_spec_a61, op2_osc_spec_a62, op2_osc_spec_a63, op2_osc_spec_a64, op2_osc_spec_b1, op2_osc_spec_b2, op2_osc_spec_b3, op2_osc_spec_b4, op2_osc_spec_b5, op2_osc_spec_b6, op2_osc_spec_b7, op2_osc_spec_b8, op2_osc_spec_b9, op2_osc_spec_b10, op2_osc_spec_b11, op2_osc_spec_b12, op2_osc_spec_b13, op2_osc_spec_b14, op2_osc_spec_b15, op2_osc_spec_b16, op2_osc_spec_b17, op2_osc_spec_b18, op2_osc_spec_b19, op2_osc_spec_b20, op2_osc_spec_b21, op2_osc_spec_b22, op2_osc_spec_b23, op2_osc_spec_b24, op2_osc_spec_b25, op2_osc_spec_b26, op2_osc_spec_b27, op2_osc_spec_b28, op2_osc_spec_b29, op2_osc_spec_b30, op2_osc_spec_b31, op2_osc_spec_b32, op2_osc_spec_b33, op2_osc_spec_b34, op2_osc_spec_b35, op2_osc_spec_b36, op2_osc_spec_b37, op2_osc_spec_b38, op2_osc_spec_b39, op2_osc_spec_b40, op2_osc_spec_b41, op2_osc_spec_b42, op2_osc_spec_b43, op2_osc_spec_b44, op2_osc_spec_b45, op2_osc_spec_b46, op2_osc_spec_b47, op2_osc_spec_b48, op2_osc_spec_b49, op2_osc_spec_b50, op2_osc_spec_b51, op2_osc_spec_b52, op2_osc_spec_b53, op2_osc_spec_b54, op2_osc_spec_b55, op2_osc_spec_b56, op2_osc_spec_b57, op2_osc_spec_b58, op2_osc_spec_b59, op2_osc_spec_b60, op2_osc_spec_b61, op2_osc_spec_b62, op2_osc_spec_b63, op2_osc_spec_b64), 0u) : 0u);
-        op2_tl_level_eff[v] = (uint32_t)p1_key_apply(p1_clamp((int32_t)op2_tl_level[voice_part[v]] + op2_lfo_cv_x[v] + p1_macro_velocity_level(S, voice_part[v], v, 2), 0, 99), p1_key_add(op2_level_ks_k_x[v], op2_level_vs_k_x[v]), 0, 99);
+        op2_tl_level_eff[v] = (uint32_t)p1_key_apply(p1_clamp((int32_t)op2_tl_level[voice_part[v]] * 100 + op2_lfo_cv_x[v] + p1_macro_velocity_level(S, voice_part[v], v, 2), 0, 9900), p1_key_add(op2_level_ks_k_x[v], op2_level_vs_k_x[v]), 0, 9900);
+        op2_tl_gain[v] = p1_level_gain100(op2_tl_level_eff[v]);
         op2_fb_macro[v] = p1_macro_velocity_feedback(S, voice_part[v], v, 2);
         op2_fb_level_macro[v] = p1_clamp(op2_fb_level[voice_part[v]] + op2_fb_macro[v], -32767, 32767);
         op2_fb_signed[v] = ((op2_fb_level_macro[v] < 0 ? -1 : 1) * p1_key_apply(op2_fb_level_macro[v] < 0 ? -op2_fb_level_macro[v] : op2_fb_level_macro[v], p1_key_add(op2_fb_ks_k_x[v], op2_fb_vs_k_x[v]), 0, 32767)) + op2_fbenv_cv_x[v] + op2_fblfo_cv_x[v];
         op2_fb_level_eff[v] = p1_clamp(op2_fb_signed[v] < 0 ? -op2_fb_signed[v] : op2_fb_signed[v], 0, 32767);
         op2_fb_negative[v] = (op2_fb_signed[v] < 0) ? 1u : 0u;
         op1_speclfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 1) : 65536u);
-        op1_speclfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 1, 198) : 0);
+        op1_speclfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 1, 19800) : 0);
         op1_eg_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 1) : 0);
         op1_eg_warm_base[v] = p1_clamp(op1_eg_warm[voice_part[v]] + op1_eg_rate_macro[v], 0, 99);
         op1_eg_surge_base[v] = p1_clamp(op1_eg_surge[voice_part[v]] + op1_eg_rate_macro[v], 0, 99);
@@ -18397,7 +18407,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_fbenv_r3_eff[v] = (uint32_t)p1_key_apply(op1_fbenv_r3_base[v], p1_key_add(0, 0), 0, 99);
         op1_fbenv_r4_eff[v] = (uint32_t)p1_key_apply(op1_fbenv_relr_base[v], p1_key_add(0, 0), 0, 99);
         op1_lfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 1) : 65536u);
-        op1_lfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 1, 198) : 0);
+        op1_lfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 1, 19800) : 0);
         op1_specenv_rate_macro[v] = (1 ? p1_macro_velocity_env_rate(S, voice_part[v], v, 1) : 0);
         op1_specenv_r1_base[v] = p1_clamp(op1_specenv_r1[voice_part[v]] + op1_specenv_rate_macro[v], 0, 99);
         op1_specenv_r2_base[v] = p1_clamp(op1_specenv_r2[voice_part[v]] + op1_specenv_rate_macro[v], 0, 99);
@@ -18411,7 +18421,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_osc_bl[v] = ((op1_osc_wave[v] >= 10u && op1_osc_wave[v] <= 13u) ? 1u : 0u);
         op1_osc_morph_macro[v] = p1_macro_velocity_morph(S, voice_part[v], v, 1);
         op1_osc_tick[v] = ((op1_osc_bank[P1_SPEC_SERIAL] != (int16_t)ctrl_serial) ? (op1_osc_bank[P1_SPEC_SERIAL] = (int16_t)ctrl_serial, p1_spectral_tick(op1_osc_bank, op1_osc_waveform, op1_osc_spec_range_a, op1_osc_spec_range_b, op1_osc_spec_a1, op1_osc_spec_a2, op1_osc_spec_a3, op1_osc_spec_a4, op1_osc_spec_a5, op1_osc_spec_a6, op1_osc_spec_a7, op1_osc_spec_a8, op1_osc_spec_a9, op1_osc_spec_a10, op1_osc_spec_a11, op1_osc_spec_a12, op1_osc_spec_a13, op1_osc_spec_a14, op1_osc_spec_a15, op1_osc_spec_a16, op1_osc_spec_a17, op1_osc_spec_a18, op1_osc_spec_a19, op1_osc_spec_a20, op1_osc_spec_a21, op1_osc_spec_a22, op1_osc_spec_a23, op1_osc_spec_a24, op1_osc_spec_a25, op1_osc_spec_a26, op1_osc_spec_a27, op1_osc_spec_a28, op1_osc_spec_a29, op1_osc_spec_a30, op1_osc_spec_a31, op1_osc_spec_a32, op1_osc_spec_a33, op1_osc_spec_a34, op1_osc_spec_a35, op1_osc_spec_a36, op1_osc_spec_a37, op1_osc_spec_a38, op1_osc_spec_a39, op1_osc_spec_a40, op1_osc_spec_a41, op1_osc_spec_a42, op1_osc_spec_a43, op1_osc_spec_a44, op1_osc_spec_a45, op1_osc_spec_a46, op1_osc_spec_a47, op1_osc_spec_a48, op1_osc_spec_a49, op1_osc_spec_a50, op1_osc_spec_a51, op1_osc_spec_a52, op1_osc_spec_a53, op1_osc_spec_a54, op1_osc_spec_a55, op1_osc_spec_a56, op1_osc_spec_a57, op1_osc_spec_a58, op1_osc_spec_a59, op1_osc_spec_a60, op1_osc_spec_a61, op1_osc_spec_a62, op1_osc_spec_a63, op1_osc_spec_a64, op1_osc_spec_b1, op1_osc_spec_b2, op1_osc_spec_b3, op1_osc_spec_b4, op1_osc_spec_b5, op1_osc_spec_b6, op1_osc_spec_b7, op1_osc_spec_b8, op1_osc_spec_b9, op1_osc_spec_b10, op1_osc_spec_b11, op1_osc_spec_b12, op1_osc_spec_b13, op1_osc_spec_b14, op1_osc_spec_b15, op1_osc_spec_b16, op1_osc_spec_b17, op1_osc_spec_b18, op1_osc_spec_b19, op1_osc_spec_b20, op1_osc_spec_b21, op1_osc_spec_b22, op1_osc_spec_b23, op1_osc_spec_b24, op1_osc_spec_b25, op1_osc_spec_b26, op1_osc_spec_b27, op1_osc_spec_b28, op1_osc_spec_b29, op1_osc_spec_b30, op1_osc_spec_b31, op1_osc_spec_b32, op1_osc_spec_b33, op1_osc_spec_b34, op1_osc_spec_b35, op1_osc_spec_b36, op1_osc_spec_b37, op1_osc_spec_b38, op1_osc_spec_b39, op1_osc_spec_b40, op1_osc_spec_b41, op1_osc_spec_b42, op1_osc_spec_b43, op1_osc_spec_b44, op1_osc_spec_b45, op1_osc_spec_b46, op1_osc_spec_b47, op1_osc_spec_b48, op1_osc_spec_b49, op1_osc_spec_b50, op1_osc_spec_b51, op1_osc_spec_b52, op1_osc_spec_b53, op1_osc_spec_b54, op1_osc_spec_b55, op1_osc_spec_b56, op1_osc_spec_b57, op1_osc_spec_b58, op1_osc_spec_b59, op1_osc_spec_b60, op1_osc_spec_b61, op1_osc_spec_b62, op1_osc_spec_b63, op1_osc_spec_b64), 0u) : 0u);
-        op1_tl_level_eff[v] = (uint32_t)p1_key_apply(p1_clamp((int32_t)op1_tl_level[voice_part[v]] + op1_lfo_cv_x[v] + p1_macro_velocity_level(S, voice_part[v], v, 1), 0, 99), p1_key_add(op1_level_ks_k_x[v], op1_level_vs_k_x[v]), 0, 99);
+        op1_tl_level_eff[v] = (uint32_t)p1_key_apply(p1_clamp((int32_t)op1_tl_level[voice_part[v]] * 100 + op1_lfo_cv_x[v] + p1_macro_velocity_level(S, voice_part[v], v, 1), 0, 9900), p1_key_add(op1_level_ks_k_x[v], op1_level_vs_k_x[v]), 0, 9900);
+        op1_tl_gain[v] = p1_level_gain100(op1_tl_level_eff[v]);
         op1_fb_macro[v] = p1_macro_velocity_feedback(S, voice_part[v], v, 1);
         op1_fb_level_macro[v] = p1_clamp(op1_fb_level[voice_part[v]] + op1_fb_macro[v], -32767, 32767);
         op1_fb_signed[v] = ((op1_fb_level_macro[v] < 0 ? -1 : 1) * p1_key_apply(op1_fb_level_macro[v] < 0 ? -op1_fb_level_macro[v] : op1_fb_level_macro[v], p1_key_add(op1_fb_ks_k_x[v], op1_fb_vs_k_x[v]), 0, 32767)) + op1_fbenv_cv_x[v] + op1_fblfo_cv_x[v];
@@ -19404,8 +19415,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (m > 32u) m = 32u;
                     }
                     int32_t mod = (int32_t)op4_phase_mod_cv_x[v];
-                    if (mod < -200) mod = -200;
-                    if (mod > 200) mod = 200;
+                    if (mod < -2000) mod = -2000;
+                    if (mod > 2000) mod = 2000;
                     int32_t follow = 0;
                     if (key_on_on_x[v]) {
                         uint32_t key_bp = (uint32_t)key_bp_bp_x[v];
@@ -19417,7 +19428,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         follow += p1_vel_scale(voice_velocity[v], (int32_t)op4_phase_vs[voice_part[v]]);
                     int32_t follow_milli =
                         (int32_t)(((int64_t)follow * 1000) / 32768);
-                    int32_t bp = (int32_t)op4_phase_bp[voice_part[v]] + mod * 10 + follow_milli;
+                    int32_t bp = (int32_t)op4_phase_bp[voice_part[v]] + mod + follow_milli;
                     int32_t span = 998;
                     int32_t bv = bp - 1;
                     bv %= 1996;
@@ -19650,14 +19661,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                one load, with the band-limited mip added for waves 10/11/12/13. Value 14 reads
                the additive bank: the a and b spectra at the mip selected from the phasor,
                blended by the per-voice morph. The morph is the absolute envelope position
-               when `env_on` is set, otherwise the `morph` input from the knob, plus the LFO
-               in panel units. The bank is regenerated at the first voice of each control
-               block by the block-derived `tick`, and the 10 ms crossfade is in the read. */
+               when `env_on` is set, otherwise the `morph` input from the knob, plus the LFO;
+               the position is scaled to hundredths of a panel step so the spectral LFO depth
+               can be finer than one morph step. The bank is regenerated at the first voice
+               of each control block by the block-derived `tick`, and the 10 ms crossfade is
+               in the read. */
             int32_t op4_osc_audio_x;
             if (op4_osc_wave[v] >= 14u) {
                 op4_osc_live[v] = p1_spectral_morph(
-                    op4_specenv_active_x[v] ? op4_specenv_cv_x[v]
-                                 : p1_clamp(op4_morphbase_out_x[v] + op4_osc_morph_macro[v], 0, 99),
+                    (op4_specenv_active_x[v] ? op4_specenv_cv_x[v]
+                                  : p1_clamp(op4_morphbase_out_x[v] + op4_osc_morph_macro[v], 0, 99)) * 100,
                     op4_speclfo_cv_x[v]);
                 op4_osc_audio_x = p1_spectral_read(
                     op4_osc_bank, (int)voice_part[v], op4_padd_phase_x, op4_ph_mip_x,
@@ -19672,16 +19685,17 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
             int32_t op4_dcsrc_audio_x = (op4_ph_fixed_x && op4_ph_hz_x == 0) ? 32768 : op4_syncgain_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
-               block-rate `lfo` input adds a signed level offset in the same units, and the
-               sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
-               is block-derived. The result is shifted >> 2 for the −12 dB single-operator
-               headroom. When `level_eff` (the 0..99 level) is 0 the operator is silent, so the
-               two multiplies are skipped. That is bit-exact because `p1_level_gain[0] >> 2` =
-               0. The block-constant condition is perfectly predicted. The Q15 operands keep
-               the 32-bit product below 2^30, so the 32-bit helper is exact and avoids the
-               64-bit pair MAC. */
+               block-rate `lfo` input adds a signed level offset in hundredths of a level,
+               and the sum is pushed toward 0/9900 by a key-follow factor `k` (Q15). The
+               effective level is block-derived, and so is its gain: the 100-entry
+               `p1_level_gain` table is interpolated at the 0.01 level the LFO can now
+               reach. The result is shifted >> 2 for the −12 dB single-operator headroom.
+               When `level_eff` (the 0..9900 level) is 0 the operator is silent, so the
+               two multiplies are skipped. The block-constant condition is perfectly
+               predicted. The Q15 operands keep the 32-bit product below 2^30, so the
+               32-bit helper is exact and avoids the 64-bit pair MAC. */
             int32_t op4_tl_audio_x = op4_tl_level_eff[v]
-                ? p1_q15_mul32(p1_q15_mul32(op4_dcsrc_audio_x, op4_ampvel_cv_x[v]), p1_level_gain[op4_tl_level_eff[v]] >> 2)
+                ? p1_q15_mul32(p1_q15_mul32(op4_dcsrc_audio_x, op4_ampvel_cv_x[v]), op4_tl_gain[v] >> 2)
                 : 0;
             /* Self-feedback tap. The level is signed and block-derived from the base level
                plus the envelope and LFO offsets. A non-negative sum is the current path; a
@@ -20250,8 +20264,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (m > 32u) m = 32u;
                     }
                     int32_t mod = (int32_t)op3_phase_mod_cv_x[v];
-                    if (mod < -200) mod = -200;
-                    if (mod > 200) mod = 200;
+                    if (mod < -2000) mod = -2000;
+                    if (mod > 2000) mod = 2000;
                     int32_t follow = 0;
                     if (key_on_on_x[v]) {
                         uint32_t key_bp = (uint32_t)key_bp_bp_x[v];
@@ -20263,7 +20277,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         follow += p1_vel_scale(voice_velocity[v], (int32_t)op3_phase_vs[voice_part[v]]);
                     int32_t follow_milli =
                         (int32_t)(((int64_t)follow * 1000) / 32768);
-                    int32_t bp = (int32_t)op3_phase_bp[voice_part[v]] + mod * 10 + follow_milli;
+                    int32_t bp = (int32_t)op3_phase_bp[voice_part[v]] + mod + follow_milli;
                     int32_t span = 998;
                     int32_t bv = bp - 1;
                     bv %= 1996;
@@ -20496,14 +20510,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                one load, with the band-limited mip added for waves 10/11/12/13. Value 14 reads
                the additive bank: the a and b spectra at the mip selected from the phasor,
                blended by the per-voice morph. The morph is the absolute envelope position
-               when `env_on` is set, otherwise the `morph` input from the knob, plus the LFO
-               in panel units. The bank is regenerated at the first voice of each control
-               block by the block-derived `tick`, and the 10 ms crossfade is in the read. */
+               when `env_on` is set, otherwise the `morph` input from the knob, plus the LFO;
+               the position is scaled to hundredths of a panel step so the spectral LFO depth
+               can be finer than one morph step. The bank is regenerated at the first voice
+               of each control block by the block-derived `tick`, and the 10 ms crossfade is
+               in the read. */
             int32_t op3_osc_audio_x;
             if (op3_osc_wave[v] >= 14u) {
                 op3_osc_live[v] = p1_spectral_morph(
-                    op3_specenv_active_x[v] ? op3_specenv_cv_x[v]
-                                 : p1_clamp(op3_morphbase_out_x[v] + op3_osc_morph_macro[v], 0, 99),
+                    (op3_specenv_active_x[v] ? op3_specenv_cv_x[v]
+                                  : p1_clamp(op3_morphbase_out_x[v] + op3_osc_morph_macro[v], 0, 99)) * 100,
                     op3_speclfo_cv_x[v]);
                 op3_osc_audio_x = p1_spectral_read(
                     op3_osc_bank, (int)voice_part[v], op3_padd_phase_x, op3_ph_mip_x,
@@ -20518,16 +20534,17 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
             int32_t op3_dcsrc_audio_x = (op3_ph_fixed_x && op3_ph_hz_x == 0) ? 32768 : op3_syncgain_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
-               block-rate `lfo` input adds a signed level offset in the same units, and the
-               sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
-               is block-derived. The result is shifted >> 2 for the −12 dB single-operator
-               headroom. When `level_eff` (the 0..99 level) is 0 the operator is silent, so the
-               two multiplies are skipped. That is bit-exact because `p1_level_gain[0] >> 2` =
-               0. The block-constant condition is perfectly predicted. The Q15 operands keep
-               the 32-bit product below 2^30, so the 32-bit helper is exact and avoids the
-               64-bit pair MAC. */
+               block-rate `lfo` input adds a signed level offset in hundredths of a level,
+               and the sum is pushed toward 0/9900 by a key-follow factor `k` (Q15). The
+               effective level is block-derived, and so is its gain: the 100-entry
+               `p1_level_gain` table is interpolated at the 0.01 level the LFO can now
+               reach. The result is shifted >> 2 for the −12 dB single-operator headroom.
+               When `level_eff` (the 0..9900 level) is 0 the operator is silent, so the
+               two multiplies are skipped. The block-constant condition is perfectly
+               predicted. The Q15 operands keep the 32-bit product below 2^30, so the
+               32-bit helper is exact and avoids the 64-bit pair MAC. */
             int32_t op3_tl_audio_x = op3_tl_level_eff[v]
-                ? p1_q15_mul32(p1_q15_mul32(op3_dcsrc_audio_x, op3_ampvel_cv_x[v]), p1_level_gain[op3_tl_level_eff[v]] >> 2)
+                ? p1_q15_mul32(p1_q15_mul32(op3_dcsrc_audio_x, op3_ampvel_cv_x[v]), op3_tl_gain[v] >> 2)
                 : 0;
             /* Self-feedback tap. The level is signed and block-derived from the base level
                plus the envelope and LFO offsets. A non-negative sum is the current path; a
@@ -21096,8 +21113,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (m > 32u) m = 32u;
                     }
                     int32_t mod = (int32_t)op2_phase_mod_cv_x[v];
-                    if (mod < -200) mod = -200;
-                    if (mod > 200) mod = 200;
+                    if (mod < -2000) mod = -2000;
+                    if (mod > 2000) mod = 2000;
                     int32_t follow = 0;
                     if (key_on_on_x[v]) {
                         uint32_t key_bp = (uint32_t)key_bp_bp_x[v];
@@ -21109,7 +21126,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         follow += p1_vel_scale(voice_velocity[v], (int32_t)op2_phase_vs[voice_part[v]]);
                     int32_t follow_milli =
                         (int32_t)(((int64_t)follow * 1000) / 32768);
-                    int32_t bp = (int32_t)op2_phase_bp[voice_part[v]] + mod * 10 + follow_milli;
+                    int32_t bp = (int32_t)op2_phase_bp[voice_part[v]] + mod + follow_milli;
                     int32_t span = 998;
                     int32_t bv = bp - 1;
                     bv %= 1996;
@@ -21342,14 +21359,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                one load, with the band-limited mip added for waves 10/11/12/13. Value 14 reads
                the additive bank: the a and b spectra at the mip selected from the phasor,
                blended by the per-voice morph. The morph is the absolute envelope position
-               when `env_on` is set, otherwise the `morph` input from the knob, plus the LFO
-               in panel units. The bank is regenerated at the first voice of each control
-               block by the block-derived `tick`, and the 10 ms crossfade is in the read. */
+               when `env_on` is set, otherwise the `morph` input from the knob, plus the LFO;
+               the position is scaled to hundredths of a panel step so the spectral LFO depth
+               can be finer than one morph step. The bank is regenerated at the first voice
+               of each control block by the block-derived `tick`, and the 10 ms crossfade is
+               in the read. */
             int32_t op2_osc_audio_x;
             if (op2_osc_wave[v] >= 14u) {
                 op2_osc_live[v] = p1_spectral_morph(
-                    op2_specenv_active_x[v] ? op2_specenv_cv_x[v]
-                                 : p1_clamp(op2_morphbase_out_x[v] + op2_osc_morph_macro[v], 0, 99),
+                    (op2_specenv_active_x[v] ? op2_specenv_cv_x[v]
+                                  : p1_clamp(op2_morphbase_out_x[v] + op2_osc_morph_macro[v], 0, 99)) * 100,
                     op2_speclfo_cv_x[v]);
                 op2_osc_audio_x = p1_spectral_read(
                     op2_osc_bank, (int)voice_part[v], op2_padd_phase_x, op2_ph_mip_x,
@@ -21364,16 +21383,17 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
             int32_t op2_dcsrc_audio_x = (op2_ph_fixed_x && op2_ph_hz_x == 0) ? 32768 : op2_syncgain_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
-               block-rate `lfo` input adds a signed level offset in the same units, and the
-               sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
-               is block-derived. The result is shifted >> 2 for the −12 dB single-operator
-               headroom. When `level_eff` (the 0..99 level) is 0 the operator is silent, so the
-               two multiplies are skipped. That is bit-exact because `p1_level_gain[0] >> 2` =
-               0. The block-constant condition is perfectly predicted. The Q15 operands keep
-               the 32-bit product below 2^30, so the 32-bit helper is exact and avoids the
-               64-bit pair MAC. */
+               block-rate `lfo` input adds a signed level offset in hundredths of a level,
+               and the sum is pushed toward 0/9900 by a key-follow factor `k` (Q15). The
+               effective level is block-derived, and so is its gain: the 100-entry
+               `p1_level_gain` table is interpolated at the 0.01 level the LFO can now
+               reach. The result is shifted >> 2 for the −12 dB single-operator headroom.
+               When `level_eff` (the 0..9900 level) is 0 the operator is silent, so the
+               two multiplies are skipped. The block-constant condition is perfectly
+               predicted. The Q15 operands keep the 32-bit product below 2^30, so the
+               32-bit helper is exact and avoids the 64-bit pair MAC. */
             int32_t op2_tl_audio_x = op2_tl_level_eff[v]
-                ? p1_q15_mul32(p1_q15_mul32(op2_dcsrc_audio_x, op2_ampvel_cv_x[v]), p1_level_gain[op2_tl_level_eff[v]] >> 2)
+                ? p1_q15_mul32(p1_q15_mul32(op2_dcsrc_audio_x, op2_ampvel_cv_x[v]), op2_tl_gain[v] >> 2)
                 : 0;
             /* Self-feedback tap. The level is signed and block-derived from the base level
                plus the envelope and LFO offsets. A non-negative sum is the current path; a
@@ -21942,8 +21962,8 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (m > 32u) m = 32u;
                     }
                     int32_t mod = (int32_t)op1_phase_mod_cv_x[v];
-                    if (mod < -200) mod = -200;
-                    if (mod > 200) mod = 200;
+                    if (mod < -2000) mod = -2000;
+                    if (mod > 2000) mod = 2000;
                     int32_t follow = 0;
                     if (key_on_on_x[v]) {
                         uint32_t key_bp = (uint32_t)key_bp_bp_x[v];
@@ -21955,7 +21975,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         follow += p1_vel_scale(voice_velocity[v], (int32_t)op1_phase_vs[voice_part[v]]);
                     int32_t follow_milli =
                         (int32_t)(((int64_t)follow * 1000) / 32768);
-                    int32_t bp = (int32_t)op1_phase_bp[voice_part[v]] + mod * 10 + follow_milli;
+                    int32_t bp = (int32_t)op1_phase_bp[voice_part[v]] + mod + follow_milli;
                     int32_t span = 998;
                     int32_t bv = bp - 1;
                     bv %= 1996;
@@ -22188,14 +22208,16 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                one load, with the band-limited mip added for waves 10/11/12/13. Value 14 reads
                the additive bank: the a and b spectra at the mip selected from the phasor,
                blended by the per-voice morph. The morph is the absolute envelope position
-               when `env_on` is set, otherwise the `morph` input from the knob, plus the LFO
-               in panel units. The bank is regenerated at the first voice of each control
-               block by the block-derived `tick`, and the 10 ms crossfade is in the read. */
+               when `env_on` is set, otherwise the `morph` input from the knob, plus the LFO;
+               the position is scaled to hundredths of a panel step so the spectral LFO depth
+               can be finer than one morph step. The bank is regenerated at the first voice
+               of each control block by the block-derived `tick`, and the 10 ms crossfade is
+               in the read. */
             int32_t op1_osc_audio_x;
             if (op1_osc_wave[v] >= 14u) {
                 op1_osc_live[v] = p1_spectral_morph(
-                    op1_specenv_active_x[v] ? op1_specenv_cv_x[v]
-                                 : p1_clamp(op1_morphbase_out_x[v] + op1_osc_morph_macro[v], 0, 99),
+                    (op1_specenv_active_x[v] ? op1_specenv_cv_x[v]
+                                  : p1_clamp(op1_morphbase_out_x[v] + op1_osc_morph_macro[v], 0, 99)) * 100,
                     op1_speclfo_cv_x[v]);
                 op1_osc_audio_x = p1_spectral_read(
                     op1_osc_bank, (int)voice_part[v], op1_padd_phase_x, op1_ph_mip_x,
@@ -22210,16 +22232,17 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             /* 0 Hz fixed operators emit a constant, so the amp envelope becomes the signal. */
             int32_t op1_dcsrc_audio_x = (op1_ph_fixed_x && op1_ph_hz_x == 0) ? 32768 : op1_syncgain_audio_x;
             /* Yamaha total-level gain: audio × cv × gain(level_eff). `level` is 0..99, the
-               block-rate `lfo` input adds a signed level offset in the same units, and the
-               sum is pushed toward 0/99 by a key-follow factor `k` (Q15). The effective level
-               is block-derived. The result is shifted >> 2 for the −12 dB single-operator
-               headroom. When `level_eff` (the 0..99 level) is 0 the operator is silent, so the
-               two multiplies are skipped. That is bit-exact because `p1_level_gain[0] >> 2` =
-               0. The block-constant condition is perfectly predicted. The Q15 operands keep
-               the 32-bit product below 2^30, so the 32-bit helper is exact and avoids the
-               64-bit pair MAC. */
+               block-rate `lfo` input adds a signed level offset in hundredths of a level,
+               and the sum is pushed toward 0/9900 by a key-follow factor `k` (Q15). The
+               effective level is block-derived, and so is its gain: the 100-entry
+               `p1_level_gain` table is interpolated at the 0.01 level the LFO can now
+               reach. The result is shifted >> 2 for the −12 dB single-operator headroom.
+               When `level_eff` (the 0..9900 level) is 0 the operator is silent, so the
+               two multiplies are skipped. The block-constant condition is perfectly
+               predicted. The Q15 operands keep the 32-bit product below 2^30, so the
+               32-bit helper is exact and avoids the 64-bit pair MAC. */
             int32_t op1_tl_audio_x = op1_tl_level_eff[v]
-                ? p1_q15_mul32(p1_q15_mul32(op1_dcsrc_audio_x, op1_ampvel_cv_x[v]), p1_level_gain[op1_tl_level_eff[v]] >> 2)
+                ? p1_q15_mul32(p1_q15_mul32(op1_dcsrc_audio_x, op1_ampvel_cv_x[v]), op1_tl_gain[v] >> 2)
                 : 0;
             /* Self-feedback tap. The level is signed and block-derived from the base level
                plus the envelope and LFO offsets. A non-negative sum is the current path; a

@@ -52,12 +52,19 @@ static inline int32_t p1_spectral_clamp99(int32_t v)
     return v < 0 ? 0 : (v > 99 ? 99 : v);
 }
 
-/* The morph in the 0..99 panel scale. `position` is the absolute morph
- * envelope (or the knob when the envelope is off), and the LFO is already in
- * panel units because the lfo node's depth is the spec_lfo_depth parameter. */
-static inline int32_t p1_spectral_morph(int32_t position, int32_t lfo)
+/* The morph in hundredths of the 0..99 panel scale (0..9900). */
+static inline int32_t p1_spectral_clamp9900(int32_t v)
 {
-    return p1_spectral_clamp99(position + lfo);
+    return v < 0 ? 0 : (v > 9900 ? 9900 : v);
+}
+
+/* The morph in hundredths of a panel step. `position` is the absolute morph
+ * envelope (or the knob when the envelope is off) scaled by 100, and the LFO
+ * is already in those hundredths because the lfo node's depth is the
+ * spec_lfo_depth parameter. */
+static inline int32_t p1_spectral_morph(int32_t position100, int32_t lfo100)
+{
+    return p1_spectral_clamp9900(position100 + lfo100);
 }
 
 /* One spectrum, all seven mips, peak normalised to Q15. The levels are the
@@ -262,7 +269,8 @@ static inline int32_t p1_spectral_blend(int32_t a, int32_t b, int32_t weight)
     return (a * (32768 - weight) + b * weight) >> 15;
 }
 
-/* Read the a and b tables at the mip and blend them with the morph. */
+/* Read the a and b tables at the mip and blend them with the morph, which is
+ * in hundredths of a panel step (0..9900). */
 static inline int32_t p1_spectral_read(int16_t *bank, int part,
                                        uint32_t phase, uint32_t mip,
                                        int32_t morph)
@@ -292,5 +300,6 @@ static inline int32_t p1_spectral_read(int16_t *bank, int part,
         else
             bv = p1_spectral_blend(bv, sv, xw);
     }
-    return p1_spectral_blend(av, bv, p1_spectral_clamp99(morph) * 331);
+    return p1_spectral_blend(av, bv,
+                             p1_spectral_clamp9900(morph) * 331 / 100);
 }

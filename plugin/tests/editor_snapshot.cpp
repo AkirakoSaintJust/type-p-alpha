@@ -283,7 +283,7 @@ int main(int argc, char** argv)
             {"op1_phase_drift.p0", 35.0f},
             {"op1_phase_drift_rate.p0", 107374.0f},
             {"op1_phase_lfo_rate.p0", 44739.0f},
-            {"op1_phase_lfo_depth.p0", 22.0f},
+            {"op1_phase_lfo_depth.p0", 220.0f},
             {"op1_phase_lfo_wave.p0", 0.0f},
             {"op1_phase_lfo_mode.p0", 1.0f},
             {"op1_phase_lfo_rate_fade.p0", 20.0f},
