@@ -1,9 +1,0 @@
-{
-  "cmake.buildDirectory": "${workspaceFolder}/build-vscode",
-  "cmake.generator": "Ninja",
-  "cmake.configureOnOpen": true,
-  "cmake.saveBeforeBuild": true,
-  "editor.fontFamily": "'Fira Code', Consolas, 'Courier New', monospace",
-  "editor.fontSize": 12,
-  "editor.fontVariations": false
-}
