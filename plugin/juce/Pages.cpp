@@ -124,10 +124,11 @@ public:
 
     void tick()
     {
-        editor_.processor().readTapScope(8 + part_, scratch_.data(),
-                                         static_cast<int>(scratch_.size()));
+        const int available = editor_.processor().readTapScope(
+            8 + part_, scratch_.data(), static_cast<int>(scratch_.size()));
         scope_.setSamples(scratch_.data() + (scratch_.size() - 512), 512);
-        spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
+        spectro_.appendSamples(
+            scratch_.data() + (scratch_.size() - available), available);
         header_.tick();
         repaint();
     }

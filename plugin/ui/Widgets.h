@@ -218,6 +218,10 @@ public:
      * overrides this with the host rate. */
     void setSampleRate(double sampleRate);
     void setSamples(const float* samples, int count);
+    /* Append the newest audio to the rolling window. The FFT always sees a
+     * full window, which removes the frame-to-frame zero-padding flicker at
+     * low frequencies. */
+    void appendSamples(const float* samples, int count);
     void paint(juce::Graphics& g) override;
     void mouseMove(const juce::MouseEvent& event) override;
     void mouseExit(const juce::MouseEvent& event) override;
@@ -237,7 +241,10 @@ private:
     std::array<int, kBars> barLast_{};
     std::array<float, kBars> barHz_{};
     std::array<float, kBars> lastDb_{};
-    std::vector<float> samples_;
+    std::array<float, kBars> displayDb_{};
+    std::array<float, kWindow> history_{};
+    int historyPos_ = 0;
+    int historyCount_ = 0;
     double sampleRate_ = 96000.0;
     float windowSum_ = 1.0f;
     int hoverBar_ = -1;

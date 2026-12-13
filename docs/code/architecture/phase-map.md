@@ -105,12 +105,20 @@ below half a percent rounds to zero, so a complete wipe (flip 0, reorder 0, jump
 1, both rates 0) is a stable, empty random state. At 100% every unlocked span is
 flipped again on each event; the event is not a toggle.
 
-A reorder event chooses the same rounded count of distinct unlocked source
-spans. Each source picks a random distance from 1 to `jump` and swaps with the
-target at that distance; a target past the last active position reflects back.
-Locked targets are retried, so a locked span never moves and a span that cannot
-find an unlocked target keeps its position. `jump` is the maximum distance, not
-a fixed step. A jump of 1 therefore swaps neighbours.
+A reorder event starts from the natural order and chooses
+`N = max(2, ceil(reorder% * non_locked_spans))` unlocked positions, so a
+single percent still moves two spans. Their span values are rotated by one in
+position order; every selected position therefore holds a different span, and
+exactly `N` unlocked spans are out of order after the event. The next event
+rebuilds from the natural order again, so the knob is the count at any time
+rather than a running accumulation. The selection starts at a random unlocked
+position and prefers positions within `jump`, so `jump` still bounds how local
+the reorder is. Locked spans are never selected and stay in place.
+
+Switching `random_on` from on to off clears the flip flags and returns the
+spans to their natural order in the same block. The drift slopes, the segment
+geometry and the breakpoint are part of the base map and stay as they are; the
+drift clock keeps running.
 
 The shape and random wipes are separate. The shape wipe resets the breakpoint,
 segment count and drift; the random wipe resets flip and reorder to 0, jump to

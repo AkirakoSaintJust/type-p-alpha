@@ -18953,6 +18953,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             #define P1_PM_ACTIVE 2412u
             #define P1_PM_LASTWAVE 2413u
             #define P1_PM_LASTON 2414u
+            #define P1_PM_LASTRANDOM 2415u
             /* The direct read table. Mode 0 keeps the F and segment tables. Mode 1 is the
                exact 4096-entry table, 2 the 512 step, 3 the 512 linear, 4 the 1024
                linear, 5 the 256 step and 6 the 256 linear. The table is 16-bit and sits
@@ -19260,6 +19261,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 uint32_t m = (uint32_t)op4_phase_segments[voice_part[v]];
                 if (m < 1u) m = 1u;
                 if (m > 32u) m = 32u;
+                uint32_t random_on = (uint32_t)op4_phase_random_on[voice_part[v]];
                 uint32_t wave = (uint32_t)op4_osc_waveform[part];
                 if (wave > 14u) wave = 0u;
                 int32_t morph = (int32_t)op4_morphbase_out_x[v];
@@ -19284,6 +19286,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         pm[P1_PM_DACC] = 0u;
                         pm[P1_PM_FACC] = 0u;
                         pm[P1_PM_RACC] = 0u;
+                        pm[P1_PM_LASTRANDOM] = random_on;
                         pm[P1_PM_LASTWAVE] = 0xFFFFFFFFu;
                     }
                     uint32_t mask_changed = (pm[P1_PM_MASKID] != maskid);
@@ -19414,6 +19417,21 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (m < 1u) m = 1u;
                         if (m > 32u) m = 32u;
                     }
+                    if (pm[P1_PM_LASTRANDOM] != random_on) {
+                        pm[P1_PM_LASTRANDOM] = random_on;
+                        if (!random_on) {
+                            /* Switching random off returns the spans to their natural
+                             * order and clears the flip flags. The drift slopes, the
+                             * segment geometry and the breakpoint are part of the base
+                             * map and are left alone. */
+                            for (uint32_t k = 0u; k < m; k++) {
+                                pm[P1_PM_ORDER + k] = k + 1u;
+                                pm[P1_PM_NFLIP + k] = 0u;
+                            }
+                            P1_PHASE_MAP_LAYOUT(pm, m);
+                            table_dirty = 1;
+                        }
+                    }
                     int32_t mod = (int32_t)op4_phase_mod_cv_x[v];
                     if (mod < -2000) mod = -2000;
                     if (mod > 2000) mod = 2000;
@@ -19486,7 +19504,6 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t flip = (uint32_t)op4_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
-                    uint32_t random_on = (uint32_t)op4_phase_random_on[voice_part[v]];
                     old = pm[P1_PM_FACC];
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op4_phase_flip_sync[voice_part[v]]
@@ -19525,49 +19542,73 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                 p1_division_q16[op4_phase_reorder_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op4_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
-                        uint32_t signs = pm[P1_PM_LOCK];
+                        uint32_t locks = pm[P1_PM_LOCK];
                         uint32_t cand[32];
                         uint32_t nc = 0u;
                         for (uint32_t k = 0u; k < m; k++)
-                            if (!(signs & (1u << k)))
+                            if (!(locks & (1u << k)))
                                 cand[nc++] = k;
-                        for (uint32_t z = nc; z > 1u; z--) {
-                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
-                            uint32_t tmp = cand[z - 1u];
-                            cand[z - 1u] = cand[r];
-                            cand[r] = tmp;
-                        }
                         uint32_t n = nc ? (reorder * nc + 99u) / 100u : 0u;
+                        if (n == 1u && nc > 1u) n = 2u;
                         if (n > nc) n = nc;
-                        uint32_t maxd = (uint32_t)op4_phase_jump[voice_part[v]];
-                        if (maxd < 1u) maxd = 1u;
-                        if (maxd > 32u) maxd = 32u;
-                        if (maxd >= m) maxd = m - 1u;
-                        for (uint32_t z = 0u; z < n; z++) {
-                            uint32_t i = cand[z];
-                            uint32_t j = i;
-                            int placed = 0;
-                            for (uint32_t attempt = 0u; attempt < 8u; attempt++) {
-                                uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
-                                j = i + d;
-                                if (j >= m) j = 2u * (m - 1u) - j;
-                                uint32_t oi = pm[P1_PM_ORDER + i];
-                                uint32_t oj = pm[P1_PM_ORDER + j];
-                                if (oi < 1u || oi > m) oi = 1u;
-                                if (oj < 1u || oj > m) oj = 1u;
-                                if ((signs & (1u << (oi - 1u))) ||
-                                    (signs & (1u << (oj - 1u))))
-                                    continue;
-                                placed = 1;
-                                break;
+                        if (n > 0u) {
+                            /* Start from the natural order; flip is a separate clock and
+                             * keeps its own span flags. Pick the n positions with a short
+                             * random walk bounded by `jump`, sort them, then rotate their
+                             * span values by one. Every selected position holds a
+                             * different span, so exactly n spans are out of order. */
+                            for (uint32_t k = 0u; k < m; k++)
+                                pm[P1_PM_ORDER + k] = k + 1u;
+                            uint32_t maxd = (uint32_t)op4_phase_jump[voice_part[v]];
+                            if (maxd < 1u) maxd = 1u;
+                            if (maxd > 32u) maxd = 32u;
+                            uint32_t sel[32];
+                            uint32_t used[32];
+                            for (uint32_t k = 0u; k < nc; k++) used[k] = 0u;
+                            uint32_t pick = P1_PHASE_MAP_NEXT(pm) % nc;
+                            sel[0] = cand[pick];
+                            used[pick] = 1u;
+                            for (uint32_t z = 1u; z < n; z++) {
+                                int found = -1;
+                                for (uint32_t attempt = 0u; attempt < 16u; attempt++) {
+                                    uint32_t r = P1_PHASE_MAP_NEXT(pm) % nc;
+                                    if (used[r]) continue;
+                                    uint32_t a = cand[r];
+                                    uint32_t b = sel[z - 1u];
+                                    uint32_t d = a > b ? a - b : b - a;
+                                    if (d > m / 2u) d = m - d;
+                                    if (d <= maxd) {
+                                        found = (int)r;
+                                        break;
+                                    }
+                                }
+                                if (found < 0) {
+                                    for (uint32_t r = 0u; r < nc; r++)
+                                        if (!used[r]) {
+                                            found = (int)r;
+                                            break;
+                                        }
+                                }
+                                if (found < 0) break;
+                                sel[z] = cand[(uint32_t)found];
+                                used[(uint32_t)found] = 1u;
                             }
-                            if (placed) {
-                                uint32_t t = pm[P1_PM_ORDER + i];
-                                pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
-                                pm[P1_PM_ORDER + j] = t;
-                                P1_PHASE_MAP_LAYOUT(pm, m);
-                                table_dirty = 1;
+                            for (uint32_t z = 1u; z < n; z++) {
+                                uint32_t v = sel[z];
+                                uint32_t w = z;
+                                while (w > 0u && sel[w - 1u] > v) {
+                                    sel[w] = sel[w - 1u];
+                                    w--;
+                                }
+                                sel[w] = v;
                             }
+                            uint32_t first = pm[P1_PM_ORDER + sel[0]];
+                            for (uint32_t z = 0u; z + 1u < n; z++)
+                                pm[P1_PM_ORDER + sel[z]] =
+                                    pm[P1_PM_ORDER + sel[z + 1u]];
+                            pm[P1_PM_ORDER + sel[n - 1u]] = first;
+                            P1_PHASE_MAP_LAYOUT(pm, m);
+                            table_dirty = 1;
                         }
                     }
                     if (table_dirty)
@@ -19802,6 +19843,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             #define P1_PM_ACTIVE 2412u
             #define P1_PM_LASTWAVE 2413u
             #define P1_PM_LASTON 2414u
+            #define P1_PM_LASTRANDOM 2415u
             /* The direct read table. Mode 0 keeps the F and segment tables. Mode 1 is the
                exact 4096-entry table, 2 the 512 step, 3 the 512 linear, 4 the 1024
                linear, 5 the 256 step and 6 the 256 linear. The table is 16-bit and sits
@@ -20109,6 +20151,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 uint32_t m = (uint32_t)op3_phase_segments[voice_part[v]];
                 if (m < 1u) m = 1u;
                 if (m > 32u) m = 32u;
+                uint32_t random_on = (uint32_t)op3_phase_random_on[voice_part[v]];
                 uint32_t wave = (uint32_t)op3_osc_waveform[part];
                 if (wave > 14u) wave = 0u;
                 int32_t morph = (int32_t)op3_morphbase_out_x[v];
@@ -20133,6 +20176,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         pm[P1_PM_DACC] = 0u;
                         pm[P1_PM_FACC] = 0u;
                         pm[P1_PM_RACC] = 0u;
+                        pm[P1_PM_LASTRANDOM] = random_on;
                         pm[P1_PM_LASTWAVE] = 0xFFFFFFFFu;
                     }
                     uint32_t mask_changed = (pm[P1_PM_MASKID] != maskid);
@@ -20263,6 +20307,21 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (m < 1u) m = 1u;
                         if (m > 32u) m = 32u;
                     }
+                    if (pm[P1_PM_LASTRANDOM] != random_on) {
+                        pm[P1_PM_LASTRANDOM] = random_on;
+                        if (!random_on) {
+                            /* Switching random off returns the spans to their natural
+                             * order and clears the flip flags. The drift slopes, the
+                             * segment geometry and the breakpoint are part of the base
+                             * map and are left alone. */
+                            for (uint32_t k = 0u; k < m; k++) {
+                                pm[P1_PM_ORDER + k] = k + 1u;
+                                pm[P1_PM_NFLIP + k] = 0u;
+                            }
+                            P1_PHASE_MAP_LAYOUT(pm, m);
+                            table_dirty = 1;
+                        }
+                    }
                     int32_t mod = (int32_t)op3_phase_mod_cv_x[v];
                     if (mod < -2000) mod = -2000;
                     if (mod > 2000) mod = 2000;
@@ -20335,7 +20394,6 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t flip = (uint32_t)op3_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
-                    uint32_t random_on = (uint32_t)op3_phase_random_on[voice_part[v]];
                     old = pm[P1_PM_FACC];
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op3_phase_flip_sync[voice_part[v]]
@@ -20374,49 +20432,73 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                 p1_division_q16[op3_phase_reorder_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op3_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
-                        uint32_t signs = pm[P1_PM_LOCK];
+                        uint32_t locks = pm[P1_PM_LOCK];
                         uint32_t cand[32];
                         uint32_t nc = 0u;
                         for (uint32_t k = 0u; k < m; k++)
-                            if (!(signs & (1u << k)))
+                            if (!(locks & (1u << k)))
                                 cand[nc++] = k;
-                        for (uint32_t z = nc; z > 1u; z--) {
-                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
-                            uint32_t tmp = cand[z - 1u];
-                            cand[z - 1u] = cand[r];
-                            cand[r] = tmp;
-                        }
                         uint32_t n = nc ? (reorder * nc + 99u) / 100u : 0u;
+                        if (n == 1u && nc > 1u) n = 2u;
                         if (n > nc) n = nc;
-                        uint32_t maxd = (uint32_t)op3_phase_jump[voice_part[v]];
-                        if (maxd < 1u) maxd = 1u;
-                        if (maxd > 32u) maxd = 32u;
-                        if (maxd >= m) maxd = m - 1u;
-                        for (uint32_t z = 0u; z < n; z++) {
-                            uint32_t i = cand[z];
-                            uint32_t j = i;
-                            int placed = 0;
-                            for (uint32_t attempt = 0u; attempt < 8u; attempt++) {
-                                uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
-                                j = i + d;
-                                if (j >= m) j = 2u * (m - 1u) - j;
-                                uint32_t oi = pm[P1_PM_ORDER + i];
-                                uint32_t oj = pm[P1_PM_ORDER + j];
-                                if (oi < 1u || oi > m) oi = 1u;
-                                if (oj < 1u || oj > m) oj = 1u;
-                                if ((signs & (1u << (oi - 1u))) ||
-                                    (signs & (1u << (oj - 1u))))
-                                    continue;
-                                placed = 1;
-                                break;
+                        if (n > 0u) {
+                            /* Start from the natural order; flip is a separate clock and
+                             * keeps its own span flags. Pick the n positions with a short
+                             * random walk bounded by `jump`, sort them, then rotate their
+                             * span values by one. Every selected position holds a
+                             * different span, so exactly n spans are out of order. */
+                            for (uint32_t k = 0u; k < m; k++)
+                                pm[P1_PM_ORDER + k] = k + 1u;
+                            uint32_t maxd = (uint32_t)op3_phase_jump[voice_part[v]];
+                            if (maxd < 1u) maxd = 1u;
+                            if (maxd > 32u) maxd = 32u;
+                            uint32_t sel[32];
+                            uint32_t used[32];
+                            for (uint32_t k = 0u; k < nc; k++) used[k] = 0u;
+                            uint32_t pick = P1_PHASE_MAP_NEXT(pm) % nc;
+                            sel[0] = cand[pick];
+                            used[pick] = 1u;
+                            for (uint32_t z = 1u; z < n; z++) {
+                                int found = -1;
+                                for (uint32_t attempt = 0u; attempt < 16u; attempt++) {
+                                    uint32_t r = P1_PHASE_MAP_NEXT(pm) % nc;
+                                    if (used[r]) continue;
+                                    uint32_t a = cand[r];
+                                    uint32_t b = sel[z - 1u];
+                                    uint32_t d = a > b ? a - b : b - a;
+                                    if (d > m / 2u) d = m - d;
+                                    if (d <= maxd) {
+                                        found = (int)r;
+                                        break;
+                                    }
+                                }
+                                if (found < 0) {
+                                    for (uint32_t r = 0u; r < nc; r++)
+                                        if (!used[r]) {
+                                            found = (int)r;
+                                            break;
+                                        }
+                                }
+                                if (found < 0) break;
+                                sel[z] = cand[(uint32_t)found];
+                                used[(uint32_t)found] = 1u;
                             }
-                            if (placed) {
-                                uint32_t t = pm[P1_PM_ORDER + i];
-                                pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
-                                pm[P1_PM_ORDER + j] = t;
-                                P1_PHASE_MAP_LAYOUT(pm, m);
-                                table_dirty = 1;
+                            for (uint32_t z = 1u; z < n; z++) {
+                                uint32_t v = sel[z];
+                                uint32_t w = z;
+                                while (w > 0u && sel[w - 1u] > v) {
+                                    sel[w] = sel[w - 1u];
+                                    w--;
+                                }
+                                sel[w] = v;
                             }
+                            uint32_t first = pm[P1_PM_ORDER + sel[0]];
+                            for (uint32_t z = 0u; z + 1u < n; z++)
+                                pm[P1_PM_ORDER + sel[z]] =
+                                    pm[P1_PM_ORDER + sel[z + 1u]];
+                            pm[P1_PM_ORDER + sel[n - 1u]] = first;
+                            P1_PHASE_MAP_LAYOUT(pm, m);
+                            table_dirty = 1;
                         }
                     }
                     if (table_dirty)
@@ -20651,6 +20733,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             #define P1_PM_ACTIVE 2412u
             #define P1_PM_LASTWAVE 2413u
             #define P1_PM_LASTON 2414u
+            #define P1_PM_LASTRANDOM 2415u
             /* The direct read table. Mode 0 keeps the F and segment tables. Mode 1 is the
                exact 4096-entry table, 2 the 512 step, 3 the 512 linear, 4 the 1024
                linear, 5 the 256 step and 6 the 256 linear. The table is 16-bit and sits
@@ -20958,6 +21041,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 uint32_t m = (uint32_t)op2_phase_segments[voice_part[v]];
                 if (m < 1u) m = 1u;
                 if (m > 32u) m = 32u;
+                uint32_t random_on = (uint32_t)op2_phase_random_on[voice_part[v]];
                 uint32_t wave = (uint32_t)op2_osc_waveform[part];
                 if (wave > 14u) wave = 0u;
                 int32_t morph = (int32_t)op2_morphbase_out_x[v];
@@ -20982,6 +21066,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         pm[P1_PM_DACC] = 0u;
                         pm[P1_PM_FACC] = 0u;
                         pm[P1_PM_RACC] = 0u;
+                        pm[P1_PM_LASTRANDOM] = random_on;
                         pm[P1_PM_LASTWAVE] = 0xFFFFFFFFu;
                     }
                     uint32_t mask_changed = (pm[P1_PM_MASKID] != maskid);
@@ -21112,6 +21197,21 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (m < 1u) m = 1u;
                         if (m > 32u) m = 32u;
                     }
+                    if (pm[P1_PM_LASTRANDOM] != random_on) {
+                        pm[P1_PM_LASTRANDOM] = random_on;
+                        if (!random_on) {
+                            /* Switching random off returns the spans to their natural
+                             * order and clears the flip flags. The drift slopes, the
+                             * segment geometry and the breakpoint are part of the base
+                             * map and are left alone. */
+                            for (uint32_t k = 0u; k < m; k++) {
+                                pm[P1_PM_ORDER + k] = k + 1u;
+                                pm[P1_PM_NFLIP + k] = 0u;
+                            }
+                            P1_PHASE_MAP_LAYOUT(pm, m);
+                            table_dirty = 1;
+                        }
+                    }
                     int32_t mod = (int32_t)op2_phase_mod_cv_x[v];
                     if (mod < -2000) mod = -2000;
                     if (mod > 2000) mod = 2000;
@@ -21184,7 +21284,6 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t flip = (uint32_t)op2_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
-                    uint32_t random_on = (uint32_t)op2_phase_random_on[voice_part[v]];
                     old = pm[P1_PM_FACC];
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op2_phase_flip_sync[voice_part[v]]
@@ -21223,49 +21322,73 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                 p1_division_q16[op2_phase_reorder_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op2_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
-                        uint32_t signs = pm[P1_PM_LOCK];
+                        uint32_t locks = pm[P1_PM_LOCK];
                         uint32_t cand[32];
                         uint32_t nc = 0u;
                         for (uint32_t k = 0u; k < m; k++)
-                            if (!(signs & (1u << k)))
+                            if (!(locks & (1u << k)))
                                 cand[nc++] = k;
-                        for (uint32_t z = nc; z > 1u; z--) {
-                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
-                            uint32_t tmp = cand[z - 1u];
-                            cand[z - 1u] = cand[r];
-                            cand[r] = tmp;
-                        }
                         uint32_t n = nc ? (reorder * nc + 99u) / 100u : 0u;
+                        if (n == 1u && nc > 1u) n = 2u;
                         if (n > nc) n = nc;
-                        uint32_t maxd = (uint32_t)op2_phase_jump[voice_part[v]];
-                        if (maxd < 1u) maxd = 1u;
-                        if (maxd > 32u) maxd = 32u;
-                        if (maxd >= m) maxd = m - 1u;
-                        for (uint32_t z = 0u; z < n; z++) {
-                            uint32_t i = cand[z];
-                            uint32_t j = i;
-                            int placed = 0;
-                            for (uint32_t attempt = 0u; attempt < 8u; attempt++) {
-                                uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
-                                j = i + d;
-                                if (j >= m) j = 2u * (m - 1u) - j;
-                                uint32_t oi = pm[P1_PM_ORDER + i];
-                                uint32_t oj = pm[P1_PM_ORDER + j];
-                                if (oi < 1u || oi > m) oi = 1u;
-                                if (oj < 1u || oj > m) oj = 1u;
-                                if ((signs & (1u << (oi - 1u))) ||
-                                    (signs & (1u << (oj - 1u))))
-                                    continue;
-                                placed = 1;
-                                break;
+                        if (n > 0u) {
+                            /* Start from the natural order; flip is a separate clock and
+                             * keeps its own span flags. Pick the n positions with a short
+                             * random walk bounded by `jump`, sort them, then rotate their
+                             * span values by one. Every selected position holds a
+                             * different span, so exactly n spans are out of order. */
+                            for (uint32_t k = 0u; k < m; k++)
+                                pm[P1_PM_ORDER + k] = k + 1u;
+                            uint32_t maxd = (uint32_t)op2_phase_jump[voice_part[v]];
+                            if (maxd < 1u) maxd = 1u;
+                            if (maxd > 32u) maxd = 32u;
+                            uint32_t sel[32];
+                            uint32_t used[32];
+                            for (uint32_t k = 0u; k < nc; k++) used[k] = 0u;
+                            uint32_t pick = P1_PHASE_MAP_NEXT(pm) % nc;
+                            sel[0] = cand[pick];
+                            used[pick] = 1u;
+                            for (uint32_t z = 1u; z < n; z++) {
+                                int found = -1;
+                                for (uint32_t attempt = 0u; attempt < 16u; attempt++) {
+                                    uint32_t r = P1_PHASE_MAP_NEXT(pm) % nc;
+                                    if (used[r]) continue;
+                                    uint32_t a = cand[r];
+                                    uint32_t b = sel[z - 1u];
+                                    uint32_t d = a > b ? a - b : b - a;
+                                    if (d > m / 2u) d = m - d;
+                                    if (d <= maxd) {
+                                        found = (int)r;
+                                        break;
+                                    }
+                                }
+                                if (found < 0) {
+                                    for (uint32_t r = 0u; r < nc; r++)
+                                        if (!used[r]) {
+                                            found = (int)r;
+                                            break;
+                                        }
+                                }
+                                if (found < 0) break;
+                                sel[z] = cand[(uint32_t)found];
+                                used[(uint32_t)found] = 1u;
                             }
-                            if (placed) {
-                                uint32_t t = pm[P1_PM_ORDER + i];
-                                pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
-                                pm[P1_PM_ORDER + j] = t;
-                                P1_PHASE_MAP_LAYOUT(pm, m);
-                                table_dirty = 1;
+                            for (uint32_t z = 1u; z < n; z++) {
+                                uint32_t v = sel[z];
+                                uint32_t w = z;
+                                while (w > 0u && sel[w - 1u] > v) {
+                                    sel[w] = sel[w - 1u];
+                                    w--;
+                                }
+                                sel[w] = v;
                             }
+                            uint32_t first = pm[P1_PM_ORDER + sel[0]];
+                            for (uint32_t z = 0u; z + 1u < n; z++)
+                                pm[P1_PM_ORDER + sel[z]] =
+                                    pm[P1_PM_ORDER + sel[z + 1u]];
+                            pm[P1_PM_ORDER + sel[n - 1u]] = first;
+                            P1_PHASE_MAP_LAYOUT(pm, m);
+                            table_dirty = 1;
                         }
                     }
                     if (table_dirty)
@@ -21500,6 +21623,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
             #define P1_PM_ACTIVE 2412u
             #define P1_PM_LASTWAVE 2413u
             #define P1_PM_LASTON 2414u
+            #define P1_PM_LASTRANDOM 2415u
             /* The direct read table. Mode 0 keeps the F and segment tables. Mode 1 is the
                exact 4096-entry table, 2 the 512 step, 3 the 512 linear, 4 the 1024
                linear, 5 the 256 step and 6 the 256 linear. The table is 16-bit and sits
@@ -21807,6 +21931,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                 uint32_t m = (uint32_t)op1_phase_segments[voice_part[v]];
                 if (m < 1u) m = 1u;
                 if (m > 32u) m = 32u;
+                uint32_t random_on = (uint32_t)op1_phase_random_on[voice_part[v]];
                 uint32_t wave = (uint32_t)op1_osc_waveform[part];
                 if (wave > 14u) wave = 0u;
                 int32_t morph = (int32_t)op1_morphbase_out_x[v];
@@ -21831,6 +21956,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         pm[P1_PM_DACC] = 0u;
                         pm[P1_PM_FACC] = 0u;
                         pm[P1_PM_RACC] = 0u;
+                        pm[P1_PM_LASTRANDOM] = random_on;
                         pm[P1_PM_LASTWAVE] = 0xFFFFFFFFu;
                     }
                     uint32_t mask_changed = (pm[P1_PM_MASKID] != maskid);
@@ -21961,6 +22087,21 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                         if (m < 1u) m = 1u;
                         if (m > 32u) m = 32u;
                     }
+                    if (pm[P1_PM_LASTRANDOM] != random_on) {
+                        pm[P1_PM_LASTRANDOM] = random_on;
+                        if (!random_on) {
+                            /* Switching random off returns the spans to their natural
+                             * order and clears the flip flags. The drift slopes, the
+                             * segment geometry and the breakpoint are part of the base
+                             * map and are left alone. */
+                            for (uint32_t k = 0u; k < m; k++) {
+                                pm[P1_PM_ORDER + k] = k + 1u;
+                                pm[P1_PM_NFLIP + k] = 0u;
+                            }
+                            P1_PHASE_MAP_LAYOUT(pm, m);
+                            table_dirty = 1;
+                        }
+                    }
                     int32_t mod = (int32_t)op1_phase_mod_cv_x[v];
                     if (mod < -2000) mod = -2000;
                     if (mod > 2000) mod = 2000;
@@ -22033,7 +22174,6 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                     }
                     uint32_t flip = (uint32_t)op1_phase_flip[voice_part[v]];
                     if (flip > 100u) flip = 100u;
-                    uint32_t random_on = (uint32_t)op1_phase_random_on[voice_part[v]];
                     old = pm[P1_PM_FACC];
                     pm[P1_PM_FACC] = old + (uint32_t)(
                         (op1_phase_flip_sync[voice_part[v]]
@@ -22072,49 +22212,73 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
                                 p1_division_q16[op1_phase_reorder_division[voice_part[v]]]) / 5760000u
                             : (uint64_t)(uint32_t)op1_phase_reorder_rate[voice_part[v]]) * CONTROL_BLOCK);
                     if (random_on && m > 1u && pm[P1_PM_RACC] < old) {
-                        uint32_t signs = pm[P1_PM_LOCK];
+                        uint32_t locks = pm[P1_PM_LOCK];
                         uint32_t cand[32];
                         uint32_t nc = 0u;
                         for (uint32_t k = 0u; k < m; k++)
-                            if (!(signs & (1u << k)))
+                            if (!(locks & (1u << k)))
                                 cand[nc++] = k;
-                        for (uint32_t z = nc; z > 1u; z--) {
-                            uint32_t r = P1_PHASE_MAP_NEXT(pm) % z;
-                            uint32_t tmp = cand[z - 1u];
-                            cand[z - 1u] = cand[r];
-                            cand[r] = tmp;
-                        }
                         uint32_t n = nc ? (reorder * nc + 99u) / 100u : 0u;
+                        if (n == 1u && nc > 1u) n = 2u;
                         if (n > nc) n = nc;
-                        uint32_t maxd = (uint32_t)op1_phase_jump[voice_part[v]];
-                        if (maxd < 1u) maxd = 1u;
-                        if (maxd > 32u) maxd = 32u;
-                        if (maxd >= m) maxd = m - 1u;
-                        for (uint32_t z = 0u; z < n; z++) {
-                            uint32_t i = cand[z];
-                            uint32_t j = i;
-                            int placed = 0;
-                            for (uint32_t attempt = 0u; attempt < 8u; attempt++) {
-                                uint32_t d = 1u + P1_PHASE_MAP_NEXT(pm) % maxd;
-                                j = i + d;
-                                if (j >= m) j = 2u * (m - 1u) - j;
-                                uint32_t oi = pm[P1_PM_ORDER + i];
-                                uint32_t oj = pm[P1_PM_ORDER + j];
-                                if (oi < 1u || oi > m) oi = 1u;
-                                if (oj < 1u || oj > m) oj = 1u;
-                                if ((signs & (1u << (oi - 1u))) ||
-                                    (signs & (1u << (oj - 1u))))
-                                    continue;
-                                placed = 1;
-                                break;
+                        if (n > 0u) {
+                            /* Start from the natural order; flip is a separate clock and
+                             * keeps its own span flags. Pick the n positions with a short
+                             * random walk bounded by `jump`, sort them, then rotate their
+                             * span values by one. Every selected position holds a
+                             * different span, so exactly n spans are out of order. */
+                            for (uint32_t k = 0u; k < m; k++)
+                                pm[P1_PM_ORDER + k] = k + 1u;
+                            uint32_t maxd = (uint32_t)op1_phase_jump[voice_part[v]];
+                            if (maxd < 1u) maxd = 1u;
+                            if (maxd > 32u) maxd = 32u;
+                            uint32_t sel[32];
+                            uint32_t used[32];
+                            for (uint32_t k = 0u; k < nc; k++) used[k] = 0u;
+                            uint32_t pick = P1_PHASE_MAP_NEXT(pm) % nc;
+                            sel[0] = cand[pick];
+                            used[pick] = 1u;
+                            for (uint32_t z = 1u; z < n; z++) {
+                                int found = -1;
+                                for (uint32_t attempt = 0u; attempt < 16u; attempt++) {
+                                    uint32_t r = P1_PHASE_MAP_NEXT(pm) % nc;
+                                    if (used[r]) continue;
+                                    uint32_t a = cand[r];
+                                    uint32_t b = sel[z - 1u];
+                                    uint32_t d = a > b ? a - b : b - a;
+                                    if (d > m / 2u) d = m - d;
+                                    if (d <= maxd) {
+                                        found = (int)r;
+                                        break;
+                                    }
+                                }
+                                if (found < 0) {
+                                    for (uint32_t r = 0u; r < nc; r++)
+                                        if (!used[r]) {
+                                            found = (int)r;
+                                            break;
+                                        }
+                                }
+                                if (found < 0) break;
+                                sel[z] = cand[(uint32_t)found];
+                                used[(uint32_t)found] = 1u;
                             }
-                            if (placed) {
-                                uint32_t t = pm[P1_PM_ORDER + i];
-                                pm[P1_PM_ORDER + i] = pm[P1_PM_ORDER + j];
-                                pm[P1_PM_ORDER + j] = t;
-                                P1_PHASE_MAP_LAYOUT(pm, m);
-                                table_dirty = 1;
+                            for (uint32_t z = 1u; z < n; z++) {
+                                uint32_t v = sel[z];
+                                uint32_t w = z;
+                                while (w > 0u && sel[w - 1u] > v) {
+                                    sel[w] = sel[w - 1u];
+                                    w--;
+                                }
+                                sel[w] = v;
                             }
+                            uint32_t first = pm[P1_PM_ORDER + sel[0]];
+                            for (uint32_t z = 0u; z + 1u < n; z++)
+                                pm[P1_PM_ORDER + sel[z]] =
+                                    pm[P1_PM_ORDER + sel[z + 1u]];
+                            pm[P1_PM_ORDER + sel[n - 1u]] = first;
+                            P1_PHASE_MAP_LAYOUT(pm, m);
+                            table_dirty = 1;
                         }
                     }
                     if (table_dirty)

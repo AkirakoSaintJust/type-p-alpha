@@ -30,7 +30,7 @@ class ScopeRing {
 public:
     ScopeRing();
     void push(const float* data, int count);
-    void read(float* destination, int count);
+    int read(float* destination, int count);
 
 private:
     static constexpr int kCapacity = 2048;
@@ -112,9 +112,10 @@ public:
      * by a queued program change. */
     bool loadMultiSlot(int slot);
 
-    void readOutputScope(float* destination, int count);
-    void readTapScope(int channel, float* destination, int count);
-    /* The live morph for an operator and part, 0 to 1, or -1 when the operator
+    /* Return the number of valid samples; the tail of the buffer is the newest
+     * audio and the head is zero when fewer than `count` samples were ready. */
+    int readOutputScope(float* destination, int count);
+    int readTapScope(int channel, float* destination, int count);    /* The live morph for an operator and part, 0 to 1, or -1 when the operator
      * has not read the bank since the reset. */
     double specMorph(int op, int part) const;
     bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const;

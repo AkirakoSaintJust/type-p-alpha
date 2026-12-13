@@ -40,17 +40,17 @@ field index in `state-fields.md`.
 | `ChunkNoteSet` | class | `plugin/juce/ChunkNoteSet.h:12` | 3 | Tracks the notes that started in the current control chunk, by MIDI channel and pitch, so a release in the same chunk waits for the chunk to render. Two channels can hold the same pitch without deferring each other's releases. |
 | `ModeButton` | class | `plugin/juce/Pages.cpp:15` | 1 |  |
 | `PartCard` | class | `plugin/juce/Pages.cpp:50` | 10 |  |
-| `VoiceMode` | class | `plugin/juce/Pages.cpp:148` | 7 |  |
-| `PatchPage` | class | `plugin/juce/Pages.cpp:234` | 2 |  |
+| `VoiceMode` | class | `plugin/juce/Pages.cpp:149` | 7 |  |
+| `PatchPage` | class | `plugin/juce/Pages.cpp:235` | 2 |  |
 | `InlineMuteSwitch` | class | `plugin/juce/Pages.h:55` | 2 |  |
 | `CardHeader` | class | `plugin/juce/Pages.h:96` | 7 |  |
 | `OscillatorCard` | class | `plugin/juce/Pages.h:154` | 12 |  |
 | `OperatorTop` | class | `plugin/juce/Pages.h:264` | 9 | The operator heading, scope, spectrogram and full oscillator card shared by the phase, phase-envelope, phase-LFO, sync and LFO pages. |
-| `OscillatorStrip` | class | `plugin/juce/Pages.h:341` | 11 |  |
-| `OscillatorMiniCard` | class | `plugin/juce/Pages.h:433` | 1 | The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab. |
-| `AmplitudeEnvelopeCard` | class | `plugin/juce/Pages.h:462` | 3 |  |
-| `FeedbackEnvelopeCard` | class | `plugin/juce/Pages.h:535` | 5 |  |
-| `LfoCard` | class | `plugin/juce/Pages.h:622` | 13 |  |
+| `OscillatorStrip` | class | `plugin/juce/Pages.h:343` | 11 |  |
+| `OscillatorMiniCard` | class | `plugin/juce/Pages.h:435` | 1 | The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab. |
+| `AmplitudeEnvelopeCard` | class | `plugin/juce/Pages.h:464` | 3 |  |
+| `FeedbackEnvelopeCard` | class | `plugin/juce/Pages.h:537` | 5 |  |
+| `LfoCard` | class | `plugin/juce/Pages.h:624` | 13 |  |
 | `FilterCard` | class | `plugin/juce/PagesFxMod.cpp:12` | 5 |  |
 | `FilterEnvelopeCard` | class | `plugin/juce/PagesFxMod.cpp:63` | 7 |  |
 | `PitchLfoCard` | class | `plugin/juce/PagesFxMod.cpp:144` | 12 |  |
@@ -65,9 +65,9 @@ field index in `state-fields.md`.
 | `MacroCard` | class | `plugin/juce/PagesMacros.cpp:162` | 13 |  |
 | `MacrosPage` | class | `plugin/juce/PagesMacros.cpp:295` | 2 |  |
 | `OpColumn` | class | `plugin/juce/PagesOperators.cpp:20` | 10 |  |
-| `OpLfoColumn` | class | `plugin/juce/PagesOperators.cpp:103` | 6 |  |
-| `OperatorsPage` | class | `plugin/juce/PagesOperators.cpp:171` | 2 |  |
-| `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:204` | 2 |  |
+| `OpLfoColumn` | class | `plugin/juce/PagesOperators.cpp:105` | 6 |  |
+| `OperatorsPage` | class | `plugin/juce/PagesOperators.cpp:173` | 2 |  |
+| `OperatorLfosPage` | class | `plugin/juce/PagesOperators.cpp:206` | 2 |  |
 | `PhaseMapView` | class | `plugin/juce/PagesPhase.cpp:60` | 6 | The static parameter preview is the fallback until the part's map has been seeded. Once the engine publishes one, the same plot uses the real composed geometry and the newest voice's mapped phase. |
 | `PhaseShapeCard` | class | `plugin/juce/PagesPhase.cpp:241` | 8 |  |
 | `PhaseRandomCard` | class | `plugin/juce/PagesPhase.cpp:320` | 11 |  |
@@ -85,10 +85,10 @@ field index in `state-fields.md`.
 | `AuditionButton` | class | `plugin/juce/PagesSpectral.cpp:282` | 3 |  |
 | `MorphEnvelopeCard` | class | `plugin/juce/PagesSpectral.cpp:323` | 5 |  |
 | `SpectrumRow` | class | `plugin/juce/PagesSpectral.cpp:411` | 27 |  |
-| `SpectraOperatorCard` | class | `plugin/juce/PagesSpectral.cpp:900` | 8 |  |
-| `SpectraModColumn` | class | `plugin/juce/PagesSpectral.cpp:974` | 8 |  |
-| `OperatorSpectraPage` | class | `plugin/juce/PagesSpectral.cpp:1070` | 4 |  |
-| `OperatorSpectraModPage` | class | `plugin/juce/PagesSpectral.cpp:1124` | 2 |  |
+| `SpectraOperatorCard` | class | `plugin/juce/PagesSpectral.cpp:905` | 8 |  |
+| `SpectraModColumn` | class | `plugin/juce/PagesSpectral.cpp:980` | 8 |  |
+| `OperatorSpectraPage` | class | `plugin/juce/PagesSpectral.cpp:1076` | 4 |  |
+| `OperatorSpectraModPage` | class | `plugin/juce/PagesSpectral.cpp:1130` | 2 |  |
 | `PatchButton` | class | `plugin/juce/PluginEditor.cpp:17` | 0 |  |
 | `SegmentButton` | class | `plugin/juce/PluginEditor.cpp:38` | 1 |  |
 | `PartChoiceButton` | class | `plugin/juce/PluginEditor.cpp:72` | 1 |  |
@@ -109,12 +109,12 @@ field index in `state-fields.md`.
 | `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 75 | The JUCE editor for the whole panel. |
 | `PartFxSection` | enum | `plugin/juce/PluginEditor.h:36` | 7 |  |
 | `OperatorSection` | enum | `plugin/juce/PluginEditor.h:46` | 16 |  |
-| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1300` | 1 |  |
+| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1301` | 1 |  |
 | `ScopeRing` | class | `plugin/juce/PluginProcessor.h:29` | 6 | The single-producer/single-consumer scope ring. |
 | `LibrarySaveResult` | struct | `plugin/juce/PluginProcessor.h:46` | 7 | The outcome of a library save. A conflict means another instance wrote the slot first, so the disk version stayed and the local edit is still only in memory. `unreadable` means the file exists but could not be parsed, so nothing was written over it. |
 | `TypePAlphaAudioProcessor` | class | `plugin/juce/PluginProcessor.h:56` | 100 | The JUCE audio processor and the host-facing plugin object. |
-| `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:137` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
-| `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:173` | 2 |  |
+| `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:138` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
+| `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:174` | 2 |  |
 | `TempoTracker` | class | `plugin/juce/TempoTracker.h:16` | 6 | Resolves the effective tempo once per block. The host playhead is first, an incoming MIDI clock is the fallback when the host gives no tempo, and the manual BPM is the last resort. The manual switch forces the manual value, so a DAW that reports a tempo cannot overwrite a deliberate setting. |
 | `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:915` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
 | `PresetStore` | class | `plugin/preset/PresetStore.hpp:16` | 73 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
@@ -151,9 +151,9 @@ field index in `state-fields.md`.
 | `FollowTarget` | struct | `plugin/ui/ParamIDs.h:381` | 4 |  |
 | `P1LookAndFeel` | class | `plugin/ui/Theme.h:31` | 5 |  |
 | `KnobLookAndFeel` | class | `plugin/ui/Theme.h:53` | 1 |  |
-| `Item` | struct | `plugin/ui/Widgets.cpp:2404` | 2 |  |
-| `Layout` | struct | `plugin/ui/Widgets.cpp:2456` | 6 |  |
-| `RingBox` | struct | `plugin/ui/Widgets.cpp:2487` | 4 |  |
+| `Item` | struct | `plugin/ui/Widgets.cpp:2430` | 2 |  |
+| `Layout` | struct | `plugin/ui/Widgets.cpp:2482` | 6 |  |
+| `RingBox` | struct | `plugin/ui/Widgets.cpp:2513` | 4 |  |
 | `MacroFeedbackTarget` | class | `plugin/ui/Widgets.h:35` | 2 | A control whose parameter can be a macro destination. The editor asks the processor once per refresh and the control draws the stored value with the effective value beside it while a macro deviates. |
 | `ParamValueLabel` | class | `plugin/ui/Widgets.h:46` | 6 | The value line of a knob. A plain value draws in its stored colour. When a targeted parameter has an effective value, the stored value keeps its unit and the effective value follows in smaller green type without a unit. |
 | `ParamKnob` | class | `plugin/ui/Widgets.h:59` | 31 | A parameter-bound rotary knob with a value line and macro feedback. |
@@ -166,17 +166,17 @@ field index in `state-fields.md`.
 | `P1TabBar` | class | `plugin/ui/Widgets.h:177` | 11 |  |
 | `Tab` | class | `plugin/ui/Widgets.h:188` | 3 |  |
 | `P1Scope` | class | `plugin/ui/Widgets.h:204` | 3 |  |
-| `P1Spectro` | class | `plugin/ui/Widgets.h:214` | 23 |  |
-| `P1SpectralBars` | class | `plugin/ui/Widgets.h:246` | 22 | The editable 64-bar spectral level display. |
-| `P1SpectrumDisplay` | class | `plugin/ui/Widgets.h:280` | 14 | The a/b spectral display with the live morph cursor. |
-| `EnvelopeShape` | enum | `plugin/ui/Widgets.h:307` | 3 |  |
-| `P1Envelope` | class | `plugin/ui/Widgets.h:313` | 15 | The envelope graph for the operator, filter, pan and spectral envelopes. |
-| `P1Wave` | class | `plugin/ui/Widgets.h:342` | 7 | The small waveform preview. |
-| `P1LevelSlider` | class | `plugin/ui/Widgets.h:356` | 18 |  |
-| `P1VolumeSlider` | class | `plugin/ui/Widgets.h:388` | 10 | The master output fader. The parameter is the fader position, so the fill is linear in position whilst the gain follows the law in VolumeLaw.h, and the unity mark sits at 75 percent of the track. |
-| `P1Card` | class | `plugin/ui/Widgets.h:406` | 14 | The shared card frame and header. |
-| `P1AlgorithmBlock` | class | `plugin/ui/Widgets.h:432` | 14 |  |
-| `P1Dialog` | class | `plugin/ui/Widgets.h:455` | 13 |  |
+| `P1Spectro` | class | `plugin/ui/Widgets.h:214` | 27 |  |
+| `P1SpectralBars` | class | `plugin/ui/Widgets.h:253` | 22 | The editable 64-bar spectral level display. |
+| `P1SpectrumDisplay` | class | `plugin/ui/Widgets.h:287` | 14 | The a/b spectral display with the live morph cursor. |
+| `EnvelopeShape` | enum | `plugin/ui/Widgets.h:314` | 3 |  |
+| `P1Envelope` | class | `plugin/ui/Widgets.h:320` | 15 | The envelope graph for the operator, filter, pan and spectral envelopes. |
+| `P1Wave` | class | `plugin/ui/Widgets.h:349` | 7 | The small waveform preview. |
+| `P1LevelSlider` | class | `plugin/ui/Widgets.h:363` | 18 |  |
+| `P1VolumeSlider` | class | `plugin/ui/Widgets.h:395` | 10 | The master output fader. The parameter is the fader position, so the fill is linear in position whilst the gain follows the law in VolumeLaw.h, and the unity mark sits at 75 percent of the track. |
+| `P1Card` | class | `plugin/ui/Widgets.h:413` | 14 | The shared card frame and header. |
+| `P1AlgorithmBlock` | class | `plugin/ui/Widgets.h:439` | 14 |  |
+| `P1Dialog` | class | `plugin/ui/Widgets.h:462` | 13 |  |
 | `Function` | class | `tools/gen_code_docs.py:52` | 0 |  |
 | `Type` | class | `tools/gen_code_docs.py:65` | 0 |  |
 | `Symbol` | class | `tools/gen_code_docs.py:77` | 0 |  |
@@ -559,7 +559,7 @@ Methods:
 
 ### `PartCard`
 
-`class` at `plugin/juce/Pages.cpp:50` through line 146.
+`class` at `plugin/juce/Pages.cpp:50` through line 147.
 
 Fields and enumerators:
 
@@ -583,7 +583,7 @@ Methods:
 
 ### `VoiceMode`
 
-`class` at `plugin/juce/Pages.cpp:148` through line 232.
+`class` at `plugin/juce/Pages.cpp:149` through line 233.
 
 Fields and enumerators:
 
@@ -604,7 +604,7 @@ Methods:
 
 ### `PatchPage`
 
-`class` at `plugin/juce/Pages.cpp:234` through line 274.
+`class` at `plugin/juce/Pages.cpp:235` through line 275.
 
 Fields and enumerators:
 
@@ -680,7 +680,7 @@ Methods:
 
 ### `OperatorTop`
 
-`class` at `plugin/juce/Pages.h:264` through line 339.
+`class` at `plugin/juce/Pages.h:264` through line 341.
 
 The operator heading, scope, spectrogram and full oscillator card shared by the phase, phase-envelope, phase-LFO, sync and LFO pages.
 
@@ -707,7 +707,7 @@ Methods:
 
 ### `OscillatorStrip`
 
-`class` at `plugin/juce/Pages.h:341` through line 429.
+`class` at `plugin/juce/Pages.h:343` through line 431.
 
 Fields and enumerators:
 
@@ -733,7 +733,7 @@ Methods:
 
 ### `OscillatorMiniCard`
 
-`class` at `plugin/juce/Pages.h:433` through line 460.
+`class` at `plugin/juce/Pages.h:435` through line 462.
 
 The oscillator card for pages where the operator controls are a reference rather than the focus, such as the op LFOs tab.
 
@@ -749,7 +749,7 @@ Methods:
 
 ### `AmplitudeEnvelopeCard`
 
-`class` at `plugin/juce/Pages.h:462` through line 533.
+`class` at `plugin/juce/Pages.h:464` through line 535.
 
 Fields and enumerators:
 
@@ -765,7 +765,7 @@ Methods:
 
 ### `FeedbackEnvelopeCard`
 
-`class` at `plugin/juce/Pages.h:535` through line 620.
+`class` at `plugin/juce/Pages.h:537` through line 622.
 
 Fields and enumerators:
 
@@ -783,7 +783,7 @@ Methods:
 
 ### `LfoCard`
 
-`class` at `plugin/juce/Pages.h:622` through line 743.
+`class` at `plugin/juce/Pages.h:624` through line 745.
 
 Fields and enumerators:
 
@@ -1097,7 +1097,7 @@ Methods:
 
 ### `OpColumn`
 
-`class` at `plugin/juce/PagesOperators.cpp:20` through line 101.
+`class` at `plugin/juce/PagesOperators.cpp:20` through line 103.
 
 Fields and enumerators:
 
@@ -1121,7 +1121,7 @@ Methods:
 
 ### `OpLfoColumn`
 
-`class` at `plugin/juce/PagesOperators.cpp:103` through line 169.
+`class` at `plugin/juce/PagesOperators.cpp:105` through line 171.
 
 Fields and enumerators:
 
@@ -1141,7 +1141,7 @@ Methods:
 
 ### `OperatorsPage`
 
-`class` at `plugin/juce/PagesOperators.cpp:171` through line 202.
+`class` at `plugin/juce/PagesOperators.cpp:173` through line 204.
 
 Fields and enumerators:
 
@@ -1156,7 +1156,7 @@ Methods:
 
 ### `OperatorLfosPage`
 
-`class` at `plugin/juce/PagesOperators.cpp:204` through line 235.
+`class` at `plugin/juce/PagesOperators.cpp:206` through line 237.
 
 Fields and enumerators:
 
@@ -1463,7 +1463,7 @@ Methods:
 
 ### `SpectrumRow`
 
-`class` at `plugin/juce/PagesSpectral.cpp:411` through line 898.
+`class` at `plugin/juce/PagesSpectral.cpp:411` through line 903.
 
 Fields and enumerators:
 
@@ -1523,7 +1523,7 @@ Methods:
 
 ### `SpectraOperatorCard`
 
-`class` at `plugin/juce/PagesSpectral.cpp:900` through line 972.
+`class` at `plugin/juce/PagesSpectral.cpp:905` through line 978.
 
 Fields and enumerators:
 
@@ -1545,7 +1545,7 @@ Methods:
 
 ### `SpectraModColumn`
 
-`class` at `plugin/juce/PagesSpectral.cpp:974` through line 1068.
+`class` at `plugin/juce/PagesSpectral.cpp:980` through line 1074.
 
 Fields and enumerators:
 
@@ -1567,7 +1567,7 @@ Methods:
 
 ### `OperatorSpectraPage`
 
-`class` at `plugin/juce/PagesSpectral.cpp:1070` through line 1122.
+`class` at `plugin/juce/PagesSpectral.cpp:1076` through line 1128.
 
 Fields and enumerators:
 
@@ -1584,7 +1584,7 @@ Methods:
 
 ### `OperatorSpectraModPage`
 
-`class` at `plugin/juce/PagesSpectral.cpp:1124` through line 1156.
+`class` at `plugin/juce/PagesSpectral.cpp:1130` through line 1162.
 
 Fields and enumerators:
 
@@ -1939,7 +1939,7 @@ Fields and enumerators:
 
 ### `LockRelease`
 
-`struct` at `plugin/juce/PluginProcessor.cpp:1300` through line 1303.
+`struct` at `plugin/juce/PluginProcessor.cpp:1301` through line 1304.
 
 Fields and enumerators:
 
@@ -1958,7 +1958,7 @@ The single-producer/single-consumer scope ring.
 Fields and enumerators:
 
 - `void push(const float* data, int count);`
-- `void read(float* destination, int count);`
+- `int read(float* destination, int count);`
 - `static constexpr int kCapacity = 2048;`
 - `juce::AbstractFifo fifo_{kCapacity};`
 - `std::array<float, kCapacity> buffer_{};`
@@ -1982,7 +1982,7 @@ Fields and enumerators:
 
 ### `TypePAlphaAudioProcessor`
 
-`class` at `plugin/juce/PluginProcessor.h:56` through line 241.
+`class` at `plugin/juce/PluginProcessor.h:56` through line 242.
 
 The JUCE audio processor and the host-facing plugin object.
 
@@ -2000,8 +2000,8 @@ Fields and enumerators:
 - `LibrarySaveResult saveLibrary();`
 - `juce::File libraryFile() const;`
 - `bool loadMultiSlot(int slot);`
-- `void readOutputScope(float* destination, int count);`
-- `void readTapScope(int channel, float* destination, int count);`
+- `int readOutputScope(float* destination, int count);`
+- `int readTapScope(int channel, float* destination, int count);`
 - `double specMorph(int op, int part) const;`
 - `bool phaseMap(int op, int part, p1::PhaseMapSnapshot& out) const;`
 - `juce::String getPartName(int part) const;`
@@ -2060,7 +2060,7 @@ Methods:
 
 ### `MacroFeedback`
 
-`struct` at `plugin/juce/PluginProcessor.h:137` through line 141.
+`struct` at `plugin/juce/PluginProcessor.h:138` through line 142.
 
 What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob.
 
@@ -2072,7 +2072,7 @@ Fields and enumerators:
 
 ### `ScheduledEvent`
 
-`struct` at `plugin/juce/PluginProcessor.h:173` through line 176.
+`struct` at `plugin/juce/PluginProcessor.h:174` through line 177.
 
 Fields and enumerators:
 
@@ -2593,7 +2593,7 @@ Fields and enumerators:
 
 ### `Item`
 
-`struct` at `plugin/ui/Widgets.cpp:2404` through line 2407.
+`struct` at `plugin/ui/Widgets.cpp:2430` through line 2433.
 
 Fields and enumerators:
 
@@ -2602,7 +2602,7 @@ Fields and enumerators:
 
 ### `Layout`
 
-`struct` at `plugin/ui/Widgets.cpp:2456` through line 2463.
+`struct` at `plugin/ui/Widgets.cpp:2482` through line 2489.
 
 Fields and enumerators:
 
@@ -2615,7 +2615,7 @@ Fields and enumerators:
 
 ### `RingBox`
 
-`struct` at `plugin/ui/Widgets.cpp:2487` through line 2492.
+`struct` at `plugin/ui/Widgets.cpp:2513` through line 2518.
 
 Fields and enumerators:
 
@@ -2804,12 +2804,13 @@ Fields and enumerators:
 
 ### `P1Spectro`
 
-`class` at `plugin/ui/Widgets.h:214` through line 244.
+`class` at `plugin/ui/Widgets.h:214` through line 251.
 
 Fields and enumerators:
 
 - `void setSampleRate(double sampleRate);`
 - `void setSamples(const float* samples, int count);`
+- `void appendSamples(const float* samples, int count);`
 - `void paint(juce::Graphics& g) override;`
 - `void mouseMove(const juce::MouseEvent& event) override;`
 - `void mouseExit(const juce::MouseEvent& event) override;`
@@ -2827,14 +2828,17 @@ Fields and enumerators:
 - `std::array<int, kBars> barLast_{};`
 - `std::array<float, kBars> barHz_{};`
 - `std::array<float, kBars> lastDb_{};`
-- `std::vector<float> samples_;`
+- `std::array<float, kBars> displayDb_{};`
+- `std::array<float, kWindow> history_{};`
+- `int historyPos_ = 0;`
+- `int historyCount_ = 0;`
 - `double sampleRate_ = 96000.0;`
 - `float windowSum_ = 1.0f;`
 - `int hoverBar_ = -1;`
 
 ### `P1SpectralBars`
 
-`class` at `plugin/ui/Widgets.h:246` through line 278.
+`class` at `plugin/ui/Widgets.h:253` through line 285.
 
 The editable 64-bar spectral level display.
 
@@ -2865,7 +2869,7 @@ Fields and enumerators:
 
 ### `P1SpectrumDisplay`
 
-`class` at `plugin/ui/Widgets.h:280` through line 305.
+`class` at `plugin/ui/Widgets.h:287` through line 312.
 
 The a/b spectral display with the live morph cursor.
 
@@ -2892,7 +2896,7 @@ Methods:
 
 ### `EnvelopeShape`
 
-`enum` at `plugin/ui/Widgets.h:307` through line 311.
+`enum` at `plugin/ui/Widgets.h:314` through line 318.
 
 Fields and enumerators:
 
@@ -2902,7 +2906,7 @@ Fields and enumerators:
 
 ### `P1Envelope`
 
-`class` at `plugin/ui/Widgets.h:313` through line 340.
+`class` at `plugin/ui/Widgets.h:320` through line 347.
 
 The envelope graph for the operator, filter, pan and spectral envelopes.
 
@@ -2930,7 +2934,7 @@ Methods:
 
 ### `P1Wave`
 
-`class` at `plugin/ui/Widgets.h:342` through line 354.
+`class` at `plugin/ui/Widgets.h:349` through line 361.
 
 The small waveform preview.
 
@@ -2946,7 +2950,7 @@ Fields and enumerators:
 
 ### `P1LevelSlider`
 
-`class` at `plugin/ui/Widgets.h:356` through line 383.
+`class` at `plugin/ui/Widgets.h:363` through line 390.
 
 Fields and enumerators:
 
@@ -2975,7 +2979,7 @@ Methods:
 
 ### `P1VolumeSlider`
 
-`class` at `plugin/ui/Widgets.h:388` through line 404.
+`class` at `plugin/ui/Widgets.h:395` through line 411.
 
 The master output fader. The parameter is the fader position, so the fill is linear in position whilst the gain follows the law in VolumeLaw.h, and the unity mark sits at 75 percent of the track.
 
@@ -2994,7 +2998,7 @@ Fields and enumerators:
 
 ### `P1Card`
 
-`class` at `plugin/ui/Widgets.h:406` through line 430.
+`class` at `plugin/ui/Widgets.h:413` through line 437.
 
 The shared card frame and header.
 
@@ -3017,7 +3021,7 @@ Fields and enumerators:
 
 ### `P1AlgorithmBlock`
 
-`class` at `plugin/ui/Widgets.h:432` through line 453.
+`class` at `plugin/ui/Widgets.h:439` through line 460.
 
 Fields and enumerators:
 
@@ -3038,7 +3042,7 @@ Fields and enumerators:
 
 ### `P1Dialog`
 
-`class` at `plugin/ui/Widgets.h:455` through line 480.
+`class` at `plugin/ui/Widgets.h:462` through line 487.
 
 Fields and enumerators:
 

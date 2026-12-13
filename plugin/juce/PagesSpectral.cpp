@@ -799,7 +799,12 @@ private:
 
     void loadTemplate(int wave)
     {
-        const auto values = analyseWaveTable(wave, firstHarmonic());
+        /* The template is the wave's harmonic shape, not the absolute band.
+         * Analysing harmonics 65..128 of a saw would be a near-flat high band,
+         * and a sine would be quantisation noise after the peak normalisation;
+         * the relative 1..64 shape is the sound the name promises in either
+         * range. */
+        const auto values = analyseWaveTable(wave, 1);
         const auto ids = spectrumIDs(op_, part_, isA_);
         for (int i = 0; i < ids.size() && i < 64; ++i)
             setParam(editor_, ids[i],
@@ -939,11 +944,12 @@ public:
 
     void tick()
     {
-        editor_.processor().readTapScope(
+        const int available = editor_.processor().readTapScope(
             op_ * 2 + part_, scratch_.data(),
             static_cast<int>(scratch_.size()));
         scope_.setSamples(scratch_.data() + (scratch_.size() - 512), 512);
-        spectro_.setSamples(scratch_.data(), static_cast<int>(scratch_.size()));
+        spectro_.appendSamples(
+            scratch_.data() + (scratch_.size() - available), available);
         header_.tick();
         repaint();
     }

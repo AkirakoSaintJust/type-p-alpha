@@ -231,7 +231,7 @@ void ScopeRing::push(const float* data, int count)
     fifo_.finishedWrite(total);
 }
 
-void ScopeRing::read(float* destination, int count)
+int ScopeRing::read(float* destination, int count)
 {
     count = juce::jlimit(0, kCapacity, count);
     const int available = fifo_.getNumReady();
@@ -249,6 +249,7 @@ void ScopeRing::read(float* destination, int count)
         const int source = total - count + i;
         destination[i] = source >= 0 ? scratch_[static_cast<size_t>(source)] : 0.0f;
     }
+    return juce::jmin(count, total);
 }
 
 juce::String TypePAlphaAudioProcessor::getPartName(int part) const
@@ -467,18 +468,18 @@ TypePAlphaAudioProcessor::macroFeedback(int index) const
     return result;
 }
 
-void TypePAlphaAudioProcessor::readOutputScope(float* destination, int count)
+int TypePAlphaAudioProcessor::readOutputScope(float* destination, int count)
 {
-    outputScope_.read(destination, count);
+    return outputScope_.read(destination, count);
 }
 
-void TypePAlphaAudioProcessor::readTapScope(int channel, float* destination, int count)
+int TypePAlphaAudioProcessor::readTapScope(int channel, float* destination, int count)
 {
     if (channel < 0 || channel >= static_cast<int>(tapScopes_.size())) {
         std::fill(destination, destination + count, 0.0f);
-        return;
+        return 0;
     }
-    tapScopes_[static_cast<size_t>(channel)].read(destination, count);
+    return tapScopes_[static_cast<size_t>(channel)].read(destination, count);
 }
 
 TypePAlphaAudioProcessor::TypePAlphaAudioProcessor()

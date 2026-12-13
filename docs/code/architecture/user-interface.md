@@ -116,7 +116,10 @@ visible at a time. The scope draws the last samples from the output `ScopeRing`.
 The spectrogram computes a 2,048-sample FFT with `juce::dsp::FFT` and draws 64
 bars on a logarithmic 40 Hz to 20 kHz axis, with Hz labels along the bottom.
 Each bar sums the bins between geometric edges, the level is mapped from a
-60 dB range, and hovering a bar shows its frequency and level. The tap
+60 dB range, and hovering a bar shows its frequency and level. The spectrogram
+keeps a rolling 2,048-sample history from the taps, so the FFT always sees a
+full window instead of a zero-padded one; the bar level uses a fast attack and
+a slow release to keep a leaky low bin from flickering between frames. The tap
 spectrograms use the 96 kHz core rate; the header output spectrogram uses the
 host rate. The
 `volume` slider is `P1VolumeSlider`, which shows the fader position and the dB
@@ -327,7 +330,10 @@ The spectral pages call `ensureSpectrumMode` when the player edits the morph
 envelope switch or a morph LFO depth away from zero. That helper writes the
 operator waveform as 14 if it is not already in spectrum mode. A template load
 does not change the waveform, so the stored levels wait for the player to choose
-`spectrum`.
+`spectrum`. A template is the source wave's relative harmonic shape (harmonics
+1-64), written to the 64 slots of the selected spectrum, so the same template in
+the 1-64 or 65-128 range keeps the wave's character instead of analysing the
+absolute band.
 
 ### Ring modulation
 

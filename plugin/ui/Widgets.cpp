@@ -1013,6 +1013,8 @@ P1Spectro::P1Spectro()
         sum += w;
     }
     windowSum_ = static_cast<float>(juce::jmax(1.0, sum));
+    displayDb_.fill(-60.0f);
+    lastDb_.fill(-60.0f);
     rebuildBars();
 }
 
@@ -1055,11 +1057,25 @@ void P1Spectro::setSampleRate(double sampleRate)
 
 void P1Spectro::setSamples(const float* samples, int count)
 {
+    count = juce::jlimit(0, kWindow, count);
+    history_.fill(0.0f);
+    std::copy(samples, samples + count, history_.begin());
+    historyPos_ = count % kWindow;
+    historyCount_ = count;
+    repaint();
+}
+
+void P1Spectro::appendSamples(const float* samples, int count)
+{
     count = juce::jmax(0, count);
-    if (count == static_cast<int>(samples_.size()) &&
-        std::equal(samples_.begin(), samples_.end(), samples))
+    if (count == 0)
         return;
-    samples_.assign(samples, samples + count);
+    for (int i = 0; i < count; ++i) {
+        history_[static_cast<size_t>(historyPos_)] =
+            samples[static_cast<size_t>(i)];
+        historyPos_ = (historyPos_ + 1) % kWindow;
+    }
+    historyCount_ = juce::jmin(kWindow, historyCount_ + count);
     repaint();
 }
 
@@ -1067,10 +1083,15 @@ void P1Spectro::paint(juce::Graphics& g)
 {
     g.fillAll(colour(tokens::bg));
     fftData_.fill(0.0f);
-    const int n = juce::jmin(kWindow, static_cast<int>(samples_.size()));
-    for (int i = 0; i < n; ++i)
-        fftData_[static_cast<size_t>(i)] =
-            samples_[static_cast<size_t>(i)] * window_[static_cast<size_t>(i)];
+    const int have = juce::jmin(kWindow, historyCount_);
+    const int start = (historyPos_ - have + kWindow) % kWindow;
+    const int offset = kWindow - have;
+    for (int i = 0; i < have; ++i) {
+        const size_t at = static_cast<size_t>((start + i) % kWindow);
+        const int slot = offset + i;
+        fftData_[static_cast<size_t>(slot)] =
+            history_[at] * window_[static_cast<size_t>(slot)];
+    }
     fft_.performFrequencyOnlyForwardTransform(fftData_.data());
     const int labelHeight = getHeight() >= 28 ? 10 : 0;
     const float barHeight =
@@ -1087,9 +1108,14 @@ void P1Spectro::paint(juce::Graphics& g)
         const float amplitude =
             2.0f * std::sqrt(power) / windowSum_;
         const float db = 20.0f * std::log10(juce::jmax(amplitude, 1.0e-6f));
-        lastDb_[static_cast<size_t>(i)] = db;
+        /* Fast attack, slow release: a leaky low bin still shows its peak but
+         * does not flicker on the frame where the phase cancels. */
+        float& shown = displayDb_[static_cast<size_t>(i)];
+        const float smoothing = db > shown ? 0.55f : 0.18f;
+        shown += (db - shown) * smoothing;
+        lastDb_[static_cast<size_t>(i)] = shown;
         const float level = juce::jlimit(
-            0.0f, 1.0f, (db + 60.0f) / 60.0f);
+            0.0f, 1.0f, (shown + 60.0f) / 60.0f);
         const float height = level * (barHeight - 1.0f);
         g.setColour(colour(i % 5 == 0 ? tokens::purple : tokens::pink));
         g.fillRect(static_cast<float>(i) * barWidth + 0.5f,

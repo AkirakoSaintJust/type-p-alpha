@@ -463,7 +463,8 @@ int main()
         check(stillFlipped, "a second event keeps every span flipped");
     }
 
-    /* Reorder stays a local forward swap and never moves a locked span. */
+    /* Reorder resets the order each event and rotates exactly the rounded
+     * number of non-locked positions. */
     {
         p1::Engine engine;
         engine.reset();
@@ -474,55 +475,42 @@ int main()
         set_param(engine, "op1_phase_segments.p0", 16);
         set_param(engine, "op1_phase_reorder.p0", 1);
         set_param(engine, "op1_phase_reorder_rate.p0", 2684355);
-        set_param(engine, "op1_phase_jump.p0", 1);
+        set_param(engine, "op1_phase_jump.p0", 32);
         engine.noteOn(60, 100, 0);
         tick(engine);
         uint32_t* p = pm(engine, 0, 0);
         const uint32_t active = p[kActive];
         const uint32_t locks = p[kLock];
-        uint32_t lockPos[32];
-        std::memset(lockPos, 0xFF, sizeof(lockPos));
-        for (uint32_t k = 0u; k < active; ++k) {
-            const uint32_t j = p[kOrder + k] - 1u;
-            if (locks & (1u << j))
-                lockPos[j] = k;
-        }
-        bool ok = true;
-        bool local = true;
-        bool lockedStill = true;
-        uint32_t prev[32];
+        uint32_t nonLocked = 0u;
         for (uint32_t k = 0u; k < active; ++k)
-            prev[k] = p[kOrder + k];
+            if (!(locks & (1u << k)))
+                ++nonLocked;
+        uint32_t want = nonLocked ? (nonLocked + 99u) / 100u : 0u;
+        if (want == 1u && nonLocked > 1u)
+            want = 2u;
+        if (want > nonLocked)
+            want = nonLocked;
+        bool ok = true;
+        bool countOk = true;
+        bool lockedStill = true;
         for (int e = 0; e < 400; ++e) {
             wait_event(engine, p, kRacc, 200);
             ok &= permutes(p, active);
-            int first = -1;
-            int second = -1;
-            for (uint32_t k = 0u; k < active; ++k) {
-                if (p[kOrder + k] != prev[k]) {
-                    if (first < 0)
-                        first = static_cast<int>(k);
-                    else
-                        second = static_cast<int>(k);
-                }
-                prev[k] = p[kOrder + k];
-            }
-            if (first >= 0 && second >= 0) {
-                /* jump 1 is an adjacent swap. The 1 percent event moves one
-                 * source span, so exactly one adjacent pair changes. The old
-                 * wrap moved the last position to the first; the reflected jump
-                 * must not. */
-                if (std::abs(first - second) != 1)
-                    local = false;
-            }
+            uint32_t out = 0u;
             for (uint32_t k = 0u; k < active; ++k) {
                 const uint32_t j = p[kOrder + k] - 1u;
-                if ((locks & (1u << j)) && lockPos[j] != k)
+                if (j != k)
+                    ++out;
+                if ((locks & (1u << j)) && j != k)
+                    lockedStill = false;
+                if ((locks & (1u << k)) && j != k)
                     lockedStill = false;
             }
+            if (out != want)
+                countOk = false;
         }
         check(ok, "the order stays a permutation over 400 events");
-        check(local, "jump 1 only swaps neighbours");
+        check(countOk, "reorder leaves the rounded count out of order");
         check(lockedStill, "a locked span never moves");
     }
 
@@ -856,6 +844,43 @@ int main()
             if ((p[kNflip + k] & 1u) || p[kOrder + k] != k + 1u)
                 defaultLoad = false;
         check(defaultLoad, "a patch-load reset clears the order and the flips");
+    }
+
+    /* Switching random off returns to the natural order and clears the flip
+     * flags while the map stays on; the segment count and the breakpoint stay. */
+    {
+        p1::Engine engine;
+        engine.reset();
+        if (!base_setup(engine) || !map_on(engine)) {
+            std::printf("phase_map: setup failed\n");
+            return 1;
+        }
+        set_param(engine, "op1_phase_flip.p0", 100);
+        set_param(engine, "op1_phase_flip_rate.p0", 2684355);
+        set_param(engine, "op1_phase_reorder.p0", 100);
+        set_param(engine, "op1_phase_reorder_rate.p0", 2684355);
+        engine.noteOn(60, 100, 0);
+        for (int t = 0; t < 60; ++t)
+            tick(engine);
+        uint32_t* p = pm(engine, 0, 0);
+        bool changed = false;
+        for (uint32_t k = 0u; k < p[kActive]; ++k)
+            if ((p[kNflip + k] & 1u) || p[kOrder + k] != k + 1u)
+                changed = true;
+        check(changed, "random creates a stochastic geometry");
+        const uint32_t active = p[kActive];
+        const uint32_t bp = p[kBp];
+
+        set_param(engine, "op1_phase_random_on.p0", 0);
+        tick(engine);
+        p = pm(engine, 0, 0);
+        bool natural = true;
+        for (uint32_t k = 0u; k < p[kActive]; ++k)
+            if ((p[kNflip + k] & 1u) || p[kOrder + k] != k + 1u)
+                natural = false;
+        check(natural, "random off restores the natural order and flips");
+        check(p[kActive] == active && p[kBp] == bp,
+              "random off keeps the segment count and the breakpoint");
     }
 
     /* The 1x render is finite and the CPU ratio stays well inside the gate.

@@ -213,16 +213,16 @@ public:
         }
         setPatchName(editor_.processor().getPatchName());
         spectroView_.setSampleRate(editor_.processor().getSampleRate());
-        editor_.processor().readOutputScope(scratch_.data(),
-                                            static_cast<int>(scratch_.size()));
+        const int available = editor_.processor().readOutputScope(
+            scratch_.data(), static_cast<int>(scratch_.size()));
         if (!haveScratch_ ||
             !std::equal(scratch_.begin(), scratch_.end(), lastScratch_.begin())) {
             haveScratch_ = true;
             lastScratch_ = scratch_;
             scopeView_.setSamples(scratch_.data() + (scratch_.size() - 512),
                                   512);
-            spectroView_.setSamples(scratch_.data(),
-                                    static_cast<int>(scratch_.size()));
+            spectroView_.appendSamples(
+                scratch_.data() + (scratch_.size() - available), available);
         }
     }
 

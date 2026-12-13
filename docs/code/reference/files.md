@@ -13,7 +13,7 @@ Every tracked source and build file, with its line count and role.
 | `engine/gen/naive_wave.h` | 915 | C/C++ header | The classic oscillator shapes, Q15 |
 | `engine/gen/tables.c` | 4 | C | generated algorithm routing weights |
 | `engine/gen/tables.h` | 6 | C/C++ header | generated routing table declaration |
-| `engine/gen/type_p_alpha_dsp.c` | 22601 | C | generated parameter table, init table, note allocation and render code |
+| `engine/gen/type_p_alpha_dsp.c` | 22765 | C | generated parameter table, init table, note allocation and render code |
 | `engine/gen/wave_harmonics.h` | 25 | C/C++ header | generated harmonic magnitude table for the 14 waves |
 | `engine/gen/wavetable.h` | 2964 | C/C++ header | generated 14-waveform oscillator union, additive bank included |
 | `engine/hal/p1_math.h` | 461 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
@@ -63,17 +63,17 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/ChunkNoteSet.h` | 37 | C/C++ header | notes started in the current control chunk, keyed by channel and pitch |
 | `plugin/juce/CMakeLists.txt` | 251 | CMake | JUCE host, editor, pages and processor |
 | `plugin/juce/MacroLaw.h` | 61 | C/C++ header | macro source and destination laws and the target table view |
-| `plugin/juce/Pages.cpp` | 283 | C++ | patch settings page, part cards and voice mode |
-| `plugin/juce/Pages.h` | 757 | C/C++ header | shared page base, card frame and page factory declarations |
+| `plugin/juce/Pages.cpp` | 284 | C++ | patch settings page, part cards and voice mode |
+| `plugin/juce/Pages.h` | 759 | C/C++ header | shared page base, card frame and page factory declarations |
 | `plugin/juce/PagesFxMod.cpp` | 871 | C++ | part filter, envelopes, follow and ring-modulation cards |
 | `plugin/juce/PagesMacros.cpp` | 341 | C++ | macro cards, target picker and range controls |
-| `plugin/juce/PagesOperators.cpp` | 249 | C++ | operator oscillator, envelope and LFO columns |
+| `plugin/juce/PagesOperators.cpp` | 251 | C++ | operator oscillator, envelope and LFO columns |
 | `plugin/juce/PagesPhase.cpp` | 924 | C++ | phase-map page, transfer-curve view and phase controls |
-| `plugin/juce/PagesSpectral.cpp` | 1170 | C++ | spectral a/b editors, spectral modulation page and displays |
+| `plugin/juce/PagesSpectral.cpp` | 1176 | C++ | spectral a/b editors, spectral modulation page and displays |
 | `plugin/juce/PluginEditor.cpp` | 2070 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
 | `plugin/juce/PluginEditor.h` | 160 | C/C++ header | JUCE editor declaration and page state |
-| `plugin/juce/PluginProcessor.cpp` | 1612 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
-| `plugin/juce/PluginProcessor.h` | 241 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
+| `plugin/juce/PluginProcessor.cpp` | 1613 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
+| `plugin/juce/PluginProcessor.h` | 242 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
 | `plugin/juce/TempoTracker.h` | 106 | C/C++ header | JUCE host, editor, pages and processor |
 | `plugin/juce/VolumeLaw.h` | 60 | C/C++ header | master volume fader law and dB text |
 | `plugin/preset/CutoffLaw.h` | 36 | C/C++ header | cutoff position law from 3.5 Hz to 20 kHz |
@@ -84,6 +84,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/additive_bench.cpp` | 667 | C++ | Headless additive table experiment |
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
 | `plugin/tests/beta4_engine.cpp` | 371 | C++ | Beta 4 engine checks: per-operator CSM sync, the frequency envelope, and the loop3/through-release envelope modes |
+| `plugin/tests/depth_scale.cpp` | 132 | C++ | The finer LFO depth units: the amplitude level runs in hundredths, so a depth of one hundredth is far below the old whole-level step while the full range is unchanged |
 | `plugin/tests/editor_snapshot.cpp` | 1095 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_bench.cpp` | 232 | C++ | Headless performance bench for the product engine and the output rate bridge |
 | `plugin/tests/engine_parity.cpp` | 715 | C++ | engine, host, preset, UI and audio tests |
@@ -99,7 +100,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/library_worker.cpp` | 66 | C++ | A separate process for the library concurrency test |
 | `plugin/tests/linux_daws.sh` | 411 | shell | engine, host, preset, UI and audio tests |
 | `plugin/tests/operator_lfos.cpp` | 159 | C++ | Operator LFOs: the feedback LFO adds to the feedback level and the detune LFO adds to the operator pitch |
-| `plugin/tests/phase_map.cpp` | 949 | C++ | engine, host, preset, UI and audio tests |
+| `plugin/tests/phase_map.cpp` | 974 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/phase_map_perceptual.cpp` | 853 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/phase_map_perceptual_compare.cpp` | 910 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/pitch_envelope.cpp` | 178 | C++ | Pitch envelope: the offset stages, the sustain and release, the four modes, and the zero start that keeps the pitch at the note before the first stage |
@@ -131,8 +132,8 @@ Every tracked source and build file, with its line count and role.
 | `plugin/ui/SpectrumAnalysis.h` | 13 | C/C++ header | wavetable harmonic analysis interface |
 | `plugin/ui/Theme.cpp` | 248 | C++ | font loading, palette and the panel look and feel |
 | `plugin/ui/Theme.h` | 60 | C/C++ header | font, colour and look-and-feel declarations |
-| `plugin/ui/Widgets.cpp` | 2646 | C++ | panel widget painting, parameter binding and edit gestures |
-| `plugin/ui/Widgets.h` | 486 | C/C++ header | panel widget declarations: cards, knobs, toggles, bars and scopes |
+| `plugin/ui/Widgets.cpp` | 2672 | C++ | panel widget painting, parameter binding and edit gestures |
+| `plugin/ui/Widgets.h` | 493 | C/C++ header | panel widget declarations: cards, knobs, toggles, bars and scopes |
 | `tools/audit_modules.py` | 135 | Python | wavetable and maths table generators |
 | `tools/gen_code_docs.py` | 1589 | Python | wavetable and maths table generators |
 | `tools/gen_hires_engine.py` | 162 | Python | wavetable and maths table generators |
