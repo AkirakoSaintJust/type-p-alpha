@@ -111,7 +111,7 @@ public:
     void savePartToSlot(int part, int slot);
     void loadPartFromSlot(int part, int slot);
     void deletePartFromSlot(int slot);
-    void savePatchToSlot(int slot, int mode = 0);
+    void savePatchToSlot(int slot, int mode = 0, bool samePart = false);
     void loadPatchFromSlot(int slot);
     void deleteMultiFromSlot(int slot);
     void showConfirm(const juce::String& message, std::function<void()> onConfirm,

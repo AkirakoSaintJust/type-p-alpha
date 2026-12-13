@@ -70,10 +70,10 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/PagesOperators.cpp` | 251 | C++ | operator oscillator, envelope and LFO columns |
 | `plugin/juce/PagesPhase.cpp` | 924 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 1176 | C++ | spectral a/b editors, spectral modulation page and displays |
-| `plugin/juce/PluginEditor.cpp` | 2070 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
+| `plugin/juce/PluginEditor.cpp` | 2176 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
 | `plugin/juce/PluginEditor.h` | 160 | C/C++ header | JUCE editor declaration and page state |
-| `plugin/juce/PluginProcessor.cpp` | 1613 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
-| `plugin/juce/PluginProcessor.h` | 242 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
+| `plugin/juce/PluginProcessor.cpp` | 1826 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
+| `plugin/juce/PluginProcessor.h` | 292 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
 | `plugin/juce/TempoTracker.h` | 106 | C/C++ header | JUCE host, editor, pages and processor |
 | `plugin/juce/VolumeLaw.h` | 60 | C/C++ header | master volume fader law and dB text |
 | `plugin/preset/CutoffLaw.h` | 36 | C/C++ header | cutoff position law from 3.5 Hz to 20 kHz |
@@ -85,7 +85,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
 | `plugin/tests/beta4_engine.cpp` | 371 | C++ | Beta 4 engine checks: per-operator CSM sync, the frequency envelope, and the loop3/through-release envelope modes |
 | `plugin/tests/depth_scale.cpp` | 132 | C++ | The finer LFO depth units: the amplitude level runs in hundredths, so a depth of one hundredth is far below the old whole-level step while the full range is unchanged |
-| `plugin/tests/editor_snapshot.cpp` | 1095 | C++ | Milestone 3: render the designed editor to PNG for visual review |
+| `plugin/tests/editor_snapshot.cpp` | 1136 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_bench.cpp` | 232 | C++ | Headless performance bench for the product engine and the output rate bridge |
 | `plugin/tests/engine_parity.cpp` | 715 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 96 kHz: note on at 60, velocity 100, then the release |

@@ -56,7 +56,8 @@ struct LibrarySaveResult {
 class TypePAlphaAudioProcessor
     : public juce::AudioProcessor,
       private juce::AsyncUpdater,
-      private juce::AudioProcessorValueTreeState::Listener {
+      private juce::AudioProcessorValueTreeState::Listener,
+      private juce::Timer {
 public:
     TypePAlphaAudioProcessor();
     ~TypePAlphaAudioProcessor() override;
@@ -84,6 +85,18 @@ public:
 
     void getStateInformation(juce::MemoryBlock& destData) override;
     void setStateInformation(const void* data, int sizeInBytes) override;
+
+    /* Undo/redo over the parameter values and the patch, part and macro names.
+     * One entry per gesture, coalesced by the history timer. */
+    bool canUndo() const { return historyPos_ > 0; }
+    bool canRedo() const
+    {
+        return historyPos_ < static_cast<int>(history_.size());
+    }
+    juce::String undoText() const;
+    juce::String redoText() const;
+    void undo();
+    void redo();
 
     void ensureLibraryLoaded();
     void resetPhaseMaps();
@@ -170,6 +183,43 @@ private:
     void feedScheduled(int64_t limit);
     void flushDeferred();
     static void coreChunk(void* context, p1::Engine& engine, int frames);
+
+    struct HistoryParam {
+        int index = 0;
+        float oldValue = 0.0f;
+        float newValue = 0.0f;
+    };
+    struct HistoryText {
+        uint8_t kind = 0;  /* 0 patch, 1 part, 2 macro */
+        int index = 0;
+        juce::String oldText;
+        juce::String newText;
+    };
+    struct HistoryEntry {
+        std::vector<HistoryParam> params;
+        std::vector<HistoryText> texts;
+        juce::String label;
+    };
+    void timerCallback() override;
+    void captureInitialHistory();
+    void commitHistory();
+    void applyHistory(const HistoryEntry& entry, bool undo);
+
+    std::vector<HistoryEntry> history_;
+    int historyPos_ = 0;
+    std::vector<float> pollValues_;
+    juce::String pollPatchName_;
+    std::array<juce::String, 2> pollPartNames_{};
+    std::array<juce::String, 6> pollMacroNames_{};
+    std::map<int, float> pendingParams_;
+    bool pendingPatch_ = false;
+    juce::String pendingPatchOld_;
+    std::array<bool, 2> pendingPart_{};
+    std::array<juce::String, 2> pendingPartOld_{};
+    std::array<bool, 6> pendingMacro_{};
+    std::array<juce::String, 6> pendingMacroOld_{};
+    uint32_t lastHistoryChangeMs_ = 0;
+    bool applyingHistory_ = false;
 
     struct ScheduledEvent {
         juce::MidiMessage message;

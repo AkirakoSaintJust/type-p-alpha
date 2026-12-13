@@ -714,6 +714,19 @@ int main(int argc, char** argv)
         ok = false;
     }
 
+    /* Identical parts save one part record and point both sources at it. */
+    setRaw("op1_ratio.p0", 262144);
+    setRaw("op1_ratio.p1", 262144);
+    processor.setPatchName("same part");
+    p1editor->savePatchToSlot(9, 1, true);
+    p1::PresetStore::Multi shared;
+    if (!processor.presets().loadMulti(9, shared) ||
+        shared.partSlot[0] == 0xFF || shared.partSlot[0] != shared.partSlot[1] ||
+        processor.presets().partParams(shared.partSlot[0])[0] != 262144) {
+        std::printf("editor snapshot: identical parts did not share one record\n");
+        ok = false;
+    }
+
     {
         /* Every card with copy and paste must move all of its controls. Each
          * case writes a normalised source value, pastes, and compares every
@@ -1086,6 +1099,37 @@ int main(int argc, char** argv)
         std::printf("editor snapshot: page navigation %s\n",
                     pagesOk ? "ok" : "FAIL");
         ok = ok && pagesOk;
+    }
+
+    /* Undo and redo capture a parameter gesture through the history timer. */
+    {
+        auto& params = processor.parameters();
+        auto* level = params.getParameter("op1_level.p0");
+        bool historyOk = level != nullptr;
+        if (level != nullptr) {
+            /* Flush any pending changes from the earlier tests first. */
+            juce::Thread::sleep(300);
+            juce::Timer::callPendingTimersSynchronously();
+            const float before = level->getValue();
+            const float target = level->convertTo0to1(37.0f);
+            level->setValueNotifyingHost(target);
+            /* Pump the history timer by hand: the test has no message loop. */
+            juce::Thread::sleep(60);
+            juce::Timer::callPendingTimersSynchronously();
+            juce::Thread::sleep(300);
+            juce::Timer::callPendingTimersSynchronously();
+            historyOk = historyOk && processor.canUndo();
+            processor.undo();
+            historyOk =
+                historyOk && std::abs(level->getValue() - before) < 1.0e-6f;
+            historyOk = historyOk && processor.canRedo();
+            processor.redo();
+            historyOk =
+                historyOk && std::abs(level->getValue() - target) < 1.0e-6f;
+        }
+        std::printf("editor snapshot: undo and redo %s\n",
+                    historyOk ? "ok" : "FAIL");
+        ok = ok && historyOk;
     }
 
     library.deleteFile();

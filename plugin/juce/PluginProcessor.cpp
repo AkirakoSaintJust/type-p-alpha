@@ -547,6 +547,213 @@ TypePAlphaAudioProcessor::TypePAlphaAudioProcessor()
         macroMemberLog_.push_back(member.log);
     }
     macroOffsets_.assign(macroMemberIds_.size(), 0.0);
+    captureInitialHistory();
+    startTimer(50);
+}
+
+juce::String TypePAlphaAudioProcessor::undoText() const
+{
+    return historyPos_ > 0 ? history_[static_cast<std::size_t>(historyPos_ - 1)].label
+                           : juce::String();
+}
+
+juce::String TypePAlphaAudioProcessor::redoText() const
+{
+    return historyPos_ < static_cast<int>(history_.size())
+               ? history_[static_cast<std::size_t>(historyPos_)].label
+               : juce::String();
+}
+
+void TypePAlphaAudioProcessor::undo()
+{
+    if (historyPos_ <= 0)
+        return;
+    --historyPos_;
+    applyHistory(history_[static_cast<std::size_t>(historyPos_)], true);
+}
+
+void TypePAlphaAudioProcessor::redo()
+{
+    if (historyPos_ >= static_cast<int>(history_.size()))
+        return;
+    applyHistory(history_[static_cast<std::size_t>(historyPos_)], false);
+    ++historyPos_;
+}
+
+void TypePAlphaAudioProcessor::captureInitialHistory()
+{
+    const auto& params = getParameters();
+    pollValues_.resize(params.size());
+    for (int i = 0; i < params.size(); ++i)
+        pollValues_[static_cast<std::size_t>(i)] = params[i]->getValue();
+    pollPatchName_ = patchName_;
+    for (int i = 0; i < 2; ++i)
+        pollPartNames_[static_cast<std::size_t>(i)] = partNames_[static_cast<std::size_t>(i)];
+    for (int i = 0; i < 6; ++i)
+        pollMacroNames_[static_cast<std::size_t>(i)] = macroNames_[static_cast<std::size_t>(i)];
+    pendingParams_.clear();
+    pendingPatch_ = false;
+    pendingPart_.fill(false);
+    pendingMacro_.fill(false);
+}
+
+void TypePAlphaAudioProcessor::timerCallback()
+{
+    if (applyingHistory_)
+        return;
+    const auto& params = getParameters();
+    if (pollValues_.size() != static_cast<std::size_t>(params.size()))
+        pollValues_.resize(params.size());
+    bool changed = false;
+    for (int i = 0; i < params.size(); ++i) {
+        const float value = params[i]->getValue();
+        if (value == pollValues_[static_cast<std::size_t>(i)])
+            continue;
+        if (pendingParams_.find(i) == pendingParams_.end())
+            pendingParams_[i] = pollValues_[static_cast<std::size_t>(i)];
+        pollValues_[static_cast<std::size_t>(i)] = value;
+        changed = true;
+    }
+    if (pollPatchName_ != patchName_) {
+        if (!pendingPatch_) {
+            pendingPatch_ = true;
+            pendingPatchOld_ = pollPatchName_;
+        }
+        pollPatchName_ = patchName_;
+        changed = true;
+    }
+    for (int i = 0; i < 2; ++i) {
+        if (pollPartNames_[static_cast<std::size_t>(i)] ==
+            partNames_[static_cast<std::size_t>(i)])
+            continue;
+        if (!pendingPart_[static_cast<std::size_t>(i)]) {
+            pendingPart_[static_cast<std::size_t>(i)] = true;
+            pendingPartOld_[static_cast<std::size_t>(i)] =
+                pollPartNames_[static_cast<std::size_t>(i)];
+        }
+        pollPartNames_[static_cast<std::size_t>(i)] =
+            partNames_[static_cast<std::size_t>(i)];
+        changed = true;
+    }
+    for (int i = 0; i < 6; ++i) {
+        if (pollMacroNames_[static_cast<std::size_t>(i)] ==
+            macroNames_[static_cast<std::size_t>(i)])
+            continue;
+        if (!pendingMacro_[static_cast<std::size_t>(i)]) {
+            pendingMacro_[static_cast<std::size_t>(i)] = true;
+            pendingMacroOld_[static_cast<std::size_t>(i)] =
+                pollMacroNames_[static_cast<std::size_t>(i)];
+        }
+        pollMacroNames_[static_cast<std::size_t>(i)] =
+            macroNames_[static_cast<std::size_t>(i)];
+        changed = true;
+    }
+    const uint32_t now = juce::Time::getMillisecondCounter();
+    if (changed) {
+        lastHistoryChangeMs_ = now;
+        return;
+    }
+    const bool pending = !pendingParams_.empty() || pendingPatch_ ||
+                         pendingPart_[0] || pendingPart_[1] ||
+                         pendingMacro_[0] || pendingMacro_[1] ||
+                         pendingMacro_[2] || pendingMacro_[3] ||
+                         pendingMacro_[4] || pendingMacro_[5];
+    if (!pending || now - lastHistoryChangeMs_ < 250u)
+        return;
+    commitHistory();
+}
+
+void TypePAlphaAudioProcessor::commitHistory()
+{
+    HistoryEntry entry;
+    for (const auto& [index, oldValue] : pendingParams_) {
+        if (index < 0 || index >= static_cast<int>(getParameters().size()))
+            continue;
+        entry.params.push_back(
+            {index, oldValue, getParameters()[index]->getValue()});
+    }
+    if (pendingPatch_)
+        entry.texts.push_back({0, 0, pendingPatchOld_, patchName_});
+    for (int i = 0; i < 2; ++i)
+        if (pendingPart_[static_cast<std::size_t>(i)])
+            entry.texts.push_back(
+                {1, i, pendingPartOld_[static_cast<std::size_t>(i)],
+                 partNames_[static_cast<std::size_t>(i)]});
+    for (int i = 0; i < 6; ++i)
+        if (pendingMacro_[static_cast<std::size_t>(i)])
+            entry.texts.push_back(
+                {2, i, pendingMacroOld_[static_cast<std::size_t>(i)],
+                 macroNames_[static_cast<std::size_t>(i)]});
+    if (entry.params.empty() && entry.texts.empty()) {
+        pendingParams_.clear();
+        pendingPatch_ = false;
+        pendingPart_.fill(false);
+        pendingMacro_.fill(false);
+        return;
+    }
+    if (!entry.params.empty()) {
+        const int first = entry.params.front().index;
+        if (first < kP1ParamCount)
+            entry.label = juce::String(kP1ParamSpecs[first].name);
+        else
+            entry.label = getParameters()[first]->getName(32);
+        entry.label += " " +
+            getParameters()[first]->getText(
+                getParameters()[first]->getValue(), 24);
+        if (entry.params.size() > 1)
+            entry.label += " (+" +
+                juce::String(static_cast<int>(entry.params.size()) - 1) + ")";
+    } else if (pendingPatch_) {
+        entry.label = "patch name";
+    } else if (pendingPart_[0] || pendingPart_[1]) {
+        entry.label = "part name";
+    } else {
+        entry.label = "macro name";
+    }
+    if (historyPos_ < static_cast<int>(history_.size()))
+        history_.erase(history_.begin() + historyPos_, history_.end());
+    history_.push_back(std::move(entry));
+    if (history_.size() > 100u)
+        history_.erase(history_.begin());
+    historyPos_ = static_cast<int>(history_.size());
+    pendingParams_.clear();
+    pendingPatch_ = false;
+    pendingPart_.fill(false);
+    pendingMacro_.fill(false);
+}
+
+void TypePAlphaAudioProcessor::applyHistory(const HistoryEntry& entry, bool undo)
+{
+    applyingHistory_ = true;
+    auto& params = getParameters();
+    for (const auto& param : entry.params) {
+        if (param.index < 0 || param.index >= static_cast<int>(params.size()))
+            continue;
+        const float value = undo ? param.oldValue : param.newValue;
+        params[param.index]->setValueNotifyingHost(value);
+        if (param.index < static_cast<int>(pollValues_.size()))
+            pollValues_[static_cast<std::size_t>(param.index)] = value;
+    }
+    for (const auto& text : entry.texts) {
+        const juce::String& value = undo ? text.oldText : text.newText;
+        if (text.kind == 0) {
+            patchName_ = value;
+            pollPatchName_ = value;
+        } else if (text.kind == 1 && text.index >= 0 && text.index < 2) {
+            partNames_[static_cast<std::size_t>(text.index)] = value;
+            pollPartNames_[static_cast<std::size_t>(text.index)] = value;
+        } else if (text.kind == 2 && text.index >= 0 && text.index < 6) {
+            macroNames_[static_cast<std::size_t>(text.index)] = value;
+            pollMacroNames_[static_cast<std::size_t>(text.index)] = value;
+        }
+    }
+    pendingParams_.clear();
+    pendingPatch_ = false;
+    pendingPart_.fill(false);
+    pendingMacro_.fill(false);
+    applyingHistory_ = false;
+    if (auto* editor = getActiveEditor())
+        editor->repaint();
 }
 
 juce::AudioProcessorValueTreeState::ParameterLayout
@@ -686,6 +893,7 @@ TypePAlphaAudioProcessor::createLayout()
 
 TypePAlphaAudioProcessor::~TypePAlphaAudioProcessor()
 {
+    stopTimer();
     for (const auto& spec : kP1ParamSpecs)
         apvts_.removeParameterListener(spec.id, this);
 }
@@ -1605,6 +1813,11 @@ void TypePAlphaAudioProcessor::setStateInformation(const void* data, int sizeInB
     resetPhaseMaps();
     paramsDirty_.store(true, std::memory_order_relaxed);
     updateHostDisplay(juce::AudioProcessor::ChangeDetails().withProgramChanged(true));
+    /* A project restore is not an undoable edit: the restored values become
+     * the new baseline and the history starts empty. */
+    history_.clear();
+    historyPos_ = 0;
+    captureInitialHistory();
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()

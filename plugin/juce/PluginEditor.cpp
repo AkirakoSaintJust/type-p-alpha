@@ -293,6 +293,52 @@ private:
     juce::String multiName_{"init patch"};
 };
 
+class HistoryButton : public juce::Button {
+public:
+    explicit HistoryButton(bool redo)
+        : juce::Button(redo ? "redo" : "undo"), redo_(redo)
+    {
+        setSize(26, 22);
+    }
+
+    void paintButton(juce::Graphics& g, bool hover, bool down) override
+    {
+        auto area = getLocalBounds().toFloat().reduced(1.0f);
+        g.setColour(p1::ui::colour(down ? p1::tokens::lineStrong
+                                        : p1::tokens::bg));
+        g.fillRoundedRectangle(area, 3.0f);
+        g.setColour(p1::ui::colour(
+            isEnabled() ? (hover ? p1::tokens::pinkBright : p1::tokens::pink)
+                        : p1::tokens::lineStrong));
+        const auto centre = area.getCentre();
+        const float radius =
+            juce::jmin(area.getWidth(), area.getHeight()) * 0.30f;
+        juce::Graphics::ScopedSaveState saved(g);
+        if (!redo_)
+            g.addTransform(juce::AffineTransform::scale(-1.0f, 1.0f, centre.x,
+                                                        centre.y));
+        juce::Path arc;
+        arc.addCentredArc(centre.x, centre.y, radius, radius, 0.0f, -2.4f,
+                          0.6f, true);
+        g.strokePath(arc, juce::PathStrokeType(1.4f));
+        const float ax = centre.x + radius * std::cos(0.6f);
+        const float ay = centre.y + radius * std::sin(0.6f);
+        const float tx = -std::sin(0.6f);
+        const float ty = std::cos(0.6f);
+        juce::Path head;
+        const float length = 3.6f;
+        const float width = 2.2f;
+        head.startNewSubPath(ax, ay);
+        head.lineTo(ax - tx * length + ty * width, ay - ty * length - tx * width);
+        head.lineTo(ax - tx * length - ty * width, ay - ty * length + tx * width);
+        head.closeSubPath();
+        g.fillPath(head);
+    }
+
+private:
+    bool redo_ = false;
+};
+
 class Toolbar : public juce::Component {
 public:
     explicit Toolbar(PluginEditor& editor) : editor_(editor)
@@ -324,6 +370,16 @@ public:
         partButtons_[1]->onClick = [this] { editor_.setActivePart(1); };
         addAndMakeVisible(*partButtons_[0]);
         addAndMakeVisible(*partButtons_[1]);
+        undoButton_ = std::make_unique<HistoryButton>(false);
+        redoButton_ = std::make_unique<HistoryButton>(true);
+        undoButton_->onClick = [this] { editor_.processor().undo(); };
+        redoButton_->onClick = [this] { editor_.processor().redo(); };
+        undoButton_->setTooltip("undo");
+        redoButton_->setTooltip("redo");
+        undoButton_->setEnabled(false);
+        redoButton_->setEnabled(false);
+        addAndMakeVisible(*undoButton_);
+        addAndMakeVisible(*redoButton_);
         edit_.setButtonText("single part library...");
         edit_.onClick = [this] { editor_.showSinglePartsBrowser(); };
         addAndMakeVisible(edit_);
@@ -340,6 +396,8 @@ public:
         x += 12;
         partTiles_[0]->setBounds(x, 11, 36, 22);
         partTiles_[1]->setBounds(x + 40, 11, 36, 22);
+        undoButton_->setBounds(x + 80, 11, 26, 22);
+        redoButton_->setBounds(x + 110, 11, 26, 22);
         const int right = getWidth() - 16;
         const int actionsWidth = 176;
         edit_.setBounds(right - actionsWidth, 10, actionsWidth, 24);
@@ -385,6 +443,17 @@ public:
             partButtons_[static_cast<size_t>(i)]->setActive(
                 editor_.activePart() == i);
         }
+        auto& processor = editor_.processor();
+        const bool canUndo = processor.canUndo();
+        const bool canRedo = processor.canRedo();
+        if (undoButton_->isEnabled() != canUndo)
+            undoButton_->setEnabled(canUndo);
+        if (redoButton_->isEnabled() != canRedo)
+            redoButton_->setEnabled(canRedo);
+        undoButton_->setTooltip(
+            canUndo ? "undo: " + processor.undoText() : "nothing to undo");
+        redoButton_->setTooltip(
+            canRedo ? "redo: " + processor.redoText() : "nothing to redo");
     }
 
 private:
@@ -416,6 +485,8 @@ private:
         opAttach_{};
     std::array<std::unique_ptr<p1::ui::P1MuteTile>, 2> partTiles_{};
     std::array<std::unique_ptr<PartChoiceButton>, 2> partButtons_{};
+    std::unique_ptr<HistoryButton> undoButton_{};
+    std::unique_ptr<HistoryButton> redoButton_{};
     PartChoiceButton edit_{"part library actions..."};
 };
 
@@ -1801,7 +1872,7 @@ void PluginEditor::deletePartFromSlot(int slot)
     reportLibrarySave(processor_.saveLibrary());
 }
 
-void PluginEditor::savePatchToSlot(int slot, int mode)
+void PluginEditor::savePatchToSlot(int slot, int mode, bool samePart)
 {
     auto& store = processor_.presets();
     std::vector<uint8_t> partSlots(static_cast<std::size_t>(kP1PartCount), 0xFF);
@@ -1810,23 +1881,49 @@ void PluginEditor::savePatchToSlot(int slot, int mode)
     std::vector<int32_t> channel(static_cast<std::size_t>(kP1PartCount), 0);
     std::vector<int32_t> low(static_cast<std::size_t>(kP1PartCount), 0);
     std::vector<int32_t> high(static_cast<std::size_t>(kP1PartCount), 127);
-    for (int part = 0; part < kP1PartCount; ++part) {
-        int source = store.partSource(part);
-        const bool missing = source < 0 || !store.partUsed(source);
+    int sharedSource = -1;
+    if (samePart) {
+        /* One part record serves both parts. Save it once through the same
+         * discard/new/mutate choice, then point both sources at it. */
+        sharedSource = store.partSource(0);
+        const bool missing =
+            sharedSource < 0 || !store.partUsed(sharedSource);
         if (mode == 1 || missing) {
-            source = store.findFreePartSlot();
-            if (source < 0)
+            sharedSource = store.findFreePartSlot();
+            if (sharedSource < 0)
                 return;
-            if (!store.savePart(source,
-                                processor_.getPartName(part).toStdString(),
-                                currentPartParams(part)))
+            if (!store.savePart(sharedSource,
+                                processor_.getPartName(0).toStdString(),
+                                currentPartParams(0)))
                 return;
-            store.setPartSource(part, source);
+            store.setPartSource(0, sharedSource);
         } else if (mode == 2) {
-            if (!store.savePart(source,
-                                processor_.getPartName(part).toStdString(),
-                                currentPartParams(part)))
+            if (!store.savePart(sharedSource,
+                                processor_.getPartName(0).toStdString(),
+                                currentPartParams(0)))
                 return;
+        }
+        store.setPartSource(1, sharedSource);
+    }
+    for (int part = 0; part < kP1PartCount; ++part) {
+        int source = samePart ? sharedSource : store.partSource(part);
+        if (!samePart) {
+            const bool missing = source < 0 || !store.partUsed(source);
+            if (mode == 1 || missing) {
+                source = store.findFreePartSlot();
+                if (source < 0)
+                    return;
+                if (!store.savePart(source,
+                                    processor_.getPartName(part).toStdString(),
+                                    currentPartParams(part)))
+                    return;
+                store.setPartSource(part, source);
+            } else if (mode == 2) {
+                if (!store.savePart(source,
+                                    processor_.getPartName(part).toStdString(),
+                                    currentPartParams(part)))
+                    return;
+            }
         }
         partSlots[static_cast<std::size_t>(part)] =
             source >= 0 && source < p1::PresetStore::kPartSlots
@@ -2008,15 +2105,24 @@ void PluginEditor::showPatchBrowser()
 
 void PluginEditor::showPatchSaveMode(int slot)
 {
-    auto body = std::make_unique<ModeListBody>(
-        juce::StringArray{"discard edits to parts", "save as new parts",
-                          "mutate parts in place"},
-        0);
+    /* If both parts carry the same part data (name and parameters), the save
+     * choices apply to one part and the multi can point both sources at it. */
+    const bool samePart =
+        currentPartParams(0) == currentPartParams(1) &&
+        processor_.getPartName(0) == processor_.getPartName(1);
+    const juce::StringArray modes =
+        samePart ? juce::StringArray{"discard edits to part",
+                                     "save as new part",
+                                     "mutate part in place"}
+                 : juce::StringArray{"discard edits to parts",
+                                     "save as new parts",
+                                     "mutate parts in place"};
+    auto body = std::make_unique<ModeListBody>(modes, 0);
     auto* bodyPtr = body.get();
     dialog_ = std::make_unique<p1::ui::P1Dialog>(
         "save multi-patch", std::move(body), 420, 280,
         juce::StringArray{"save", "cancel"},
-        [this, bodyPtr, slot](int button) {
+        [this, bodyPtr, slot, samePart](int button) {
             if (button == 0) {
                 const int mode = bodyPtr->selected();
                 closeDialog();
@@ -2024,9 +2130,11 @@ void PluginEditor::showPatchSaveMode(int slot)
                     showConfirm(
                         "overwrite multi-patch slot " +
                             juce::String(slot + 1).paddedLeft('0', 2) + "?",
-                        [this, slot, mode] { savePatchToSlot(slot, mode); });
+                        [this, slot, mode, samePart] {
+                            savePatchToSlot(slot, mode, samePart);
+                        });
                 } else {
-                    savePatchToSlot(slot, mode);
+                    savePatchToSlot(slot, mode, samePart);
                 }
             } else {
                 closeDialog();

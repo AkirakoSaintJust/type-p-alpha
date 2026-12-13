@@ -2369,8 +2369,8 @@ definition. An empty description means the declaration has no leading comment.
 | `kSpectrumMaskNames` | global | `plugin/juce/PagesSpectral.cpp:49` | `const char* const kSpectrumMaskNames[3] = {"live", "dead", "both"}` |  |
 | `kWidth` | global | `plugin/juce/PluginEditor.cpp:14` | `constexpr int kWidth = 1240` |  |
 | `kHeight` | global | `plugin/juce/PluginEditor.cpp:15` | `constexpr int kHeight = 985` |  |
-| `p1` | alias | `plugin/juce/PluginEditor.cpp:424` | `using namespace p1` |  |
-| `ui` | alias | `plugin/juce/PluginEditor.cpp:425` | `using namespace p1::ui` |  |
+| `p1` | alias | `plugin/juce/PluginEditor.cpp:493` | `using namespace p1` |  |
+| `ui` | alias | `plugin/juce/PluginEditor.cpp:494` | `using namespace p1::ui` |  |
 | `kCoreRate` | global | `plugin/juce/PluginProcessor.cpp:20` | `constexpr double kCoreRate = 96000.0` |  |
 | `kControlBlock` | global | `plugin/juce/PluginProcessor.cpp:21` | `constexpr int kControlBlock = 64` |  |
 | `kStateVersion` | global | `plugin/juce/PluginProcessor.cpp:22` | `constexpr int kStateVersion = 21` |  |
@@ -2382,7 +2382,7 @@ definition. An empty description means the declaration has no leading comment.
 | `kPitchStateVersion` | global | `plugin/juce/PluginProcessor.cpp:38` | `constexpr int kPitchStateVersion = 20` | The state version that rewrote the pitch inputs from the linear frequency offset to the octave scale. |
 | `kDepthStateVersion` | global | `plugin/juce/PluginProcessor.cpp:41` | `constexpr int kDepthStateVersion = 21` | The state version that moved the amplitude/spectral/phase LFO depths to finer destination units. |
 | `kUiPageCount` | global | `plugin/juce/PluginProcessor.h:27` | `inline constexpr int kUiPageCount = 12` | The twelve editor tabs: multi, macros, part mod, op envs, op lfos, op phase, op phase envs, op phase lfos, op sync, spectra a, spectra b, spectra mod. |
-| `processBlock` | alias | `plugin/juce/PluginProcessor.h:67` | `using juce::AudioProcessor::processBlock` |  |
+| `processBlock` | alias | `plugin/juce/PluginProcessor.h:68` | `using juce::AudioProcessor::processBlock` |  |
 | `kTempoParamID` | global | `plugin/juce/TempoTracker.h:6` | `inline constexpr const char* kTempoParamID = "tempo_bpm"` |  |
 | `kTempoManualParamID` | global | `plugin/juce/TempoTracker.h:7` | `inline constexpr const char* kTempoManualParamID = "tempo_manual"` |  |
 | `kTempoMin` | global | `plugin/juce/TempoTracker.h:8` | `inline constexpr double kTempoMin = 20.0` |  |
@@ -2424,7 +2424,7 @@ definition. An empty description means the declaration has no leading comment.
 | `kVoices` | global | `plugin/tests/additive_engine_bench.cpp:26` | `constexpr int kVoices = 24` |  |
 | `failures` | global | `plugin/tests/beta4_engine.cpp:17` | `int failures = 0` |  |
 | `failures` | global | `plugin/tests/depth_scale.cpp:20` | `int failures = 0` |  |
-| `Section` | alias | `plugin/tests/editor_snapshot.cpp:722` | `using Section = PluginEditor::OperatorSection` |  |
+| `Section` | alias | `plugin/tests/editor_snapshot.cpp:735` | `using Section = PluginEditor::OperatorSection` |  |
 | `kRate` | global | `plugin/tests/engine_bench.cpp:21` | `constexpr int kRate = 96000` |  |
 | `kBlock` | global | `plugin/tests/engine_bench.cpp:22` | `constexpr int kBlock = 64` |  |
 | `failures` | global | `plugin/tests/engine_parity.cpp:28` | `int failures = 0` |  |

@@ -140,6 +140,14 @@ void PluginEditor::togglePartMute(int part, bool muted) { ... }
 
 The same helper is used by the part card header and the toolbar.
 
+After the part tiles are the undo and redo buttons (`HistoryButton`). They
+drive the processor's history: a 50 ms poll of the parameter values and the
+patch, part and macro names, coalesced until 250 ms of quiet, gives one entry
+per gesture. A drag, a typed value, a copy/paste or a patch load each collapse
+to one entry. The stack holds 100 entries, is not saved with the project, and a
+project restore starts a fresh baseline. The buttons are disabled at the ends
+and their tooltips name the change.
+
 ## Parameter binding
 
 Most controls take an `APVTS& state` and a parameter id. `ParamKnob` binds a
@@ -370,6 +378,12 @@ save as an edit. Deleting a part also deletes the multi-patches that refer to it
 because a patch may not point at an empty part slot. When `pc recall` is on,
 MIDI Program Change 0 to 63 loads multi slots 01 to 64; the switch is saved in
 the plugin state and defaults to off.
+
+When a multi's two parts carry the same part record (the same name and
+parameters), the save dialog offers `discard edits to part`, `save as new part`
+and `mutate part in place` (singular). It saves one record and points both part
+sources at it; the per-part multi settings (level, pan, key range, channel and
+delay) stay separate so the two parts can still differ on the multi tab.
 
 The editor uses dialogs for:
 

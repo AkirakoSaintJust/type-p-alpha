@@ -93,15 +93,16 @@ field index in `state-fields.md`.
 | `SegmentButton` | class | `plugin/juce/PluginEditor.cpp:38` | 1 |  |
 | `PartChoiceButton` | class | `plugin/juce/PluginEditor.cpp:72` | 1 |  |
 | `Header` | class | `plugin/juce/PluginEditor.cpp:108` | 17 |  |
-| `Toolbar` | class | `plugin/juce/PluginEditor.cpp:296` | 6 |  |
-| `ListBody` | class | `plugin/juce/PluginEditor.cpp:427` | 4 |  |
-| `SlotListBody` | class | `plugin/juce/PluginEditor.cpp:489` | 2 |  |
-| `ModeListBody` | class | `plugin/juce/PluginEditor.cpp:523` | 1 |  |
-| `AlgTile` | class | `plugin/juce/PluginEditor.cpp:545` | 3 |  |
-| `AlgPickerBody` | class | `plugin/juce/PluginEditor.cpp:591` | 3 |  |
-| `RenameBody` | class | `plugin/juce/PluginEditor.cpp:639` | 2 |  |
-| `LibraryFooter` | class | `plugin/juce/PluginEditor.cpp:676` | 4 | The library dialogs use a grid footer: action columns above, import/export on the left and cancel on the right. |
-| `Item` | struct | `plugin/juce/PluginEditor.cpp:678` | 2 |  |
+| `HistoryButton` | class | `plugin/juce/PluginEditor.cpp:296` | 1 |  |
+| `Toolbar` | class | `plugin/juce/PluginEditor.cpp:342` | 8 |  |
+| `ListBody` | class | `plugin/juce/PluginEditor.cpp:496` | 4 |  |
+| `SlotListBody` | class | `plugin/juce/PluginEditor.cpp:558` | 2 |  |
+| `ModeListBody` | class | `plugin/juce/PluginEditor.cpp:592` | 1 |  |
+| `AlgTile` | class | `plugin/juce/PluginEditor.cpp:614` | 3 |  |
+| `AlgPickerBody` | class | `plugin/juce/PluginEditor.cpp:660` | 3 |  |
+| `RenameBody` | class | `plugin/juce/PluginEditor.cpp:708` | 2 |  |
+| `LibraryFooter` | class | `plugin/juce/PluginEditor.cpp:745` | 4 | The library dialogs use a grid footer: action columns above, import/export on the left and cancel on the right. |
+| `Item` | struct | `plugin/juce/PluginEditor.cpp:747` | 2 |  |
 | `Header` | class forward declaration | `plugin/juce/PluginEditor.h:16` | 0 |  |
 | `Toolbar` | class forward declaration | `plugin/juce/PluginEditor.h:17` | 0 |  |
 | `P1Canvas` | class | `plugin/juce/PluginEditor.h:21` | 1 |  |
@@ -109,12 +110,15 @@ field index in `state-fields.md`.
 | `PluginEditor` | class | `plugin/juce/PluginEditor.h:34` | 75 | The JUCE editor for the whole panel. |
 | `PartFxSection` | enum | `plugin/juce/PluginEditor.h:36` | 7 |  |
 | `OperatorSection` | enum | `plugin/juce/PluginEditor.h:46` | 16 |  |
-| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1301` | 1 |  |
+| `LockRelease` | struct | `plugin/juce/PluginProcessor.cpp:1509` | 1 |  |
 | `ScopeRing` | class | `plugin/juce/PluginProcessor.h:29` | 6 | The single-producer/single-consumer scope ring. |
 | `LibrarySaveResult` | struct | `plugin/juce/PluginProcessor.h:46` | 7 | The outcome of a library save. A conflict means another instance wrote the slot first, so the disk version stayed and the local edit is still only in memory. `unreadable` means the file exists but could not be parsed, so nothing was written over it. |
-| `TypePAlphaAudioProcessor` | class | `plugin/juce/PluginProcessor.h:56` | 100 | The JUCE audio processor and the host-facing plugin object. |
-| `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:138` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
-| `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:174` | 2 |  |
+| `TypePAlphaAudioProcessor` | class | `plugin/juce/PluginProcessor.h:56` | 126 | The JUCE audio processor and the host-facing plugin object. |
+| `MacroFeedback` | struct | `plugin/juce/PluginProcessor.h:151` | 3 | What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob. |
+| `HistoryParam` | struct | `plugin/juce/PluginProcessor.h:187` | 3 |  |
+| `HistoryText` | struct | `plugin/juce/PluginProcessor.h:192` | 4 |  |
+| `HistoryEntry` | struct | `plugin/juce/PluginProcessor.h:198` | 3 |  |
+| `ScheduledEvent` | struct | `plugin/juce/PluginProcessor.h:224` | 2 |  |
 | `TempoTracker` | class | `plugin/juce/TempoTracker.h:16` | 6 | Resolves the effective tempo once per block. The host playhead is first, an incoming MIDI clock is the fallback when the host gives no tempo, and the manual BPM is the last resort. The manual switch forces the manual value, so a DAW that reports a tempo cannot overwrite a deliberate setting. |
 | `SpecBlock` | struct | `plugin/preset/PresetStore.cpp:915` | 3 | The spectral blocks: version 14 target, version 13 rates base and the separate version 13 depth. |
 | `PresetStore` | class | `plugin/preset/PresetStore.hpp:16` | 73 | The in-memory preset bank. The byte layout comes from the engine's presets.c record functions, so a plugin bank round-trips with the device. |
@@ -1668,9 +1672,22 @@ Methods:
 - `void setSpectroMode(bool spectro)`
 - `void drawWordmark(juce::Graphics& g)`
 
+### `HistoryButton`
+
+`class` at `plugin/juce/PluginEditor.cpp:296` through line 340.
+
+Fields and enumerators:
+
+- `bool redo_ = false;`
+
+Methods:
+
+- `explicit HistoryButton(bool redo) : juce::Button(redo ? "redo" : "undo"), redo_(redo)`
+- `void paintButton(juce::Graphics& g, bool hover, bool down) override`
+
 ### `Toolbar`
 
-`class` at `plugin/juce/PluginEditor.cpp:296` through line 420.
+`class` at `plugin/juce/PluginEditor.cpp:342` through line 489.
 
 Fields and enumerators:
 
@@ -1679,6 +1696,8 @@ Fields and enumerators:
 - `std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment>, 4> opAttach_{};`
 - `std::array<std::unique_ptr<p1::ui::P1MuteTile>, 2> partTiles_{};`
 - `std::array<std::unique_ptr<PartChoiceButton>, 2> partButtons_{};`
+- `std::unique_ptr<HistoryButton> undoButton_{};`
+- `std::unique_ptr<HistoryButton> redoButton_{};`
 - `PartChoiceButton edit_{"part library actions..."};`
 
 Methods:
@@ -1692,7 +1711,7 @@ Methods:
 
 ### `ListBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:427` through line 487.
+`class` at `plugin/juce/PluginEditor.cpp:496` through line 556.
 
 Fields and enumerators:
 
@@ -1712,7 +1731,7 @@ Methods:
 
 ### `SlotListBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:489` through line 521.
+`class` at `plugin/juce/PluginEditor.cpp:558` through line 590.
 
 Fields and enumerators:
 
@@ -1726,7 +1745,7 @@ Methods:
 
 ### `ModeListBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:523` through line 543.
+`class` at `plugin/juce/PluginEditor.cpp:592` through line 612.
 
 Fields and enumerators:
 
@@ -1739,7 +1758,7 @@ Methods:
 
 ### `AlgTile`
 
-`class` at `plugin/juce/PluginEditor.cpp:545` through line 589.
+`class` at `plugin/juce/PluginEditor.cpp:614` through line 658.
 
 Fields and enumerators:
 
@@ -1756,7 +1775,7 @@ Methods:
 
 ### `AlgPickerBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:591` through line 637.
+`class` at `plugin/juce/PluginEditor.cpp:660` through line 706.
 
 Fields and enumerators:
 
@@ -1773,7 +1792,7 @@ Methods:
 
 ### `RenameBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:639` through line 672.
+`class` at `plugin/juce/PluginEditor.cpp:708` through line 741.
 
 Fields and enumerators:
 
@@ -1789,7 +1808,7 @@ Methods:
 
 ### `LibraryFooter`
 
-`class` at `plugin/juce/PluginEditor.cpp:676` through line 737.
+`class` at `plugin/juce/PluginEditor.cpp:745` through line 806.
 
 The library dialogs use a grid footer: action columns above, import/export on the left and cancel on the right.
 
@@ -1808,7 +1827,7 @@ Methods:
 
 ### `Item`
 
-`struct` at `plugin/juce/PluginEditor.cpp:678` through line 681.
+`struct` at `plugin/juce/PluginEditor.cpp:747` through line 750.
 
 Fields and enumerators:
 
@@ -1885,7 +1904,7 @@ Fields and enumerators:
 - `void savePartToSlot(int part, int slot);`
 - `void loadPartFromSlot(int part, int slot);`
 - `void deletePartFromSlot(int slot);`
-- `void savePatchToSlot(int slot, int mode = 0);`
+- `void savePatchToSlot(int slot, int mode = 0, bool samePart = false);`
 - `void loadPatchFromSlot(int slot);`
 - `void deleteMultiFromSlot(int slot);`
 - `void showConfirm(const juce::String& message, std::function<void()> onConfirm, const juce::String& title = "confirm save", const juce::String& confirm = "save");`
@@ -1939,7 +1958,7 @@ Fields and enumerators:
 
 ### `LockRelease`
 
-`struct` at `plugin/juce/PluginProcessor.cpp:1301` through line 1304.
+`struct` at `plugin/juce/PluginProcessor.cpp:1509` through line 1512.
 
 Fields and enumerators:
 
@@ -1982,7 +2001,7 @@ Fields and enumerators:
 
 ### `TypePAlphaAudioProcessor`
 
-`class` at `plugin/juce/PluginProcessor.h:56` through line 242.
+`class` at `plugin/juce/PluginProcessor.h:56` through line 292.
 
 The JUCE audio processor and the host-facing plugin object.
 
@@ -1995,6 +2014,10 @@ Fields and enumerators:
 - `juce::AudioProcessorEditor* createEditor() override;`
 - `void getStateInformation(juce::MemoryBlock& destData) override;`
 - `void setStateInformation(const void* data, int sizeInBytes) override;`
+- `juce::String undoText() const;`
+- `juce::String redoText() const;`
+- `void undo();`
+- `void redo();`
 - `void ensureLibraryLoaded();`
 - `void resetPhaseMaps();`
 - `LibrarySaveResult saveLibrary();`
@@ -2024,11 +2047,7 @@ Fields and enumerators:
 - `void syncMacros();`
 - `void updateTempo(const juce::MidiBuffer& midi, int frames);`
 - `void renderCore(int32_t* out, int frames);`
-- `void pushTapScopes(p1::Engine& engine, int frames);`
-- `void publishMorph(p1::Engine& engine);`
-- `void publishPhaseMaps(p1::Engine& engine);`
-- `void feedScheduled(int64_t limit);`
-- ... and 60 more fields.
+- ... and 86 more fields.
 
 Methods:
 
@@ -2043,6 +2062,8 @@ Methods:
 - `void setCurrentProgram(int) override`
 - `const juce::String getProgramName(int) override`
 - `void changeProgramName(int, const juce::String&) override`
+- `bool canUndo() const`
+- `bool canRedo() const`
 - `void setLibraryFileForTesting(const juce::File& file)`
 - `juce::AudioProcessorValueTreeState& parameters()`
 - `p1::PresetStore& presets()`
@@ -2060,7 +2081,7 @@ Methods:
 
 ### `MacroFeedback`
 
-`struct` at `plugin/juce/PluginProcessor.h:138` through line 142.
+`struct` at `plugin/juce/PluginProcessor.h:151` through line 155.
 
 What a macro destination does to one parameter right now. The stored value stays in the parameter. The `effective` value is the raw value the engine receives, which differs whenever a macro with a range deviates from its knob.
 
@@ -2070,9 +2091,40 @@ Fields and enumerators:
 - `bool hasEffective = false;`
 - `double effective = 0.0;`
 
+### `HistoryParam`
+
+`struct` at `plugin/juce/PluginProcessor.h:187` through line 191.
+
+Fields and enumerators:
+
+- `int index = 0;`
+- `float oldValue = 0.0f;`
+- `float newValue = 0.0f;`
+
+### `HistoryText`
+
+`struct` at `plugin/juce/PluginProcessor.h:192` through line 197.
+
+Fields and enumerators:
+
+- `uint8_t kind = 0;`
+- `int index = 0;`
+- `juce::String oldText;`
+- `juce::String newText;`
+
+### `HistoryEntry`
+
+`struct` at `plugin/juce/PluginProcessor.h:198` through line 202.
+
+Fields and enumerators:
+
+- `std::vector<HistoryParam> params;`
+- `std::vector<HistoryText> texts;`
+- `juce::String label;`
+
 ### `ScheduledEvent`
 
-`struct` at `plugin/juce/PluginProcessor.h:174` through line 177.
+`struct` at `plugin/juce/PluginProcessor.h:224` through line 227.
 
 Fields and enumerators:
 
