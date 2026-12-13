@@ -37,6 +37,19 @@ P1_MATH_INLINE int32_t p1_q15_mul32(int32_t a, int32_t b)
     return (int32_t)((a * b + (1 << 14)) >> 15);
 }
 
+/* A DC blocker's `r*y` term: Q15 multiply, but guaranteed to move toward zero
+ * by at least one unit. A pole this close to unity rounds to a fixed point for
+ * every |y| below 0.5/(1-r) (`round(r*y) == y`), so the plain multiply stalls
+ * and leaves a permanent DC offset in the output once the signal ends. The
+ * forced step is the same trick `p1_onepole` uses to reach its target. */
+P1_MATH_INLINE int32_t p1_dc_leak(int32_t r, int32_t y)
+{
+    int32_t leak = p1_q15_mul(r, y);
+    if (leak == y && y != 0)
+        leak += y > 0 ? -1 : 1;
+    return leak;
+}
+
 /* Q16 x Q16 -> Q16, rounded (gains, coefficients). */
 P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)
 {

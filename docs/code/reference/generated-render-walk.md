@@ -15,22 +15,22 @@ description of each generated node block.
 | `type_p_alpha_render_pre_block` | 8874 | per-control-block gate, pan, portamento and voice-delay work |
 | `type_p_alpha_render_voices_block` | 9660 | the per-voice node graph and audio render |
 | `type_p_alpha_render_post_block` | 22466 | DC blocker and interleaved output |
-| `type_p_alpha_dsp_render_s` | 22484 | drive 64-sample blocks through pre, voices and post |
-| `type_p_alpha_dsp_reset_s` | 22494 | clear the voice and mono state |
-| `type_p_alpha_dsp_note_on_ch_s` | 22506 | part/channel routing, poly and mono allocation |
-| `type_p_alpha_dsp_note_on_s` | 22637 | omni note-on wrapper |
-| `type_p_alpha_dsp_note_off_ch_s` | 22642 | channel-aware release and mono fallback |
-| `type_p_alpha_dsp_note_off_s` | 22689 | omni note-off wrapper |
-| `type_p_alpha_dsp_all_notes_off_ch_s` | 22693 | per-channel panic |
-| `type_p_alpha_dsp_all_notes_off_s` | 22708 | global panic |
-| `type_p_alpha_dsp_set_bend_ch_q16_s` | 22712 | per-channel bend and note-derived increments |
-| `type_p_alpha_dsp_set_bend_q16_s` | 22728 | omni bend wrapper |
-| `type_p_alpha_dsp_lit_s` | 22732 | 27-note voice activity mask |
-| `type_p_alpha_dsp_quiet_s` | 22741 | gate test |
-| `type_p_alpha_dsp_set_param_s` | 22747 | clamped parameter write through the slot table |
-| `type_p_alpha_dsp_get_param_s` | 22755 | parameter read through the slot table |
-| `type_p_alpha_dsp_param_count` | 22759 | manifest parameter count |
-| `type_p_alpha_dsp_tap_s` | 22761 | per-channel tap buffer |
+| `type_p_alpha_dsp_render_s` | 22486 | drive 64-sample blocks through pre, voices and post |
+| `type_p_alpha_dsp_reset_s` | 22496 | clear the voice and mono state |
+| `type_p_alpha_dsp_note_on_ch_s` | 22512 | part/channel routing, poly and mono allocation |
+| `type_p_alpha_dsp_note_on_s` | 22643 | omni note-on wrapper |
+| `type_p_alpha_dsp_note_off_ch_s` | 22648 | channel-aware release and mono fallback |
+| `type_p_alpha_dsp_note_off_s` | 22695 | omni note-off wrapper |
+| `type_p_alpha_dsp_all_notes_off_ch_s` | 22699 | per-channel panic |
+| `type_p_alpha_dsp_all_notes_off_s` | 22714 | global panic |
+| `type_p_alpha_dsp_set_bend_ch_q16_s` | 22718 | per-channel bend and note-derived increments |
+| `type_p_alpha_dsp_set_bend_q16_s` | 22734 | omni bend wrapper |
+| `type_p_alpha_dsp_lit_s` | 22738 | 27-note voice activity mask |
+| `type_p_alpha_dsp_quiet_s` | 22747 | gate test |
+| `type_p_alpha_dsp_set_param_s` | 22753 | clamped parameter write through the slot table |
+| `type_p_alpha_dsp_get_param_s` | 22761 | parameter read through the slot table |
+| `type_p_alpha_dsp_param_count` | 22765 | manifest parameter count |
+| `type_p_alpha_dsp_tap_s` | 22767 | per-channel tap buffer |
 
 ## Distinct block comments in the per-voice renderer
 

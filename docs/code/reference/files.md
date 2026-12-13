@@ -13,10 +13,10 @@ Every tracked source and build file, with its line count and role.
 | `engine/gen/naive_wave.h` | 915 | C/C++ header | The classic oscillator shapes, Q15 |
 | `engine/gen/tables.c` | 4 | C | generated algorithm routing weights |
 | `engine/gen/tables.h` | 6 | C/C++ header | generated routing table declaration |
-| `engine/gen/type_p_alpha_dsp.c` | 22765 | C | generated parameter table, init table, note allocation and render code |
+| `engine/gen/type_p_alpha_dsp.c` | 22771 | C | generated parameter table, init table, note allocation and render code |
 | `engine/gen/wave_harmonics.h` | 25 | C/C++ header | generated harmonic magnitude table for the 14 waves |
 | `engine/gen/wavetable.h` | 2964 | C/C++ header | generated 14-waveform oscillator union, additive bank included |
-| `engine/hal/p1_math.h` | 461 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
+| `engine/hal/p1_math.h` | 474 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
 | `engine/hal/p1_simd.h` | 21 | C/C++ header | Compile-time SIMD backend selection |
 | `engine/hal/p1_simd_math.h` | 437 | C/C++ header | Vector integer primitives for the sample-outer voice path |
 | `engine/hal/spectral.h` | 305 | C/C++ header | additive spectral bank generator, morph reader and crossfade |
@@ -70,7 +70,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/juce/PagesOperators.cpp` | 251 | C++ | operator oscillator, envelope and LFO columns |
 | `plugin/juce/PagesPhase.cpp` | 924 | C++ | phase-map page, transfer-curve view and phase controls |
 | `plugin/juce/PagesSpectral.cpp` | 1176 | C++ | spectral a/b editors, spectral modulation page and displays |
-| `plugin/juce/PluginEditor.cpp` | 2176 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
+| `plugin/juce/PluginEditor.cpp` | 2178 | C++ | JUCE editor, header, toolbar, dialogs and page switching |
 | `plugin/juce/PluginEditor.h` | 160 | C/C++ header | JUCE editor declaration and page state |
 | `plugin/juce/PluginProcessor.cpp` | 1826 | C++ | JUCE processor, block path, MIDI scheduling, parameter sync and library save |
 | `plugin/juce/PluginProcessor.h` | 292 | C/C++ header | JUCE processor declaration, scope rings and snapshot buffers |
@@ -85,7 +85,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/additive_engine_bench.cpp` | 155 | C++ | Headless additive engine prototype: the real voice graph with the additive oscillator and the per-voice envelope morph |
 | `plugin/tests/beta4_engine.cpp` | 371 | C++ | Beta 4 engine checks: per-operator CSM sync, the frequency envelope, and the loop3/through-release envelope modes |
 | `plugin/tests/depth_scale.cpp` | 132 | C++ | The finer LFO depth units: the amplitude level runs in hundredths, so a depth of one hundredth is far below the old whole-level step while the full range is unchanged |
-| `plugin/tests/editor_snapshot.cpp` | 1136 | C++ | Milestone 3: render the designed editor to PNG for visual review |
+| `plugin/tests/editor_snapshot.cpp` | 1139 | C++ | Milestone 3: render the designed editor to PNG for visual review |
 | `plugin/tests/engine_bench.cpp` | 232 | C++ | Headless performance bench for the product engine and the output rate bridge |
 | `plugin/tests/engine_parity.cpp` | 715 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/engine_render_reference.h` | 98 | C/C++ header | The captured Type P.alpha engine render at 96 kHz: note on at 60, velocity 100, then the release |
@@ -116,7 +116,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/tempo_sync.cpp` | 192 | C++ | Tempo sync: every LFO and phase clock can follow the global tempo |
 | `plugin/tests/tempo_tracker.cpp` | 73 | C++ | The tempo resolver: host tempo first, MIDI clock when the host gives none, and the manual value as the fallback or the forced choice |
 | `plugin/tests/ui_frame_bench.cpp` | 186 | C++ | engine, host, preset, UI and audio tests |
-| `plugin/tests/voice_alloc.cpp` | 293 | C++ | engine, host, preset, UI and audio tests |
+| `plugin/tests/voice_alloc.cpp` | 330 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/voice_simd_probe.cpp` | 405 | C++ | Cross-architecture probe for a sample-outer voice path |
 | `plugin/tests/wavetable.cpp` | 129 | C++ | Checks the generated 14-wave table and the analysis table |
 | `plugin/tools/additive_prototype.py` | 180 | Python | parameter, macro, token and snapshot tools |

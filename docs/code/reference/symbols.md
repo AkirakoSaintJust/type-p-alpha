@@ -731,11 +731,11 @@ definition. An empty description means the declaration has no leading comment.
 | `p1_wave_base` | global | `engine/gen/wavetable.h:2962` | `static const uint8_t p1_wave_base[14] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 19, 28, 37, }` |  |
 | `P1_SAMPLE_RATE` | macro | `engine/hal/p1_math.h:16` | `#define P1_SAMPLE_RATE 96000u` |  |
 | `P1_MATH_INLINE` | macro | `engine/hal/p1_math.h:21` | `#define P1_MATH_INLINE static inline __attribute__((always_inline))` | These helpers belong in the hot loop, so they are always inline. The plugin host inlines them at the call site. |
-| `p1_division_q16` | global | `engine/hal/p1_math.h:231` | `static const uint32_t p1_division_q16[27] = { 8192u, 5461u, 12288u, /* 2/1, 2/1., 2/1T */ 16384u, 10923u, 24576u, /* ...` | The 27 tempo divisions in Q16 cycles per quarter-note beat: 2/1, 1/1, 1/2, 1/4, 1/8, 1/16, 1/32, 1/64 and 1/128, each straight, dotted and triplet. Index 9 is 1/4 straight, the default. A synced LFO phase increment is `bpm_q16 * p1_division_q16[division] / (60 * P1_SAMPLE_RATE)`, because 60 * 96000 * 65536 / 2^32 cancels to 5,760,000. |
-| `p1_fft_alloc` | macro | `engine/hal/p1_math.h:457` | `#define p1_fft_alloc(nfft, inverse, mem, lenmem) kiss_fft_alloc(nfft, inverse, mem, lenmem)` |  |
-| `p1_fft` | macro | `engine/hal/p1_math.h:458` | `#define p1_fft(cfg, in, out) kiss_fft(cfg, in, out)` |  |
-| `p1_fft_free` | macro | `engine/hal/p1_math.h:459` | `#define p1_fft_free kiss_fft_free` |  |
-| `p1_fft_next_fast_size` | macro | `engine/hal/p1_math.h:460` | `#define p1_fft_next_fast_size kiss_fft_next_fast_size` |  |
+| `p1_division_q16` | global | `engine/hal/p1_math.h:244` | `static const uint32_t p1_division_q16[27] = { 8192u, 5461u, 12288u, /* 2/1, 2/1., 2/1T */ 16384u, 10923u, 24576u, /* ...` | The 27 tempo divisions in Q16 cycles per quarter-note beat: 2/1, 1/1, 1/2, 1/4, 1/8, 1/16, 1/32, 1/64 and 1/128, each straight, dotted and triplet. Index 9 is 1/4 straight, the default. A synced LFO phase increment is `bpm_q16 * p1_division_q16[division] / (60 * P1_SAMPLE_RATE)`, because 60 * 96000 * 65536 / 2^32 cancels to 5,760,000. |
+| `p1_fft_alloc` | macro | `engine/hal/p1_math.h:470` | `#define p1_fft_alloc(nfft, inverse, mem, lenmem) kiss_fft_alloc(nfft, inverse, mem, lenmem)` |  |
+| `p1_fft` | macro | `engine/hal/p1_math.h:471` | `#define p1_fft(cfg, in, out) kiss_fft(cfg, in, out)` |  |
+| `p1_fft_free` | macro | `engine/hal/p1_math.h:472` | `#define p1_fft_free kiss_fft_free` |  |
+| `p1_fft_next_fast_size` | macro | `engine/hal/p1_math.h:473` | `#define p1_fft_next_fast_size kiss_fft_next_fast_size` |  |
 | `P1_SIMD_AVX2` | macro | `engine/hal/p1_simd.h:13` | `#define P1_SIMD_AVX2 1` |  |
 | `P1_SIMD_LANES` | macro | `engine/hal/p1_simd.h:14` | `#define P1_SIMD_LANES 8` |  |
 | `P1_SIMD_NEON` | macro | `engine/hal/p1_simd.h:16` | `#define P1_SIMD_NEON 1` |  |
@@ -2369,8 +2369,8 @@ definition. An empty description means the declaration has no leading comment.
 | `kSpectrumMaskNames` | global | `plugin/juce/PagesSpectral.cpp:49` | `const char* const kSpectrumMaskNames[3] = {"live", "dead", "both"}` |  |
 | `kWidth` | global | `plugin/juce/PluginEditor.cpp:14` | `constexpr int kWidth = 1240` |  |
 | `kHeight` | global | `plugin/juce/PluginEditor.cpp:15` | `constexpr int kHeight = 985` |  |
-| `p1` | alias | `plugin/juce/PluginEditor.cpp:493` | `using namespace p1` |  |
-| `ui` | alias | `plugin/juce/PluginEditor.cpp:494` | `using namespace p1::ui` |  |
+| `p1` | alias | `plugin/juce/PluginEditor.cpp:495` | `using namespace p1` |  |
+| `ui` | alias | `plugin/juce/PluginEditor.cpp:496` | `using namespace p1::ui` |  |
 | `kCoreRate` | global | `plugin/juce/PluginProcessor.cpp:20` | `constexpr double kCoreRate = 96000.0` |  |
 | `kControlBlock` | global | `plugin/juce/PluginProcessor.cpp:21` | `constexpr int kControlBlock = 64` |  |
 | `kStateVersion` | global | `plugin/juce/PluginProcessor.cpp:22` | `constexpr int kStateVersion = 21` |  |
@@ -2429,7 +2429,7 @@ definition. An empty description means the declaration has no leading comment.
 | `kBlock` | global | `plugin/tests/engine_bench.cpp:22` | `constexpr int kBlock = 64` |  |
 | `failures` | global | `plugin/tests/engine_parity.cpp:28` | `int failures = 0` |  |
 | `kEngineNoteOn` | global | `plugin/tests/engine_render_reference.h:8` | `inline constexpr std::int32_t kEngineNoteOn[512] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0...` |  |
-| `kEngineRelease` | global | `plugin/tests/engine_render_reference.h:54` | `inline constexpr std::int32_t kEngineRelease[512] = { -33, -33, -39, -39, -43, -43, -48, -48, -52, -52, -57, -57, -62...` |  |
+| `kEngineRelease` | global | `plugin/tests/engine_render_reference.h:54` | `inline constexpr std::int32_t kEngineRelease[512] = { -52, -52, -57, -57, -60, -60, -64, -64, -67, -67, -71, -71, -75...` |  |
 | `failures` | global | `plugin/tests/envelope_stages.cpp:15` | `int failures = 0` |  |
 | `kPi` | global | `plugin/tests/feedback_bipolar.cpp:17` | `constexpr double kPi = 3.14159265358979323846` |  |
 | `kSampleRate` | global | `plugin/tests/feedback_bipolar.cpp:18` | `constexpr double kSampleRate = 96000.0` |  |
@@ -2555,8 +2555,8 @@ definition. An empty description means the declaration has no leading comment.
 | `kWidth` | global | `plugin/tests/ui_frame_bench.cpp:20` | `constexpr int kWidth = 330` |  |
 | `kHeight` | global | `plugin/tests/ui_frame_bench.cpp:21` | `constexpr int kHeight = 50` |  |
 | `kFrames` | global | `plugin/tests/ui_frame_bench.cpp:22` | `constexpr int kFrames = 2000` |  |
-| `kVoices` | global | `plugin/tests/voice_alloc.cpp:14` | `constexpr int kVoices = 24` |  |
-| `failures` | global | `plugin/tests/voice_alloc.cpp:16` | `int failures = 0` |  |
+| `kVoices` | global | `plugin/tests/voice_alloc.cpp:16` | `constexpr int kVoices = 24` |  |
+| `failures` | global | `plugin/tests/voice_alloc.cpp:18` | `int failures = 0` |  |
 | `kVoices` | global | `plugin/tests/voice_simd_probe.cpp:34` | `constexpr int kVoices = 24` |  |
 | `kOps` | global | `plugin/tests/voice_simd_probe.cpp:35` | `constexpr int kOps = 4` |  |
 | `kBlock` | global | `plugin/tests/voice_simd_probe.cpp:36` | `constexpr int kBlock = 64` |  |

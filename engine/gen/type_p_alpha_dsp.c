@@ -22470,11 +22470,13 @@ P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_
         /* One-pole DC blocker: y[n] = x[n] - x[n-1] + r*y[n-1]. `r` (Q15, ~0.999) is the
            pole, so a higher r lowers the high-pass cutoff and lengthens the settle, and it
            removes the DC of an asymmetric pulse such as the APC's. The audio band stays
-           untouched. */
-        int32_t dc_out_x = bus - dc_x1 + p1_q15_mul(dc_r, dc_y1);
+           untouched. The decay uses `p1_dc_leak`, because a Q15 pole this close to unity
+           would otherwise round to a fixed point and hold a permanent DC offset after the
+           signal ends. */
+        int32_t dc_out_x = bus - dc_x1 + p1_dc_leak(dc_r, dc_y1);
         dc_x1 = bus;
         dc_y1 = dc_out_x;
-        int32_t bus_r_out = bus_r - dcr_x1 + p1_q15_mul(dc_r, dcr_y1);
+        int32_t bus_r_out = bus_r - dcr_x1 + p1_dc_leak(dc_r, dcr_y1);
         dcr_x1 = bus_r;
         dcr_y1 = bus_r_out;
         out[f * 2] = dc_out_x; out[f * 2 + 1] = bus_r_out;
@@ -22501,6 +22503,10 @@ P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state) {
     for (uint32_t p = 0; p < N_PART; p++) mono_serial[p] = 0;
     for (uint32_t p = 0; p < N_PART; p++) part_mono_count[p] = 0;
     ages = 0;
+    dcr_x1 = 0;
+    dcr_y1 = 0;
+    dc_x1 = 0;
+    dc_y1 = 0;
 }
 
 P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel) {

@@ -21,54 +21,55 @@ paths in depth.
 | `type_p_alpha_render_voice_vector` |  | `engine/gen/type_p_alpha_dsp.c:9060` | `static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)` | Generated engine function. See `generated-render-walk.md` for its phase. |
 | `type_p_alpha_render_voices_block` |  | `engine/gen/type_p_alpha_dsp.c:9660` | `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)` | Runs the per-voice node graph and the audio render. |
 | `type_p_alpha_render_post_block` |  | `engine/gen/type_p_alpha_dsp.c:22466` | `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)` | Applies the DC blocker and writes interleaved output. |
-| `type_p_alpha_dsp_render_s` |  | `engine/gen/type_p_alpha_dsp.c:22484` | `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)` | Drives 64-sample blocks through pre, voices and post. |
-| `type_p_alpha_dsp_reset_s` |  | `engine/gen/type_p_alpha_dsp.c:22494` | `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)` | Clears the voice, delay and mono state. |
-| `type_p_alpha_dsp_note_on_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:22506` | `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)` | Routes a note to the matching parts and allocates poly or mono voices. |
-| `type_p_alpha_dsp_note_on_s` |  | `engine/gen/type_p_alpha_dsp.c:22637` | `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)` | Omni wrapper for the note-on path. |
-| `type_p_alpha_dsp_note_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:22642` | `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)` | Releases matching voices and applies the mono fallback. |
-| `type_p_alpha_dsp_note_off_s` |  | `engine/gen/type_p_alpha_dsp.c:22689` | `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)` | Omni wrapper for the note-off path. |
-| `type_p_alpha_dsp_all_notes_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:22693` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)` | Releases or kills the voices on one channel. |
-| `type_p_alpha_dsp_all_notes_off_s` |  | `engine/gen/type_p_alpha_dsp.c:22708` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)` | Global panic wrapper. |
-| `type_p_alpha_dsp_set_bend_ch_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:22712` | `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)` | Converts a 14-bit bend to the part ratio and retunes held voices. |
-| `type_p_alpha_dsp_set_bend_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:22728` | `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)` | Omni wrapper for the bend path. |
-| `type_p_alpha_dsp_lit_s` |  | `engine/gen/type_p_alpha_dsp.c:22732` | `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)` | Returns the 27-note activity mask for the keyboard display. |
-| `type_p_alpha_dsp_quiet_s` |  | `engine/gen/type_p_alpha_dsp.c:22741` | `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)` | Reports whether any voice gate is open. |
-| `type_p_alpha_dsp_set_param_s` |  | `engine/gen/type_p_alpha_dsp.c:22747` | `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)` | Clamps and writes one parameter through the slot table. |
-| `type_p_alpha_dsp_get_param_s` |  | `engine/gen/type_p_alpha_dsp.c:22755` | `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)` | Reads one parameter through the slot table. |
-| `type_p_alpha_dsp_param_count` |  | `engine/gen/type_p_alpha_dsp.c:22759` | `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)` | Returns the manifest parameter count. |
-| `type_p_alpha_dsp_tap_s` |  | `engine/gen/type_p_alpha_dsp.c:22761` | `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)` | Returns one tap buffer by channel. |
+| `type_p_alpha_dsp_render_s` |  | `engine/gen/type_p_alpha_dsp.c:22486` | `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)` | Drives 64-sample blocks through pre, voices and post. |
+| `type_p_alpha_dsp_reset_s` |  | `engine/gen/type_p_alpha_dsp.c:22496` | `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)` | Clears the voice, delay and mono state. |
+| `type_p_alpha_dsp_note_on_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:22512` | `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)` | Routes a note to the matching parts and allocates poly or mono voices. |
+| `type_p_alpha_dsp_note_on_s` |  | `engine/gen/type_p_alpha_dsp.c:22643` | `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)` | Omni wrapper for the note-on path. |
+| `type_p_alpha_dsp_note_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:22648` | `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)` | Releases matching voices and applies the mono fallback. |
+| `type_p_alpha_dsp_note_off_s` |  | `engine/gen/type_p_alpha_dsp.c:22695` | `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)` | Omni wrapper for the note-off path. |
+| `type_p_alpha_dsp_all_notes_off_ch_s` |  | `engine/gen/type_p_alpha_dsp.c:22699` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)` | Releases or kills the voices on one channel. |
+| `type_p_alpha_dsp_all_notes_off_s` |  | `engine/gen/type_p_alpha_dsp.c:22714` | `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)` | Global panic wrapper. |
+| `type_p_alpha_dsp_set_bend_ch_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:22718` | `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)` | Converts a 14-bit bend to the part ratio and retunes held voices. |
+| `type_p_alpha_dsp_set_bend_q16_s` |  | `engine/gen/type_p_alpha_dsp.c:22734` | `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)` | Omni wrapper for the bend path. |
+| `type_p_alpha_dsp_lit_s` |  | `engine/gen/type_p_alpha_dsp.c:22738` | `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)` | Returns the 27-note activity mask for the keyboard display. |
+| `type_p_alpha_dsp_quiet_s` |  | `engine/gen/type_p_alpha_dsp.c:22747` | `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)` | Reports whether any voice gate is open. |
+| `type_p_alpha_dsp_set_param_s` |  | `engine/gen/type_p_alpha_dsp.c:22753` | `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)` | Clamps and writes one parameter through the slot table. |
+| `type_p_alpha_dsp_get_param_s` |  | `engine/gen/type_p_alpha_dsp.c:22761` | `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)` | Reads one parameter through the slot table. |
+| `type_p_alpha_dsp_param_count` |  | `engine/gen/type_p_alpha_dsp.c:22765` | `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)` | Returns the manifest parameter count. |
+| `type_p_alpha_dsp_tap_s` |  | `engine/gen/type_p_alpha_dsp.c:22767` | `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)` | Returns one tap buffer by channel. |
 | `p1_q15_mul` |  | `engine/hal/p1_math.h:26` | `P1_MATH_INLINE int32_t p1_q15_mul(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded. The per-sample multiply for Q15 signals/levels. |
 | `p1_q15_mul32` |  | `engine/hal/p1_math.h:35` | `P1_MATH_INLINE int32_t p1_q15_mul32(int32_t a, int32_t b)` | Q15 x Q15 -> Q15, rounded, for operands already known to fit the Q15 range (-32768..32768, including the 32768 unity gain). The product is below 2^30, so a 32-bit multiply is exact and avoids the 64-bit pair MAC. The caller owns the range proof. |
-| `p1_q16_mul` |  | `engine/hal/p1_math.h:41` | `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)` | Q16 x Q16 -> Q16, rounded (gains, coefficients). |
-| `p1_q31_mul` |  | `engine/hal/p1_math.h:47` | `P1_MATH_INLINE int32_t p1_q31_mul(int32_t a, int32_t b)` | Q31 x Q31 -> Q31, rounded. |
-| `p1_soft_clip` |  | `engine/hal/p1_math.h:56` | `P1_MATH_INLINE int32_t p1_soft_clip(int32_t x)` | The filter input's soft knee: y = x - x^5/8, with x clamped at full scale. The fifth-order term is 0.2 percent at -12 dBFS, 2.5 percent at -3 dBFS and 12.5 percent at 0 dBFS, so a normal level stays clean and a hot mixer compresses like the VCF's input pair. |
-| `p1_shr_round` |  | `engine/hal/p1_math.h:67` | `P1_MATH_INLINE int32_t p1_shr_round(int32_t x, int shift)` | Rounding right shift (the SDK's PSHR). |
-| `p1_sat_add32` |  | `engine/hal/p1_math.h:73` | `P1_MATH_INLINE int32_t p1_sat_add32(int32_t a, int32_t b)` | Saturating 32-bit add/sub (accumulation never wraps). |
-| `p1_sat_sub32` |  | `engine/hal/p1_math.h:81` | `P1_MATH_INLINE int32_t p1_sat_sub32(int32_t a, int32_t b)` | Returns the sat sub 32 value. |
-| `p1_madd_sat` |  | `engine/hal/p1_math.h:90` | `P1_MATH_INLINE int32_t p1_madd_sat(int32_t acc, int32_t a, int32_t b, int shift)` | Saturating multiply-accumulate: acc += (a * b) >> shift. |
-| `p1_onepole` |  | `engine/hal/p1_math.h:101` | `P1_MATH_INLINE int32_t p1_onepole(int32_t level, int32_t target, int32_t coeff)` | A one-pole toward `target`: level += (target - level) * coeff / 65536. When the rounded step is 0 (a small coeff times a small remaining delta) the step is forced to ±1, so the envelope always converges to `target` instead of stalling just short of it. That stall is what shows up as "DECAY holds forever" at low rates. |
-| `p1_onepole_frac` |  | `engine/hal/p1_math.h:120` | `P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target, int32_t coeff, int32_t *frac)` | The same one-pole, but the discarded fraction is kept in `frac` between blocks. A 0..99 envelope then moves at the rate's real speed instead of falling back to one unit per block, which made every slow rate feel the same. Stage changes reset `frac` with the stage. |
-| `p1_ease_in` |  | `engine/hal/p1_math.h:135` | `P1_MATH_INLINE int32_t p1_ease_in(int32_t start, int32_t target, uint32_t progress)` | Slow-start (ease-in) interpolation for the attack warm-up. `progress` runs 0..65536, and the squared progress makes the motion start slowly and accelerate toward the target, which is the convex "slow then abrupt" shape. At progress 32768 the value is a quarter of the way, not a half. |
-| `p1_fade_step` |  | `engine/hal/p1_math.h:149` | `P1_MATH_INLINE uint32_t p1_fade_step(int32_t rate)` | The linear step for an LFO's rate or depth fade, in Q31 per control tick. The 1..99 values use the envelope rate table's 99 percent time, so a fade value and an envelope rate value mean the same duration. 0 is off and 99 is instant. The level runs 0 to 2^31, and the 31-bit fraction keeps the ramp on the table time for the slow settings as well as the fast ones. |
-| `p1_sin` |  | `engine/hal/p1_math.h:170` | `P1_MATH_INLINE int32_t p1_sin(uint32_t phase)` | Full-cycle sine, Q15, from the quarter table (p1_sin_q15, midpoint-sampled). `phase` is Q32 (wrapping accumulator: inc = f * 2^32 / FS). |
-| `p1_cos` |  | `engine/hal/p1_math.h:178` | `P1_MATH_INLINE int32_t p1_cos(uint32_t phase)` | Returns the cos value. |
-| `p1_sin_wave` |  | `engine/hal/p1_math.h:194` | `P1_MATH_INLINE int32_t p1_sin_wave(uint32_t phase, uint32_t ws)` | The 14-waveform union of the OPZ (YM2414) and OPL2/OPL3 (YM3812) sets, from ymfm's `opz_registers` and `opl_registers_base` constructors (BSD-3-Clause, re-implemented in linear Q15), plus the rectified triangle and the half square. `phase` is Q32 (full cycle), and `ws` is 0..13. 0-7 are the OPZ set (sine, triangle, half sine, half triangle, double sine, double triangle, double half sine, double half triangle), 8 is the rectified sine, 9 is the rectified triangle, and 10-13 are the OPL-only shapes (pulse, half square, square, saw). A bad `ws` degrades to sine. Precomputed into gen/wavetable.h (`p1_wave`, tools/gen_wavetable.py): waves 0-9 are one 1024-sample table each, whilst 10 (pulse) / 11 (half square) / 12 (square) / 13 (saw) are nine band-limited tables each (harmonic counts 256..1) for the top-octave anti-aliasing. `p1_wave_base[ws]` is ws's mip-0 offset, and this helper reads the richest (mip-0) table. The oscillator node adds the `mip` selected from its note's increment. |
-| `p1_wave_mip` |  | `engine/hal/p1_math.h:206` | `P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)` | The band-limited-table mip index for a carrier increment `step` (Q32, samples per cycle): the level whose top harmonic stays at or below Nyquist/2.25. The harmonic count per level is 2^(8-mip) (256..1). The threshold is the brightness setting: Nyquist/4 was the conservative choice, and Nyquist/2.25 recovers more of the top octave with less alias headroom. The shift loop keeps the block-rate code small, because this runs while the flash is busy. |
-| `p1_hz_to_inc` |  | `engine/hal/p1_math.h:219` | `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)` | Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the core rate. 0 Hz (and anything negative) is exactly 0, which is the fixed operator's phase-offset mode. The result stays below 2^32 up to 20 kHz. |
-| `p1_key_scale` |  | `engine/hal/p1_math.h:248` | `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)` | The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave). `lo`/`hi` are signed percent (-100..+100): +N pushes the target toward its maximum, -N toward its minimum. `note` and `bp` are 0..127 MIDI notes. |
-| `p1_key_apply` |  | `engine/hal/p1_math.h:264` | `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)` | Apply a bipolar key-follow factor `k` (Q15, p1_key_scale) to a target value `v` in [min, max]: +k pushes toward `max`, -k toward `min` (proportional to the remaining range, so the value clamps at the extreme). |
-| `p1_vel_scale` |  | `engine/hal/p1_math.h:280` | `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)` | The velocity follow factor (Q15): 0 at velocity 0, ramping linearly to `amount` percent of full Q15 at maximum velocity. `vel` is `voice_velocity[v]` (velocity × 258, so 127 → about 32766), which is already Q15-normalised, so dividing by 100 turns the signed percent `amount` into the same Q15 scale that `p1_key_scale` returns. The old divisor 3,276,700 made the factor 32767 times too small, so every velocity follow was inert. |
-| `p1_key_add` |  | `engine/hal/p1_math.h:287` | `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)` | Sum two bipolar Q15 push factors (key-follow + velocity-follow), clamped to the Q15 range so `p1_key_apply` never overshoots its target extreme. |
-| `p1_clamp` |  | `engine/hal/p1_math.h:296` | `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)` | Clamp an int32 to [lo, hi]. |
-| `p1_clamp16` |  | `engine/hal/p1_math.h:304` | `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)` | Clamp an int32 to the Q16 range [0, 65535] (the SVF cutoff coefficient). |
-| `p1_clamp16_max` |  | `engine/hal/p1_math.h:313` | `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)` | Clamp an int32 to [0, max]. The ladder filter uses this for the one-pole coefficient, which is unstable in the feedback loop above its own ceiling. |
-| `p1_route4` |  | `engine/hal/p1_math.h:324` | `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)` | 4-input weighted sum against a routing-matrix row (a `const int16_t *` of four 0/1 Q15 weights): out = a*w0 + b*w1 + c*w2 + d*w3. The multiply stays, because the weights are runtime table data, so a select would be a data-dependent branch per term and measured slower than the straight-line MAC. |
-| `p1_filter_coeff_q16` |  | `engine/hal/p1_math.h:338` | `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)` | The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 96 kHz one-pole transform at every 1/256 of the 12.48-octave range from 3.5 Hz to 20 kHz. Linear interpolation between entries keeps the error below a cent. The top entry is 47,835 at 20 kHz. |
-| `p1_tune_q16` |  | `engine/hal/p1_math.h:353` | `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)` | 2^(octave + semi/12 + cent/1200) in Q16: the note-derived tuning ratio (the naive oscillator's octave/semi/cent knobs). `octave` -3..3, `semi` -11..11, `cent` -100..100 (clamped, with the octave part an exact shift and the semitone and cent parts from the p1_semi_q16 / p1_cent_q16 tables). |
-| `p1_pitch_ratio_q16` |  | `engine/hal/p1_math.h:375` | `P1_MATH_INLINE int32_t p1_pitch_ratio_q16(int32_t oct_q15)` | 2^(octave) in Q16 for a Q15 octave offset: 32768 = one octave. The phasor's pitch inputs are octave offsets, so this is the whole pitch scale (the frequency LFO's documented +/-48 st is +/-4 octaves). The offset is clamped to +/-4 octaves, the frequency LFO's own extreme, so the part pitch LFO and the frequency LFO cannot stack past 16x. The fraction uses the positive 1/256-octave table with linear interpolation and the integer octave is a shift, so 0 returns exactly unity (65536). |
-| `p1_pitch_step_q32` |  | `engine/hal/p1_math.h:396` | `P1_MATH_INLINE uint32_t p1_pitch_step_q32(uint32_t base, int32_t oct_q15, int32_t detune_q15)` | One phasor step: the base increment tuned by the exponential pitch offset (`oct_q15`, the part pitch and frequency LFO in 1/32768 octave), then the operator detune as its own exact ratio. The multiplies are kept apart so a zero pitch offset is bit-exact to the pre-exponential path: ratio 65536 returns the base unchanged and the detune multiply is the old one. |
-| `p1_level_gain100` |  | `engine/hal/p1_math.h:407` | `P1_MATH_INLINE int32_t p1_level_gain100(uint32_t level100)` | The 0..99 level gain at 1/100 resolution. `p1_level_gain` is 0.75 dB per step, so a level stored in hundredths is a linear interpolation between the two neighbouring table entries. At a multiple of 100 this returns the entry exactly, which keeps an integer level bit-exact. |
-| `p1_poly_blep` |  | `engine/hal/p1_math.h:429` | `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)` | The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to layer on the naive waveform around its discontinuity. `p` is the Q32 phase position (0..2^32), `inc` the Q32 increment, `inv_inc` = 2^32/inc (note-on reciprocal) so u = p/inc is `(uint64)p * inv_inc` with no per-sample divide. saw:     out = 2t - 1 - blep(t) square:  out = (t < 0.5 ? 1 : -1) + blep(t) - blep((t + 0.5) mod 1) pulse:   the second blep moves to the pulse width: blep((t + 1 - pw) mod 1) triangle: the polyBLEP'd square through a leaky integrator (one extra state). |
+| `p1_dc_leak` |  | `engine/hal/p1_math.h:45` | `P1_MATH_INLINE int32_t p1_dc_leak(int32_t r, int32_t y)` | A DC blocker's `r*y` term: Q15 multiply, but guaranteed to move toward zero by at least one unit. A pole this close to unity rounds to a fixed point for every \|y\| below 0.5/(1-r) (`round(r*y) == y`), so the plain multiply stalls and leaves a permanent DC offset in the output once the signal ends. The forced step is the same trick `p1_onepole` uses to reach its target. |
+| `p1_q16_mul` |  | `engine/hal/p1_math.h:54` | `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)` | Q16 x Q16 -> Q16, rounded (gains, coefficients). |
+| `p1_q31_mul` |  | `engine/hal/p1_math.h:60` | `P1_MATH_INLINE int32_t p1_q31_mul(int32_t a, int32_t b)` | Q31 x Q31 -> Q31, rounded. |
+| `p1_soft_clip` |  | `engine/hal/p1_math.h:69` | `P1_MATH_INLINE int32_t p1_soft_clip(int32_t x)` | The filter input's soft knee: y = x - x^5/8, with x clamped at full scale. The fifth-order term is 0.2 percent at -12 dBFS, 2.5 percent at -3 dBFS and 12.5 percent at 0 dBFS, so a normal level stays clean and a hot mixer compresses like the VCF's input pair. |
+| `p1_shr_round` |  | `engine/hal/p1_math.h:80` | `P1_MATH_INLINE int32_t p1_shr_round(int32_t x, int shift)` | Rounding right shift (the SDK's PSHR). |
+| `p1_sat_add32` |  | `engine/hal/p1_math.h:86` | `P1_MATH_INLINE int32_t p1_sat_add32(int32_t a, int32_t b)` | Saturating 32-bit add/sub (accumulation never wraps). |
+| `p1_sat_sub32` |  | `engine/hal/p1_math.h:94` | `P1_MATH_INLINE int32_t p1_sat_sub32(int32_t a, int32_t b)` | Returns the sat sub 32 value. |
+| `p1_madd_sat` |  | `engine/hal/p1_math.h:103` | `P1_MATH_INLINE int32_t p1_madd_sat(int32_t acc, int32_t a, int32_t b, int shift)` | Saturating multiply-accumulate: acc += (a * b) >> shift. |
+| `p1_onepole` |  | `engine/hal/p1_math.h:114` | `P1_MATH_INLINE int32_t p1_onepole(int32_t level, int32_t target, int32_t coeff)` | A one-pole toward `target`: level += (target - level) * coeff / 65536. When the rounded step is 0 (a small coeff times a small remaining delta) the step is forced to ±1, so the envelope always converges to `target` instead of stalling just short of it. That stall is what shows up as "DECAY holds forever" at low rates. |
+| `p1_onepole_frac` |  | `engine/hal/p1_math.h:133` | `P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target, int32_t coeff, int32_t *frac)` | The same one-pole, but the discarded fraction is kept in `frac` between blocks. A 0..99 envelope then moves at the rate's real speed instead of falling back to one unit per block, which made every slow rate feel the same. Stage changes reset `frac` with the stage. |
+| `p1_ease_in` |  | `engine/hal/p1_math.h:148` | `P1_MATH_INLINE int32_t p1_ease_in(int32_t start, int32_t target, uint32_t progress)` | Slow-start (ease-in) interpolation for the attack warm-up. `progress` runs 0..65536, and the squared progress makes the motion start slowly and accelerate toward the target, which is the convex "slow then abrupt" shape. At progress 32768 the value is a quarter of the way, not a half. |
+| `p1_fade_step` |  | `engine/hal/p1_math.h:162` | `P1_MATH_INLINE uint32_t p1_fade_step(int32_t rate)` | The linear step for an LFO's rate or depth fade, in Q31 per control tick. The 1..99 values use the envelope rate table's 99 percent time, so a fade value and an envelope rate value mean the same duration. 0 is off and 99 is instant. The level runs 0 to 2^31, and the 31-bit fraction keeps the ramp on the table time for the slow settings as well as the fast ones. |
+| `p1_sin` |  | `engine/hal/p1_math.h:183` | `P1_MATH_INLINE int32_t p1_sin(uint32_t phase)` | Full-cycle sine, Q15, from the quarter table (p1_sin_q15, midpoint-sampled). `phase` is Q32 (wrapping accumulator: inc = f * 2^32 / FS). |
+| `p1_cos` |  | `engine/hal/p1_math.h:191` | `P1_MATH_INLINE int32_t p1_cos(uint32_t phase)` | Returns the cos value. |
+| `p1_sin_wave` |  | `engine/hal/p1_math.h:207` | `P1_MATH_INLINE int32_t p1_sin_wave(uint32_t phase, uint32_t ws)` | The 14-waveform union of the OPZ (YM2414) and OPL2/OPL3 (YM3812) sets, from ymfm's `opz_registers` and `opl_registers_base` constructors (BSD-3-Clause, re-implemented in linear Q15), plus the rectified triangle and the half square. `phase` is Q32 (full cycle), and `ws` is 0..13. 0-7 are the OPZ set (sine, triangle, half sine, half triangle, double sine, double triangle, double half sine, double half triangle), 8 is the rectified sine, 9 is the rectified triangle, and 10-13 are the OPL-only shapes (pulse, half square, square, saw). A bad `ws` degrades to sine. Precomputed into gen/wavetable.h (`p1_wave`, tools/gen_wavetable.py): waves 0-9 are one 1024-sample table each, whilst 10 (pulse) / 11 (half square) / 12 (square) / 13 (saw) are nine band-limited tables each (harmonic counts 256..1) for the top-octave anti-aliasing. `p1_wave_base[ws]` is ws's mip-0 offset, and this helper reads the richest (mip-0) table. The oscillator node adds the `mip` selected from its note's increment. |
+| `p1_wave_mip` |  | `engine/hal/p1_math.h:219` | `P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)` | The band-limited-table mip index for a carrier increment `step` (Q32, samples per cycle): the level whose top harmonic stays at or below Nyquist/2.25. The harmonic count per level is 2^(8-mip) (256..1). The threshold is the brightness setting: Nyquist/4 was the conservative choice, and Nyquist/2.25 recovers more of the top octave with less alias headroom. The shift loop keeps the block-rate code small, because this runs while the flash is busy. |
+| `p1_hz_to_inc` |  | `engine/hal/p1_math.h:232` | `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)` | Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the core rate. 0 Hz (and anything negative) is exactly 0, which is the fixed operator's phase-offset mode. The result stays below 2^32 up to 20 kHz. |
+| `p1_key_scale` |  | `engine/hal/p1_math.h:261` | `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)` | The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave). `lo`/`hi` are signed percent (-100..+100): +N pushes the target toward its maximum, -N toward its minimum. `note` and `bp` are 0..127 MIDI notes. |
+| `p1_key_apply` |  | `engine/hal/p1_math.h:277` | `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)` | Apply a bipolar key-follow factor `k` (Q15, p1_key_scale) to a target value `v` in [min, max]: +k pushes toward `max`, -k toward `min` (proportional to the remaining range, so the value clamps at the extreme). |
+| `p1_vel_scale` |  | `engine/hal/p1_math.h:293` | `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)` | The velocity follow factor (Q15): 0 at velocity 0, ramping linearly to `amount` percent of full Q15 at maximum velocity. `vel` is `voice_velocity[v]` (velocity × 258, so 127 → about 32766), which is already Q15-normalised, so dividing by 100 turns the signed percent `amount` into the same Q15 scale that `p1_key_scale` returns. The old divisor 3,276,700 made the factor 32767 times too small, so every velocity follow was inert. |
+| `p1_key_add` |  | `engine/hal/p1_math.h:300` | `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)` | Sum two bipolar Q15 push factors (key-follow + velocity-follow), clamped to the Q15 range so `p1_key_apply` never overshoots its target extreme. |
+| `p1_clamp` |  | `engine/hal/p1_math.h:309` | `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)` | Clamp an int32 to [lo, hi]. |
+| `p1_clamp16` |  | `engine/hal/p1_math.h:317` | `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)` | Clamp an int32 to the Q16 range [0, 65535] (the SVF cutoff coefficient). |
+| `p1_clamp16_max` |  | `engine/hal/p1_math.h:326` | `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)` | Clamp an int32 to [0, max]. The ladder filter uses this for the one-pole coefficient, which is unstable in the feedback loop above its own ceiling. |
+| `p1_route4` |  | `engine/hal/p1_math.h:337` | `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)` | 4-input weighted sum against a routing-matrix row (a `const int16_t *` of four 0/1 Q15 weights): out = a*w0 + b*w1 + c*w2 + d*w3. The multiply stays, because the weights are runtime table data, so a select would be a data-dependent branch per term and measured slower than the straight-line MAC. |
+| `p1_filter_coeff_q16` |  | `engine/hal/p1_math.h:351` | `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)` | The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 96 kHz one-pole transform at every 1/256 of the 12.48-octave range from 3.5 Hz to 20 kHz. Linear interpolation between entries keeps the error below a cent. The top entry is 47,835 at 20 kHz. |
+| `p1_tune_q16` |  | `engine/hal/p1_math.h:366` | `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)` | 2^(octave + semi/12 + cent/1200) in Q16: the note-derived tuning ratio (the naive oscillator's octave/semi/cent knobs). `octave` -3..3, `semi` -11..11, `cent` -100..100 (clamped, with the octave part an exact shift and the semitone and cent parts from the p1_semi_q16 / p1_cent_q16 tables). |
+| `p1_pitch_ratio_q16` |  | `engine/hal/p1_math.h:388` | `P1_MATH_INLINE int32_t p1_pitch_ratio_q16(int32_t oct_q15)` | 2^(octave) in Q16 for a Q15 octave offset: 32768 = one octave. The phasor's pitch inputs are octave offsets, so this is the whole pitch scale (the frequency LFO's documented +/-48 st is +/-4 octaves). The offset is clamped to +/-4 octaves, the frequency LFO's own extreme, so the part pitch LFO and the frequency LFO cannot stack past 16x. The fraction uses the positive 1/256-octave table with linear interpolation and the integer octave is a shift, so 0 returns exactly unity (65536). |
+| `p1_pitch_step_q32` |  | `engine/hal/p1_math.h:409` | `P1_MATH_INLINE uint32_t p1_pitch_step_q32(uint32_t base, int32_t oct_q15, int32_t detune_q15)` | One phasor step: the base increment tuned by the exponential pitch offset (`oct_q15`, the part pitch and frequency LFO in 1/32768 octave), then the operator detune as its own exact ratio. The multiplies are kept apart so a zero pitch offset is bit-exact to the pre-exponential path: ratio 65536 returns the base unchanged and the detune multiply is the old one. |
+| `p1_level_gain100` |  | `engine/hal/p1_math.h:420` | `P1_MATH_INLINE int32_t p1_level_gain100(uint32_t level100)` | The 0..99 level gain at 1/100 resolution. `p1_level_gain` is 0.75 dB per step, so a level stored in hundredths is a linear interpolation between the two neighbouring table entries. At a multiple of 100 this returns the entry exactly, which keeps an integer level bit-exact. |
+| `p1_poly_blep` |  | `engine/hal/p1_math.h:442` | `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)` | The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to layer on the naive waveform around its discontinuity. `p` is the Q32 phase position (0..2^32), `inc` the Q32 increment, `inv_inc` = 2^32/inc (note-on reciprocal) so u = p/inc is `(uint64)p * inv_inc` with no per-sample divide. saw:     out = 2t - 1 - blep(t) square:  out = (t < 0.5 ? 1 : -1) + blep(t) - blep((t + 0.5) mod 1) pulse:   the second blep moves to the pulse width: blep((t + 1 - pw) mod 1) triangle: the polyBLEP'd square through a leaky integrator (one extra state). |
 | `p1_v_set1` |  | `engine/hal/p1_simd_math.h:30` | `static inline p1_v32 p1_v_set1(int32_t x)` | Returns the v set 1 value. |
 | `p1_v_load` |  | `engine/hal/p1_simd_math.h:35` | `static inline p1_v32 p1_v_load(const int32_t *p)` | Returns the v load value. |
 | `p1_v_store` |  | `engine/hal/p1_simd_math.h:40` | `static inline void p1_v_store(int32_t *p, p1_v32 v)` | Runs the v store step for the surrounding code. |
@@ -603,88 +604,88 @@ paths in depth.
 | `HistoryButton` | HistoryButton | `plugin/juce/PluginEditor.cpp:298` | `explicit HistoryButton(bool redo) : juce::Button(redo ? "redo" : "undo"), redo_(redo)` | Constructs the object. |
 | `paintButton` | HistoryButton | `plugin/juce/PluginEditor.cpp:304` | `void paintButton(juce::Graphics& g, bool hover, bool down) override` | Draws the button in its normal, highlighted and down states. |
 | `Toolbar` | Toolbar | `plugin/juce/PluginEditor.cpp:344` | `explicit Toolbar(PluginEditor& editor) : editor_(editor)` | Constructs the object. |
-| `resized` | Toolbar | `plugin/juce/PluginEditor.cpp:387` | `void resized() override` | Lays out the child components. |
-| `paint` | Toolbar | `plugin/juce/PluginEditor.cpp:407` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `refreshPartNames` | Toolbar | `plugin/juce/PluginEditor.cpp:420` | `void refreshPartNames()` | Refreshes the part names display. |
-| `tick` | Toolbar | `plugin/juce/PluginEditor.cpp:430` | `void tick()` | Refreshes the live display state. |
-| `drawLegend` | Toolbar | `plugin/juce/PluginEditor.cpp:458` | `void drawLegend(juce::Graphics& g)` | Draws the legend. |
-| `ListBody` | ListBody | `plugin/juce/PluginEditor.cpp:498` | `ListBody(int count, int rowHeight, int selected, const juce::String& name) : count_(juce::jmax(0, count)), selected_(juce::jlimit(0, juce::jmax(0, count_ - 1), selected)), list_...` | Constructs the object. |
-| `selected` | ListBody | `plugin/juce/PluginEditor.cpp:513` | `int selected() const` | Selects the ed. |
-| `resized` | ListBody | `plugin/juce/PluginEditor.cpp:515` | `void resized() override` | Lays out the child components. |
-| `getNumRows` | ListBody | `plugin/juce/PluginEditor.cpp:521` | `int getNumRows() override` | Reads the num rows. |
-| `paintListBoxItem` | ListBody | `plugin/juce/PluginEditor.cpp:523` | `void paintListBoxItem(int row, juce::Graphics& g, int width, int height, bool selected) override` | Draws one list-box row. |
-| `listBoxItemClicked` | ListBody | `plugin/juce/PluginEditor.cpp:541` | `void listBoxItemClicked(int row, const juce::MouseEvent&) override` | Handles a list-box row click. |
-| `paintRow` | ListBody | `plugin/juce/PluginEditor.cpp:549` | `virtual void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) = 0` | Draws one row of the control. |
-| `SlotListBody` | SlotListBody | `plugin/juce/PluginEditor.cpp:560` | `SlotListBody(int count, std::function<juce::String(int)> nameFor, std::function<bool(int)> usedFor, int selected) : ListBody(count, 24, selected, "slots"), nameFor_(std::move(na...` | Constructs the object. |
-| `paintRow` | SlotListBody | `plugin/juce/PluginEditor.cpp:569` | `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override` | Draws one row of the control. |
-| `ModeListBody` | ModeListBody | `plugin/juce/PluginEditor.cpp:594` | `ModeListBody(juce::StringArray modes, int selected) : ListBody(modes.size(), 28, selected, "modes"), modes_(std::move(modes))` | Constructs the object. |
-| `paintRow` | ModeListBody | `plugin/juce/PluginEditor.cpp:601` | `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override` | Draws one row of the control. |
-| `AlgTile` | AlgTile | `plugin/juce/PluginEditor.cpp:616` | `AlgTile(int index, std::function<void(int)> onSelect) : juce::Button("alg"), index_(index), onSelect_(std::move(onSelect))` | Constructs the object. |
-| `setSelected` | AlgTile | `plugin/juce/PluginEditor.cpp:622` | `void setSelected(bool selected)` | Sets the selected flag. |
-| `paintButton` | AlgTile | `plugin/juce/PluginEditor.cpp:630` | `void paintButton(juce::Graphics& g, bool highlighted, bool) override` | Draws the button in its normal, highlighted and down states. |
-| `mouseUp` | AlgTile | `plugin/juce/PluginEditor.cpp:648` | `void mouseUp(const juce::MouseEvent&) override` | Handles a mouse interaction. |
-| `AlgPickerBody` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:662` | `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 14, selected))` | Constructs the object. |
-| `selected` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:679` | `int selected() const` | Selects the ed. |
-| `resized` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:681` | `void resized() override` | Lays out the child components. |
-| `select` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:696` | `void select(int index)` | Runs the select step for the surrounding code. |
-| `RenameBody` | RenameBody | `plugin/juce/PluginEditor.cpp:710` | `explicit RenameBody(const juce::String& initial)` | Constructs the object. |
-| `text` | RenameBody | `plugin/juce/PluginEditor.cpp:727` | `juce::String text() const` | Returns the text value. |
-| `focus` | RenameBody | `plugin/juce/PluginEditor.cpp:728` | `void focus()` | Moves keyboard focus to the control. |
-| `resized` | RenameBody | `plugin/juce/PluginEditor.cpp:730` | `void resized() override` | Lays out the child components. |
-| `LibraryFooter` | LibraryFooter | `plugin/juce/PluginEditor.cpp:752` | `LibraryFooter(std::vector<Item> top, int columns, Item exportItem, Item importItem, Item cancelItem) : columns_(juce::jmax(1, columns))` | Constructs the object. |
-| `resized` | LibraryFooter | `plugin/juce/PluginEditor.cpp:763` | `void resized() override` | Lays out the child components. |
-| `add` | LibraryFooter | `plugin/juce/PluginEditor.cpp:790` | `void add(std::vector<std::unique_ptr<p1::ui::P1Button>>& list, Item item)` | Runs the add step for the surrounding code. |
-| `PluginEditor` |  | `plugin/juce/PluginEditor.cpp:810` | `PluginEditor::PluginEditor(TypePAlphaAudioProcessor& audioProcessor) : AudioProcessorEditor(&audioProcessor), processor_(audioProcessor)` | Builds the editor, the header, the toolbar, the tabs and the first page, then starts the 30 Hz timer. |
-| `~PluginEditor` |  | `plugin/juce/PluginEditor.cpp:842` | `PluginEditor::~PluginEditor()` | Destroys the object. |
-| `paint` |  | `plugin/juce/PluginEditor.cpp:849` | `void PluginEditor::paint(juce::Graphics& g)` | Draws the component. |
-| `resized` |  | `plugin/juce/PluginEditor.cpp:854` | `void PluginEditor::resized()` | Lays out the child components. |
-| `timerCallback` |  | `plugin/juce/PluginEditor.cpp:870` | `void PluginEditor::timerCallback()` | Runs the startup fit and refreshes the live visualisers. |
-| `fitToHostWindow` |  | `plugin/juce/PluginEditor.cpp:887` | `void PluginEditor::fitToHostWindow()` | Measures the host chrome and sizes the editor to the display work area. |
-| `updateVisualizers` |  | `plugin/juce/PluginEditor.cpp:926` | `void PluginEditor::updateVisualizers()` | Refreshes the header, toolbar and page once per timer tick. |
-| `refreshMacroFeedback` |  | `plugin/juce/PluginEditor.cpp:948` | `void PluginEditor::refreshMacroFeedback(juce::Component& root)` | Walks the component tree and updates every macro feedback target. |
-| `buildUi` |  | `plugin/juce/PluginEditor.cpp:961` | `void PluginEditor::buildUi()` | Creates the header, toolbar and tab bar and rebuilds the current page. |
-| `buildPage` |  | `plugin/juce/PluginEditor.cpp:998` | `void PluginEditor::buildPage()` | Destroys the old page and creates the page for the active tab. |
-| `setActivePart` |  | `plugin/juce/PluginEditor.cpp:1049` | `void PluginEditor::setActivePart(int part)` | Writes the active part. |
-| `showTab` |  | `plugin/juce/PluginEditor.cpp:1059` | `void PluginEditor::showTab(int tab)` | Opens the tab. |
-| `refreshNames` |  | `plugin/juce/PluginEditor.cpp:1072` | `void PluginEditor::refreshNames()` | Refreshes the names display. |
-| `showAlgorithmPicker` |  | `plugin/juce/PluginEditor.cpp:1079` | `void PluginEditor::showAlgorithmPicker()` | Opens the twelve-tile algorithm picker. |
-| `applyAlgorithm` |  | `plugin/juce/PluginEditor.cpp:1099` | `void PluginEditor::applyAlgorithm(int algorithm)` | Writes the selected algorithm to the active part. |
-| `showRenameDialog` |  | `plugin/juce/PluginEditor.cpp:1107` | `void PluginEditor::showRenameDialog(bool part, int index, std::function<void()> returnTo)` | Opens the rename dialog for a part or the patch. |
-| `showRenameMacro` |  | `plugin/juce/PluginEditor.cpp:1141` | `void PluginEditor::showRenameMacro(int index)` | Opens the rename dialog for a macro. |
-| `showSinglePartsBrowser` |  | `plugin/juce/PluginEditor.cpp:1164` | `void PluginEditor::showSinglePartsBrowser()` | Opens the single-part library browser. |
-| `exportLibrary` |  | `plugin/juce/PluginEditor.cpp:1281` | `void PluginEditor::exportLibrary()` | Exports the library to a chosen file. |
-| `importLibrary` |  | `plugin/juce/PluginEditor.cpp:1301` | `void PluginEditor::importLibrary()` | Imports a library file. |
-| `fxSectionParamIDs` |  | `plugin/juce/PluginEditor.cpp:1332` | `static std::vector<juce::String> fxSectionParamIDs( int part, PluginEditor::PartFxSection section)` | Returns the FX section param i ds value. |
-| `copyPart` |  | `plugin/juce/PluginEditor.cpp:1402` | `void PluginEditor::copyPart(int part)` | Copies the part parameters and routing into the clipboard. |
-| `pastePart` |  | `plugin/juce/PluginEditor.cpp:1415` | `void PluginEditor::pastePart(int part)` | Writes the part clipboard to the current part. |
-| `copyPartFxSection` |  | `plugin/juce/PluginEditor.cpp:1426` | `void PluginEditor::copyPartFxSection(PartFxSection section)` | Copies one part fx/mod card to the other part. |
-| `copyOperator` |  | `plugin/juce/PluginEditor.cpp:1442` | `void PluginEditor::copyOperator(int op)` | Copies one operator's parameters. |
-| `pasteOperator` |  | `plugin/juce/PluginEditor.cpp:1464` | `void PluginEditor::pasteOperator(int op)` | Writes one operator clipboard to the current operator. |
-| `sectionParamIDs` |  | `plugin/juce/PluginEditor.cpp:1497` | `std::vector<juce::String> sectionParamIDs(int op, int part, PluginEditor::OperatorSection section)` | The parameters each operator card owns, in its display order. The list is the card's contract: copy fills the clipboard from it and paste writes back through it, so a card cannot copy some of its controls and miss others. The amplitude envelope's surge and release are the op1-only `attack` and `release` names, and opEnv maps them for the source and destination op. |
-| `copyOperatorSection` |  | `plugin/juce/PluginEditor.cpp:1637` | `void PluginEditor::copyOperatorSection(int op, int part, OperatorSection section)` | Copies one operator section, such as the oscillator or an envelope. |
-| `pasteOperatorSection` |  | `plugin/juce/PluginEditor.cpp:1650` | `void PluginEditor::pasteOperatorSection(int op, int part, OperatorSection section)` | Writes one operator section and, for a spectrum section, selects spectrum mode. |
-| `resetPhaseShape` |  | `plugin/juce/PluginEditor.cpp:1685` | `void PluginEditor::resetPhaseShape(int op, int part)` | Set the phase shape back to the clean transfer: breakpoint 0.5, one segment, and the drift values at 0. |
-| `resetPhaseRandom` |  | `plugin/juce/PluginEditor.cpp:1700` | `void PluginEditor::resetPhaseRandom(int op, int part)` | Clear the random event settings: flip and reorder at 0, jump at 1, and both event rates at 0. |
-| `convertFreqEnvelopeForFixed` |  | `plugin/juce/PluginEditor.cpp:1714` | `void PluginEditor::convertFreqEnvelopeForFixed(int op, int part, bool toFixed)` | The levels are normalized positions. |
-| `initPart` |  | `plugin/juce/PluginEditor.cpp:1748` | `void PluginEditor::initPart(int part)` | Resets a part to the factory init values. |
-| `initMultiPatch` |  | `plugin/juce/PluginEditor.cpp:1764` | `void PluginEditor::initMultiPatch()` | Resets the current multi-patch. |
-| `togglePartMute` |  | `plugin/juce/PluginEditor.cpp:1773` | `void PluginEditor::togglePartMute(int part, bool muted)` | Mutes or restores a part through its level parameter. |
-| `currentPartParams` |  | `plugin/juce/PluginEditor.cpp:1789` | `std::vector<int32_t> PluginEditor::currentPartParams(int part)` | Collects the part-block parameters for save or copy. |
-| `applyPartParams` |  | `plugin/juce/PluginEditor.cpp:1803` | `void PluginEditor::applyPartParams(int part, const std::vector<int32_t>& params)` | Writes a part-block parameter vector. |
-| `currentRouting` |  | `plugin/juce/PluginEditor.cpp:1819` | `int PluginEditor::currentRouting(int field, int part)` | Reads one per-part routing value. |
-| `currentMacroParams` |  | `plugin/juce/PluginEditor.cpp:1830` | `std::vector<int32_t> PluginEditor::currentMacroParams()` | Collects the 54 macro parameters. |
-| `savePartToSlot` |  | `plugin/juce/PluginEditor.cpp:1843` | `void PluginEditor::savePartToSlot(int part, int slot)` | Saves the current part to a library slot. |
-| `loadPartFromSlot` |  | `plugin/juce/PluginEditor.cpp:1853` | `void PluginEditor::loadPartFromSlot(int part, int slot)` | Loads a library part into the current part. |
-| `deletePartFromSlot` |  | `plugin/juce/PluginEditor.cpp:1866` | `void PluginEditor::deletePartFromSlot(int slot)` | Returns the delete part from slot value. |
-| `savePatchToSlot` |  | `plugin/juce/PluginEditor.cpp:1873` | `void PluginEditor::savePatchToSlot(int slot, int mode, bool samePart)` | Saves the current patch to a multi slot. |
-| `reportLibrarySave` |  | `plugin/juce/PluginEditor.cpp:1948` | `void PluginEditor::reportLibrarySave(const LibrarySaveResult& result)` | Reports a library save result to the player. |
-| `loadPatchFromSlot` |  | `plugin/juce/PluginEditor.cpp:1975` | `void PluginEditor::loadPatchFromSlot(int slot)` | Loads a multi slot into both parts. |
-| `deleteMultiFromSlot` |  | `plugin/juce/PluginEditor.cpp:1982` | `void PluginEditor::deleteMultiFromSlot(int slot)` | Returns the delete multi from slot value. |
-| `showConfirm` |  | `plugin/juce/PluginEditor.cpp:1989` | `void PluginEditor::showConfirm(const juce::String& message, std::function<void()> onConfirm, const juce::String& title, const juce::String& confirm)` | Opens a confirmation dialog. |
-| `showPatchBrowser` |  | `plugin/juce/PluginEditor.cpp:2013` | `void PluginEditor::showPatchBrowser()` | Opens the multi-patch browser. |
-| `showPatchSaveMode` |  | `plugin/juce/PluginEditor.cpp:2104` | `void PluginEditor::showPatchSaveMode(int slot)` | Opens the patch save-mode dialog. |
-| `closeDialog` |  | `plugin/juce/PluginEditor.cpp:2147` | `void PluginEditor::closeDialog()` | Closes the current dialog. |
-| `paint` |  | `plugin/juce/PluginEditor.cpp:2155` | `void p1::ui::P1Canvas::paint(juce::Graphics& g)` | Draws the component. |
+| `resized` | Toolbar | `plugin/juce/PluginEditor.cpp:389` | `void resized() override` | Lays out the child components. |
+| `paint` | Toolbar | `plugin/juce/PluginEditor.cpp:409` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `refreshPartNames` | Toolbar | `plugin/juce/PluginEditor.cpp:422` | `void refreshPartNames()` | Refreshes the part names display. |
+| `tick` | Toolbar | `plugin/juce/PluginEditor.cpp:432` | `void tick()` | Refreshes the live display state. |
+| `drawLegend` | Toolbar | `plugin/juce/PluginEditor.cpp:460` | `void drawLegend(juce::Graphics& g)` | Draws the legend. |
+| `ListBody` | ListBody | `plugin/juce/PluginEditor.cpp:500` | `ListBody(int count, int rowHeight, int selected, const juce::String& name) : count_(juce::jmax(0, count)), selected_(juce::jlimit(0, juce::jmax(0, count_ - 1), selected)), list_...` | Constructs the object. |
+| `selected` | ListBody | `plugin/juce/PluginEditor.cpp:515` | `int selected() const` | Selects the ed. |
+| `resized` | ListBody | `plugin/juce/PluginEditor.cpp:517` | `void resized() override` | Lays out the child components. |
+| `getNumRows` | ListBody | `plugin/juce/PluginEditor.cpp:523` | `int getNumRows() override` | Reads the num rows. |
+| `paintListBoxItem` | ListBody | `plugin/juce/PluginEditor.cpp:525` | `void paintListBoxItem(int row, juce::Graphics& g, int width, int height, bool selected) override` | Draws one list-box row. |
+| `listBoxItemClicked` | ListBody | `plugin/juce/PluginEditor.cpp:543` | `void listBoxItemClicked(int row, const juce::MouseEvent&) override` | Handles a list-box row click. |
+| `paintRow` | ListBody | `plugin/juce/PluginEditor.cpp:551` | `virtual void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) = 0` | Draws one row of the control. |
+| `SlotListBody` | SlotListBody | `plugin/juce/PluginEditor.cpp:562` | `SlotListBody(int count, std::function<juce::String(int)> nameFor, std::function<bool(int)> usedFor, int selected) : ListBody(count, 24, selected, "slots"), nameFor_(std::move(na...` | Constructs the object. |
+| `paintRow` | SlotListBody | `plugin/juce/PluginEditor.cpp:571` | `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override` | Draws one row of the control. |
+| `ModeListBody` | ModeListBody | `plugin/juce/PluginEditor.cpp:596` | `ModeListBody(juce::StringArray modes, int selected) : ListBody(modes.size(), 28, selected, "modes"), modes_(std::move(modes))` | Constructs the object. |
+| `paintRow` | ModeListBody | `plugin/juce/PluginEditor.cpp:603` | `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override` | Draws one row of the control. |
+| `AlgTile` | AlgTile | `plugin/juce/PluginEditor.cpp:618` | `AlgTile(int index, std::function<void(int)> onSelect) : juce::Button("alg"), index_(index), onSelect_(std::move(onSelect))` | Constructs the object. |
+| `setSelected` | AlgTile | `plugin/juce/PluginEditor.cpp:624` | `void setSelected(bool selected)` | Sets the selected flag. |
+| `paintButton` | AlgTile | `plugin/juce/PluginEditor.cpp:632` | `void paintButton(juce::Graphics& g, bool highlighted, bool) override` | Draws the button in its normal, highlighted and down states. |
+| `mouseUp` | AlgTile | `plugin/juce/PluginEditor.cpp:650` | `void mouseUp(const juce::MouseEvent&) override` | Handles a mouse interaction. |
+| `AlgPickerBody` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:664` | `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 14, selected))` | Constructs the object. |
+| `selected` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:681` | `int selected() const` | Selects the ed. |
+| `resized` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:683` | `void resized() override` | Lays out the child components. |
+| `select` | AlgPickerBody | `plugin/juce/PluginEditor.cpp:698` | `void select(int index)` | Runs the select step for the surrounding code. |
+| `RenameBody` | RenameBody | `plugin/juce/PluginEditor.cpp:712` | `explicit RenameBody(const juce::String& initial)` | Constructs the object. |
+| `text` | RenameBody | `plugin/juce/PluginEditor.cpp:729` | `juce::String text() const` | Returns the text value. |
+| `focus` | RenameBody | `plugin/juce/PluginEditor.cpp:730` | `void focus()` | Moves keyboard focus to the control. |
+| `resized` | RenameBody | `plugin/juce/PluginEditor.cpp:732` | `void resized() override` | Lays out the child components. |
+| `LibraryFooter` | LibraryFooter | `plugin/juce/PluginEditor.cpp:754` | `LibraryFooter(std::vector<Item> top, int columns, Item exportItem, Item importItem, Item cancelItem) : columns_(juce::jmax(1, columns))` | Constructs the object. |
+| `resized` | LibraryFooter | `plugin/juce/PluginEditor.cpp:765` | `void resized() override` | Lays out the child components. |
+| `add` | LibraryFooter | `plugin/juce/PluginEditor.cpp:792` | `void add(std::vector<std::unique_ptr<p1::ui::P1Button>>& list, Item item)` | Runs the add step for the surrounding code. |
+| `PluginEditor` |  | `plugin/juce/PluginEditor.cpp:812` | `PluginEditor::PluginEditor(TypePAlphaAudioProcessor& audioProcessor) : AudioProcessorEditor(&audioProcessor), processor_(audioProcessor)` | Builds the editor, the header, the toolbar, the tabs and the first page, then starts the 30 Hz timer. |
+| `~PluginEditor` |  | `plugin/juce/PluginEditor.cpp:844` | `PluginEditor::~PluginEditor()` | Destroys the object. |
+| `paint` |  | `plugin/juce/PluginEditor.cpp:851` | `void PluginEditor::paint(juce::Graphics& g)` | Draws the component. |
+| `resized` |  | `plugin/juce/PluginEditor.cpp:856` | `void PluginEditor::resized()` | Lays out the child components. |
+| `timerCallback` |  | `plugin/juce/PluginEditor.cpp:872` | `void PluginEditor::timerCallback()` | Runs the startup fit and refreshes the live visualisers. |
+| `fitToHostWindow` |  | `plugin/juce/PluginEditor.cpp:889` | `void PluginEditor::fitToHostWindow()` | Measures the host chrome and sizes the editor to the display work area. |
+| `updateVisualizers` |  | `plugin/juce/PluginEditor.cpp:928` | `void PluginEditor::updateVisualizers()` | Refreshes the header, toolbar and page once per timer tick. |
+| `refreshMacroFeedback` |  | `plugin/juce/PluginEditor.cpp:950` | `void PluginEditor::refreshMacroFeedback(juce::Component& root)` | Walks the component tree and updates every macro feedback target. |
+| `buildUi` |  | `plugin/juce/PluginEditor.cpp:963` | `void PluginEditor::buildUi()` | Creates the header, toolbar and tab bar and rebuilds the current page. |
+| `buildPage` |  | `plugin/juce/PluginEditor.cpp:1000` | `void PluginEditor::buildPage()` | Destroys the old page and creates the page for the active tab. |
+| `setActivePart` |  | `plugin/juce/PluginEditor.cpp:1051` | `void PluginEditor::setActivePart(int part)` | Writes the active part. |
+| `showTab` |  | `plugin/juce/PluginEditor.cpp:1061` | `void PluginEditor::showTab(int tab)` | Opens the tab. |
+| `refreshNames` |  | `plugin/juce/PluginEditor.cpp:1074` | `void PluginEditor::refreshNames()` | Refreshes the names display. |
+| `showAlgorithmPicker` |  | `plugin/juce/PluginEditor.cpp:1081` | `void PluginEditor::showAlgorithmPicker()` | Opens the twelve-tile algorithm picker. |
+| `applyAlgorithm` |  | `plugin/juce/PluginEditor.cpp:1101` | `void PluginEditor::applyAlgorithm(int algorithm)` | Writes the selected algorithm to the active part. |
+| `showRenameDialog` |  | `plugin/juce/PluginEditor.cpp:1109` | `void PluginEditor::showRenameDialog(bool part, int index, std::function<void()> returnTo)` | Opens the rename dialog for a part or the patch. |
+| `showRenameMacro` |  | `plugin/juce/PluginEditor.cpp:1143` | `void PluginEditor::showRenameMacro(int index)` | Opens the rename dialog for a macro. |
+| `showSinglePartsBrowser` |  | `plugin/juce/PluginEditor.cpp:1166` | `void PluginEditor::showSinglePartsBrowser()` | Opens the single-part library browser. |
+| `exportLibrary` |  | `plugin/juce/PluginEditor.cpp:1283` | `void PluginEditor::exportLibrary()` | Exports the library to a chosen file. |
+| `importLibrary` |  | `plugin/juce/PluginEditor.cpp:1303` | `void PluginEditor::importLibrary()` | Imports a library file. |
+| `fxSectionParamIDs` |  | `plugin/juce/PluginEditor.cpp:1334` | `static std::vector<juce::String> fxSectionParamIDs( int part, PluginEditor::PartFxSection section)` | Returns the FX section param i ds value. |
+| `copyPart` |  | `plugin/juce/PluginEditor.cpp:1404` | `void PluginEditor::copyPart(int part)` | Copies the part parameters and routing into the clipboard. |
+| `pastePart` |  | `plugin/juce/PluginEditor.cpp:1417` | `void PluginEditor::pastePart(int part)` | Writes the part clipboard to the current part. |
+| `copyPartFxSection` |  | `plugin/juce/PluginEditor.cpp:1428` | `void PluginEditor::copyPartFxSection(PartFxSection section)` | Copies one part fx/mod card to the other part. |
+| `copyOperator` |  | `plugin/juce/PluginEditor.cpp:1444` | `void PluginEditor::copyOperator(int op)` | Copies one operator's parameters. |
+| `pasteOperator` |  | `plugin/juce/PluginEditor.cpp:1466` | `void PluginEditor::pasteOperator(int op)` | Writes one operator clipboard to the current operator. |
+| `sectionParamIDs` |  | `plugin/juce/PluginEditor.cpp:1499` | `std::vector<juce::String> sectionParamIDs(int op, int part, PluginEditor::OperatorSection section)` | The parameters each operator card owns, in its display order. The list is the card's contract: copy fills the clipboard from it and paste writes back through it, so a card cannot copy some of its controls and miss others. The amplitude envelope's surge and release are the op1-only `attack` and `release` names, and opEnv maps them for the source and destination op. |
+| `copyOperatorSection` |  | `plugin/juce/PluginEditor.cpp:1639` | `void PluginEditor::copyOperatorSection(int op, int part, OperatorSection section)` | Copies one operator section, such as the oscillator or an envelope. |
+| `pasteOperatorSection` |  | `plugin/juce/PluginEditor.cpp:1652` | `void PluginEditor::pasteOperatorSection(int op, int part, OperatorSection section)` | Writes one operator section and, for a spectrum section, selects spectrum mode. |
+| `resetPhaseShape` |  | `plugin/juce/PluginEditor.cpp:1687` | `void PluginEditor::resetPhaseShape(int op, int part)` | Set the phase shape back to the clean transfer: breakpoint 0.5, one segment, and the drift values at 0. |
+| `resetPhaseRandom` |  | `plugin/juce/PluginEditor.cpp:1702` | `void PluginEditor::resetPhaseRandom(int op, int part)` | Clear the random event settings: flip and reorder at 0, jump at 1, and both event rates at 0. |
+| `convertFreqEnvelopeForFixed` |  | `plugin/juce/PluginEditor.cpp:1716` | `void PluginEditor::convertFreqEnvelopeForFixed(int op, int part, bool toFixed)` | The levels are normalized positions. |
+| `initPart` |  | `plugin/juce/PluginEditor.cpp:1750` | `void PluginEditor::initPart(int part)` | Resets a part to the factory init values. |
+| `initMultiPatch` |  | `plugin/juce/PluginEditor.cpp:1766` | `void PluginEditor::initMultiPatch()` | Resets the current multi-patch. |
+| `togglePartMute` |  | `plugin/juce/PluginEditor.cpp:1775` | `void PluginEditor::togglePartMute(int part, bool muted)` | Mutes or restores a part through its level parameter. |
+| `currentPartParams` |  | `plugin/juce/PluginEditor.cpp:1791` | `std::vector<int32_t> PluginEditor::currentPartParams(int part)` | Collects the part-block parameters for save or copy. |
+| `applyPartParams` |  | `plugin/juce/PluginEditor.cpp:1805` | `void PluginEditor::applyPartParams(int part, const std::vector<int32_t>& params)` | Writes a part-block parameter vector. |
+| `currentRouting` |  | `plugin/juce/PluginEditor.cpp:1821` | `int PluginEditor::currentRouting(int field, int part)` | Reads one per-part routing value. |
+| `currentMacroParams` |  | `plugin/juce/PluginEditor.cpp:1832` | `std::vector<int32_t> PluginEditor::currentMacroParams()` | Collects the 54 macro parameters. |
+| `savePartToSlot` |  | `plugin/juce/PluginEditor.cpp:1845` | `void PluginEditor::savePartToSlot(int part, int slot)` | Saves the current part to a library slot. |
+| `loadPartFromSlot` |  | `plugin/juce/PluginEditor.cpp:1855` | `void PluginEditor::loadPartFromSlot(int part, int slot)` | Loads a library part into the current part. |
+| `deletePartFromSlot` |  | `plugin/juce/PluginEditor.cpp:1868` | `void PluginEditor::deletePartFromSlot(int slot)` | Returns the delete part from slot value. |
+| `savePatchToSlot` |  | `plugin/juce/PluginEditor.cpp:1875` | `void PluginEditor::savePatchToSlot(int slot, int mode, bool samePart)` | Saves the current patch to a multi slot. |
+| `reportLibrarySave` |  | `plugin/juce/PluginEditor.cpp:1950` | `void PluginEditor::reportLibrarySave(const LibrarySaveResult& result)` | Reports a library save result to the player. |
+| `loadPatchFromSlot` |  | `plugin/juce/PluginEditor.cpp:1977` | `void PluginEditor::loadPatchFromSlot(int slot)` | Loads a multi slot into both parts. |
+| `deleteMultiFromSlot` |  | `plugin/juce/PluginEditor.cpp:1984` | `void PluginEditor::deleteMultiFromSlot(int slot)` | Returns the delete multi from slot value. |
+| `showConfirm` |  | `plugin/juce/PluginEditor.cpp:1991` | `void PluginEditor::showConfirm(const juce::String& message, std::function<void()> onConfirm, const juce::String& title, const juce::String& confirm)` | Opens a confirmation dialog. |
+| `showPatchBrowser` |  | `plugin/juce/PluginEditor.cpp:2015` | `void PluginEditor::showPatchBrowser()` | Opens the multi-patch browser. |
+| `showPatchSaveMode` |  | `plugin/juce/PluginEditor.cpp:2106` | `void PluginEditor::showPatchSaveMode(int slot)` | Opens the patch save-mode dialog. |
+| `closeDialog` |  | `plugin/juce/PluginEditor.cpp:2149` | `void PluginEditor::closeDialog()` | Closes the current dialog. |
+| `paint` |  | `plugin/juce/PluginEditor.cpp:2157` | `void p1::ui::P1Canvas::paint(juce::Graphics& g)` | Draws the component. |
 | `paint` | P1Canvas | `plugin/juce/PluginEditor.h:23` | `void paint(juce::Graphics& g) override` | Draws the component. |
 | `~PageBase` | PageBase | `plugin/juce/PluginEditor.h:28` | `~PageBase() override = default` | Destroys the object. |
 | `tick` | PageBase | `plugin/juce/PluginEditor.h:29` | `virtual void tick() = 0` | Refreshes the live display state. |
@@ -1293,11 +1294,11 @@ paths in depth.
 | `reportTree` |  | `plugin/tests/ui_frame_bench.cpp:89` | `void reportTree(juce::Component& root, int depth)` | Runs the report tree step for the surrounding code. |
 | `reportEditorTree` |  | `plugin/tests/ui_frame_bench.cpp:108` | `void reportEditorTree(int page)` | Runs the report editor tree step for the surrounding code. |
 | `main` |  | `plugin/tests/ui_frame_bench.cpp:123` | `int main()` | Runs the test or tool entry point. |
-| `check` |  | `plugin/tests/voice_alloc.cpp:18` | `void check(bool ok, const char* what)` | Records a test assertion. |
-| `param_id` |  | `plugin/tests/voice_alloc.cpp:25` | `uint32_t param_id(const char* name)` | Returns the param id value. |
-| `set_param` |  | `plugin/tests/voice_alloc.cpp:34` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
-| `chord` |  | `plugin/tests/voice_alloc.cpp:45` | `bool chord(p1::Engine& engine, uint32_t channel, int& gated, bool* notes)` | Tests the chord condition. |
-| `main` |  | `plugin/tests/voice_alloc.cpp:74` | `int main()` | Runs the test or tool entry point. |
+| `check` |  | `plugin/tests/voice_alloc.cpp:20` | `void check(bool ok, const char* what)` | Records a test assertion. |
+| `param_id` |  | `plugin/tests/voice_alloc.cpp:27` | `uint32_t param_id(const char* name)` | Returns the param id value. |
+| `set_param` |  | `plugin/tests/voice_alloc.cpp:36` | `bool set_param(p1::Engine& engine, const char* name, int32_t value)` | Writes the param. |
+| `chord` |  | `plugin/tests/voice_alloc.cpp:47` | `bool chord(p1::Engine& engine, uint32_t channel, int& gated, bool* notes)` | Tests the chord condition. |
+| `main` |  | `plugin/tests/voice_alloc.cpp:76` | `int main()` | Runs the test or tool entry point. |
 | `q15` |  | `plugin/tests/voice_simd_probe.cpp:51` | `inline int32_t q15(int32_t a, int32_t b)` | Returns the q 15 value. |
 | `sat_add32` |  | `plugin/tests/voice_simd_probe.cpp:56` | `inline int32_t sat_add32(int32_t a, int32_t b)` | Returns the sat add 32 value. |
 | `wave_at` |  | `plugin/tests/voice_simd_probe.cpp:66` | `inline uint32_t wave_at(uint32_t phase)` | Returns the wave at value. |
@@ -1839,39 +1840,39 @@ paths in depth.
   Generated engine function. See `generated-render-walk.md` for its phase.
 - `type_p_alpha_render_voices_block` at line 9660 through 22464: `P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames)`
   Runs the per-voice node graph and the audio render.
-- `type_p_alpha_render_post_block` at line 22466 through 22482: `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)`
+- `type_p_alpha_render_post_block` at line 22466 through 22484: `P1_DSP_API void type_p_alpha_render_post_block(int32_t *out, const int32_t *src_l, const int32_t *src_r, uint32_t b, uint32_t frames)`
   Applies the DC blocker and writes interleaved output.
-- `type_p_alpha_dsp_render_s` at line 22484 through 22492: `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)`
+- `type_p_alpha_dsp_render_s` at line 22486 through 22494: `P1_DSP_API void type_p_alpha_dsp_render_s(type_p_alpha_state *state, int32_t *out, uint32_t frames)`
   Drives 64-sample blocks through pre, voices and post.
-- `type_p_alpha_dsp_reset_s` at line 22494 through 22504: `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_reset_s` at line 22496 through 22510: `P1_DSP_API void type_p_alpha_dsp_reset_s(type_p_alpha_state *state)`
   Clears the voice, delay and mono state.
-- `type_p_alpha_dsp_note_on_ch_s` at line 22506 through 22635: `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)`
+- `type_p_alpha_dsp_note_on_ch_s` at line 22512 through 22641: `P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity, uint32_t channel)`
   Routes a note to the matching parts and allocates poly or mono voices.
-- `type_p_alpha_dsp_note_on_s` at line 22637 through 22640: `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)`
+- `type_p_alpha_dsp_note_on_s` at line 22643 through 22646: `P1_DSP_API void type_p_alpha_dsp_note_on_s(type_p_alpha_state *state, uint32_t note, uint32_t velocity)`
   Omni wrapper for the note-on path.
-- `type_p_alpha_dsp_note_off_ch_s` at line 22642 through 22687: `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)`
+- `type_p_alpha_dsp_note_off_ch_s` at line 22648 through 22693: `P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32_t note, uint32_t channel)`
   Releases matching voices and applies the mono fallback.
-- `type_p_alpha_dsp_note_off_s` at line 22689 through 22691: `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)`
+- `type_p_alpha_dsp_note_off_s` at line 22695 through 22697: `P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note)`
   Omni wrapper for the note-off path.
-- `type_p_alpha_dsp_all_notes_off_ch_s` at line 22693 through 22706: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)`
+- `type_p_alpha_dsp_all_notes_off_ch_s` at line 22699 through 22712: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_ch_s(type_p_alpha_state *state, uint32_t channel)`
   Releases or kills the voices on one channel.
-- `type_p_alpha_dsp_all_notes_off_s` at line 22708 through 22710: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_all_notes_off_s` at line 22714 through 22716: `P1_DSP_API void type_p_alpha_dsp_all_notes_off_s(type_p_alpha_state *state)`
   Global panic wrapper.
-- `type_p_alpha_dsp_set_bend_ch_q16_s` at line 22712 through 22726: `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)`
+- `type_p_alpha_dsp_set_bend_ch_q16_s` at line 22718 through 22732: `P1_DSP_API void type_p_alpha_dsp_set_bend_ch_q16_s(type_p_alpha_state *state, uint32_t bend, uint32_t channel)`
   Converts a 14-bit bend to the part ratio and retunes held voices.
-- `type_p_alpha_dsp_set_bend_q16_s` at line 22728 through 22730: `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)`
+- `type_p_alpha_dsp_set_bend_q16_s` at line 22734 through 22736: `P1_DSP_API void type_p_alpha_dsp_set_bend_q16_s(type_p_alpha_state *state, uint32_t bend)`
   Omni wrapper for the bend path.
-- `type_p_alpha_dsp_lit_s` at line 22732 through 22739: `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)`
+- `type_p_alpha_dsp_lit_s` at line 22738 through 22745: `P1_DSP_API uint32_t type_p_alpha_dsp_lit_s(type_p_alpha_state *state, uint32_t base)`
   Returns the 27-note activity mask for the keyboard display.
-- `type_p_alpha_dsp_quiet_s` at line 22741 through 22745: `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)`
+- `type_p_alpha_dsp_quiet_s` at line 22747 through 22751: `P1_DSP_API int type_p_alpha_dsp_quiet_s(type_p_alpha_state *state)`
   Reports whether any voice gate is open.
-- `type_p_alpha_dsp_set_param_s` at line 22747 through 22753: `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)`
+- `type_p_alpha_dsp_set_param_s` at line 22753 through 22759: `P1_DSP_API int type_p_alpha_dsp_set_param_s(type_p_alpha_state *state, uint32_t id, int32_t value)`
   Clamps and writes one parameter through the slot table.
-- `type_p_alpha_dsp_get_param_s` at line 22755 through 22757: `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)`
+- `type_p_alpha_dsp_get_param_s` at line 22761 through 22763: `P1_DSP_API int32_t type_p_alpha_dsp_get_param_s(type_p_alpha_state *state, uint32_t id)`
   Reads one parameter through the slot table.
-- `type_p_alpha_dsp_param_count` at line 22759 through 22759: `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)`
+- `type_p_alpha_dsp_param_count` at line 22765 through 22765: `P1_DSP_API uint32_t type_p_alpha_dsp_param_count(void)`
   Returns the manifest parameter count.
-- `type_p_alpha_dsp_tap_s` at line 22761 through 22764: `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)`
+- `type_p_alpha_dsp_tap_s` at line 22767 through 22770: `P1_DSP_API const int32_t *type_p_alpha_dsp_tap_s(type_p_alpha_state *state, uint32_t ch)`
   Returns one tap buffer by channel.
 
 ### `engine/hal/p1_math.h`
@@ -1880,65 +1881,67 @@ paths in depth.
   Q15 x Q15 -> Q15, rounded. The per-sample multiply for Q15 signals/levels.
 - `p1_q15_mul32` at line 35 through 38: `P1_MATH_INLINE int32_t p1_q15_mul32(int32_t a, int32_t b)`
   Q15 x Q15 -> Q15, rounded, for operands already known to fit the Q15 range (-32768..32768, including the 32768 unity gain). The product is below 2^30, so a 32-bit multiply is exact and avoids the 64-bit pair MAC. The caller owns the range proof.
-- `p1_q16_mul` at line 41 through 44: `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)`
+- `p1_dc_leak` at line 45 through 51: `P1_MATH_INLINE int32_t p1_dc_leak(int32_t r, int32_t y)`
+  A DC blocker's `r*y` term: Q15 multiply, but guaranteed to move toward zero by at least one unit. A pole this close to unity rounds to a fixed point for every |y| below 0.5/(1-r) (`round(r*y) == y`), so the plain multiply stalls and leaves a permanent DC offset in the output once the signal ends. The forced step is the same trick `p1_onepole` uses to reach its target.
+- `p1_q16_mul` at line 54 through 57: `P1_MATH_INLINE int32_t p1_q16_mul(int32_t a, int32_t b)`
   Q16 x Q16 -> Q16, rounded (gains, coefficients).
-- `p1_q31_mul` at line 47 through 50: `P1_MATH_INLINE int32_t p1_q31_mul(int32_t a, int32_t b)`
+- `p1_q31_mul` at line 60 through 63: `P1_MATH_INLINE int32_t p1_q31_mul(int32_t a, int32_t b)`
   Q31 x Q31 -> Q31, rounded.
-- `p1_soft_clip` at line 56 through 64: `P1_MATH_INLINE int32_t p1_soft_clip(int32_t x)`
+- `p1_soft_clip` at line 69 through 77: `P1_MATH_INLINE int32_t p1_soft_clip(int32_t x)`
   The filter input's soft knee: y = x - x^5/8, with x clamped at full scale. The fifth-order term is 0.2 percent at -12 dBFS, 2.5 percent at -3 dBFS and 12.5 percent at 0 dBFS, so a normal level stays clean and a hot mixer compresses like the VCF's input pair.
-- `p1_shr_round` at line 67 through 70: `P1_MATH_INLINE int32_t p1_shr_round(int32_t x, int shift)`
+- `p1_shr_round` at line 80 through 83: `P1_MATH_INLINE int32_t p1_shr_round(int32_t x, int shift)`
   Rounding right shift (the SDK's PSHR).
-- `p1_sat_add32` at line 73 through 79: `P1_MATH_INLINE int32_t p1_sat_add32(int32_t a, int32_t b)`
+- `p1_sat_add32` at line 86 through 92: `P1_MATH_INLINE int32_t p1_sat_add32(int32_t a, int32_t b)`
   Saturating 32-bit add/sub (accumulation never wraps).
-- `p1_sat_sub32` at line 81 through 87: `P1_MATH_INLINE int32_t p1_sat_sub32(int32_t a, int32_t b)`
+- `p1_sat_sub32` at line 94 through 100: `P1_MATH_INLINE int32_t p1_sat_sub32(int32_t a, int32_t b)`
   Returns the sat sub 32 value.
-- `p1_madd_sat` at line 90 through 94: `P1_MATH_INLINE int32_t p1_madd_sat(int32_t acc, int32_t a, int32_t b, int shift)`
+- `p1_madd_sat` at line 103 through 107: `P1_MATH_INLINE int32_t p1_madd_sat(int32_t acc, int32_t a, int32_t b, int shift)`
   Saturating multiply-accumulate: acc += (a * b) >> shift.
-- `p1_onepole` at line 101 through 114: `P1_MATH_INLINE int32_t p1_onepole(int32_t level, int32_t target, int32_t coeff)`
+- `p1_onepole` at line 114 through 127: `P1_MATH_INLINE int32_t p1_onepole(int32_t level, int32_t target, int32_t coeff)`
   A one-pole toward `target`: level += (target - level) * coeff / 65536. When the rounded step is 0 (a small coeff times a small remaining delta) the step is forced to ±1, so the envelope always converges to `target` instead of stalling just short of it. That stall is what shows up as "DECAY holds forever" at low rates.
-- `p1_onepole_frac` at line 120 through 129: `P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target, int32_t coeff, int32_t *frac)`
+- `p1_onepole_frac` at line 133 through 142: `P1_MATH_INLINE int32_t p1_onepole_frac(int32_t level, int32_t target, int32_t coeff, int32_t *frac)`
   The same one-pole, but the discarded fraction is kept in `frac` between blocks. A 0..99 envelope then moves at the rate's real speed instead of falling back to one unit per block, which made every slow rate feel the same. Stage changes reset `frac` with the stage.
-- `p1_ease_in` at line 135 through 142: `P1_MATH_INLINE int32_t p1_ease_in(int32_t start, int32_t target, uint32_t progress)`
+- `p1_ease_in` at line 148 through 155: `P1_MATH_INLINE int32_t p1_ease_in(int32_t start, int32_t target, uint32_t progress)`
   Slow-start (ease-in) interpolation for the attack warm-up. `progress` runs 0..65536, and the squared progress makes the motion start slowly and accelerate toward the target, which is the convex "slow then abrupt" shape. At progress 32768 the value is a quarter of the way, not a half.
-- `p1_fade_step` at line 149 through 164: `P1_MATH_INLINE uint32_t p1_fade_step(int32_t rate)`
+- `p1_fade_step` at line 162 through 177: `P1_MATH_INLINE uint32_t p1_fade_step(int32_t rate)`
   The linear step for an LFO's rate or depth fade, in Q31 per control tick. The 1..99 values use the envelope rate table's 99 percent time, so a fade value and an envelope rate value mean the same duration. 0 is off and 99 is instant. The level runs 0 to 2^31, and the 31-bit fraction keeps the ramp on the table time for the slow settings as well as the fast ones.
-- `p1_sin` at line 170 through 176: `P1_MATH_INLINE int32_t p1_sin(uint32_t phase)`
+- `p1_sin` at line 183 through 189: `P1_MATH_INLINE int32_t p1_sin(uint32_t phase)`
   Full-cycle sine, Q15, from the quarter table (p1_sin_q15, midpoint-sampled). `phase` is Q32 (wrapping accumulator: inc = f * 2^32 / FS).
-- `p1_cos` at line 178 through 178: `P1_MATH_INLINE int32_t p1_cos(uint32_t phase)`
+- `p1_cos` at line 191 through 191: `P1_MATH_INLINE int32_t p1_cos(uint32_t phase)`
   Returns the cos value.
-- `p1_sin_wave` at line 194 through 198: `P1_MATH_INLINE int32_t p1_sin_wave(uint32_t phase, uint32_t ws)`
+- `p1_sin_wave` at line 207 through 211: `P1_MATH_INLINE int32_t p1_sin_wave(uint32_t phase, uint32_t ws)`
   The 14-waveform union of the OPZ (YM2414) and OPL2/OPL3 (YM3812) sets, from ymfm's `opz_registers` and `opl_registers_base` constructors (BSD-3-Clause, re-implemented in linear Q15), plus the rectified triangle and the half square. `phase` is Q32 (full cycle), and `ws` is 0..13. 0-7 are the OPZ set (sine, triangle, half sine, half triangle, double sine, double triangle, double half sine, double half triangle), 8 is the rectified sine, 9 is the rectified triangle, and 10-13 are the OPL-only shapes (pulse, half square, square, saw). A bad `ws` degrades to sine. Precomputed into gen/wavetable.h (`p1_wave`, tools/gen_wavetable.py): waves 0-9 are one 1024-sample table each, whilst 10 (pulse) / 11 (half square) / 12 (square) / 13 (saw) are nine band-limited tables each (harmonic counts 256..1) for the top-octave anti-aliasing. `p1_wave_base[ws]` is ws's mip-0 offset, and this helper reads the richest (mip-0) table. The oscillator node adds the `mip` selected from its note's increment.
-- `p1_wave_mip` at line 206 through 214: `P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)`
+- `p1_wave_mip` at line 219 through 227: `P1_MATH_INLINE uint32_t p1_wave_mip(uint32_t step)`
   The band-limited-table mip index for a carrier increment `step` (Q32, samples per cycle): the level whose top harmonic stays at or below Nyquist/2.25. The harmonic count per level is 2^(8-mip) (256..1). The threshold is the brightness setting: Nyquist/4 was the conservative choice, and Nyquist/2.25 recovers more of the top octave with less alias headroom. The shift loop keeps the block-rate code small, because this runs while the flash is busy.
-- `p1_hz_to_inc` at line 219 through 224: `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)`
+- `p1_hz_to_inc` at line 232 through 237: `P1_MATH_INLINE uint32_t p1_hz_to_inc(int32_t hz)`
   Convert a fixed frequency in Hz to the Q32 per-sample phase increment at the core rate. 0 Hz (and anything negative) is exactly 0, which is the fixed operator's phase-offset mode. The result stays below 2^32 up to 20 kHz.
-- `p1_key_scale` at line 248 through 259: `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)`
+- `p1_key_scale` at line 261 through 272: `P1_MATH_INLINE int32_t p1_key_scale(uint32_t note, uint32_t bp, int32_t lo, int32_t hi)`
   The bipolar key-follow factor (Q15): 0 at the breakpoint, ramping linearly to `hi` at note 127 (the top octave) or `lo` at note 0 (the lowest octave). `lo`/`hi` are signed percent (-100..+100): +N pushes the target toward its maximum, -N toward its minimum. `note` and `bp` are 0..127 MIDI notes.
-- `p1_key_apply` at line 264 through 272: `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)`
+- `p1_key_apply` at line 277 through 285: `P1_MATH_INLINE int32_t p1_key_apply(int32_t v, int32_t k, int32_t min, int32_t max)`
   Apply a bipolar key-follow factor `k` (Q15, p1_key_scale) to a target value `v` in [min, max]: +k pushes toward `max`, -k toward `min` (proportional to the remaining range, so the value clamps at the extreme).
-- `p1_vel_scale` at line 280 through 283: `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)`
+- `p1_vel_scale` at line 293 through 296: `P1_MATH_INLINE int32_t p1_vel_scale(int32_t vel, int32_t amount)`
   The velocity follow factor (Q15): 0 at velocity 0, ramping linearly to `amount` percent of full Q15 at maximum velocity. `vel` is `voice_velocity[v]` (velocity × 258, so 127 → about 32766), which is already Q15-normalised, so dividing by 100 turns the signed percent `amount` into the same Q15 scale that `p1_key_scale` returns. The old divisor 3,276,700 made the factor 32767 times too small, so every velocity follow was inert.
-- `p1_key_add` at line 287 through 293: `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)`
+- `p1_key_add` at line 300 through 306: `P1_MATH_INLINE int32_t p1_key_add(int32_t a, int32_t b)`
   Sum two bipolar Q15 push factors (key-follow + velocity-follow), clamped to the Q15 range so `p1_key_apply` never overshoots its target extreme.
-- `p1_clamp` at line 296 through 301: `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)`
+- `p1_clamp` at line 309 through 314: `P1_MATH_INLINE int32_t p1_clamp(int32_t v, int32_t lo, int32_t hi)`
   Clamp an int32 to [lo, hi].
-- `p1_clamp16` at line 304 through 309: `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)`
+- `p1_clamp16` at line 317 through 322: `P1_MATH_INLINE int32_t p1_clamp16(int32_t v)`
   Clamp an int32 to the Q16 range [0, 65535] (the SVF cutoff coefficient).
-- `p1_clamp16_max` at line 313 through 318: `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)`
+- `p1_clamp16_max` at line 326 through 331: `P1_MATH_INLINE int32_t p1_clamp16_max(int32_t v, int32_t max)`
   Clamp an int32 to [0, max]. The ladder filter uses this for the one-pole coefficient, which is unstable in the feedback loop above its own ceiling.
-- `p1_route4` at line 324 through 328: `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)`
+- `p1_route4` at line 337 through 341: `P1_MATH_INLINE int32_t p1_route4(const int16_t *w, int32_t a, int32_t b, int32_t c, int32_t d)`
   4-input weighted sum against a routing-matrix row (a `const int16_t *` of four 0/1 Q15 weights): out = a*w0 + b*w1 + c*w2 + d*w3. The multiply stays, because the weights are runtime table data, so a select would be a data-dependent branch per term and measured slower than the straight-line MAC.
-- `p1_filter_coeff_q16` at line 338 through 347: `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)`
+- `p1_filter_coeff_q16` at line 351 through 360: `P1_MATH_INLINE int32_t p1_filter_coeff_q16(int32_t pos)`
   The VCF's per-stage coefficient from the log cutoff position. The 257-entry table is the exact 96 kHz one-pole transform at every 1/256 of the 12.48-octave range from 3.5 Hz to 20 kHz. Linear interpolation between entries keeps the error below a cent. The top entry is 47,835 at 20 kHz.
-- `p1_tune_q16` at line 353 through 366: `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)`
+- `p1_tune_q16` at line 366 through 379: `P1_MATH_INLINE int32_t p1_tune_q16(int32_t octave, int32_t semi, int32_t cent)`
   2^(octave + semi/12 + cent/1200) in Q16: the note-derived tuning ratio (the naive oscillator's octave/semi/cent knobs). `octave` -3..3, `semi` -11..11, `cent` -100..100 (clamped, with the octave part an exact shift and the semitone and cent parts from the p1_semi_q16 / p1_cent_q16 tables).
-- `p1_pitch_ratio_q16` at line 375 through 389: `P1_MATH_INLINE int32_t p1_pitch_ratio_q16(int32_t oct_q15)`
+- `p1_pitch_ratio_q16` at line 388 through 402: `P1_MATH_INLINE int32_t p1_pitch_ratio_q16(int32_t oct_q15)`
   2^(octave) in Q16 for a Q15 octave offset: 32768 = one octave. The phasor's pitch inputs are octave offsets, so this is the whole pitch scale (the frequency LFO's documented +/-48 st is +/-4 octaves). The offset is clamped to +/-4 octaves, the frequency LFO's own extreme, so the part pitch LFO and the frequency LFO cannot stack past 16x. The fraction uses the positive 1/256-octave table with linear interpolation and the integer octave is a shift, so 0 returns exactly unity (65536).
-- `p1_pitch_step_q32` at line 396 through 401: `P1_MATH_INLINE uint32_t p1_pitch_step_q32(uint32_t base, int32_t oct_q15, int32_t detune_q15)`
+- `p1_pitch_step_q32` at line 409 through 414: `P1_MATH_INLINE uint32_t p1_pitch_step_q32(uint32_t base, int32_t oct_q15, int32_t detune_q15)`
   One phasor step: the base increment tuned by the exponential pitch offset (`oct_q15`, the part pitch and frequency LFO in 1/32768 octave), then the operator detune as its own exact ratio. The multiplies are kept apart so a zero pitch offset is bit-exact to the pre-exponential path: ratio 65536 returns the base unchanged and the detune multiply is the old one.
-- `p1_level_gain100` at line 407 through 416: `P1_MATH_INLINE int32_t p1_level_gain100(uint32_t level100)`
+- `p1_level_gain100` at line 420 through 429: `P1_MATH_INLINE int32_t p1_level_gain100(uint32_t level100)`
   The 0..99 level gain at 1/100 resolution. `p1_level_gain` is 0.75 dB per step, so a level stored in hundredths is a linear interpolation between the two neighbouring table entries. At a multiple of 100 this returns the entry exactly, which keeps an integer level bit-exact.
-- `p1_poly_blep` at line 429 through 445: `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)`
+- `p1_poly_blep` at line 442 through 458: `P1_MATH_INLINE int32_t p1_poly_blep(uint32_t p, uint32_t inc, uint32_t inv_inc)`
   The 2nd-order PolyBLEP residual (Tale / Martin Finke, "Making Audio Plugins Part 18"). Returns the Q15 correction for a unit step at phase 0: the value to layer on the naive waveform around its discontinuity. `p` is the Q32 phase position (0..2^32), `inc` the Q32 increment, `inv_inc` = 2^32/inc (note-on reciprocal) so u = p/inc is `(uint64)p * inv_inc` with no per-sample divide. saw:     out = 2t - 1 - blep(t) square:  out = (t < 0.5 ? 1 : -1) + blep(t) - blep((t + 0.5) mod 1) pulse:   the second blep moves to the pulse width: blep((t + 1 - pw) mod 1) triangle: the polyBLEP'd square through a leaky integrator (one extra state).
 
 ### `engine/hal/p1_simd_math.h`
@@ -3096,171 +3099,171 @@ paths in depth.
   Constructs the object.
 - `paintButton` at line 304 through 336: `void paintButton(juce::Graphics& g, bool hover, bool down) override`
   Draws the button in its normal, highlighted and down states.
-- `Toolbar` at line 344 through 385: `explicit Toolbar(PluginEditor& editor) : editor_(editor)`
+- `Toolbar` at line 344 through 387: `explicit Toolbar(PluginEditor& editor) : editor_(editor)`
   Constructs the object.
-- `resized` at line 387 through 405: `void resized() override`
+- `resized` at line 389 through 407: `void resized() override`
   Lays out the child components.
-- `paint` at line 407 through 418: `void paint(juce::Graphics& g) override`
+- `paint` at line 409 through 420: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `refreshPartNames` at line 420 through 428: `void refreshPartNames()`
+- `refreshPartNames` at line 422 through 430: `void refreshPartNames()`
   Refreshes the part names display.
-- `tick` at line 430 through 455: `void tick()`
+- `tick` at line 432 through 457: `void tick()`
   Refreshes the live display state.
-- `drawLegend` at line 458 through 477: `void drawLegend(juce::Graphics& g)`
+- `drawLegend` at line 460 through 479: `void drawLegend(juce::Graphics& g)`
   Draws the legend.
-- `ListBody` at line 498 through 511: `ListBody(int count, int rowHeight, int selected, const juce::String& name) : count_(juce::jmax(0, count)), selected_(juce::jlimit(0, juce::jmax(0, count_ - 1), selected)), list_(name, this)`
+- `ListBody` at line 500 through 513: `ListBody(int count, int rowHeight, int selected, const juce::String& name) : count_(juce::jmax(0, count)), selected_(juce::jlimit(0, juce::jmax(0, count_ - 1), selected)), list_(name, this)`
   Constructs the object.
-- `selected` at line 513 through 513: `int selected() const`
+- `selected` at line 515 through 515: `int selected() const`
   Selects the ed.
-- `resized` at line 515 through 519: `void resized() override`
+- `resized` at line 517 through 521: `void resized() override`
   Lays out the child components.
-- `getNumRows` at line 521 through 521: `int getNumRows() override`
+- `getNumRows` at line 523 through 523: `int getNumRows() override`
   Reads the num rows.
-- `paintListBoxItem` at line 523 through 539: `void paintListBoxItem(int row, juce::Graphics& g, int width, int height, bool selected) override`
+- `paintListBoxItem` at line 525 through 541: `void paintListBoxItem(int row, juce::Graphics& g, int width, int height, bool selected) override`
   Draws one list-box row.
-- `listBoxItemClicked` at line 541 through 546: `void listBoxItemClicked(int row, const juce::MouseEvent&) override`
+- `listBoxItemClicked` at line 543 through 548: `void listBoxItemClicked(int row, const juce::MouseEvent&) override`
   Handles a list-box row click.
-- `paintRow` at line 549 through 550: `virtual void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) = 0`
+- `paintRow` at line 551 through 552: `virtual void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) = 0`
   Draws one row of the control.
-- `SlotListBody` at line 560 through 566: `SlotListBody(int count, std::function<juce::String(int)> nameFor, std::function<bool(int)> usedFor, int selected) : ListBody(count, 24, selected, "slots"), nameFor_(std::move(nameFor)), usedFor_(std::move(usedFor))`
+- `SlotListBody` at line 562 through 568: `SlotListBody(int count, std::function<juce::String(int)> nameFor, std::function<bool(int)> usedFor, int selected) : ListBody(count, 24, selected, "slots"), nameFor_(std::move(nameFor)), usedFor_(std::move(usedFor))`
   Constructs the object.
-- `paintRow` at line 569 through 585: `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override`
+- `paintRow` at line 571 through 587: `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override`
   Draws one row of the control.
-- `ModeListBody` at line 594 through 598: `ModeListBody(juce::StringArray modes, int selected) : ListBody(modes.size(), 28, selected, "modes"), modes_(std::move(modes))`
+- `ModeListBody` at line 596 through 600: `ModeListBody(juce::StringArray modes, int selected) : ListBody(modes.size(), 28, selected, "modes"), modes_(std::move(modes))`
   Constructs the object.
-- `paintRow` at line 601 through 608: `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override`
+- `paintRow` at line 603 through 610: `void paintRow(juce::Graphics& g, int row, juce::Rectangle<int> area, bool selected) override`
   Draws one row of the control.
-- `AlgTile` at line 616 through 620: `AlgTile(int index, std::function<void(int)> onSelect) : juce::Button("alg"), index_(index), onSelect_(std::move(onSelect))`
+- `AlgTile` at line 618 through 622: `AlgTile(int index, std::function<void(int)> onSelect) : juce::Button("alg"), index_(index), onSelect_(std::move(onSelect))`
   Constructs the object.
-- `setSelected` at line 622 through 628: `void setSelected(bool selected)`
+- `setSelected` at line 624 through 630: `void setSelected(bool selected)`
   Sets the selected flag.
-- `paintButton` at line 630 through 646: `void paintButton(juce::Graphics& g, bool highlighted, bool) override`
+- `paintButton` at line 632 through 648: `void paintButton(juce::Graphics& g, bool highlighted, bool) override`
   Draws the button in its normal, highlighted and down states.
-- `mouseUp` at line 648 through 652: `void mouseUp(const juce::MouseEvent&) override`
+- `mouseUp` at line 650 through 654: `void mouseUp(const juce::MouseEvent&) override`
   Handles a mouse interaction.
-- `AlgPickerBody` at line 662 through 677: `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 14, selected))`
+- `AlgPickerBody` at line 664 through 679: `explicit AlgPickerBody(int selected) : selected_(juce::jlimit(0, 14, selected))`
   Constructs the object.
-- `selected` at line 679 through 679: `int selected() const`
+- `selected` at line 681 through 681: `int selected() const`
   Selects the ed.
-- `resized` at line 681 through 693: `void resized() override`
+- `resized` at line 683 through 695: `void resized() override`
   Lays out the child components.
-- `select` at line 696 through 701: `void select(int index)`
+- `select` at line 698 through 703: `void select(int index)`
   Runs the select step for the surrounding code.
-- `RenameBody` at line 710 through 725: `explicit RenameBody(const juce::String& initial)`
+- `RenameBody` at line 712 through 727: `explicit RenameBody(const juce::String& initial)`
   Constructs the object.
-- `text` at line 727 through 727: `juce::String text() const`
+- `text` at line 729 through 729: `juce::String text() const`
   Returns the text value.
-- `focus` at line 728 through 728: `void focus()`
+- `focus` at line 730 through 730: `void focus()`
   Moves keyboard focus to the control.
-- `resized` at line 730 through 736: `void resized() override`
+- `resized` at line 732 through 738: `void resized() override`
   Lays out the child components.
-- `LibraryFooter` at line 752 through 761: `LibraryFooter(std::vector<Item> top, int columns, Item exportItem, Item importItem, Item cancelItem) : columns_(juce::jmax(1, columns))`
+- `LibraryFooter` at line 754 through 763: `LibraryFooter(std::vector<Item> top, int columns, Item exportItem, Item importItem, Item cancelItem) : columns_(juce::jmax(1, columns))`
   Constructs the object.
-- `resized` at line 763 through 787: `void resized() override`
+- `resized` at line 765 through 789: `void resized() override`
   Lays out the child components.
-- `add` at line 790 through 801: `void add(std::vector<std::unique_ptr<p1::ui::P1Button>>& list, Item item)`
+- `add` at line 792 through 803: `void add(std::vector<std::unique_ptr<p1::ui::P1Button>>& list, Item item)`
   Runs the add step for the surrounding code.
-- `PluginEditor` at line 810 through 840: `PluginEditor::PluginEditor(TypePAlphaAudioProcessor& audioProcessor) : AudioProcessorEditor(&audioProcessor), processor_(audioProcessor)`
+- `PluginEditor` at line 812 through 842: `PluginEditor::PluginEditor(TypePAlphaAudioProcessor& audioProcessor) : AudioProcessorEditor(&audioProcessor), processor_(audioProcessor)`
   Builds the editor, the header, the toolbar, the tabs and the first page, then starts the 30 Hz timer.
-- `~PluginEditor` at line 842 through 847: `PluginEditor::~PluginEditor()`
+- `~PluginEditor` at line 844 through 849: `PluginEditor::~PluginEditor()`
   Destroys the object.
-- `paint` at line 849 through 852: `void PluginEditor::paint(juce::Graphics& g)`
+- `paint` at line 851 through 854: `void PluginEditor::paint(juce::Graphics& g)`
   Draws the component.
-- `resized` at line 854 through 868: `void PluginEditor::resized()`
+- `resized` at line 856 through 870: `void PluginEditor::resized()`
   Lays out the child components.
-- `timerCallback` at line 870 through 885: `void PluginEditor::timerCallback()`
+- `timerCallback` at line 872 through 887: `void PluginEditor::timerCallback()`
   Runs the startup fit and refreshes the live visualisers.
-- `fitToHostWindow` at line 887 through 924: `void PluginEditor::fitToHostWindow()`
+- `fitToHostWindow` at line 889 through 926: `void PluginEditor::fitToHostWindow()`
   Measures the host chrome and sizes the editor to the display work area.
-- `updateVisualizers` at line 926 through 946: `void PluginEditor::updateVisualizers()`
+- `updateVisualizers` at line 928 through 948: `void PluginEditor::updateVisualizers()`
   Refreshes the header, toolbar and page once per timer tick.
-- `refreshMacroFeedback` at line 948 through 959: `void PluginEditor::refreshMacroFeedback(juce::Component& root)`
+- `refreshMacroFeedback` at line 950 through 961: `void PluginEditor::refreshMacroFeedback(juce::Component& root)`
   Walks the component tree and updates every macro feedback target.
-- `buildUi` at line 961 through 996: `void PluginEditor::buildUi()`
+- `buildUi` at line 963 through 998: `void PluginEditor::buildUi()`
   Creates the header, toolbar and tab bar and rebuilds the current page.
-- `buildPage` at line 998 through 1047: `void PluginEditor::buildPage()`
+- `buildPage` at line 1000 through 1049: `void PluginEditor::buildPage()`
   Destroys the old page and creates the page for the active tab.
-- `setActivePart` at line 1049 through 1057: `void PluginEditor::setActivePart(int part)`
+- `setActivePart` at line 1051 through 1059: `void PluginEditor::setActivePart(int part)`
   Writes the active part.
-- `showTab` at line 1059 through 1070: `void PluginEditor::showTab(int tab)`
+- `showTab` at line 1061 through 1072: `void PluginEditor::showTab(int tab)`
   Opens the tab.
-- `refreshNames` at line 1072 through 1077: `void PluginEditor::refreshNames()`
+- `refreshNames` at line 1074 through 1079: `void PluginEditor::refreshNames()`
   Refreshes the names display.
-- `showAlgorithmPicker` at line 1079 through 1097: `void PluginEditor::showAlgorithmPicker()`
+- `showAlgorithmPicker` at line 1081 through 1099: `void PluginEditor::showAlgorithmPicker()`
   Opens the twelve-tile algorithm picker.
-- `applyAlgorithm` at line 1099 through 1105: `void PluginEditor::applyAlgorithm(int algorithm)`
+- `applyAlgorithm` at line 1101 through 1107: `void PluginEditor::applyAlgorithm(int algorithm)`
   Writes the selected algorithm to the active part.
-- `showRenameDialog` at line 1107 through 1139: `void PluginEditor::showRenameDialog(bool part, int index, std::function<void()> returnTo)`
+- `showRenameDialog` at line 1109 through 1141: `void PluginEditor::showRenameDialog(bool part, int index, std::function<void()> returnTo)`
   Opens the rename dialog for a part or the patch.
-- `showRenameMacro` at line 1141 through 1162: `void PluginEditor::showRenameMacro(int index)`
+- `showRenameMacro` at line 1143 through 1164: `void PluginEditor::showRenameMacro(int index)`
   Opens the rename dialog for a macro.
-- `showSinglePartsBrowser` at line 1164 through 1279: `void PluginEditor::showSinglePartsBrowser()`
+- `showSinglePartsBrowser` at line 1166 through 1281: `void PluginEditor::showSinglePartsBrowser()`
   Opens the single-part library browser.
-- `exportLibrary` at line 1281 through 1299: `void PluginEditor::exportLibrary()`
+- `exportLibrary` at line 1283 through 1301: `void PluginEditor::exportLibrary()`
   Exports the library to a chosen file.
-- `importLibrary` at line 1301 through 1330: `void PluginEditor::importLibrary()`
+- `importLibrary` at line 1303 through 1332: `void PluginEditor::importLibrary()`
   Imports a library file.
-- `fxSectionParamIDs` at line 1332 through 1400: `static std::vector<juce::String> fxSectionParamIDs( int part, PluginEditor::PartFxSection section)`
+- `fxSectionParamIDs` at line 1334 through 1402: `static std::vector<juce::String> fxSectionParamIDs( int part, PluginEditor::PartFxSection section)`
   Returns the FX section param i ds value.
-- `copyPart` at line 1402 through 1413: `void PluginEditor::copyPart(int part)`
+- `copyPart` at line 1404 through 1415: `void PluginEditor::copyPart(int part)`
   Copies the part parameters and routing into the clipboard.
-- `pastePart` at line 1415 through 1424: `void PluginEditor::pastePart(int part)`
+- `pastePart` at line 1417 through 1426: `void PluginEditor::pastePart(int part)`
   Writes the part clipboard to the current part.
-- `copyPartFxSection` at line 1426 through 1440: `void PluginEditor::copyPartFxSection(PartFxSection section)`
+- `copyPartFxSection` at line 1428 through 1442: `void PluginEditor::copyPartFxSection(PartFxSection section)`
   Copies one part fx/mod card to the other part.
-- `copyOperator` at line 1442 through 1462: `void PluginEditor::copyOperator(int op)`
+- `copyOperator` at line 1444 through 1464: `void PluginEditor::copyOperator(int op)`
   Copies one operator's parameters.
-- `pasteOperator` at line 1464 through 1488: `void PluginEditor::pasteOperator(int op)`
+- `pasteOperator` at line 1466 through 1490: `void PluginEditor::pasteOperator(int op)`
   Writes one operator clipboard to the current operator.
-- `sectionParamIDs` at line 1497 through 1633: `std::vector<juce::String> sectionParamIDs(int op, int part, PluginEditor::OperatorSection section)`
+- `sectionParamIDs` at line 1499 through 1635: `std::vector<juce::String> sectionParamIDs(int op, int part, PluginEditor::OperatorSection section)`
   The parameters each operator card owns, in its display order. The list is the card's contract: copy fills the clipboard from it and paste writes back through it, so a card cannot copy some of its controls and miss others. The amplitude envelope's surge and release are the op1-only `attack` and `release` names, and opEnv maps them for the source and destination op.
-- `copyOperatorSection` at line 1637 through 1648: `void PluginEditor::copyOperatorSection(int op, int part, OperatorSection section)`
+- `copyOperatorSection` at line 1639 through 1650: `void PluginEditor::copyOperatorSection(int op, int part, OperatorSection section)`
   Copies one operator section, such as the oscillator or an envelope.
-- `pasteOperatorSection` at line 1650 through 1683: `void PluginEditor::pasteOperatorSection(int op, int part, OperatorSection section)`
+- `pasteOperatorSection` at line 1652 through 1685: `void PluginEditor::pasteOperatorSection(int op, int part, OperatorSection section)`
   Writes one operator section and, for a spectrum section, selects spectrum mode.
-- `resetPhaseShape` at line 1685 through 1698: `void PluginEditor::resetPhaseShape(int op, int part)`
+- `resetPhaseShape` at line 1687 through 1700: `void PluginEditor::resetPhaseShape(int op, int part)`
   Set the phase shape back to the clean transfer: breakpoint 0.5, one segment, and the drift values at 0.
-- `resetPhaseRandom` at line 1700 through 1712: `void PluginEditor::resetPhaseRandom(int op, int part)`
+- `resetPhaseRandom` at line 1702 through 1714: `void PluginEditor::resetPhaseRandom(int op, int part)`
   Clear the random event settings: flip and reorder at 0, jump at 1, and both event rates at 0.
-- `convertFreqEnvelopeForFixed` at line 1714 through 1746: `void PluginEditor::convertFreqEnvelopeForFixed(int op, int part, bool toFixed)`
+- `convertFreqEnvelopeForFixed` at line 1716 through 1748: `void PluginEditor::convertFreqEnvelopeForFixed(int op, int part, bool toFixed)`
   The levels are normalized positions.
-- `initPart` at line 1748 through 1762: `void PluginEditor::initPart(int part)`
+- `initPart` at line 1750 through 1764: `void PluginEditor::initPart(int part)`
   Resets a part to the factory init values.
-- `initMultiPatch` at line 1764 through 1771: `void PluginEditor::initMultiPatch()`
+- `initMultiPatch` at line 1766 through 1773: `void PluginEditor::initMultiPatch()`
   Resets the current multi-patch.
-- `togglePartMute` at line 1773 through 1787: `void PluginEditor::togglePartMute(int part, bool muted)`
+- `togglePartMute` at line 1775 through 1789: `void PluginEditor::togglePartMute(int part, bool muted)`
   Mutes or restores a part through its level parameter.
-- `currentPartParams` at line 1789 through 1801: `std::vector<int32_t> PluginEditor::currentPartParams(int part)`
+- `currentPartParams` at line 1791 through 1803: `std::vector<int32_t> PluginEditor::currentPartParams(int part)`
   Collects the part-block parameters for save or copy.
-- `applyPartParams` at line 1803 through 1817: `void PluginEditor::applyPartParams(int part, const std::vector<int32_t>& params)`
+- `applyPartParams` at line 1805 through 1819: `void PluginEditor::applyPartParams(int part, const std::vector<int32_t>& params)`
   Writes a part-block parameter vector.
-- `currentRouting` at line 1819 through 1828: `int PluginEditor::currentRouting(int field, int part)`
+- `currentRouting` at line 1821 through 1830: `int PluginEditor::currentRouting(int field, int part)`
   Reads one per-part routing value.
-- `currentMacroParams` at line 1830 through 1841: `std::vector<int32_t> PluginEditor::currentMacroParams()`
+- `currentMacroParams` at line 1832 through 1843: `std::vector<int32_t> PluginEditor::currentMacroParams()`
   Collects the 54 macro parameters.
-- `savePartToSlot` at line 1843 through 1851: `void PluginEditor::savePartToSlot(int part, int slot)`
+- `savePartToSlot` at line 1845 through 1853: `void PluginEditor::savePartToSlot(int part, int slot)`
   Saves the current part to a library slot.
-- `loadPartFromSlot` at line 1853 through 1864: `void PluginEditor::loadPartFromSlot(int part, int slot)`
+- `loadPartFromSlot` at line 1855 through 1866: `void PluginEditor::loadPartFromSlot(int part, int slot)`
   Loads a library part into the current part.
-- `deletePartFromSlot` at line 1866 through 1871: `void PluginEditor::deletePartFromSlot(int slot)`
+- `deletePartFromSlot` at line 1868 through 1873: `void PluginEditor::deletePartFromSlot(int slot)`
   Returns the delete part from slot value.
-- `savePatchToSlot` at line 1873 through 1946: `void PluginEditor::savePatchToSlot(int slot, int mode, bool samePart)`
+- `savePatchToSlot` at line 1875 through 1948: `void PluginEditor::savePatchToSlot(int slot, int mode, bool samePart)`
   Saves the current patch to a multi slot.
-- `reportLibrarySave` at line 1948 through 1973: `void PluginEditor::reportLibrarySave(const LibrarySaveResult& result)`
+- `reportLibrarySave` at line 1950 through 1975: `void PluginEditor::reportLibrarySave(const LibrarySaveResult& result)`
   Reports a library save result to the player.
-- `loadPatchFromSlot` at line 1975 through 1980: `void PluginEditor::loadPatchFromSlot(int slot)`
+- `loadPatchFromSlot` at line 1977 through 1982: `void PluginEditor::loadPatchFromSlot(int slot)`
   Loads a multi slot into both parts.
-- `deleteMultiFromSlot` at line 1982 through 1987: `void PluginEditor::deleteMultiFromSlot(int slot)`
+- `deleteMultiFromSlot` at line 1984 through 1989: `void PluginEditor::deleteMultiFromSlot(int slot)`
   Returns the delete multi from slot value.
-- `showConfirm` at line 1989 through 2011: `void PluginEditor::showConfirm(const juce::String& message, std::function<void()> onConfirm, const juce::String& title, const juce::String& confirm)`
+- `showConfirm` at line 1991 through 2013: `void PluginEditor::showConfirm(const juce::String& message, std::function<void()> onConfirm, const juce::String& title, const juce::String& confirm)`
   Opens a confirmation dialog.
-- `showPatchBrowser` at line 2013 through 2102: `void PluginEditor::showPatchBrowser()`
+- `showPatchBrowser` at line 2015 through 2104: `void PluginEditor::showPatchBrowser()`
   Opens the multi-patch browser.
-- `showPatchSaveMode` at line 2104 through 2145: `void PluginEditor::showPatchSaveMode(int slot)`
+- `showPatchSaveMode` at line 2106 through 2147: `void PluginEditor::showPatchSaveMode(int slot)`
   Opens the patch save-mode dialog.
-- `closeDialog` at line 2147 through 2153: `void PluginEditor::closeDialog()`
+- `closeDialog` at line 2149 through 2155: `void PluginEditor::closeDialog()`
   Closes the current dialog.
-- `paint` at line 2155 through 2176: `void p1::ui::P1Canvas::paint(juce::Graphics& g)`
+- `paint` at line 2157 through 2178: `void p1::ui::P1Canvas::paint(juce::Graphics& g)`
   Draws the component.
 
 ### `plugin/juce/PluginEditor.h`
@@ -4033,7 +4036,7 @@ paths in depth.
 
 - `saveSnapshot` at line 16 through 28: `bool saveSnapshot(juce::AudioProcessorEditor& editor, const juce::File& file)`
   Saves the snapshot.
-- `main` at line 32 through 1136: `int main(int argc, char** argv)`
+- `main` at line 32 through 1139: `int main(int argc, char** argv)`
   Runs the test or tool entry point.
 
 ### `plugin/tests/engine_bench.cpp`
@@ -4610,15 +4613,15 @@ paths in depth.
 
 ### `plugin/tests/voice_alloc.cpp`
 
-- `check` at line 18 through 23: `void check(bool ok, const char* what)`
+- `check` at line 20 through 25: `void check(bool ok, const char* what)`
   Records a test assertion.
-- `param_id` at line 25 through 32: `uint32_t param_id(const char* name)`
+- `param_id` at line 27 through 34: `uint32_t param_id(const char* name)`
   Returns the param id value.
-- `set_param` at line 34 through 43: `bool set_param(p1::Engine& engine, const char* name, int32_t value)`
+- `set_param` at line 36 through 45: `bool set_param(p1::Engine& engine, const char* name, int32_t value)`
   Writes the param.
-- `chord` at line 45 through 70: `bool chord(p1::Engine& engine, uint32_t channel, int& gated, bool* notes)`
+- `chord` at line 47 through 72: `bool chord(p1::Engine& engine, uint32_t channel, int& gated, bool* notes)`
   Tests the chord condition.
-- `main` at line 74 through 293: `int main()`
+- `main` at line 76 through 330: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/voice_simd_probe.cpp`

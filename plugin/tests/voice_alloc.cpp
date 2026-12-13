@@ -2,7 +2,9 @@
 /* Voice allocation: a held chord or scale takes one voice per note, a release
  * takes only its own voice, and the same sequence repeats after the voices have
  * been recycled. */
+#include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <vector>
 
@@ -286,6 +288,41 @@ int main()
         }
         check(part0 == 12 && part1 == 0,
               "a silent part does not allocate a voice");
+    }
+
+    {
+        /* Exact silence after the release and after a reset. The post DC
+         * blocker is outside the voices, so it must decay all the way to zero
+         * rather than hold the last offset, and a reset must clear it. */
+        std::vector<int32_t> out(2u * 256u, 0);
+        engine.reset();
+        engine.noteOn(60, 100);
+        engine.render(out.data(), 256);
+        engine.noteOff(60);
+        const int blocks = 96000 / 256; /* one second */
+        int32_t tailPeak = 0;
+        for (int b = 0; b < blocks; ++b) {
+            engine.render(out.data(), 256);
+            if (b >= blocks / 2) {
+                for (int32_t value : out)
+                    tailPeak = std::max(tailPeak, std::abs(value));
+            }
+        }
+        check(tailPeak == 0, "a released voice leaves exact silence");
+
+        /* Reset while a voice is still sounding, so the post path holds a large
+         * offset when the reset arrives. */
+        engine.reset();
+        engine.noteOn(60, 100);
+        engine.render(out.data(), 256);
+        engine.reset();
+        int32_t resetPeak = 0;
+        for (int b = 0; b < 512; ++b) {
+            engine.render(out.data(), 256);
+            for (int32_t value : out)
+                resetPeak = std::max(resetPeak, std::abs(value));
+        }
+        check(resetPeak == 0, "a reset returns the output to exact silence");
     }
 
     std::printf("voices: %s\n", failures ? "FAILED" : "passed");

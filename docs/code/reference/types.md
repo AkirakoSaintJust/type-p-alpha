@@ -11,8 +11,8 @@ field index in `state-fields.md`.
 | `type_p_alpha_state` | typedef | `engine/gen/type_p_alpha_dsp.c:14` | 1 | The generated engine state. One instance per plugin instance. |
 | `dsp_param` | typedef | `engine/gen/type_p_alpha_dsp.c:2080` | 1 |  |
 | `type_p_alpha_slot_t` | typedef | `engine/gen/type_p_alpha_dsp.c:4439` | 1 |  |
-| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:455` | 1 |  |
-| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:456` | 1 |  |
+| `p1_fft_cfg` | typedef | `engine/hal/p1_math.h:468` | 1 |  |
+| `p1_fft_cpx` | typedef | `engine/hal/p1_math.h:469` | 1 |  |
 | `p1_v32` | typedef | `engine/hal/p1_simd_math.h:27` | 1 |  |
 | `p1_v32` | typedef | `engine/hal/p1_simd_math.h:168` | 1 |  |
 | `p1_v32` | typedef | `engine/hal/p1_simd_math.h:292` | 1 | One-lane fallback so the layer and its test build without SIMD. The engine itself uses the existing scalar loop in this configuration. |
@@ -95,14 +95,14 @@ field index in `state-fields.md`.
 | `Header` | class | `plugin/juce/PluginEditor.cpp:108` | 17 |  |
 | `HistoryButton` | class | `plugin/juce/PluginEditor.cpp:296` | 1 |  |
 | `Toolbar` | class | `plugin/juce/PluginEditor.cpp:342` | 8 |  |
-| `ListBody` | class | `plugin/juce/PluginEditor.cpp:496` | 4 |  |
-| `SlotListBody` | class | `plugin/juce/PluginEditor.cpp:558` | 2 |  |
-| `ModeListBody` | class | `plugin/juce/PluginEditor.cpp:592` | 1 |  |
-| `AlgTile` | class | `plugin/juce/PluginEditor.cpp:614` | 3 |  |
-| `AlgPickerBody` | class | `plugin/juce/PluginEditor.cpp:660` | 3 |  |
-| `RenameBody` | class | `plugin/juce/PluginEditor.cpp:708` | 2 |  |
-| `LibraryFooter` | class | `plugin/juce/PluginEditor.cpp:745` | 4 | The library dialogs use a grid footer: action columns above, import/export on the left and cancel on the right. |
-| `Item` | struct | `plugin/juce/PluginEditor.cpp:747` | 2 |  |
+| `ListBody` | class | `plugin/juce/PluginEditor.cpp:498` | 4 |  |
+| `SlotListBody` | class | `plugin/juce/PluginEditor.cpp:560` | 2 |  |
+| `ModeListBody` | class | `plugin/juce/PluginEditor.cpp:594` | 1 |  |
+| `AlgTile` | class | `plugin/juce/PluginEditor.cpp:616` | 3 |  |
+| `AlgPickerBody` | class | `plugin/juce/PluginEditor.cpp:662` | 3 |  |
+| `RenameBody` | class | `plugin/juce/PluginEditor.cpp:710` | 2 |  |
+| `LibraryFooter` | class | `plugin/juce/PluginEditor.cpp:747` | 4 | The library dialogs use a grid footer: action columns above, import/export on the left and cancel on the right. |
+| `Item` | struct | `plugin/juce/PluginEditor.cpp:749` | 2 |  |
 | `Header` | class forward declaration | `plugin/juce/PluginEditor.h:16` | 0 |  |
 | `Toolbar` | class forward declaration | `plugin/juce/PluginEditor.h:17` | 0 |  |
 | `P1Canvas` | class | `plugin/juce/PluginEditor.h:21` | 1 |  |
@@ -233,7 +233,7 @@ Fields and enumerators:
 
 ### `p1_fft_cfg`
 
-`typedef` at `engine/hal/p1_math.h:455` through line 455.
+`typedef` at `engine/hal/p1_math.h:468` through line 468.
 
 Fields and enumerators:
 
@@ -241,7 +241,7 @@ Fields and enumerators:
 
 ### `p1_fft_cpx`
 
-`typedef` at `engine/hal/p1_math.h:456` through line 456.
+`typedef` at `engine/hal/p1_math.h:469` through line 469.
 
 Fields and enumerators:
 
@@ -1687,7 +1687,7 @@ Methods:
 
 ### `Toolbar`
 
-`class` at `plugin/juce/PluginEditor.cpp:342` through line 489.
+`class` at `plugin/juce/PluginEditor.cpp:342` through line 491.
 
 Fields and enumerators:
 
@@ -1711,7 +1711,7 @@ Methods:
 
 ### `ListBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:496` through line 556.
+`class` at `plugin/juce/PluginEditor.cpp:498` through line 558.
 
 Fields and enumerators:
 
@@ -1731,7 +1731,7 @@ Methods:
 
 ### `SlotListBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:558` through line 590.
+`class` at `plugin/juce/PluginEditor.cpp:560` through line 592.
 
 Fields and enumerators:
 
@@ -1745,7 +1745,7 @@ Methods:
 
 ### `ModeListBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:592` through line 612.
+`class` at `plugin/juce/PluginEditor.cpp:594` through line 614.
 
 Fields and enumerators:
 
@@ -1758,7 +1758,7 @@ Methods:
 
 ### `AlgTile`
 
-`class` at `plugin/juce/PluginEditor.cpp:614` through line 658.
+`class` at `plugin/juce/PluginEditor.cpp:616` through line 660.
 
 Fields and enumerators:
 
@@ -1775,7 +1775,7 @@ Methods:
 
 ### `AlgPickerBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:660` through line 706.
+`class` at `plugin/juce/PluginEditor.cpp:662` through line 708.
 
 Fields and enumerators:
 
@@ -1792,7 +1792,7 @@ Methods:
 
 ### `RenameBody`
 
-`class` at `plugin/juce/PluginEditor.cpp:708` through line 741.
+`class` at `plugin/juce/PluginEditor.cpp:710` through line 743.
 
 Fields and enumerators:
 
@@ -1808,7 +1808,7 @@ Methods:
 
 ### `LibraryFooter`
 
-`class` at `plugin/juce/PluginEditor.cpp:745` through line 806.
+`class` at `plugin/juce/PluginEditor.cpp:747` through line 808.
 
 The library dialogs use a grid footer: action columns above, import/export on the left and cancel on the right.
 
@@ -1827,7 +1827,7 @@ Methods:
 
 ### `Item`
 
-`struct` at `plugin/juce/PluginEditor.cpp:747` through line 750.
+`struct` at `plugin/juce/PluginEditor.cpp:749` through line 752.
 
 Fields and enumerators:
 
