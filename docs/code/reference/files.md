@@ -13,7 +13,7 @@ Every tracked source and build file, with its line count and role.
 | `engine/gen/naive_wave.h` | 915 | C/C++ header | The classic oscillator shapes, Q15 |
 | `engine/gen/tables.c` | 4 | C | generated algorithm routing weights |
 | `engine/gen/tables.h` | 6 | C/C++ header | generated routing table declaration |
-| `engine/gen/type_p_alpha_dsp.c` | 22771 | C | generated parameter table, init table, note allocation and render code |
+| `engine/gen/type_p_alpha_dsp.c` | 22777 | C | generated parameter table, init table, note allocation and render code |
 | `engine/gen/wave_harmonics.h` | 25 | C/C++ header | generated harmonic magnitude table for the 14 waves |
 | `engine/gen/wavetable.h` | 2964 | C/C++ header | generated 14-waveform oscillator union, additive bank included |
 | `engine/hal/p1_math.h` | 474 | C/C++ header | fixed-point helpers, level gains, rate tables and wavetable mip selection |
@@ -116,7 +116,7 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/tempo_sync.cpp` | 192 | C++ | Tempo sync: every LFO and phase clock can follow the global tempo |
 | `plugin/tests/tempo_tracker.cpp` | 73 | C++ | The tempo resolver: host tempo first, MIDI clock when the host gives none, and the manual value as the fallback or the forced choice |
 | `plugin/tests/ui_frame_bench.cpp` | 186 | C++ | engine, host, preset, UI and audio tests |
-| `plugin/tests/voice_alloc.cpp` | 330 | C++ | engine, host, preset, UI and audio tests |
+| `plugin/tests/voice_alloc.cpp` | 371 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/voice_simd_probe.cpp` | 405 | C++ | Cross-architecture probe for a sample-outer voice path |
 | `plugin/tests/wavetable.cpp` | 129 | C++ | Checks the generated 14-wave table and the analysis table |
 | `plugin/tools/additive_prototype.py` | 180 | Python | parameter, macro, token and snapshot tools |

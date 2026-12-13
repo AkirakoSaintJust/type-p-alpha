@@ -117,188 +117,188 @@ definition. An empty description means the declaration has no leading comment.
 | `voice_age` | macro | `engine/gen/type_p_alpha_dsp.c:7442` | `#define voice_age (S->voice_age)` |  |
 | `voice_velocity` | macro | `engine/gen/type_p_alpha_dsp.c:7443` | `#define voice_velocity (S->voice_velocity)` |  |
 | `voice_delay` | macro | `engine/gen/type_p_alpha_dsp.c:7444` | `#define voice_delay (S->voice_delay)` |  |
-| `voice_inc` | macro | `engine/gen/type_p_alpha_dsp.c:7445` | `#define voice_inc (S->voice_inc)` |  |
-| `voice_target_inc` | macro | `engine/gen/type_p_alpha_dsp.c:7446` | `#define voice_target_inc (S->voice_target_inc)` |  |
-| `voice_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7447` | `#define voice_detune (S->voice_detune)` |  |
-| `voice_unison_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7448` | `#define voice_unison_detune (S->voice_unison_detune)` |  |
-| `voice_fade` | macro | `engine/gen/type_p_alpha_dsp.c:7449` | `#define voice_fade (S->voice_fade)` |  |
-| `voice_pending_velocity` | macro | `engine/gen/type_p_alpha_dsp.c:7450` | `#define voice_pending_velocity (S->voice_pending_velocity)` |  |
-| `voice_pending_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7451` | `#define voice_pending_detune (S->voice_pending_detune)` |  |
-| `voice_pending_unison_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7452` | `#define voice_pending_unison_detune (S->voice_pending_unison_detune)` |  |
-| `mono_order` | macro | `engine/gen/type_p_alpha_dsp.c:7453` | `#define mono_order (S->mono_order)` |  |
-| `mono_serial` | macro | `engine/gen/type_p_alpha_dsp.c:7454` | `#define mono_serial (S->mono_serial)` |  |
-| `part_bend_q16` | macro | `engine/gen/type_p_alpha_dsp.c:7455` | `#define part_bend_q16 (S->part_bend_q16)` |  |
-| `pan_l_q16` | macro | `engine/gen/type_p_alpha_dsp.c:7456` | `#define pan_l_q16 (S->pan_l_q16)` |  |
-| `pan_r_q16` | macro | `engine/gen/type_p_alpha_dsp.c:7457` | `#define pan_r_q16 (S->pan_r_q16)` |  |
-| `pan_env_level` | macro | `engine/gen/type_p_alpha_dsp.c:7458` | `#define pan_env_level (S->pan_env_level)` |  |
-| `ages` | macro | `engine/gen/type_p_alpha_dsp.c:7459` | `#define ages (S->ages)` |  |
-| `vm_mode` | macro | `engine/gen/type_p_alpha_dsp.c:7460` | `#define vm_mode (S->vm_mode)` |  |
-| `vm_unison_count` | macro | `engine/gen/type_p_alpha_dsp.c:7461` | `#define vm_unison_count (S->vm_unison_count)` |  |
-| `vm_unison_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7462` | `#define vm_unison_detune (S->vm_unison_detune)` |  |
-| `vm_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7463` | `#define vm_detune (S->vm_detune)` |  |
-| `vm_transpose` | macro | `engine/gen/type_p_alpha_dsp.c:7464` | `#define vm_transpose (S->vm_transpose)` |  |
-| `vm_legato` | macro | `engine/gen/type_p_alpha_dsp.c:7465` | `#define vm_legato (S->vm_legato)` |  |
-| `vm_portamento` | macro | `engine/gen/type_p_alpha_dsp.c:7466` | `#define vm_portamento (S->vm_portamento)` |  |
-| `vm_note_priority` | macro | `engine/gen/type_p_alpha_dsp.c:7467` | `#define vm_note_priority (S->vm_note_priority)` |  |
-| `vm_bend_range` | macro | `engine/gen/type_p_alpha_dsp.c:7468` | `#define vm_bend_range (S->vm_bend_range)` |  |
-| `vm_pan` | macro | `engine/gen/type_p_alpha_dsp.c:7469` | `#define vm_pan (S->vm_pan)` |  |
-| `vm_pan_env_on` | macro | `engine/gen/type_p_alpha_dsp.c:7470` | `#define vm_pan_env_on (S->vm_pan_env_on)` |  |
-| `vm_pan_env_r1` | macro | `engine/gen/type_p_alpha_dsp.c:7471` | `#define vm_pan_env_r1 (S->vm_pan_env_r1)` |  |
-| `vm_pan_env_r2` | macro | `engine/gen/type_p_alpha_dsp.c:7472` | `#define vm_pan_env_r2 (S->vm_pan_env_r2)` |  |
-| `vm_pan_env_r3` | macro | `engine/gen/type_p_alpha_dsp.c:7473` | `#define vm_pan_env_r3 (S->vm_pan_env_r3)` |  |
-| `vm_pan_env_l1` | macro | `engine/gen/type_p_alpha_dsp.c:7474` | `#define vm_pan_env_l1 (S->vm_pan_env_l1)` |  |
-| `vm_pan_env_l2` | macro | `engine/gen/type_p_alpha_dsp.c:7475` | `#define vm_pan_env_l2 (S->vm_pan_env_l2)` |  |
-| `vm_pan_env_l3` | macro | `engine/gen/type_p_alpha_dsp.c:7476` | `#define vm_pan_env_l3 (S->vm_pan_env_l3)` |  |
-| `vm_pan_env_relr` | macro | `engine/gen/type_p_alpha_dsp.c:7477` | `#define vm_pan_env_relr (S->vm_pan_env_relr)` |  |
-| `vm_pan_env_rell` | macro | `engine/gen/type_p_alpha_dsp.c:7478` | `#define vm_pan_env_rell (S->vm_pan_env_rell)` |  |
-| `vm_pan_env_mode` | macro | `engine/gen/type_p_alpha_dsp.c:7479` | `#define vm_pan_env_mode (S->vm_pan_env_mode)` |  |
-| `part_channel` | macro | `engine/gen/type_p_alpha_dsp.c:7480` | `#define part_channel (S->part_channel)` |  |
-| `part_low` | macro | `engine/gen/type_p_alpha_dsp.c:7481` | `#define part_low (S->part_low)` |  |
-| `part_high` | macro | `engine/gen/type_p_alpha_dsp.c:7482` | `#define part_high (S->part_high)` |  |
-| `part_level` | macro | `engine/gen/type_p_alpha_dsp.c:7483` | `#define part_level (S->part_level)` |  |
-| `part_delay` | macro | `engine/gen/type_p_alpha_dsp.c:7484` | `#define part_delay (S->part_delay)` |  |
-| `algo_algorithm` | macro | `engine/gen/type_p_alpha_dsp.c:8553` | `#define algo_algorithm (S->algo_algorithm)` |  |
-| `route_ring1_on` | macro | `engine/gen/type_p_alpha_dsp.c:8554` | `#define route_ring1_on (S->route_ring1_on)` |  |
-| `route_ring1_level` | macro | `engine/gen/type_p_alpha_dsp.c:8555` | `#define route_ring1_level (S->route_ring1_level)` |  |
-| `route_ring2_on` | macro | `engine/gen/type_p_alpha_dsp.c:8556` | `#define route_ring2_on (S->route_ring2_on)` |  |
-| `route_ring2_level` | macro | `engine/gen/type_p_alpha_dsp.c:8557` | `#define route_ring2_level (S->route_ring2_level)` |  |
-| `route_ring3_on` | macro | `engine/gen/type_p_alpha_dsp.c:8558` | `#define route_ring3_on (S->route_ring3_on)` |  |
-| `route_ring3_level` | macro | `engine/gen/type_p_alpha_dsp.c:8559` | `#define route_ring3_level (S->route_ring3_level)` |  |
-| `route_car1_out` | macro | `engine/gen/type_p_alpha_dsp.c:8560` | `#define route_car1_out (S->route_car1_out)` |  |
-| `route_car2_out` | macro | `engine/gen/type_p_alpha_dsp.c:8561` | `#define route_car2_out (S->route_car2_out)` |  |
-| `route_car3_out` | macro | `engine/gen/type_p_alpha_dsp.c:8562` | `#define route_car3_out (S->route_car3_out)` |  |
-| `route_car4_out` | macro | `engine/gen/type_p_alpha_dsp.c:8563` | `#define route_car4_out (S->route_car4_out)` |  |
-| `penv_on` | macro | `engine/gen/type_p_alpha_dsp.c:8564` | `#define penv_on (S->penv_on)` |  |
-| `penv_r1` | macro | `engine/gen/type_p_alpha_dsp.c:8565` | `#define penv_r1 (S->penv_r1)` |  |
-| `penv_r2` | macro | `engine/gen/type_p_alpha_dsp.c:8566` | `#define penv_r2 (S->penv_r2)` |  |
-| `penv_r3` | macro | `engine/gen/type_p_alpha_dsp.c:8567` | `#define penv_r3 (S->penv_r3)` |  |
-| `penv_l1` | macro | `engine/gen/type_p_alpha_dsp.c:8568` | `#define penv_l1 (S->penv_l1)` |  |
-| `penv_l2` | macro | `engine/gen/type_p_alpha_dsp.c:8569` | `#define penv_l2 (S->penv_l2)` |  |
-| `penv_l3` | macro | `engine/gen/type_p_alpha_dsp.c:8570` | `#define penv_l3 (S->penv_l3)` |  |
-| `penv_relr` | macro | `engine/gen/type_p_alpha_dsp.c:8571` | `#define penv_relr (S->penv_relr)` |  |
-| `penv_rell` | macro | `engine/gen/type_p_alpha_dsp.c:8572` | `#define penv_rell (S->penv_rell)` |  |
-| `penv_mode` | macro | `engine/gen/type_p_alpha_dsp.c:8573` | `#define penv_mode (S->penv_mode)` |  |
-| `penv_ks_lo` | macro | `engine/gen/type_p_alpha_dsp.c:8574` | `#define penv_ks_lo (S->penv_ks_lo)` |  |
-| `penv_ks_hi` | macro | `engine/gen/type_p_alpha_dsp.c:8575` | `#define penv_ks_hi (S->penv_ks_hi)` |  |
-| `penv_vs_amount` | macro | `engine/gen/type_p_alpha_dsp.c:8576` | `#define penv_vs_amount (S->penv_vs_amount)` |  |
-| `plfo_rate` | macro | `engine/gen/type_p_alpha_dsp.c:8577` | `#define plfo_rate (S->plfo_rate)` |  |
-| `plfo_sync` | macro | `engine/gen/type_p_alpha_dsp.c:8578` | `#define plfo_sync (S->plfo_sync)` |  |
-| `plfo_division` | macro | `engine/gen/type_p_alpha_dsp.c:8579` | `#define plfo_division (S->plfo_division)` |  |
-| `plfo_depth` | macro | `engine/gen/type_p_alpha_dsp.c:8580` | `#define plfo_depth (S->plfo_depth)` |  |
-| `plfo_wave` | macro | `engine/gen/type_p_alpha_dsp.c:8581` | `#define plfo_wave (S->plfo_wave)` |  |
-| `plfo_mode` | macro | `engine/gen/type_p_alpha_dsp.c:8582` | `#define plfo_mode (S->plfo_mode)` |  |
-| `plfo_rate_fade` | macro | `engine/gen/type_p_alpha_dsp.c:8583` | `#define plfo_rate_fade (S->plfo_rate_fade)` |  |
-| `plfo_depth_fade` | macro | `engine/gen/type_p_alpha_dsp.c:8584` | `#define plfo_depth_fade (S->plfo_depth_fade)` |  |
-| `plfo_on` | macro | `engine/gen/type_p_alpha_dsp.c:8585` | `#define plfo_on (S->plfo_on)` |  |
-| `f1_ks_lo` | macro | `engine/gen/type_p_alpha_dsp.c:8586` | `#define f1_ks_lo (S->f1_ks_lo)` |  |
-| `f1_ks_hi` | macro | `engine/gen/type_p_alpha_dsp.c:8587` | `#define f1_ks_hi (S->f1_ks_hi)` |  |
-| `fenv_ks_lo` | macro | `engine/gen/type_p_alpha_dsp.c:8588` | `#define fenv_ks_lo (S->fenv_ks_lo)` |  |
-| `fenv_ks_hi` | macro | `engine/gen/type_p_alpha_dsp.c:8589` | `#define fenv_ks_hi (S->fenv_ks_hi)` |  |
-| `f1_vs_amount` | macro | `engine/gen/type_p_alpha_dsp.c:8590` | `#define f1_vs_amount (S->f1_vs_amount)` |  |
-| `fenv_vs_amount` | macro | `engine/gen/type_p_alpha_dsp.c:8591` | `#define fenv_vs_amount (S->fenv_vs_amount)` |  |
-| `cutoff_pos_cutoff` | macro | `engine/gen/type_p_alpha_dsp.c:8592` | `#define cutoff_pos_cutoff (S->cutoff_pos_cutoff)` |  |
-| `lp_res` | macro | `engine/gen/type_p_alpha_dsp.c:8593` | `#define lp_res (S->lp_res)` |  |
-| `lp_comp` | macro | `engine/gen/type_p_alpha_dsp.c:8594` | `#define lp_comp (S->lp_comp)` |  |
-| `lp_mode` | macro | `engine/gen/type_p_alpha_dsp.c:8595` | `#define lp_mode (S->lp_mode)` |  |
-| `lp_on` | macro | `engine/gen/type_p_alpha_dsp.c:8596` | `#define lp_on (S->lp_on)` |  |
-| `fenv_on` | macro | `engine/gen/type_p_alpha_dsp.c:8597` | `#define fenv_on (S->fenv_on)` |  |
-| `fenv_r1` | macro | `engine/gen/type_p_alpha_dsp.c:8598` | `#define fenv_r1 (S->fenv_r1)` |  |
-| `fenv_r2` | macro | `engine/gen/type_p_alpha_dsp.c:8599` | `#define fenv_r2 (S->fenv_r2)` |  |
-| `fenv_r3` | macro | `engine/gen/type_p_alpha_dsp.c:8600` | `#define fenv_r3 (S->fenv_r3)` |  |
-| `fenv_l1` | macro | `engine/gen/type_p_alpha_dsp.c:8601` | `#define fenv_l1 (S->fenv_l1)` |  |
-| `fenv_l2` | macro | `engine/gen/type_p_alpha_dsp.c:8602` | `#define fenv_l2 (S->fenv_l2)` |  |
-| `fenv_l3` | macro | `engine/gen/type_p_alpha_dsp.c:8603` | `#define fenv_l3 (S->fenv_l3)` |  |
-| `fenv_relr` | macro | `engine/gen/type_p_alpha_dsp.c:8604` | `#define fenv_relr (S->fenv_relr)` |  |
-| `fenv_rell` | macro | `engine/gen/type_p_alpha_dsp.c:8605` | `#define fenv_rell (S->fenv_rell)` |  |
-| `fenv_mode` | macro | `engine/gen/type_p_alpha_dsp.c:8606` | `#define fenv_mode (S->fenv_mode)` |  |
-| `key_bp_bp` | macro | `engine/gen/type_p_alpha_dsp.c:8607` | `#define key_bp_bp (S->key_bp_bp)` |  |
-| `key_on_on` | macro | `engine/gen/type_p_alpha_dsp.c:8608` | `#define key_on_on (S->key_on_on)` |  |
-| `vel_on_on` | macro | `engine/gen/type_p_alpha_dsp.c:8609` | `#define vel_on_on (S->vel_on_on)` |  |
-| `dc_r` | macro | `engine/gen/type_p_alpha_dsp.c:8610` | `#define dc_r (S->dc_r)` |  |
-| `macro_g1` | macro | `engine/gen/type_p_alpha_dsp.c:8611` | `#define macro_g1 (S->macro_g1)` |  |
-| `macro_g2` | macro | `engine/gen/type_p_alpha_dsp.c:8612` | `#define macro_g2 (S->macro_g2)` |  |
-| `macro_g3` | macro | `engine/gen/type_p_alpha_dsp.c:8613` | `#define macro_g3 (S->macro_g3)` |  |
-| `macro_g4` | macro | `engine/gen/type_p_alpha_dsp.c:8614` | `#define macro_g4 (S->macro_g4)` |  |
-| `macro_g5` | macro | `engine/gen/type_p_alpha_dsp.c:8615` | `#define macro_g5 (S->macro_g5)` |  |
-| `macro_g6` | macro | `engine/gen/type_p_alpha_dsp.c:8616` | `#define macro_g6 (S->macro_g6)` |  |
-| `macro_s1` | macro | `engine/gen/type_p_alpha_dsp.c:8617` | `#define macro_s1 (S->macro_s1)` |  |
-| `macro_s2` | macro | `engine/gen/type_p_alpha_dsp.c:8618` | `#define macro_s2 (S->macro_s2)` |  |
-| `macro_s3` | macro | `engine/gen/type_p_alpha_dsp.c:8619` | `#define macro_s3 (S->macro_s3)` |  |
-| `macro_s4` | macro | `engine/gen/type_p_alpha_dsp.c:8620` | `#define macro_s4 (S->macro_s4)` |  |
-| `macro_s5` | macro | `engine/gen/type_p_alpha_dsp.c:8621` | `#define macro_s5 (S->macro_s5)` |  |
-| `macro_s6` | macro | `engine/gen/type_p_alpha_dsp.c:8622` | `#define macro_s6 (S->macro_s6)` |  |
-| `macro_sr1` | macro | `engine/gen/type_p_alpha_dsp.c:8623` | `#define macro_sr1 (S->macro_sr1)` |  |
-| `macro_sr2` | macro | `engine/gen/type_p_alpha_dsp.c:8624` | `#define macro_sr2 (S->macro_sr2)` |  |
-| `macro_sr3` | macro | `engine/gen/type_p_alpha_dsp.c:8625` | `#define macro_sr3 (S->macro_sr3)` |  |
-| `macro_sr4` | macro | `engine/gen/type_p_alpha_dsp.c:8626` | `#define macro_sr4 (S->macro_sr4)` |  |
-| `macro_sr5` | macro | `engine/gen/type_p_alpha_dsp.c:8627` | `#define macro_sr5 (S->macro_sr5)` |  |
-| `macro_sr6` | macro | `engine/gen/type_p_alpha_dsp.c:8628` | `#define macro_sr6 (S->macro_sr6)` |  |
-| `macro_t1a` | macro | `engine/gen/type_p_alpha_dsp.c:8629` | `#define macro_t1a (S->macro_t1a)` |  |
-| `macro_t1b` | macro | `engine/gen/type_p_alpha_dsp.c:8630` | `#define macro_t1b (S->macro_t1b)` |  |
-| `macro_t1c` | macro | `engine/gen/type_p_alpha_dsp.c:8631` | `#define macro_t1c (S->macro_t1c)` |  |
-| `macro_t2a` | macro | `engine/gen/type_p_alpha_dsp.c:8632` | `#define macro_t2a (S->macro_t2a)` |  |
-| `macro_t2b` | macro | `engine/gen/type_p_alpha_dsp.c:8633` | `#define macro_t2b (S->macro_t2b)` |  |
-| `macro_t2c` | macro | `engine/gen/type_p_alpha_dsp.c:8634` | `#define macro_t2c (S->macro_t2c)` |  |
-| `macro_t3a` | macro | `engine/gen/type_p_alpha_dsp.c:8635` | `#define macro_t3a (S->macro_t3a)` |  |
-| `macro_t3b` | macro | `engine/gen/type_p_alpha_dsp.c:8636` | `#define macro_t3b (S->macro_t3b)` |  |
-| `macro_t3c` | macro | `engine/gen/type_p_alpha_dsp.c:8637` | `#define macro_t3c (S->macro_t3c)` |  |
-| `macro_t4a` | macro | `engine/gen/type_p_alpha_dsp.c:8638` | `#define macro_t4a (S->macro_t4a)` |  |
-| `macro_t4b` | macro | `engine/gen/type_p_alpha_dsp.c:8639` | `#define macro_t4b (S->macro_t4b)` |  |
-| `macro_t4c` | macro | `engine/gen/type_p_alpha_dsp.c:8640` | `#define macro_t4c (S->macro_t4c)` |  |
-| `macro_t5a` | macro | `engine/gen/type_p_alpha_dsp.c:8641` | `#define macro_t5a (S->macro_t5a)` |  |
-| `macro_t5b` | macro | `engine/gen/type_p_alpha_dsp.c:8642` | `#define macro_t5b (S->macro_t5b)` |  |
-| `macro_t5c` | macro | `engine/gen/type_p_alpha_dsp.c:8643` | `#define macro_t5c (S->macro_t5c)` |  |
-| `macro_t6a` | macro | `engine/gen/type_p_alpha_dsp.c:8644` | `#define macro_t6a (S->macro_t6a)` |  |
-| `macro_t6b` | macro | `engine/gen/type_p_alpha_dsp.c:8645` | `#define macro_t6b (S->macro_t6b)` |  |
-| `macro_t6c` | macro | `engine/gen/type_p_alpha_dsp.c:8646` | `#define macro_t6c (S->macro_t6c)` |  |
-| `macro_r1a` | macro | `engine/gen/type_p_alpha_dsp.c:8647` | `#define macro_r1a (S->macro_r1a)` |  |
-| `macro_r1b` | macro | `engine/gen/type_p_alpha_dsp.c:8648` | `#define macro_r1b (S->macro_r1b)` |  |
-| `macro_r1c` | macro | `engine/gen/type_p_alpha_dsp.c:8649` | `#define macro_r1c (S->macro_r1c)` |  |
-| `macro_r2a` | macro | `engine/gen/type_p_alpha_dsp.c:8650` | `#define macro_r2a (S->macro_r2a)` |  |
-| `macro_r2b` | macro | `engine/gen/type_p_alpha_dsp.c:8651` | `#define macro_r2b (S->macro_r2b)` |  |
-| `macro_r2c` | macro | `engine/gen/type_p_alpha_dsp.c:8652` | `#define macro_r2c (S->macro_r2c)` |  |
-| `macro_r3a` | macro | `engine/gen/type_p_alpha_dsp.c:8653` | `#define macro_r3a (S->macro_r3a)` |  |
-| `macro_r3b` | macro | `engine/gen/type_p_alpha_dsp.c:8654` | `#define macro_r3b (S->macro_r3b)` |  |
-| `macro_r3c` | macro | `engine/gen/type_p_alpha_dsp.c:8655` | `#define macro_r3c (S->macro_r3c)` |  |
-| `macro_r4a` | macro | `engine/gen/type_p_alpha_dsp.c:8656` | `#define macro_r4a (S->macro_r4a)` |  |
-| `macro_r4b` | macro | `engine/gen/type_p_alpha_dsp.c:8657` | `#define macro_r4b (S->macro_r4b)` |  |
-| `macro_r4c` | macro | `engine/gen/type_p_alpha_dsp.c:8658` | `#define macro_r4c (S->macro_r4c)` |  |
-| `macro_r5a` | macro | `engine/gen/type_p_alpha_dsp.c:8659` | `#define macro_r5a (S->macro_r5a)` |  |
-| `macro_r5b` | macro | `engine/gen/type_p_alpha_dsp.c:8660` | `#define macro_r5b (S->macro_r5b)` |  |
-| `macro_r5c` | macro | `engine/gen/type_p_alpha_dsp.c:8661` | `#define macro_r5c (S->macro_r5c)` |  |
-| `macro_r6a` | macro | `engine/gen/type_p_alpha_dsp.c:8662` | `#define macro_r6a (S->macro_r6a)` |  |
-| `macro_r6b` | macro | `engine/gen/type_p_alpha_dsp.c:8663` | `#define macro_r6b (S->macro_r6b)` |  |
-| `macro_r6c` | macro | `engine/gen/type_p_alpha_dsp.c:8664` | `#define macro_r6c (S->macro_r6c)` |  |
-| `ctrl_serial` | macro | `engine/gen/type_p_alpha_dsp.c:8665` | `#define ctrl_serial (S->ctrl_serial)` |  |
-| `patch_gate` | macro | `engine/gen/type_p_alpha_dsp.c:8666` | `#define patch_gate (S->patch_gate)` |  |
-| `patch_trig` | macro | `engine/gen/type_p_alpha_dsp.c:8667` | `#define patch_trig (S->patch_trig)` |  |
-| `dcr_x1` | macro | `engine/gen/type_p_alpha_dsp.c:8668` | `#define dcr_x1 (S->dcr_x1)` |  |
-| `dcr_y1` | macro | `engine/gen/type_p_alpha_dsp.c:8669` | `#define dcr_y1 (S->dcr_y1)` |  |
-| `voice_simd` | macro | `engine/gen/type_p_alpha_dsp.c:8670` | `#define voice_simd (S->voice_simd)` |  |
-| `voice_simd_blocks` | macro | `engine/gen/type_p_alpha_dsp.c:8671` | `#define voice_simd_blocks (S->voice_simd_blocks)` |  |
-| `vel_on_on_x` | macro | `engine/gen/type_p_alpha_dsp.c:8672` | `#define vel_on_on_x (S->vel_on_on_x)` |  |
-| `penv_vs_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8673` | `#define penv_vs_k_x (S->penv_vs_k_x)` |  |
-| `fenv_vs_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8686` | `#define fenv_vs_k_x (S->fenv_vs_k_x)` |  |
-| `f1_vs_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8687` | `#define f1_vs_k_x (S->f1_vs_k_x)` |  |
-| `key_on_on_x` | macro | `engine/gen/type_p_alpha_dsp.c:8688` | `#define key_on_on_x (S->key_on_on_x)` |  |
-| `key_bp_bp_x` | macro | `engine/gen/type_p_alpha_dsp.c:8689` | `#define key_bp_bp_x (S->key_bp_bp_x)` |  |
-| `penv_ks_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8690` | `#define penv_ks_k_x (S->penv_ks_k_x)` |  |
-| `penv_cv_x` | macro | `engine/gen/type_p_alpha_dsp.c:8691` | `#define penv_cv_x (S->penv_cv_x)` |  |
-| `penv_active_x` | macro | `engine/gen/type_p_alpha_dsp.c:8692` | `#define penv_active_x (S->penv_active_x)` |  |
-| `fenv_ks_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8713` | `#define fenv_ks_k_x (S->fenv_ks_k_x)` |  |
-| `f1_ks_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8714` | `#define f1_ks_k_x (S->f1_ks_k_x)` |  |
-| `cutoff_pos_f_x` | macro | `engine/gen/type_p_alpha_dsp.c:8715` | `#define cutoff_pos_f_x (S->cutoff_pos_f_x)` |  |
-| `cutoff_pos_pos_x` | macro | `engine/gen/type_p_alpha_dsp.c:8716` | `#define cutoff_pos_pos_x (S->cutoff_pos_pos_x)` |  |
-| `fenv_cv_x` | macro | `engine/gen/type_p_alpha_dsp.c:8717` | `#define fenv_cv_x (S->fenv_cv_x)` |  |
-| `fenv_active_x` | macro | `engine/gen/type_p_alpha_dsp.c:8718` | `#define fenv_active_x (S->fenv_active_x)` |  |
-| `plfo_cv_x` | macro | `engine/gen/type_p_alpha_dsp.c:8719` | `#define plfo_cv_x (S->plfo_cv_x)` |  |
-| `psum_cv_x` | macro | `engine/gen/type_p_alpha_dsp.c:8720` | `#define psum_cv_x (S->psum_cv_x)` |  |
-| `algo_alg_x` | macro | `engine/gen/type_p_alpha_dsp.c:8721` | `#define algo_alg_x (S->algo_alg_x)` |  |
-| `type_p_alpha_render_bus0` | macro | `engine/gen/type_p_alpha_dsp.c:8790` | `#define type_p_alpha_render_bus0 (S->type_p_alpha_render_bus0)` |  |
-| `type_p_alpha_render_bus1` | macro | `engine/gen/type_p_alpha_dsp.c:8791` | `#define type_p_alpha_render_bus1 (S->type_p_alpha_render_bus1)` |  |
-| `type_p_alpha_tap0` | macro | `engine/gen/type_p_alpha_dsp.c:8792` | `#define type_p_alpha_tap0 (S->type_p_alpha_tap0)` |  |
-| `type_p_alpha_tap1` | macro | `engine/gen/type_p_alpha_dsp.c:8793` | `#define type_p_alpha_tap1 (S->type_p_alpha_tap1)` |  |
-| `voice_rel` | macro | `engine/gen/type_p_alpha_dsp.c:8810` | `#define voice_rel (S->voice_rel)` |  |
+| `voice_rel` | macro | `engine/gen/type_p_alpha_dsp.c:7445` | `#define voice_rel (S->voice_rel)` |  |
+| `voice_inc` | macro | `engine/gen/type_p_alpha_dsp.c:7446` | `#define voice_inc (S->voice_inc)` |  |
+| `voice_target_inc` | macro | `engine/gen/type_p_alpha_dsp.c:7447` | `#define voice_target_inc (S->voice_target_inc)` |  |
+| `voice_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7448` | `#define voice_detune (S->voice_detune)` |  |
+| `voice_unison_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7449` | `#define voice_unison_detune (S->voice_unison_detune)` |  |
+| `voice_fade` | macro | `engine/gen/type_p_alpha_dsp.c:7450` | `#define voice_fade (S->voice_fade)` |  |
+| `voice_pending_velocity` | macro | `engine/gen/type_p_alpha_dsp.c:7451` | `#define voice_pending_velocity (S->voice_pending_velocity)` |  |
+| `voice_pending_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7452` | `#define voice_pending_detune (S->voice_pending_detune)` |  |
+| `voice_pending_unison_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7453` | `#define voice_pending_unison_detune (S->voice_pending_unison_detune)` |  |
+| `mono_order` | macro | `engine/gen/type_p_alpha_dsp.c:7454` | `#define mono_order (S->mono_order)` |  |
+| `mono_serial` | macro | `engine/gen/type_p_alpha_dsp.c:7455` | `#define mono_serial (S->mono_serial)` |  |
+| `part_bend_q16` | macro | `engine/gen/type_p_alpha_dsp.c:7456` | `#define part_bend_q16 (S->part_bend_q16)` |  |
+| `pan_l_q16` | macro | `engine/gen/type_p_alpha_dsp.c:7457` | `#define pan_l_q16 (S->pan_l_q16)` |  |
+| `pan_r_q16` | macro | `engine/gen/type_p_alpha_dsp.c:7458` | `#define pan_r_q16 (S->pan_r_q16)` |  |
+| `pan_env_level` | macro | `engine/gen/type_p_alpha_dsp.c:7459` | `#define pan_env_level (S->pan_env_level)` |  |
+| `ages` | macro | `engine/gen/type_p_alpha_dsp.c:7460` | `#define ages (S->ages)` |  |
+| `vm_mode` | macro | `engine/gen/type_p_alpha_dsp.c:7461` | `#define vm_mode (S->vm_mode)` |  |
+| `vm_unison_count` | macro | `engine/gen/type_p_alpha_dsp.c:7462` | `#define vm_unison_count (S->vm_unison_count)` |  |
+| `vm_unison_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7463` | `#define vm_unison_detune (S->vm_unison_detune)` |  |
+| `vm_detune` | macro | `engine/gen/type_p_alpha_dsp.c:7464` | `#define vm_detune (S->vm_detune)` |  |
+| `vm_transpose` | macro | `engine/gen/type_p_alpha_dsp.c:7465` | `#define vm_transpose (S->vm_transpose)` |  |
+| `vm_legato` | macro | `engine/gen/type_p_alpha_dsp.c:7466` | `#define vm_legato (S->vm_legato)` |  |
+| `vm_portamento` | macro | `engine/gen/type_p_alpha_dsp.c:7467` | `#define vm_portamento (S->vm_portamento)` |  |
+| `vm_note_priority` | macro | `engine/gen/type_p_alpha_dsp.c:7468` | `#define vm_note_priority (S->vm_note_priority)` |  |
+| `vm_bend_range` | macro | `engine/gen/type_p_alpha_dsp.c:7469` | `#define vm_bend_range (S->vm_bend_range)` |  |
+| `vm_pan` | macro | `engine/gen/type_p_alpha_dsp.c:7470` | `#define vm_pan (S->vm_pan)` |  |
+| `vm_pan_env_on` | macro | `engine/gen/type_p_alpha_dsp.c:7471` | `#define vm_pan_env_on (S->vm_pan_env_on)` |  |
+| `vm_pan_env_r1` | macro | `engine/gen/type_p_alpha_dsp.c:7472` | `#define vm_pan_env_r1 (S->vm_pan_env_r1)` |  |
+| `vm_pan_env_r2` | macro | `engine/gen/type_p_alpha_dsp.c:7473` | `#define vm_pan_env_r2 (S->vm_pan_env_r2)` |  |
+| `vm_pan_env_r3` | macro | `engine/gen/type_p_alpha_dsp.c:7474` | `#define vm_pan_env_r3 (S->vm_pan_env_r3)` |  |
+| `vm_pan_env_l1` | macro | `engine/gen/type_p_alpha_dsp.c:7475` | `#define vm_pan_env_l1 (S->vm_pan_env_l1)` |  |
+| `vm_pan_env_l2` | macro | `engine/gen/type_p_alpha_dsp.c:7476` | `#define vm_pan_env_l2 (S->vm_pan_env_l2)` |  |
+| `vm_pan_env_l3` | macro | `engine/gen/type_p_alpha_dsp.c:7477` | `#define vm_pan_env_l3 (S->vm_pan_env_l3)` |  |
+| `vm_pan_env_relr` | macro | `engine/gen/type_p_alpha_dsp.c:7478` | `#define vm_pan_env_relr (S->vm_pan_env_relr)` |  |
+| `vm_pan_env_rell` | macro | `engine/gen/type_p_alpha_dsp.c:7479` | `#define vm_pan_env_rell (S->vm_pan_env_rell)` |  |
+| `vm_pan_env_mode` | macro | `engine/gen/type_p_alpha_dsp.c:7480` | `#define vm_pan_env_mode (S->vm_pan_env_mode)` |  |
+| `part_channel` | macro | `engine/gen/type_p_alpha_dsp.c:7481` | `#define part_channel (S->part_channel)` |  |
+| `part_low` | macro | `engine/gen/type_p_alpha_dsp.c:7482` | `#define part_low (S->part_low)` |  |
+| `part_high` | macro | `engine/gen/type_p_alpha_dsp.c:7483` | `#define part_high (S->part_high)` |  |
+| `part_level` | macro | `engine/gen/type_p_alpha_dsp.c:7484` | `#define part_level (S->part_level)` |  |
+| `part_delay` | macro | `engine/gen/type_p_alpha_dsp.c:7485` | `#define part_delay (S->part_delay)` |  |
+| `algo_algorithm` | macro | `engine/gen/type_p_alpha_dsp.c:8554` | `#define algo_algorithm (S->algo_algorithm)` |  |
+| `route_ring1_on` | macro | `engine/gen/type_p_alpha_dsp.c:8555` | `#define route_ring1_on (S->route_ring1_on)` |  |
+| `route_ring1_level` | macro | `engine/gen/type_p_alpha_dsp.c:8556` | `#define route_ring1_level (S->route_ring1_level)` |  |
+| `route_ring2_on` | macro | `engine/gen/type_p_alpha_dsp.c:8557` | `#define route_ring2_on (S->route_ring2_on)` |  |
+| `route_ring2_level` | macro | `engine/gen/type_p_alpha_dsp.c:8558` | `#define route_ring2_level (S->route_ring2_level)` |  |
+| `route_ring3_on` | macro | `engine/gen/type_p_alpha_dsp.c:8559` | `#define route_ring3_on (S->route_ring3_on)` |  |
+| `route_ring3_level` | macro | `engine/gen/type_p_alpha_dsp.c:8560` | `#define route_ring3_level (S->route_ring3_level)` |  |
+| `route_car1_out` | macro | `engine/gen/type_p_alpha_dsp.c:8561` | `#define route_car1_out (S->route_car1_out)` |  |
+| `route_car2_out` | macro | `engine/gen/type_p_alpha_dsp.c:8562` | `#define route_car2_out (S->route_car2_out)` |  |
+| `route_car3_out` | macro | `engine/gen/type_p_alpha_dsp.c:8563` | `#define route_car3_out (S->route_car3_out)` |  |
+| `route_car4_out` | macro | `engine/gen/type_p_alpha_dsp.c:8564` | `#define route_car4_out (S->route_car4_out)` |  |
+| `penv_on` | macro | `engine/gen/type_p_alpha_dsp.c:8565` | `#define penv_on (S->penv_on)` |  |
+| `penv_r1` | macro | `engine/gen/type_p_alpha_dsp.c:8566` | `#define penv_r1 (S->penv_r1)` |  |
+| `penv_r2` | macro | `engine/gen/type_p_alpha_dsp.c:8567` | `#define penv_r2 (S->penv_r2)` |  |
+| `penv_r3` | macro | `engine/gen/type_p_alpha_dsp.c:8568` | `#define penv_r3 (S->penv_r3)` |  |
+| `penv_l1` | macro | `engine/gen/type_p_alpha_dsp.c:8569` | `#define penv_l1 (S->penv_l1)` |  |
+| `penv_l2` | macro | `engine/gen/type_p_alpha_dsp.c:8570` | `#define penv_l2 (S->penv_l2)` |  |
+| `penv_l3` | macro | `engine/gen/type_p_alpha_dsp.c:8571` | `#define penv_l3 (S->penv_l3)` |  |
+| `penv_relr` | macro | `engine/gen/type_p_alpha_dsp.c:8572` | `#define penv_relr (S->penv_relr)` |  |
+| `penv_rell` | macro | `engine/gen/type_p_alpha_dsp.c:8573` | `#define penv_rell (S->penv_rell)` |  |
+| `penv_mode` | macro | `engine/gen/type_p_alpha_dsp.c:8574` | `#define penv_mode (S->penv_mode)` |  |
+| `penv_ks_lo` | macro | `engine/gen/type_p_alpha_dsp.c:8575` | `#define penv_ks_lo (S->penv_ks_lo)` |  |
+| `penv_ks_hi` | macro | `engine/gen/type_p_alpha_dsp.c:8576` | `#define penv_ks_hi (S->penv_ks_hi)` |  |
+| `penv_vs_amount` | macro | `engine/gen/type_p_alpha_dsp.c:8577` | `#define penv_vs_amount (S->penv_vs_amount)` |  |
+| `plfo_rate` | macro | `engine/gen/type_p_alpha_dsp.c:8578` | `#define plfo_rate (S->plfo_rate)` |  |
+| `plfo_sync` | macro | `engine/gen/type_p_alpha_dsp.c:8579` | `#define plfo_sync (S->plfo_sync)` |  |
+| `plfo_division` | macro | `engine/gen/type_p_alpha_dsp.c:8580` | `#define plfo_division (S->plfo_division)` |  |
+| `plfo_depth` | macro | `engine/gen/type_p_alpha_dsp.c:8581` | `#define plfo_depth (S->plfo_depth)` |  |
+| `plfo_wave` | macro | `engine/gen/type_p_alpha_dsp.c:8582` | `#define plfo_wave (S->plfo_wave)` |  |
+| `plfo_mode` | macro | `engine/gen/type_p_alpha_dsp.c:8583` | `#define plfo_mode (S->plfo_mode)` |  |
+| `plfo_rate_fade` | macro | `engine/gen/type_p_alpha_dsp.c:8584` | `#define plfo_rate_fade (S->plfo_rate_fade)` |  |
+| `plfo_depth_fade` | macro | `engine/gen/type_p_alpha_dsp.c:8585` | `#define plfo_depth_fade (S->plfo_depth_fade)` |  |
+| `plfo_on` | macro | `engine/gen/type_p_alpha_dsp.c:8586` | `#define plfo_on (S->plfo_on)` |  |
+| `f1_ks_lo` | macro | `engine/gen/type_p_alpha_dsp.c:8587` | `#define f1_ks_lo (S->f1_ks_lo)` |  |
+| `f1_ks_hi` | macro | `engine/gen/type_p_alpha_dsp.c:8588` | `#define f1_ks_hi (S->f1_ks_hi)` |  |
+| `fenv_ks_lo` | macro | `engine/gen/type_p_alpha_dsp.c:8589` | `#define fenv_ks_lo (S->fenv_ks_lo)` |  |
+| `fenv_ks_hi` | macro | `engine/gen/type_p_alpha_dsp.c:8590` | `#define fenv_ks_hi (S->fenv_ks_hi)` |  |
+| `f1_vs_amount` | macro | `engine/gen/type_p_alpha_dsp.c:8591` | `#define f1_vs_amount (S->f1_vs_amount)` |  |
+| `fenv_vs_amount` | macro | `engine/gen/type_p_alpha_dsp.c:8592` | `#define fenv_vs_amount (S->fenv_vs_amount)` |  |
+| `cutoff_pos_cutoff` | macro | `engine/gen/type_p_alpha_dsp.c:8593` | `#define cutoff_pos_cutoff (S->cutoff_pos_cutoff)` |  |
+| `lp_res` | macro | `engine/gen/type_p_alpha_dsp.c:8594` | `#define lp_res (S->lp_res)` |  |
+| `lp_comp` | macro | `engine/gen/type_p_alpha_dsp.c:8595` | `#define lp_comp (S->lp_comp)` |  |
+| `lp_mode` | macro | `engine/gen/type_p_alpha_dsp.c:8596` | `#define lp_mode (S->lp_mode)` |  |
+| `lp_on` | macro | `engine/gen/type_p_alpha_dsp.c:8597` | `#define lp_on (S->lp_on)` |  |
+| `fenv_on` | macro | `engine/gen/type_p_alpha_dsp.c:8598` | `#define fenv_on (S->fenv_on)` |  |
+| `fenv_r1` | macro | `engine/gen/type_p_alpha_dsp.c:8599` | `#define fenv_r1 (S->fenv_r1)` |  |
+| `fenv_r2` | macro | `engine/gen/type_p_alpha_dsp.c:8600` | `#define fenv_r2 (S->fenv_r2)` |  |
+| `fenv_r3` | macro | `engine/gen/type_p_alpha_dsp.c:8601` | `#define fenv_r3 (S->fenv_r3)` |  |
+| `fenv_l1` | macro | `engine/gen/type_p_alpha_dsp.c:8602` | `#define fenv_l1 (S->fenv_l1)` |  |
+| `fenv_l2` | macro | `engine/gen/type_p_alpha_dsp.c:8603` | `#define fenv_l2 (S->fenv_l2)` |  |
+| `fenv_l3` | macro | `engine/gen/type_p_alpha_dsp.c:8604` | `#define fenv_l3 (S->fenv_l3)` |  |
+| `fenv_relr` | macro | `engine/gen/type_p_alpha_dsp.c:8605` | `#define fenv_relr (S->fenv_relr)` |  |
+| `fenv_rell` | macro | `engine/gen/type_p_alpha_dsp.c:8606` | `#define fenv_rell (S->fenv_rell)` |  |
+| `fenv_mode` | macro | `engine/gen/type_p_alpha_dsp.c:8607` | `#define fenv_mode (S->fenv_mode)` |  |
+| `key_bp_bp` | macro | `engine/gen/type_p_alpha_dsp.c:8608` | `#define key_bp_bp (S->key_bp_bp)` |  |
+| `key_on_on` | macro | `engine/gen/type_p_alpha_dsp.c:8609` | `#define key_on_on (S->key_on_on)` |  |
+| `vel_on_on` | macro | `engine/gen/type_p_alpha_dsp.c:8610` | `#define vel_on_on (S->vel_on_on)` |  |
+| `dc_r` | macro | `engine/gen/type_p_alpha_dsp.c:8611` | `#define dc_r (S->dc_r)` |  |
+| `macro_g1` | macro | `engine/gen/type_p_alpha_dsp.c:8612` | `#define macro_g1 (S->macro_g1)` |  |
+| `macro_g2` | macro | `engine/gen/type_p_alpha_dsp.c:8613` | `#define macro_g2 (S->macro_g2)` |  |
+| `macro_g3` | macro | `engine/gen/type_p_alpha_dsp.c:8614` | `#define macro_g3 (S->macro_g3)` |  |
+| `macro_g4` | macro | `engine/gen/type_p_alpha_dsp.c:8615` | `#define macro_g4 (S->macro_g4)` |  |
+| `macro_g5` | macro | `engine/gen/type_p_alpha_dsp.c:8616` | `#define macro_g5 (S->macro_g5)` |  |
+| `macro_g6` | macro | `engine/gen/type_p_alpha_dsp.c:8617` | `#define macro_g6 (S->macro_g6)` |  |
+| `macro_s1` | macro | `engine/gen/type_p_alpha_dsp.c:8618` | `#define macro_s1 (S->macro_s1)` |  |
+| `macro_s2` | macro | `engine/gen/type_p_alpha_dsp.c:8619` | `#define macro_s2 (S->macro_s2)` |  |
+| `macro_s3` | macro | `engine/gen/type_p_alpha_dsp.c:8620` | `#define macro_s3 (S->macro_s3)` |  |
+| `macro_s4` | macro | `engine/gen/type_p_alpha_dsp.c:8621` | `#define macro_s4 (S->macro_s4)` |  |
+| `macro_s5` | macro | `engine/gen/type_p_alpha_dsp.c:8622` | `#define macro_s5 (S->macro_s5)` |  |
+| `macro_s6` | macro | `engine/gen/type_p_alpha_dsp.c:8623` | `#define macro_s6 (S->macro_s6)` |  |
+| `macro_sr1` | macro | `engine/gen/type_p_alpha_dsp.c:8624` | `#define macro_sr1 (S->macro_sr1)` |  |
+| `macro_sr2` | macro | `engine/gen/type_p_alpha_dsp.c:8625` | `#define macro_sr2 (S->macro_sr2)` |  |
+| `macro_sr3` | macro | `engine/gen/type_p_alpha_dsp.c:8626` | `#define macro_sr3 (S->macro_sr3)` |  |
+| `macro_sr4` | macro | `engine/gen/type_p_alpha_dsp.c:8627` | `#define macro_sr4 (S->macro_sr4)` |  |
+| `macro_sr5` | macro | `engine/gen/type_p_alpha_dsp.c:8628` | `#define macro_sr5 (S->macro_sr5)` |  |
+| `macro_sr6` | macro | `engine/gen/type_p_alpha_dsp.c:8629` | `#define macro_sr6 (S->macro_sr6)` |  |
+| `macro_t1a` | macro | `engine/gen/type_p_alpha_dsp.c:8630` | `#define macro_t1a (S->macro_t1a)` |  |
+| `macro_t1b` | macro | `engine/gen/type_p_alpha_dsp.c:8631` | `#define macro_t1b (S->macro_t1b)` |  |
+| `macro_t1c` | macro | `engine/gen/type_p_alpha_dsp.c:8632` | `#define macro_t1c (S->macro_t1c)` |  |
+| `macro_t2a` | macro | `engine/gen/type_p_alpha_dsp.c:8633` | `#define macro_t2a (S->macro_t2a)` |  |
+| `macro_t2b` | macro | `engine/gen/type_p_alpha_dsp.c:8634` | `#define macro_t2b (S->macro_t2b)` |  |
+| `macro_t2c` | macro | `engine/gen/type_p_alpha_dsp.c:8635` | `#define macro_t2c (S->macro_t2c)` |  |
+| `macro_t3a` | macro | `engine/gen/type_p_alpha_dsp.c:8636` | `#define macro_t3a (S->macro_t3a)` |  |
+| `macro_t3b` | macro | `engine/gen/type_p_alpha_dsp.c:8637` | `#define macro_t3b (S->macro_t3b)` |  |
+| `macro_t3c` | macro | `engine/gen/type_p_alpha_dsp.c:8638` | `#define macro_t3c (S->macro_t3c)` |  |
+| `macro_t4a` | macro | `engine/gen/type_p_alpha_dsp.c:8639` | `#define macro_t4a (S->macro_t4a)` |  |
+| `macro_t4b` | macro | `engine/gen/type_p_alpha_dsp.c:8640` | `#define macro_t4b (S->macro_t4b)` |  |
+| `macro_t4c` | macro | `engine/gen/type_p_alpha_dsp.c:8641` | `#define macro_t4c (S->macro_t4c)` |  |
+| `macro_t5a` | macro | `engine/gen/type_p_alpha_dsp.c:8642` | `#define macro_t5a (S->macro_t5a)` |  |
+| `macro_t5b` | macro | `engine/gen/type_p_alpha_dsp.c:8643` | `#define macro_t5b (S->macro_t5b)` |  |
+| `macro_t5c` | macro | `engine/gen/type_p_alpha_dsp.c:8644` | `#define macro_t5c (S->macro_t5c)` |  |
+| `macro_t6a` | macro | `engine/gen/type_p_alpha_dsp.c:8645` | `#define macro_t6a (S->macro_t6a)` |  |
+| `macro_t6b` | macro | `engine/gen/type_p_alpha_dsp.c:8646` | `#define macro_t6b (S->macro_t6b)` |  |
+| `macro_t6c` | macro | `engine/gen/type_p_alpha_dsp.c:8647` | `#define macro_t6c (S->macro_t6c)` |  |
+| `macro_r1a` | macro | `engine/gen/type_p_alpha_dsp.c:8648` | `#define macro_r1a (S->macro_r1a)` |  |
+| `macro_r1b` | macro | `engine/gen/type_p_alpha_dsp.c:8649` | `#define macro_r1b (S->macro_r1b)` |  |
+| `macro_r1c` | macro | `engine/gen/type_p_alpha_dsp.c:8650` | `#define macro_r1c (S->macro_r1c)` |  |
+| `macro_r2a` | macro | `engine/gen/type_p_alpha_dsp.c:8651` | `#define macro_r2a (S->macro_r2a)` |  |
+| `macro_r2b` | macro | `engine/gen/type_p_alpha_dsp.c:8652` | `#define macro_r2b (S->macro_r2b)` |  |
+| `macro_r2c` | macro | `engine/gen/type_p_alpha_dsp.c:8653` | `#define macro_r2c (S->macro_r2c)` |  |
+| `macro_r3a` | macro | `engine/gen/type_p_alpha_dsp.c:8654` | `#define macro_r3a (S->macro_r3a)` |  |
+| `macro_r3b` | macro | `engine/gen/type_p_alpha_dsp.c:8655` | `#define macro_r3b (S->macro_r3b)` |  |
+| `macro_r3c` | macro | `engine/gen/type_p_alpha_dsp.c:8656` | `#define macro_r3c (S->macro_r3c)` |  |
+| `macro_r4a` | macro | `engine/gen/type_p_alpha_dsp.c:8657` | `#define macro_r4a (S->macro_r4a)` |  |
+| `macro_r4b` | macro | `engine/gen/type_p_alpha_dsp.c:8658` | `#define macro_r4b (S->macro_r4b)` |  |
+| `macro_r4c` | macro | `engine/gen/type_p_alpha_dsp.c:8659` | `#define macro_r4c (S->macro_r4c)` |  |
+| `macro_r5a` | macro | `engine/gen/type_p_alpha_dsp.c:8660` | `#define macro_r5a (S->macro_r5a)` |  |
+| `macro_r5b` | macro | `engine/gen/type_p_alpha_dsp.c:8661` | `#define macro_r5b (S->macro_r5b)` |  |
+| `macro_r5c` | macro | `engine/gen/type_p_alpha_dsp.c:8662` | `#define macro_r5c (S->macro_r5c)` |  |
+| `macro_r6a` | macro | `engine/gen/type_p_alpha_dsp.c:8663` | `#define macro_r6a (S->macro_r6a)` |  |
+| `macro_r6b` | macro | `engine/gen/type_p_alpha_dsp.c:8664` | `#define macro_r6b (S->macro_r6b)` |  |
+| `macro_r6c` | macro | `engine/gen/type_p_alpha_dsp.c:8665` | `#define macro_r6c (S->macro_r6c)` |  |
+| `ctrl_serial` | macro | `engine/gen/type_p_alpha_dsp.c:8666` | `#define ctrl_serial (S->ctrl_serial)` |  |
+| `patch_gate` | macro | `engine/gen/type_p_alpha_dsp.c:8667` | `#define patch_gate (S->patch_gate)` |  |
+| `patch_trig` | macro | `engine/gen/type_p_alpha_dsp.c:8668` | `#define patch_trig (S->patch_trig)` |  |
+| `dcr_x1` | macro | `engine/gen/type_p_alpha_dsp.c:8669` | `#define dcr_x1 (S->dcr_x1)` |  |
+| `dcr_y1` | macro | `engine/gen/type_p_alpha_dsp.c:8670` | `#define dcr_y1 (S->dcr_y1)` |  |
+| `voice_simd` | macro | `engine/gen/type_p_alpha_dsp.c:8671` | `#define voice_simd (S->voice_simd)` |  |
+| `voice_simd_blocks` | macro | `engine/gen/type_p_alpha_dsp.c:8672` | `#define voice_simd_blocks (S->voice_simd_blocks)` |  |
+| `vel_on_on_x` | macro | `engine/gen/type_p_alpha_dsp.c:8673` | `#define vel_on_on_x (S->vel_on_on_x)` |  |
+| `penv_vs_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8674` | `#define penv_vs_k_x (S->penv_vs_k_x)` |  |
+| `fenv_vs_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8687` | `#define fenv_vs_k_x (S->fenv_vs_k_x)` |  |
+| `f1_vs_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8688` | `#define f1_vs_k_x (S->f1_vs_k_x)` |  |
+| `key_on_on_x` | macro | `engine/gen/type_p_alpha_dsp.c:8689` | `#define key_on_on_x (S->key_on_on_x)` |  |
+| `key_bp_bp_x` | macro | `engine/gen/type_p_alpha_dsp.c:8690` | `#define key_bp_bp_x (S->key_bp_bp_x)` |  |
+| `penv_ks_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8691` | `#define penv_ks_k_x (S->penv_ks_k_x)` |  |
+| `penv_cv_x` | macro | `engine/gen/type_p_alpha_dsp.c:8692` | `#define penv_cv_x (S->penv_cv_x)` |  |
+| `penv_active_x` | macro | `engine/gen/type_p_alpha_dsp.c:8693` | `#define penv_active_x (S->penv_active_x)` |  |
+| `fenv_ks_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8714` | `#define fenv_ks_k_x (S->fenv_ks_k_x)` |  |
+| `f1_ks_k_x` | macro | `engine/gen/type_p_alpha_dsp.c:8715` | `#define f1_ks_k_x (S->f1_ks_k_x)` |  |
+| `cutoff_pos_f_x` | macro | `engine/gen/type_p_alpha_dsp.c:8716` | `#define cutoff_pos_f_x (S->cutoff_pos_f_x)` |  |
+| `cutoff_pos_pos_x` | macro | `engine/gen/type_p_alpha_dsp.c:8717` | `#define cutoff_pos_pos_x (S->cutoff_pos_pos_x)` |  |
+| `fenv_cv_x` | macro | `engine/gen/type_p_alpha_dsp.c:8718` | `#define fenv_cv_x (S->fenv_cv_x)` |  |
+| `fenv_active_x` | macro | `engine/gen/type_p_alpha_dsp.c:8719` | `#define fenv_active_x (S->fenv_active_x)` |  |
+| `plfo_cv_x` | macro | `engine/gen/type_p_alpha_dsp.c:8720` | `#define plfo_cv_x (S->plfo_cv_x)` |  |
+| `psum_cv_x` | macro | `engine/gen/type_p_alpha_dsp.c:8721` | `#define psum_cv_x (S->psum_cv_x)` |  |
+| `algo_alg_x` | macro | `engine/gen/type_p_alpha_dsp.c:8722` | `#define algo_alg_x (S->algo_alg_x)` |  |
+| `type_p_alpha_render_bus0` | macro | `engine/gen/type_p_alpha_dsp.c:8791` | `#define type_p_alpha_render_bus0 (S->type_p_alpha_render_bus0)` |  |
+| `type_p_alpha_render_bus1` | macro | `engine/gen/type_p_alpha_dsp.c:8792` | `#define type_p_alpha_render_bus1 (S->type_p_alpha_render_bus1)` |  |
+| `type_p_alpha_tap0` | macro | `engine/gen/type_p_alpha_dsp.c:8793` | `#define type_p_alpha_tap0 (S->type_p_alpha_tap0)` |  |
+| `type_p_alpha_tap1` | macro | `engine/gen/type_p_alpha_dsp.c:8794` | `#define type_p_alpha_tap1 (S->type_p_alpha_tap1)` |  |
 | `voice_gate` | macro | `engine/gen/type_p_alpha_dsp.c:8811` | `#define voice_gate (S->voice_gate)` |  |
 | `voice_note` | macro | `engine/gen/type_p_alpha_dsp.c:8812` | `#define voice_note (S->voice_note)` |  |
 | `voice_trig` | macro | `engine/gen/type_p_alpha_dsp.c:8813` | `#define voice_trig (S->voice_trig)` |  |
@@ -314,418 +314,418 @@ definition. An empty description means the declaration has no leading comment.
 | `pan_env_trig` | macro | `engine/gen/type_p_alpha_dsp.c:8823` | `#define pan_env_trig (S->pan_env_trig)` |  |
 | `P1_STATE_PTR` | macro | `engine/gen/type_p_alpha_dsp.c:8826` | `#define P1_STATE_PTR` |  |
 | `type_p_alpha_state` | global | `engine/gen/type_p_alpha_dsp.c:8828` | `static P1_STATE_PTR type_p_alpha_state` |  |
-| `P1_PE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:11784` | `#define P1_PE_WORDS 70u` | Per-part signed phase envelope. The pool is one per operator, indexed by the part; the first active voice advances it once per control block. A trigger on any voice of the part restarts the attack. The levels are absolute percent of the breakpoint field. Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the same three loops with the release after the current stage finishes. On the part's last gate off the through modes keep the current stage running, then fade to the release level at the release rate, so there is no jump. A stage whose target equals its starting level holds for four one-pole time constants, so equal levels make a rate-controlled flat stage. |
-| `P1_PE_STAGE` | macro | `engine/gen/type_p_alpha_dsp.c:11785` | `#define P1_PE_STAGE 0u` |  |
-| `P1_PE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:11786` | `#define P1_PE_LEVEL 1u` |  |
-| `P1_PE_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:11787` | `#define P1_PE_LASTB 2u` |  |
-| `P1_PE_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:11788` | `#define P1_PE_SEEDED 3u` |  |
-| `P1_PE_HADGATE` | macro | `engine/gen/type_p_alpha_dsp.c:11789` | `#define P1_PE_HADGATE 4u` |  |
-| `P1_PE_PROGRESS` | macro | `engine/gen/type_p_alpha_dsp.c:11790` | `#define P1_PE_PROGRESS 5u` |  |
-| `P1_PE_FLAT` | macro | `engine/gen/type_p_alpha_dsp.c:11791` | `#define P1_PE_FLAT 6u` |  |
-| `P1_PE_PENDING` | macro | `engine/gen/type_p_alpha_dsp.c:11792` | `#define P1_PE_PENDING 7u` |  |
-| `P1_PE_FADE` | macro | `engine/gen/type_p_alpha_dsp.c:11793` | `#define P1_PE_FADE 8u` |  |
-| `P1_PE_RELPROG` | macro | `engine/gen/type_p_alpha_dsp.c:11794` | `#define P1_PE_RELPROG 9u` |  |
-| `P1_PE_OUT` | macro | `engine/gen/type_p_alpha_dsp.c:11795` | `#define P1_PE_OUT 10u` |  |
-| `P1_PL_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:12110` | `#define P1_PL_WORDS 64u` | Per-part phase LFO. The pool is one per operator, indexed by the part. The first active voice on a part advances it once per control block and every voice reads the held value. The LFO free-runs, so a note does not reset its phase. The output is percent of the breakpoint field. |
-| `P1_PL_PHASE` | macro | `engine/gen/type_p_alpha_dsp.c:12111` | `#define P1_PL_PHASE 0u` |  |
-| `P1_PL_BASE` | macro | `engine/gen/type_p_alpha_dsp.c:12112` | `#define P1_PL_BASE 1u` |  |
-| `P1_PL_RATE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:12113` | `#define P1_PL_RATE_LEVEL 2u` |  |
-| `P1_PL_DEPTH_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:12114` | `#define P1_PL_DEPTH_LEVEL 3u` |  |
-| `P1_PL_RATE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:12115` | `#define P1_PL_RATE_STEP 4u` |  |
-| `P1_PL_DEPTH_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:12116` | `#define P1_PL_DEPTH_STEP 5u` |  |
-| `P1_PL_VALUE` | macro | `engine/gen/type_p_alpha_dsp.c:12117` | `#define P1_PL_VALUE 6u` |  |
-| `P1_PL_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:12118` | `#define P1_PL_LASTB 7u` |  |
-| `P1_PL_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:12119` | `#define P1_PL_SEEDED 8u` |  |
-| `P1_PL_RAND` | macro | `engine/gen/type_p_alpha_dsp.c:12120` | `#define P1_PL_RAND 9u` |  |
-| `P1_PL_HOLD` | macro | `engine/gen/type_p_alpha_dsp.c:12121` | `#define P1_PL_HOLD 10u` |  |
-| `P1_PE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:13344` | `#define P1_PE_WORDS 70u` | Per-part signed phase envelope. The pool is one per operator, indexed by the part; the first active voice advances it once per control block. A trigger on any voice of the part restarts the attack. The levels are absolute percent of the breakpoint field. Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the same three loops with the release after the current stage finishes. On the part's last gate off the through modes keep the current stage running, then fade to the release level at the release rate, so there is no jump. A stage whose target equals its starting level holds for four one-pole time constants, so equal levels make a rate-controlled flat stage. |
-| `P1_PE_STAGE` | macro | `engine/gen/type_p_alpha_dsp.c:13345` | `#define P1_PE_STAGE 0u` |  |
-| `P1_PE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:13346` | `#define P1_PE_LEVEL 1u` |  |
-| `P1_PE_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:13347` | `#define P1_PE_LASTB 2u` |  |
-| `P1_PE_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:13348` | `#define P1_PE_SEEDED 3u` |  |
-| `P1_PE_HADGATE` | macro | `engine/gen/type_p_alpha_dsp.c:13349` | `#define P1_PE_HADGATE 4u` |  |
-| `P1_PE_PROGRESS` | macro | `engine/gen/type_p_alpha_dsp.c:13350` | `#define P1_PE_PROGRESS 5u` |  |
-| `P1_PE_FLAT` | macro | `engine/gen/type_p_alpha_dsp.c:13351` | `#define P1_PE_FLAT 6u` |  |
-| `P1_PE_PENDING` | macro | `engine/gen/type_p_alpha_dsp.c:13352` | `#define P1_PE_PENDING 7u` |  |
-| `P1_PE_FADE` | macro | `engine/gen/type_p_alpha_dsp.c:13353` | `#define P1_PE_FADE 8u` |  |
-| `P1_PE_RELPROG` | macro | `engine/gen/type_p_alpha_dsp.c:13354` | `#define P1_PE_RELPROG 9u` |  |
-| `P1_PE_OUT` | macro | `engine/gen/type_p_alpha_dsp.c:13355` | `#define P1_PE_OUT 10u` |  |
-| `P1_PL_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:13670` | `#define P1_PL_WORDS 64u` | Per-part phase LFO. The pool is one per operator, indexed by the part. The first active voice on a part advances it once per control block and every voice reads the held value. The LFO free-runs, so a note does not reset its phase. The output is percent of the breakpoint field. |
-| `P1_PL_PHASE` | macro | `engine/gen/type_p_alpha_dsp.c:13671` | `#define P1_PL_PHASE 0u` |  |
-| `P1_PL_BASE` | macro | `engine/gen/type_p_alpha_dsp.c:13672` | `#define P1_PL_BASE 1u` |  |
-| `P1_PL_RATE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:13673` | `#define P1_PL_RATE_LEVEL 2u` |  |
-| `P1_PL_DEPTH_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:13674` | `#define P1_PL_DEPTH_LEVEL 3u` |  |
-| `P1_PL_RATE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:13675` | `#define P1_PL_RATE_STEP 4u` |  |
-| `P1_PL_DEPTH_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:13676` | `#define P1_PL_DEPTH_STEP 5u` |  |
-| `P1_PL_VALUE` | macro | `engine/gen/type_p_alpha_dsp.c:13677` | `#define P1_PL_VALUE 6u` |  |
-| `P1_PL_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:13678` | `#define P1_PL_LASTB 7u` |  |
-| `P1_PL_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:13679` | `#define P1_PL_SEEDED 8u` |  |
-| `P1_PL_RAND` | macro | `engine/gen/type_p_alpha_dsp.c:13680` | `#define P1_PL_RAND 9u` |  |
-| `P1_PL_HOLD` | macro | `engine/gen/type_p_alpha_dsp.c:13681` | `#define P1_PL_HOLD 10u` |  |
-| `P1_PE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:14904` | `#define P1_PE_WORDS 70u` | Per-part signed phase envelope. The pool is one per operator, indexed by the part; the first active voice advances it once per control block. A trigger on any voice of the part restarts the attack. The levels are absolute percent of the breakpoint field. Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the same three loops with the release after the current stage finishes. On the part's last gate off the through modes keep the current stage running, then fade to the release level at the release rate, so there is no jump. A stage whose target equals its starting level holds for four one-pole time constants, so equal levels make a rate-controlled flat stage. |
-| `P1_PE_STAGE` | macro | `engine/gen/type_p_alpha_dsp.c:14905` | `#define P1_PE_STAGE 0u` |  |
-| `P1_PE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:14906` | `#define P1_PE_LEVEL 1u` |  |
-| `P1_PE_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:14907` | `#define P1_PE_LASTB 2u` |  |
-| `P1_PE_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:14908` | `#define P1_PE_SEEDED 3u` |  |
-| `P1_PE_HADGATE` | macro | `engine/gen/type_p_alpha_dsp.c:14909` | `#define P1_PE_HADGATE 4u` |  |
-| `P1_PE_PROGRESS` | macro | `engine/gen/type_p_alpha_dsp.c:14910` | `#define P1_PE_PROGRESS 5u` |  |
-| `P1_PE_FLAT` | macro | `engine/gen/type_p_alpha_dsp.c:14911` | `#define P1_PE_FLAT 6u` |  |
-| `P1_PE_PENDING` | macro | `engine/gen/type_p_alpha_dsp.c:14912` | `#define P1_PE_PENDING 7u` |  |
-| `P1_PE_FADE` | macro | `engine/gen/type_p_alpha_dsp.c:14913` | `#define P1_PE_FADE 8u` |  |
-| `P1_PE_RELPROG` | macro | `engine/gen/type_p_alpha_dsp.c:14914` | `#define P1_PE_RELPROG 9u` |  |
-| `P1_PE_OUT` | macro | `engine/gen/type_p_alpha_dsp.c:14915` | `#define P1_PE_OUT 10u` |  |
-| `P1_PL_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:15230` | `#define P1_PL_WORDS 64u` | Per-part phase LFO. The pool is one per operator, indexed by the part. The first active voice on a part advances it once per control block and every voice reads the held value. The LFO free-runs, so a note does not reset its phase. The output is percent of the breakpoint field. |
-| `P1_PL_PHASE` | macro | `engine/gen/type_p_alpha_dsp.c:15231` | `#define P1_PL_PHASE 0u` |  |
-| `P1_PL_BASE` | macro | `engine/gen/type_p_alpha_dsp.c:15232` | `#define P1_PL_BASE 1u` |  |
-| `P1_PL_RATE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:15233` | `#define P1_PL_RATE_LEVEL 2u` |  |
-| `P1_PL_DEPTH_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:15234` | `#define P1_PL_DEPTH_LEVEL 3u` |  |
-| `P1_PL_RATE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:15235` | `#define P1_PL_RATE_STEP 4u` |  |
-| `P1_PL_DEPTH_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:15236` | `#define P1_PL_DEPTH_STEP 5u` |  |
-| `P1_PL_VALUE` | macro | `engine/gen/type_p_alpha_dsp.c:15237` | `#define P1_PL_VALUE 6u` |  |
-| `P1_PL_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:15238` | `#define P1_PL_LASTB 7u` |  |
-| `P1_PL_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:15239` | `#define P1_PL_SEEDED 8u` |  |
-| `P1_PL_RAND` | macro | `engine/gen/type_p_alpha_dsp.c:15240` | `#define P1_PL_RAND 9u` |  |
-| `P1_PL_HOLD` | macro | `engine/gen/type_p_alpha_dsp.c:15241` | `#define P1_PL_HOLD 10u` |  |
-| `P1_PE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:16464` | `#define P1_PE_WORDS 70u` | Per-part signed phase envelope. The pool is one per operator, indexed by the part; the first active voice advances it once per control block. A trigger on any voice of the part restarts the attack. The levels are absolute percent of the breakpoint field. Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the same three loops with the release after the current stage finishes. On the part's last gate off the through modes keep the current stage running, then fade to the release level at the release rate, so there is no jump. A stage whose target equals its starting level holds for four one-pole time constants, so equal levels make a rate-controlled flat stage. |
-| `P1_PE_STAGE` | macro | `engine/gen/type_p_alpha_dsp.c:16465` | `#define P1_PE_STAGE 0u` |  |
-| `P1_PE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:16466` | `#define P1_PE_LEVEL 1u` |  |
-| `P1_PE_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:16467` | `#define P1_PE_LASTB 2u` |  |
-| `P1_PE_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:16468` | `#define P1_PE_SEEDED 3u` |  |
-| `P1_PE_HADGATE` | macro | `engine/gen/type_p_alpha_dsp.c:16469` | `#define P1_PE_HADGATE 4u` |  |
-| `P1_PE_PROGRESS` | macro | `engine/gen/type_p_alpha_dsp.c:16470` | `#define P1_PE_PROGRESS 5u` |  |
-| `P1_PE_FLAT` | macro | `engine/gen/type_p_alpha_dsp.c:16471` | `#define P1_PE_FLAT 6u` |  |
-| `P1_PE_PENDING` | macro | `engine/gen/type_p_alpha_dsp.c:16472` | `#define P1_PE_PENDING 7u` |  |
-| `P1_PE_FADE` | macro | `engine/gen/type_p_alpha_dsp.c:16473` | `#define P1_PE_FADE 8u` |  |
-| `P1_PE_RELPROG` | macro | `engine/gen/type_p_alpha_dsp.c:16474` | `#define P1_PE_RELPROG 9u` |  |
-| `P1_PE_OUT` | macro | `engine/gen/type_p_alpha_dsp.c:16475` | `#define P1_PE_OUT 10u` |  |
-| `P1_PL_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:16790` | `#define P1_PL_WORDS 64u` | Per-part phase LFO. The pool is one per operator, indexed by the part. The first active voice on a part advances it once per control block and every voice reads the held value. The LFO free-runs, so a note does not reset its phase. The output is percent of the breakpoint field. |
-| `P1_PL_PHASE` | macro | `engine/gen/type_p_alpha_dsp.c:16791` | `#define P1_PL_PHASE 0u` |  |
-| `P1_PL_BASE` | macro | `engine/gen/type_p_alpha_dsp.c:16792` | `#define P1_PL_BASE 1u` |  |
-| `P1_PL_RATE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:16793` | `#define P1_PL_RATE_LEVEL 2u` |  |
-| `P1_PL_DEPTH_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:16794` | `#define P1_PL_DEPTH_LEVEL 3u` |  |
-| `P1_PL_RATE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:16795` | `#define P1_PL_RATE_STEP 4u` |  |
-| `P1_PL_DEPTH_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:16796` | `#define P1_PL_DEPTH_STEP 5u` |  |
-| `P1_PL_VALUE` | macro | `engine/gen/type_p_alpha_dsp.c:16797` | `#define P1_PL_VALUE 6u` |  |
-| `P1_PL_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:16798` | `#define P1_PL_LASTB 7u` |  |
-| `P1_PL_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:16799` | `#define P1_PL_SEEDED 8u` |  |
-| `P1_PL_RAND` | macro | `engine/gen/type_p_alpha_dsp.c:16800` | `#define P1_PL_RAND 9u` |  |
-| `P1_PL_HOLD` | macro | `engine/gen/type_p_alpha_dsp.c:16801` | `#define P1_PL_HOLD 10u` |  |
-| `P1_PM_NX` | macro | `engine/gen/type_p_alpha_dsp.c:18933` | `#define P1_PM_NX 0u /* 33 x uint32: natural input boundaries 0..4096 */` | The pool starts at 2,560 words per part. The optional direct-read table is appended per part, so P1_PM_WORDS is defined after the table mode below. |
-| `P1_PM_NSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:18934` | `#define P1_PM_NSLOPE 33u /* 32 x uint32: natural slopes, Q16 */` | #define P1_PM_NX 0u          /* 33 x uint32: natural input boundaries 0..4096 |
-| `P1_PM_NFLIP` | macro | `engine/gen/type_p_alpha_dsp.c:18935` | `#define P1_PM_NFLIP 65u /* 32 x uint32: natural segment orientation */` | #define P1_PM_NSLOPE 33u     /* 32 x uint32: natural slopes, Q16 |
-| `P1_PM_ORDER` | macro | `engine/gen/type_p_alpha_dsp.c:18936` | `#define P1_PM_ORDER 97u /* 32 x uint32: one-based y-span order */` | #define P1_PM_NFLIP 65u      /* 32 x uint32: natural segment orientation |
-| `P1_PM_PY0` | macro | `engine/gen/type_p_alpha_dsp.c:18937` | `#define P1_PM_PY0 129u /* 32 x uint32: composed y at the input boundary */` | #define P1_PM_ORDER 97u      /* 32 x uint32: one-based y-span order |
-| `P1_PM_PSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:18938` | `#define P1_PM_PSLOPE 161u /* 32 x uint32: composed slope, Q16 */` | #define P1_PM_PY0 129u       /* 32 x uint32: composed y at the input boundary |
-| `P1_PM_SEG` | macro | `engine/gen/type_p_alpha_dsp.c:18939` | `#define P1_PM_SEG 193u /* 1024 x uint32: 4 packed segment indices per word */` | #define P1_PM_PSLOPE 161u    /* 32 x uint32: composed slope, Q16 |
-| `P1_PM_F` | macro | `engine/gen/type_p_alpha_dsp.c:18940` | `#define P1_PM_F 1217u /* 1024 x uint32: F in 10-bit units (0..1024) */` | #define P1_PM_SEG 193u       /* 1024 x uint32: 4 packed segment indices per word |
-| `P1_PM_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:18941` | `#define P1_PM_LASTB 2241u` | #define P1_PM_F 1217u        /* 1024 x uint32: F in 10-bit units (0..1024) |
-| `P1_PM_SEED` | macro | `engine/gen/type_p_alpha_dsp.c:18942` | `#define P1_PM_SEED 2242u` |  |
-| `P1_PM_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:18943` | `#define P1_PM_SEEDED 2243u` |  |
-| `P1_PM_BP` | macro | `engine/gen/type_p_alpha_dsp.c:18944` | `#define P1_PM_BP 2244u` |  |
-| `P1_PM_LASTSEGS` | macro | `engine/gen/type_p_alpha_dsp.c:18945` | `#define P1_PM_LASTSEGS 2245u` |  |
-| `P1_PM_DACC` | macro | `engine/gen/type_p_alpha_dsp.c:18946` | `#define P1_PM_DACC 2246u` |  |
-| `P1_PM_FACC` | macro | `engine/gen/type_p_alpha_dsp.c:18947` | `#define P1_PM_FACC 2247u` |  |
-| `P1_PM_RACC` | macro | `engine/gen/type_p_alpha_dsp.c:18948` | `#define P1_PM_RACC 2248u` |  |
-| `P1_PM_NY` | macro | `engine/gen/type_p_alpha_dsp.c:18949` | `#define P1_PM_NY 2249u /* 33 x uint32: snapped y boundaries 0..4096 */` |  |
-| `P1_PM_MASK` | macro | `engine/gen/type_p_alpha_dsp.c:18950` | `#define P1_PM_MASK 2282u /* 128 x uint32: 4096 protected-point bits */` | #define P1_PM_NY 2249u       /* 33 x uint32: snapped y boundaries 0..4096 |
-| `P1_PM_MASKID` | macro | `engine/gen/type_p_alpha_dsp.c:18951` | `#define P1_PM_MASKID 2410u` | #define P1_PM_MASK 2282u     /* 128 x uint32: 4096 protected-point bits |
-| `P1_PM_LOCK` | macro | `engine/gen/type_p_alpha_dsp.c:18952` | `#define P1_PM_LOCK 2411u /* bit j = y span j is locked */` |  |
-| `P1_PM_ACTIVE` | macro | `engine/gen/type_p_alpha_dsp.c:18953` | `#define P1_PM_ACTIVE 2412u` | #define P1_PM_LOCK 2411u     /* bit j = y span j is locked |
-| `P1_PM_LASTWAVE` | macro | `engine/gen/type_p_alpha_dsp.c:18954` | `#define P1_PM_LASTWAVE 2413u` |  |
-| `P1_PM_LASTON` | macro | `engine/gen/type_p_alpha_dsp.c:18955` | `#define P1_PM_LASTON 2414u` |  |
-| `P1_PM_LASTRANDOM` | macro | `engine/gen/type_p_alpha_dsp.c:18956` | `#define P1_PM_LASTRANDOM 2415u` |  |
-| `P1_PHASE_READ` | macro | `engine/gen/type_p_alpha_dsp.c:18962` | `#define P1_PHASE_READ 0` |  |
-| `P1_PM_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:18964` | `#define P1_PM_TABLE 2560u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18966` | `#define P1_PM_TABLE_N 4096u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18967` | `#define P1_PM_TABLE_STEP 1u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18968` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18970` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18971` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18972` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18974` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18975` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18976` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18978` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18979` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18980` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18982` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18983` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18984` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18986` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18987` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18988` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18990` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18991` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18992` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18994` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18995` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18996` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18998` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18999` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19000` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19002` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19003` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19004` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19006` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19007` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19008` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19010` | `#define P1_PM_TABLE_N 0u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19011` | `#define P1_PM_TABLE_STEP 1u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19012` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19015` | `#define P1_PM_TABLE_WORDS (((P1_PM_TABLE_N + P1_PM_TABLE_EXTRA) + 1u) / 2u)` |  |
-| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19016` | `#define P1_PM_WORDS (P1_PM_TABLE + P1_PM_TABLE_WORDS)` |  |
-| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19018` | `#define P1_PM_WORDS 2560u` |  |
-| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:19021` | `#define P1_PM_TABLE_Q 1` |  |
-| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:19023` | `#define P1_PM_TABLE_Q 0` |  |
-| `P1_PM_SAMPLE` | macro | `engine/gen/type_p_alpha_dsp.c:19030` | `#define P1_PM_SAMPLE(wave, bank, part, q, ab) \ (((wave) >= 14u) \ ? (int32_t)((const int16_t *)(bank))[ \ ((ab) ? P1...` |  |
-| `P1_PM_SET` | macro | `engine/gen/type_p_alpha_dsp.c:19039` | `#define P1_PM_SET(m, i) ((m)[(i) >> 5] \|= 1u << ((i) & 31u))` |  |
-| `P1_PM_GET` | macro | `engine/gen/type_p_alpha_dsp.c:19040` | `#define P1_PM_GET(m, i) (((m)[(i) >> 5] >> ((i) & 31u)) & 1u)` |  |
-| `P1_PM_MASK_BUILD` | macro | `engine/gen/type_p_alpha_dsp.c:19048` | `#define P1_PM_MASK_BUILD(dst, wave, bank, part, ab) do { \ for (uint32_t z = 0u; z < 128u; z++) (dst)[z] = 0u; \ int3...` |  |
-| `P1_PHASE_MAP_LAYOUT` | macro | `engine/gen/type_p_alpha_dsp.c:19136` | `#define P1_PHASE_MAP_LAYOUT(pm, m) do { \ uint32_t pos = 0u; \ for (uint32_t k = 0u; k < (m); k++) { \ uint32_t j = (...` |  |
-| `P1_PHASE_MAP_F` | macro | `engine/gen/type_p_alpha_dsp.c:19167` | `#define P1_PHASE_MAP_F(pm, xb) do { \ uint32_t xb12 = (uint32_t)(((xb) * 4096u + 500u) / 1000u); \ if (xb12 < 1u) xb1...` |  |
-| `P1_PHASE_MAP_NEXT` | macro | `engine/gen/type_p_alpha_dsp.c:19183` | `#define P1_PHASE_MAP_NEXT(pm) \ ((pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] << 13, \ (pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] >...` |  |
-| `P1_PHASE_MAP_Y` | macro | `engine/gen/type_p_alpha_dsp.c:19189` | `#define P1_PHASE_MAP_Y(pm, x, m, y) do { \ uint32_t yx = (x); \ uint32_t yq = (pm)[P1_PM_F + (yx >> 2)] << 2; \ if (y...` |  |
-| `P1_PHASE_MAP_YQ` | macro | `engine/gen/type_p_alpha_dsp.c:19202` | `#define P1_PHASE_MAP_YQ(pm, q, m, y) do { \ uint32_t yq = (q); \ if (yq > 4095u) yq = 4095u; \ uint32_t ysh = (yq & 3...` | The post-F segment map y(q). It does not depend on the F breakpoint. |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:19214` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:19228` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:19242` | `#define P1_PHASE_TABLE(pm, m) do { } while (0)` |  |
-| `P1_PM_NX` | macro | `engine/gen/type_p_alpha_dsp.c:19823` | `#define P1_PM_NX 0u /* 33 x uint32: natural input boundaries 0..4096 */` | The pool starts at 2,560 words per part. The optional direct-read table is appended per part, so P1_PM_WORDS is defined after the table mode below. |
-| `P1_PM_NSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:19824` | `#define P1_PM_NSLOPE 33u /* 32 x uint32: natural slopes, Q16 */` | #define P1_PM_NX 0u          /* 33 x uint32: natural input boundaries 0..4096 |
-| `P1_PM_NFLIP` | macro | `engine/gen/type_p_alpha_dsp.c:19825` | `#define P1_PM_NFLIP 65u /* 32 x uint32: natural segment orientation */` | #define P1_PM_NSLOPE 33u     /* 32 x uint32: natural slopes, Q16 |
-| `P1_PM_ORDER` | macro | `engine/gen/type_p_alpha_dsp.c:19826` | `#define P1_PM_ORDER 97u /* 32 x uint32: one-based y-span order */` | #define P1_PM_NFLIP 65u      /* 32 x uint32: natural segment orientation |
-| `P1_PM_PY0` | macro | `engine/gen/type_p_alpha_dsp.c:19827` | `#define P1_PM_PY0 129u /* 32 x uint32: composed y at the input boundary */` | #define P1_PM_ORDER 97u      /* 32 x uint32: one-based y-span order |
-| `P1_PM_PSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:19828` | `#define P1_PM_PSLOPE 161u /* 32 x uint32: composed slope, Q16 */` | #define P1_PM_PY0 129u       /* 32 x uint32: composed y at the input boundary |
-| `P1_PM_SEG` | macro | `engine/gen/type_p_alpha_dsp.c:19829` | `#define P1_PM_SEG 193u /* 1024 x uint32: 4 packed segment indices per word */` | #define P1_PM_PSLOPE 161u    /* 32 x uint32: composed slope, Q16 |
-| `P1_PM_F` | macro | `engine/gen/type_p_alpha_dsp.c:19830` | `#define P1_PM_F 1217u /* 1024 x uint32: F in 10-bit units (0..1024) */` | #define P1_PM_SEG 193u       /* 1024 x uint32: 4 packed segment indices per word |
-| `P1_PM_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:19831` | `#define P1_PM_LASTB 2241u` | #define P1_PM_F 1217u        /* 1024 x uint32: F in 10-bit units (0..1024) |
-| `P1_PM_SEED` | macro | `engine/gen/type_p_alpha_dsp.c:19832` | `#define P1_PM_SEED 2242u` |  |
-| `P1_PM_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:19833` | `#define P1_PM_SEEDED 2243u` |  |
-| `P1_PM_BP` | macro | `engine/gen/type_p_alpha_dsp.c:19834` | `#define P1_PM_BP 2244u` |  |
-| `P1_PM_LASTSEGS` | macro | `engine/gen/type_p_alpha_dsp.c:19835` | `#define P1_PM_LASTSEGS 2245u` |  |
-| `P1_PM_DACC` | macro | `engine/gen/type_p_alpha_dsp.c:19836` | `#define P1_PM_DACC 2246u` |  |
-| `P1_PM_FACC` | macro | `engine/gen/type_p_alpha_dsp.c:19837` | `#define P1_PM_FACC 2247u` |  |
-| `P1_PM_RACC` | macro | `engine/gen/type_p_alpha_dsp.c:19838` | `#define P1_PM_RACC 2248u` |  |
-| `P1_PM_NY` | macro | `engine/gen/type_p_alpha_dsp.c:19839` | `#define P1_PM_NY 2249u /* 33 x uint32: snapped y boundaries 0..4096 */` |  |
-| `P1_PM_MASK` | macro | `engine/gen/type_p_alpha_dsp.c:19840` | `#define P1_PM_MASK 2282u /* 128 x uint32: 4096 protected-point bits */` | #define P1_PM_NY 2249u       /* 33 x uint32: snapped y boundaries 0..4096 |
-| `P1_PM_MASKID` | macro | `engine/gen/type_p_alpha_dsp.c:19841` | `#define P1_PM_MASKID 2410u` | #define P1_PM_MASK 2282u     /* 128 x uint32: 4096 protected-point bits |
-| `P1_PM_LOCK` | macro | `engine/gen/type_p_alpha_dsp.c:19842` | `#define P1_PM_LOCK 2411u /* bit j = y span j is locked */` |  |
-| `P1_PM_ACTIVE` | macro | `engine/gen/type_p_alpha_dsp.c:19843` | `#define P1_PM_ACTIVE 2412u` | #define P1_PM_LOCK 2411u     /* bit j = y span j is locked |
-| `P1_PM_LASTWAVE` | macro | `engine/gen/type_p_alpha_dsp.c:19844` | `#define P1_PM_LASTWAVE 2413u` |  |
-| `P1_PM_LASTON` | macro | `engine/gen/type_p_alpha_dsp.c:19845` | `#define P1_PM_LASTON 2414u` |  |
-| `P1_PM_LASTRANDOM` | macro | `engine/gen/type_p_alpha_dsp.c:19846` | `#define P1_PM_LASTRANDOM 2415u` |  |
-| `P1_PHASE_READ` | macro | `engine/gen/type_p_alpha_dsp.c:19852` | `#define P1_PHASE_READ 0` |  |
-| `P1_PM_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:19854` | `#define P1_PM_TABLE 2560u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19856` | `#define P1_PM_TABLE_N 4096u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19857` | `#define P1_PM_TABLE_STEP 1u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19858` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19860` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19861` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19862` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19864` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19865` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19866` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19868` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19869` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19870` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19872` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19873` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19874` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19876` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19877` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19878` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19880` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19881` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19882` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19884` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19885` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19886` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19888` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19889` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19890` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19892` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19893` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19894` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19896` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19897` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19898` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19900` | `#define P1_PM_TABLE_N 0u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19901` | `#define P1_PM_TABLE_STEP 1u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19902` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19905` | `#define P1_PM_TABLE_WORDS (((P1_PM_TABLE_N + P1_PM_TABLE_EXTRA) + 1u) / 2u)` |  |
-| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19906` | `#define P1_PM_WORDS (P1_PM_TABLE + P1_PM_TABLE_WORDS)` |  |
-| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19908` | `#define P1_PM_WORDS 2560u` |  |
-| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:19911` | `#define P1_PM_TABLE_Q 1` |  |
-| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:19913` | `#define P1_PM_TABLE_Q 0` |  |
-| `P1_PM_SAMPLE` | macro | `engine/gen/type_p_alpha_dsp.c:19920` | `#define P1_PM_SAMPLE(wave, bank, part, q, ab) \ (((wave) >= 14u) \ ? (int32_t)((const int16_t *)(bank))[ \ ((ab) ? P1...` |  |
-| `P1_PM_SET` | macro | `engine/gen/type_p_alpha_dsp.c:19929` | `#define P1_PM_SET(m, i) ((m)[(i) >> 5] \|= 1u << ((i) & 31u))` |  |
-| `P1_PM_GET` | macro | `engine/gen/type_p_alpha_dsp.c:19930` | `#define P1_PM_GET(m, i) (((m)[(i) >> 5] >> ((i) & 31u)) & 1u)` |  |
-| `P1_PM_MASK_BUILD` | macro | `engine/gen/type_p_alpha_dsp.c:19938` | `#define P1_PM_MASK_BUILD(dst, wave, bank, part, ab) do { \ for (uint32_t z = 0u; z < 128u; z++) (dst)[z] = 0u; \ int3...` |  |
-| `P1_PHASE_MAP_LAYOUT` | macro | `engine/gen/type_p_alpha_dsp.c:20026` | `#define P1_PHASE_MAP_LAYOUT(pm, m) do { \ uint32_t pos = 0u; \ for (uint32_t k = 0u; k < (m); k++) { \ uint32_t j = (...` |  |
-| `P1_PHASE_MAP_F` | macro | `engine/gen/type_p_alpha_dsp.c:20057` | `#define P1_PHASE_MAP_F(pm, xb) do { \ uint32_t xb12 = (uint32_t)(((xb) * 4096u + 500u) / 1000u); \ if (xb12 < 1u) xb1...` |  |
-| `P1_PHASE_MAP_NEXT` | macro | `engine/gen/type_p_alpha_dsp.c:20073` | `#define P1_PHASE_MAP_NEXT(pm) \ ((pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] << 13, \ (pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] >...` |  |
-| `P1_PHASE_MAP_Y` | macro | `engine/gen/type_p_alpha_dsp.c:20079` | `#define P1_PHASE_MAP_Y(pm, x, m, y) do { \ uint32_t yx = (x); \ uint32_t yq = (pm)[P1_PM_F + (yx >> 2)] << 2; \ if (y...` |  |
-| `P1_PHASE_MAP_YQ` | macro | `engine/gen/type_p_alpha_dsp.c:20092` | `#define P1_PHASE_MAP_YQ(pm, q, m, y) do { \ uint32_t yq = (q); \ if (yq > 4095u) yq = 4095u; \ uint32_t ysh = (yq & 3...` | The post-F segment map y(q). It does not depend on the F breakpoint. |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:20104` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:20118` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:20132` | `#define P1_PHASE_TABLE(pm, m) do { } while (0)` |  |
-| `P1_PM_NX` | macro | `engine/gen/type_p_alpha_dsp.c:20713` | `#define P1_PM_NX 0u /* 33 x uint32: natural input boundaries 0..4096 */` | The pool starts at 2,560 words per part. The optional direct-read table is appended per part, so P1_PM_WORDS is defined after the table mode below. |
-| `P1_PM_NSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:20714` | `#define P1_PM_NSLOPE 33u /* 32 x uint32: natural slopes, Q16 */` | #define P1_PM_NX 0u          /* 33 x uint32: natural input boundaries 0..4096 |
-| `P1_PM_NFLIP` | macro | `engine/gen/type_p_alpha_dsp.c:20715` | `#define P1_PM_NFLIP 65u /* 32 x uint32: natural segment orientation */` | #define P1_PM_NSLOPE 33u     /* 32 x uint32: natural slopes, Q16 |
-| `P1_PM_ORDER` | macro | `engine/gen/type_p_alpha_dsp.c:20716` | `#define P1_PM_ORDER 97u /* 32 x uint32: one-based y-span order */` | #define P1_PM_NFLIP 65u      /* 32 x uint32: natural segment orientation |
-| `P1_PM_PY0` | macro | `engine/gen/type_p_alpha_dsp.c:20717` | `#define P1_PM_PY0 129u /* 32 x uint32: composed y at the input boundary */` | #define P1_PM_ORDER 97u      /* 32 x uint32: one-based y-span order |
-| `P1_PM_PSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:20718` | `#define P1_PM_PSLOPE 161u /* 32 x uint32: composed slope, Q16 */` | #define P1_PM_PY0 129u       /* 32 x uint32: composed y at the input boundary |
-| `P1_PM_SEG` | macro | `engine/gen/type_p_alpha_dsp.c:20719` | `#define P1_PM_SEG 193u /* 1024 x uint32: 4 packed segment indices per word */` | #define P1_PM_PSLOPE 161u    /* 32 x uint32: composed slope, Q16 |
-| `P1_PM_F` | macro | `engine/gen/type_p_alpha_dsp.c:20720` | `#define P1_PM_F 1217u /* 1024 x uint32: F in 10-bit units (0..1024) */` | #define P1_PM_SEG 193u       /* 1024 x uint32: 4 packed segment indices per word |
-| `P1_PM_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:20721` | `#define P1_PM_LASTB 2241u` | #define P1_PM_F 1217u        /* 1024 x uint32: F in 10-bit units (0..1024) |
-| `P1_PM_SEED` | macro | `engine/gen/type_p_alpha_dsp.c:20722` | `#define P1_PM_SEED 2242u` |  |
-| `P1_PM_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:20723` | `#define P1_PM_SEEDED 2243u` |  |
-| `P1_PM_BP` | macro | `engine/gen/type_p_alpha_dsp.c:20724` | `#define P1_PM_BP 2244u` |  |
-| `P1_PM_LASTSEGS` | macro | `engine/gen/type_p_alpha_dsp.c:20725` | `#define P1_PM_LASTSEGS 2245u` |  |
-| `P1_PM_DACC` | macro | `engine/gen/type_p_alpha_dsp.c:20726` | `#define P1_PM_DACC 2246u` |  |
-| `P1_PM_FACC` | macro | `engine/gen/type_p_alpha_dsp.c:20727` | `#define P1_PM_FACC 2247u` |  |
-| `P1_PM_RACC` | macro | `engine/gen/type_p_alpha_dsp.c:20728` | `#define P1_PM_RACC 2248u` |  |
-| `P1_PM_NY` | macro | `engine/gen/type_p_alpha_dsp.c:20729` | `#define P1_PM_NY 2249u /* 33 x uint32: snapped y boundaries 0..4096 */` |  |
-| `P1_PM_MASK` | macro | `engine/gen/type_p_alpha_dsp.c:20730` | `#define P1_PM_MASK 2282u /* 128 x uint32: 4096 protected-point bits */` | #define P1_PM_NY 2249u       /* 33 x uint32: snapped y boundaries 0..4096 |
-| `P1_PM_MASKID` | macro | `engine/gen/type_p_alpha_dsp.c:20731` | `#define P1_PM_MASKID 2410u` | #define P1_PM_MASK 2282u     /* 128 x uint32: 4096 protected-point bits |
-| `P1_PM_LOCK` | macro | `engine/gen/type_p_alpha_dsp.c:20732` | `#define P1_PM_LOCK 2411u /* bit j = y span j is locked */` |  |
-| `P1_PM_ACTIVE` | macro | `engine/gen/type_p_alpha_dsp.c:20733` | `#define P1_PM_ACTIVE 2412u` | #define P1_PM_LOCK 2411u     /* bit j = y span j is locked |
-| `P1_PM_LASTWAVE` | macro | `engine/gen/type_p_alpha_dsp.c:20734` | `#define P1_PM_LASTWAVE 2413u` |  |
-| `P1_PM_LASTON` | macro | `engine/gen/type_p_alpha_dsp.c:20735` | `#define P1_PM_LASTON 2414u` |  |
-| `P1_PM_LASTRANDOM` | macro | `engine/gen/type_p_alpha_dsp.c:20736` | `#define P1_PM_LASTRANDOM 2415u` |  |
-| `P1_PHASE_READ` | macro | `engine/gen/type_p_alpha_dsp.c:20742` | `#define P1_PHASE_READ 0` |  |
-| `P1_PM_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:20744` | `#define P1_PM_TABLE 2560u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20746` | `#define P1_PM_TABLE_N 4096u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20747` | `#define P1_PM_TABLE_STEP 1u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20748` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20750` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20751` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20752` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20754` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20755` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20756` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20758` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20759` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20760` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20762` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20763` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20764` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20766` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20767` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20768` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20770` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20771` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20772` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20774` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20775` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20776` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20778` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20779` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20780` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20782` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20783` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20784` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20786` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20787` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20788` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20790` | `#define P1_PM_TABLE_N 0u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20791` | `#define P1_PM_TABLE_STEP 1u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20792` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:20795` | `#define P1_PM_TABLE_WORDS (((P1_PM_TABLE_N + P1_PM_TABLE_EXTRA) + 1u) / 2u)` |  |
-| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:20796` | `#define P1_PM_WORDS (P1_PM_TABLE + P1_PM_TABLE_WORDS)` |  |
-| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:20798` | `#define P1_PM_WORDS 2560u` |  |
-| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:20801` | `#define P1_PM_TABLE_Q 1` |  |
-| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:20803` | `#define P1_PM_TABLE_Q 0` |  |
-| `P1_PM_SAMPLE` | macro | `engine/gen/type_p_alpha_dsp.c:20810` | `#define P1_PM_SAMPLE(wave, bank, part, q, ab) \ (((wave) >= 14u) \ ? (int32_t)((const int16_t *)(bank))[ \ ((ab) ? P1...` |  |
-| `P1_PM_SET` | macro | `engine/gen/type_p_alpha_dsp.c:20819` | `#define P1_PM_SET(m, i) ((m)[(i) >> 5] \|= 1u << ((i) & 31u))` |  |
-| `P1_PM_GET` | macro | `engine/gen/type_p_alpha_dsp.c:20820` | `#define P1_PM_GET(m, i) (((m)[(i) >> 5] >> ((i) & 31u)) & 1u)` |  |
-| `P1_PM_MASK_BUILD` | macro | `engine/gen/type_p_alpha_dsp.c:20828` | `#define P1_PM_MASK_BUILD(dst, wave, bank, part, ab) do { \ for (uint32_t z = 0u; z < 128u; z++) (dst)[z] = 0u; \ int3...` |  |
-| `P1_PHASE_MAP_LAYOUT` | macro | `engine/gen/type_p_alpha_dsp.c:20916` | `#define P1_PHASE_MAP_LAYOUT(pm, m) do { \ uint32_t pos = 0u; \ for (uint32_t k = 0u; k < (m); k++) { \ uint32_t j = (...` |  |
-| `P1_PHASE_MAP_F` | macro | `engine/gen/type_p_alpha_dsp.c:20947` | `#define P1_PHASE_MAP_F(pm, xb) do { \ uint32_t xb12 = (uint32_t)(((xb) * 4096u + 500u) / 1000u); \ if (xb12 < 1u) xb1...` |  |
-| `P1_PHASE_MAP_NEXT` | macro | `engine/gen/type_p_alpha_dsp.c:20963` | `#define P1_PHASE_MAP_NEXT(pm) \ ((pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] << 13, \ (pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] >...` |  |
-| `P1_PHASE_MAP_Y` | macro | `engine/gen/type_p_alpha_dsp.c:20969` | `#define P1_PHASE_MAP_Y(pm, x, m, y) do { \ uint32_t yx = (x); \ uint32_t yq = (pm)[P1_PM_F + (yx >> 2)] << 2; \ if (y...` |  |
-| `P1_PHASE_MAP_YQ` | macro | `engine/gen/type_p_alpha_dsp.c:20982` | `#define P1_PHASE_MAP_YQ(pm, q, m, y) do { \ uint32_t yq = (q); \ if (yq > 4095u) yq = 4095u; \ uint32_t ysh = (yq & 3...` | The post-F segment map y(q). It does not depend on the F breakpoint. |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:20994` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21008` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21022` | `#define P1_PHASE_TABLE(pm, m) do { } while (0)` |  |
-| `P1_PM_NX` | macro | `engine/gen/type_p_alpha_dsp.c:21603` | `#define P1_PM_NX 0u /* 33 x uint32: natural input boundaries 0..4096 */` | The pool starts at 2,560 words per part. The optional direct-read table is appended per part, so P1_PM_WORDS is defined after the table mode below. |
-| `P1_PM_NSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:21604` | `#define P1_PM_NSLOPE 33u /* 32 x uint32: natural slopes, Q16 */` | #define P1_PM_NX 0u          /* 33 x uint32: natural input boundaries 0..4096 |
-| `P1_PM_NFLIP` | macro | `engine/gen/type_p_alpha_dsp.c:21605` | `#define P1_PM_NFLIP 65u /* 32 x uint32: natural segment orientation */` | #define P1_PM_NSLOPE 33u     /* 32 x uint32: natural slopes, Q16 |
-| `P1_PM_ORDER` | macro | `engine/gen/type_p_alpha_dsp.c:21606` | `#define P1_PM_ORDER 97u /* 32 x uint32: one-based y-span order */` | #define P1_PM_NFLIP 65u      /* 32 x uint32: natural segment orientation |
-| `P1_PM_PY0` | macro | `engine/gen/type_p_alpha_dsp.c:21607` | `#define P1_PM_PY0 129u /* 32 x uint32: composed y at the input boundary */` | #define P1_PM_ORDER 97u      /* 32 x uint32: one-based y-span order |
-| `P1_PM_PSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:21608` | `#define P1_PM_PSLOPE 161u /* 32 x uint32: composed slope, Q16 */` | #define P1_PM_PY0 129u       /* 32 x uint32: composed y at the input boundary |
-| `P1_PM_SEG` | macro | `engine/gen/type_p_alpha_dsp.c:21609` | `#define P1_PM_SEG 193u /* 1024 x uint32: 4 packed segment indices per word */` | #define P1_PM_PSLOPE 161u    /* 32 x uint32: composed slope, Q16 |
-| `P1_PM_F` | macro | `engine/gen/type_p_alpha_dsp.c:21610` | `#define P1_PM_F 1217u /* 1024 x uint32: F in 10-bit units (0..1024) */` | #define P1_PM_SEG 193u       /* 1024 x uint32: 4 packed segment indices per word |
-| `P1_PM_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:21611` | `#define P1_PM_LASTB 2241u` | #define P1_PM_F 1217u        /* 1024 x uint32: F in 10-bit units (0..1024) |
-| `P1_PM_SEED` | macro | `engine/gen/type_p_alpha_dsp.c:21612` | `#define P1_PM_SEED 2242u` |  |
-| `P1_PM_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:21613` | `#define P1_PM_SEEDED 2243u` |  |
-| `P1_PM_BP` | macro | `engine/gen/type_p_alpha_dsp.c:21614` | `#define P1_PM_BP 2244u` |  |
-| `P1_PM_LASTSEGS` | macro | `engine/gen/type_p_alpha_dsp.c:21615` | `#define P1_PM_LASTSEGS 2245u` |  |
-| `P1_PM_DACC` | macro | `engine/gen/type_p_alpha_dsp.c:21616` | `#define P1_PM_DACC 2246u` |  |
-| `P1_PM_FACC` | macro | `engine/gen/type_p_alpha_dsp.c:21617` | `#define P1_PM_FACC 2247u` |  |
-| `P1_PM_RACC` | macro | `engine/gen/type_p_alpha_dsp.c:21618` | `#define P1_PM_RACC 2248u` |  |
-| `P1_PM_NY` | macro | `engine/gen/type_p_alpha_dsp.c:21619` | `#define P1_PM_NY 2249u /* 33 x uint32: snapped y boundaries 0..4096 */` |  |
-| `P1_PM_MASK` | macro | `engine/gen/type_p_alpha_dsp.c:21620` | `#define P1_PM_MASK 2282u /* 128 x uint32: 4096 protected-point bits */` | #define P1_PM_NY 2249u       /* 33 x uint32: snapped y boundaries 0..4096 |
-| `P1_PM_MASKID` | macro | `engine/gen/type_p_alpha_dsp.c:21621` | `#define P1_PM_MASKID 2410u` | #define P1_PM_MASK 2282u     /* 128 x uint32: 4096 protected-point bits |
-| `P1_PM_LOCK` | macro | `engine/gen/type_p_alpha_dsp.c:21622` | `#define P1_PM_LOCK 2411u /* bit j = y span j is locked */` |  |
-| `P1_PM_ACTIVE` | macro | `engine/gen/type_p_alpha_dsp.c:21623` | `#define P1_PM_ACTIVE 2412u` | #define P1_PM_LOCK 2411u     /* bit j = y span j is locked |
-| `P1_PM_LASTWAVE` | macro | `engine/gen/type_p_alpha_dsp.c:21624` | `#define P1_PM_LASTWAVE 2413u` |  |
-| `P1_PM_LASTON` | macro | `engine/gen/type_p_alpha_dsp.c:21625` | `#define P1_PM_LASTON 2414u` |  |
-| `P1_PM_LASTRANDOM` | macro | `engine/gen/type_p_alpha_dsp.c:21626` | `#define P1_PM_LASTRANDOM 2415u` |  |
-| `P1_PHASE_READ` | macro | `engine/gen/type_p_alpha_dsp.c:21632` | `#define P1_PHASE_READ 0` |  |
-| `P1_PM_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21634` | `#define P1_PM_TABLE 2560u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21636` | `#define P1_PM_TABLE_N 4096u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21637` | `#define P1_PM_TABLE_STEP 1u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21638` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21640` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21641` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21642` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21644` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21645` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21646` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21648` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21649` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21650` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21652` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21653` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21654` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21656` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21657` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21658` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21660` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21661` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21662` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21664` | `#define P1_PM_TABLE_N 256u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21665` | `#define P1_PM_TABLE_STEP 16u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21666` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21668` | `#define P1_PM_TABLE_N 512u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21669` | `#define P1_PM_TABLE_STEP 8u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21670` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21672` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21673` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21674` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21676` | `#define P1_PM_TABLE_N 1024u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21677` | `#define P1_PM_TABLE_STEP 4u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21678` | `#define P1_PM_TABLE_EXTRA 1u` |  |
-| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21680` | `#define P1_PM_TABLE_N 0u` |  |
-| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21681` | `#define P1_PM_TABLE_STEP 1u` |  |
-| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21682` | `#define P1_PM_TABLE_EXTRA 0u` |  |
-| `P1_PM_TABLE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:21685` | `#define P1_PM_TABLE_WORDS (((P1_PM_TABLE_N + P1_PM_TABLE_EXTRA) + 1u) / 2u)` |  |
-| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:21686` | `#define P1_PM_WORDS (P1_PM_TABLE + P1_PM_TABLE_WORDS)` |  |
-| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:21688` | `#define P1_PM_WORDS 2560u` |  |
-| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:21691` | `#define P1_PM_TABLE_Q 1` |  |
-| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:21693` | `#define P1_PM_TABLE_Q 0` |  |
-| `P1_PM_SAMPLE` | macro | `engine/gen/type_p_alpha_dsp.c:21700` | `#define P1_PM_SAMPLE(wave, bank, part, q, ab) \ (((wave) >= 14u) \ ? (int32_t)((const int16_t *)(bank))[ \ ((ab) ? P1...` |  |
-| `P1_PM_SET` | macro | `engine/gen/type_p_alpha_dsp.c:21709` | `#define P1_PM_SET(m, i) ((m)[(i) >> 5] \|= 1u << ((i) & 31u))` |  |
-| `P1_PM_GET` | macro | `engine/gen/type_p_alpha_dsp.c:21710` | `#define P1_PM_GET(m, i) (((m)[(i) >> 5] >> ((i) & 31u)) & 1u)` |  |
-| `P1_PM_MASK_BUILD` | macro | `engine/gen/type_p_alpha_dsp.c:21718` | `#define P1_PM_MASK_BUILD(dst, wave, bank, part, ab) do { \ for (uint32_t z = 0u; z < 128u; z++) (dst)[z] = 0u; \ int3...` |  |
-| `P1_PHASE_MAP_LAYOUT` | macro | `engine/gen/type_p_alpha_dsp.c:21806` | `#define P1_PHASE_MAP_LAYOUT(pm, m) do { \ uint32_t pos = 0u; \ for (uint32_t k = 0u; k < (m); k++) { \ uint32_t j = (...` |  |
-| `P1_PHASE_MAP_F` | macro | `engine/gen/type_p_alpha_dsp.c:21837` | `#define P1_PHASE_MAP_F(pm, xb) do { \ uint32_t xb12 = (uint32_t)(((xb) * 4096u + 500u) / 1000u); \ if (xb12 < 1u) xb1...` |  |
-| `P1_PHASE_MAP_NEXT` | macro | `engine/gen/type_p_alpha_dsp.c:21853` | `#define P1_PHASE_MAP_NEXT(pm) \ ((pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] << 13, \ (pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] >...` |  |
-| `P1_PHASE_MAP_Y` | macro | `engine/gen/type_p_alpha_dsp.c:21859` | `#define P1_PHASE_MAP_Y(pm, x, m, y) do { \ uint32_t yx = (x); \ uint32_t yq = (pm)[P1_PM_F + (yx >> 2)] << 2; \ if (y...` |  |
-| `P1_PHASE_MAP_YQ` | macro | `engine/gen/type_p_alpha_dsp.c:21872` | `#define P1_PHASE_MAP_YQ(pm, q, m, y) do { \ uint32_t yq = (q); \ if (yq > 4095u) yq = 4095u; \ uint32_t ysh = (yq & 3...` | The post-F segment map y(q). It does not depend on the F breakpoint. |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21884` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21898` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
-| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21912` | `#define P1_PHASE_TABLE(pm, m) do { } while (0)` |  |
+| `P1_PE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:11790` | `#define P1_PE_WORDS 70u` | Per-part signed phase envelope. The pool is one per operator, indexed by the part; the first active voice advances it once per control block. A trigger on any voice of the part restarts the attack. The levels are absolute percent of the breakpoint field. Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the same three loops with the release after the current stage finishes. On the part's last gate off the through modes keep the current stage running, then fade to the release level at the release rate, so there is no jump. A stage whose target equals its starting level holds for four one-pole time constants, so equal levels make a rate-controlled flat stage. |
+| `P1_PE_STAGE` | macro | `engine/gen/type_p_alpha_dsp.c:11791` | `#define P1_PE_STAGE 0u` |  |
+| `P1_PE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:11792` | `#define P1_PE_LEVEL 1u` |  |
+| `P1_PE_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:11793` | `#define P1_PE_LASTB 2u` |  |
+| `P1_PE_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:11794` | `#define P1_PE_SEEDED 3u` |  |
+| `P1_PE_HADGATE` | macro | `engine/gen/type_p_alpha_dsp.c:11795` | `#define P1_PE_HADGATE 4u` |  |
+| `P1_PE_PROGRESS` | macro | `engine/gen/type_p_alpha_dsp.c:11796` | `#define P1_PE_PROGRESS 5u` |  |
+| `P1_PE_FLAT` | macro | `engine/gen/type_p_alpha_dsp.c:11797` | `#define P1_PE_FLAT 6u` |  |
+| `P1_PE_PENDING` | macro | `engine/gen/type_p_alpha_dsp.c:11798` | `#define P1_PE_PENDING 7u` |  |
+| `P1_PE_FADE` | macro | `engine/gen/type_p_alpha_dsp.c:11799` | `#define P1_PE_FADE 8u` |  |
+| `P1_PE_RELPROG` | macro | `engine/gen/type_p_alpha_dsp.c:11800` | `#define P1_PE_RELPROG 9u` |  |
+| `P1_PE_OUT` | macro | `engine/gen/type_p_alpha_dsp.c:11801` | `#define P1_PE_OUT 10u` |  |
+| `P1_PL_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:12116` | `#define P1_PL_WORDS 64u` | Per-part phase LFO. The pool is one per operator, indexed by the part. The first active voice on a part advances it once per control block and every voice reads the held value. The LFO free-runs, so a note does not reset its phase. The output is percent of the breakpoint field. |
+| `P1_PL_PHASE` | macro | `engine/gen/type_p_alpha_dsp.c:12117` | `#define P1_PL_PHASE 0u` |  |
+| `P1_PL_BASE` | macro | `engine/gen/type_p_alpha_dsp.c:12118` | `#define P1_PL_BASE 1u` |  |
+| `P1_PL_RATE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:12119` | `#define P1_PL_RATE_LEVEL 2u` |  |
+| `P1_PL_DEPTH_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:12120` | `#define P1_PL_DEPTH_LEVEL 3u` |  |
+| `P1_PL_RATE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:12121` | `#define P1_PL_RATE_STEP 4u` |  |
+| `P1_PL_DEPTH_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:12122` | `#define P1_PL_DEPTH_STEP 5u` |  |
+| `P1_PL_VALUE` | macro | `engine/gen/type_p_alpha_dsp.c:12123` | `#define P1_PL_VALUE 6u` |  |
+| `P1_PL_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:12124` | `#define P1_PL_LASTB 7u` |  |
+| `P1_PL_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:12125` | `#define P1_PL_SEEDED 8u` |  |
+| `P1_PL_RAND` | macro | `engine/gen/type_p_alpha_dsp.c:12126` | `#define P1_PL_RAND 9u` |  |
+| `P1_PL_HOLD` | macro | `engine/gen/type_p_alpha_dsp.c:12127` | `#define P1_PL_HOLD 10u` |  |
+| `P1_PE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:13350` | `#define P1_PE_WORDS 70u` | Per-part signed phase envelope. The pool is one per operator, indexed by the part; the first active voice advances it once per control block. A trigger on any voice of the part restarts the attack. The levels are absolute percent of the breakpoint field. Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the same three loops with the release after the current stage finishes. On the part's last gate off the through modes keep the current stage running, then fade to the release level at the release rate, so there is no jump. A stage whose target equals its starting level holds for four one-pole time constants, so equal levels make a rate-controlled flat stage. |
+| `P1_PE_STAGE` | macro | `engine/gen/type_p_alpha_dsp.c:13351` | `#define P1_PE_STAGE 0u` |  |
+| `P1_PE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:13352` | `#define P1_PE_LEVEL 1u` |  |
+| `P1_PE_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:13353` | `#define P1_PE_LASTB 2u` |  |
+| `P1_PE_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:13354` | `#define P1_PE_SEEDED 3u` |  |
+| `P1_PE_HADGATE` | macro | `engine/gen/type_p_alpha_dsp.c:13355` | `#define P1_PE_HADGATE 4u` |  |
+| `P1_PE_PROGRESS` | macro | `engine/gen/type_p_alpha_dsp.c:13356` | `#define P1_PE_PROGRESS 5u` |  |
+| `P1_PE_FLAT` | macro | `engine/gen/type_p_alpha_dsp.c:13357` | `#define P1_PE_FLAT 6u` |  |
+| `P1_PE_PENDING` | macro | `engine/gen/type_p_alpha_dsp.c:13358` | `#define P1_PE_PENDING 7u` |  |
+| `P1_PE_FADE` | macro | `engine/gen/type_p_alpha_dsp.c:13359` | `#define P1_PE_FADE 8u` |  |
+| `P1_PE_RELPROG` | macro | `engine/gen/type_p_alpha_dsp.c:13360` | `#define P1_PE_RELPROG 9u` |  |
+| `P1_PE_OUT` | macro | `engine/gen/type_p_alpha_dsp.c:13361` | `#define P1_PE_OUT 10u` |  |
+| `P1_PL_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:13676` | `#define P1_PL_WORDS 64u` | Per-part phase LFO. The pool is one per operator, indexed by the part. The first active voice on a part advances it once per control block and every voice reads the held value. The LFO free-runs, so a note does not reset its phase. The output is percent of the breakpoint field. |
+| `P1_PL_PHASE` | macro | `engine/gen/type_p_alpha_dsp.c:13677` | `#define P1_PL_PHASE 0u` |  |
+| `P1_PL_BASE` | macro | `engine/gen/type_p_alpha_dsp.c:13678` | `#define P1_PL_BASE 1u` |  |
+| `P1_PL_RATE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:13679` | `#define P1_PL_RATE_LEVEL 2u` |  |
+| `P1_PL_DEPTH_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:13680` | `#define P1_PL_DEPTH_LEVEL 3u` |  |
+| `P1_PL_RATE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:13681` | `#define P1_PL_RATE_STEP 4u` |  |
+| `P1_PL_DEPTH_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:13682` | `#define P1_PL_DEPTH_STEP 5u` |  |
+| `P1_PL_VALUE` | macro | `engine/gen/type_p_alpha_dsp.c:13683` | `#define P1_PL_VALUE 6u` |  |
+| `P1_PL_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:13684` | `#define P1_PL_LASTB 7u` |  |
+| `P1_PL_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:13685` | `#define P1_PL_SEEDED 8u` |  |
+| `P1_PL_RAND` | macro | `engine/gen/type_p_alpha_dsp.c:13686` | `#define P1_PL_RAND 9u` |  |
+| `P1_PL_HOLD` | macro | `engine/gen/type_p_alpha_dsp.c:13687` | `#define P1_PL_HOLD 10u` |  |
+| `P1_PE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:14910` | `#define P1_PE_WORDS 70u` | Per-part signed phase envelope. The pool is one per operator, indexed by the part; the first active voice advances it once per control block. A trigger on any voice of the part restarts the attack. The levels are absolute percent of the breakpoint field. Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the same three loops with the release after the current stage finishes. On the part's last gate off the through modes keep the current stage running, then fade to the release level at the release rate, so there is no jump. A stage whose target equals its starting level holds for four one-pole time constants, so equal levels make a rate-controlled flat stage. |
+| `P1_PE_STAGE` | macro | `engine/gen/type_p_alpha_dsp.c:14911` | `#define P1_PE_STAGE 0u` |  |
+| `P1_PE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:14912` | `#define P1_PE_LEVEL 1u` |  |
+| `P1_PE_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:14913` | `#define P1_PE_LASTB 2u` |  |
+| `P1_PE_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:14914` | `#define P1_PE_SEEDED 3u` |  |
+| `P1_PE_HADGATE` | macro | `engine/gen/type_p_alpha_dsp.c:14915` | `#define P1_PE_HADGATE 4u` |  |
+| `P1_PE_PROGRESS` | macro | `engine/gen/type_p_alpha_dsp.c:14916` | `#define P1_PE_PROGRESS 5u` |  |
+| `P1_PE_FLAT` | macro | `engine/gen/type_p_alpha_dsp.c:14917` | `#define P1_PE_FLAT 6u` |  |
+| `P1_PE_PENDING` | macro | `engine/gen/type_p_alpha_dsp.c:14918` | `#define P1_PE_PENDING 7u` |  |
+| `P1_PE_FADE` | macro | `engine/gen/type_p_alpha_dsp.c:14919` | `#define P1_PE_FADE 8u` |  |
+| `P1_PE_RELPROG` | macro | `engine/gen/type_p_alpha_dsp.c:14920` | `#define P1_PE_RELPROG 9u` |  |
+| `P1_PE_OUT` | macro | `engine/gen/type_p_alpha_dsp.c:14921` | `#define P1_PE_OUT 10u` |  |
+| `P1_PL_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:15236` | `#define P1_PL_WORDS 64u` | Per-part phase LFO. The pool is one per operator, indexed by the part. The first active voice on a part advances it once per control block and every voice reads the held value. The LFO free-runs, so a note does not reset its phase. The output is percent of the breakpoint field. |
+| `P1_PL_PHASE` | macro | `engine/gen/type_p_alpha_dsp.c:15237` | `#define P1_PL_PHASE 0u` |  |
+| `P1_PL_BASE` | macro | `engine/gen/type_p_alpha_dsp.c:15238` | `#define P1_PL_BASE 1u` |  |
+| `P1_PL_RATE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:15239` | `#define P1_PL_RATE_LEVEL 2u` |  |
+| `P1_PL_DEPTH_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:15240` | `#define P1_PL_DEPTH_LEVEL 3u` |  |
+| `P1_PL_RATE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:15241` | `#define P1_PL_RATE_STEP 4u` |  |
+| `P1_PL_DEPTH_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:15242` | `#define P1_PL_DEPTH_STEP 5u` |  |
+| `P1_PL_VALUE` | macro | `engine/gen/type_p_alpha_dsp.c:15243` | `#define P1_PL_VALUE 6u` |  |
+| `P1_PL_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:15244` | `#define P1_PL_LASTB 7u` |  |
+| `P1_PL_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:15245` | `#define P1_PL_SEEDED 8u` |  |
+| `P1_PL_RAND` | macro | `engine/gen/type_p_alpha_dsp.c:15246` | `#define P1_PL_RAND 9u` |  |
+| `P1_PL_HOLD` | macro | `engine/gen/type_p_alpha_dsp.c:15247` | `#define P1_PL_HOLD 10u` |  |
+| `P1_PE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:16470` | `#define P1_PE_WORDS 70u` | Per-part signed phase envelope. The pool is one per operator, indexed by the part; the first active voice advances it once per control block. A trigger on any voice of the part restarts the attack. The levels are absolute percent of the breakpoint field. Modes: 0 releases after l3, 1 holds l3, 2 loops l2/l3 at r2/r3, 3 loops l2/l3 at r3/r3, 4 loops l3->l2->l1->l2->l3 at r3/r2/r2/r3, and 5/6/7 are the same three loops with the release after the current stage finishes. On the part's last gate off the through modes keep the current stage running, then fade to the release level at the release rate, so there is no jump. A stage whose target equals its starting level holds for four one-pole time constants, so equal levels make a rate-controlled flat stage. |
+| `P1_PE_STAGE` | macro | `engine/gen/type_p_alpha_dsp.c:16471` | `#define P1_PE_STAGE 0u` |  |
+| `P1_PE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:16472` | `#define P1_PE_LEVEL 1u` |  |
+| `P1_PE_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:16473` | `#define P1_PE_LASTB 2u` |  |
+| `P1_PE_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:16474` | `#define P1_PE_SEEDED 3u` |  |
+| `P1_PE_HADGATE` | macro | `engine/gen/type_p_alpha_dsp.c:16475` | `#define P1_PE_HADGATE 4u` |  |
+| `P1_PE_PROGRESS` | macro | `engine/gen/type_p_alpha_dsp.c:16476` | `#define P1_PE_PROGRESS 5u` |  |
+| `P1_PE_FLAT` | macro | `engine/gen/type_p_alpha_dsp.c:16477` | `#define P1_PE_FLAT 6u` |  |
+| `P1_PE_PENDING` | macro | `engine/gen/type_p_alpha_dsp.c:16478` | `#define P1_PE_PENDING 7u` |  |
+| `P1_PE_FADE` | macro | `engine/gen/type_p_alpha_dsp.c:16479` | `#define P1_PE_FADE 8u` |  |
+| `P1_PE_RELPROG` | macro | `engine/gen/type_p_alpha_dsp.c:16480` | `#define P1_PE_RELPROG 9u` |  |
+| `P1_PE_OUT` | macro | `engine/gen/type_p_alpha_dsp.c:16481` | `#define P1_PE_OUT 10u` |  |
+| `P1_PL_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:16796` | `#define P1_PL_WORDS 64u` | Per-part phase LFO. The pool is one per operator, indexed by the part. The first active voice on a part advances it once per control block and every voice reads the held value. The LFO free-runs, so a note does not reset its phase. The output is percent of the breakpoint field. |
+| `P1_PL_PHASE` | macro | `engine/gen/type_p_alpha_dsp.c:16797` | `#define P1_PL_PHASE 0u` |  |
+| `P1_PL_BASE` | macro | `engine/gen/type_p_alpha_dsp.c:16798` | `#define P1_PL_BASE 1u` |  |
+| `P1_PL_RATE_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:16799` | `#define P1_PL_RATE_LEVEL 2u` |  |
+| `P1_PL_DEPTH_LEVEL` | macro | `engine/gen/type_p_alpha_dsp.c:16800` | `#define P1_PL_DEPTH_LEVEL 3u` |  |
+| `P1_PL_RATE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:16801` | `#define P1_PL_RATE_STEP 4u` |  |
+| `P1_PL_DEPTH_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:16802` | `#define P1_PL_DEPTH_STEP 5u` |  |
+| `P1_PL_VALUE` | macro | `engine/gen/type_p_alpha_dsp.c:16803` | `#define P1_PL_VALUE 6u` |  |
+| `P1_PL_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:16804` | `#define P1_PL_LASTB 7u` |  |
+| `P1_PL_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:16805` | `#define P1_PL_SEEDED 8u` |  |
+| `P1_PL_RAND` | macro | `engine/gen/type_p_alpha_dsp.c:16806` | `#define P1_PL_RAND 9u` |  |
+| `P1_PL_HOLD` | macro | `engine/gen/type_p_alpha_dsp.c:16807` | `#define P1_PL_HOLD 10u` |  |
+| `P1_PM_NX` | macro | `engine/gen/type_p_alpha_dsp.c:18939` | `#define P1_PM_NX 0u /* 33 x uint32: natural input boundaries 0..4096 */` | The pool starts at 2,560 words per part. The optional direct-read table is appended per part, so P1_PM_WORDS is defined after the table mode below. |
+| `P1_PM_NSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:18940` | `#define P1_PM_NSLOPE 33u /* 32 x uint32: natural slopes, Q16 */` | #define P1_PM_NX 0u          /* 33 x uint32: natural input boundaries 0..4096 |
+| `P1_PM_NFLIP` | macro | `engine/gen/type_p_alpha_dsp.c:18941` | `#define P1_PM_NFLIP 65u /* 32 x uint32: natural segment orientation */` | #define P1_PM_NSLOPE 33u     /* 32 x uint32: natural slopes, Q16 |
+| `P1_PM_ORDER` | macro | `engine/gen/type_p_alpha_dsp.c:18942` | `#define P1_PM_ORDER 97u /* 32 x uint32: one-based y-span order */` | #define P1_PM_NFLIP 65u      /* 32 x uint32: natural segment orientation |
+| `P1_PM_PY0` | macro | `engine/gen/type_p_alpha_dsp.c:18943` | `#define P1_PM_PY0 129u /* 32 x uint32: composed y at the input boundary */` | #define P1_PM_ORDER 97u      /* 32 x uint32: one-based y-span order |
+| `P1_PM_PSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:18944` | `#define P1_PM_PSLOPE 161u /* 32 x uint32: composed slope, Q16 */` | #define P1_PM_PY0 129u       /* 32 x uint32: composed y at the input boundary |
+| `P1_PM_SEG` | macro | `engine/gen/type_p_alpha_dsp.c:18945` | `#define P1_PM_SEG 193u /* 1024 x uint32: 4 packed segment indices per word */` | #define P1_PM_PSLOPE 161u    /* 32 x uint32: composed slope, Q16 |
+| `P1_PM_F` | macro | `engine/gen/type_p_alpha_dsp.c:18946` | `#define P1_PM_F 1217u /* 1024 x uint32: F in 10-bit units (0..1024) */` | #define P1_PM_SEG 193u       /* 1024 x uint32: 4 packed segment indices per word |
+| `P1_PM_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:18947` | `#define P1_PM_LASTB 2241u` | #define P1_PM_F 1217u        /* 1024 x uint32: F in 10-bit units (0..1024) |
+| `P1_PM_SEED` | macro | `engine/gen/type_p_alpha_dsp.c:18948` | `#define P1_PM_SEED 2242u` |  |
+| `P1_PM_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:18949` | `#define P1_PM_SEEDED 2243u` |  |
+| `P1_PM_BP` | macro | `engine/gen/type_p_alpha_dsp.c:18950` | `#define P1_PM_BP 2244u` |  |
+| `P1_PM_LASTSEGS` | macro | `engine/gen/type_p_alpha_dsp.c:18951` | `#define P1_PM_LASTSEGS 2245u` |  |
+| `P1_PM_DACC` | macro | `engine/gen/type_p_alpha_dsp.c:18952` | `#define P1_PM_DACC 2246u` |  |
+| `P1_PM_FACC` | macro | `engine/gen/type_p_alpha_dsp.c:18953` | `#define P1_PM_FACC 2247u` |  |
+| `P1_PM_RACC` | macro | `engine/gen/type_p_alpha_dsp.c:18954` | `#define P1_PM_RACC 2248u` |  |
+| `P1_PM_NY` | macro | `engine/gen/type_p_alpha_dsp.c:18955` | `#define P1_PM_NY 2249u /* 33 x uint32: snapped y boundaries 0..4096 */` |  |
+| `P1_PM_MASK` | macro | `engine/gen/type_p_alpha_dsp.c:18956` | `#define P1_PM_MASK 2282u /* 128 x uint32: 4096 protected-point bits */` | #define P1_PM_NY 2249u       /* 33 x uint32: snapped y boundaries 0..4096 |
+| `P1_PM_MASKID` | macro | `engine/gen/type_p_alpha_dsp.c:18957` | `#define P1_PM_MASKID 2410u` | #define P1_PM_MASK 2282u     /* 128 x uint32: 4096 protected-point bits |
+| `P1_PM_LOCK` | macro | `engine/gen/type_p_alpha_dsp.c:18958` | `#define P1_PM_LOCK 2411u /* bit j = y span j is locked */` |  |
+| `P1_PM_ACTIVE` | macro | `engine/gen/type_p_alpha_dsp.c:18959` | `#define P1_PM_ACTIVE 2412u` | #define P1_PM_LOCK 2411u     /* bit j = y span j is locked |
+| `P1_PM_LASTWAVE` | macro | `engine/gen/type_p_alpha_dsp.c:18960` | `#define P1_PM_LASTWAVE 2413u` |  |
+| `P1_PM_LASTON` | macro | `engine/gen/type_p_alpha_dsp.c:18961` | `#define P1_PM_LASTON 2414u` |  |
+| `P1_PM_LASTRANDOM` | macro | `engine/gen/type_p_alpha_dsp.c:18962` | `#define P1_PM_LASTRANDOM 2415u` |  |
+| `P1_PHASE_READ` | macro | `engine/gen/type_p_alpha_dsp.c:18968` | `#define P1_PHASE_READ 0` |  |
+| `P1_PM_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:18970` | `#define P1_PM_TABLE 2560u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18972` | `#define P1_PM_TABLE_N 4096u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18973` | `#define P1_PM_TABLE_STEP 1u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18974` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18976` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18977` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18978` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18980` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18981` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18982` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18984` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18985` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18986` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18988` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18989` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18990` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18992` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18993` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18994` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:18996` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:18997` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:18998` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19000` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19001` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19002` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19004` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19005` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19006` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19008` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19009` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19010` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19012` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19013` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19014` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19016` | `#define P1_PM_TABLE_N 0u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19017` | `#define P1_PM_TABLE_STEP 1u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19018` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19021` | `#define P1_PM_TABLE_WORDS (((P1_PM_TABLE_N + P1_PM_TABLE_EXTRA) + 1u) / 2u)` |  |
+| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19022` | `#define P1_PM_WORDS (P1_PM_TABLE + P1_PM_TABLE_WORDS)` |  |
+| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19024` | `#define P1_PM_WORDS 2560u` |  |
+| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:19027` | `#define P1_PM_TABLE_Q 1` |  |
+| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:19029` | `#define P1_PM_TABLE_Q 0` |  |
+| `P1_PM_SAMPLE` | macro | `engine/gen/type_p_alpha_dsp.c:19036` | `#define P1_PM_SAMPLE(wave, bank, part, q, ab) \ (((wave) >= 14u) \ ? (int32_t)((const int16_t *)(bank))[ \ ((ab) ? P1...` |  |
+| `P1_PM_SET` | macro | `engine/gen/type_p_alpha_dsp.c:19045` | `#define P1_PM_SET(m, i) ((m)[(i) >> 5] \|= 1u << ((i) & 31u))` |  |
+| `P1_PM_GET` | macro | `engine/gen/type_p_alpha_dsp.c:19046` | `#define P1_PM_GET(m, i) (((m)[(i) >> 5] >> ((i) & 31u)) & 1u)` |  |
+| `P1_PM_MASK_BUILD` | macro | `engine/gen/type_p_alpha_dsp.c:19054` | `#define P1_PM_MASK_BUILD(dst, wave, bank, part, ab) do { \ for (uint32_t z = 0u; z < 128u; z++) (dst)[z] = 0u; \ int3...` |  |
+| `P1_PHASE_MAP_LAYOUT` | macro | `engine/gen/type_p_alpha_dsp.c:19142` | `#define P1_PHASE_MAP_LAYOUT(pm, m) do { \ uint32_t pos = 0u; \ for (uint32_t k = 0u; k < (m); k++) { \ uint32_t j = (...` |  |
+| `P1_PHASE_MAP_F` | macro | `engine/gen/type_p_alpha_dsp.c:19173` | `#define P1_PHASE_MAP_F(pm, xb) do { \ uint32_t xb12 = (uint32_t)(((xb) * 4096u + 500u) / 1000u); \ if (xb12 < 1u) xb1...` |  |
+| `P1_PHASE_MAP_NEXT` | macro | `engine/gen/type_p_alpha_dsp.c:19189` | `#define P1_PHASE_MAP_NEXT(pm) \ ((pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] << 13, \ (pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] >...` |  |
+| `P1_PHASE_MAP_Y` | macro | `engine/gen/type_p_alpha_dsp.c:19195` | `#define P1_PHASE_MAP_Y(pm, x, m, y) do { \ uint32_t yx = (x); \ uint32_t yq = (pm)[P1_PM_F + (yx >> 2)] << 2; \ if (y...` |  |
+| `P1_PHASE_MAP_YQ` | macro | `engine/gen/type_p_alpha_dsp.c:19208` | `#define P1_PHASE_MAP_YQ(pm, q, m, y) do { \ uint32_t yq = (q); \ if (yq > 4095u) yq = 4095u; \ uint32_t ysh = (yq & 3...` | The post-F segment map y(q). It does not depend on the F breakpoint. |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:19220` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:19234` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:19248` | `#define P1_PHASE_TABLE(pm, m) do { } while (0)` |  |
+| `P1_PM_NX` | macro | `engine/gen/type_p_alpha_dsp.c:19829` | `#define P1_PM_NX 0u /* 33 x uint32: natural input boundaries 0..4096 */` | The pool starts at 2,560 words per part. The optional direct-read table is appended per part, so P1_PM_WORDS is defined after the table mode below. |
+| `P1_PM_NSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:19830` | `#define P1_PM_NSLOPE 33u /* 32 x uint32: natural slopes, Q16 */` | #define P1_PM_NX 0u          /* 33 x uint32: natural input boundaries 0..4096 |
+| `P1_PM_NFLIP` | macro | `engine/gen/type_p_alpha_dsp.c:19831` | `#define P1_PM_NFLIP 65u /* 32 x uint32: natural segment orientation */` | #define P1_PM_NSLOPE 33u     /* 32 x uint32: natural slopes, Q16 |
+| `P1_PM_ORDER` | macro | `engine/gen/type_p_alpha_dsp.c:19832` | `#define P1_PM_ORDER 97u /* 32 x uint32: one-based y-span order */` | #define P1_PM_NFLIP 65u      /* 32 x uint32: natural segment orientation |
+| `P1_PM_PY0` | macro | `engine/gen/type_p_alpha_dsp.c:19833` | `#define P1_PM_PY0 129u /* 32 x uint32: composed y at the input boundary */` | #define P1_PM_ORDER 97u      /* 32 x uint32: one-based y-span order |
+| `P1_PM_PSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:19834` | `#define P1_PM_PSLOPE 161u /* 32 x uint32: composed slope, Q16 */` | #define P1_PM_PY0 129u       /* 32 x uint32: composed y at the input boundary |
+| `P1_PM_SEG` | macro | `engine/gen/type_p_alpha_dsp.c:19835` | `#define P1_PM_SEG 193u /* 1024 x uint32: 4 packed segment indices per word */` | #define P1_PM_PSLOPE 161u    /* 32 x uint32: composed slope, Q16 |
+| `P1_PM_F` | macro | `engine/gen/type_p_alpha_dsp.c:19836` | `#define P1_PM_F 1217u /* 1024 x uint32: F in 10-bit units (0..1024) */` | #define P1_PM_SEG 193u       /* 1024 x uint32: 4 packed segment indices per word |
+| `P1_PM_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:19837` | `#define P1_PM_LASTB 2241u` | #define P1_PM_F 1217u        /* 1024 x uint32: F in 10-bit units (0..1024) |
+| `P1_PM_SEED` | macro | `engine/gen/type_p_alpha_dsp.c:19838` | `#define P1_PM_SEED 2242u` |  |
+| `P1_PM_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:19839` | `#define P1_PM_SEEDED 2243u` |  |
+| `P1_PM_BP` | macro | `engine/gen/type_p_alpha_dsp.c:19840` | `#define P1_PM_BP 2244u` |  |
+| `P1_PM_LASTSEGS` | macro | `engine/gen/type_p_alpha_dsp.c:19841` | `#define P1_PM_LASTSEGS 2245u` |  |
+| `P1_PM_DACC` | macro | `engine/gen/type_p_alpha_dsp.c:19842` | `#define P1_PM_DACC 2246u` |  |
+| `P1_PM_FACC` | macro | `engine/gen/type_p_alpha_dsp.c:19843` | `#define P1_PM_FACC 2247u` |  |
+| `P1_PM_RACC` | macro | `engine/gen/type_p_alpha_dsp.c:19844` | `#define P1_PM_RACC 2248u` |  |
+| `P1_PM_NY` | macro | `engine/gen/type_p_alpha_dsp.c:19845` | `#define P1_PM_NY 2249u /* 33 x uint32: snapped y boundaries 0..4096 */` |  |
+| `P1_PM_MASK` | macro | `engine/gen/type_p_alpha_dsp.c:19846` | `#define P1_PM_MASK 2282u /* 128 x uint32: 4096 protected-point bits */` | #define P1_PM_NY 2249u       /* 33 x uint32: snapped y boundaries 0..4096 |
+| `P1_PM_MASKID` | macro | `engine/gen/type_p_alpha_dsp.c:19847` | `#define P1_PM_MASKID 2410u` | #define P1_PM_MASK 2282u     /* 128 x uint32: 4096 protected-point bits |
+| `P1_PM_LOCK` | macro | `engine/gen/type_p_alpha_dsp.c:19848` | `#define P1_PM_LOCK 2411u /* bit j = y span j is locked */` |  |
+| `P1_PM_ACTIVE` | macro | `engine/gen/type_p_alpha_dsp.c:19849` | `#define P1_PM_ACTIVE 2412u` | #define P1_PM_LOCK 2411u     /* bit j = y span j is locked |
+| `P1_PM_LASTWAVE` | macro | `engine/gen/type_p_alpha_dsp.c:19850` | `#define P1_PM_LASTWAVE 2413u` |  |
+| `P1_PM_LASTON` | macro | `engine/gen/type_p_alpha_dsp.c:19851` | `#define P1_PM_LASTON 2414u` |  |
+| `P1_PM_LASTRANDOM` | macro | `engine/gen/type_p_alpha_dsp.c:19852` | `#define P1_PM_LASTRANDOM 2415u` |  |
+| `P1_PHASE_READ` | macro | `engine/gen/type_p_alpha_dsp.c:19858` | `#define P1_PHASE_READ 0` |  |
+| `P1_PM_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:19860` | `#define P1_PM_TABLE 2560u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19862` | `#define P1_PM_TABLE_N 4096u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19863` | `#define P1_PM_TABLE_STEP 1u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19864` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19866` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19867` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19868` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19870` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19871` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19872` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19874` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19875` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19876` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19878` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19879` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19880` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19882` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19883` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19884` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19886` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19887` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19888` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19890` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19891` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19892` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19894` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19895` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19896` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19898` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19899` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19900` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19902` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19903` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19904` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:19906` | `#define P1_PM_TABLE_N 0u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:19907` | `#define P1_PM_TABLE_STEP 1u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:19908` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19911` | `#define P1_PM_TABLE_WORDS (((P1_PM_TABLE_N + P1_PM_TABLE_EXTRA) + 1u) / 2u)` |  |
+| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19912` | `#define P1_PM_WORDS (P1_PM_TABLE + P1_PM_TABLE_WORDS)` |  |
+| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:19914` | `#define P1_PM_WORDS 2560u` |  |
+| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:19917` | `#define P1_PM_TABLE_Q 1` |  |
+| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:19919` | `#define P1_PM_TABLE_Q 0` |  |
+| `P1_PM_SAMPLE` | macro | `engine/gen/type_p_alpha_dsp.c:19926` | `#define P1_PM_SAMPLE(wave, bank, part, q, ab) \ (((wave) >= 14u) \ ? (int32_t)((const int16_t *)(bank))[ \ ((ab) ? P1...` |  |
+| `P1_PM_SET` | macro | `engine/gen/type_p_alpha_dsp.c:19935` | `#define P1_PM_SET(m, i) ((m)[(i) >> 5] \|= 1u << ((i) & 31u))` |  |
+| `P1_PM_GET` | macro | `engine/gen/type_p_alpha_dsp.c:19936` | `#define P1_PM_GET(m, i) (((m)[(i) >> 5] >> ((i) & 31u)) & 1u)` |  |
+| `P1_PM_MASK_BUILD` | macro | `engine/gen/type_p_alpha_dsp.c:19944` | `#define P1_PM_MASK_BUILD(dst, wave, bank, part, ab) do { \ for (uint32_t z = 0u; z < 128u; z++) (dst)[z] = 0u; \ int3...` |  |
+| `P1_PHASE_MAP_LAYOUT` | macro | `engine/gen/type_p_alpha_dsp.c:20032` | `#define P1_PHASE_MAP_LAYOUT(pm, m) do { \ uint32_t pos = 0u; \ for (uint32_t k = 0u; k < (m); k++) { \ uint32_t j = (...` |  |
+| `P1_PHASE_MAP_F` | macro | `engine/gen/type_p_alpha_dsp.c:20063` | `#define P1_PHASE_MAP_F(pm, xb) do { \ uint32_t xb12 = (uint32_t)(((xb) * 4096u + 500u) / 1000u); \ if (xb12 < 1u) xb1...` |  |
+| `P1_PHASE_MAP_NEXT` | macro | `engine/gen/type_p_alpha_dsp.c:20079` | `#define P1_PHASE_MAP_NEXT(pm) \ ((pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] << 13, \ (pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] >...` |  |
+| `P1_PHASE_MAP_Y` | macro | `engine/gen/type_p_alpha_dsp.c:20085` | `#define P1_PHASE_MAP_Y(pm, x, m, y) do { \ uint32_t yx = (x); \ uint32_t yq = (pm)[P1_PM_F + (yx >> 2)] << 2; \ if (y...` |  |
+| `P1_PHASE_MAP_YQ` | macro | `engine/gen/type_p_alpha_dsp.c:20098` | `#define P1_PHASE_MAP_YQ(pm, q, m, y) do { \ uint32_t yq = (q); \ if (yq > 4095u) yq = 4095u; \ uint32_t ysh = (yq & 3...` | The post-F segment map y(q). It does not depend on the F breakpoint. |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:20110` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:20124` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:20138` | `#define P1_PHASE_TABLE(pm, m) do { } while (0)` |  |
+| `P1_PM_NX` | macro | `engine/gen/type_p_alpha_dsp.c:20719` | `#define P1_PM_NX 0u /* 33 x uint32: natural input boundaries 0..4096 */` | The pool starts at 2,560 words per part. The optional direct-read table is appended per part, so P1_PM_WORDS is defined after the table mode below. |
+| `P1_PM_NSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:20720` | `#define P1_PM_NSLOPE 33u /* 32 x uint32: natural slopes, Q16 */` | #define P1_PM_NX 0u          /* 33 x uint32: natural input boundaries 0..4096 |
+| `P1_PM_NFLIP` | macro | `engine/gen/type_p_alpha_dsp.c:20721` | `#define P1_PM_NFLIP 65u /* 32 x uint32: natural segment orientation */` | #define P1_PM_NSLOPE 33u     /* 32 x uint32: natural slopes, Q16 |
+| `P1_PM_ORDER` | macro | `engine/gen/type_p_alpha_dsp.c:20722` | `#define P1_PM_ORDER 97u /* 32 x uint32: one-based y-span order */` | #define P1_PM_NFLIP 65u      /* 32 x uint32: natural segment orientation |
+| `P1_PM_PY0` | macro | `engine/gen/type_p_alpha_dsp.c:20723` | `#define P1_PM_PY0 129u /* 32 x uint32: composed y at the input boundary */` | #define P1_PM_ORDER 97u      /* 32 x uint32: one-based y-span order |
+| `P1_PM_PSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:20724` | `#define P1_PM_PSLOPE 161u /* 32 x uint32: composed slope, Q16 */` | #define P1_PM_PY0 129u       /* 32 x uint32: composed y at the input boundary |
+| `P1_PM_SEG` | macro | `engine/gen/type_p_alpha_dsp.c:20725` | `#define P1_PM_SEG 193u /* 1024 x uint32: 4 packed segment indices per word */` | #define P1_PM_PSLOPE 161u    /* 32 x uint32: composed slope, Q16 |
+| `P1_PM_F` | macro | `engine/gen/type_p_alpha_dsp.c:20726` | `#define P1_PM_F 1217u /* 1024 x uint32: F in 10-bit units (0..1024) */` | #define P1_PM_SEG 193u       /* 1024 x uint32: 4 packed segment indices per word |
+| `P1_PM_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:20727` | `#define P1_PM_LASTB 2241u` | #define P1_PM_F 1217u        /* 1024 x uint32: F in 10-bit units (0..1024) |
+| `P1_PM_SEED` | macro | `engine/gen/type_p_alpha_dsp.c:20728` | `#define P1_PM_SEED 2242u` |  |
+| `P1_PM_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:20729` | `#define P1_PM_SEEDED 2243u` |  |
+| `P1_PM_BP` | macro | `engine/gen/type_p_alpha_dsp.c:20730` | `#define P1_PM_BP 2244u` |  |
+| `P1_PM_LASTSEGS` | macro | `engine/gen/type_p_alpha_dsp.c:20731` | `#define P1_PM_LASTSEGS 2245u` |  |
+| `P1_PM_DACC` | macro | `engine/gen/type_p_alpha_dsp.c:20732` | `#define P1_PM_DACC 2246u` |  |
+| `P1_PM_FACC` | macro | `engine/gen/type_p_alpha_dsp.c:20733` | `#define P1_PM_FACC 2247u` |  |
+| `P1_PM_RACC` | macro | `engine/gen/type_p_alpha_dsp.c:20734` | `#define P1_PM_RACC 2248u` |  |
+| `P1_PM_NY` | macro | `engine/gen/type_p_alpha_dsp.c:20735` | `#define P1_PM_NY 2249u /* 33 x uint32: snapped y boundaries 0..4096 */` |  |
+| `P1_PM_MASK` | macro | `engine/gen/type_p_alpha_dsp.c:20736` | `#define P1_PM_MASK 2282u /* 128 x uint32: 4096 protected-point bits */` | #define P1_PM_NY 2249u       /* 33 x uint32: snapped y boundaries 0..4096 |
+| `P1_PM_MASKID` | macro | `engine/gen/type_p_alpha_dsp.c:20737` | `#define P1_PM_MASKID 2410u` | #define P1_PM_MASK 2282u     /* 128 x uint32: 4096 protected-point bits |
+| `P1_PM_LOCK` | macro | `engine/gen/type_p_alpha_dsp.c:20738` | `#define P1_PM_LOCK 2411u /* bit j = y span j is locked */` |  |
+| `P1_PM_ACTIVE` | macro | `engine/gen/type_p_alpha_dsp.c:20739` | `#define P1_PM_ACTIVE 2412u` | #define P1_PM_LOCK 2411u     /* bit j = y span j is locked |
+| `P1_PM_LASTWAVE` | macro | `engine/gen/type_p_alpha_dsp.c:20740` | `#define P1_PM_LASTWAVE 2413u` |  |
+| `P1_PM_LASTON` | macro | `engine/gen/type_p_alpha_dsp.c:20741` | `#define P1_PM_LASTON 2414u` |  |
+| `P1_PM_LASTRANDOM` | macro | `engine/gen/type_p_alpha_dsp.c:20742` | `#define P1_PM_LASTRANDOM 2415u` |  |
+| `P1_PHASE_READ` | macro | `engine/gen/type_p_alpha_dsp.c:20748` | `#define P1_PHASE_READ 0` |  |
+| `P1_PM_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:20750` | `#define P1_PM_TABLE 2560u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20752` | `#define P1_PM_TABLE_N 4096u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20753` | `#define P1_PM_TABLE_STEP 1u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20754` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20756` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20757` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20758` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20760` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20761` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20762` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20764` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20765` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20766` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20768` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20769` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20770` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20772` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20773` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20774` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20776` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20777` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20778` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20780` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20781` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20782` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20784` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20785` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20786` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20788` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20789` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20790` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20792` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20793` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20794` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:20796` | `#define P1_PM_TABLE_N 0u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:20797` | `#define P1_PM_TABLE_STEP 1u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:20798` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:20801` | `#define P1_PM_TABLE_WORDS (((P1_PM_TABLE_N + P1_PM_TABLE_EXTRA) + 1u) / 2u)` |  |
+| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:20802` | `#define P1_PM_WORDS (P1_PM_TABLE + P1_PM_TABLE_WORDS)` |  |
+| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:20804` | `#define P1_PM_WORDS 2560u` |  |
+| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:20807` | `#define P1_PM_TABLE_Q 1` |  |
+| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:20809` | `#define P1_PM_TABLE_Q 0` |  |
+| `P1_PM_SAMPLE` | macro | `engine/gen/type_p_alpha_dsp.c:20816` | `#define P1_PM_SAMPLE(wave, bank, part, q, ab) \ (((wave) >= 14u) \ ? (int32_t)((const int16_t *)(bank))[ \ ((ab) ? P1...` |  |
+| `P1_PM_SET` | macro | `engine/gen/type_p_alpha_dsp.c:20825` | `#define P1_PM_SET(m, i) ((m)[(i) >> 5] \|= 1u << ((i) & 31u))` |  |
+| `P1_PM_GET` | macro | `engine/gen/type_p_alpha_dsp.c:20826` | `#define P1_PM_GET(m, i) (((m)[(i) >> 5] >> ((i) & 31u)) & 1u)` |  |
+| `P1_PM_MASK_BUILD` | macro | `engine/gen/type_p_alpha_dsp.c:20834` | `#define P1_PM_MASK_BUILD(dst, wave, bank, part, ab) do { \ for (uint32_t z = 0u; z < 128u; z++) (dst)[z] = 0u; \ int3...` |  |
+| `P1_PHASE_MAP_LAYOUT` | macro | `engine/gen/type_p_alpha_dsp.c:20922` | `#define P1_PHASE_MAP_LAYOUT(pm, m) do { \ uint32_t pos = 0u; \ for (uint32_t k = 0u; k < (m); k++) { \ uint32_t j = (...` |  |
+| `P1_PHASE_MAP_F` | macro | `engine/gen/type_p_alpha_dsp.c:20953` | `#define P1_PHASE_MAP_F(pm, xb) do { \ uint32_t xb12 = (uint32_t)(((xb) * 4096u + 500u) / 1000u); \ if (xb12 < 1u) xb1...` |  |
+| `P1_PHASE_MAP_NEXT` | macro | `engine/gen/type_p_alpha_dsp.c:20969` | `#define P1_PHASE_MAP_NEXT(pm) \ ((pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] << 13, \ (pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] >...` |  |
+| `P1_PHASE_MAP_Y` | macro | `engine/gen/type_p_alpha_dsp.c:20975` | `#define P1_PHASE_MAP_Y(pm, x, m, y) do { \ uint32_t yx = (x); \ uint32_t yq = (pm)[P1_PM_F + (yx >> 2)] << 2; \ if (y...` |  |
+| `P1_PHASE_MAP_YQ` | macro | `engine/gen/type_p_alpha_dsp.c:20988` | `#define P1_PHASE_MAP_YQ(pm, q, m, y) do { \ uint32_t yq = (q); \ if (yq > 4095u) yq = 4095u; \ uint32_t ysh = (yq & 3...` | The post-F segment map y(q). It does not depend on the F breakpoint. |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21000` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21014` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21028` | `#define P1_PHASE_TABLE(pm, m) do { } while (0)` |  |
+| `P1_PM_NX` | macro | `engine/gen/type_p_alpha_dsp.c:21609` | `#define P1_PM_NX 0u /* 33 x uint32: natural input boundaries 0..4096 */` | The pool starts at 2,560 words per part. The optional direct-read table is appended per part, so P1_PM_WORDS is defined after the table mode below. |
+| `P1_PM_NSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:21610` | `#define P1_PM_NSLOPE 33u /* 32 x uint32: natural slopes, Q16 */` | #define P1_PM_NX 0u          /* 33 x uint32: natural input boundaries 0..4096 |
+| `P1_PM_NFLIP` | macro | `engine/gen/type_p_alpha_dsp.c:21611` | `#define P1_PM_NFLIP 65u /* 32 x uint32: natural segment orientation */` | #define P1_PM_NSLOPE 33u     /* 32 x uint32: natural slopes, Q16 |
+| `P1_PM_ORDER` | macro | `engine/gen/type_p_alpha_dsp.c:21612` | `#define P1_PM_ORDER 97u /* 32 x uint32: one-based y-span order */` | #define P1_PM_NFLIP 65u      /* 32 x uint32: natural segment orientation |
+| `P1_PM_PY0` | macro | `engine/gen/type_p_alpha_dsp.c:21613` | `#define P1_PM_PY0 129u /* 32 x uint32: composed y at the input boundary */` | #define P1_PM_ORDER 97u      /* 32 x uint32: one-based y-span order |
+| `P1_PM_PSLOPE` | macro | `engine/gen/type_p_alpha_dsp.c:21614` | `#define P1_PM_PSLOPE 161u /* 32 x uint32: composed slope, Q16 */` | #define P1_PM_PY0 129u       /* 32 x uint32: composed y at the input boundary |
+| `P1_PM_SEG` | macro | `engine/gen/type_p_alpha_dsp.c:21615` | `#define P1_PM_SEG 193u /* 1024 x uint32: 4 packed segment indices per word */` | #define P1_PM_PSLOPE 161u    /* 32 x uint32: composed slope, Q16 |
+| `P1_PM_F` | macro | `engine/gen/type_p_alpha_dsp.c:21616` | `#define P1_PM_F 1217u /* 1024 x uint32: F in 10-bit units (0..1024) */` | #define P1_PM_SEG 193u       /* 1024 x uint32: 4 packed segment indices per word |
+| `P1_PM_LASTB` | macro | `engine/gen/type_p_alpha_dsp.c:21617` | `#define P1_PM_LASTB 2241u` | #define P1_PM_F 1217u        /* 1024 x uint32: F in 10-bit units (0..1024) |
+| `P1_PM_SEED` | macro | `engine/gen/type_p_alpha_dsp.c:21618` | `#define P1_PM_SEED 2242u` |  |
+| `P1_PM_SEEDED` | macro | `engine/gen/type_p_alpha_dsp.c:21619` | `#define P1_PM_SEEDED 2243u` |  |
+| `P1_PM_BP` | macro | `engine/gen/type_p_alpha_dsp.c:21620` | `#define P1_PM_BP 2244u` |  |
+| `P1_PM_LASTSEGS` | macro | `engine/gen/type_p_alpha_dsp.c:21621` | `#define P1_PM_LASTSEGS 2245u` |  |
+| `P1_PM_DACC` | macro | `engine/gen/type_p_alpha_dsp.c:21622` | `#define P1_PM_DACC 2246u` |  |
+| `P1_PM_FACC` | macro | `engine/gen/type_p_alpha_dsp.c:21623` | `#define P1_PM_FACC 2247u` |  |
+| `P1_PM_RACC` | macro | `engine/gen/type_p_alpha_dsp.c:21624` | `#define P1_PM_RACC 2248u` |  |
+| `P1_PM_NY` | macro | `engine/gen/type_p_alpha_dsp.c:21625` | `#define P1_PM_NY 2249u /* 33 x uint32: snapped y boundaries 0..4096 */` |  |
+| `P1_PM_MASK` | macro | `engine/gen/type_p_alpha_dsp.c:21626` | `#define P1_PM_MASK 2282u /* 128 x uint32: 4096 protected-point bits */` | #define P1_PM_NY 2249u       /* 33 x uint32: snapped y boundaries 0..4096 |
+| `P1_PM_MASKID` | macro | `engine/gen/type_p_alpha_dsp.c:21627` | `#define P1_PM_MASKID 2410u` | #define P1_PM_MASK 2282u     /* 128 x uint32: 4096 protected-point bits |
+| `P1_PM_LOCK` | macro | `engine/gen/type_p_alpha_dsp.c:21628` | `#define P1_PM_LOCK 2411u /* bit j = y span j is locked */` |  |
+| `P1_PM_ACTIVE` | macro | `engine/gen/type_p_alpha_dsp.c:21629` | `#define P1_PM_ACTIVE 2412u` | #define P1_PM_LOCK 2411u     /* bit j = y span j is locked |
+| `P1_PM_LASTWAVE` | macro | `engine/gen/type_p_alpha_dsp.c:21630` | `#define P1_PM_LASTWAVE 2413u` |  |
+| `P1_PM_LASTON` | macro | `engine/gen/type_p_alpha_dsp.c:21631` | `#define P1_PM_LASTON 2414u` |  |
+| `P1_PM_LASTRANDOM` | macro | `engine/gen/type_p_alpha_dsp.c:21632` | `#define P1_PM_LASTRANDOM 2415u` |  |
+| `P1_PHASE_READ` | macro | `engine/gen/type_p_alpha_dsp.c:21638` | `#define P1_PHASE_READ 0` |  |
+| `P1_PM_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21640` | `#define P1_PM_TABLE 2560u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21642` | `#define P1_PM_TABLE_N 4096u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21643` | `#define P1_PM_TABLE_STEP 1u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21644` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21646` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21647` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21648` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21650` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21651` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21652` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21654` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21655` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21656` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21658` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21659` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21660` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21662` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21663` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21664` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21666` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21667` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21668` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21670` | `#define P1_PM_TABLE_N 256u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21671` | `#define P1_PM_TABLE_STEP 16u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21672` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21674` | `#define P1_PM_TABLE_N 512u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21675` | `#define P1_PM_TABLE_STEP 8u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21676` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21678` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21679` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21680` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21682` | `#define P1_PM_TABLE_N 1024u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21683` | `#define P1_PM_TABLE_STEP 4u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21684` | `#define P1_PM_TABLE_EXTRA 1u` |  |
+| `P1_PM_TABLE_N` | macro | `engine/gen/type_p_alpha_dsp.c:21686` | `#define P1_PM_TABLE_N 0u` |  |
+| `P1_PM_TABLE_STEP` | macro | `engine/gen/type_p_alpha_dsp.c:21687` | `#define P1_PM_TABLE_STEP 1u` |  |
+| `P1_PM_TABLE_EXTRA` | macro | `engine/gen/type_p_alpha_dsp.c:21688` | `#define P1_PM_TABLE_EXTRA 0u` |  |
+| `P1_PM_TABLE_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:21691` | `#define P1_PM_TABLE_WORDS (((P1_PM_TABLE_N + P1_PM_TABLE_EXTRA) + 1u) / 2u)` |  |
+| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:21692` | `#define P1_PM_WORDS (P1_PM_TABLE + P1_PM_TABLE_WORDS)` |  |
+| `P1_PM_WORDS` | macro | `engine/gen/type_p_alpha_dsp.c:21694` | `#define P1_PM_WORDS 2560u` |  |
+| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:21697` | `#define P1_PM_TABLE_Q 1` |  |
+| `P1_PM_TABLE_Q` | macro | `engine/gen/type_p_alpha_dsp.c:21699` | `#define P1_PM_TABLE_Q 0` |  |
+| `P1_PM_SAMPLE` | macro | `engine/gen/type_p_alpha_dsp.c:21706` | `#define P1_PM_SAMPLE(wave, bank, part, q, ab) \ (((wave) >= 14u) \ ? (int32_t)((const int16_t *)(bank))[ \ ((ab) ? P1...` |  |
+| `P1_PM_SET` | macro | `engine/gen/type_p_alpha_dsp.c:21715` | `#define P1_PM_SET(m, i) ((m)[(i) >> 5] \|= 1u << ((i) & 31u))` |  |
+| `P1_PM_GET` | macro | `engine/gen/type_p_alpha_dsp.c:21716` | `#define P1_PM_GET(m, i) (((m)[(i) >> 5] >> ((i) & 31u)) & 1u)` |  |
+| `P1_PM_MASK_BUILD` | macro | `engine/gen/type_p_alpha_dsp.c:21724` | `#define P1_PM_MASK_BUILD(dst, wave, bank, part, ab) do { \ for (uint32_t z = 0u; z < 128u; z++) (dst)[z] = 0u; \ int3...` |  |
+| `P1_PHASE_MAP_LAYOUT` | macro | `engine/gen/type_p_alpha_dsp.c:21812` | `#define P1_PHASE_MAP_LAYOUT(pm, m) do { \ uint32_t pos = 0u; \ for (uint32_t k = 0u; k < (m); k++) { \ uint32_t j = (...` |  |
+| `P1_PHASE_MAP_F` | macro | `engine/gen/type_p_alpha_dsp.c:21843` | `#define P1_PHASE_MAP_F(pm, xb) do { \ uint32_t xb12 = (uint32_t)(((xb) * 4096u + 500u) / 1000u); \ if (xb12 < 1u) xb1...` |  |
+| `P1_PHASE_MAP_NEXT` | macro | `engine/gen/type_p_alpha_dsp.c:21859` | `#define P1_PHASE_MAP_NEXT(pm) \ ((pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] << 13, \ (pm)[P1_PM_SEED] ^= (pm)[P1_PM_SEED] >...` |  |
+| `P1_PHASE_MAP_Y` | macro | `engine/gen/type_p_alpha_dsp.c:21865` | `#define P1_PHASE_MAP_Y(pm, x, m, y) do { \ uint32_t yx = (x); \ uint32_t yq = (pm)[P1_PM_F + (yx >> 2)] << 2; \ if (y...` |  |
+| `P1_PHASE_MAP_YQ` | macro | `engine/gen/type_p_alpha_dsp.c:21878` | `#define P1_PHASE_MAP_YQ(pm, q, m, y) do { \ uint32_t yq = (q); \ if (yq > 4095u) yq = 4095u; \ uint32_t ysh = (yq & 3...` | The post-F segment map y(q). It does not depend on the F breakpoint. |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21890` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21904` | `#define P1_PHASE_TABLE(pm, m) do { \ uint16_t *pt = (uint16_t *)(void *)((pm) + P1_PM_TABLE); \ for (uint32_t ti = 0u...` |  |
+| `P1_PHASE_TABLE` | macro | `engine/gen/type_p_alpha_dsp.c:21918` | `#define P1_PHASE_TABLE(pm, m) do { } while (0)` |  |
 | `p1_wave_harmonics` | global | `engine/gen/wave_harmonics.h:10` | `static const uint8_t p1_wave_harmonics[14][16] = { { 99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, { 99, 0, 20, 0...` |  |
 | `p1_wave` | global | `engine/gen/wavetable.h:15` | `static const int16_t p1_wave[47104] = { 0, 201, 402, 603, 804, 1005, 1206, 1407, 1608, 1809, 2009, 2210, 2411, 2611, ...` |  |
 | `p1_wave_base` | global | `engine/gen/wavetable.h:2962` | `static const uint8_t p1_wave_base[14] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 19, 28, 37, }` |  |

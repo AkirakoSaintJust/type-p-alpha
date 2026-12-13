@@ -626,6 +626,7 @@ typedef struct type_p_alpha_state {
     uint32_t voice_age[NVOICE];
     int32_t voice_velocity[NVOICE];
     uint32_t voice_delay[NVOICE];
+    uint32_t voice_rel[NVOICE];
     uint32_t voice_inc[NVOICE];
     uint32_t voice_target_inc[NVOICE];
     int32_t voice_detune[NVOICE];
@@ -1991,7 +1992,6 @@ typedef struct type_p_alpha_state {
     int16_t op4_phase_map[18432];
     int16_t op4_phase_lfo_pool[10880];
     int16_t op4_phase_env_pool[10880];
-    uint16_t voice_rel[NVOICE];
     uint8_t voice_gate[NVOICE];
     uint8_t voice_note[NVOICE];
     uint8_t voice_trig[NVOICE];

@@ -325,6 +325,47 @@ int main()
         check(resetPeak == 0, "a reset returns the output to exact silence");
     }
 
+    {
+        /* A slow release must play out instead of being cut off by the release
+         * tail. Rate 0 is the slowest; the old fixed 5.9 s tail stopped it while
+         * it was still at about half amplitude. */
+        char name[64];
+        set_param(engine, "release.p0", 0);
+        for (int op = 2; op <= 4; ++op) {
+            std::snprintf(name, sizeof name, "op%d.eg.rel.p0", op);
+            set_param(engine, name, 0);
+        }
+        engine.reset();
+        engine.noteOn(60, 100);
+        std::vector<int32_t> out(2u * 256u, 0);
+        for (int b = 0; b < 64; ++b)
+            engine.render(out.data(), 256);
+        engine.noteOff(60);
+        const int blocks = (25 * 96000) / 256;
+        const int oneSecond = 96000 / 256;
+        int32_t latePeak = 0;
+        int32_t finalPeak = 0;
+        for (int b = 0; b < blocks; ++b) {
+            engine.render(out.data(), 256);
+            if (b >= 7 * oneSecond && b < 8 * oneSecond) {
+                for (int32_t value : out)
+                    latePeak = std::max(latePeak, std::abs(value));
+            }
+            if (b >= blocks - oneSecond) {
+                for (int32_t value : out)
+                    finalPeak = std::max(finalPeak, std::abs(value));
+            }
+        }
+        int held = 0;
+        for (int v = 0; v < kVoices; ++v) {
+            const auto* state = engine.state();
+            if (state->voice_gate[v] || state->voice_rel[v] != 0)
+                ++held;
+        }
+        check(latePeak > 0 && finalPeak == 0 && held == 0,
+              "a slow release plays out and is reaped when silent");
+    }
+
     std::printf("voices: %s\n", failures ? "FAILED" : "passed");
     return failures ? 1 : 0;
 }

@@ -627,6 +627,7 @@ typedef struct type_p_alpha_state {
     uint32_t voice_age[NVOICE];
     int32_t voice_velocity[NVOICE];
     uint32_t voice_delay[NVOICE];
+    uint32_t voice_rel[NVOICE];
     uint32_t voice_inc[NVOICE];
     uint32_t voice_target_inc[NVOICE];
     int32_t voice_detune[NVOICE];
@@ -1992,7 +1993,6 @@ typedef struct type_p_alpha_state {
     int16_t op4_phase_map[18432];
     int16_t op4_phase_lfo_pool[10880];
     int16_t op4_phase_env_pool[10880];
-    uint16_t voice_rel[NVOICE];
     uint8_t voice_gate[NVOICE];
     uint8_t voice_note[NVOICE];
     uint8_t voice_trig[NVOICE];
@@ -7442,6 +7442,7 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define voice_age (S->voice_age)
 #define voice_velocity (S->voice_velocity)
 #define voice_delay (S->voice_delay)
+#define voice_rel (S->voice_rel)
 #define voice_inc (S->voice_inc)
 #define voice_target_inc (S->voice_target_inc)
 #define voice_detune (S->voice_detune)
@@ -8807,7 +8808,6 @@ P1_DSP_API void type_p_alpha_dsp_state_init(type_p_alpha_state *s) {
 #define op4_phase_map (S->op4_phase_map)
 #define op4_phase_lfo_pool (S->op4_phase_lfo_pool)
 #define op4_phase_env_pool (S->op4_phase_env_pool)
-#define voice_rel (S->voice_rel)
 #define voice_gate (S->voice_gate)
 #define voice_note (S->voice_note)
 #define voice_trig (S->voice_trig)
@@ -9659,7 +9659,13 @@ static void type_p_alpha_render_voice_vector(int32_t *bus, int32_t *bus_r,
 
 P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, int32_t (*taps)[DSP_TAP_FRAMES], uint32_t v0, uint32_t v1, uint32_t b, uint32_t frames) {
     for (uint32_t v = v0; v < v1; v++) {
-        if (!voice_gate[v] && voice_rel[v] > 0u) voice_rel[v]--;
+        if (voice_gate[v] || voice_rel[v] == 0u) continue;
+        if (voice_pending[v] == 0u && voice_fade[v] == 0u &&
+            op1_eg_level[v] == 0 && op2_eg_level[v] == 0 &&
+            op3_eg_level[v] == 0 && op4_eg_level[v] == 0)
+            voice_rel[v] = 0u;
+        else
+            voice_rel[v]--;
     }
     for (uint32_t v = v0; v < v1; v++) {
         if (!voice_gate[v] && !voice_rel[v]) continue;
@@ -22550,7 +22556,7 @@ P1_DSP_API void type_p_alpha_dsp_note_on_ch_s(type_p_alpha_state *state, uint32_
                 } else {
                     for (uint32_t k = count; k < part_mono_count[p]; k++) {
                         uint32_t ov = part_mono_voice[p][k];
-                        voice_gate[ov] = 0; voice_rel[ov] = 8916u;
+                        voice_gate[ov] = 0; voice_rel[ov] = 90000u;
                     }
                 }
                 part_mono_count[p] = (uint8_t)count;
@@ -22662,7 +22668,7 @@ P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32
             if (active == 0xFFu) {
                 for (uint32_t k = 0; k < count; k++) {
                     uint32_t mv = part_mono_voice[p][k];
-                    voice_gate[mv] = 0; voice_rel[mv] = 8916u;
+                    voice_gate[mv] = 0; voice_rel[mv] = 90000u;
                 }
                 continue;
             }
@@ -22685,11 +22691,11 @@ P1_DSP_API void type_p_alpha_dsp_note_off_ch_s(type_p_alpha_state *state, uint32
             /* The note ended before its steal fade did: drop the
              * pending note and release the old voice. */
             voice_pending[v] = 0u; voice_fade[v] = 0u;
-            if (voice_gate[v]) { voice_gate[v] = 0; voice_rel[v] = 8916u; }
+            if (voice_gate[v]) { voice_gate[v] = 0; voice_rel[v] = 90000u; }
         }
     for (uint32_t v = 0; v < NVOICE; v++)
         if (voice_note[v] == note && part_match[voice_part[v]])
-            { voice_gate[v] = 0; voice_rel[v] = 8916u; voice_delay[v] = 0; }
+            { voice_gate[v] = 0; voice_rel[v] = 90000u; voice_delay[v] = 0; }
 }
 
 P1_DSP_API void type_p_alpha_dsp_note_off_s(type_p_alpha_state *state, uint32_t note) {

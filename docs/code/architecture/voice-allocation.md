@@ -33,11 +33,15 @@ uint8_t part_mono_voice[N_PART][8];
 uint8_t part_mono_count[N_PART];
 ```
 
-`voice_rel` is a `uint16_t` release counter. A released voice keeps rendering
-until the counter reaches zero. The note-off path sets it to 8,916 control
-blocks, about 5.9 s at the slowest release, and the voice block decrements it
-once per control block. The tail outlasts the longest envelope release, so the
-voice is never cut off while the envelope is still audible.
+`voice_rel` is a `uint32_t` release counter. A released voice keeps rendering
+until the counter reaches zero. The note-off path sets it to 90,000 control
+blocks, about 60 s, and the voice block decrements it once per control block.
+The counter is only a backstop: the voice block clears it as soon as the four
+amp envelopes are silent (exactly the condition the audio loop uses to skip a
+released voice), so an ordinary release is freed when it ends and is never cut
+short. The backstop covers the through-release loop modes, whose level keeps
+cycling; their scaled output is silent once the fade reaches zero, which the
+slowest rate needs about 44 s for.
 
 `voice_delay` is the part delay in samples. A part delay of one millisecond is
 96 samples at 96 kHz, so the note-on path stores `part_delay * 96`. A delayed
@@ -166,7 +170,7 @@ active = voice_mono_active(p, priority);
 ```
 
 If no held note remains, every stacked voice gets `gate = 0` and `release =
-8916`. If another note remains, the stack retunes to the new active note. Legato
+90000`. If another note remains, the stack retunes to the new active note. Legato
 decides whether the envelopes retrigger. Portamento decides whether the
 increment snaps.
 
@@ -176,7 +180,7 @@ The poly path is:
 for (v = 0; v < NVOICE; v++)
     if (voice_note[v] == note && part_match[voice_part[v]]) {
         voice_gate[v] = 0;
-        voice_rel[v] = 8916u;
+        voice_rel[v] = 90000u;
         voice_delay[v] = 0;
     }
 ```
@@ -190,7 +194,7 @@ is open, so a release tail does not keep the host's "quiet" check busy.
 
 `all_notes_off_ch` releases the voices on the matching parts. It sets gate 0,
 release 0 and delay 0, so the voices stop immediately rather than running the
-8,916-block tail. It clears the mono held table for the matching parts.
+release tail. It clears the mono held table for the matching parts.
 
 `all_notes_off` is the omni wrapper. `releaseResources` calls it when the host
 releases the processor.

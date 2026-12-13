@@ -620,6 +620,7 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `voice_age` | `uint32_t voice_age[NVOICE];` |
 | `voice_velocity` | `int32_t voice_velocity[NVOICE];` |
 | `voice_delay` | `uint32_t voice_delay[NVOICE];` |
+| `voice_rel` | `uint32_t voice_rel[NVOICE];` |
 | `voice_inc` | `uint32_t voice_inc[NVOICE];` |
 | `voice_target_inc` | `uint32_t voice_target_inc[NVOICE];` |
 | `voice_detune` | `int32_t voice_detune[NVOICE];` |
@@ -1982,7 +1983,6 @@ operator blocks repeat the same field pattern for `op1_` to `op4_`.
 | `op4_phase_map` | `int16_t op4_phase_map[18432];` |
 | `op4_phase_lfo_pool` | `int16_t op4_phase_lfo_pool[10880];` |
 | `op4_phase_env_pool` | `int16_t op4_phase_env_pool[10880];` |
-| `voice_rel` | `uint16_t voice_rel[NVOICE];` |
 | `voice_gate` | `uint8_t voice_gate[NVOICE];` |
 | `voice_note` | `uint8_t voice_note[NVOICE];` |
 | `voice_trig` | `uint8_t voice_trig[NVOICE];` |
