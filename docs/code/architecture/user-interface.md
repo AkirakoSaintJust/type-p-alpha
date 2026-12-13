@@ -246,8 +246,12 @@ ringmod card is described below.
 `OperatorsPage` has four `OpColumn`s. Each column has the oscillator card, the
 amplitude envelope card and the feedback envelope card. The oscillator card has
 ratio or frequency, detune, level, feedback, the fixed toggle and the wave
-select. The fixed toggle sits at the bottom left and the wave select sits to its
-right. In fixed mode the ratio knob becomes the frequency knob (0 Hz, then
+select. The detune reaches ±12 st and is shown as semitones and cents
+(`+3.50 st`): the knob is fine by default (about 1.1 cents per pixel), Shift at
+drag start is the coarse move, the wheel is one cent per notch, and a soft
+detent snaps to whole semitones during a drag while typed entry and the arrows
+stay exact. The fixed toggle sits at the bottom left and the wave select sits to
+its right. In fixed mode the ratio knob becomes the frequency knob (0 Hz, then
 logarithmic to 20 kHz) and detune dims. The compact oscillator strip on the
 phase and op LFO pages follows the same mode: the wave select has no caption and
 the fixed toggle sits directly underneath it. The envelope cards draw the

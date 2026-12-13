@@ -1511,116 +1511,117 @@ paths in depth.
 | `volumeText` |  | `plugin/ui/Widgets.cpp:106` | `juce::String volumeText(int position)` | The master volume fader position as dB text, and back. The law is in VolumeLaw.h, which the processor and the header slider share. |
 | `volumePositionFromText` |  | `plugin/ui/Widgets.cpp:115` | `int volumePositionFromText(const juce::String& text)` | Returns the volume position from text value. |
 | `formatParamValue` |  | `plugin/ui/Widgets.cpp:130` | `juce::String formatParamValue(const P1ParamSpec& spec, double value)` | Formats the param value. |
-| `formatParamValuePlain` |  | `plugin/ui/Widgets.cpp:244` | `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)` | The same value without its unit, for the effective value beside a stored one. |
-| `parseParamValue` |  | `plugin/ui/Widgets.cpp:259` | `double parseParamValue(const P1ParamSpec& spec, const juce::String& text)` | Parses the param value. |
-| `ParamValueLabel` |  | `plugin/ui/Widgets.cpp:373` | `ParamValueLabel::ParamValueLabel() : storedColour_(juce::Colours::white), effectiveColour_(juce::Colours::white)` | Returns the param value label value. |
-| `setStoredColour` |  | `plugin/ui/Widgets.cpp:378` | `void ParamValueLabel::setStoredColour(juce::Colour colour)` | Writes the stored colour. |
-| `setEffectiveText` |  | `plugin/ui/Widgets.cpp:387` | `void ParamValueLabel::setEffectiveText(const juce::String& text, juce::Colour colour)` | Writes the effective text. |
-| `paint` |  | `plugin/ui/Widgets.cpp:397` | `void ParamValueLabel::paint(juce::Graphics& g)` | Draws the component. |
-| `ParamKnob` |  | `plugin/ui/Widgets.cpp:437` | `ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label, float dialSize, float labelSize) : state_(state), paramID_(std::move(paramID)), dialSize_(dialSize),...` | Returns the param knob value. |
-| `~ParamKnob` |  | `plugin/ui/Widgets.cpp:505` | `ParamKnob::~ParamKnob()` | Destroys the object. |
-| `mouseWheelMove` |  | `plugin/ui/Widgets.cpp:510` | `void ParamKnob::KnobSlider::mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel)` | Handles a mouse interaction. |
-| `setParamID` |  | `plugin/ui/Widgets.cpp:544` | `void ParamKnob::setParamID(const juce::String& paramID)` | Writes the param id. |
-| `setMacroFeedback` |  | `plugin/ui/Widgets.cpp:562` | `void ParamKnob::setMacroFeedback(bool targeted, bool hasEffective, double effective)` | Writes the macro feedback. |
-| `setModArc` |  | `plugin/ui/Widgets.cpp:574` | `void ParamKnob::setModArc(double fraction)` | Writes the mod arc. |
-| `resized` |  | `plugin/ui/Widgets.cpp:585` | `void ParamKnob::resized()` | Lays out the child components. |
-| `paint` |  | `plugin/ui/Widgets.cpp:598` | `void ParamKnob::paint(juce::Graphics&)` | Draws the component. |
-| `updateValueText` |  | `plugin/ui/Widgets.cpp:600` | `void ParamKnob::updateValueText()` | Updates the value text. |
-| `setValueFormatter` |  | `plugin/ui/Widgets.cpp:617` | `void ParamKnob::setValueFormatter(std::function<juce::String(double)> formatter)` | Optional per-card value text for parameters whose unit depends on another control, such as a frequency envelope level that reads as a ratio or Hz. |
-| `refreshValueDisplay` |  | `plugin/ui/Widgets.cpp:623` | `void ParamKnob::refreshValueDisplay()` | Refreshes the value display display. |
-| `isRatio` |  | `plugin/ui/Widgets.cpp:636` | `bool ParamKnob::isRatio() const` | Tests whether the the ratio. |
-| `snapValue` |  | `plugin/ui/Widgets.cpp:641` | `void ParamKnob::snapValue()` | Returns the snap value value. |
-| `stepRatio` |  | `plugin/ui/Widgets.cpp:653` | `bool ParamKnob::stepRatio(const juce::KeyPress& key)` | Tests the step ratio condition. |
-| `commitValue` |  | `plugin/ui/Widgets.cpp:671` | `void ParamKnob::commitValue()` | Returns the commit value value. |
-| `P1Button` |  | `plugin/ui/Widgets.cpp:695` | `P1Button::P1Button(const juce::String& label, bool mini) : juce::Button(label)` | Returns the p 1 button value. |
-| `paintButton` |  | `plugin/ui/Widgets.cpp:703` | `void P1Button::paintButton(juce::Graphics& g, bool highlighted, bool down)` | Draws the button in its normal, highlighted and down states. |
-| `P1MuteTile` |  | `plugin/ui/Widgets.cpp:719` | `P1MuteTile::P1MuteTile(const juce::String& label, bool muted, std::function<void(bool)> onToggle) : juce::Button(label)` | Returns the p 1 mute tile value. |
-| `paintButton` |  | `plugin/ui/Widgets.cpp:734` | `void P1MuteTile::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
-| `P1Toggle` |  | `plugin/ui/Widgets.cpp:750` | `P1Toggle::P1Toggle(APVTS& state, const juce::String& paramID, const juce::String& label, bool showState) : juce::Button(label), label_(label), showState_(showState)` | Returns the p 1 toggle value. |
-| `paintButton` |  | `plugin/ui/Widgets.cpp:760` | `void P1Toggle::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
-| `ParamChoice` |  | `plugin/ui/Widgets.cpp:785` | `ParamChoice::ParamChoice(APVTS& state, const juce::String& paramID, juce::StringArray items)` | Returns the param choice value. |
-| `resized` |  | `plugin/ui/Widgets.cpp:805` | `void ParamChoice::resized()` | Lays out the child components. |
-| `updateFromNormalized` |  | `plugin/ui/Widgets.cpp:810` | `void ParamChoice::updateFromNormalized(float normalized)` | Updates the from normalized. |
-| `Tab` |  | `plugin/ui/Widgets.cpp:819` | `P1TabBar::Tab::Tab(const juce::String& label, int index, P1TabBar& owner) : juce::Button(label), index_(index), owner_(owner)` | Returns the tab value. |
-| `paintButton` |  | `plugin/ui/Widgets.cpp:828` | `void P1TabBar::Tab::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
-| `P1TabBar` |  | `plugin/ui/Widgets.cpp:856` | `P1TabBar::P1TabBar() = default` | Returns the p 1 tab bar value. |
-| `setLabels` |  | `plugin/ui/Widgets.cpp:858` | `void P1TabBar::setLabels(const juce::StringArray& labels)` | Writes the labels. |
-| `setCompact` |  | `plugin/ui/Widgets.cpp:874` | `void P1TabBar::setCompact(bool compact)` | Sets the compact flag. |
-| `setActive` |  | `plugin/ui/Widgets.cpp:883` | `void P1TabBar::setActive(int index)` | Sets the active flag. |
-| `resized` |  | `plugin/ui/Widgets.cpp:896` | `void P1TabBar::resized()` | Lays out the child components. |
-| `paint` |  | `plugin/ui/Widgets.cpp:942` | `void P1TabBar::paint(juce::Graphics& g)` | Draws the component. |
-| `P1Scope` |  | `plugin/ui/Widgets.cpp:949` | `P1Scope::P1Scope()` | Returns the p 1 scope value. |
-| `setSamples` |  | `plugin/ui/Widgets.cpp:954` | `void P1Scope::setSamples(const float* samples, int count)` | Writes the samples. |
-| `paint` |  | `plugin/ui/Widgets.cpp:964` | `void P1Scope::paint(juce::Graphics& g)` | Draws the component. |
-| `P1Spectro` |  | `plugin/ui/Widgets.cpp:999` | `P1Spectro::P1Spectro()` | The hover readout needs mouse moves; clicks do nothing. |
-| `rebuildBars` |  | `plugin/ui/Widgets.cpp:1021` | `void P1Spectro::rebuildBars()` | A logarithmic frequency axis gives the low end more bars and reaches * 20 kHz at the right edge. |
-| `setSampleRate` |  | `plugin/ui/Widgets.cpp:1049` | `void P1Spectro::setSampleRate(double sampleRate)` | The operator and part taps run at 96 kHz; the header output spectro overrides this with the host rate. |
-| `setSamples` |  | `plugin/ui/Widgets.cpp:1058` | `void P1Spectro::setSamples(const float* samples, int count)` | Writes the samples. |
-| `appendSamples` |  | `plugin/ui/Widgets.cpp:1068` | `void P1Spectro::appendSamples(const float* samples, int count)` | Append the newest audio to the rolling window. The FFT always sees a full window, which removes the frame-to-frame zero-padding flicker at low frequencies. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1082` | `void P1Spectro::paint(juce::Graphics& g)` | Draws the component. |
-| `updateHover` |  | `plugin/ui/Widgets.cpp:1167` | `void P1Spectro::updateHover(int x)` | Updates the hover. |
-| `mouseMove` |  | `plugin/ui/Widgets.cpp:1183` | `void P1Spectro::mouseMove(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `mouseExit` |  | `plugin/ui/Widgets.cpp:1188` | `void P1Spectro::mouseExit(const juce::MouseEvent&)` | Handles a mouse interaction. |
-| `P1SpectralBars` |  | `plugin/ui/Widgets.cpp:1196` | `P1SpectralBars::P1SpectralBars(APVTS& state, juce::StringArray parameterIDs, juce::Colour barColour) : state_(state), parameterIDs_(std::move(parameterIDs)), colour_(barColour)` | Returns the p 1 spectral bars value. |
-| `levelAt` |  | `plugin/ui/Widgets.cpp:1203` | `double P1SpectralBars::levelAt(int index) const` | Returns the level at value. |
-| `levels` |  | `plugin/ui/Widgets.cpp:1212` | `std::vector<double> P1SpectralBars::levels() const` | Returns the levels value. |
-| `setFirstHarmonic` |  | `plugin/ui/Widgets.cpp:1221` | `void P1SpectralBars::setFirstHarmonic(int first)` | Writes the first harmonic. |
-| `setEditWindow` |  | `plugin/ui/Widgets.cpp:1229` | `void P1SpectralBars::setEditWindow(int first, int last)` | The selection window in absolute harmonics, and the live/dead test that composes with it. Freehand editing only writes a bar both allow. |
-| `setEditTest` |  | `plugin/ui/Widgets.cpp:1236` | `void P1SpectralBars::setEditTest(std::function<bool(int, double)> test)` | Writes the edit test. |
-| `inWindow` |  | `plugin/ui/Widgets.cpp:1241` | `bool P1SpectralBars::inWindow(int harmonic) const` | Tests the in window condition. |
-| `setGroupTest` |  | `plugin/ui/Widgets.cpp:1246` | `void P1SpectralBars::setGroupTest(std::function<bool(int)> test)` | Writes the group test. |
-| `setLevel` |  | `plugin/ui/Widgets.cpp:1252` | `void P1SpectralBars::setLevel(int index, double value)` | Writes the level. |
-| `setLevels` |  | `plugin/ui/Widgets.cpp:1261` | `void P1SpectralBars::setLevels(const std::vector<double>& levels)` | Writes the levels. |
-| `setFromMouse` |  | `plugin/ui/Widgets.cpp:1270` | `void P1SpectralBars::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
-| `mouseDown` |  | `plugin/ui/Widgets.cpp:1296` | `void P1SpectralBars::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `mouseDrag` |  | `plugin/ui/Widgets.cpp:1303` | `void P1SpectralBars::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1310` | `void P1SpectralBars::paint(juce::Graphics& g)` | Draws the component. |
-| `P1SpectrumDisplay` |  | `plugin/ui/Widgets.cpp:1380` | `P1SpectrumDisplay::P1SpectrumDisplay(APVTS& state, juce::StringArray aIDs, juce::StringArray bIDs, juce::String morphID, juce::String rangeAID, juce::String rangeBID, juce::Colo...` | Returns the p 1 spectrum display value. |
-| `tick` |  | `plugin/ui/Widgets.cpp:1399` | `void P1SpectrumDisplay::tick()` | Refreshes the live display state. |
-| `levelAt` |  | `plugin/ui/Widgets.cpp:1432` | `double P1SpectrumDisplay::levelAt(const juce::StringArray& ids, int index) const` | Returns the level at value. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1441` | `void P1SpectrumDisplay::paint(juce::Graphics& g)` | Draws the component. |
-| `P1Envelope` |  | `plugin/ui/Widgets.cpp:1614` | `P1Envelope::P1Envelope(APVTS& state, juce::StringArray rateIDs, juce::StringArray levelIDs, juce::Colour curveColour, double levelMin, double levelMax, bool zeroLine, EnvelopeSh...` | Returns the p 1 envelope value. |
-| `tick` |  | `plugin/ui/Widgets.cpp:1634` | `void P1Envelope::tick()` | Refreshes the live display state. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1670` | `void P1Envelope::paint(juce::Graphics& g)` | Draws the component. |
-| `P1Wave` |  | `plugin/ui/Widgets.cpp:1946` | `P1Wave::P1Wave(APVTS& state, juce::String waveID, juce::Colour curveColour) : state_(state), waveID_(std::move(waveID)), colour_(curveColour)` | Returns the p 1 wave value. |
-| `tick` |  | `plugin/ui/Widgets.cpp:1952` | `void P1Wave::tick()` | Refreshes the live display state. |
-| `paint` |  | `plugin/ui/Widgets.cpp:1969` | `void P1Wave::paint(juce::Graphics& g)` | Draws the component. |
-| `P1LevelSlider` |  | `plugin/ui/Widgets.cpp:2006` | `P1LevelSlider::P1LevelSlider(APVTS& state, const juce::String& paramID, juce::String caption, bool bipolar) : state_(state), paramID_(paramID), caption_(std::move(caption)), bip...` | Returns the p 1 level slider value. |
-| `setMacroFeedback` |  | `plugin/ui/Widgets.cpp:2028` | `void P1LevelSlider::setMacroFeedback(bool targeted, bool hasEffective, double effective)` | Writes the macro feedback. |
-| `resized` |  | `plugin/ui/Widgets.cpp:2040` | `void P1LevelSlider::resized()` | Lays out the child components. |
-| `paint` |  | `plugin/ui/Widgets.cpp:2045` | `void P1LevelSlider::paint(juce::Graphics& g)` | Draws the component. |
-| `mouseDown` |  | `plugin/ui/Widgets.cpp:2112` | `void P1LevelSlider::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `mouseDrag` |  | `plugin/ui/Widgets.cpp:2117` | `void P1LevelSlider::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `setFromMouse` |  | `plugin/ui/Widgets.cpp:2122` | `void P1LevelSlider::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
-| `P1VolumeSlider` |  | `plugin/ui/Widgets.cpp:2135` | `P1VolumeSlider::P1VolumeSlider(APVTS& state, const juce::String& paramID) : state_(state), paramID_(paramID)` | Returns the p 1 volume slider value. |
-| `resized` |  | `plugin/ui/Widgets.cpp:2151` | `void P1VolumeSlider::resized()` | Lays out the child components. |
-| `paint` |  | `plugin/ui/Widgets.cpp:2156` | `void P1VolumeSlider::paint(juce::Graphics& g)` | Draws the component. |
-| `mouseDown` |  | `plugin/ui/Widgets.cpp:2187` | `void P1VolumeSlider::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `mouseDrag` |  | `plugin/ui/Widgets.cpp:2192` | `void P1VolumeSlider::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `setFromMouse` |  | `plugin/ui/Widgets.cpp:2197` | `void P1VolumeSlider::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
-| `P1Card` |  | `plugin/ui/Widgets.cpp:2209` | `P1Card::P1Card(juce::String title, std::function<void()> onCopy, std::function<void()> onPaste) : title_(std::move(title))` | Returns the p 1 card value. |
-| `paint` |  | `plugin/ui/Widgets.cpp:2223` | `void P1Card::paint(juce::Graphics& g)` | Draws the component. |
-| `resized` |  | `plugin/ui/Widgets.cpp:2229` | `void P1Card::resized()` | Lays out the child components. |
-| `headerCopyBounds` |  | `plugin/ui/Widgets.cpp:2242` | `juce::Rectangle<int> P1Card::headerCopyBounds() const` | The copy/paste pair's bounds, so a card can place one more header action to their left. |
-| `setHeaderActionWidth` |  | `plugin/ui/Widgets.cpp:2247` | `void P1Card::setHeaderActionWidth(int width)` | Narrow the copy/paste pair to leave room for one more header action. |
-| `setHeaderTrailingWidth` |  | `plugin/ui/Widgets.cpp:2253` | `void P1Card::setHeaderTrailingWidth(int width)` | Writes the header trailing width. |
-| `headerTrailingBounds` |  | `plugin/ui/Widgets.cpp:2259` | `juce::Rectangle<int> P1Card::headerTrailingBounds() const` | Returns the header trailing bounds value. |
-| `contentArea` |  | `plugin/ui/Widgets.cpp:2265` | `juce::Rectangle<int> P1Card::contentArea() const` | Returns the content area value. |
-| `P1AlgorithmBlock` |  | `plugin/ui/Widgets.cpp:2270` | `P1AlgorithmBlock::P1AlgorithmBlock()` | Returns the p 1 algorithm block value. |
-| `setAlgorithm` |  | `plugin/ui/Widgets.cpp:2275` | `void P1AlgorithmBlock::setAlgorithm(int algorithm)` | Writes the algorithm. |
-| `setRingMask` |  | `plugin/ui/Widgets.cpp:2281` | `void P1AlgorithmBlock::setRingMask(uint8_t mask)` | Writes the ring mask. |
-| `setDirectMask` |  | `plugin/ui/Widgets.cpp:2289` | `void P1AlgorithmBlock::setDirectMask(uint8_t mask)` | Writes the direct mask. |
-| `paint` |  | `plugin/ui/Widgets.cpp:2297` | `void P1AlgorithmBlock::paint(juce::Graphics& g)` | Draws the component. |
-| `mouseUp` |  | `plugin/ui/Widgets.cpp:2318` | `void P1AlgorithmBlock::mouseUp(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `mouseEnter` |  | `plugin/ui/Widgets.cpp:2324` | `void P1AlgorithmBlock::mouseEnter(const juce::MouseEvent&)` | Handles a mouse interaction. |
-| `mouseExit` |  | `plugin/ui/Widgets.cpp:2330` | `void P1AlgorithmBlock::mouseExit(const juce::MouseEvent&)` | Handles a mouse interaction. |
-| `mouseWheelMove` |  | `plugin/ui/Widgets.cpp:2336` | `void P1AlgorithmBlock::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& wheel)` | Handles a mouse interaction. |
-| `P1Dialog` |  | `plugin/ui/Widgets.cpp:2343` | `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, juce::StringArray buttons, std::function<void(int)> onButton, std::function<...` | Returns the p 1 dialog value. |
-| `P1Dialog` |  | `plugin/ui/Widgets.cpp:2376` | `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, std::unique_ptr<juce::Component> footer, int footerHeight, std::function<voi...` | Returns the p 1 dialog value. |
-| `paint` |  | `plugin/ui/Widgets.cpp:2396` | `void P1Dialog::paint(juce::Graphics& g)` | Draws the component. |
-| `resized` |  | `plugin/ui/Widgets.cpp:2415` | `void P1Dialog::resized()` | Lays out the child components. |
-| `mouseUp` |  | `plugin/ui/Widgets.cpp:2467` | `void P1Dialog::mouseUp(const juce::MouseEvent& event)` | Handles a mouse interaction. |
-| `drawAlgorithmGraph` |  | `plugin/ui/Widgets.cpp:2479` | `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)` | Draws the algorithm graph. |
+| `formatParamValuePlain` |  | `plugin/ui/Widgets.cpp:248` | `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)` | The same value without its unit, for the effective value beside a stored one. |
+| `parseParamValue` |  | `plugin/ui/Widgets.cpp:263` | `double parseParamValue(const P1ParamSpec& spec, const juce::String& text)` | Parses the param value. |
+| `ParamValueLabel` |  | `plugin/ui/Widgets.cpp:380` | `ParamValueLabel::ParamValueLabel() : storedColour_(juce::Colours::white), effectiveColour_(juce::Colours::white)` | Returns the param value label value. |
+| `setStoredColour` |  | `plugin/ui/Widgets.cpp:385` | `void ParamValueLabel::setStoredColour(juce::Colour colour)` | Writes the stored colour. |
+| `setEffectiveText` |  | `plugin/ui/Widgets.cpp:394` | `void ParamValueLabel::setEffectiveText(const juce::String& text, juce::Colour colour)` | Writes the effective text. |
+| `paint` |  | `plugin/ui/Widgets.cpp:404` | `void ParamValueLabel::paint(juce::Graphics& g)` | Draws the component. |
+| `ParamKnob` |  | `plugin/ui/Widgets.cpp:444` | `ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label, float dialSize, float labelSize) : state_(state), paramID_(std::move(paramID)), dialSize_(dialSize),...` | Returns the param knob value. |
+| `~ParamKnob` |  | `plugin/ui/Widgets.cpp:523` | `ParamKnob::~ParamKnob()` | Destroys the object. |
+| `mouseWheelMove` |  | `plugin/ui/Widgets.cpp:528` | `void ParamKnob::KnobSlider::mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel)` | Handles a mouse interaction. |
+| `setParamID` |  | `plugin/ui/Widgets.cpp:574` | `void ParamKnob::setParamID(const juce::String& paramID)` | Writes the param id. |
+| `setMacroFeedback` |  | `plugin/ui/Widgets.cpp:592` | `void ParamKnob::setMacroFeedback(bool targeted, bool hasEffective, double effective)` | Writes the macro feedback. |
+| `setModArc` |  | `plugin/ui/Widgets.cpp:604` | `void ParamKnob::setModArc(double fraction)` | Writes the mod arc. |
+| `resized` |  | `plugin/ui/Widgets.cpp:615` | `void ParamKnob::resized()` | Lays out the child components. |
+| `paint` |  | `plugin/ui/Widgets.cpp:628` | `void ParamKnob::paint(juce::Graphics&)` | Draws the component. |
+| `updateValueText` |  | `plugin/ui/Widgets.cpp:630` | `void ParamKnob::updateValueText()` | Updates the value text. |
+| `setValueFormatter` |  | `plugin/ui/Widgets.cpp:647` | `void ParamKnob::setValueFormatter(std::function<juce::String(double)> formatter)` | Optional per-card value text for parameters whose unit depends on another control, such as a frequency envelope level that reads as a ratio or Hz. |
+| `refreshValueDisplay` |  | `plugin/ui/Widgets.cpp:653` | `void ParamKnob::refreshValueDisplay()` | Refreshes the value display display. |
+| `isRatio` |  | `plugin/ui/Widgets.cpp:666` | `bool ParamKnob::isRatio() const` | Tests whether the the ratio. |
+| `snapValue` |  | `plugin/ui/Widgets.cpp:671` | `void ParamKnob::snapValue()` | Returns the snap value value. |
+| `stepValue` |  | `plugin/ui/Widgets.cpp:699` | `bool ParamKnob::stepValue(const juce::KeyPress& key)` | Tests the step value condition. |
+| `stepRatio` |  | `plugin/ui/Widgets.cpp:736` | `bool ParamKnob::stepRatio(const juce::KeyPress& key)` | Tests the step ratio condition. |
+| `commitValue` |  | `plugin/ui/Widgets.cpp:754` | `void ParamKnob::commitValue()` | Returns the commit value value. |
+| `P1Button` |  | `plugin/ui/Widgets.cpp:778` | `P1Button::P1Button(const juce::String& label, bool mini) : juce::Button(label)` | Returns the p 1 button value. |
+| `paintButton` |  | `plugin/ui/Widgets.cpp:786` | `void P1Button::paintButton(juce::Graphics& g, bool highlighted, bool down)` | Draws the button in its normal, highlighted and down states. |
+| `P1MuteTile` |  | `plugin/ui/Widgets.cpp:802` | `P1MuteTile::P1MuteTile(const juce::String& label, bool muted, std::function<void(bool)> onToggle) : juce::Button(label)` | Returns the p 1 mute tile value. |
+| `paintButton` |  | `plugin/ui/Widgets.cpp:817` | `void P1MuteTile::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
+| `P1Toggle` |  | `plugin/ui/Widgets.cpp:833` | `P1Toggle::P1Toggle(APVTS& state, const juce::String& paramID, const juce::String& label, bool showState) : juce::Button(label), label_(label), showState_(showState)` | Returns the p 1 toggle value. |
+| `paintButton` |  | `plugin/ui/Widgets.cpp:843` | `void P1Toggle::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
+| `ParamChoice` |  | `plugin/ui/Widgets.cpp:868` | `ParamChoice::ParamChoice(APVTS& state, const juce::String& paramID, juce::StringArray items)` | Returns the param choice value. |
+| `resized` |  | `plugin/ui/Widgets.cpp:888` | `void ParamChoice::resized()` | Lays out the child components. |
+| `updateFromNormalized` |  | `plugin/ui/Widgets.cpp:893` | `void ParamChoice::updateFromNormalized(float normalized)` | Updates the from normalized. |
+| `Tab` |  | `plugin/ui/Widgets.cpp:902` | `P1TabBar::Tab::Tab(const juce::String& label, int index, P1TabBar& owner) : juce::Button(label), index_(index), owner_(owner)` | Returns the tab value. |
+| `paintButton` |  | `plugin/ui/Widgets.cpp:911` | `void P1TabBar::Tab::paintButton(juce::Graphics& g, bool highlighted, bool)` | Draws the button in its normal, highlighted and down states. |
+| `P1TabBar` |  | `plugin/ui/Widgets.cpp:939` | `P1TabBar::P1TabBar() = default` | Returns the p 1 tab bar value. |
+| `setLabels` |  | `plugin/ui/Widgets.cpp:941` | `void P1TabBar::setLabels(const juce::StringArray& labels)` | Writes the labels. |
+| `setCompact` |  | `plugin/ui/Widgets.cpp:957` | `void P1TabBar::setCompact(bool compact)` | Sets the compact flag. |
+| `setActive` |  | `plugin/ui/Widgets.cpp:966` | `void P1TabBar::setActive(int index)` | Sets the active flag. |
+| `resized` |  | `plugin/ui/Widgets.cpp:979` | `void P1TabBar::resized()` | Lays out the child components. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1025` | `void P1TabBar::paint(juce::Graphics& g)` | Draws the component. |
+| `P1Scope` |  | `plugin/ui/Widgets.cpp:1032` | `P1Scope::P1Scope()` | Returns the p 1 scope value. |
+| `setSamples` |  | `plugin/ui/Widgets.cpp:1037` | `void P1Scope::setSamples(const float* samples, int count)` | Writes the samples. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1047` | `void P1Scope::paint(juce::Graphics& g)` | Draws the component. |
+| `P1Spectro` |  | `plugin/ui/Widgets.cpp:1082` | `P1Spectro::P1Spectro()` | The hover readout needs mouse moves; clicks do nothing. |
+| `rebuildBars` |  | `plugin/ui/Widgets.cpp:1104` | `void P1Spectro::rebuildBars()` | A logarithmic frequency axis gives the low end more bars and reaches * 20 kHz at the right edge. |
+| `setSampleRate` |  | `plugin/ui/Widgets.cpp:1132` | `void P1Spectro::setSampleRate(double sampleRate)` | The operator and part taps run at 96 kHz; the header output spectro overrides this with the host rate. |
+| `setSamples` |  | `plugin/ui/Widgets.cpp:1141` | `void P1Spectro::setSamples(const float* samples, int count)` | Writes the samples. |
+| `appendSamples` |  | `plugin/ui/Widgets.cpp:1151` | `void P1Spectro::appendSamples(const float* samples, int count)` | Append the newest audio to the rolling window. The FFT always sees a full window, which removes the frame-to-frame zero-padding flicker at low frequencies. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1165` | `void P1Spectro::paint(juce::Graphics& g)` | Draws the component. |
+| `updateHover` |  | `plugin/ui/Widgets.cpp:1250` | `void P1Spectro::updateHover(int x)` | Updates the hover. |
+| `mouseMove` |  | `plugin/ui/Widgets.cpp:1266` | `void P1Spectro::mouseMove(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `mouseExit` |  | `plugin/ui/Widgets.cpp:1271` | `void P1Spectro::mouseExit(const juce::MouseEvent&)` | Handles a mouse interaction. |
+| `P1SpectralBars` |  | `plugin/ui/Widgets.cpp:1279` | `P1SpectralBars::P1SpectralBars(APVTS& state, juce::StringArray parameterIDs, juce::Colour barColour) : state_(state), parameterIDs_(std::move(parameterIDs)), colour_(barColour)` | Returns the p 1 spectral bars value. |
+| `levelAt` |  | `plugin/ui/Widgets.cpp:1286` | `double P1SpectralBars::levelAt(int index) const` | Returns the level at value. |
+| `levels` |  | `plugin/ui/Widgets.cpp:1295` | `std::vector<double> P1SpectralBars::levels() const` | Returns the levels value. |
+| `setFirstHarmonic` |  | `plugin/ui/Widgets.cpp:1304` | `void P1SpectralBars::setFirstHarmonic(int first)` | Writes the first harmonic. |
+| `setEditWindow` |  | `plugin/ui/Widgets.cpp:1312` | `void P1SpectralBars::setEditWindow(int first, int last)` | The selection window in absolute harmonics, and the live/dead test that composes with it. Freehand editing only writes a bar both allow. |
+| `setEditTest` |  | `plugin/ui/Widgets.cpp:1319` | `void P1SpectralBars::setEditTest(std::function<bool(int, double)> test)` | Writes the edit test. |
+| `inWindow` |  | `plugin/ui/Widgets.cpp:1324` | `bool P1SpectralBars::inWindow(int harmonic) const` | Tests the in window condition. |
+| `setGroupTest` |  | `plugin/ui/Widgets.cpp:1329` | `void P1SpectralBars::setGroupTest(std::function<bool(int)> test)` | Writes the group test. |
+| `setLevel` |  | `plugin/ui/Widgets.cpp:1335` | `void P1SpectralBars::setLevel(int index, double value)` | Writes the level. |
+| `setLevels` |  | `plugin/ui/Widgets.cpp:1344` | `void P1SpectralBars::setLevels(const std::vector<double>& levels)` | Writes the levels. |
+| `setFromMouse` |  | `plugin/ui/Widgets.cpp:1353` | `void P1SpectralBars::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
+| `mouseDown` |  | `plugin/ui/Widgets.cpp:1379` | `void P1SpectralBars::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `mouseDrag` |  | `plugin/ui/Widgets.cpp:1386` | `void P1SpectralBars::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1393` | `void P1SpectralBars::paint(juce::Graphics& g)` | Draws the component. |
+| `P1SpectrumDisplay` |  | `plugin/ui/Widgets.cpp:1463` | `P1SpectrumDisplay::P1SpectrumDisplay(APVTS& state, juce::StringArray aIDs, juce::StringArray bIDs, juce::String morphID, juce::String rangeAID, juce::String rangeBID, juce::Colo...` | Returns the p 1 spectrum display value. |
+| `tick` |  | `plugin/ui/Widgets.cpp:1482` | `void P1SpectrumDisplay::tick()` | Refreshes the live display state. |
+| `levelAt` |  | `plugin/ui/Widgets.cpp:1515` | `double P1SpectrumDisplay::levelAt(const juce::StringArray& ids, int index) const` | Returns the level at value. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1524` | `void P1SpectrumDisplay::paint(juce::Graphics& g)` | Draws the component. |
+| `P1Envelope` |  | `plugin/ui/Widgets.cpp:1697` | `P1Envelope::P1Envelope(APVTS& state, juce::StringArray rateIDs, juce::StringArray levelIDs, juce::Colour curveColour, double levelMin, double levelMax, bool zeroLine, EnvelopeSh...` | Returns the p 1 envelope value. |
+| `tick` |  | `plugin/ui/Widgets.cpp:1717` | `void P1Envelope::tick()` | Refreshes the live display state. |
+| `paint` |  | `plugin/ui/Widgets.cpp:1753` | `void P1Envelope::paint(juce::Graphics& g)` | Draws the component. |
+| `P1Wave` |  | `plugin/ui/Widgets.cpp:2029` | `P1Wave::P1Wave(APVTS& state, juce::String waveID, juce::Colour curveColour) : state_(state), waveID_(std::move(waveID)), colour_(curveColour)` | Returns the p 1 wave value. |
+| `tick` |  | `plugin/ui/Widgets.cpp:2035` | `void P1Wave::tick()` | Refreshes the live display state. |
+| `paint` |  | `plugin/ui/Widgets.cpp:2052` | `void P1Wave::paint(juce::Graphics& g)` | Draws the component. |
+| `P1LevelSlider` |  | `plugin/ui/Widgets.cpp:2089` | `P1LevelSlider::P1LevelSlider(APVTS& state, const juce::String& paramID, juce::String caption, bool bipolar) : state_(state), paramID_(paramID), caption_(std::move(caption)), bip...` | Returns the p 1 level slider value. |
+| `setMacroFeedback` |  | `plugin/ui/Widgets.cpp:2111` | `void P1LevelSlider::setMacroFeedback(bool targeted, bool hasEffective, double effective)` | Writes the macro feedback. |
+| `resized` |  | `plugin/ui/Widgets.cpp:2123` | `void P1LevelSlider::resized()` | Lays out the child components. |
+| `paint` |  | `plugin/ui/Widgets.cpp:2128` | `void P1LevelSlider::paint(juce::Graphics& g)` | Draws the component. |
+| `mouseDown` |  | `plugin/ui/Widgets.cpp:2195` | `void P1LevelSlider::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `mouseDrag` |  | `plugin/ui/Widgets.cpp:2200` | `void P1LevelSlider::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `setFromMouse` |  | `plugin/ui/Widgets.cpp:2205` | `void P1LevelSlider::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
+| `P1VolumeSlider` |  | `plugin/ui/Widgets.cpp:2218` | `P1VolumeSlider::P1VolumeSlider(APVTS& state, const juce::String& paramID) : state_(state), paramID_(paramID)` | Returns the p 1 volume slider value. |
+| `resized` |  | `plugin/ui/Widgets.cpp:2234` | `void P1VolumeSlider::resized()` | Lays out the child components. |
+| `paint` |  | `plugin/ui/Widgets.cpp:2239` | `void P1VolumeSlider::paint(juce::Graphics& g)` | Draws the component. |
+| `mouseDown` |  | `plugin/ui/Widgets.cpp:2270` | `void P1VolumeSlider::mouseDown(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `mouseDrag` |  | `plugin/ui/Widgets.cpp:2275` | `void P1VolumeSlider::mouseDrag(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `setFromMouse` |  | `plugin/ui/Widgets.cpp:2280` | `void P1VolumeSlider::setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
+| `P1Card` |  | `plugin/ui/Widgets.cpp:2292` | `P1Card::P1Card(juce::String title, std::function<void()> onCopy, std::function<void()> onPaste) : title_(std::move(title))` | Returns the p 1 card value. |
+| `paint` |  | `plugin/ui/Widgets.cpp:2306` | `void P1Card::paint(juce::Graphics& g)` | Draws the component. |
+| `resized` |  | `plugin/ui/Widgets.cpp:2312` | `void P1Card::resized()` | Lays out the child components. |
+| `headerCopyBounds` |  | `plugin/ui/Widgets.cpp:2325` | `juce::Rectangle<int> P1Card::headerCopyBounds() const` | The copy/paste pair's bounds, so a card can place one more header action to their left. |
+| `setHeaderActionWidth` |  | `plugin/ui/Widgets.cpp:2330` | `void P1Card::setHeaderActionWidth(int width)` | Narrow the copy/paste pair to leave room for one more header action. |
+| `setHeaderTrailingWidth` |  | `plugin/ui/Widgets.cpp:2336` | `void P1Card::setHeaderTrailingWidth(int width)` | Writes the header trailing width. |
+| `headerTrailingBounds` |  | `plugin/ui/Widgets.cpp:2342` | `juce::Rectangle<int> P1Card::headerTrailingBounds() const` | Returns the header trailing bounds value. |
+| `contentArea` |  | `plugin/ui/Widgets.cpp:2348` | `juce::Rectangle<int> P1Card::contentArea() const` | Returns the content area value. |
+| `P1AlgorithmBlock` |  | `plugin/ui/Widgets.cpp:2353` | `P1AlgorithmBlock::P1AlgorithmBlock()` | Returns the p 1 algorithm block value. |
+| `setAlgorithm` |  | `plugin/ui/Widgets.cpp:2358` | `void P1AlgorithmBlock::setAlgorithm(int algorithm)` | Writes the algorithm. |
+| `setRingMask` |  | `plugin/ui/Widgets.cpp:2364` | `void P1AlgorithmBlock::setRingMask(uint8_t mask)` | Writes the ring mask. |
+| `setDirectMask` |  | `plugin/ui/Widgets.cpp:2372` | `void P1AlgorithmBlock::setDirectMask(uint8_t mask)` | Writes the direct mask. |
+| `paint` |  | `plugin/ui/Widgets.cpp:2380` | `void P1AlgorithmBlock::paint(juce::Graphics& g)` | Draws the component. |
+| `mouseUp` |  | `plugin/ui/Widgets.cpp:2401` | `void P1AlgorithmBlock::mouseUp(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `mouseEnter` |  | `plugin/ui/Widgets.cpp:2407` | `void P1AlgorithmBlock::mouseEnter(const juce::MouseEvent&)` | Handles a mouse interaction. |
+| `mouseExit` |  | `plugin/ui/Widgets.cpp:2413` | `void P1AlgorithmBlock::mouseExit(const juce::MouseEvent&)` | Handles a mouse interaction. |
+| `mouseWheelMove` |  | `plugin/ui/Widgets.cpp:2419` | `void P1AlgorithmBlock::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& wheel)` | Handles a mouse interaction. |
+| `P1Dialog` |  | `plugin/ui/Widgets.cpp:2426` | `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, juce::StringArray buttons, std::function<void(int)> onButton, std::function<...` | Returns the p 1 dialog value. |
+| `P1Dialog` |  | `plugin/ui/Widgets.cpp:2459` | `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, std::unique_ptr<juce::Component> footer, int footerHeight, std::function<voi...` | Returns the p 1 dialog value. |
+| `paint` |  | `plugin/ui/Widgets.cpp:2479` | `void P1Dialog::paint(juce::Graphics& g)` | Draws the component. |
+| `resized` |  | `plugin/ui/Widgets.cpp:2498` | `void P1Dialog::resized()` | Lays out the child components. |
+| `mouseUp` |  | `plugin/ui/Widgets.cpp:2550` | `void P1Dialog::mouseUp(const juce::MouseEvent& event)` | Handles a mouse interaction. |
+| `drawAlgorithmGraph` |  | `plugin/ui/Widgets.cpp:2562` | `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)` | Draws the algorithm graph. |
 | `findSpec` |  | `plugin/ui/Widgets.h:21` | `const P1ParamSpec* findSpec(const juce::String& id)` | Finds the spec. |
 | `formatParamValue` |  | `plugin/ui/Widgets.h:22` | `juce::String formatParamValue(const P1ParamSpec& spec, double value)` | Formats the param value. |
 | `formatParamValuePlain` |  | `plugin/ui/Widgets.h:24` | `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)` | The same value without its unit, for the effective value beside a stored one. |
@@ -1642,88 +1643,91 @@ paths in depth.
 | `resized` | ParamKnob | `plugin/ui/Widgets.h:74` | `void resized() override` | Lays out the child components. |
 | `paint` | ParamKnob | `plugin/ui/Widgets.h:75` | `void paint(juce::Graphics& g) override` | Draws the component. |
 | `keyPressed` | KnobSlider | `plugin/ui/Widgets.h:89` | `bool keyPressed(const juce::KeyPress& key) override` | Handles a key press. |
-| `mouseWheelMove` | KnobSlider | `plugin/ui/Widgets.h:96` | `void mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel) override` | Handles a mouse interaction. |
-| `updateValueText` | ParamKnob | `plugin/ui/Widgets.h:104` | `void updateValueText()` | Updates the value text. |
-| `refreshValueDisplay` | ParamKnob | `plugin/ui/Widgets.h:105` | `void refreshValueDisplay()` | Refreshes the value display display. |
-| `commitValue` | ParamKnob | `plugin/ui/Widgets.h:106` | `void commitValue()` | Runs the commit value step for the surrounding code. |
-| `snapValue` | ParamKnob | `plugin/ui/Widgets.h:107` | `void snapValue()` | Runs the snap value step for the surrounding code. |
-| `stepRatio` | ParamKnob | `plugin/ui/Widgets.h:108` | `bool stepRatio(const juce::KeyPress& key)` | Tests the step ratio condition. |
-| `isRatio` | ParamKnob | `plugin/ui/Widgets.h:109` | `bool isRatio() const` | Tests whether the the ratio. |
-| `paintButton` | P1Button | `plugin/ui/Widgets.h:132` | `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override` | Draws the button in its normal, highlighted and down states. |
-| `paintButton` | P1MuteTile | `plugin/ui/Widgets.h:140` | `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override` | Draws the button in its normal, highlighted and down states. |
-| `paintButton` | P1Toggle | `plugin/ui/Widgets.h:148` | `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override` | Draws the button in its normal, highlighted and down states. |
-| `P1Choice` | P1Choice | `plugin/ui/Widgets.h:159` | `P1Choice() = default` | Constructs the object. |
-| `resized` | ParamChoice | `plugin/ui/Widgets.h:166` | `void resized() override` | Lays out the child components. |
-| `updateFromNormalized` | ParamChoice | `plugin/ui/Widgets.h:169` | `void updateFromNormalized(float normalized)` | Updates the from normalized. |
-| `setLabels` | P1TabBar | `plugin/ui/Widgets.h:180` | `void setLabels(const juce::StringArray& labels)` | Writes the labels. |
-| `setActive` | P1TabBar | `plugin/ui/Widgets.h:181` | `void setActive(int index)` | Sets the active flag. |
-| `setCompact` | P1TabBar | `plugin/ui/Widgets.h:182` | `void setCompact(bool compact)` | Sets the compact flag. |
-| `resized` | P1TabBar | `plugin/ui/Widgets.h:183` | `void resized() override` | Lays out the child components. |
-| `paint` | P1TabBar | `plugin/ui/Widgets.h:184` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `paintButton` | Tab | `plugin/ui/Widgets.h:191` | `void paintButton(juce::Graphics& g, bool highlighted, bool down) override` | Draws the button in its normal, highlighted and down states. |
-| `setSamples` | P1Scope | `plugin/ui/Widgets.h:207` | `void setSamples(const float* samples, int count)` | Writes the samples. |
-| `paint` | P1Scope | `plugin/ui/Widgets.h:208` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `setSampleRate` | P1Spectro | `plugin/ui/Widgets.h:219` | `void setSampleRate(double sampleRate)` | The operator and part taps run at 96 kHz; the header output spectro overrides this with the host rate. |
-| `setSamples` | P1Spectro | `plugin/ui/Widgets.h:220` | `void setSamples(const float* samples, int count)` | Writes the samples. |
-| `appendSamples` | P1Spectro | `plugin/ui/Widgets.h:224` | `void appendSamples(const float* samples, int count)` | Append the newest audio to the rolling window. The FFT always sees a full window, which removes the frame-to-frame zero-padding flicker at low frequencies. |
-| `paint` | P1Spectro | `plugin/ui/Widgets.h:225` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `mouseMove` | P1Spectro | `plugin/ui/Widgets.h:226` | `void mouseMove(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `mouseExit` | P1Spectro | `plugin/ui/Widgets.h:227` | `void mouseExit(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `rebuildBars` | P1Spectro | `plugin/ui/Widgets.h:230` | `void rebuildBars()` | A logarithmic frequency axis gives the low end more bars and reaches * 20 kHz at the right edge. |
-| `updateHover` | P1Spectro | `plugin/ui/Widgets.h:231` | `void updateHover(int x)` | Updates the hover. |
-| `paint` | P1SpectralBars | `plugin/ui/Widgets.h:257` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `mouseDown` | P1SpectralBars | `plugin/ui/Widgets.h:258` | `void mouseDown(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `mouseDrag` | P1SpectralBars | `plugin/ui/Widgets.h:259` | `void mouseDrag(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `levels` | P1SpectralBars | `plugin/ui/Widgets.h:261` | `std::vector<double> levels() const` | Returns the levels value. |
-| `setLevels` | P1SpectralBars | `plugin/ui/Widgets.h:262` | `void setLevels(const std::vector<double>& levels)` | Writes the levels. |
-| `setFirstHarmonic` | P1SpectralBars | `plugin/ui/Widgets.h:263` | `void setFirstHarmonic(int first)` | Writes the first harmonic. |
-| `setGroupTest` | P1SpectralBars | `plugin/ui/Widgets.h:264` | `void setGroupTest(std::function<bool(int)> test)` | Writes the group test. |
-| `setEditWindow` | P1SpectralBars | `plugin/ui/Widgets.h:267` | `void setEditWindow(int first, int last)` | The selection window in absolute harmonics, and the live/dead test that composes with it. Freehand editing only writes a bar both allow. |
-| `setEditTest` | P1SpectralBars | `plugin/ui/Widgets.h:268` | `void setEditTest(std::function<bool(int, double)> test)` | Writes the edit test. |
-| `setFromMouse` | P1SpectralBars | `plugin/ui/Widgets.h:272` | `void setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
-| `levelAt` | P1SpectralBars | `plugin/ui/Widgets.h:273` | `double levelAt(int index) const` | Returns the level at value. |
-| `setLevel` | P1SpectralBars | `plugin/ui/Widgets.h:274` | `void setLevel(int index, double value)` | Writes the level. |
-| `inWindow` | P1SpectralBars | `plugin/ui/Widgets.h:275` | `bool inWindow(int harmonic) const` | Tests the in window condition. |
-| `paint` | P1SpectrumDisplay | `plugin/ui/Widgets.h:293` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `setLiveMorph` | P1SpectrumDisplay | `plugin/ui/Widgets.h:295` | `void setLiveMorph(double value)` | The morph the engine last read, 0 to 1, or -1 for the base parameter. |
-| `tick` | P1SpectrumDisplay | `plugin/ui/Widgets.h:296` | `void tick()` | Repaint only when the drawn parameter state changed. |
-| `levelAt` | P1SpectrumDisplay | `plugin/ui/Widgets.h:299` | `double levelAt(const juce::StringArray& ids, int index) const` | Returns the level at value. |
-| `paint` | P1Envelope | `plugin/ui/Widgets.h:328` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `refresh` | P1Envelope | `plugin/ui/Widgets.h:329` | `void refresh()` | Refreshes the display. |
-| `tick` | P1Envelope | `plugin/ui/Widgets.h:331` | `void tick()` | Repaint only when the drawn parameter state changed. |
-| `paint` | P1Wave | `plugin/ui/Widgets.h:352` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `tick` | P1Wave | `plugin/ui/Widgets.h:353` | `void tick()` | Repaint only when the drawn parameter state changed. |
-| `resized` | P1LevelSlider | `plugin/ui/Widgets.h:367` | `void resized() override` | Lays out the child components. |
-| `paint` | P1LevelSlider | `plugin/ui/Widgets.h:368` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `mouseDown` | P1LevelSlider | `plugin/ui/Widgets.h:369` | `void mouseDown(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `mouseDrag` | P1LevelSlider | `plugin/ui/Widgets.h:370` | `void mouseDrag(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `macroParamIndex` | P1LevelSlider | `plugin/ui/Widgets.h:371` | `int macroParamIndex() const override` | Returns the manifest index used for macro feedback. |
-| `setMacroFeedback` | P1LevelSlider | `plugin/ui/Widgets.h:372` | `void setMacroFeedback(bool targeted, bool hasEffective, double effective) override` | Writes the macro feedback. |
-| `setFromMouse` | P1LevelSlider | `plugin/ui/Widgets.h:376` | `void setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
-| `resized` | P1VolumeSlider | `plugin/ui/Widgets.h:398` | `void resized() override` | Lays out the child components. |
-| `paint` | P1VolumeSlider | `plugin/ui/Widgets.h:399` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `mouseDown` | P1VolumeSlider | `plugin/ui/Widgets.h:400` | `void mouseDown(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `mouseDrag` | P1VolumeSlider | `plugin/ui/Widgets.h:401` | `void mouseDrag(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `setFromMouse` | P1VolumeSlider | `plugin/ui/Widgets.h:404` | `void setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
-| `paint` | P1Card | `plugin/ui/Widgets.h:417` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `resized` | P1Card | `plugin/ui/Widgets.h:418` | `void resized() override` | Lays out the child components. |
-| `setHeaderTrailingWidth` | P1Card | `plugin/ui/Widgets.h:420` | `void setHeaderTrailingWidth(int width)` | Writes the header trailing width. |
-| `setHeaderActionWidth` | P1Card | `plugin/ui/Widgets.h:422` | `void setHeaderActionWidth(int width)` | Narrow the copy/paste pair to leave room for one more header action. |
-| `headerTrailingBounds` | P1Card | `plugin/ui/Widgets.h:423` | `juce::Rectangle<int> headerTrailingBounds() const` | Returns the header trailing bounds value. |
-| `headerCopyBounds` | P1Card | `plugin/ui/Widgets.h:426` | `juce::Rectangle<int> headerCopyBounds() const` | The copy/paste pair's bounds, so a card can place one more header action to their left. |
-| `contentArea` | P1Card | `plugin/ui/Widgets.h:427` | `juce::Rectangle<int> contentArea() const` | Returns the content area value. |
-| `setAlgorithm` | P1AlgorithmBlock | `plugin/ui/Widgets.h:442` | `void setAlgorithm(int algorithm)` | Writes the algorithm. |
-| `setRingMask` | P1AlgorithmBlock | `plugin/ui/Widgets.h:443` | `void setRingMask(uint8_t mask)` | Writes the ring mask. |
-| `setDirectMask` | P1AlgorithmBlock | `plugin/ui/Widgets.h:444` | `void setDirectMask(uint8_t mask)` | Writes the direct mask. |
-| `paint` | P1AlgorithmBlock | `plugin/ui/Widgets.h:445` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `mouseUp` | P1AlgorithmBlock | `plugin/ui/Widgets.h:446` | `void mouseUp(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `mouseEnter` | P1AlgorithmBlock | `plugin/ui/Widgets.h:447` | `void mouseEnter(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `mouseExit` | P1AlgorithmBlock | `plugin/ui/Widgets.h:448` | `void mouseExit(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `mouseWheelMove` | P1AlgorithmBlock | `plugin/ui/Widgets.h:449` | `void mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel) override` | Handles a mouse interaction. |
-| `paint` | P1Dialog | `plugin/ui/Widgets.h:472` | `void paint(juce::Graphics& g) override` | Draws the component. |
-| `resized` | P1Dialog | `plugin/ui/Widgets.h:473` | `void resized() override` | Lays out the child components. |
-| `mouseUp` | P1Dialog | `plugin/ui/Widgets.h:474` | `void mouseUp(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
-| `drawAlgorithmGraph` |  | `plugin/ui/Widgets.h:489` | `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask = 0, uint8_t directMask = 0)` | Draws the algorithm graph. |
+| `mouseDown` | KnobSlider | `plugin/ui/Widgets.h:98` | `void mouseDown(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `mouseUp` | KnobSlider | `plugin/ui/Widgets.h:108` | `void mouseUp(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `mouseWheelMove` | KnobSlider | `plugin/ui/Widgets.h:115` | `void mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel) override` | Handles a mouse interaction. |
+| `updateValueText` | ParamKnob | `plugin/ui/Widgets.h:129` | `void updateValueText()` | Updates the value text. |
+| `refreshValueDisplay` | ParamKnob | `plugin/ui/Widgets.h:130` | `void refreshValueDisplay()` | Refreshes the value display display. |
+| `commitValue` | ParamKnob | `plugin/ui/Widgets.h:131` | `void commitValue()` | Runs the commit value step for the surrounding code. |
+| `snapValue` | ParamKnob | `plugin/ui/Widgets.h:132` | `void snapValue()` | Runs the snap value step for the surrounding code. |
+| `stepRatio` | ParamKnob | `plugin/ui/Widgets.h:133` | `bool stepRatio(const juce::KeyPress& key)` | Tests the step ratio condition. |
+| `stepValue` | ParamKnob | `plugin/ui/Widgets.h:134` | `bool stepValue(const juce::KeyPress& key)` | Tests the step value condition. |
+| `isRatio` | ParamKnob | `plugin/ui/Widgets.h:135` | `bool isRatio() const` | Tests whether the the ratio. |
+| `paintButton` | P1Button | `plugin/ui/Widgets.h:159` | `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override` | Draws the button in its normal, highlighted and down states. |
+| `paintButton` | P1MuteTile | `plugin/ui/Widgets.h:167` | `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override` | Draws the button in its normal, highlighted and down states. |
+| `paintButton` | P1Toggle | `plugin/ui/Widgets.h:175` | `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override` | Draws the button in its normal, highlighted and down states. |
+| `P1Choice` | P1Choice | `plugin/ui/Widgets.h:186` | `P1Choice() = default` | Constructs the object. |
+| `resized` | ParamChoice | `plugin/ui/Widgets.h:193` | `void resized() override` | Lays out the child components. |
+| `updateFromNormalized` | ParamChoice | `plugin/ui/Widgets.h:196` | `void updateFromNormalized(float normalized)` | Updates the from normalized. |
+| `setLabels` | P1TabBar | `plugin/ui/Widgets.h:207` | `void setLabels(const juce::StringArray& labels)` | Writes the labels. |
+| `setActive` | P1TabBar | `plugin/ui/Widgets.h:208` | `void setActive(int index)` | Sets the active flag. |
+| `setCompact` | P1TabBar | `plugin/ui/Widgets.h:209` | `void setCompact(bool compact)` | Sets the compact flag. |
+| `resized` | P1TabBar | `plugin/ui/Widgets.h:210` | `void resized() override` | Lays out the child components. |
+| `paint` | P1TabBar | `plugin/ui/Widgets.h:211` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `paintButton` | Tab | `plugin/ui/Widgets.h:218` | `void paintButton(juce::Graphics& g, bool highlighted, bool down) override` | Draws the button in its normal, highlighted and down states. |
+| `setSamples` | P1Scope | `plugin/ui/Widgets.h:234` | `void setSamples(const float* samples, int count)` | Writes the samples. |
+| `paint` | P1Scope | `plugin/ui/Widgets.h:235` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `setSampleRate` | P1Spectro | `plugin/ui/Widgets.h:246` | `void setSampleRate(double sampleRate)` | The operator and part taps run at 96 kHz; the header output spectro overrides this with the host rate. |
+| `setSamples` | P1Spectro | `plugin/ui/Widgets.h:247` | `void setSamples(const float* samples, int count)` | Writes the samples. |
+| `appendSamples` | P1Spectro | `plugin/ui/Widgets.h:251` | `void appendSamples(const float* samples, int count)` | Append the newest audio to the rolling window. The FFT always sees a full window, which removes the frame-to-frame zero-padding flicker at low frequencies. |
+| `paint` | P1Spectro | `plugin/ui/Widgets.h:252` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `mouseMove` | P1Spectro | `plugin/ui/Widgets.h:253` | `void mouseMove(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `mouseExit` | P1Spectro | `plugin/ui/Widgets.h:254` | `void mouseExit(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `rebuildBars` | P1Spectro | `plugin/ui/Widgets.h:257` | `void rebuildBars()` | A logarithmic frequency axis gives the low end more bars and reaches * 20 kHz at the right edge. |
+| `updateHover` | P1Spectro | `plugin/ui/Widgets.h:258` | `void updateHover(int x)` | Updates the hover. |
+| `paint` | P1SpectralBars | `plugin/ui/Widgets.h:284` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `mouseDown` | P1SpectralBars | `plugin/ui/Widgets.h:285` | `void mouseDown(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `mouseDrag` | P1SpectralBars | `plugin/ui/Widgets.h:286` | `void mouseDrag(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `levels` | P1SpectralBars | `plugin/ui/Widgets.h:288` | `std::vector<double> levels() const` | Returns the levels value. |
+| `setLevels` | P1SpectralBars | `plugin/ui/Widgets.h:289` | `void setLevels(const std::vector<double>& levels)` | Writes the levels. |
+| `setFirstHarmonic` | P1SpectralBars | `plugin/ui/Widgets.h:290` | `void setFirstHarmonic(int first)` | Writes the first harmonic. |
+| `setGroupTest` | P1SpectralBars | `plugin/ui/Widgets.h:291` | `void setGroupTest(std::function<bool(int)> test)` | Writes the group test. |
+| `setEditWindow` | P1SpectralBars | `plugin/ui/Widgets.h:294` | `void setEditWindow(int first, int last)` | The selection window in absolute harmonics, and the live/dead test that composes with it. Freehand editing only writes a bar both allow. |
+| `setEditTest` | P1SpectralBars | `plugin/ui/Widgets.h:295` | `void setEditTest(std::function<bool(int, double)> test)` | Writes the edit test. |
+| `setFromMouse` | P1SpectralBars | `plugin/ui/Widgets.h:299` | `void setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
+| `levelAt` | P1SpectralBars | `plugin/ui/Widgets.h:300` | `double levelAt(int index) const` | Returns the level at value. |
+| `setLevel` | P1SpectralBars | `plugin/ui/Widgets.h:301` | `void setLevel(int index, double value)` | Writes the level. |
+| `inWindow` | P1SpectralBars | `plugin/ui/Widgets.h:302` | `bool inWindow(int harmonic) const` | Tests the in window condition. |
+| `paint` | P1SpectrumDisplay | `plugin/ui/Widgets.h:320` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `setLiveMorph` | P1SpectrumDisplay | `plugin/ui/Widgets.h:322` | `void setLiveMorph(double value)` | The morph the engine last read, 0 to 1, or -1 for the base parameter. |
+| `tick` | P1SpectrumDisplay | `plugin/ui/Widgets.h:323` | `void tick()` | Repaint only when the drawn parameter state changed. |
+| `levelAt` | P1SpectrumDisplay | `plugin/ui/Widgets.h:326` | `double levelAt(const juce::StringArray& ids, int index) const` | Returns the level at value. |
+| `paint` | P1Envelope | `plugin/ui/Widgets.h:355` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `refresh` | P1Envelope | `plugin/ui/Widgets.h:356` | `void refresh()` | Refreshes the display. |
+| `tick` | P1Envelope | `plugin/ui/Widgets.h:358` | `void tick()` | Repaint only when the drawn parameter state changed. |
+| `paint` | P1Wave | `plugin/ui/Widgets.h:379` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `tick` | P1Wave | `plugin/ui/Widgets.h:380` | `void tick()` | Repaint only when the drawn parameter state changed. |
+| `resized` | P1LevelSlider | `plugin/ui/Widgets.h:394` | `void resized() override` | Lays out the child components. |
+| `paint` | P1LevelSlider | `plugin/ui/Widgets.h:395` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `mouseDown` | P1LevelSlider | `plugin/ui/Widgets.h:396` | `void mouseDown(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `mouseDrag` | P1LevelSlider | `plugin/ui/Widgets.h:397` | `void mouseDrag(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `macroParamIndex` | P1LevelSlider | `plugin/ui/Widgets.h:398` | `int macroParamIndex() const override` | Returns the manifest index used for macro feedback. |
+| `setMacroFeedback` | P1LevelSlider | `plugin/ui/Widgets.h:399` | `void setMacroFeedback(bool targeted, bool hasEffective, double effective) override` | Writes the macro feedback. |
+| `setFromMouse` | P1LevelSlider | `plugin/ui/Widgets.h:403` | `void setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
+| `resized` | P1VolumeSlider | `plugin/ui/Widgets.h:425` | `void resized() override` | Lays out the child components. |
+| `paint` | P1VolumeSlider | `plugin/ui/Widgets.h:426` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `mouseDown` | P1VolumeSlider | `plugin/ui/Widgets.h:427` | `void mouseDown(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `mouseDrag` | P1VolumeSlider | `plugin/ui/Widgets.h:428` | `void mouseDrag(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `setFromMouse` | P1VolumeSlider | `plugin/ui/Widgets.h:431` | `void setFromMouse(const juce::MouseEvent& event)` | Writes the from mouse. |
+| `paint` | P1Card | `plugin/ui/Widgets.h:444` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `resized` | P1Card | `plugin/ui/Widgets.h:445` | `void resized() override` | Lays out the child components. |
+| `setHeaderTrailingWidth` | P1Card | `plugin/ui/Widgets.h:447` | `void setHeaderTrailingWidth(int width)` | Writes the header trailing width. |
+| `setHeaderActionWidth` | P1Card | `plugin/ui/Widgets.h:449` | `void setHeaderActionWidth(int width)` | Narrow the copy/paste pair to leave room for one more header action. |
+| `headerTrailingBounds` | P1Card | `plugin/ui/Widgets.h:450` | `juce::Rectangle<int> headerTrailingBounds() const` | Returns the header trailing bounds value. |
+| `headerCopyBounds` | P1Card | `plugin/ui/Widgets.h:453` | `juce::Rectangle<int> headerCopyBounds() const` | The copy/paste pair's bounds, so a card can place one more header action to their left. |
+| `contentArea` | P1Card | `plugin/ui/Widgets.h:454` | `juce::Rectangle<int> contentArea() const` | Returns the content area value. |
+| `setAlgorithm` | P1AlgorithmBlock | `plugin/ui/Widgets.h:469` | `void setAlgorithm(int algorithm)` | Writes the algorithm. |
+| `setRingMask` | P1AlgorithmBlock | `plugin/ui/Widgets.h:470` | `void setRingMask(uint8_t mask)` | Writes the ring mask. |
+| `setDirectMask` | P1AlgorithmBlock | `plugin/ui/Widgets.h:471` | `void setDirectMask(uint8_t mask)` | Writes the direct mask. |
+| `paint` | P1AlgorithmBlock | `plugin/ui/Widgets.h:472` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `mouseUp` | P1AlgorithmBlock | `plugin/ui/Widgets.h:473` | `void mouseUp(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `mouseEnter` | P1AlgorithmBlock | `plugin/ui/Widgets.h:474` | `void mouseEnter(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `mouseExit` | P1AlgorithmBlock | `plugin/ui/Widgets.h:475` | `void mouseExit(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `mouseWheelMove` | P1AlgorithmBlock | `plugin/ui/Widgets.h:476` | `void mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel) override` | Handles a mouse interaction. |
+| `paint` | P1Dialog | `plugin/ui/Widgets.h:499` | `void paint(juce::Graphics& g) override` | Draws the component. |
+| `resized` | P1Dialog | `plugin/ui/Widgets.h:500` | `void resized() override` | Lays out the child components. |
+| `mouseUp` | P1Dialog | `plugin/ui/Widgets.h:501` | `void mouseUp(const juce::MouseEvent& event) override` | Handles a mouse interaction. |
+| `drawAlgorithmGraph` |  | `plugin/ui/Widgets.h:516` | `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask = 0, uint8_t directMask = 0)` | Draws the algorithm graph. |
 | `load` |  | `tools/audit_modules.py:23` | `def load(path: Path)` | Implements the load helper. |
 | `module_spec` |  | `tools/audit_modules.py:27` | `def module_spec(kind: str)` | Implements the module spec helper. |
 | `target_node` |  | `tools/audit_modules.py:35` | `def target_node(value: object)` | Implements the target node helper. |
@@ -4352,7 +4356,7 @@ paths in depth.
   Records a test assertion.
 - `ratio` at line 23 through 26: `double ratio(int32_t raw)`
   Returns the ratio value.
-- `main` at line 30 through 80: `int main()`
+- `main` at line 30 through 85: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/plugin_smoke.cpp`
@@ -4365,7 +4369,7 @@ paths in depth.
   Renders the reference.
 - `matches` at line 75 through 88: `bool matches(const juce::AudioBuffer<float>& buffer, const int32_t* reference, int frames)`
   Compares a rendered result with its reference.
-- `main` at line 92 through 1358: `int main()`
+- `main` at line 92 through 1368: `int main()`
   Runs the test or tool entry point.
 
 ### `plugin/tests/plugin_stability.cpp`
@@ -5068,227 +5072,229 @@ paths in depth.
   The master volume fader position as dB text, and back. The law is in VolumeLaw.h, which the processor and the header slider share.
 - `volumePositionFromText` at line 115 through 128: `int volumePositionFromText(const juce::String& text)`
   Returns the volume position from text value.
-- `formatParamValue` at line 130 through 242: `juce::String formatParamValue(const P1ParamSpec& spec, double value)`
+- `formatParamValue` at line 130 through 246: `juce::String formatParamValue(const P1ParamSpec& spec, double value)`
   Formats the param value.
-- `formatParamValuePlain` at line 244 through 257: `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)`
+- `formatParamValuePlain` at line 248 through 261: `juce::String formatParamValuePlain(const P1ParamSpec& spec, double value)`
   The same value without its unit, for the effective value beside a stored one.
-- `parseParamValue` at line 259 through 371: `double parseParamValue(const P1ParamSpec& spec, const juce::String& text)`
+- `parseParamValue` at line 263 through 378: `double parseParamValue(const P1ParamSpec& spec, const juce::String& text)`
   Parses the param value.
-- `ParamValueLabel` at line 373 through 376: `ParamValueLabel::ParamValueLabel() : storedColour_(juce::Colours::white), effectiveColour_(juce::Colours::white)`
+- `ParamValueLabel` at line 380 through 383: `ParamValueLabel::ParamValueLabel() : storedColour_(juce::Colours::white), effectiveColour_(juce::Colours::white)`
   Returns the param value label value.
-- `setStoredColour` at line 378 through 385: `void ParamValueLabel::setStoredColour(juce::Colour colour)`
+- `setStoredColour` at line 385 through 392: `void ParamValueLabel::setStoredColour(juce::Colour colour)`
   Writes the stored colour.
-- `setEffectiveText` at line 387 through 395: `void ParamValueLabel::setEffectiveText(const juce::String& text, juce::Colour colour)`
+- `setEffectiveText` at line 394 through 402: `void ParamValueLabel::setEffectiveText(const juce::String& text, juce::Colour colour)`
   Writes the effective text.
-- `paint` at line 397 through 435: `void ParamValueLabel::paint(juce::Graphics& g)`
+- `paint` at line 404 through 442: `void ParamValueLabel::paint(juce::Graphics& g)`
   Draws the component.
-- `ParamKnob` at line 437 through 503: `ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label, float dialSize, float labelSize) : state_(state), paramID_(std::move(paramID)), dialSize_(dialSize), labelSize_(labelSize)`
+- `ParamKnob` at line 444 through 521: `ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label, float dialSize, float labelSize) : state_(state), paramID_(std::move(paramID)), dialSize_(dialSize), labelSize_(labelSize)`
   Returns the param knob value.
-- `~ParamKnob` at line 505 through 508: `ParamKnob::~ParamKnob()`
+- `~ParamKnob` at line 523 through 526: `ParamKnob::~ParamKnob()`
   Destroys the object.
-- `mouseWheelMove` at line 510 through 542: `void ParamKnob::KnobSlider::mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel)`
+- `mouseWheelMove` at line 528 through 572: `void ParamKnob::KnobSlider::mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel)`
   Handles a mouse interaction.
-- `setParamID` at line 544 through 560: `void ParamKnob::setParamID(const juce::String& paramID)`
+- `setParamID` at line 574 through 590: `void ParamKnob::setParamID(const juce::String& paramID)`
   Writes the param id.
-- `setMacroFeedback` at line 562 through 572: `void ParamKnob::setMacroFeedback(bool targeted, bool hasEffective, double effective)`
+- `setMacroFeedback` at line 592 through 602: `void ParamKnob::setMacroFeedback(bool targeted, bool hasEffective, double effective)`
   Writes the macro feedback.
-- `setModArc` at line 574 through 583: `void ParamKnob::setModArc(double fraction)`
+- `setModArc` at line 604 through 613: `void ParamKnob::setModArc(double fraction)`
   Writes the mod arc.
-- `resized` at line 585 through 596: `void ParamKnob::resized()`
+- `resized` at line 615 through 626: `void ParamKnob::resized()`
   Lays out the child components.
-- `paint` at line 598 through 598: `void ParamKnob::paint(juce::Graphics&)`
+- `paint` at line 628 through 628: `void ParamKnob::paint(juce::Graphics&)`
   Draws the component.
-- `updateValueText` at line 600 through 615: `void ParamKnob::updateValueText()`
+- `updateValueText` at line 630 through 645: `void ParamKnob::updateValueText()`
   Updates the value text.
-- `setValueFormatter` at line 617 through 621: `void ParamKnob::setValueFormatter(std::function<juce::String(double)> formatter)`
+- `setValueFormatter` at line 647 through 651: `void ParamKnob::setValueFormatter(std::function<juce::String(double)> formatter)`
   Optional per-card value text for parameters whose unit depends on another control, such as a frequency envelope level that reads as a ratio or Hz.
-- `refreshValueDisplay` at line 623 through 634: `void ParamKnob::refreshValueDisplay()`
+- `refreshValueDisplay` at line 653 through 664: `void ParamKnob::refreshValueDisplay()`
   Refreshes the value display display.
-- `isRatio` at line 636 through 639: `bool ParamKnob::isRatio() const`
+- `isRatio` at line 666 through 669: `bool ParamKnob::isRatio() const`
   Tests whether the the ratio.
-- `snapValue` at line 641 through 651: `void ParamKnob::snapValue()`
+- `snapValue` at line 671 through 697: `void ParamKnob::snapValue()`
   Returns the snap value value.
-- `stepRatio` at line 653 through 669: `bool ParamKnob::stepRatio(const juce::KeyPress& key)`
+- `stepValue` at line 699 through 734: `bool ParamKnob::stepValue(const juce::KeyPress& key)`
+  Tests the step value condition.
+- `stepRatio` at line 736 through 752: `bool ParamKnob::stepRatio(const juce::KeyPress& key)`
   Tests the step ratio condition.
-- `commitValue` at line 671 through 693: `void ParamKnob::commitValue()`
+- `commitValue` at line 754 through 776: `void ParamKnob::commitValue()`
   Returns the commit value value.
-- `P1Button` at line 695 through 701: `P1Button::P1Button(const juce::String& label, bool mini) : juce::Button(label)`
+- `P1Button` at line 778 through 784: `P1Button::P1Button(const juce::String& label, bool mini) : juce::Button(label)`
   Returns the p 1 button value.
-- `paintButton` at line 703 through 717: `void P1Button::paintButton(juce::Graphics& g, bool highlighted, bool down)`
+- `paintButton` at line 786 through 800: `void P1Button::paintButton(juce::Graphics& g, bool highlighted, bool down)`
   Draws the button in its normal, highlighted and down states.
-- `P1MuteTile` at line 719 through 732: `P1MuteTile::P1MuteTile(const juce::String& label, bool muted, std::function<void(bool)> onToggle) : juce::Button(label)`
+- `P1MuteTile` at line 802 through 815: `P1MuteTile::P1MuteTile(const juce::String& label, bool muted, std::function<void(bool)> onToggle) : juce::Button(label)`
   Returns the p 1 mute tile value.
-- `paintButton` at line 734 through 748: `void P1MuteTile::paintButton(juce::Graphics& g, bool highlighted, bool)`
+- `paintButton` at line 817 through 831: `void P1MuteTile::paintButton(juce::Graphics& g, bool highlighted, bool)`
   Draws the button in its normal, highlighted and down states.
-- `P1Toggle` at line 750 through 758: `P1Toggle::P1Toggle(APVTS& state, const juce::String& paramID, const juce::String& label, bool showState) : juce::Button(label), label_(label), showState_(showState)`
+- `P1Toggle` at line 833 through 841: `P1Toggle::P1Toggle(APVTS& state, const juce::String& paramID, const juce::String& label, bool showState) : juce::Button(label), label_(label), showState_(showState)`
   Returns the p 1 toggle value.
-- `paintButton` at line 760 through 783: `void P1Toggle::paintButton(juce::Graphics& g, bool highlighted, bool)`
+- `paintButton` at line 843 through 866: `void P1Toggle::paintButton(juce::Graphics& g, bool highlighted, bool)`
   Draws the button in its normal, highlighted and down states.
-- `ParamChoice` at line 785 through 803: `ParamChoice::ParamChoice(APVTS& state, const juce::String& paramID, juce::StringArray items)`
+- `ParamChoice` at line 868 through 886: `ParamChoice::ParamChoice(APVTS& state, const juce::String& paramID, juce::StringArray items)`
   Returns the param choice value.
-- `resized` at line 805 through 808: `void ParamChoice::resized()`
+- `resized` at line 888 through 891: `void ParamChoice::resized()`
   Lays out the child components.
-- `updateFromNormalized` at line 810 through 817: `void ParamChoice::updateFromNormalized(float normalized)`
+- `updateFromNormalized` at line 893 through 900: `void ParamChoice::updateFromNormalized(float normalized)`
   Updates the from normalized.
-- `Tab` at line 819 through 826: `P1TabBar::Tab::Tab(const juce::String& label, int index, P1TabBar& owner) : juce::Button(label), index_(index), owner_(owner)`
+- `Tab` at line 902 through 909: `P1TabBar::Tab::Tab(const juce::String& label, int index, P1TabBar& owner) : juce::Button(label), index_(index), owner_(owner)`
   Returns the tab value.
-- `paintButton` at line 828 through 854: `void P1TabBar::Tab::paintButton(juce::Graphics& g, bool highlighted, bool)`
+- `paintButton` at line 911 through 937: `void P1TabBar::Tab::paintButton(juce::Graphics& g, bool highlighted, bool)`
   Draws the button in its normal, highlighted and down states.
-- `P1TabBar` at line 856 through 856: `P1TabBar::P1TabBar() = default`
+- `P1TabBar` at line 939 through 939: `P1TabBar::P1TabBar() = default`
   Returns the p 1 tab bar value.
-- `setLabels` at line 858 through 872: `void P1TabBar::setLabels(const juce::StringArray& labels)`
+- `setLabels` at line 941 through 955: `void P1TabBar::setLabels(const juce::StringArray& labels)`
   Writes the labels.
-- `setCompact` at line 874 through 881: `void P1TabBar::setCompact(bool compact)`
+- `setCompact` at line 957 through 964: `void P1TabBar::setCompact(bool compact)`
   Sets the compact flag.
-- `setActive` at line 883 through 894: `void P1TabBar::setActive(int index)`
+- `setActive` at line 966 through 977: `void P1TabBar::setActive(int index)`
   Sets the active flag.
-- `resized` at line 896 through 940: `void P1TabBar::resized()`
+- `resized` at line 979 through 1023: `void P1TabBar::resized()`
   Lays out the child components.
-- `paint` at line 942 through 947: `void P1TabBar::paint(juce::Graphics& g)`
+- `paint` at line 1025 through 1030: `void P1TabBar::paint(juce::Graphics& g)`
   Draws the component.
-- `P1Scope` at line 949 through 952: `P1Scope::P1Scope()`
+- `P1Scope` at line 1032 through 1035: `P1Scope::P1Scope()`
   Returns the p 1 scope value.
-- `setSamples` at line 954 through 962: `void P1Scope::setSamples(const float* samples, int count)`
+- `setSamples` at line 1037 through 1045: `void P1Scope::setSamples(const float* samples, int count)`
   Writes the samples.
-- `paint` at line 964 through 997: `void P1Scope::paint(juce::Graphics& g)`
+- `paint` at line 1047 through 1080: `void P1Scope::paint(juce::Graphics& g)`
   Draws the component.
-- `P1Spectro` at line 999 through 1019: `P1Spectro::P1Spectro()`
+- `P1Spectro` at line 1082 through 1102: `P1Spectro::P1Spectro()`
   The hover readout needs mouse moves; clicks do nothing.
-- `rebuildBars` at line 1021 through 1047: `void P1Spectro::rebuildBars()`
+- `rebuildBars` at line 1104 through 1130: `void P1Spectro::rebuildBars()`
   A logarithmic frequency axis gives the low end more bars and reaches * 20 kHz at the right edge.
-- `setSampleRate` at line 1049 through 1056: `void P1Spectro::setSampleRate(double sampleRate)`
+- `setSampleRate` at line 1132 through 1139: `void P1Spectro::setSampleRate(double sampleRate)`
   The operator and part taps run at 96 kHz; the header output spectro overrides this with the host rate.
-- `setSamples` at line 1058 through 1066: `void P1Spectro::setSamples(const float* samples, int count)`
+- `setSamples` at line 1141 through 1149: `void P1Spectro::setSamples(const float* samples, int count)`
   Writes the samples.
-- `appendSamples` at line 1068 through 1080: `void P1Spectro::appendSamples(const float* samples, int count)`
+- `appendSamples` at line 1151 through 1163: `void P1Spectro::appendSamples(const float* samples, int count)`
   Append the newest audio to the rolling window. The FFT always sees a full window, which removes the frame-to-frame zero-padding flicker at low frequencies.
-- `paint` at line 1082 through 1165: `void P1Spectro::paint(juce::Graphics& g)`
+- `paint` at line 1165 through 1248: `void P1Spectro::paint(juce::Graphics& g)`
   Draws the component.
-- `updateHover` at line 1167 through 1181: `void P1Spectro::updateHover(int x)`
+- `updateHover` at line 1250 through 1264: `void P1Spectro::updateHover(int x)`
   Updates the hover.
-- `mouseMove` at line 1183 through 1186: `void P1Spectro::mouseMove(const juce::MouseEvent& event)`
+- `mouseMove` at line 1266 through 1269: `void P1Spectro::mouseMove(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `mouseExit` at line 1188 through 1194: `void P1Spectro::mouseExit(const juce::MouseEvent&)`
+- `mouseExit` at line 1271 through 1277: `void P1Spectro::mouseExit(const juce::MouseEvent&)`
   Handles a mouse interaction.
-- `P1SpectralBars` at line 1196 through 1201: `P1SpectralBars::P1SpectralBars(APVTS& state, juce::StringArray parameterIDs, juce::Colour barColour) : state_(state), parameterIDs_(std::move(parameterIDs)), colour_(barColour)`
+- `P1SpectralBars` at line 1279 through 1284: `P1SpectralBars::P1SpectralBars(APVTS& state, juce::StringArray parameterIDs, juce::Colour barColour) : state_(state), parameterIDs_(std::move(parameterIDs)), colour_(barColour)`
   Returns the p 1 spectral bars value.
-- `levelAt` at line 1203 through 1210: `double P1SpectralBars::levelAt(int index) const`
+- `levelAt` at line 1286 through 1293: `double P1SpectralBars::levelAt(int index) const`
   Returns the level at value.
-- `levels` at line 1212 through 1219: `std::vector<double> P1SpectralBars::levels() const`
+- `levels` at line 1295 through 1302: `std::vector<double> P1SpectralBars::levels() const`
   Returns the levels value.
-- `setFirstHarmonic` at line 1221 through 1227: `void P1SpectralBars::setFirstHarmonic(int first)`
+- `setFirstHarmonic` at line 1304 through 1310: `void P1SpectralBars::setFirstHarmonic(int first)`
   Writes the first harmonic.
-- `setEditWindow` at line 1229 through 1234: `void P1SpectralBars::setEditWindow(int first, int last)`
+- `setEditWindow` at line 1312 through 1317: `void P1SpectralBars::setEditWindow(int first, int last)`
   The selection window in absolute harmonics, and the live/dead test that composes with it. Freehand editing only writes a bar both allow.
-- `setEditTest` at line 1236 through 1239: `void P1SpectralBars::setEditTest(std::function<bool(int, double)> test)`
+- `setEditTest` at line 1319 through 1322: `void P1SpectralBars::setEditTest(std::function<bool(int, double)> test)`
   Writes the edit test.
-- `inWindow` at line 1241 through 1244: `bool P1SpectralBars::inWindow(int harmonic) const`
+- `inWindow` at line 1324 through 1327: `bool P1SpectralBars::inWindow(int harmonic) const`
   Tests the in window condition.
-- `setGroupTest` at line 1246 through 1250: `void P1SpectralBars::setGroupTest(std::function<bool(int)> test)`
+- `setGroupTest` at line 1329 through 1333: `void P1SpectralBars::setGroupTest(std::function<bool(int)> test)`
   Writes the group test.
-- `setLevel` at line 1252 through 1259: `void P1SpectralBars::setLevel(int index, double value)`
+- `setLevel` at line 1335 through 1342: `void P1SpectralBars::setLevel(int index, double value)`
   Writes the level.
-- `setLevels` at line 1261 through 1268: `void P1SpectralBars::setLevels(const std::vector<double>& levels)`
+- `setLevels` at line 1344 through 1351: `void P1SpectralBars::setLevels(const std::vector<double>& levels)`
   Writes the levels.
-- `setFromMouse` at line 1270 through 1294: `void P1SpectralBars::setFromMouse(const juce::MouseEvent& event)`
+- `setFromMouse` at line 1353 through 1377: `void P1SpectralBars::setFromMouse(const juce::MouseEvent& event)`
   Writes the from mouse.
-- `mouseDown` at line 1296 through 1301: `void P1SpectralBars::mouseDown(const juce::MouseEvent& event)`
+- `mouseDown` at line 1379 through 1384: `void P1SpectralBars::mouseDown(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `mouseDrag` at line 1303 through 1308: `void P1SpectralBars::mouseDrag(const juce::MouseEvent& event)`
+- `mouseDrag` at line 1386 through 1391: `void P1SpectralBars::mouseDrag(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `paint` at line 1310 through 1378: `void P1SpectralBars::paint(juce::Graphics& g)`
+- `paint` at line 1393 through 1461: `void P1SpectralBars::paint(juce::Graphics& g)`
   Draws the component.
-- `P1SpectrumDisplay` at line 1380 through 1397: `P1SpectrumDisplay::P1SpectrumDisplay(APVTS& state, juce::StringArray aIDs, juce::StringArray bIDs, juce::String morphID, juce::String rangeAID, juce::String rangeBID, juce::Colour aColour, juce::Colour bColour) : state_(state), aIDs_(std::move(aIDs)), bIDs_(std::move(bIDs)), morphID_(std::move(morphID)), rangeAID_(std::move(rangeAID)), rangeBID_(std::move(rangeBID)), aColour_(aColour), bColour_(bColour)`
+- `P1SpectrumDisplay` at line 1463 through 1480: `P1SpectrumDisplay::P1SpectrumDisplay(APVTS& state, juce::StringArray aIDs, juce::StringArray bIDs, juce::String morphID, juce::String rangeAID, juce::String rangeBID, juce::Colour aColour, juce::Colour bColour) : state_(state), aIDs_(std::move(aIDs)), bIDs_(std::move(bIDs)), morphID_(std::move(morphID)), rangeAID_(std::move(rangeAID)), rangeBID_(std::move(rangeBID)), aColour_(aColour), bColour_(bColour)`
   Returns the p 1 spectrum display value.
-- `tick` at line 1399 through 1430: `void P1SpectrumDisplay::tick()`
+- `tick` at line 1482 through 1513: `void P1SpectrumDisplay::tick()`
   Refreshes the live display state.
-- `levelAt` at line 1432 through 1439: `double P1SpectrumDisplay::levelAt(const juce::StringArray& ids, int index) const`
+- `levelAt` at line 1515 through 1522: `double P1SpectrumDisplay::levelAt(const juce::StringArray& ids, int index) const`
   Returns the level at value.
-- `paint` at line 1441 through 1612: `void P1SpectrumDisplay::paint(juce::Graphics& g)`
+- `paint` at line 1524 through 1695: `void P1SpectrumDisplay::paint(juce::Graphics& g)`
   Draws the component.
-- `P1Envelope` at line 1614 through 1632: `P1Envelope::P1Envelope(APVTS& state, juce::StringArray rateIDs, juce::StringArray levelIDs, juce::Colour curveColour, double levelMin, double levelMax, bool zeroLine, EnvelopeShape shape, juce::String modeID, juce::String startID, double startScale) : state_(state), rateIDs_(std::move(rateIDs)), levelIDs_(std::move(levelIDs)), colour_(curveColour), levelMin_(levelMin), levelMax_(levelMax), zeroLine_(zeroLine), shape_(shape), modeID_(std::move(modeID)), startID_(std::move(startID)), startScale_(startScale)`
+- `P1Envelope` at line 1697 through 1715: `P1Envelope::P1Envelope(APVTS& state, juce::StringArray rateIDs, juce::StringArray levelIDs, juce::Colour curveColour, double levelMin, double levelMax, bool zeroLine, EnvelopeShape shape, juce::String modeID, juce::String startID, double startScale) : state_(state), rateIDs_(std::move(rateIDs)), levelIDs_(std::move(levelIDs)), colour_(curveColour), levelMin_(levelMin), levelMax_(levelMax), zeroLine_(zeroLine), shape_(shape), modeID_(std::move(modeID)), startID_(std::move(startID)), startScale_(startScale)`
   Returns the p 1 envelope value.
-- `tick` at line 1634 through 1668: `void P1Envelope::tick()`
+- `tick` at line 1717 through 1751: `void P1Envelope::tick()`
   Refreshes the live display state.
-- `paint` at line 1670 through 1944: `void P1Envelope::paint(juce::Graphics& g)`
+- `paint` at line 1753 through 2027: `void P1Envelope::paint(juce::Graphics& g)`
   Draws the component.
-- `P1Wave` at line 1946 through 1950: `P1Wave::P1Wave(APVTS& state, juce::String waveID, juce::Colour curveColour) : state_(state), waveID_(std::move(waveID)), colour_(curveColour)`
+- `P1Wave` at line 2029 through 2033: `P1Wave::P1Wave(APVTS& state, juce::String waveID, juce::Colour curveColour) : state_(state), waveID_(std::move(waveID)), colour_(curveColour)`
   Returns the p 1 wave value.
-- `tick` at line 1952 through 1967: `void P1Wave::tick()`
+- `tick` at line 2035 through 2050: `void P1Wave::tick()`
   Refreshes the live display state.
-- `paint` at line 1969 through 2004: `void P1Wave::paint(juce::Graphics& g)`
+- `paint` at line 2052 through 2087: `void P1Wave::paint(juce::Graphics& g)`
   Draws the component.
-- `P1LevelSlider` at line 2006 through 2026: `P1LevelSlider::P1LevelSlider(APVTS& state, const juce::String& paramID, juce::String caption, bool bipolar) : state_(state), paramID_(paramID), caption_(std::move(caption)), bipolar_(bipolar)`
+- `P1LevelSlider` at line 2089 through 2109: `P1LevelSlider::P1LevelSlider(APVTS& state, const juce::String& paramID, juce::String caption, bool bipolar) : state_(state), paramID_(paramID), caption_(std::move(caption)), bipolar_(bipolar)`
   Returns the p 1 level slider value.
-- `setMacroFeedback` at line 2028 through 2038: `void P1LevelSlider::setMacroFeedback(bool targeted, bool hasEffective, double effective)`
+- `setMacroFeedback` at line 2111 through 2121: `void P1LevelSlider::setMacroFeedback(bool targeted, bool hasEffective, double effective)`
   Writes the macro feedback.
-- `resized` at line 2040 through 2043: `void P1LevelSlider::resized()`
+- `resized` at line 2123 through 2126: `void P1LevelSlider::resized()`
   Lays out the child components.
-- `paint` at line 2045 through 2110: `void P1LevelSlider::paint(juce::Graphics& g)`
+- `paint` at line 2128 through 2193: `void P1LevelSlider::paint(juce::Graphics& g)`
   Draws the component.
-- `mouseDown` at line 2112 through 2115: `void P1LevelSlider::mouseDown(const juce::MouseEvent& event)`
+- `mouseDown` at line 2195 through 2198: `void P1LevelSlider::mouseDown(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `mouseDrag` at line 2117 through 2120: `void P1LevelSlider::mouseDrag(const juce::MouseEvent& event)`
+- `mouseDrag` at line 2200 through 2203: `void P1LevelSlider::mouseDrag(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `setFromMouse` at line 2122 through 2133: `void P1LevelSlider::setFromMouse(const juce::MouseEvent& event)`
+- `setFromMouse` at line 2205 through 2216: `void P1LevelSlider::setFromMouse(const juce::MouseEvent& event)`
   Writes the from mouse.
-- `P1VolumeSlider` at line 2135 through 2149: `P1VolumeSlider::P1VolumeSlider(APVTS& state, const juce::String& paramID) : state_(state), paramID_(paramID)`
+- `P1VolumeSlider` at line 2218 through 2232: `P1VolumeSlider::P1VolumeSlider(APVTS& state, const juce::String& paramID) : state_(state), paramID_(paramID)`
   Returns the p 1 volume slider value.
-- `resized` at line 2151 through 2154: `void P1VolumeSlider::resized()`
+- `resized` at line 2234 through 2237: `void P1VolumeSlider::resized()`
   Lays out the child components.
-- `paint` at line 2156 through 2185: `void P1VolumeSlider::paint(juce::Graphics& g)`
+- `paint` at line 2239 through 2268: `void P1VolumeSlider::paint(juce::Graphics& g)`
   Draws the component.
-- `mouseDown` at line 2187 through 2190: `void P1VolumeSlider::mouseDown(const juce::MouseEvent& event)`
+- `mouseDown` at line 2270 through 2273: `void P1VolumeSlider::mouseDown(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `mouseDrag` at line 2192 through 2195: `void P1VolumeSlider::mouseDrag(const juce::MouseEvent& event)`
+- `mouseDrag` at line 2275 through 2278: `void P1VolumeSlider::mouseDrag(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `setFromMouse` at line 2197 through 2207: `void P1VolumeSlider::setFromMouse(const juce::MouseEvent& event)`
+- `setFromMouse` at line 2280 through 2290: `void P1VolumeSlider::setFromMouse(const juce::MouseEvent& event)`
   Writes the from mouse.
-- `P1Card` at line 2209 through 2221: `P1Card::P1Card(juce::String title, std::function<void()> onCopy, std::function<void()> onPaste) : title_(std::move(title))`
+- `P1Card` at line 2292 through 2304: `P1Card::P1Card(juce::String title, std::function<void()> onCopy, std::function<void()> onPaste) : title_(std::move(title))`
   Returns the p 1 card value.
-- `paint` at line 2223 through 2227: `void P1Card::paint(juce::Graphics& g)`
+- `paint` at line 2306 through 2310: `void P1Card::paint(juce::Graphics& g)`
   Draws the component.
-- `resized` at line 2229 through 2240: `void P1Card::resized()`
+- `resized` at line 2312 through 2323: `void P1Card::resized()`
   Lays out the child components.
-- `headerCopyBounds` at line 2242 through 2245: `juce::Rectangle<int> P1Card::headerCopyBounds() const`
+- `headerCopyBounds` at line 2325 through 2328: `juce::Rectangle<int> P1Card::headerCopyBounds() const`
   The copy/paste pair's bounds, so a card can place one more header action to their left.
-- `setHeaderActionWidth` at line 2247 through 2251: `void P1Card::setHeaderActionWidth(int width)`
+- `setHeaderActionWidth` at line 2330 through 2334: `void P1Card::setHeaderActionWidth(int width)`
   Narrow the copy/paste pair to leave room for one more header action.
-- `setHeaderTrailingWidth` at line 2253 through 2257: `void P1Card::setHeaderTrailingWidth(int width)`
+- `setHeaderTrailingWidth` at line 2336 through 2340: `void P1Card::setHeaderTrailingWidth(int width)`
   Writes the header trailing width.
-- `headerTrailingBounds` at line 2259 through 2263: `juce::Rectangle<int> P1Card::headerTrailingBounds() const`
+- `headerTrailingBounds` at line 2342 through 2346: `juce::Rectangle<int> P1Card::headerTrailingBounds() const`
   Returns the header trailing bounds value.
-- `contentArea` at line 2265 through 2268: `juce::Rectangle<int> P1Card::contentArea() const`
+- `contentArea` at line 2348 through 2351: `juce::Rectangle<int> P1Card::contentArea() const`
   Returns the content area value.
-- `P1AlgorithmBlock` at line 2270 through 2273: `P1AlgorithmBlock::P1AlgorithmBlock()`
+- `P1AlgorithmBlock` at line 2353 through 2356: `P1AlgorithmBlock::P1AlgorithmBlock()`
   Returns the p 1 algorithm block value.
-- `setAlgorithm` at line 2275 through 2279: `void P1AlgorithmBlock::setAlgorithm(int algorithm)`
+- `setAlgorithm` at line 2358 through 2362: `void P1AlgorithmBlock::setAlgorithm(int algorithm)`
   Writes the algorithm.
-- `setRingMask` at line 2281 through 2287: `void P1AlgorithmBlock::setRingMask(uint8_t mask)`
+- `setRingMask` at line 2364 through 2370: `void P1AlgorithmBlock::setRingMask(uint8_t mask)`
   Writes the ring mask.
-- `setDirectMask` at line 2289 through 2295: `void P1AlgorithmBlock::setDirectMask(uint8_t mask)`
+- `setDirectMask` at line 2372 through 2378: `void P1AlgorithmBlock::setDirectMask(uint8_t mask)`
   Writes the direct mask.
-- `paint` at line 2297 through 2316: `void P1AlgorithmBlock::paint(juce::Graphics& g)`
+- `paint` at line 2380 through 2399: `void P1AlgorithmBlock::paint(juce::Graphics& g)`
   Draws the component.
-- `mouseUp` at line 2318 through 2322: `void P1AlgorithmBlock::mouseUp(const juce::MouseEvent& event)`
+- `mouseUp` at line 2401 through 2405: `void P1AlgorithmBlock::mouseUp(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `mouseEnter` at line 2324 through 2328: `void P1AlgorithmBlock::mouseEnter(const juce::MouseEvent&)`
+- `mouseEnter` at line 2407 through 2411: `void P1AlgorithmBlock::mouseEnter(const juce::MouseEvent&)`
   Handles a mouse interaction.
-- `mouseExit` at line 2330 through 2334: `void P1AlgorithmBlock::mouseExit(const juce::MouseEvent&)`
+- `mouseExit` at line 2413 through 2417: `void P1AlgorithmBlock::mouseExit(const juce::MouseEvent&)`
   Handles a mouse interaction.
-- `mouseWheelMove` at line 2336 through 2341: `void P1AlgorithmBlock::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& wheel)`
+- `mouseWheelMove` at line 2419 through 2424: `void P1AlgorithmBlock::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& wheel)`
   Handles a mouse interaction.
-- `P1Dialog` at line 2343 through 2374: `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, juce::StringArray buttons, std::function<void(int)> onButton, std::function<void()> onClose) : title_(std::move(title)), body_(std::move(body)), buttons_(std::move(buttons)), onButton_(std::move(onButton)), onClose_(std::move(onClose))`
+- `P1Dialog` at line 2426 through 2457: `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, juce::StringArray buttons, std::function<void(int)> onButton, std::function<void()> onClose) : title_(std::move(title)), body_(std::move(body)), buttons_(std::move(buttons)), onButton_(std::move(onButton)), onClose_(std::move(onClose))`
   Returns the p 1 dialog value.
-- `P1Dialog` at line 2376 through 2394: `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, std::unique_ptr<juce::Component> footer, int footerHeight, std::function<void()> onClose) : title_(std::move(title)), body_(std::move(body)), footer_(std::move(footer)), footerHeight_(footerHeight), onClose_(std::move(onClose))`
+- `P1Dialog` at line 2459 through 2477: `P1Dialog::P1Dialog(juce::String title, std::unique_ptr<juce::Component> body, int width, int height, std::unique_ptr<juce::Component> footer, int footerHeight, std::function<void()> onClose) : title_(std::move(title)), body_(std::move(body)), footer_(std::move(footer)), footerHeight_(footerHeight), onClose_(std::move(onClose))`
   Returns the p 1 dialog value.
-- `paint` at line 2396 through 2413: `void P1Dialog::paint(juce::Graphics& g)`
+- `paint` at line 2479 through 2496: `void P1Dialog::paint(juce::Graphics& g)`
   Draws the component.
-- `resized` at line 2415 through 2465: `void P1Dialog::resized()`
+- `resized` at line 2498 through 2548: `void P1Dialog::resized()`
   Lays out the child components.
-- `mouseUp` at line 2467 through 2477: `void P1Dialog::mouseUp(const juce::MouseEvent& event)`
+- `mouseUp` at line 2550 through 2560: `void P1Dialog::mouseUp(const juce::MouseEvent& event)`
   Handles a mouse interaction.
-- `drawAlgorithmGraph` at line 2479 through 2670: `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)`
+- `drawAlgorithmGraph` at line 2562 through 2753: `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask, uint8_t directMask)`
   Draws the algorithm graph.
 
 ### `plugin/ui/Widgets.h`
@@ -5333,171 +5339,177 @@ paths in depth.
   Lays out the child components.
 - `paint` at line 75 through 75: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `keyPressed` at line 89 through 94: `bool keyPressed(const juce::KeyPress& key) override`
+- `keyPressed` at line 89 through 96: `bool keyPressed(const juce::KeyPress& key) override`
   Handles a key press.
-- `mouseWheelMove` at line 96 through 97: `void mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel) override`
+- `mouseDown` at line 98 through 106: `void mouseDown(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `updateValueText` at line 104 through 104: `void updateValueText()`
+- `mouseUp` at line 108 through 113: `void mouseUp(const juce::MouseEvent& event) override`
+  Handles a mouse interaction.
+- `mouseWheelMove` at line 115 through 116: `void mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel) override`
+  Handles a mouse interaction.
+- `updateValueText` at line 129 through 129: `void updateValueText()`
   Updates the value text.
-- `refreshValueDisplay` at line 105 through 105: `void refreshValueDisplay()`
+- `refreshValueDisplay` at line 130 through 130: `void refreshValueDisplay()`
   Refreshes the value display display.
-- `commitValue` at line 106 through 106: `void commitValue()`
+- `commitValue` at line 131 through 131: `void commitValue()`
   Runs the commit value step for the surrounding code.
-- `snapValue` at line 107 through 107: `void snapValue()`
+- `snapValue` at line 132 through 132: `void snapValue()`
   Runs the snap value step for the surrounding code.
-- `stepRatio` at line 108 through 108: `bool stepRatio(const juce::KeyPress& key)`
+- `stepRatio` at line 133 through 133: `bool stepRatio(const juce::KeyPress& key)`
   Tests the step ratio condition.
-- `isRatio` at line 109 through 109: `bool isRatio() const`
+- `stepValue` at line 134 through 134: `bool stepValue(const juce::KeyPress& key)`
+  Tests the step value condition.
+- `isRatio` at line 135 through 135: `bool isRatio() const`
   Tests whether the the ratio.
-- `paintButton` at line 132 through 133: `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override`
+- `paintButton` at line 159 through 160: `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override`
   Draws the button in its normal, highlighted and down states.
-- `paintButton` at line 140 through 141: `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override`
+- `paintButton` at line 167 through 168: `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override`
   Draws the button in its normal, highlighted and down states.
-- `paintButton` at line 148 through 149: `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override`
+- `paintButton` at line 175 through 176: `void paintButton(juce::Graphics& g, bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override`
   Draws the button in its normal, highlighted and down states.
-- `P1Choice` at line 159 through 159: `P1Choice() = default`
+- `P1Choice` at line 186 through 186: `P1Choice() = default`
   Constructs the object.
-- `resized` at line 166 through 166: `void resized() override`
+- `resized` at line 193 through 193: `void resized() override`
   Lays out the child components.
-- `updateFromNormalized` at line 169 through 169: `void updateFromNormalized(float normalized)`
+- `updateFromNormalized` at line 196 through 196: `void updateFromNormalized(float normalized)`
   Updates the from normalized.
-- `setLabels` at line 180 through 180: `void setLabels(const juce::StringArray& labels)`
+- `setLabels` at line 207 through 207: `void setLabels(const juce::StringArray& labels)`
   Writes the labels.
-- `setActive` at line 181 through 181: `void setActive(int index)`
+- `setActive` at line 208 through 208: `void setActive(int index)`
   Sets the active flag.
-- `setCompact` at line 182 through 182: `void setCompact(bool compact)`
+- `setCompact` at line 209 through 209: `void setCompact(bool compact)`
   Sets the compact flag.
-- `resized` at line 183 through 183: `void resized() override`
+- `resized` at line 210 through 210: `void resized() override`
   Lays out the child components.
-- `paint` at line 184 through 184: `void paint(juce::Graphics& g) override`
+- `paint` at line 211 through 211: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `paintButton` at line 191 through 191: `void paintButton(juce::Graphics& g, bool highlighted, bool down) override`
+- `paintButton` at line 218 through 218: `void paintButton(juce::Graphics& g, bool highlighted, bool down) override`
   Draws the button in its normal, highlighted and down states.
-- `setSamples` at line 207 through 207: `void setSamples(const float* samples, int count)`
+- `setSamples` at line 234 through 234: `void setSamples(const float* samples, int count)`
   Writes the samples.
-- `paint` at line 208 through 208: `void paint(juce::Graphics& g) override`
+- `paint` at line 235 through 235: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `setSampleRate` at line 219 through 219: `void setSampleRate(double sampleRate)`
+- `setSampleRate` at line 246 through 246: `void setSampleRate(double sampleRate)`
   The operator and part taps run at 96 kHz; the header output spectro overrides this with the host rate.
-- `setSamples` at line 220 through 220: `void setSamples(const float* samples, int count)`
+- `setSamples` at line 247 through 247: `void setSamples(const float* samples, int count)`
   Writes the samples.
-- `appendSamples` at line 224 through 224: `void appendSamples(const float* samples, int count)`
+- `appendSamples` at line 251 through 251: `void appendSamples(const float* samples, int count)`
   Append the newest audio to the rolling window. The FFT always sees a full window, which removes the frame-to-frame zero-padding flicker at low frequencies.
-- `paint` at line 225 through 225: `void paint(juce::Graphics& g) override`
+- `paint` at line 252 through 252: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `mouseMove` at line 226 through 226: `void mouseMove(const juce::MouseEvent& event) override`
+- `mouseMove` at line 253 through 253: `void mouseMove(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `mouseExit` at line 227 through 227: `void mouseExit(const juce::MouseEvent& event) override`
+- `mouseExit` at line 254 through 254: `void mouseExit(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `rebuildBars` at line 230 through 230: `void rebuildBars()`
+- `rebuildBars` at line 257 through 257: `void rebuildBars()`
   A logarithmic frequency axis gives the low end more bars and reaches * 20 kHz at the right edge.
-- `updateHover` at line 231 through 231: `void updateHover(int x)`
+- `updateHover` at line 258 through 258: `void updateHover(int x)`
   Updates the hover.
-- `paint` at line 257 through 257: `void paint(juce::Graphics& g) override`
+- `paint` at line 284 through 284: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `mouseDown` at line 258 through 258: `void mouseDown(const juce::MouseEvent& event) override`
+- `mouseDown` at line 285 through 285: `void mouseDown(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `mouseDrag` at line 259 through 259: `void mouseDrag(const juce::MouseEvent& event) override`
+- `mouseDrag` at line 286 through 286: `void mouseDrag(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `levels` at line 261 through 261: `std::vector<double> levels() const`
+- `levels` at line 288 through 288: `std::vector<double> levels() const`
   Returns the levels value.
-- `setLevels` at line 262 through 262: `void setLevels(const std::vector<double>& levels)`
+- `setLevels` at line 289 through 289: `void setLevels(const std::vector<double>& levels)`
   Writes the levels.
-- `setFirstHarmonic` at line 263 through 263: `void setFirstHarmonic(int first)`
+- `setFirstHarmonic` at line 290 through 290: `void setFirstHarmonic(int first)`
   Writes the first harmonic.
-- `setGroupTest` at line 264 through 264: `void setGroupTest(std::function<bool(int)> test)`
+- `setGroupTest` at line 291 through 291: `void setGroupTest(std::function<bool(int)> test)`
   Writes the group test.
-- `setEditWindow` at line 267 through 267: `void setEditWindow(int first, int last)`
+- `setEditWindow` at line 294 through 294: `void setEditWindow(int first, int last)`
   The selection window in absolute harmonics, and the live/dead test that composes with it. Freehand editing only writes a bar both allow.
-- `setEditTest` at line 268 through 268: `void setEditTest(std::function<bool(int, double)> test)`
+- `setEditTest` at line 295 through 295: `void setEditTest(std::function<bool(int, double)> test)`
   Writes the edit test.
-- `setFromMouse` at line 272 through 272: `void setFromMouse(const juce::MouseEvent& event)`
+- `setFromMouse` at line 299 through 299: `void setFromMouse(const juce::MouseEvent& event)`
   Writes the from mouse.
-- `levelAt` at line 273 through 273: `double levelAt(int index) const`
+- `levelAt` at line 300 through 300: `double levelAt(int index) const`
   Returns the level at value.
-- `setLevel` at line 274 through 274: `void setLevel(int index, double value)`
+- `setLevel` at line 301 through 301: `void setLevel(int index, double value)`
   Writes the level.
-- `inWindow` at line 275 through 275: `bool inWindow(int harmonic) const`
+- `inWindow` at line 302 through 302: `bool inWindow(int harmonic) const`
   Tests the in window condition.
-- `paint` at line 293 through 293: `void paint(juce::Graphics& g) override`
+- `paint` at line 320 through 320: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `setLiveMorph` at line 295 through 295: `void setLiveMorph(double value)`
+- `setLiveMorph` at line 322 through 322: `void setLiveMorph(double value)`
   The morph the engine last read, 0 to 1, or -1 for the base parameter.
-- `tick` at line 296 through 296: `void tick()`
+- `tick` at line 323 through 323: `void tick()`
   Repaint only when the drawn parameter state changed.
-- `levelAt` at line 299 through 299: `double levelAt(const juce::StringArray& ids, int index) const`
+- `levelAt` at line 326 through 326: `double levelAt(const juce::StringArray& ids, int index) const`
   Returns the level at value.
-- `paint` at line 328 through 328: `void paint(juce::Graphics& g) override`
+- `paint` at line 355 through 355: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `refresh` at line 329 through 329: `void refresh()`
+- `refresh` at line 356 through 356: `void refresh()`
   Refreshes the display.
-- `tick` at line 331 through 331: `void tick()`
+- `tick` at line 358 through 358: `void tick()`
   Repaint only when the drawn parameter state changed.
-- `paint` at line 352 through 352: `void paint(juce::Graphics& g) override`
+- `paint` at line 379 through 379: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `tick` at line 353 through 353: `void tick()`
+- `tick` at line 380 through 380: `void tick()`
   Repaint only when the drawn parameter state changed.
-- `resized` at line 367 through 367: `void resized() override`
+- `resized` at line 394 through 394: `void resized() override`
   Lays out the child components.
-- `paint` at line 368 through 368: `void paint(juce::Graphics& g) override`
+- `paint` at line 395 through 395: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `mouseDown` at line 369 through 369: `void mouseDown(const juce::MouseEvent& event) override`
+- `mouseDown` at line 396 through 396: `void mouseDown(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `mouseDrag` at line 370 through 370: `void mouseDrag(const juce::MouseEvent& event) override`
+- `mouseDrag` at line 397 through 397: `void mouseDrag(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `macroParamIndex` at line 371 through 371: `int macroParamIndex() const override`
+- `macroParamIndex` at line 398 through 398: `int macroParamIndex() const override`
   Returns the manifest index used for macro feedback.
-- `setMacroFeedback` at line 372 through 373: `void setMacroFeedback(bool targeted, bool hasEffective, double effective) override`
+- `setMacroFeedback` at line 399 through 400: `void setMacroFeedback(bool targeted, bool hasEffective, double effective) override`
   Writes the macro feedback.
-- `setFromMouse` at line 376 through 376: `void setFromMouse(const juce::MouseEvent& event)`
+- `setFromMouse` at line 403 through 403: `void setFromMouse(const juce::MouseEvent& event)`
   Writes the from mouse.
-- `resized` at line 398 through 398: `void resized() override`
+- `resized` at line 425 through 425: `void resized() override`
   Lays out the child components.
-- `paint` at line 399 through 399: `void paint(juce::Graphics& g) override`
+- `paint` at line 426 through 426: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `mouseDown` at line 400 through 400: `void mouseDown(const juce::MouseEvent& event) override`
+- `mouseDown` at line 427 through 427: `void mouseDown(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `mouseDrag` at line 401 through 401: `void mouseDrag(const juce::MouseEvent& event) override`
+- `mouseDrag` at line 428 through 428: `void mouseDrag(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `setFromMouse` at line 404 through 404: `void setFromMouse(const juce::MouseEvent& event)`
+- `setFromMouse` at line 431 through 431: `void setFromMouse(const juce::MouseEvent& event)`
   Writes the from mouse.
-- `paint` at line 417 through 417: `void paint(juce::Graphics& g) override`
+- `paint` at line 444 through 444: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `resized` at line 418 through 418: `void resized() override`
+- `resized` at line 445 through 445: `void resized() override`
   Lays out the child components.
-- `setHeaderTrailingWidth` at line 420 through 420: `void setHeaderTrailingWidth(int width)`
+- `setHeaderTrailingWidth` at line 447 through 447: `void setHeaderTrailingWidth(int width)`
   Writes the header trailing width.
-- `setHeaderActionWidth` at line 422 through 422: `void setHeaderActionWidth(int width)`
+- `setHeaderActionWidth` at line 449 through 449: `void setHeaderActionWidth(int width)`
   Narrow the copy/paste pair to leave room for one more header action.
-- `headerTrailingBounds` at line 423 through 423: `juce::Rectangle<int> headerTrailingBounds() const`
+- `headerTrailingBounds` at line 450 through 450: `juce::Rectangle<int> headerTrailingBounds() const`
   Returns the header trailing bounds value.
-- `headerCopyBounds` at line 426 through 426: `juce::Rectangle<int> headerCopyBounds() const`
+- `headerCopyBounds` at line 453 through 453: `juce::Rectangle<int> headerCopyBounds() const`
   The copy/paste pair's bounds, so a card can place one more header action to their left.
-- `contentArea` at line 427 through 427: `juce::Rectangle<int> contentArea() const`
+- `contentArea` at line 454 through 454: `juce::Rectangle<int> contentArea() const`
   Returns the content area value.
-- `setAlgorithm` at line 442 through 442: `void setAlgorithm(int algorithm)`
+- `setAlgorithm` at line 469 through 469: `void setAlgorithm(int algorithm)`
   Writes the algorithm.
-- `setRingMask` at line 443 through 443: `void setRingMask(uint8_t mask)`
+- `setRingMask` at line 470 through 470: `void setRingMask(uint8_t mask)`
   Writes the ring mask.
-- `setDirectMask` at line 444 through 444: `void setDirectMask(uint8_t mask)`
+- `setDirectMask` at line 471 through 471: `void setDirectMask(uint8_t mask)`
   Writes the direct mask.
-- `paint` at line 445 through 445: `void paint(juce::Graphics& g) override`
-  Draws the component.
-- `mouseUp` at line 446 through 446: `void mouseUp(const juce::MouseEvent& event) override`
-  Handles a mouse interaction.
-- `mouseEnter` at line 447 through 447: `void mouseEnter(const juce::MouseEvent& event) override`
-  Handles a mouse interaction.
-- `mouseExit` at line 448 through 448: `void mouseExit(const juce::MouseEvent& event) override`
-  Handles a mouse interaction.
-- `mouseWheelMove` at line 449 through 450: `void mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel) override`
-  Handles a mouse interaction.
 - `paint` at line 472 through 472: `void paint(juce::Graphics& g) override`
   Draws the component.
-- `resized` at line 473 through 473: `void resized() override`
-  Lays out the child components.
-- `mouseUp` at line 474 through 474: `void mouseUp(const juce::MouseEvent& event) override`
+- `mouseUp` at line 473 through 473: `void mouseUp(const juce::MouseEvent& event) override`
   Handles a mouse interaction.
-- `drawAlgorithmGraph` at line 489 through 491: `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask = 0, uint8_t directMask = 0)`
+- `mouseEnter` at line 474 through 474: `void mouseEnter(const juce::MouseEvent& event) override`
+  Handles a mouse interaction.
+- `mouseExit` at line 475 through 475: `void mouseExit(const juce::MouseEvent& event) override`
+  Handles a mouse interaction.
+- `mouseWheelMove` at line 476 through 477: `void mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel) override`
+  Handles a mouse interaction.
+- `paint` at line 499 through 499: `void paint(juce::Graphics& g) override`
+  Draws the component.
+- `resized` at line 500 through 500: `void resized() override`
+  Lays out the child components.
+- `mouseUp` at line 501 through 501: `void mouseUp(const juce::MouseEvent& event) override`
+  Handles a mouse interaction.
+- `drawAlgorithmGraph` at line 516 through 518: `void drawAlgorithmGraph(juce::Graphics& g, juce::Rectangle<float> area, int algorithm, uint8_t ringMask = 0, uint8_t directMask = 0)`
   Draws the algorithm graph.
 
 ### `tools/audit_modules.py`

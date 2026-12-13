@@ -632,8 +632,8 @@ TypePAlphaAudioProcessor::createLayout()
         auto attributes = juce::AudioParameterIntAttributes()
                               .withAutomatable(spec.automatable);
         if (display == "cutoff" || display == "oct" || display == "pct" ||
-            display == "frac3" || display == "lfo_wave" ||
-            display == "division") {
+            display == "semi_cent" || display == "frac3" ||
+            display == "lfo_wave" || display == "division") {
             attributes = attributes
                 .withStringFromValueFunction([spec](int value, int) {
                     return p1::ui::formatParamValue(spec, value);

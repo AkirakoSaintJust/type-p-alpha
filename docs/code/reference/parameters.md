@@ -9,7 +9,7 @@ offset by 1,145.
 | ID | Name | Target | Range | Default | Curve | Rate | Display | Auto | Mod |
 | ---: | --- | --- | --- | ---: | --- | --- | --- | --- | --- |
 | 0 | `op1_ratio.p0` | `op1.ph.inc_ratio.p0` | 32768..1048576 | 65536 | linear | block | ratio | yes | no |
-| 1 | `op1_detune.p0` | `op1.ph.detune.p0` | -50..50 | 0 | linear | block | cent | yes | no |
+| 1 | `op1_detune.p0` | `op1.ph.detune.p0` | -1200..1200 | 0 | linear | block | semi_cent | yes | no |
 | 2 | `op1_fixed.p0` | `op1.ph.fixed.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 3 | `op1_fixed_hz.p0` | `op1.ph.fixed_hz.p0` | 0..20000 | 440 | hz0log | block | fixed_hz | yes | no |
 | 4 | `op1_sync_on.p0` | `op1.sync.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
@@ -237,7 +237,7 @@ offset by 1,145.
 | 226 | `op1_spec_lfo_depth_fade.p0` | `op1.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 227 | `op1_spec_lfo_on.p0` | `op1.speclfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 228 | `op2_ratio.p0` | `op2.ph.inc_ratio.p0` | 32768..1048576 | 65536 | linear | block | ratio | yes | no |
-| 229 | `op2_detune.p0` | `op2.ph.detune.p0` | -50..50 | 0 | linear | block | cent | yes | no |
+| 229 | `op2_detune.p0` | `op2.ph.detune.p0` | -1200..1200 | 0 | linear | block | semi_cent | yes | no |
 | 230 | `op2_fixed.p0` | `op2.ph.fixed.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 231 | `op2_fixed_hz.p0` | `op2.ph.fixed_hz.p0` | 0..20000 | 440 | hz0log | block | fixed_hz | yes | no |
 | 232 | `op2_sync_on.p0` | `op2.sync.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
@@ -465,7 +465,7 @@ offset by 1,145.
 | 454 | `op2_spec_lfo_depth_fade.p0` | `op2.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 455 | `op2_spec_lfo_on.p0` | `op2.speclfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 456 | `op3_ratio.p0` | `op3.ph.inc_ratio.p0` | 32768..1048576 | 65536 | linear | block | ratio | yes | no |
-| 457 | `op3_detune.p0` | `op3.ph.detune.p0` | -50..50 | 0 | linear | block | cent | yes | no |
+| 457 | `op3_detune.p0` | `op3.ph.detune.p0` | -1200..1200 | 0 | linear | block | semi_cent | yes | no |
 | 458 | `op3_fixed.p0` | `op3.ph.fixed.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 459 | `op3_fixed_hz.p0` | `op3.ph.fixed_hz.p0` | 0..20000 | 440 | hz0log | block | fixed_hz | yes | no |
 | 460 | `op3_sync_on.p0` | `op3.sync.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
@@ -693,7 +693,7 @@ offset by 1,145.
 | 682 | `op3_spec_lfo_depth_fade.p0` | `op3.speclfo.depth_fade.p0` | 0..99 | 0 | linear | block | fade | yes | no |
 | 683 | `op3_spec_lfo_on.p0` | `op3.speclfo.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 684 | `op4_ratio.p0` | `op4.ph.inc_ratio.p0` | 32768..1048576 | 65536 | linear | block | ratio | yes | no |
-| 685 | `op4_detune.p0` | `op4.ph.detune.p0` | -50..50 | 0 | linear | block | cent | yes | no |
+| 685 | `op4_detune.p0` | `op4.ph.detune.p0` | -1200..1200 | 0 | linear | block | semi_cent | yes | no |
 | 686 | `op4_fixed.p0` | `op4.ph.fixed.p0` | 0..1 | 0 | linear | block | onoff | yes | no |
 | 687 | `op4_fixed_hz.p0` | `op4.ph.fixed_hz.p0` | 0..20000 | 440 | hz0log | block | fixed_hz | yes | no |
 | 688 | `op4_sync_on.p0` | `op4.sync.on.p0` | 0..1 | 0 | linear | block | onoff | yes | no |

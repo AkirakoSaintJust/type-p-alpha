@@ -12,8 +12,8 @@ definition. An empty description means the declaration has no leading comment.
 | `CC_NONE` | macro | `engine/gen/cc_map.h:8` | `#define CC_NONE 0xFFFFu` |  |
 | `cc_to_param` | global | `engine/gen/cc_map.h:9` | `static const uint16_t cc_to_param[128] = { 65535u, 65535u, 65535u, 65535u, 65535u, 65535u, 65535u, 65535u, 65535u, 65...` |  |
 | `param_to_cc` | global | `engine/gen/cc_map.h:28` | `static const uint8_t param_to_cc[2355] = { 21u, 255u, 255u, 255u, 255u, 255u, 255u, 255u, 255u, 255u, 255u, 255u, 255...` |  |
-| `param_min` | global | `engine/gen/cc_map.h:228` | `static const int32_t param_min[2355] = { 32768, -50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0...` |  |
-| `param_max` | global | `engine/gen/cc_map.h:526` | `static const int32_t param_max[2355] = { 1048576, 50, 1, 20000, 1, 1048576, 99, 1, 99, 99, 99, 65535, 65535, 65535, 9...` |  |
+| `param_min` | global | `engine/gen/cc_map.h:228` | `static const int32_t param_min[2355] = { 32768, -1200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,...` |  |
+| `param_max` | global | `engine/gen/cc_map.h:526` | `static const int32_t param_max[2355] = { 1048576, 1200, 1, 20000, 1, 1048576, 99, 1, 99, 99, 99, 65535, 65535, 65535,...` |  |
 | `DSP_TAP_FRAMES` | macro | `engine/gen/dsp.h:7` | `#define DSP_TAP_FRAMES 256u` |  |
 | `NVOICE` | macro | `engine/gen/dsp.h:8` | `#define NVOICE 24` |  |
 | `N_PART` | macro | `engine/gen/dsp.h:9` | `#define N_PART 2` |  |
@@ -27,11 +27,11 @@ definition. An empty description means the declaration has no leading comment.
 | `p1_log2_q16` | global | `engine/gen/math_tables.h:98` | `static const int32_t p1_log2_q16[256] = { 0, 369, 736, 1102, 1466, 1829, 2190, 2551, 2909, 3267, 3623, 3978, 4331, 46...` |  |
 | `p1_semi_q16` | global | `engine/gen/math_tables.h:133` | `static const int32_t p1_semi_q16[12] = { 65536, 69433, 73562, 77936, 82570, 87480, 92682, 98193, 104032, 110218, 1167...` |  |
 | `p1_cent_q16` | global | `engine/gen/math_tables.h:138` | `static const int32_t p1_cent_q16[100] = { 65536, 65574, 65612, 65650, 65688, 65726, 65764, 65802, 65840, 65878, 65916...` |  |
-| `p1_detune_pitch` | global | `engine/gen/math_tables.h:154` | `static const int32_t p1_detune_pitch[101] = { -933, -914, -896, -878, -859, -841, -822, -804, -785, -767, -748, -730,...` |  |
-| `p1_rate_coeff` | global | `engine/gen/math_tables.h:170` | `static const int32_t p1_rate_coeff[100] = { 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 13, 13, 14, 15, 16, 17,...` |  |
-| `p1_rate_coeff_r3` | global | `engine/gen/math_tables.h:186` | `static const int32_t p1_rate_coeff_r3[100] = { 2, 3, 4, 4, 5, 5, 6, 6, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18, 20, 22...` |  |
-| `p1_level_gain` | global | `engine/gen/math_tables.h:202` | `static const int32_t p1_level_gain[100] = { 0, 7, 8, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 21, 23, 25, 28, 30, 33...` |  |
-| `p1_filter_g_q16` | global | `engine/gen/math_tables.h:218` | `static const int32_t p1_filter_g_q16[257] = { 15, 16, 16, 17, 17, 18, 18, 19, 20, 20, 21, 22, 23, 23, 24, 25, 26, 27,...` |  |
+| `p1_detune_pitch` | global | `engine/gen/math_tables.h:154` | `static const int32_t p1_detune_pitch[2401] = { -16384, -16375, -16365, -16356, -16346, -16337, -16327, -16318, -16308...` |  |
+| `p1_rate_coeff` | global | `engine/gen/math_tables.h:458` | `static const int32_t p1_rate_coeff[100] = { 6, 6, 6, 7, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 13, 13, 14, 15, 16, 17,...` |  |
+| `p1_rate_coeff_r3` | global | `engine/gen/math_tables.h:474` | `static const int32_t p1_rate_coeff_r3[100] = { 2, 3, 4, 4, 5, 5, 6, 6, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 18, 20, 22...` |  |
+| `p1_level_gain` | global | `engine/gen/math_tables.h:490` | `static const int32_t p1_level_gain[100] = { 0, 7, 8, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 21, 23, 25, 28, 30, 33...` |  |
+| `p1_filter_g_q16` | global | `engine/gen/math_tables.h:506` | `static const int32_t p1_filter_g_q16[257] = { 15, 16, 16, 17, 17, 18, 18, 19, 20, 20, 21, 22, 23, 23, 24, 25, 26, 27,...` |  |
 | `p1_naive_wave` | global | `engine/gen/naive_wave.h:14` | `static const int16_t p1_naive_wave[14336] = { -2080, -6148, -10135, -13987, -17656, -21096, -24269, -27140, -29683, -...` |  |
 | `p1_naive_base` | global | `engine/gen/naive_wave.h:913` | `static const uint8_t p1_naive_base[4] = { 0, 6, 7, 8, }` |  |
 | `table_routing` | global | `engine/gen/tables.c:4` | `const int16_t table_routing[300] = { 0, 0, 0, 0, 32767, 0, 0, 0, 0, 32767, 0, 0, 0, 0, 32767, 0, 0, 0, 0, 32767, 0, 0...` |  |

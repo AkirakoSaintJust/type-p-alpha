@@ -151,32 +151,32 @@ field index in `state-fields.md`.
 | `FollowTarget` | struct | `plugin/ui/ParamIDs.h:381` | 4 |  |
 | `P1LookAndFeel` | class | `plugin/ui/Theme.h:31` | 5 |  |
 | `KnobLookAndFeel` | class | `plugin/ui/Theme.h:53` | 1 |  |
-| `Item` | struct | `plugin/ui/Widgets.cpp:2430` | 2 |  |
-| `Layout` | struct | `plugin/ui/Widgets.cpp:2482` | 6 |  |
-| `RingBox` | struct | `plugin/ui/Widgets.cpp:2513` | 4 |  |
+| `Item` | struct | `plugin/ui/Widgets.cpp:2513` | 2 |  |
+| `Layout` | struct | `plugin/ui/Widgets.cpp:2565` | 6 |  |
+| `RingBox` | struct | `plugin/ui/Widgets.cpp:2596` | 4 |  |
 | `MacroFeedbackTarget` | class | `plugin/ui/Widgets.h:35` | 2 | A control whose parameter can be a macro destination. The editor asks the processor once per refresh and the control draws the stored value with the effective value beside it while a macro deviates. |
 | `ParamValueLabel` | class | `plugin/ui/Widgets.h:46` | 6 | The value line of a knob. A plain value draws in its stored colour. When a targeted parameter has an effective value, the stored value keeps its unit and the effective value follows in smaller green type without a unit. |
-| `ParamKnob` | class | `plugin/ui/Widgets.h:59` | 31 | A parameter-bound rotary knob with a value line and macro feedback. |
-| `KnobSlider` | class | `plugin/ui/Widgets.h:87` | 4 | Arrow keys step a detented ratio knob to the next detent instead of nudging the raw value, which would snap straight back to where it was. |
-| `P1Button` | class | `plugin/ui/Widgets.h:129` | 1 |  |
-| `P1MuteTile` | class | `plugin/ui/Widgets.h:136` | 1 |  |
-| `P1Toggle` | class | `plugin/ui/Widgets.h:144` | 4 |  |
-| `P1Choice` | class | `plugin/ui/Widgets.h:157` | 0 |  |
-| `ParamChoice` | class | `plugin/ui/Widgets.h:162` | 6 |  |
-| `P1TabBar` | class | `plugin/ui/Widgets.h:177` | 11 |  |
-| `Tab` | class | `plugin/ui/Widgets.h:188` | 3 |  |
-| `P1Scope` | class | `plugin/ui/Widgets.h:204` | 3 |  |
-| `P1Spectro` | class | `plugin/ui/Widgets.h:214` | 27 |  |
-| `P1SpectralBars` | class | `plugin/ui/Widgets.h:253` | 22 | The editable 64-bar spectral level display. |
-| `P1SpectrumDisplay` | class | `plugin/ui/Widgets.h:287` | 14 | The a/b spectral display with the live morph cursor. |
-| `EnvelopeShape` | enum | `plugin/ui/Widgets.h:314` | 3 |  |
-| `P1Envelope` | class | `plugin/ui/Widgets.h:320` | 15 | The envelope graph for the operator, filter, pan and spectral envelopes. |
-| `P1Wave` | class | `plugin/ui/Widgets.h:349` | 7 | The small waveform preview. |
-| `P1LevelSlider` | class | `plugin/ui/Widgets.h:363` | 18 |  |
-| `P1VolumeSlider` | class | `plugin/ui/Widgets.h:395` | 10 | The master output fader. The parameter is the fader position, so the fill is linear in position whilst the gain follows the law in VolumeLaw.h, and the unity mark sits at 75 percent of the track. |
-| `P1Card` | class | `plugin/ui/Widgets.h:413` | 14 | The shared card frame and header. |
-| `P1AlgorithmBlock` | class | `plugin/ui/Widgets.h:439` | 14 |  |
-| `P1Dialog` | class | `plugin/ui/Widgets.h:462` | 13 |  |
+| `ParamKnob` | class | `plugin/ui/Widgets.h:59` | 33 | A parameter-bound rotary knob with a value line and macro feedback. |
+| `KnobSlider` | class | `plugin/ui/Widgets.h:87` | 8 | Arrow keys step a detented ratio knob to the next detent instead of nudging the raw value, which would snap straight back to where it was. |
+| `P1Button` | class | `plugin/ui/Widgets.h:156` | 1 |  |
+| `P1MuteTile` | class | `plugin/ui/Widgets.h:163` | 1 |  |
+| `P1Toggle` | class | `plugin/ui/Widgets.h:171` | 4 |  |
+| `P1Choice` | class | `plugin/ui/Widgets.h:184` | 0 |  |
+| `ParamChoice` | class | `plugin/ui/Widgets.h:189` | 6 |  |
+| `P1TabBar` | class | `plugin/ui/Widgets.h:204` | 11 |  |
+| `Tab` | class | `plugin/ui/Widgets.h:215` | 3 |  |
+| `P1Scope` | class | `plugin/ui/Widgets.h:231` | 3 |  |
+| `P1Spectro` | class | `plugin/ui/Widgets.h:241` | 27 |  |
+| `P1SpectralBars` | class | `plugin/ui/Widgets.h:280` | 22 | The editable 64-bar spectral level display. |
+| `P1SpectrumDisplay` | class | `plugin/ui/Widgets.h:314` | 14 | The a/b spectral display with the live morph cursor. |
+| `EnvelopeShape` | enum | `plugin/ui/Widgets.h:341` | 3 |  |
+| `P1Envelope` | class | `plugin/ui/Widgets.h:347` | 15 | The envelope graph for the operator, filter, pan and spectral envelopes. |
+| `P1Wave` | class | `plugin/ui/Widgets.h:376` | 7 | The small waveform preview. |
+| `P1LevelSlider` | class | `plugin/ui/Widgets.h:390` | 18 |  |
+| `P1VolumeSlider` | class | `plugin/ui/Widgets.h:422` | 10 | The master output fader. The parameter is the fader position, so the fill is linear in position whilst the gain follows the law in VolumeLaw.h, and the unity mark sits at 75 percent of the track. |
+| `P1Card` | class | `plugin/ui/Widgets.h:440` | 14 | The shared card frame and header. |
+| `P1AlgorithmBlock` | class | `plugin/ui/Widgets.h:466` | 14 |  |
+| `P1Dialog` | class | `plugin/ui/Widgets.h:489` | 13 |  |
 | `Function` | class | `tools/gen_code_docs.py:52` | 0 |  |
 | `Type` | class | `tools/gen_code_docs.py:65` | 0 |  |
 | `Symbol` | class | `tools/gen_code_docs.py:77` | 0 |  |
@@ -2593,7 +2593,7 @@ Fields and enumerators:
 
 ### `Item`
 
-`struct` at `plugin/ui/Widgets.cpp:2430` through line 2433.
+`struct` at `plugin/ui/Widgets.cpp:2513` through line 2516.
 
 Fields and enumerators:
 
@@ -2602,7 +2602,7 @@ Fields and enumerators:
 
 ### `Layout`
 
-`struct` at `plugin/ui/Widgets.cpp:2482` through line 2489.
+`struct` at `plugin/ui/Widgets.cpp:2565` through line 2572.
 
 Fields and enumerators:
 
@@ -2615,7 +2615,7 @@ Fields and enumerators:
 
 ### `RingBox`
 
-`struct` at `plugin/ui/Widgets.cpp:2513` through line 2518.
+`struct` at `plugin/ui/Widgets.cpp:2596` through line 2601.
 
 Fields and enumerators:
 
@@ -2656,7 +2656,7 @@ Fields and enumerators:
 
 ### `ParamKnob`
 
-`class` at `plugin/ui/Widgets.h:59` through line 127.
+`class` at `plugin/ui/Widgets.h:59` through line 154.
 
 A parameter-bound rotary knob with a value line and macro feedback.
 
@@ -2670,12 +2670,13 @@ Fields and enumerators:
 - `void paint(juce::Graphics& g) override;`
 - `std::function<void()> onUserEdit;`
 - `std::function<void()> onUserEditEnd;`
-- `class KnobSlider : public juce::Slider { public: bool keyPressed(const juce::KeyPress& key) override { if (onDetentKey && onDetentKey(key)) return true; return juce::Slider::keyPressed(key); } void...`
+- `class KnobSlider : public juce::Slider { public: bool keyPressed(const juce::KeyPress& key) override { if (onDetentKey && onDetentKey(key)) return true; if (onStepKey && onStepKey(key)) return true...`
 - `void updateValueText();`
 - `void refreshValueDisplay();`
 - `void commitValue();`
 - `void snapValue();`
 - `bool stepRatio(const juce::KeyPress& key);`
+- `bool stepValue(const juce::KeyPress& key);`
 - `bool isRatio() const;`
 - `APVTS& state_;`
 - `juce::String paramID_;`
@@ -2690,6 +2691,7 @@ Fields and enumerators:
 - `float labelSize_ = 0.0f;`
 - `bool hasName_ = true;`
 - `bool snapping_ = false;`
+- `bool semiDetent_ = false;`
 - `bool macroTargeted_ = false;`
 - `bool macroHasEffective_ = false;`
 - `double macroEffective_ = 0.0;`
@@ -2701,7 +2703,7 @@ Methods:
 
 ### `KnobSlider`
 
-`class` at `plugin/ui/Widgets.h:87` through line 102.
+`class` at `plugin/ui/Widgets.h:87` through line 127.
 
 Arrow keys step a detented ratio knob to the next detent instead of nudging the raw value, which would snap straight back to where it was.
 
@@ -2709,16 +2711,22 @@ Fields and enumerators:
 
 - `void mouseWheelMove(const juce::MouseEvent& event, const juce::MouseWheelDetails& wheel) override;`
 - `std::function<bool(const juce::KeyPress&)> onDetentKey;`
+- `std::function<bool(const juce::KeyPress&)> onStepKey;`
 - `std::function<void()> onUserEdit;`
 - `std::function<void()> onUserEditEnd;`
+- `bool fineDefault_ = false;`
+- `int fineSensitivity_ = 2200;`
+- `int coarseSensitivity_ = 220;`
 
 Methods:
 
 - `bool keyPressed(const juce::KeyPress& key) override`
+- `void mouseDown(const juce::MouseEvent& event) override`
+- `void mouseUp(const juce::MouseEvent& event) override`
 
 ### `P1Button`
 
-`class` at `plugin/ui/Widgets.h:129` through line 134.
+`class` at `plugin/ui/Widgets.h:156` through line 161.
 
 Fields and enumerators:
 
@@ -2726,7 +2734,7 @@ Fields and enumerators:
 
 ### `P1MuteTile`
 
-`class` at `plugin/ui/Widgets.h:136` through line 142.
+`class` at `plugin/ui/Widgets.h:163` through line 169.
 
 Fields and enumerators:
 
@@ -2734,7 +2742,7 @@ Fields and enumerators:
 
 ### `P1Toggle`
 
-`class` at `plugin/ui/Widgets.h:144` through line 155.
+`class` at `plugin/ui/Widgets.h:171` through line 182.
 
 Fields and enumerators:
 
@@ -2745,7 +2753,7 @@ Fields and enumerators:
 
 ### `P1Choice`
 
-`class` at `plugin/ui/Widgets.h:157` through line 160.
+`class` at `plugin/ui/Widgets.h:184` through line 187.
 
 Methods:
 
@@ -2753,7 +2761,7 @@ Methods:
 
 ### `ParamChoice`
 
-`class` at `plugin/ui/Widgets.h:162` through line 175.
+`class` at `plugin/ui/Widgets.h:189` through line 202.
 
 Fields and enumerators:
 
@@ -2766,7 +2774,7 @@ Fields and enumerators:
 
 ### `P1TabBar`
 
-`class` at `plugin/ui/Widgets.h:177` through line 202.
+`class` at `plugin/ui/Widgets.h:204` through line 229.
 
 Fields and enumerators:
 
@@ -2784,7 +2792,7 @@ Fields and enumerators:
 
 ### `Tab`
 
-`class` at `plugin/ui/Widgets.h:188` through line 196.
+`class` at `plugin/ui/Widgets.h:215` through line 223.
 
 Fields and enumerators:
 
@@ -2794,7 +2802,7 @@ Fields and enumerators:
 
 ### `P1Scope`
 
-`class` at `plugin/ui/Widgets.h:204` through line 212.
+`class` at `plugin/ui/Widgets.h:231` through line 239.
 
 Fields and enumerators:
 
@@ -2804,7 +2812,7 @@ Fields and enumerators:
 
 ### `P1Spectro`
 
-`class` at `plugin/ui/Widgets.h:214` through line 251.
+`class` at `plugin/ui/Widgets.h:241` through line 278.
 
 Fields and enumerators:
 
@@ -2838,7 +2846,7 @@ Fields and enumerators:
 
 ### `P1SpectralBars`
 
-`class` at `plugin/ui/Widgets.h:253` through line 285.
+`class` at `plugin/ui/Widgets.h:280` through line 312.
 
 The editable 64-bar spectral level display.
 
@@ -2869,7 +2877,7 @@ Fields and enumerators:
 
 ### `P1SpectrumDisplay`
 
-`class` at `plugin/ui/Widgets.h:287` through line 312.
+`class` at `plugin/ui/Widgets.h:314` through line 339.
 
 The a/b spectral display with the live morph cursor.
 
@@ -2896,7 +2904,7 @@ Methods:
 
 ### `EnvelopeShape`
 
-`enum` at `plugin/ui/Widgets.h:314` through line 318.
+`enum` at `plugin/ui/Widgets.h:341` through line 345.
 
 Fields and enumerators:
 
@@ -2906,7 +2914,7 @@ Fields and enumerators:
 
 ### `P1Envelope`
 
-`class` at `plugin/ui/Widgets.h:320` through line 347.
+`class` at `plugin/ui/Widgets.h:347` through line 374.
 
 The envelope graph for the operator, filter, pan and spectral envelopes.
 
@@ -2934,7 +2942,7 @@ Methods:
 
 ### `P1Wave`
 
-`class` at `plugin/ui/Widgets.h:349` through line 361.
+`class` at `plugin/ui/Widgets.h:376` through line 388.
 
 The small waveform preview.
 
@@ -2950,7 +2958,7 @@ Fields and enumerators:
 
 ### `P1LevelSlider`
 
-`class` at `plugin/ui/Widgets.h:363` through line 390.
+`class` at `plugin/ui/Widgets.h:390` through line 417.
 
 Fields and enumerators:
 
@@ -2979,7 +2987,7 @@ Methods:
 
 ### `P1VolumeSlider`
 
-`class` at `plugin/ui/Widgets.h:395` through line 411.
+`class` at `plugin/ui/Widgets.h:422` through line 438.
 
 The master output fader. The parameter is the fader position, so the fill is linear in position whilst the gain follows the law in VolumeLaw.h, and the unity mark sits at 75 percent of the track.
 
@@ -2998,7 +3006,7 @@ Fields and enumerators:
 
 ### `P1Card`
 
-`class` at `plugin/ui/Widgets.h:413` through line 437.
+`class` at `plugin/ui/Widgets.h:440` through line 464.
 
 The shared card frame and header.
 
@@ -3021,7 +3029,7 @@ Fields and enumerators:
 
 ### `P1AlgorithmBlock`
 
-`class` at `plugin/ui/Widgets.h:439` through line 460.
+`class` at `plugin/ui/Widgets.h:466` through line 487.
 
 Fields and enumerators:
 
@@ -3042,7 +3050,7 @@ Fields and enumerators:
 
 ### `P1Dialog`
 
-`class` at `plugin/ui/Widgets.h:462` through line 487.
+`class` at `plugin/ui/Widgets.h:489` through line 514.
 
 Fields and enumerators:
 

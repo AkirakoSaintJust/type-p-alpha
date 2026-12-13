@@ -90,15 +90,40 @@ private:
         {
             if (onDetentKey && onDetentKey(key))
                 return true;
+            if (onStepKey && onStepKey(key))
+                return true;
             return juce::Slider::keyPressed(key);
+        }
+
+        void mouseDown(const juce::MouseEvent& event) override
+        {
+            if (fineDefault_)
+                setMouseDragSensitivity(event.mods.isShiftDown()
+                                            ? coarseSensitivity_
+                                            : fineSensitivity_);
+            grabKeyboardFocus();
+            juce::Slider::mouseDown(event);
+        }
+
+        void mouseUp(const juce::MouseEvent& event) override
+        {
+            juce::Slider::mouseUp(event);
+            if (fineDefault_)
+                setMouseDragSensitivity(fineSensitivity_);
         }
 
         void mouseWheelMove(const juce::MouseEvent& event,
                             const juce::MouseWheelDetails& wheel) override;
 
         std::function<bool(const juce::KeyPress&)> onDetentKey;
+        std::function<bool(const juce::KeyPress&)> onStepKey;
         std::function<void()> onUserEdit;
         std::function<void()> onUserEditEnd;
+        /* Fine first: the full range takes 2,200 px, and Shift at drag start
+         * gives the 220 px coarse mapping. */
+        bool fineDefault_ = false;
+        int fineSensitivity_ = 2200;
+        int coarseSensitivity_ = 220;
     };
 
     void updateValueText();
@@ -106,6 +131,7 @@ private:
     void commitValue();
     void snapValue();
     bool stepRatio(const juce::KeyPress& key);
+    bool stepValue(const juce::KeyPress& key);
     bool isRatio() const;
 
     APVTS& state_;
@@ -121,6 +147,7 @@ private:
     float labelSize_ = 0.0f;
     bool hasName_ = true;
     bool snapping_ = false;
+    bool semiDetent_ = false;
     bool macroTargeted_ = false;
     bool macroHasEffective_ = false;
     double macroEffective_ = 0.0;

@@ -2081,7 +2081,7 @@ typedef struct { uint32_t id; const char *name; int32_t min, max, def;
                  uint8_t curve; uint8_t rate; const char *unit; } dsp_param;
 const dsp_param type_p_alpha_dsp_params[2355] = {
     { 0u, "op1_ratio.p0", 32768, 1048576, 65536, 0u, 0u, "" },
-    { 1u, "op1_detune.p0", -50, 50, 0, 0u, 0u, "" },
+    { 1u, "op1_detune.p0", -1200, 1200, 0, 0u, 0u, "" },
     { 2u, "op1_fixed.p0", 0, 1, 0, 0u, 0u, "" },
     { 3u, "op1_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
     { 4u, "op1_sync_on.p0", 0, 1, 0, 0u, 0u, "" },
@@ -2309,7 +2309,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 226u, "op1_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 227u, "op1_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
     { 228u, "op2_ratio.p0", 32768, 1048576, 65536, 0u, 0u, "" },
-    { 229u, "op2_detune.p0", -50, 50, 0, 0u, 0u, "" },
+    { 229u, "op2_detune.p0", -1200, 1200, 0, 0u, 0u, "" },
     { 230u, "op2_fixed.p0", 0, 1, 0, 0u, 0u, "" },
     { 231u, "op2_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
     { 232u, "op2_sync_on.p0", 0, 1, 0, 0u, 0u, "" },
@@ -2537,7 +2537,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 454u, "op2_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 455u, "op2_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
     { 456u, "op3_ratio.p0", 32768, 1048576, 196608, 0u, 0u, "" },
-    { 457u, "op3_detune.p0", -50, 50, 0, 0u, 0u, "" },
+    { 457u, "op3_detune.p0", -1200, 1200, 0, 0u, 0u, "" },
     { 458u, "op3_fixed.p0", 0, 1, 0, 0u, 0u, "" },
     { 459u, "op3_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
     { 460u, "op3_sync_on.p0", 0, 1, 0, 0u, 0u, "" },
@@ -2765,7 +2765,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 682u, "op3_spec_lfo_depth_fade.p0", 0, 99, 0, 0u, 0u, "" },
     { 683u, "op3_spec_lfo_on.p0", 0, 1, 1, 0u, 0u, "" },
     { 684u, "op4_ratio.p0", 32768, 1048576, 131072, 0u, 0u, "" },
-    { 685u, "op4_detune.p0", -50, 50, 0, 0u, 0u, "" },
+    { 685u, "op4_detune.p0", -1200, 1200, 0, 0u, 0u, "" },
     { 686u, "op4_fixed.p0", 0, 1, 0, 0u, 0u, "" },
     { 687u, "op4_fixed_hz.p0", 0, 20000, 440, 0u, 0u, "" },
     { 688u, "op4_sync_on.p0", 0, 1, 0, 0u, 0u, "" },
@@ -3226,7 +3226,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1143u, "op4_phase_env_rell.p0", -100, 100, 0, 0u, 0u, "" },
     { 1144u, "op4_phase_env_mode.p0", 0, 7, 1, 0u, 0u, "" },
     { 1145u, "op1_ratio.p1", 32768, 1048576, 65536, 0u, 0u, "" },
-    { 1146u, "op1_detune.p1", -50, 50, 0, 0u, 0u, "" },
+    { 1146u, "op1_detune.p1", -1200, 1200, 0, 0u, 0u, "" },
     { 1147u, "op1_fixed.p1", 0, 1, 0, 0u, 0u, "" },
     { 1148u, "op1_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
     { 1149u, "op1_sync_on.p1", 0, 1, 0, 0u, 0u, "" },
@@ -3454,7 +3454,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1371u, "op1_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1372u, "op1_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
     { 1373u, "op2_ratio.p1", 32768, 1048576, 65536, 0u, 0u, "" },
-    { 1374u, "op2_detune.p1", -50, 50, 0, 0u, 0u, "" },
+    { 1374u, "op2_detune.p1", -1200, 1200, 0, 0u, 0u, "" },
     { 1375u, "op2_fixed.p1", 0, 1, 0, 0u, 0u, "" },
     { 1376u, "op2_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
     { 1377u, "op2_sync_on.p1", 0, 1, 0, 0u, 0u, "" },
@@ -3682,7 +3682,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1599u, "op2_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1600u, "op2_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
     { 1601u, "op3_ratio.p1", 32768, 1048576, 196608, 0u, 0u, "" },
-    { 1602u, "op3_detune.p1", -50, 50, 0, 0u, 0u, "" },
+    { 1602u, "op3_detune.p1", -1200, 1200, 0, 0u, 0u, "" },
     { 1603u, "op3_fixed.p1", 0, 1, 0, 0u, 0u, "" },
     { 1604u, "op3_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
     { 1605u, "op3_sync_on.p1", 0, 1, 0, 0u, 0u, "" },
@@ -3910,7 +3910,7 @@ const dsp_param type_p_alpha_dsp_params[2355] = {
     { 1827u, "op3_spec_lfo_depth_fade.p1", 0, 99, 0, 0u, 0u, "" },
     { 1828u, "op3_spec_lfo_on.p1", 0, 1, 1, 0u, 0u, "" },
     { 1829u, "op4_ratio.p1", 32768, 1048576, 131072, 0u, 0u, "" },
-    { 1830u, "op4_detune.p1", -50, 50, 0, 0u, 0u, "" },
+    { 1830u, "op4_detune.p1", -1200, 1200, 0, 0u, 0u, "" },
     { 1831u, "op4_fixed.p1", 0, 1, 0, 0u, 0u, "" },
     { 1832u, "op4_fixed_hz.p1", 0, 20000, 440, 0u, 0u, "" },
     { 1833u, "op4_sync_on.p1", 0, 1, 0, 0u, 0u, "" },
@@ -18243,7 +18243,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op4_eg_rel_eff[v] = (uint32_t)p1_key_apply(op4_eg_rel_base[v], p1_key_add(op4_eg_ks_k_x[v], op4_eg_vs_k_x[v]), 0, 99);
         op4_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 4) : 65536u);
         op4_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 4, 262144) : 0);
-        op4_ph_step[v] = p1_pitch_step_q32((uint32_t)(op4_freqenv_active_x[v] ? op4_freqenv_cv_x[v] : (op4_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op4_ph_fixed_hz[voice_part[v]]) : op4_ph_inc[v])), (op4_freqenv_active_x[v] || !op4_ph_fixed[voice_part[v]]) ? (psum_cv_x[v] + op4_dlfo_cv_x[v]) : op4_dlfo_cv_x[v], (op4_freqenv_active_x[v] || !op4_ph_fixed[voice_part[v]]) ? p1_detune_pitch[op4_ph_detune[voice_part[v]] + 50] : 0);
+        op4_ph_step[v] = p1_pitch_step_q32((uint32_t)(op4_freqenv_active_x[v] ? op4_freqenv_cv_x[v] : (op4_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op4_ph_fixed_hz[voice_part[v]]) : op4_ph_inc[v])), (op4_freqenv_active_x[v] || !op4_ph_fixed[voice_part[v]]) ? (psum_cv_x[v] + op4_dlfo_cv_x[v]) : op4_dlfo_cv_x[v], (op4_freqenv_active_x[v] || !op4_ph_fixed[voice_part[v]]) ? p1_detune_pitch[op4_ph_detune[voice_part[v]] + 1200] : 0);
         op4_ph_mip[v] = p1_wave_mip(op4_ph_step[v]);
         op4_fblfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 4) : 65536u);
         op4_fblfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 4, 65534) : 0);
@@ -18293,7 +18293,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op3_eg_rel_eff[v] = (uint32_t)p1_key_apply(op3_eg_rel_base[v], p1_key_add(op3_eg_ks_k_x[v], op3_eg_vs_k_x[v]), 0, 99);
         op3_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 3) : 65536u);
         op3_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 3, 262144) : 0);
-        op3_ph_step[v] = p1_pitch_step_q32((uint32_t)(op3_freqenv_active_x[v] ? op3_freqenv_cv_x[v] : (op3_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op3_ph_fixed_hz[voice_part[v]]) : op3_ph_inc[v])), (op3_freqenv_active_x[v] || !op3_ph_fixed[voice_part[v]]) ? (psum_cv_x[v] + op3_dlfo_cv_x[v]) : op3_dlfo_cv_x[v], (op3_freqenv_active_x[v] || !op3_ph_fixed[voice_part[v]]) ? p1_detune_pitch[op3_ph_detune[voice_part[v]] + 50] : 0);
+        op3_ph_step[v] = p1_pitch_step_q32((uint32_t)(op3_freqenv_active_x[v] ? op3_freqenv_cv_x[v] : (op3_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op3_ph_fixed_hz[voice_part[v]]) : op3_ph_inc[v])), (op3_freqenv_active_x[v] || !op3_ph_fixed[voice_part[v]]) ? (psum_cv_x[v] + op3_dlfo_cv_x[v]) : op3_dlfo_cv_x[v], (op3_freqenv_active_x[v] || !op3_ph_fixed[voice_part[v]]) ? p1_detune_pitch[op3_ph_detune[voice_part[v]] + 1200] : 0);
         op3_ph_mip[v] = p1_wave_mip(op3_ph_step[v]);
         op3_fblfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 3) : 65536u);
         op3_fblfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 3, 65534) : 0);
@@ -18343,7 +18343,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op2_eg_rel_eff[v] = (uint32_t)p1_key_apply(op2_eg_rel_base[v], p1_key_add(op2_eg_ks_k_x[v], op2_eg_vs_k_x[v]), 0, 99);
         op2_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 2) : 65536u);
         op2_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 2, 262144) : 0);
-        op2_ph_step[v] = p1_pitch_step_q32((uint32_t)(op2_freqenv_active_x[v] ? op2_freqenv_cv_x[v] : (op2_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op2_ph_fixed_hz[voice_part[v]]) : op2_ph_inc[v])), (op2_freqenv_active_x[v] || !op2_ph_fixed[voice_part[v]]) ? (psum_cv_x[v] + op2_dlfo_cv_x[v]) : op2_dlfo_cv_x[v], (op2_freqenv_active_x[v] || !op2_ph_fixed[voice_part[v]]) ? p1_detune_pitch[op2_ph_detune[voice_part[v]] + 50] : 0);
+        op2_ph_step[v] = p1_pitch_step_q32((uint32_t)(op2_freqenv_active_x[v] ? op2_freqenv_cv_x[v] : (op2_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op2_ph_fixed_hz[voice_part[v]]) : op2_ph_inc[v])), (op2_freqenv_active_x[v] || !op2_ph_fixed[voice_part[v]]) ? (psum_cv_x[v] + op2_dlfo_cv_x[v]) : op2_dlfo_cv_x[v], (op2_freqenv_active_x[v] || !op2_ph_fixed[voice_part[v]]) ? p1_detune_pitch[op2_ph_detune[voice_part[v]] + 1200] : 0);
         op2_ph_mip[v] = p1_wave_mip(op2_ph_step[v]);
         op2_fblfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 2) : 65536u);
         op2_fblfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 2, 65534) : 0);
@@ -18393,7 +18393,7 @@ P1_DSP_API void type_p_alpha_render_voices_block(int32_t *bus, int32_t *bus_r, i
         op1_eg_rel_eff[v] = (uint32_t)p1_key_apply(op1_eg_rel_base[v], p1_key_add(op1_eg_ks_k_x[v], op1_eg_vs_k_x[v]), 0, 99);
         op1_dlfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 1) : 65536u);
         op1_dlfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 1, 262144) : 0);
-        op1_ph_step[v] = p1_pitch_step_q32((uint32_t)(op1_freqenv_active_x[v] ? op1_freqenv_cv_x[v] : (op1_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op1_ph_fixed_hz[voice_part[v]]) : op1_ph_inc[v])), (op1_freqenv_active_x[v] || !op1_ph_fixed[voice_part[v]]) ? (psum_cv_x[v] + op1_dlfo_cv_x[v]) : op1_dlfo_cv_x[v], (op1_freqenv_active_x[v] || !op1_ph_fixed[voice_part[v]]) ? p1_detune_pitch[op1_ph_detune[voice_part[v]] + 50] : 0);
+        op1_ph_step[v] = p1_pitch_step_q32((uint32_t)(op1_freqenv_active_x[v] ? op1_freqenv_cv_x[v] : (op1_ph_fixed[voice_part[v]] ? p1_hz_to_inc(op1_ph_fixed_hz[voice_part[v]]) : op1_ph_inc[v])), (op1_freqenv_active_x[v] || !op1_ph_fixed[voice_part[v]]) ? (psum_cv_x[v] + op1_dlfo_cv_x[v]) : op1_dlfo_cv_x[v], (op1_freqenv_active_x[v] || !op1_ph_fixed[voice_part[v]]) ? p1_detune_pitch[op1_ph_detune[voice_part[v]] + 1200] : 0);
         op1_ph_mip[v] = p1_wave_mip(op1_ph_step[v]);
         op1_fblfo_rate_ratio[v] = (1 ? p1_macro_velocity_lfo_rate_ratio(S, voice_part[v], v, 1) : 65536u);
         op1_fblfo_depth_macro[v] = (1 ? p1_macro_velocity_lfo_depth(S, voice_part[v], v, 1, 65534) : 0);

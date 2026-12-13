@@ -39,6 +39,11 @@ int main()
               p1_pitch_ratio_q16(-131073) == 4096,
           "the ratio is clamped at the frequency LFO's extreme");
 
+    check(p1_detune_pitch[1200] == 0, "detune 0 cents is unity");
+    check(p1_detune_pitch[2400] == 32768, "detune +12 st is a 2x ratio");
+    check(p1_detune_pitch[0] == -16384, "detune -12 st is a 1/2 ratio");
+    check(p1_detune_pitch[1800] == 13573, "detune +6 st is the square-root ratio");
+
     double worst = 0.0;
     for (int32_t raw = -131072; raw <= 131072; raw += 137) {
         const double want = std::pow(2.0, static_cast<double>(raw) / 32768.0);

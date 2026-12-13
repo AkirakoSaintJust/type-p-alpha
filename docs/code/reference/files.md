@@ -9,7 +9,7 @@ Every tracked source and build file, with its line count and role.
 | `docker/build.sh` | 37 | shell | Linux container build |
 | `engine/gen/cc_map.h` | 822 | C/C++ header | The fixed cc -> param map (roadmap §6.11.4): one CC per exposed param, ascending from CC_BASE, skipping the reserved CCs |
 | `engine/gen/dsp.h` | 2813 | C/C++ header | generated state struct, parameter table, slot table and engine API |
-| `engine/gen/math_tables.h` | 253 | C/C++ header | generated fixed-point tables for the 96 kHz core |
+| `engine/gen/math_tables.h` | 541 | C/C++ header | generated fixed-point tables for the 96 kHz core |
 | `engine/gen/naive_wave.h` | 915 | C/C++ header | The classic oscillator shapes, Q15 |
 | `engine/gen/tables.c` | 4 | C | generated algorithm routing weights |
 | `engine/gen/tables.h` | 6 | C/C++ header | generated routing table declaration |
@@ -104,8 +104,8 @@ Every tracked source and build file, with its line count and role.
 | `plugin/tests/phase_map_perceptual.cpp` | 853 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/phase_map_perceptual_compare.cpp` | 910 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/pitch_envelope.cpp` | 178 | C++ | Pitch envelope: the offset stages, the sustain and release, the four modes, and the zero start that keeps the pitch at the note before the first stage |
-| `plugin/tests/pitch_scale.cpp` | 80 | C++ | engine, host, preset, UI and audio tests |
-| `plugin/tests/plugin_smoke.cpp` | 1358 | C++ | engine, host, preset, UI and audio tests |
+| `plugin/tests/pitch_scale.cpp` | 85 | C++ | engine, host, preset, UI and audio tests |
+| `plugin/tests/plugin_smoke.cpp` | 1368 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/plugin_stability.cpp` | 273 | C++ | Stability and edge-case sweep for the JUCE processor, which needs no DAW |
 | `plugin/tests/preset_smoke.cpp` | 1362 | C++ | engine, host, preset, UI and audio tests |
 | `plugin/tests/processor_bench.cpp` | 92 | C++ | Wrapper-level bench: the product processor with 24 voices at the 96 kHz core, including parameter sync and macro sync |
@@ -132,8 +132,8 @@ Every tracked source and build file, with its line count and role.
 | `plugin/ui/SpectrumAnalysis.h` | 13 | C/C++ header | wavetable harmonic analysis interface |
 | `plugin/ui/Theme.cpp` | 248 | C++ | font loading, palette and the panel look and feel |
 | `plugin/ui/Theme.h` | 60 | C/C++ header | font, colour and look-and-feel declarations |
-| `plugin/ui/Widgets.cpp` | 2672 | C++ | panel widget painting, parameter binding and edit gestures |
-| `plugin/ui/Widgets.h` | 493 | C/C++ header | panel widget declarations: cards, knobs, toggles, bars and scopes |
+| `plugin/ui/Widgets.cpp` | 2755 | C++ | panel widget painting, parameter binding and edit gestures |
+| `plugin/ui/Widgets.h` | 520 | C/C++ header | panel widget declarations: cards, knobs, toggles, bars and scopes |
 | `tools/audit_modules.py` | 135 | Python | wavetable and maths table generators |
 | `tools/gen_code_docs.py` | 1589 | Python | wavetable and maths table generators |
 | `tools/gen_hires_engine.py` | 162 | Python | wavetable and maths table generators |

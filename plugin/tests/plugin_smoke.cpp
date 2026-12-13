@@ -109,6 +109,16 @@ int main()
     } else {
         check(false, "the frequency LFO depth spec is present");
     }
+    if (const auto* detune = p1::ui::findSpec("op1_detune.p0")) {
+        check(detune->min == -1200 && detune->max == 1200,
+              "the detune reaches twelve semitones");
+        check(p1::ui::formatParamValue(*detune, 350) == "+3.50st",
+              "the detune reads semitones and cents");
+        check(std::lround(p1::ui::parseParamValue(*detune, "+3.50")) == 350,
+              "the detune parses semitones and cents");
+    } else {
+        check(false, "the detune spec is present");
+    }
     auto processorOwner = std::make_unique<TypePAlphaAudioProcessor>();
     auto& processor = *processorOwner;
 

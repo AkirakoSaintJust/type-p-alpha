@@ -85,7 +85,8 @@ turn any modulator DC into a detune.
 `ph_step` is block-derived from the base increment and the pitch inputs. The
 pitch inputs are Q15 octave offsets, so the step is
 `base × 2^(pitch/32768)`; the operator detune is a separate exact ratio from
-`p1_detune_pitch`, and a zero offset returns the base unchanged. The per-sample
+`p1_detune_pitch` (±1200 cents, a 2401-entry table), and a zero offset returns
+the base unchanged. The per-sample
 body is one add. The selected mip is also block-derived and copied to the
 oscillator. The phasor's own `ph_phase_x` (the unmapped sum) is left unused
 in the shipped graph, and the generated line is cast to `(void)`.

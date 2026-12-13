@@ -137,6 +137,10 @@ juce::String formatParamValue(const P1ParamSpec& spec, double value)
         return juce::String(value / 65536.0, 2);
     if (display == "cent")
         return signedNumber(v) + "c";
+    if (display == "semi_cent") {
+        const double st = value / 100.0;
+        return (st > 0.0 ? "+" : "") + juce::String(st, 2) + "st";
+    }
     if (display == "semitones")
         return signedNumber(v) + "st";
     if (display == "wave") {
@@ -296,6 +300,9 @@ double parseParamValue(const P1ParamSpec& spec, const juce::String& text)
     if (display == "ratio")
         return juce::jlimit(static_cast<double>(spec.min),
                             static_cast<double>(spec.max), v * 65536.0);
+    if (display == "semi_cent")
+        return juce::jlimit(static_cast<double>(spec.min),
+                            static_cast<double>(spec.max), v * 100.0);
     if (display == "semi" || display == "semi_fine" || display == "semi_lfo")
         return juce::jlimit(static_cast<double>(spec.min),
                             static_cast<double>(spec.max), v * 32768.0 / 12.0);
@@ -453,14 +460,25 @@ ParamKnob::ParamKnob(APVTS& state, juce::String paramID, juce::String label,
     /* The LFO depth knobs cover the destination's full range, so the standard
      * 220 px drag moves them in audible steps at the bottom of the range. Give
      * the depth knobs three times the travel; the raw step is finer than one
-     * pixel either way, and the fades keep the standard feel. */
+     * pixel either way, and the fades keep the standard feel. The detune knob
+     * is the other way around: its full +/-12 st range lives on a 2,200 px fine
+     * drag, with Shift at drag start for the 220 px coarse move. */
     const bool depthKnob =
         spec_ != nullptr &&
         juce::String(spec_->id).contains("_depth.") &&
         !juce::String(spec_->id).contains("_fade");
-    slider_.setMouseDragSensitivity(depthKnob ? 660 : 220);
+    const bool detuneKnob =
+        spec_ != nullptr && juce::String(spec_->display) == "semi_cent";
+    semiDetent_ = detuneKnob;
+    slider_.fineDefault_ = detuneKnob;
+    slider_.setMouseDragSensitivity(
+        detuneKnob ? slider_.fineSensitivity_ : depthKnob ? 660 : 220);
+    slider_.setWantsKeyboardFocus(true);
     slider_.onDetentKey = [this](const juce::KeyPress& key) {
         return stepRatio(key);
+    };
+    slider_.onStepKey = [this](const juce::KeyPress& key) {
+        return stepValue(key);
     };
     slider_.onUserEdit = [this] {
         if (onUserEdit)
@@ -524,6 +542,18 @@ void ParamKnob::KnobSlider::mouseWheelMove(const juce::MouseEvent& event,
         return;
     if (onUserEdit)
         onUserEdit();
+    if (fineDefault_) {
+        /* The detune wheel steps one cent, or ten with Shift, instead of 2%
+           of the +/-12 st range. */
+        const double step = juce::jmax(1.0, getInterval()) *
+                            (event.mods.isShiftDown() ? 10.0 : 1.0);
+        setValue(juce::jlimit(getMinimum(), getMaximum(),
+                              getValue() + amount * step),
+                 juce::sendNotificationSync);
+        if (onUserEditEnd)
+            onUserEditEnd();
+        return;
+    }
     /* The default JUCE wheel step is 15% of the range, which is far too coarse
        for a raw level or a Q15 rate. Use 2% per step, and 0.5% with shift. */
     const double proportion = 0.02 * (event.mods.isShiftDown() ? 0.25 : 1.0);
@@ -640,7 +670,23 @@ bool ParamKnob::isRatio() const
 
 void ParamKnob::snapValue()
 {
-    if (!isRatio() || snapping_)
+    if (snapping_)
+        return;
+    if (semiDetent_) {
+        /* A soft detent: during a drag only, a value within two cents of a
+         * whole semitone snaps to it. Typed entry, the wheel and the arrows
+         * are exact and never snap, so cents stay reachable. */
+        if (!slider_.isMouseButtonDown())
+            return;
+        const double value = slider_.getValue();
+        const double nearest = std::round(value / 100.0) * 100.0;
+        if (nearest != value && std::abs(value - nearest) <= 2.0) {
+            const juce::ScopedValueSetter<bool> guard(snapping_, true);
+            slider_.setValue(nearest, juce::sendNotificationSync);
+        }
+        return;
+    }
+    if (!isRatio())
         return;
     const auto current = static_cast<int32_t>(std::lround(slider_.getValue()));
     const auto snapped = snapRatio(current);
@@ -648,6 +694,43 @@ void ParamKnob::snapValue()
         return;
     const juce::ScopedValueSetter<bool> guard(snapping_, true);
     slider_.setValue(static_cast<double>(snapped), juce::sendNotificationSync);
+}
+
+bool ParamKnob::stepValue(const juce::KeyPress& key)
+{
+    if (isRatio())
+        return false;
+    const int code = key.getKeyCode();
+    int dir = 0;
+    bool coarse = false;
+    if (code == juce::KeyPress::upKey) {
+        dir = 1;
+    } else if (code == juce::KeyPress::downKey) {
+        dir = -1;
+    } else if (code == juce::KeyPress::rightKey) {
+        dir = 1;
+        coarse = true;
+    } else if (code == juce::KeyPress::leftKey) {
+        dir = -1;
+        coarse = true;
+    } else {
+        return false;
+    }
+    const double range = slider_.getMaximum() - slider_.getMinimum();
+    double step = slider_.getInterval() > 0.0 ? slider_.getInterval() : 1.0;
+    if (coarse && range > 32.0)
+        step *= 10.0;
+    if (key.getModifiers().isCommandDown() || key.getModifiers().isCtrlDown())
+        step *= 10.0;
+    if (onUserEdit)
+        onUserEdit();
+    slider_.setValue(juce::jlimit(slider_.getMinimum(),
+                                  slider_.getMaximum(),
+                                  slider_.getValue() + dir * step),
+                     juce::sendNotificationSync);
+    if (onUserEditEnd)
+        onUserEditEnd();
+    return true;
 }
 
 bool ParamKnob::stepRatio(const juce::KeyPress& key)

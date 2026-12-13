@@ -103,7 +103,7 @@ def build(rate: float, block: int) -> dict[str, list[int]]:
     semi_q16 = [q16(2.0 ** (i / 12.0)) for i in range(12)]
     cent_q16 = [q16(2.0 ** (i / 1200.0)) for i in range(100)]
     detune_pitch = [
-        round(32768.0 * (2.0 ** (d / 1200.0) - 1.0)) for d in range(-50, 51)
+        round(32768.0 * (2.0 ** (d / 1200.0) - 1.0)) for d in range(-1200, 1201)
     ]
     # The envelope table is per block. Convert the 44.1 kHz/32-sample base to
     # the new block period, not to the raw sample rate.

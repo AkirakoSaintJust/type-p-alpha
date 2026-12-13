@@ -1456,31 +1456,31 @@
     },
     "op1_detune": {
       "target": "op1.ph.detune",
-      "min": -50,
-      "max": 50,
+      "min": -1200,
+      "max": 1200,
       "curve": "linear",
-      "display": "cent"
+      "display": "semi_cent"
     },
     "op2_detune": {
       "target": "op2.ph.detune",
-      "min": -50,
-      "max": 50,
+      "min": -1200,
+      "max": 1200,
       "curve": "linear",
-      "display": "cent"
+      "display": "semi_cent"
     },
     "op3_detune": {
       "target": "op3.ph.detune",
-      "min": -50,
-      "max": 50,
+      "min": -1200,
+      "max": 1200,
       "curve": "linear",
-      "display": "cent"
+      "display": "semi_cent"
     },
     "op4_detune": {
       "target": "op4.ph.detune",
-      "min": -50,
-      "max": 50,
+      "min": -1200,
+      "max": 1200,
       "curve": "linear",
-      "display": "cent"
+      "display": "semi_cent"
     },
     "op1_mute": {
       "target": "op1.mute.mute",
